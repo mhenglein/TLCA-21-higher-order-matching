@@ -69,3 +69,23 @@ The innermost application of y₂ contains x, y₁ and y₂ free. The width requ
 Consequently a width bound computed from the left term, unknown types, result type and set of input constants alone cannot suffice. The target trees grow exponentially in n. Their depth grows linearly. This result puts no upper bound on the width needed for other inputs. A bound using the actual target is still possible.
 
 [The finite semantic test](observations.md#a-computable-test-using-semantic-arguments) now supplies such a bound for this left term and every closed ground target. [Demand.family_width](../formal/Dispatch.lean) checks that its computed limit is at least n + 1 on this family. No tight upper estimate for the computed limit is claimed.
+
+## Local width
+
+[Paper, §§37–42](../paper/paper.pdf#page=37) · [Precise definition](../formal/StretchWidth.lean) · [Bound and decision implication](../formal/Windows.lean)
+
+The width at an open subterm counts all distinct free function variables. For the **local** count, restart at a component root and whenever a path enters an argument of a rigid head or an argument with a different result atom. A rigid head is a constant or a variable from the leading block of an argument to a rigid head. Keep each existing binder’s role throughout its scope.
+
+At a restart exclude earlier binders and the leading lambda block. On the first descent into an ordinary head’s argument with the same result atom, record the context length. Count free function levels at least that large. Keep this threshold until the next restart. Include every subterm, even a function prefix. The mark `none` means the local count is zero. All free functions then count as older.
+
+Suppose a solution of local width at most k exists. The [two kinds of pruning](../formal/Pruning.lean) preserve this condition. A retained application has the same head role and argument type. Replacing an entire subtree with a spare can only remove free references. Thus we can [minimize packed size under this condition](../formal/Restricted.lean) and use both the atom and the occurrence bounds on the same substitution.
+
+* Let C be the largest number of function parameters in a leading block at any subtype of an unknown. Use zero for no unknowns.
+* Let F be one plus the maximum number of changes of final atom on one path of the long target.
+* For each argument of each head in the long target, add k plus the number of function parameters in the argument’s leading block. Call the total W.
+
+There is then a solution of full width at most **(F + 1)(k + C) + W**. The first stretch costs at most k + C. Each restart at an ordinary call changes atom and adds at most k + C. Ordinary binders always come from subtypes of unknowns. For rigid calls, each restart costs k plus the actual size of that argument’s function block. The [weighted occurrence bound](rigid.md#counting-occurrences) pays these costs across all components from W. The [free-set argument](../formal/Carried.lean) only carries forward older variables still free in that subtree. The [application proof](../formal/Charged.lean) reserves a share for each remaining argument while traversing a function prefix.
+
+This gives a precise implication. If the full test at this computed bound returns false, no local witness of width k exists. A positive full-width result proves solvability and need not certify this particular local limit. For example, take n = 1 and k = 0 in the family above. Here F = C = 1 and W = 0. The full test succeeds at two, but the least local width is one. This follows from the bounds. The examples compute the estimates without running the full search. Finding a computable sufficient k for every solvable input would finish this route.
+
+In [the fixed family above](#the-target-can-force-unbounded-width), x belongs to the initial block. Its repeated calls introduce the n functions y in one stretch. The [minimum local width](../formal/LocalDemand.lean) is exactly n. The witness uses only ordinary heads and a ground spare, so [all its rigid prices with free spares vanish](../formal/Endpoints.lean). For n = 2 the minima are two locally and three overall. The computed full bound with k = 2 is 98. This is a sufficient estimate, far above the minimum. [Executable checks](../scripts/Smoke.lean) include n = 0 through 3.

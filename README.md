@@ -6,12 +6,13 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**What changed.** Given a target map `r` from a ground atom, Lean [decides when we can replace it by the identity](formal/OpenFactor.lean) in every equation `G ∘ t = r` whose input map `t` omits specified constants. The final unknown `G` is separate. Other unknowns may recur in `t`. For a fresh unary symbol `C`, the equation `G ∘ X = C` with `X : A → B` and `C : A → A` is solvable exactly when `B` ends in atom `A`. [Proof and examples](research/observations.md#reducing-a-map-to-identity).
+**What changed.** Lean [bounds applied rigid heads](formal/Histogram.lean) across all components of a smallest long solution. If the long target has four applications, these heads take at most four arguments in total. Constants are rigid. So are variables bound in the leading lambda block of an argument to a rigid head. [The leaf example](formal/LeafTies.lean) shows why counting ground leaves needs a second minimization.
 
-**Remaining gap.** The [new procedure](formal/Project.lean) resolves both previous unary examples. A [binary symbol used twice](formal/ProjectExamples.lean) gives a new pair where the procedure has no verdict at search depth three. Lean proves the two answers separately. Unrestricted search finds every positive input. A general stopping rule for negative inputs remains unverified.
+**Remaining gap.** We can [restart the width count](formal/Windows.lean) after each rigid head or change of result atom. We still need a computable bound on the distinct free function variables introduced within one such stretch. [One fixed left term](formal/Endpoints.lean) can require arbitrarily many as the target changes. [Paper, §§37–42](paper/paper.pdf#page=37) · [Proof guide and limits](research/width.md#local-width). Unrestricted search finds a solution for every positive input. A general stopping rule for negative cases remains unverified.
 
 ## More checked results
 
+* For maps from a ground atom, Lean [decides a universal condition for reducing factorization to identity](formal/OpenFactor.lean). For a fresh unary symbol C, matching `G ∘ X = C` with `X : A → B` and `C : A → A` succeeds exactly when B ends in A. A [binary symbol used twice](formal/ProjectExamples.lean) defeats the tested reduction. [Proof and examples](research/observations.md#reducing-a-map-to-identity).
 * At every order the [cellular decision](formal/CellDecision.lean) handles targets ending in a ground variable or constant after the leading lambdas of their long form. It adapts [Padovani’s cellular terms](https://arxiv.org/pdf/1210.3599) and handles [several requirements under rigid heads](research/observations.md#projection-targets-at-every-order) together.
 * [Removing unknowns with fixed outputs](formal/Residual.lean) preserves solvability. For a single ground constant, [one substitution and one conversion check suffice](formal/Literal.lean).
 * [Simplifying repeated calls](formal/Simplify.lean) can preserve every solution. [A family with one unknown called twice](formal/Classify.lean) has an exact description of its possible outputs.
@@ -28,7 +29,7 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 126 modules from scratch, checks the [exact axioms](formal/axioms.json) of 836 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7a6e1410daacd4497e664d555a12beb94069ef0f) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 141 modules from scratch, checks the [exact axioms](formal/axioms.json) of 942 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3393b25db09472e5e30f61042b553f680eda324b) use the checked revision. The full search bounds can be impractically large.
 
 The second command rebuilds the PDF from the single editable source and compares bytes. Omit `--verify` to write a new PDF. Use `--offline` with cached TeX resources.
 

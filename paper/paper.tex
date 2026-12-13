@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7a6e1410daacd4497e664d555a12beb94069ef0f/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3393b25db09472e5e30f61042b553f680eda324b/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -47,10 +47,11 @@ arbitrarily many base types. Colin Stirling states that his method extends
 to this setting. We examine the use of base types and give a separate,
 machine-checked decision procedure for positive matching through order
 four. We prove a sharp bound on changes of result atom for canonical
-answers with first-order targets. At all orders we decide matching
-with a given bound on the number of free function variables per
-subterm. This number can grow without bound even for one fixed
-left side. Adapting Padovani's cellular terms, we decide matching
+answers with first-order targets. At every order we bound applied
+rigid heads in smallest answers by their counts in the target.
+We decide matching at a given width and isolate the free functions
+that still need a bound.
+Adapting Padovani's cellular terms, we decide matching
 when the long target ends in a ground variable or constant after
 leading lambdas. For a map $r$ from a ground atom and a finite set
 of rigid symbols, we decide when solving $G\circ t=r$ reduces to
@@ -2138,6 +2139,316 @@ from \src{Project}{answer?} with depth three
 (\src{ProjectExamples}{missed}). The separate proof of their
 answers leaves unrestricted matching open in this verification.
 
+\newsection{Counting each rigid head across a solution}\label{prices}
+
+A shared cut bounds depth. We now count occurrences across all
+components, including those on different branches. Use the roles of
+Section 3. A constant is always rigid. A bound variable is rigid
+exactly when the leading lambda block of an argument of a rigid
+head introduced it. In particular, the leading parameters of a
+component are ordinary.
+
+Give a constant the label $(A,i)$ of its full type and serial number.
+Give a variable of type $A$ the label $(A,*)$. All variables of that
+type have the same label. Give each label a natural number $w$ as its
+price. For a simultaneous long answer $\sigma$ let $M_w(\sigma)$ sum
+the prices of \emph{rigid} occurrences in its components, once per
+component. For $T=\nf(u)$ let $W_w(T)$ sum prices of \emph{all}
+occurrences in $T$. Each head contributes once, regardless of arity.
+Lambdas have no price. See \src{HeadLabels}{counts} and
+\src{Together}{mass}.
+
+Compare all closed long solutions by the head count of the
+canonical packing of Section 7. The packing adds just one head
+to the sum of the component sizes. A \emph{smallest} answer
+minimizes this count (\src{Tight}{Least} on the packed term).
+Among these answers minimize the total number of applications,
+variable occurrences and occurrences of constants with nonzero
+serial number in the entire packing. Call such an answer
+\emph{trimmed} (\src{Histogram}{Trimmed}).
+
+\begin{theorem}\label{histogram}
+Every smallest long answer satisfies $M_w(\sigma)\le W_w(T)$ for
+every price zero on all ground labels. Every trimmed answer satisfies
+the inequality for every price zero on the ground spares. If the
+problem is solvable, one such answer works for all these prices at once.
+\end{theorem}
+
+Taking the indicator of a single label bounds its multiplicity.
+For a function type this needs only the first minimum. Ground
+variables and nonzero ground constants need the second, as
+Section~\ref{ties} shows.
+See \src{HeadLabels}{function_label}, \src{Histogram}{multiplicity}
+and \src{Histogram}{simultaneous}.
+
+\block{Two useful choices.}
+Giving every arrow label price one counts nonleaf heads. On a single
+long ground right term this agrees with Stirling's right size in
+Definition 3.7~\cite{lmcs}. Opening a bound variable with a fresh
+symbol of its type preserves this price. This comparison of conventions
+is on paper. Giving a head its arity instead counts argument positions.
+Every long normal tree with $H$ heads has $H-1$ such positions,
+since every head
+other than the root is one argument's body. Thus all rigid heads in
+a smallest solution together take at most $H-1$ arguments
+(\src{Histogram}{slot_total}, \src{Histogram}{slot_bound}).
+
+\newsection{Proof by changing one occurrence}
+
+Use the removal idea of Stirling's transformation T1~\cite{lmcs}
+and the families of Section 3. Here the indices identify individual
+changes in the original substitution. We need no correspondence
+between occurrences before substitution and copies after reduction.
+
+\begin{proof}[Proof of Theorem~\ref{histogram}]
+Fix a price. Give every rigid occurrence an interval of length its
+price. Lay these intervals end to end in $[0,M_w(\sigma))$. Visit
+arguments before their head. Use disjoint ranges for different
+components. In experiment $j$ replace the whole saturated application
+owning $j$ by the spare of its result atom. An empty interval is
+never hit. Every use of an unknown sees the same altered component.
+See \src{Numbered}{cut} and \src{Together}{vary}.
+
+A family consists of one original value and one per experiment.
+Call a family of codes limited by a cost if at each quotation depth
+there is a list of exceptional indices of length at most the cost
+of the original code. Outside the list the code is unchanged.
+Call a semantic family readable if its quotation is limited by $W_w$.
+At an atom this is stability. At an arrow a stable family must send
+every stable family of arguments to a stable family of results.
+
+For a reflected neutral prefix keep its original head label and
+charge only the arguments supplied so far. This stronger invariant
+holds at a reflected variable or constant. To append a readable
+argument, concatenate exception lists. Its entire price is now
+available. The application domain and remaining type recover the
+same full head type. By induction on type, stable families read
+and such neutral families are stable. Quotation tests a function
+on a fresh reflected variable. Reflection at an arrow uses the
+argument rule above (\src{Tally}{read_reflect}).
+
+Induct on a component and its neutral prefixes. The ordinary case
+uses stability. At a rigid head, quotation of its arguments supplies
+reflected variables to their leading blocks. At saturation add the
+head's interval to the exception list, using exactly the price held
+back for that label (\src{Tally}{change}, \src{Numbered}{cut_stable}).
+The left term preserves stability, so at most $W_w(T)$ indices change
+its final normal form (\src{Together}{control}).
+
+If $M_w(\sigma)>W_w(T)$, a missing index preserves the equation.
+Cutting a nonleaf strictly reduces size. Cutting a charged leaf
+keeps size and strictly reduces the second count, since it cannot
+be the spare. Both cuts preserve long form
+(\src{Saving}{cut_saves}, \src{Together}{packed}).
+The relevant minimum is contradicted in each case.
+\end{proof}
+
+\newsection{Sharpness and the need to break ties}\label{ties}
+
+\block{A tight bound for every price.}
+Take $X\eqb t$ with $t$ any closed term of ground type. Every
+long solution has component $\nf(t)$ by uniqueness of long
+forms. Its initial block is empty. All its heads are rigid,
+by induction starting at the closed ground root. Hence equality
+holds simultaneously for every price, including the arity price.
+The target can have arbitrary branching and functional arguments
+(\src{HeadLabels}{long_code}, \src{HeadLabels}{all_fixed},
+\src{Endpoints}{tight}).
+
+\block{A ground occurrence can be invisible.}
+Use distinct atoms $A,B$, constants $D_1,D_2:A$ with distinct
+names, a binary $P:A\to A\to A$, and $C:(B\to A)\to A$.
+Give $C$ serial zero at its function type. Let the single unknown
+$X$ have the same type as $C$. Match
+\[
+ P\,(X\,(\lambda z^B.D_1))\,(X\,(\lambda z^B.D_2))
+ \eqb
+ P\,(C\,(\lambda x^B.D_1))\,(C\,(\lambda x^B.D_2)).
+\]
+Each of the following substitutions works, since both inputs to $X$
+ignore the argument supplied to them.
+\[
+ X=\lambda f.C\,(\lambda x.f\,s),
+ \qquad s=x,\quad s=c:B,\quad\text{or}\quad s=d_B.
+\]
+Here $c$ has nonzero serial and $d_B$ is the ground spare. In the
+first case $x$ is rigid, even when it appears under the ordinary
+head $f$. The right term has no occurrence of any of these three
+labels. Binding a variable does not count as using it.
+
+\block{Why all three are smallest.}
+The body under $f$ must begin with $C$. A call to $f$ at the
+root would return $D_i$. Any other constant would print a wrong
+head. Under $C$ the argument is $\lambda x.N$. Its ground body
+must give two different results as $f$ varies. A single constant
+cannot do this, and neither $x:B$ nor $f:B\to A$ is a variable
+of type $A$. Hence $N$ needs at least two heads. All three
+answers attain three component heads, four after packing.
+
+The executable examples give secondary counts $6,6,5$ for the
+three packings. Every solution
+uses at least one variable in its component to distinguish the
+inputs. Together with the packing variable and at least three
+applications this gives the lower bound five. Thus even a trimmed
+answer can exceed the target count of the designated spare.
+See \src{LeafTies}{lower}, \src{LeafTies}{tied} and
+\src{LeafTies}{spare_tie}.
+
+\newsection{Which free functions still need a bound?}\label{local}
+
+Consider the width test in Section 10. A function variable counts
+at a subterm if it occurs free there, no matter how far back its
+binder lies. We now restart the count at specific points. This leaves
+a smaller question at every order.
+
+\block{Local width.}
+Start at a component root. For each descent into an argument of type
+$U$ from a head ending at $i$, restart if the head is rigid or
+$\en U\ne i$. Keep the count on the function side of an application.
+At a start or restart, exclude the variables already in scope and
+the leading lambda block of the new term. Within the current stretch
+count distinct free variables of function type introduced after
+that block. Take the maximum over all subterms in all components,
+including function prefixes. Each count concerns one subterm.
+
+Equivalently, mark the context length at the first descent from an
+ordinary head to an argument with the same result atom. Count
+free function levels at or above this mark. Further descents of
+that kind keep the mark. A restart clears it. With no mark the
+local count is zero. See \src{StretchWidth}{Local} and
+\src{StretchWidth}{Within}.
+
+\block{Numerical bound.}
+Let $b(A)$ be the number of function types among the domains in
+the leading block of $A$. Let $C$ be the maximum of $b$ on all
+subtypes of all unknown types, or zero for no unknowns.
+For $T=\nf(u)$ take $F=1+c_{\en A}(T)$ as in Section 11, with $A$
+the result type. Give every head with argument types
+$U_1,\ldots,U_s$ the price
+\[
+             w_k=\sum_{j=1}^{s}\bigl(k+b(U_j)\bigr).
+\]
+This is zero on every ground label. It depends only on the head's
+full type. The code computes $C$ by \src{Windows}{cap}, $F$ by
+\src{SortCut}{fuel}, and $w_k$ by \src{Charged}{price}.
+
+\begin{theorem}\label{localbound}
+If some simultaneous long solution has local width at most $k$,
+then a simultaneous long solution has full width at most
+\[
+                 B(P,k)=(F+1)(k+C)+W_{w_k}(T).
+\]
+\end{theorem}
+
+This is \src{Windows}{width}. The original witness need not meet
+the full bound. Conversely full width $k$ implies local width at
+most $k$ on that same witness (\src{StretchWidth}{necessary}).
+Thus an effective sufficient bound in either measure would give
+one in the other. Neither direction supplies the missing function.
+
+\newsection{Proof of the local width reduction}
+
+\begin{proof}[Proof of Theorem~\ref{localbound}]
+Among the answers satisfying the local limit $k$, minimize the
+packed head count. This is a restricted minimum. We cannot apply
+a theorem about an unrestricted minimum without further work.
+
+\block{Preserving the local condition.}
+Both the change-of-atom cut of Section 11 and the occurrence cuts
+of Section~\ref{prices} discard whole subterms. Their spares use no
+free variables. No surviving function prefix changes its head,
+so the roles and marks at surviving nodes are unchanged. Every
+remaining free set can only shrink. A spare of arrow type
+introduces only unused binders. This is \src{Pruning}{preserve},
+with \src{Pruning}{atoms} and \src{Pruning}{labels}.
+
+The minimality arguments therefore apply inside this class.
+If a component exceeded the change bound $F$, the atom cut
+would shorten the packing. If the sum of rigid prices exceeded
+$W_{w_k}(T)$, a missing index would delete a whole nonleaf.
+The restricted minimum thus has both bounds
+(\src{Restricted}{component}, \src{Restricted}{paid}).
+
+\block{Adding back older variables.}
+Follow a path to any subterm. The initial block can supply at most
+$C$ free functions. Within one stretch at most $k$ new functions
+are free at any point. At a restart, any variable from the outer context used below
+is free at the boundary. The set of these earlier references can
+only shrink as we descend. Variables locally bound in the new leading block
+cost at most $b(U)$ more. The new stretch can then add at most
+$k$ more. See \src{Carried}{old_lam} and \src{Carried}{old_reset}.
+
+Charge $k+b(U)$ at a rigid descent. The sum on any path is at
+most the rigid price across the solution. The proof for an
+application prefix reserves the shares of the arguments still
+to come (\src{Charged}{credit}, \src{Charged}{right}). At an
+ordinary restart the atom changes. Every ordinary binder has a
+type among the subtypes of the unknowns. This holds at the root
+and passes to the domains of ordinary calls. Rigid argument
+blocks add only rigid binders. Hence $b(U)\le C$ here, and at most
+$F$ such steps cost $k+C$ each.
+
+Adding the initial $k+C$ gives the stated bound.
+\src{Windows}{lift} checks the induction for long terms and
+their neutral prefixes, including starts inside lambdas.
+\end{proof}
+
+\newsection{A lower bound inside one stretch}
+
+The family of Section 14 has minimum full width $n+1$.
+Even after all the restarts of Section~\ref{local}, it still needs
+$n$ free functions in one stretch. This example distinguishes
+the number of rigid occurrences in an answer from the amount
+of information its ordinary calls must retain.
+
+\begin{prop}
+For the same fixed left side, unknown type and six constants as in
+Section 14, the minimum local width is $n$ for each $n\ge0$.
+There is a witness with zero rigid price for every price function
+that vanishes on the ground spares.
+\end{prop}
+\begin{proof}
+Use the same term $\lambda x.W_{n,0}$. For example, at $n=2$ it is
+\[
+ \lambda x.x\,(\lambda y_1.x\,(\lambda y_2.
+                 y_2\,(y_1\,(x\,(\lambda z.d))))).
+\]
+The initial block excludes $x$. All heads except the leaf $d$
+are ordinary variables. All types end in the same atom. Hence
+the first descent from $x$ sets the mark at level one and
+no later descent restarts. There are at most $n$ further
+function binders in use. The final $z$ is unused. Choosing the
+spare as $d$ makes every rigid contribution zero.
+
+For the lower bound take any long solution. As in Section 14
+the two tests force the next $x$ at each of the first $n$ stages.
+These calls introduce $n$ more functions. Each call is ordinary
+and preserves the atom. At the remaining subterm all $n+1$
+variables are free, since changing any of their assignments changes
+the required word. At most $x$ can be older than the mark.
+Thus at least $n$ count locally. The zero case is immediate.
+See \src{LocalDemand}{needs_recent}, \src{LocalDemand}{local_exact}
+and \src{Endpoints}{separation}.
+\end{proof}
+
+\block{What would suffice.}
+Given a computable candidate $k(P)$, run the full width decision
+with $B(P,k(P))$. A positive result always gives a solution. A
+negative result rules out a witness of local width at most $k(P)$.
+It settles the input if a solution would imply such a witness
+(\src{Windows}{decision}). The family above rules out a sufficient limit from the left term and
+vocabulary alone. How to compute one using both sides in general
+remains unresolved here.
+
+\block{A positive result can exceed the proposed local limit.}
+Take $n=1$ and try $k=0$. Here $F=C=1$ and $W_{w_0}(T)=0$,
+since every argument of a target head is ground. Thus $B(P,0)=2$.
+The full width test succeeds at two by Section 14, yet the least
+local width is one. At $n=2$ and $k=2$, the target has 46 argument
+positions, so the bound is $6+92=98$ against a full minimum of
+three. These are consequences of the checked bounds. The examples
+compute the estimates without running the large search.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -2169,7 +2480,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (836 across 126 modules), runs examples and invokes
+theorems individually (942 across 141 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -2178,10 +2489,10 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-An effective bound on the width of one long solution per solvable
-input would suffice. The argument for arbitrary order still needs
-a bound for general targets with constructors. Stirling's unfolding and the
-extraction of compatible plays remain unverified here.
+We still need an effective local width bound as in
+Section~\ref{local} or a different stopping argument. Stirling's
+unfolding and the extraction of compatible plays remain
+unverified here.
 
 \begingroup
 \small
