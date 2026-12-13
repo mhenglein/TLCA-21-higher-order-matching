@@ -2,6 +2,7 @@ import Whole
 import Two
 import Cycle
 import Tight
+import Family
 open Matching Matching.Examples
 def one : Problem := ⟨[A],A,.var .vz,.con 3⟩
 def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
@@ -39,3 +40,10 @@ def traceExample (n : Nat) : Nat × Nat × Bool :=
   (branchDepth (nf p.rhs),changes p.result.result (code t),
     check (.app t (Interpolation.close p.lhs)) p.rhs)
 #eval [0,1,2,3].map traceExample
+
+def widthExample (n : Nat) : Nat × Bool × Bool × Bool :=
+  let p := Recall.instanceAt n
+  let t := Recall.solution n
+  (branchDepth (nf p.rhs),Live.narrow n t,Live.narrow (n+1) t,
+    check (sub (push t empty) Counting.left) (Recall.target n))
+#eval [0,1,2,3].map widthExample

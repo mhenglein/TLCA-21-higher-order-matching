@@ -24,3 +24,4 @@ false
 3
 [0, 1]
 [(1, 2, true), (2, 3, true), (3, 4, true), (4, 5, true)]
+[(2, false, true, true), (4, false, true, true), (6, false, true, true), (8, false, true, true)]

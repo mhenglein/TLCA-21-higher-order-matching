@@ -1524,5 +1524,116 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Recall.read_bits": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.length": [],
+  "Matching.Recall.earlier": [
+    "propext"
+  ],
+  "Matching.Recall.ignore": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.all_free": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.main": [
+    "propext"
+  ],
+  "Matching.Recall.aux_key": [
+    "propext"
+  ],
+  "Matching.Recall.must_call": [
+    "propext"
+  ],
+  "Matching.Recall.advance": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.needed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.print": [
+    "propext"
+  ],
+  "Matching.Recall.target_code": [
+    "propext"
+  ],
+  "Matching.Recall.needs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.replay_long": [
+    "propext"
+  ],
+  "Matching.Recall.collect_long": [
+    "propext"
+  ],
+  "Matching.Recall.add_letter": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.build": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.success": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.bound_ctx": [],
+  "Matching.Recall.fits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.replay_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.collect_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.exact_live": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.unbounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.part_alphabet": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.out_depth": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.size": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Recall.family": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

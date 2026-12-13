@@ -19,7 +19,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Dependence Observe Coordinates Positions Thin Width Refold Expense Fourth Obstruction "
            "Positive Probes InterpolationBound Uniform Spines Forced Counting Levels "
            "PathCost Reuse Sharp Live Moves Trim Compact LiveDecision Whole Two "
-           "AtomPath SortCut Mixed Cycle Minimal Boundary Alternating Tight").split()
+           "AtomPath SortCut Mixed Cycle Minimal Boundary Alternating Tight "
+           "Depend ForcedWidth Recall Family").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
