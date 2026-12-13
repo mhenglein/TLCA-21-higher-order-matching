@@ -35,3 +35,32 @@ The [fourth-order argument](fourth.md) controls the number of independent ground
 At all identities it returns c. Change any one function to the constant returning the spare of serial 0. The result now differs. Both assignments are supplied by actual terms. Any list of positions determining the result over all admissible assignments must include every position. [Obstruction.necessary](../formal/Obstruction.lean) checks this for every n. An actual matching problem may constrain the assignments that can occur together.
 
 [Section 14 of the paper](../paper/paper.pdf#page=14) gives an [actual matching family](width.md#the-target-can-force-unbounded-width) in which independent choices are forced at one subterm. Its target grows with the number of choices. This is distinct from the semantic example above with one fixed target.
+
+## A computable test using semantic arguments
+
+[Paper, §§15–17](../paper/paper.pdf#page=15) · [Core theorem](../formal/DemandDecision.lean) · [Combined test](../formal/AllTests.lean) · [Counterexample](../formal/Reentry.lean)
+
+The tests above use actual argument terms. Here the arguments are finite tables. This gives an executable sufficient condition. It can fail because the finite model contains tables with no defining term.
+
+For any type A, a raw path supplies arguments and a slot through to a ground result. A test is a path whose arguments are **valid**. At ground types every value is valid. At a function type a value f is valid if two conditions hold.
+
+1. Every f(x) is valid.
+2. Suppose f(x) succeeds at a raw path p with output c. Some list of successful tests on x forces that same output at p when we replace x by any y passing those tests. The sum of the head counts of the test results is at most the head count of c.
+
+These definitions only use the smaller domain and codomain types. Each success costs at least one. The list search in [Ask](../formal/Ask.lean) is finite. [Access](../formal/Access.lean) recurses on type. [AccessView](../formal/AccessView.lean) proves that reflected constants and variables are valid and that any successful quotation can be forced by one test. A candidate itself need not be valid.
+
+For a matching input P, take every assignment of semantic values giving a successful target readback. For each such assignment choose a list of successful tests for each unknown. They must together force the target readback for every replacement assignment. [Demand.guard](../formal/Plans.lean) checks for such lists with budget K **per unknown**. Using all successful tests gives [Demand.sufficientTests](../formal/AllTests.lean). It succeeds exactly when some K works. All arguments and replacement assignments here range over the full finite tables, even when a table has no term.
+
+### Why the width stays bounded
+
+A request fixes one environment of valid values and one path. Require tests on long components and raw paths on their neutral application prefixes. Preserve all successful requests at a node. A lambda extends the environment, keeping the total cost. For f u, validity of the neutral f lets us ask for lists on u of no greater total cost. [Rebuild](../formal/Rebuild.lean) first constructs u′ meeting these lists. Next it asks f for the original outputs on u′ with the original suffixes. Those requests succeed by the first step. The argument and function lists each cost at most K. We never require their sum to fit K.
+
+After assembling a node, merge variables of the same type having the same vector of values across its requests. This renaming preserves evaluation at these environments. It cannot increase the width of any child. The [profile count](../formal/Profiles.lean) enumerates all vectors of length at most K for each arrow type in the finite subtype list. Thus a successful semantic test condition supplies a sufficient width for one actual solution whenever any solution exists. [Demand.sufficient](../formal/DemandDecision.lean) makes this implication explicit. We use [the exact width decision](width.md) on the original syntactic input.
+
+### Examples and use
+
+* [Demand.shared](../formal/DemandExamples.lean) accepts the fixed left term from both width examples for every closed ground target. Requiring many different values across environments is compatible with an effective bound.
+* [Dispatch.higher](../formal/Dispatch.lean) uses the two arguments λk.k F₁ and λk.k F₂, where the function constants can have arbitrarily high order. Every type in the family fails the earlier atom check. [Demand.both](../formal/DemandExamples.lean) proves positive and negative verdicts at every unknown order from five up.
+* One hidden call is enough to defeat both checks. Put I = λx.x and h = λk.k (λx.k I). Then U h = d is solved by λ_.d. At the one-slot target model take k(q) = q(d). The output h(k) is d and has only one head. Given any successful test at q, replace k by a table that returns d only at q. If q is I the second call leads to a constant d function, distinct from I. Otherwise the outer call receives the constant failure function, distinct from q since q(d) succeeds. Thus the replacement fails. No allowed list at this step can force success. A table for U that recognizes only h now has no successful test. [Reentry.rejected](../formal/Reentry.lean) proves that even enlarging the budget at the root cannot help. This failure concerns the full-table test, not solvability.
+
+Use `Demand.check? P` for the combined decision. The return values `some true` and `some false` are conclusive. A return value of `none` means both checks failed. For a chosen budget use `Demand.decide? P K`. [Smoke.lean](../scripts/Smoke.lean) evaluates the latter on small positive and negative inputs, and checks the validity of the three forms of call. The large examples use proofs for all n. Enumerating their full tables is impractical.

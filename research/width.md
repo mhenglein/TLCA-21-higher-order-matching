@@ -67,3 +67,5 @@ The innermost application of y₂ contains x, y₁ and y₂ free. The width requ
 * [Family](../formal/Family.lean) checks equality of the input alphabets **as sets**. Their lists of occurrences can differ in order and multiplicity. The target is a first-order tree of branch depth 2(n + 1). The solution has minimum width n + 1. [Executable checks](../scripts/Smoke.lean) cover n = 0 through 3. The proof covers all n.
 
 Consequently a width bound computed from the left term, unknown types, result type and set of input constants alone cannot suffice. The target trees grow exponentially in n. Their depth grows linearly. This result puts no upper bound on the width needed for other inputs. A bound using the actual target is still possible.
+
+[The finite semantic test](observations.md#a-computable-test-using-semantic-arguments) now supplies such a bound for this left term and every closed ground target. [Demand.family_width](../formal/Dispatch.lean) checks that its computed limit is at least n + 1 on this family. No tight upper estimate for the computed limit is claimed.

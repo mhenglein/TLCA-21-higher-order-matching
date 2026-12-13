@@ -4,13 +4,15 @@
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. This project checks parts of the argument in Lean. It makes no priority claim.
 
-**Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some higher-order inputs](formal/Mixed.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
+**Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/AllTests.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**What changed.** Lean proves a [sharp bound on changes of base type](formal/Tight.lean). A canonical answer packs one closed term per unknown. For a first-order target of depth d, each smallest such answer has at most d + 1 changes per path. Two atoms suffice to force all d + 1. Even a leaf target can require an unused argument of a different type. [Worked examples](research/atoms.md#sharpness-on-canonical-answers).
+**What changed.** A [finite test](research/observations.md#a-computable-test-using-semantic-arguments) now gives a stopping bound for some inputs the type test misses. [Lean checks](formal/DemandExamples.lean) both positive and negative examples over one atom at every order from five up. The test also covers every target for the left term that [forces growing width](formal/Family.lean). Width counts the distinct free function variables in each subterm of a long answer.
 
-The [type test](formal/Mixed.lean) accepts [an order-five input](formal/Cycle.lean) that goes from A to B and back. At any order we can [decide existence with a given width](formal/Whole.lean). Width counts the distinct free function variables in each subterm of a long solution. [One fixed left side](formal/Family.lean) forces any positive minimum width as the target varies.
+**Other checked results.** Lean proves a [sharp bound on changes of base type](formal/Tight.lean). A canonical answer packs one closed term per unknown. For a first-order target of depth d, each smallest such answer has at most d + 1 changes per path. Two atoms suffice to force all d + 1. Even a leaf target can require an unused argument of a different type. [Worked examples](research/atoms.md#sharpness-on-canonical-answers).
 
-**Remaining gap.** At unrestricted order the search finds every positive case eventually. A miss at a given width leaves the general question open. A computable sufficient width for one solution on every solvable input would finish this route. [A solvable one-atom example](formal/Cycle.lean) still fails the type test.
+The [type test](formal/Mixed.lean) accepts [an order-five input](formal/Cycle.lean) that goes from A to B and back. At any order we can [decide existence at a given width](formal/Whole.lean).
+
+**Remaining gap.** Both tests miss [a solvable example](formal/Reentry.lean) where a function calls its argument again inside an earlier call. Increasing the test budget cannot fix it. The unrestricted search finds every positive case eventually. The proof still needs a stopping bound for negative cases.
 
 ## Reproduce
 
@@ -21,7 +23,7 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 61 modules from scratch, checks the [exact axioms](formal/axioms.json) of 451 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0f43b8c7bde296dbfcbf27b42f9808c6dbde894b) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 74 modules from scratch, checks the [exact axioms](formal/axioms.json) of 515 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/5f1a94d5060913659fb03ae283d3bade31b17fab) use the checked revision. The full search bounds can be impractically large.
 
 The second command rebuilds the PDF from the single editable source and compares bytes. Omit `--verify` to write a new PDF. Use `--offline` with cached TeX resources.
 

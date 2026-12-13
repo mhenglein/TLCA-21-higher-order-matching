@@ -26,6 +26,10 @@
 | C013. Every smallest canonical answer respects the change bound | Lean checked with head count as size | [Minimum proof](../formal/Minimal.lean), [conventions](atoms.md#sharpness-on-canonical-answers) |
 | E006. A terminal change is necessary at every target depth | Lean checked in canonical interpolation | [Leaf](../formal/Boundary.lean), [alternating atoms](../formal/Alternating.lean), [sharpness](../formal/Tight.lean) |
 | E007. With the left side and vocabulary fixed, minimum width can grow without bound | Lean checked at order five | [Witness and lower bound](width.md#the-target-can-force-unbounded-width), [statement](../formal/Family.lean) |
+| C014. Rebuild long components preserving lists of successful semantic tests | Lean checked at all orders for the stated tests | [Argument first](../formal/Requests.lean), [profiles](../formal/Profiles.lean), [reconstruction](../formal/Rebuild.lean) |
+| C015. Compute a sufficient width from a finite condition | Lean checked, with a single check covering all root budgets | [Decision](../formal/DemandDecision.lean), [combined test](../formal/AllTests.lean), [proof](observations.md#a-computable-test-using-semantic-arguments) |
+| C016. One-atom families beyond the earlier type test | Lean checked for every order from five up and all closed ground targets for the stated left sides | [Dispatch](../formal/Dispatch.lean), [positive and negative verdicts](../formal/DemandExamples.lean) |
+| E008. Repeated calls can defeat the combined test | Lean checked, solvable for the stated target and rejected at every budget | [Hidden call](../formal/Reentry.lean), [combined verdict](../formal/DemandExamples.lean) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0f43b8c7bde296dbfcbf27b42f9808c6dbde894b/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5f1a94d5060913659fb03ae283d3bade31b17fab/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -35,7 +35,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \markright{\small\textcolor{ink}{TLCA 21 \quad Higher-order matching with many atoms
 \hfill Working paper\hspace{1em}}}
 \title{\vspace{-11mm}Higher-order matching with many atoms\\[3pt]
-\large A Lean verification through order four and a test for higher orders}
+\large A Lean verification through order four and tests for higher orders}
 \author{TLCA 21 research project}
 \date{Working paper, 13 December 2026}
 \begin{document}
@@ -53,8 +53,10 @@ further inputs, including some with cycles between atoms. At any
 order we decide whether a solution exists with at most a given
 number of distinct free function variables in each subterm of its
 long components. Even with the left side fixed, the required
-number can grow without bound. The unrestricted stopping theorem
-remains unverified here.
+number can grow without bound. A finite test on the left term and
+target supplies a sufficient width for some inputs at every order.
+We give a solvable example outside the test. The unrestricted
+stopping theorem remains unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -891,6 +893,168 @@ See \src{Depend}{all_free}, \src{ForcedWidth}{needs},
 grow exponentially in $n$. This lower bound leaves room for a
 computable limit depending on the target.
 
+\newsection{A finite test for the calls made by a left term}
+
+A solution can pass control to an argument without printing anything.
+For example, $\lambda k.k\,F$ makes one such call. The two calls in
+$\lambda k.C(k\,F)(k\,G)$ are both visible below $C$. We now give a
+single sufficient condition covering both cases. It examines actual
+values in the finite model of Section 2. No order bound is imposed.
+
+\block{Paths and tests.}
+Write $V_A$ for the model carrier at $A$. A \emph{path} takes a value
+to a ground slot. At an atom it is a slot $d<L$. At $A\to B$ it is
+a pair $(x,p)$ with $x\in V_A$ and $p$ a path at $B$. Write
+$[f]_{(x,p)}=[f(x)]_p$. Each observation yields either a code $c$
+or failure. A success costs $\hdc(c)$, at least one. List costs add,
+including multiplicities. Section 6 used syntactic arguments. Here
+all tables, including ones with no defining term, are available.
+
+Define \emph{valid values} and \emph{tests} together by induction on
+the type. Every ground value is valid. A test is a path all of whose
+arguments are valid. A function $f\in V_{A\to B}$ is valid when
+$f(x)$ is valid for every $x\in V_A$ and the following holds.
+Whenever $[f(x)]_p=c$ succeeds, there is a list $S$ of tests at
+$A$ successful on $x$, of total cost at most $\hdc(c)$, such that
+\[
+  \forall y\in V_A,\qquad
+  \bigl(\forall s\in S,\ [y]_s=[x]_s\bigr)
+      \ \Longrightarrow\ [f(y)]_p=c .
+\]
+The suffix $p$ is arbitrary. The bound on cost also bounds the
+length to enumerate. See \src{Ask}{attempt_iff} and \src{Access}{arrow}.
+
+\begin{lemma}\label{valid}
+A successful quotation can be forced by one test of no greater
+cost. Every reflected neutral is valid.
+\end{lemma}
+\begin{proof}
+Induct on type. At a ground slot success gives the required test.
+For a function, quotation supplies a reflected variable, valid by
+induction, and adds a lambda, of cost zero. For reflection, success
+of a neutral on any path requires its neutral code at one slot.
+Keeping that code suffices with the other arguments fixed. Indeed
+each application combines two successful codes at the same slot
+and adds their head counts. Clipping can only remove successes.
+Thus at the first argument of a reflected function we need just
+one successful quotation of that argument, of cost at most the total.
+Apply the first assertion at its smaller type. The result after
+application is again a reflection, valid by induction.
+\end{proof}
+See \src{AccessView}{trace} and \src{AccessView}{views}. Validity restricts the values supplied to a candidate. The candidate
+itself need not be valid. Section 17 gives a definable function
+that fails the test.
+
+\newsection{From observations to a width bound}
+
+Write $H=\hdc(\nf(u))$. A full assignment of tables to the unknowns
+\emph{succeeds} if quoting the evaluated left side at slot zero
+gives $\nf(u)$. Fix $K\in\N$. Require that for every successful
+assignment, each unknown can be given a list of successful tests
+of cost at most $K$, so that every assignment preserving all those
+answers still succeeds. The lists may depend on the first assignment.
+This is a finite condition, \src{Plans}{guard_iff}.
+
+\begin{theorem}\label{demand}
+When this condition holds, matching is decidable. Let $T$ be the list
+of subtypes of unknowns and input constants. It suffices to use
+Theorem~\ref{live} at width
+\[
+ W=\sum_{\substack{A\in T\\ A\ \mathrm{an\ arrow}}}
+         \sum_{j=0}^{K} |V_A|^j ,
+\]
+where carrier sizes count the entries of the enumerations, including
+repetitions. A finite check also decides whether \emph{any} $K$ works.
+\end{theorem}
+\begin{proof}
+Take a long solution over the reduced alphabet. Its assignment
+succeeds by Section 2. Rebuild each component on the chosen list.
+
+At any subterm a request records an environment of valid values and
+a path successful there. For a long term require tests. For a neutral
+prefix allow arbitrary paths. Keep the total cost at most $K$.
+Induct on the original syntax. Leaves are unchanged before merging.
+At a lambda, extend each environment with the first test argument
+and use the remaining test on the body. At $f\,v$ the neutral $f$
+evaluates to a valid value, since its head is a variable in such an
+environment or a rigid constant. Use validity separately on each
+request. Concatenating the resulting lists for $v$ costs at most
+$K$. First rebuild $v$ as $v'$. Now ask $f$ about $v'$ in each
+original environment, with the original suffix. The previous step
+guarantees success with unchanged cost. Rebuild $f$ on this list.
+This order avoids assuming that $v$ and $v'$ agree on other inputs.
+
+At each node, after rebuilding its children, group variables of the same type by
+their vectors of values across its own requests. Rename all members
+of a group to one member. Lift this renaming under binders. It
+preserves evaluation exactly at the listed environments. There are
+at most $K$ requests. The subtype property gives at most $W$ groups
+of function variables. Renaming cannot increase any child width.
+This completes the induction. The rebuilt components preserve the
+assigned tests together, hence syntactic equality by exact readback.
+See \src{Profiles}{merge}, \src{Requests}{argument},
+\src{Rebuild}{rebuild} and \src{DemandDecision}{decision}.
+
+Finally take the full list of successful tests for each value. This forces
+everything that any shorter list can force. The number of paths
+times the largest pool head count bounds its cost. Take the maximum
+over unknowns, or zero for the empty context (\src{AllTests}{maximal}).
+The combined algorithm first tries Section 13, then this finite test.
+Either success gives a decision (\src{AllTests}{solve_iff}).
+\end{proof}
+
+\newsection{What the finite test covers and misses}
+
+\block{Two operations.}
+If $F$ is valid, $\lambda k.k\,F$ with a ground result is valid.
+Use the one test at $F$ and the requested slot. If $f,g$ are valid
+with ground results, then so is $\lambda x.C(f\,x)(g\,x)$ for a
+rigid binary constructor $C$. Concatenate the two lists, whose costs
+add to at most the cost of the whole tree. For a single unknown $U$,
+validity of $\lambda U.v$ gives the condition of Theorem~\ref{demand}
+with $K=H$. Use Lemma~\ref{valid} on the output and then validity at
+the input. See \src{Fan}{call}, \src{Fan}{fork} and
+\src{Fan}{single_guard}.
+
+Thus $P(U\,x_1)(U\,x_2)$ from Sections 8 and 14 passes for
+\emph{every} closed ground target. Each $x_i$ combines two calls,
+and the left side combines calls at $x_1,x_2$. This includes the
+family requiring unbounded width. Its computed bound changes with
+the target (\src{Dispatch}{shared_left}, \src{Dispatch}{family_width}).
+
+\block{One atom at every order from five up.}
+Put $T_0=o$, $T_{j+1}=T_j\to o$ and $A=T_{n+1}$. Use rigid
+$F_1,F_2:A$ and set
+\[
+ s_i=\lambda k:A\to o.\,k\,F_i,\qquad
+ U:((A\to o)\to o)\to o,\qquad v=P(U\,s_1)(U\,s_2).
+\]
+The unknown has order $n+5$. Section 13's type check fails.
+The preceding operations give a decision for every ground target.
+For $B:T_n$ the target $P(F_1 B)(F_2 B)$ has the solution
+$\lambda x.x\,(\lambda y.y\,B)$. For distinct ground constants
+$d,e$, $P\,d\,e$ is impossible. Replacing both $F_i$ everywhere
+by the same constant function leaves identical siblings on the
+left and distinct ones on the right. See \src{Dispatch}{higher}
+and \src{DemandExamples}{both}.
+
+\block{A second call inside the first.}
+Let $I=\lambda x.x$, $h=\lambda k.k\,(\lambda x.k\,I)$ with
+$k:(o\to o)\to o$. The equation $U\,h=d$ has the constant solution.
+The target model has one slot with values $d$ and failure $\bot$.
+At $k(q)=q(d)$ the result $h(k)=d$ costs one. At most one test
+of $k$ is allowed. For a successful test at $q$, $q(d)=d$.
+Replace $k$ by a table returning $d$ only at $q$. If $q=I$,
+the outer call is at the constant $d$ function. Otherwise it
+is at the constant $\bot$ function. Neither is $q$, so $h$ fails.
+The empty list also fails to suffice. Thus $h$ is invalid.
+An assignment to $U$ returning $d$ only at $h$ succeeds but has
+no successful test. Changing it to constant failure breaks success.
+No root budget works. The combined procedure \src{AllTests}{check?}
+returns no verdict here (\src{Reentry}{rejected},
+\src{DemandExamples}{omitted}). This is a limit of the test on
+full semantic tables. The constant solution ignores the argument.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -920,7 +1084,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (451 across 61 modules), runs examples and invokes
+theorems individually (515 across 74 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -930,9 +1094,9 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 An effective bound on the width of one long solution per solvable
-input would suffice. The result on positive tests gives another
-sufficient condition. Neither supplies the unrestricted bound. The statements about Stirling's intended use of the counts
-remain a reading of the argument, separate from the formal examples.
+input would suffice. Sections 15--17 obtain one under a finite condition.
+We still need to control repeated calls when their outputs are hidden.
+The interpretation of Stirling's counts remains separate from the formal examples.
 
 \begingroup
 \small
