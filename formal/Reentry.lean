@@ -40,15 +40,19 @@ theorem fails (q : F.Value D) (z : q ≠ fun _ => nilVal) :
   · rw [other h,other (Ne.symm z)]
     rfl
 
-theorem invalid : ¬ Valid F H root := by
+theorem invalid_if (v : F.Value H)
+    (yesFirst : see F A (v first) slot = some (.con 0))
+    (emptyMiss : see F A (v (fun _ => nilVal)) slot = none)
+    (fails : ∀ q : F.Value D, q ≠ (fun _ => nilVal) → q yes = yes → see F A (v (just q)) slot = none) :
+    ¬ Valid F H v := by
   intro h
   obtain ⟨l,_,hit,d,p⟩ :=
-    ((arrow (a := R) (b := A)).mp h first).2 slot (.con 0) rfl
+    ((arrow (a := R) (b := A)).mp h first).2 slot (.con 0) yesFirst
   have len : l.length ≤ 1 := Nat.le_trans (length_le hit) d
   cases l with
   | nil =>
     have bad := p (fun _ => nilVal) (by intro _ i; cases i)
-    change (none : Option Code) = some (.con 0) at bad
+    rw [emptyMiss] at bad
     cases bad
   | cons s ss =>
     have e : ss = [] := List.eq_nil_of_length_eq_zero (Nat.eq_zero_of_le_zero
@@ -78,34 +82,41 @@ theorem invalid : ¬ Valid F H root := by
       rw [List.mem_singleton.mp m]
       change F.read (just q q) 0 = F.read (q yes) 0
       rw [same,hq])
-    rw [fails q nz] at bad
+    rw [fails q nz hq] at bad
     cases bad
 
-def accepts : F.Value Y := fun x => if (F.table H).eq x root then yes else nilVal
+theorem invalid : ¬ Valid F H root := invalid_if root rfl rfl (fun q e _ => fails q e)
+
+def accepts (v : F.Value H) : F.Value Y :=
+  fun x => if (F.table H).eq x v then yes else nilVal
 
 def set (x : F.Value Y) : Env problem := extend (Γ := []) (a := Y)
   (D := F.Base) x (fun i => nomatch i)
 
-theorem rejected (k : Nat) : guard problem k = false := by
+def ask (v : Tm [Y] H) := single (.app (.var .vz) v) target
+
+theorem rejected_if (v : Tm [Y] H) (r : F.Value H)
+    (fixed : eval F.interp (set (accepts r)) v = r) (badRoot : ¬ Valid F H r) (k : Nat) :
+    guard (ask v) k = false := by
   apply Bool.eq_false_iff.mpr
   intro h
-  have good : Success problem (set accepts) := by
-    change see F A (accepts root) slot = some (Code.con 0)
-    rw [accepts,if_pos (((F.table H).correct _ _).mpr rfl)]
+  have good : Success (ask v) (set (accepts r)) := by
+    change see F A (accepts r (eval F.interp (set (accepts r)) v)) slot = some (Code.con 0)
+    rw [fixed,accepts,if_pos (((F.table H).correct _ _).mpr rfl)]
     rfl
-  obtain ⟨s,m,p⟩ := guard_iff.mp h (set accepts) good
+  obtain ⟨s,m,p⟩ := guard_iff.mp h (set (accepts r)) good
   have noneLeft : s .vz = [] := by
     apply List.eq_nil_iff_forall_not_mem.mpr
-    intro j r
+    intro j mbr
     obtain ⟨t,u,_⟩ := m .vz
-    obtain ⟨c,v⟩ := u j r
+    obtain ⟨c,v⟩ := u j mbr
     change Path F Y at j
     obtain ⟨x,i⟩ := j
-    have valid : Valid F H x := ((pair (a := H) (b := A) (F := F) x i).mp (t _ r)).1
-    change see F A (accepts x) i = some c at v
+    have valid : Valid F H x := ((pair (a := H) (b := A) (F := F) x i).mp (t _ mbr)).1
+    change see F A (accepts r x) i = some c at v
     rw [accepts] at v
     split at v
-    · next e => exact invalid ((((F.table H).correct _ _).mp e) ▸ valid)
+    · next e => exact badRoot ((((F.table H).correct _ _).mp e) ▸ valid)
     · have z : see F A nilVal i = none := by
         change F.read nilVal i.val = none
         unfold Frame.read
@@ -121,6 +132,9 @@ theorem rejected (k : Nat) : guard problem k = false := by
     | vs i => cases i)
   change (none : Option Code) = some (.con 0) at bad
   cases bad
+
+theorem rejected (k : Nat) : guard problem k = false :=
+  rejected_if again root rfl invalid k
 
 theorem outside : Solvable problem ∧ AtomPath.sorted problem = false ∧
     ∀ k, decide? problem k = none := by

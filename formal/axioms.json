@@ -1849,7 +1849,17 @@
     "Quot.sound",
     "propext"
   ],
+  "Matching.Demand.Reentry.invalid_if": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "Matching.Demand.Reentry.invalid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Demand.Reentry.rejected_if": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -1921,6 +1931,208 @@
     "propext"
   ],
   "Matching.Demand.omitted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.advance": [
+    "propext"
+  ],
+  "Matching.Focus.unchanged": [
+    "propext"
+  ],
+  "Matching.Focus.observed": [
+    "propext"
+  ],
+  "Matching.Focus.recover": [
+    "propext"
+  ],
+  "Matching.Focus.bit": [
+    "propext"
+  ],
+  "Matching.Focus.view": [
+    "propext"
+  ],
+  "Matching.Focus.add": [
+    "propext"
+  ],
+  "Matching.Focus.term": [
+    "propext"
+  ],
+  "Matching.Focus.ground": [
+    "propext"
+  ],
+  "Matching.Focus.closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.applied": [
+    "propext"
+  ],
+  "Matching.Focus.absorb": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.loop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.rewrite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.transfer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.preserves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.equivalent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.repeated": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.solutions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.pass_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.run_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.includes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.checked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.calculated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.valid_id": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.safe": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.newly_solved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Repeat.caution": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Demand.Reentry.unequal": [
+    "propext"
+  ],
+  "Matching.Demand.Reentry.misses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Demand.Reentry.bad": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Demand.Reentry.noBudget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Demand.Reentry.remains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.leaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.simplified": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.payload": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.flat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.outer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.skip": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.stable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.ready": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.keep_tag": [
+    "propext"
+  ],
+  "Matching.Focus.Branches.classify": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.answer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Focus.Branches.orders": [
     "Classical.choice",
     "Quot.sound",
     "propext"

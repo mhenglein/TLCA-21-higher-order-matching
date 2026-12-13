@@ -29,3 +29,8 @@ false
 [some true, some false]
 [true, true]
 [true, true, false]
+[some true, some false]
+[false, true, false]
+[true, false]
+[true, false]
+[(true, true, true, false), (true, true, true, false), (true, true, true, false), (true, true, true, false)]

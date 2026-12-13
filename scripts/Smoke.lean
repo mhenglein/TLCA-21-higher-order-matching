@@ -4,6 +4,8 @@ import Cycle
 import Tight
 import Family
 import DemandExamples
+import DependentCall
+import Classify
 open Matching Matching.Examples
 def one : Problem := ⟨[A],A,.var .vz,.con 3⟩
 def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
@@ -56,3 +58,18 @@ def widthExample (n : Nat) : Nat × Bool × Bool × Bool :=
 def testH (x : Tm [] Counting.H) :=
   (Demand.access Demand.Reentry.F Counting.H).1 (Demand.Reentry.F.denote x)
 #eval [Demand.Dispatch.send Counting.D 1,Counting.tester 1,Demand.Reentry.again].map testH
+
+#eval [one,other].map Focus.check?
+#eval [Demand.Reentry.again,Focus.Repeat.simple,Demand.Reentry.back].map testH
+#eval [Demand.Reentry.problem,Focus.Repeat.before].map
+  (fun p => Focus.safeAt 0 (Focus.mark 0 p.result) (nf p.rhs))
+#eval [Focus.Repeat.before.lhs,Focus.Repeat.after.lhs].map (fun t => check t Focus.Repeat.twice)
+
+open Matching.Focus.Branches in
+def twoExamples (n : Nat) :=
+  let b := Demand.Dispatch.level n
+  let u := readBoth b
+  let out := (Focus.simplify 0 (left b)).out
+  (check out (plain b), check (sub (push u empty) (left b)) (target 1 2),
+    check (sub (push u empty) out) (target 1 2), check (sub (push u empty) out) (target 2 1))
+#eval [0,1,2,3].map twoExamples

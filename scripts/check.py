@@ -22,7 +22,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "AtomPath SortCut Mixed Cycle Minimal Boundary Alternating Tight "
            "Depend ForcedWidth Recall Family "
            "Ask Access AccessView Profiles Requests Rebuild Plans DemandDecision Fan "
-           "Dispatch Reentry AllTests DemandExamples").split()
+           "Dispatch Reentry AllTests DemandExamples "
+           "Focus Watch Absorb Contract Simplify RepeatExamples DependentCall TwoCalls Branches Classify").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
