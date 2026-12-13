@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bfd09bb6853db63c82d31fce7fea67046539cd0/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ff882158ccffdbbcf06dcec4e56e857d46d971a8/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -55,10 +55,11 @@ number of distinct free function variables in each subterm of its
 long components. Even with the left side fixed, the required
 number can grow without bound. A finite test on the left term and
 target supplies a sufficient width for some inputs at every order.
-A condition on the target lets us remove some repeated calls
-while preserving all solutions. A solvable input still escapes
-the combined checks. The unrestricted stopping theorem remains
-unverified here.
+We can remove some repeated calls and fix certain unknowns
+from the target alone. This decides every equation with a
+single ground constant as target. Two equations with opposite
+answers still escape the tests. The unrestricted stopping theorem
+remains unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -1243,7 +1244,7 @@ Then $h\,k=C(C\,d)$ while $k\,I=C\,d$. The target $C(C\,d)$
 repeats $o$. The unguarded change would lose even this closed
 match (\src{RepeatExamples}{caution}).
 
-\block{A remaining failure.}
+\block{A failure of the repeated-call test.}
 The earlier $U\,h=d$ now passes since $I$ is valid
 (\src{RepeatExamples}{newly_solved}). Replace $h$ by
 $g=\lambda k.k\,(\lambda x.k\,(\lambda y.x))$. The new pass leaves
@@ -1253,6 +1254,182 @@ $q$. The outer argument maps $x$ to $d$ just when $K(x)=q$.
 To equal $q$ at $d$ requires $q=K(d)$, but then it differs at
 $\bot$. Again no budget works, although the constant solution
 still works (\src{DependentCall}{remains}).
+
+\newsection{When an unknown can ignore its arguments}
+
+We now change the substitution itself. The aim is to keep at least
+one solution whenever any exists. This distinction will matter even
+for an equation of order two.
+
+\block{Observed results.}
+Fix an atom $i$. Follow the marked traversal of Section 18 on the
+long normal target. At the first zero mark on a branch, record the
+pair $(d,c)$ of current binder depth and entire subtree, and stop
+that branch (\src{Select}{positions}). Check that no recorded $c$ has a strict argument
+ending in $i$. This is the safety test. More explicitly, the number
+of visits is the indicator that the root type ends in $i$, plus
+the maximum count below the root. Below a lambda use the body's
+count below. Below an application $f\,u$ with domain $S$ take
+\[
+ \max\bigl(\operatorname{below}(f),
+           \operatorname{below}(u)+[\,\en(S)=i\,]\bigr).
+\]
+Below a variable or constant the count is zero. A simultaneous
+induction on long forms and neutral prefixes proves that safety is
+equivalent to at most one visit per branch on normal codes
+(\src{Visits}{safety}).
+
+Write $x[d]$ for the readback of a closed term $x:i$ at depth $d$.
+Call $x$ \emph{usable} if $x[0]$ has no strict argument ending in
+$i$, the target passes the safety test, and $x[d]=c$ for every
+recorded pair. The definition also applies to an empty list.
+
+\begin{theorem}\label{remove}
+Existence of a usable $x$ is decidable. If one exists, fixing all
+unknowns ending in $i$ to functions returning $x$ preserves
+solvability. The order and number of these unknowns are unrestricted.
+\end{theorem}
+
+\begin{proof}[Proof of the selection assertion]
+For an empty list choose the spare at $i$. Otherwise take the first
+pair $(d,c)$. Try to decode $c$ at type $i$ in a context of $d$
+copies of a fixed dummy atom. Each application supplies its domain.
+A lambda uses the actual argument type from the expected arrow.
+Resolve a variable level against the current context, checking its
+type. Close the decoded term by substituting spares for the dummy
+variables. On a decoding failure propose the spare instead.
+Check the resulting proposal for usability against \emph{all} pairs.
+
+To see completeness, suppose some closed $x$ works. Weaken it into
+that dummy context. Its normal code there is $x[d]=c$. The
+normalization proof gives a typed long term with exactly that code.
+Decoding inverts coding by induction on the term. Closing with
+spares therefore gives a term convertible to $x$, which has the
+same readback at every depth. See \src{Decode}{proposal} and
+\src{Select}{selection}.
+\end{proof}
+
+\newsection{Removing several unknowns}
+
+\begin{proof}[Proof of the replacement assertion of Theorem~\ref{remove}]
+Suppose a solution exists. Replace one unknown of type
+$S_1\to\cdots\to S_k\to i$ by $\lambda z_1\ldots z_k.x$, using
+the closed term $x$ also when $k=0$. Fix one recorded pair $(d,c)$
+and use the relation of Section 18 with slot $d$ and tag $c$.
+For any related inputs the new function hits, since $x[d]=c$.
+Every old value is therefore related to the new one, by induction
+on the type. All other components are unchanged closed terms and
+so are related to themselves. Evaluation and quotation give the
+comparison for this pair. We also have the comparison at slot zero
+with tag $x[0]$, even when the list is empty.
+
+Use this last comparison to recover the shape outside the recorded
+subtrees. At a recorded position use its own comparison. It preserves
+the hit on the old side, which reads as the target. Structural
+induction now gives the target on the new side as well. See
+\src{Assign}{highest}, \src{Outputs}{read_family} and
+\src{Assign}{fix_first}. No single comparison needs to handle all
+possible tags.
+
+Repeat for any number of selected unknowns, including those ending
+in other atoms. Each step uses the same target. Form the smaller
+equation by substituting the chosen terms and reindexing the
+remaining unknowns in stack order. Conversely, any solution of
+this equation gives one for the original by composition of
+substitutions. See \src{Remove}{remove_iff} and
+\src{Residual}{residual_iff}.
+\end{proof}
+
+For example $V\,d=d$ admits both the identity and the constant
+function returning $d$. Removal chooses the latter. The identity
+is lost (\src{DepthCases}{loses}).
+
+\begin{theorem}\label{leaf}
+For a target consisting of one ground constant, matching is
+decidable at all orders with any number of atoms. More generally,
+the equation is decidable whenever the remaining unknowns pass the
+type test of Section 13.
+\end{theorem}
+\begin{proof}
+For target $d:i$, take $d$ itself at $i$. For any other atom
+there are no recorded pairs. In fact let $r$ be the serial number
+of $d$. For each unknown, ignore every argument and return the
+constant of serial $r$ at its own result atom. This works for the
+observed atom. At other atoms the choice of this constant is free.
+Thus one substitution and one conversion check suffice.
+See \src{Literal}{constantTest} and \src{Literal}{constant_iff}.
+For the second assertion apply Section 13 to the smaller equation
+(\src{Residual}{decision}).
+\end{proof}
+
+There is another direct case. Suppose every unknown ends in $i$,
+the target has type $i$ and no strict argument of its normal form
+ends in $i$. Use the entire target as $x$. The only observation
+is the root at depth zero. Even a structured target then leaves
+no unknowns (\src{Leaf}{ground_rule}).
+
+The executable \src{Residual}{answer?} first tries the smaller
+equation, including the earlier tests. If they give no verdict, it
+tries the earlier checks on the original input. All prior verdicts
+are retained (\src{Residual}{keeps}, \src{Residual}{verdict}).
+When none of the checks apply the result is \decl{none}.
+Use the Boolean wrapper \src{Residual}{solveRest} only under the
+hypothesis in Theorem~\ref{leaf}.
+
+\newsection{A closed output and a bound variable}
+
+\block{One term at two depths.}
+Take distinct atoms $A,B$ and rigid symbols
+$J:(B\to B)\to A$ and $P:A\to(B\to A)\to B$. Put
+$c=J\,(\lambda z:B.z)$ and consider
+\[
+                  P\,c\,(\lambda w:B.c).
+\]
+The two $A$ results occur at depths zero and one. The identity
+inside $J$ uses level zero in the first code and level one in the
+second. A single closed $c$ satisfies both. Changing the second
+copy to $J\,(\lambda z:B.w)$ keeps branch safety but prevents
+selection. Padding cannot turn the captured $w$ into a closed
+answer with the required readback. The final test rejects it
+(\src{DepthCases}{depths}).
+
+With $A$ in place of $o$ take $h$ from Section 17 and $g$ from
+Section 20. For the target above, $P(U\,g)(\lambda w.U\,h)$
+succeeds with constant output $c$. A different rigid constant
+as first argument fails. Adding one more argument, an unknown
+$V:B\to B$ matched against the identity, leaves just $V$ to solve.
+The original order-five input failed the type test. The smaller
+one passes (\src{DepthCases}{results}, \src{DepthCases}{smaller}).
+The formerly missed $U\,g=d$ now also succeeds (\src{Leaf}{gained}).
+
+\block{Two equations that still escape.}
+Use only atom $A$ and put $D=A\to A$, $R=D\to A$,
+$g=\lambda k:R.k\,(\lambda x.k\,(\lambda y.x))$ and
+$U:(R\to A)\to D$. Write $I=\lambda z:A.z$. Then
+\[
+               U\,g\eqb I
+         \qquad\text{and}\qquad
+               \lambda z:A.U\,g\,d\eqb I
+\]
+have opposite answers. The first admits $U=\lambda h.I$.
+The second is impossible since the left body ignores $z$.
+Interpret $A$ by two elements and evaluate at both.
+The extended procedure gives no verdict on either input.
+
+Indeed the observed variable in $I$ cannot be supplied by a closed
+ground term. The contraction leaves $g$ unchanged. To see why
+the finite test fails, let $v$ be the reflected variable at level
+zero in the target model, with successful readback at slot one.
+At $k(q)=q(v)$ the result $g(k)=v$ costs one. For any successful
+test at $q$ we have $b=q(v)\ne\bot$, where $\bot$ fails at every
+slot. Replace $k$ by the table returning $b$ only at $q$.
+The outer argument now maps $x$ to $b$ just when $K(x)=q$.
+To equal $q$ at $v$ requires $q=K(v)$. But then the outer argument
+at $\bot$ gives $\bot$ whereas $q(\bot)=v$.
+Thus $g$ is invalid. A table for $U$ returning the constant $v$
+function only at $g$ and constant failure otherwise makes either
+equation succeed with no successful test. Changing it to constant
+failure breaks success (\src{BoundTarget}{excludes}, \src{HiddenNo}{both}).
 
 \newsection{Retractions, verification and remaining work}
 
@@ -1283,7 +1460,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (563 across 84 modules), runs examples and invokes
+theorems individually (620 across 96 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -1293,8 +1470,8 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 An effective bound on the width of one long solution per solvable
-input would suffice. Sections 15--20 do so under finite conditions.
-We still need to control repeated calls when their outputs are hidden.
+input would suffice. Sections 15--23 give conditional decisions.
+We still need to control repeated calls and dependence on bound variables.
 The interpretation of Stirling's counts remains separate from the formal examples.
 
 \begingroup

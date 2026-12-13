@@ -34,6 +34,13 @@
 | C018. Classify the two outputs of a shared unknown | Lean checked at unbounded order for the stated family | [Simplification](../formal/Branches.lean), [exact outputs](../formal/Classify.lean) |
 | E009. Dropping the target condition can destroy a closed match | Lean checked, together with strict improvement over the earlier test | [Examples](../formal/RepeatExamples.lean) |
 | E010. A long input with a call depending on an intervening binder escapes the new procedure | Lean checked, solvable and no verdict | [Dependent call](../formal/DependentCall.lean) |
+| C019. Branch counts agree with the safety test on all normal readbacks | Lean checked | [Count and equivalence](../formal/Visits.lean) |
+| C020. Decide whether a closed term is usable at every recorded position | Lean checked for the stated criterion | [Decoder](../formal/Decode.lean), [selection](../formal/Select.lean) |
+| C021. Remove any unknown whose result permits this fixed answer | Lean checked for preservation of solvability | [One unknown](../formal/Assign.lean), [simultaneous reduction](../formal/Remove.lean), [partial decision](../formal/Residual.lean) |
+| C022. Matching a single ground constant | Lean checked at arbitrary order and with any number of unknowns | [Direct test](../formal/Literal.lean), [general procedure](../formal/Leaf.lean), [proof](observations.md#choosing-a-fixed-output) |
+| E011. Closing under binders, capture and loss of individual solutions | Lean checked | [Cases](../formal/DepthCases.lean) |
+| E012. The same functional target escapes the tests with opposite answers | Lean checked, no verdict on either | [Positive](../formal/BoundTarget.lean), [negative](../formal/HiddenNo.lean) |
+| A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

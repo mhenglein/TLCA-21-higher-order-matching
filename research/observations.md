@@ -75,6 +75,24 @@ For a chosen atom i, count the result of each full long term after its leading l
 
 The proof tests for one target subtree at one slot, chosen afresh for each position returning i. At i compare values by implication of passing this test. Elsewhere compare the tree structure recursively. Functions must take related inputs to related outputs. This applies to rigid heads and to all closing terms. An arbitrary full table need not even be related to itself. The proof cannot justify changing such a table.
 
-The earlier U h = d becomes U (λk.k I) = d and now passes. In contrast, [U (λk.k (λx.k (λy.x))) = d](../formal/DependentCall.lean) is still missed. Though solvable by a constant, its hidden argument depends on x. The input is already long. This rules out universal coverage of this pass followed by this test.
+The earlier U h = d becomes U (λk.k I) = d and now passes. In contrast, [U (λk.k (λx.k (λy.x))) = d](../formal/DependentCall.lean) is missed by this check. Though solvable by a constant, its hidden argument depends on x. The input is already long. This rules out universal coverage of this pass followed by this test.
 
 [Two independent branches](../formal/TwoCalls.lean) give a less trivial application. Use distinct atoms A, B, a rigid P of type A → A → B and hⱼ = λk.k (λz.k (λw.dⱼ)), where z and w have arbitrary common type T and dⱼ has type A. For P (U h₁) (U h₂) = P dᵣ dₛ, [the answer](../formal/Classify.lean) is exactly r = s or (r,s) = (1,2). If r differs from 1, observing the tag dᵣ forces the second output to equal the first. The other direction uses the tag dₛ. Siblings may have the same atom even though this atom never repeats along a branch.
+
+## Choosing a fixed output
+
+[Paper, §§21–23](../paper/paper.pdf#page=21) · [Selector](../formal/Select.lean) · [Reduction](../formal/Remove.lean) · [Current procedure](../formal/Residual.lean)
+
+Start with `Focus.answer? P`. Like the earlier procedures it returns `some true` for yes, `some false` for no, and `none` when it gives no verdict. [Theorems](../formal/Residual.lean) show that it keeps all earlier answers. Use the Boolean `solveRest` as a decision only under its stated hypothesis. It substitutes false for a missing verdict.
+
+The [branch count](../formal/Visits.lean) exactly characterizes safety on normal readbacks. At the first marked result of an atom i on each branch, record the subtree and the number of lambdas crossed. An output x is usable if it is a closed ground term at i, its own depth-zero readback contains no strict argument ending in i, and every recorded subtree has that property and equals the readback of x at the recorded depth. If the list is empty, choose a spare.
+
+Otherwise [decode the first subtree](../formal/Decode.lean) in a context padded to that depth, close its dummy variables with spares, and check the proposal at all positions. A failed decode proposes the spare too. A usable x would read back in the padded context with exactly the given code. Decoding inverts coding, so closing would produce a term convertible to x. This proves completeness for usability. An arbitrary successful decode by itself guarantees nothing about closure. [A captured variable](../formal/DepthCases.lean) fails the final test.
+
+Fixing any unknown ending in i to ignore its inputs and return x preserves solvability. At each observation its new value always hits. Every former value is therefore related to it. [Recover equality](../formal/Outputs.lean) at the recorded positions and under the remaining structure. The [smaller equation](../formal/Residual.lean) keeps exactly the other unknowns in stack order. Compose any solution of it with the replacement to get a solution of the original. This can discard individual answers. For V d = d the identity works too, but the procedure fixes V to return d.
+
+A single ground constant as target makes every unknown removable, [even at arbitrary order](../formal/Leaf.lean). For constant number r use [Focus.constantTest](../formal/Literal.lean). Give each unknown a term returning number r at its own result atom and ignoring every argument. The target atom needs exactly that result. Every other atom is absent, so the choice there is immaterial. Check conversion once. The proof of `constant_iff` uses only `propext` and `Quot.sound`.
+
+The removal rule also suffices when all unknowns end in one atom i, the target has type i, and no strict argument below its result ends in i. The target itself supplies the fixed output. A [different example](../formal/DepthCases.lean) leaves one unary function after removing a fifth-order unknown.
+
+The earlier dependent call g = λk.k (λx.k (λy.x)) is now covered in U g = d. With target I = λz.z, [U g = I](../formal/BoundTarget.lean) has solution λh.I. But [λz.U g d = I](../formal/HiddenNo.lean) has none, since the left body ignores z. The extended procedure gives no verdict on either input. An arbitrary table can return a fixed variable code, which a closed ground term cannot do. This is a concrete obstacle to treating all table assignments as terms.
