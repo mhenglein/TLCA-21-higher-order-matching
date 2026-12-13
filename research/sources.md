@@ -1,6 +1,6 @@
 # Source register and attribution
 
-Checked 13 December 2026. The PDFs consulted for research are indexed in [SHA256SUMS](../sources/SHA256SUMS). They are excluded from this repository and are unnecessary for the build. The URLs below point to the authors or the archive. The references are evidence about specific statements. A negative search cannot certify that nothing else exists.
+Checked 13 December 2026. The PDFs kept locally for research are indexed in [SHA256SUMS](../sources/SHA256SUMS). They are excluded from this repository and are unnecessary for the build. The URLs below point to the authors or the archive. The references are evidence about specific statements. A negative search cannot certify that nothing else exists.
 
 ## Matching
 
@@ -10,6 +10,13 @@ Checked 13 December 2026. The PDFs consulted for research are indexed in [SHA256
 4. Vincent Padovani, [Decidability of fourth-order matching](https://doi.org/10.1017/S0960129500003108), MSCS 10 (2000), pp. 361–372. The publisher’s abstract explicitly includes finite equation sets and disequations. The positive single-equation verification here is narrower in those respects. See also Padovani, [Decidability of All Minimal Models](https://arxiv.org/pdf/1210.3599), 2012 revision of earlier work. Saved as `padovani-2012.pdf`. Propositions 1 and 3 and Theorems 1-2 use cellular representatives for ground constants. The introduction credits Ralph Loader for the connection with selectors and describes the earlier proof of atomic matching. Sections 24–30 of our paper adapt the cellular idea to a positive relation and use the width decision instead of computing a selector. His warning before Proposition 1 is important. A context that builds an observable constructor can change its result when duplicated.
 5. B. Srivathsan and Igor Walukiewicz, [An alternate proof of Statman's finite completeness theorem](https://www.labri.fr/perso/igw/Papers/igw-statman.pdf), §1 and construction. Saved as `srivathsan-walukiewicz.pdf`. Credit Richard Statman for the separating finite model theorem. See also [On Statman's Finite Completeness Theorem](https://arxiv.org/abs/2309.03602). Our target-specific partial readback tables are a direct implementation for these typed terms. We make no priority claim.
 6. Andrej Dudenhefner, [Mechanized Undecidability of Higher-Order Beta-Matching](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSCD.2025.17), FSCD 2025, Theorem 8 and mechanized reduction. This verifies a negative result for beta alone in Coq. The paper distinguishes Stirling's positive beta-eta statement. [Gilles Dowek's third-order article](https://arxiv.org/abs/2306.01473) is earlier work reposted on arXiv. Its historical open-status remarks do not update Stirling. [Aleksy Schubert's December 2024 seminar](https://mimuw.edu.pl/en/seminars/talk/higher-order-matching-unfolding-and-recapitulation-2/) revisits unfolding.
+
+## Related restrictions on occurrences
+
+* Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.
+* Petar Vukmirović, Alexander Bentkamp and Visa Nummelin, [Efficient Full Higher-Order Unification](https://lmcs.episciences.org/8837/pdf#page=18), LMCS 17(4:18), 2021, §5, Lemma 5.4. They prove termination of PT on solid matching problems. Arguments to free variables are bound variables or ground terms of base type. In their terminology ground means no free variables.
+
+These are precedents for §§43–45. Here a ground **type** is an atom. An argument of that type may itself contain unknowns. A rigid head with an existing argument list can qualify at function type. The proof bounds individual answer components by the long target and retains the remaining variables. We do not identify these classes or assert a new priority result. The two papers were read on the web.
 
 ## Retractions and recursive types
 

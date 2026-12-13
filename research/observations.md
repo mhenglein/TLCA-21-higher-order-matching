@@ -136,4 +136,31 @@ For a binary J and ground d let `r = λz.J d (J z d)`. Replacing J by its first 
 
 [ProjectExamples](../formal/ProjectExamples.lean) takes U and g from the unary case above. The equation `U g = r` has solution `U = λh.r`. The equation `λz.U g (J d (J d (J z d))) = r` is impossible. Interpret d by zero and J(x,y) by y minus one, floored at zero, when x is zero. Otherwise let J(x,y) = x. The argument of U g is zero for both z = 0 and z = 2. The target returns zero and one.
 
-When the transformed target is terminal, it must be a constant function. Even the transformed negative instance has a constant solution. Both original inputs receive no verdict from `Project.answer?` at depth three. This limit concerns uniform changes of rigid symbols and the tested procedure. It leaves open other ways of tracking the two uses of J.
+When the transformed target is terminal, it must be a constant function. Even the transformed negative instance has a constant solution. Both original inputs receive no verdict from `Project.answer?` at depth three. This limit concerns uniform changes of rigid symbols and the tested procedure. The new test below handles these equations directly.
+
+## Visible calls
+
+[Paper, §§43–45](../paper/paper.pdf#page=43) · [Scan](../formal/Visible.lean) · [Exact reduction](../formal/Unseen.lean) · [Example runs](../scripts/Smoke.lean)
+
+Use `Exposure.try? P k` for the automatic procedure. It tries to remove a shared first argument, checks the resulting equation and can fall back to the earlier procedures. It keeps every verdict from `Project.answer? P k`. The number k limits only the earlier preliminary search. A result of `none` gives no information about solvability.
+
+For the reduction alone, inspect `Exposure.visible P`. It lists levels of unknowns found on the raw left side and on a shortened long form. Duplicates are harmless. A variable or constant with long arguments is a **neutral term**. Substituting such terms for variables in long forms preserves the tree and cannot reduce its height. After applying a function to a neutral argument, only the outer lambda needs to be subtracted from the old height. Every ground argument converts to a neutral term.
+
+* [The bound](../formal/ProjectionList.lean) applies to each visible component of **every** solution. Remove leading lambdas from the long normal forms when comparing heights. Every typed constant in that component's long form must occur in the long target. The generator may include extra ground spares and candidates that fail conversion.
+* [Each stage](../formal/Unseen.lean) enumerates all visible components at once and keeps the rest shared. The remaining list after repeated stages is `Exposure.residuals P`. Existence of a match is equivalent to existence on some member of the list. The number of active stages on a branch is at most the number of unknowns.
+* [The decision](../formal/Exposure.lean) licenses `Exposure.solve P` if `Exposure.accepts P` is true. Each final equation must either pass the atom test or be unchanged by closing all remaining unknowns with spares, checked by open conversion. A cheaper sufficient test is `Exposure.ready P`. In the [two-stage example](../formal/ExposureExamples.lean) the cheaper check fails. The full check succeeds with four branches and gives the correct answer for both targets.
+* [Removing an argument](../formal/Prefixes.lean) requires a separate check. For the two repeated-J examples it replaces U g by F. The new unknown has 38 candidate values. The old positive instance still has [infinitely many inequivalent long answers](../formal/HiddenBodies.lean). Only F is subject to the new bound.
+
+## One unknown called with different arguments
+
+[Paper, §§46–48](../paper/paper.pdf#page=46) · [Sections](../formal/Sections.lean) · [Two calls](../formal/Shared.lean) · [Exact test](../formal/SharedTest.lean)
+
+For an expression m in unknowns Γ, a section gives one substitution of those unknowns by terms in a single parameter F, making m equal to F. Matching m against one fresh rigid constant of its type is equivalent to having a section. Any solution can use that constant. Replacing every such use by F works because the symbol was absent from m. At function types this characterization can still require solving a matching problem.
+
+Write A for an atom, D for any type and H for (D → A) → A. Let g of type H and d of type A be closed. For one unknown U of type H → A → A, consider
+
+    M = λx. U g (U (λk.x) d).
+
+[Shared.passes](../formal/Shared.lean) tests just whether `λx.g (λw.x)` is the identity. This is necessary and sufficient for M to have a section, even just to realize the identity. When the test passes, the substitution `U := λh y.h (λw.F y)` works for every F. When it fails, the two-bit argument rules out identity. Other targets can still be attainable.
+
+If the test passes and x,t are closed maps from any B to A, run `Exposure.solve (Factor.task x t)` to decide `M ∘ x = t`. The intermediate atom makes F visible in the reduced equation. This is a separate decision for the displayed form. It does not require automatic recognition of this form. With g from §23, the [two missed inputs](../formal/Varying.lean) have [opposite answers](../formal/SharedExamples.lean). The examples check the conversion from the displayed input to the corresponding factor equation with M in place of F.

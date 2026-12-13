@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3393b25db09472e5e30f61042b553f680eda324b/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e5ffaf0e6a86cbe64a5f6ae70b2b1edf5ef3e640/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -44,19 +44,16 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \begin{abstract}
 Paweł Urzyczyn asked whether higher-order matching is decidable with
 arbitrarily many base types. Colin Stirling states that his method extends
-to this setting. We examine the use of base types and give a separate,
-machine-checked decision procedure for positive matching through order
-four. We prove a sharp bound on changes of result atom for canonical
-answers with first-order targets. At every order we bound applied
-rigid heads in smallest answers by their counts in the target.
-We decide matching at a given width and isolate the free functions
-that still need a bound.
-Adapting Padovani's cellular terms, we decide matching
-when the long target ends in a ground variable or constant after
-leading lambdas. For a map $r$ from a ground atom and a finite set
-of rigid symbols, we decide when solving $G\circ t=r$ reduces to
-solving $H\circ t=\mathrm{id}$ for every input map $t$ omitting
-those symbols. This includes inputs with unknowns. The unrestricted
+to this setting. We examine the role of base types and verify a separate
+decision procedure in Lean for positive matching through order four.
+At every order we bound changes of result atom, count rigid occurrences
+in smallest answers and decide existence at a given width. We adapt
+Padovani's cellular terms to decide matching when the long target ends
+in a ground variable or constant after leading lambdas. We characterize
+when factorization of a map from an atom reduces to matching the identity.
+A scan of the left side now gives a finite list for each visible unknown
+in every solution. A further test decides when two nested calls to the
+same unknown can represent every closed map from an atom to itself. A general
 stopping theorem remains unverified here.
 \end{abstract}
 
@@ -2136,8 +2133,8 @@ No pointwise postcomposition can restore $r$, since interpreting
 $J$ by disjunction and $d$ by false makes $r$ the identity
 (\src{Middle}{no_pointwise}). Both equations receive no verdict
 from \src{Project}{answer?} with depth three
-(\src{ProjectExamples}{missed}). The separate proof of their
-answers leaves unrestricted matching open in this verification.
+(\src{ProjectExamples}{missed}). Sections 45 and 48 return to
+these equations and a pair with two different calls.
 
 \newsection{Counting each rigid head across a solution}\label{prices}
 
@@ -2449,6 +2446,318 @@ positions, so the bound is $6+92=98$ against a full minimum of
 three. These are consequences of the checked bounds. The examples
 compute the estimates without running the large search.
 
+\newsection{What a visible call tells us}\label{scan}
+
+Suppose $X$ is applied to a ground term. That term may contain
+other unknowns. After solving them, the argument reduces to a
+ground tree. Plugging this tree into a long body can replace leaves.
+It cannot erase the body. This gives a different finite search
+which uses information from the left side as well as the target.
+
+\block{Height.}
+Write $L(t)$ for the long normal form of $t$. For a term $t:B$ set
+\[
+ h(t)=d(L(t))-\ar(B),\qquad K(t)=
+ \{\text{typed constants occurring in }L(t)\}.
+\]
+Here $d$ counts lambdas and heads along a longest branch. A variable
+or constant has depth one, a lambda adds one, and
+$d(f\,u)=\max(d(f),1+d(u))$. Thus $h$ measures the body after
+the leading lambda block. Every name in $K$ includes its full type
+and serial. We count no multiplicities in $K$.
+
+\block{Which occurrences qualify?}
+Call a term rigid here if following the function sides of applications
+leads to a constant or a variable bound in the left term. Stop at
+a lambda. This test concerns the input syntax. The roles in Section 37
+concern binders in a proposed solution.
+
+Run the following scan on the input left term and again on a
+convertible version obtained by shortening its long form. Take the
+union of the two sets of unknowns. The shortening pass tries to undo
+$\eta$ expansion from the inside out. Each change must pass open
+conversion (\src{Unwrap}{shortening}). Maximal shortening is unnecessary.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item At a variable record it if it is an unknown. Record nothing
+at a constant. Pass through a lambda.
+\item At $f\,u$ with rigid $f$, keep the results from both $f$ and $u$.
+\item Otherwise, keep only the results from $f$ if $u$ has atomic type
+or is rigid. In all other cases keep nothing.
+\end{itemize}
+
+\begin{theorem}\label{sighted}
+For every closed solution $\sigma$ of $v\eqb t$ and every unknown
+$X$ found by this scan,
+\[
+             h(\sigma X)\le h(t),\qquad K(\sigma X)\subseteq K(t).
+\]
+There is no order restriction or minimality assumption.
+\end{theorem}
+
+\block{Related work.}
+Schürmann and Pfenning's
+\href{https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6}{strict
+occurrences in LF} use a rigid position with distinct bound arguments.
+Vukmirović, Bentkamp and Nummelin prove termination of their procedure
+on \href{https://lmcs.episciences.org/8837/pdf#page=18}{solid matching
+problems, Lemma 5.4}. Their argument restriction applies throughout.
+Here one qualifying occurrence suffices per component. Even a ground
+argument containing unknowns can qualify. We claim no priority.
+
+\newsection{Eliminating the visible unknowns}
+
+\begin{proof}[Proof of Theorem~\ref{sighted}]
+A neutral prefix $p$ has a variable or constant head and long arguments.
+It may still take further arguments. Its long expansion contains the
+constants of $p$ and has depth at least $d(p)+\ar(\mathrm{type}(p))$.
+Indeed, each added lambda preserves the old prefix under a renaming
+and adds one to the depth (\src{Neutral}{exposed}).
+
+If $u$ converts to a neutral prefix, the long form of $f\,u$ comes
+from inserting that prefix into the body of $L(f)$. This creates no
+redex. Under each binder rename the inserted term and keep the new
+variable neutral. Induction preserves both long forms and neutral
+prefixes. At a variable, substitution replaces a leaf by a term of
+depth at least one. The other cases preserve constants and cannot
+decrease depth. Hence $h(f)\le h(f\,u)$ and $K(f)\subseteq K(f\,u)$
+(\src{Neutral}{stable}, \src{Neutral}{apply_neutral}). Both permitted
+kinds of argument in the last scan rule meet this condition after
+any closing substitution.
+
+Induct on the scan. At a rigid prefix keep the stronger bound given
+by its neutral depth before expansion, and just its own constants.
+Appending an argument preserves that prefix and includes the whole
+long argument. This accounts for both sets of unknowns. Elsewhere
+use the preceding inequality. Under a lambda the new binder stays
+a variable, and both depth and arity increase by one. The old
+answers only undergo renaming. At the root use conversion to $t$
+(\src{Visible}{scan}, \src{ProjectionList}{forced}).
+\end{proof}
+
+\block{Finite elimination.}
+For each visible $X:B$ generate the long closed terms up to depth
+$h(t)+\ar(B)$ over $K(t)$ and the ground spares. Enumerate all
+combinations simultaneously, preserving one variable for each
+remaining unknown. Every solution factors through some branch up to
+conversion. Conversely any solved branch gives a substitution by
+composition (\src{ProjectionList}{every}, \src{Unseen}{stage_iff}).
+
+Rescan after substitution. Each active stage removes at least one
+unknown, so at most the original number of unknowns suffices.
+The resulting list contains only problems with no visible unknowns.
+The original equation is solvable exactly when some member is solvable
+(\src{Unseen}{unseen}, \src{Unseen}{reduced}). This reduction works
+with any decision for those remaining problems
+(\src{Exposure}{closure}). It does not supply that general decision.
+
+\newsection{Two finite searches and an infinite family}
+
+\block{When the decision applies.}
+For each final branch try closing all remaining variables with
+spares. If this preserves the open left term by conversion, one
+comparison with the target decides that branch. Otherwise require
+the type test of Section 13. The procedure \src{Exposure}{decision}
+is complete when every branch meets either condition. A cheaper
+sufficient test checks the types of the initially unseen unknowns
+(\src{Exposure}{ready_iff}). Unseen variables can disappear later.
+
+For example, let $D=A\to A$, $H=(D\to A)\to A$ and take unknowns
+$X:D$ and $Y:H\to A$. For $s=d$ or $s=z$, with $d$ the spare, ask
+\[
+ \lambda z\,h.X\,(Y\,h)\eqb\lambda z\,h.h\,(\lambda w.w\,s).
+\]
+Initially only $X$ qualifies. Its possible bodies are the spare and
+the input. The first choice erases $Y$. The second exposes $Y$ at
+the bound function $h$, giving three candidates. The four branches
+give yes for $d$ and no for $z$. The fifth-order type of $Y$ fails the
+initial type test (\src{ExposureExamples}{two_rounds}).
+
+\block{Removing a fixed argument.}
+Try replacing $U:B\to C$ by $\lambda b.F$ for a new $F:C$.
+Normalize and shorten. To go back, replace $F$ by $U\,g$ for a
+proposed closed $g:B$. Require the resulting open term to convert
+to the entire original left side. Each direction then transports a
+solution by composition (\src{Prefixes}{specialize}). The procedure
+tries the first argument found for each such $U$, closing variables by
+spares. It uses the sum of the original arities as a step limit.
+
+For Section 36 the two reduced equations are $F\eqb r$ and
+$F\circ x\eqb r$, where $x(z)=J\,d\,(J\,d\,(J\,z\,d))$.
+The bound is three on the body. There are two leaves, $d$ and the
+input. At the next heights there are $2+2^2=6$ and $2+6^2=38$
+choices. The verdicts are yes and no
+(\src{ExposureExamples}{sizes}, \src{ExposureExamples}{recovered}).
+
+\block{What was lost.}
+For $g=\lambda k.k\,(\lambda u.k\,(\lambda v.u))$ put
+$L_0=z$ and $L_{n+1}=h\,(\lambda w.L_n)$ with fresh $w$.
+Every $\lambda h\,z.J\,d\,(J\,L_n\,d)$ solves $U\,g\eqb r$,
+since $g$ applied to a constant function returns its value.
+These are long, with body heights $2n+3$, hence pairwise
+inequivalent (\src{HiddenBodies}{unbounded}, \src{HiddenBodies}{separate}).
+The finite list describes candidates for $F$. It cannot enumerate
+all the original answers for $U$.
+
+\newsection{When one expression represents any unknown}\label{sections}
+
+Let $m:B$ have unknowns $\Gamma$. For a term $q$ with just one
+declared unknown $F:B$, write $q[m]$ for capture-avoiding replacement
+of $F$ by $m$. All copies share the same unknowns from $\Gamma$.
+A \emph{section} of $m$ here assigns to each member of $\Gamma$ a
+term in the context $F:B$ so that $m$ becomes $F$ up to conversion.
+
+\begin{theorem}\label{sectiontest}
+Choose one rigid constant $c:B$ absent from $m$. The following
+conditions are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item The matching equation $m\eqb c$ has a solution.
+\item The expression $m$ has a section.
+\item For every result type, $q$ as above and closed target $t$ of
+that type, $q[m]\eqb t$ is solvable exactly when $q\eqb t$ is.
+\item Every closed term of type $B$ is an instance of $m$ up to
+conversion.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take a solution of the first equation and replace $c$ throughout
+its components by the same variable $F$. Since $m$ omits $c$, the
+new substitution turns $m$ into $F$. To verify this step, evaluate
+the old equation in the tree model with $c$ interpreted by the
+reflection of $F$. By induction, evaluating each new component in
+the original model gives precisely its old value in this modified
+model. The value of $m$ at a fixed assignment is unchanged.
+Quotation therefore proves the open equation
+(\src{Sections}{section_of_fresh}).
+
+A section turns any solution for $q$ into a solution for $q[m]$
+by composition. In the other direction the instance of $m$ itself
+serves as the value of $F$ (\src{Sections}{universal}). Take $q=F$
+to get the fourth condition, then take the target $c$ to return
+to the first. See \src{Sections}{criterion} and \src{Sections}{exact_range}.
+\end{proof}
+
+\block{What can be decided.}
+The largest serial in the finite input plus one supplies a fresh
+name. At an atom a single conversion check decides the criterion by
+Section 22 (\src{Sections}{atomic}). At a function type the fresh
+target still poses a matching problem. With one original unknown
+$U:C$, a section amounts to a right inverse for the \emph{given}
+map $\lambda U.m:C\to B$. In a general simple retraction both
+maps are unknown. No polymorphism enters either statement.
+
+\newsection{One unknown used twice with different arguments}\label{twice}
+
+Let $A$ be any atom and $D$ any type. Put $H=(D\to A)\to A$.
+Fix closed $g:H$ and $d:A$. The expression
+\[
+ M=\lambda x.U\,g\,\bigl(U\,(\lambda k.x)\,d\bigr)
+       \qquad (U:H\to A\to A)
+\]
+uses the same $U$ twice. The inner argument captures $x$.
+In this family there is an exact single conversion test, even at
+arbitrarily high orders of $D$.
+
+\begin{theorem}\label{sharedtest}
+The following are equivalent.
+\begin{enumerate}
+\item In context $x:A$ we have $g\,(\lambda w.x)\eqb x$.
+\item Some $U$ with parameter $F:A\to A$ makes $M\eqb F$, giving a section.
+\item Some closed $U:H\to A\to A$ makes $M\eqb\mathrm{id}_A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $F:A\to A$ assign
+$U=\lambda h\,y.h\,(\lambda w.F\,y)$.
+The inner call returns $x$ and the outer one returns $F\,x$
+by the equation on $g$ (\src{Shared}{builds}). This gives a
+section. In particular the identity is attainable.
+
+Conversely suppose some closed $U$ realizes identity. Interpret
+each atom by bits with all rigid constants off, as in
+Section~\ref{switch}. Write $K_b$ for a constant function returning
+$b$, typed as needed. Consider
+\[
+              B(p,q)=U\,K_p\,q,\qquad
+              l=g\,K_0,\qquad c=g\,K_1.
+\]
+The selection property of Section 26 makes $B$ either a constant or
+one of the two projections. In every case
+$B(c,B(1,d))=B(c,B(0,d))$ (\src{SharedTest}{flat}).
+Monotonicity gives $l\le g\,u\le c$ for every realizable $u:D\to A$
+(\src{SharedTest}{bounds}). Here $K_0$ and $K_1$ bound every such
+argument in the logical relation for $A$.
+
+Suppose $c\le l$. Then $g$ and $K_c$ compare in both directions
+in the same relation at $H$. Indeed, even for two different related
+arguments, the left comparison uses the upper bound and the right
+one the lower bound. Apply monotonicity of $U$ at the outer call.
+The second arguments are ground bits, so they are realizable.
+We obtain
+\[
+  1=U\,g\,(B(1,d))\le B(c,B(1,d))=B(c,B(0,d))
+    \le U\,g\,(B(0,d))=0.
+\]
+Thus $\lambda x.g\,(\lambda w.x)$ distinguishes the input bit.
+Section~\ref{switch} identifies it with the identity at $A$
+(\src{Switch}{identity}, \src{SharedTest}{necessary}).
+\end{proof}
+
+\newsection{Deciding the two calls in context}
+
+Take closed $x,t:B\to A$ for an arbitrary type $B$ and atom $A$.
+If the test on $g$ in Theorem~\ref{sharedtest} passes, then
+\[
+  \lambda z.U\,g\,\bigl(U\,(\lambda k.x\,z)\,d\bigr)\eqb t
+    \quad\text{is solvable exactly when}\quad
+  \lambda z.F\,(x\,z)\eqb t
+    \quad\text{is solvable}.
+\]
+Use Theorem~\ref{sectiontest} with $q=\lambda z.F\,(x\,z)$.
+Both calls to $U$ return $A$. The test for this equation uses
+$F:A\to A$ (\src{Shared}{decision}).
+
+The factor equation alone allows a wider choice of types.
+For closed $x:B\to A$ and $t:B\to C$, with arbitrary $B,C$,
+Section~\ref{scan} decides whether some $F:A\to C$ satisfies
+$\lambda z.F\,(x\,z)\eqb t$ (\src{Shared}{solve_factor}).
+The intermediate type $A$ is atomic, so $F$ is visible at its
+ground argument. The criterion of Section~\ref{factor} starts at an atom.
+
+\block{The repeated binary symbol.}
+Return to $B=A$, $D=A\to A$ and the $g$ of Section 45.
+This $g$ passes the test, since $k=\lambda w.x$ immediately
+returns $x$. Use the target and two possible inputs
+\[
+ \begin{aligned}
+ t(z)&=J\,d\,(J\,z\,d),\\
+ x_0(z)&=z,& x_1(z)&=J\,d\,(J\,d\,(J\,z\,d)).
+ \end{aligned}
+\]
+For $x_0$ set $F=t$. The construction of Section~\ref{twice}
+gives a single $U$ working at both calls. For $x_1$ use the
+interpretation on natural numbers in Section 36. Since $x_1(0)=x_1(2)$
+but $t(0)\ne t(2)$, no $F$ can work. The same finite list of 38
+candidates for $F$ gives these two answers by computation.
+
+\block{Which procedure applies?}
+The automatic first-argument proposal fails the open conversion
+check here. Dropping that argument would lose the only input
+carrying $z$. The combined procedure \src{Prefixes}{try?} with
+preliminary search depth three returns no verdict for either
+equation (\src{Varying}{obstruction}). The separate procedure for
+this displayed form takes $g,d,x,t$ as inputs. Lean checks the
+correspondence with both original terms and the two answers
+(\src{SharedExamples}{same_task}, \src{SharedExamples}{new_answers}).
+
+If $g=\lambda k.d$, the test fails, but a constant target $d$
+after the leading lambda is still attainable by returning $d$
+at every call (\src{SharedExamples}{not_required}).
+Failure rules out universal replacement. It leaves the individual
+equation to other tests.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -2480,7 +2789,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (942 across 141 modules), runs examples and invokes
+theorems individually (1044 across 155 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
