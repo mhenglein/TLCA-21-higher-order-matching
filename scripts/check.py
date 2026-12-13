@@ -17,7 +17,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders "
            "Visibility Prune Layer Weight Rigid "
            "Dependence Observe Coordinates Positions Thin Width Refold Expense Fourth Obstruction "
-           "Positive Probes InterpolationBound Uniform Spines Forced Counting Levels").split()
+           "Positive Probes InterpolationBound Uniform Spines Forced Counting Levels "
+           "PathCost Reuse Sharp Live Moves Trim Compact LiveDecision Whole Two "
+           "AtomPath SortCut Mixed Cycle").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
