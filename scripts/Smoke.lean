@@ -6,6 +6,9 @@ import Family
 import DemandExamples
 import DependentCall
 import Classify
+import Literal
+import HiddenNo
+import DepthCases
 open Matching Matching.Examples
 def one : Problem := ⟨[A],A,.var .vz,.con 3⟩
 def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
@@ -73,3 +76,20 @@ def twoExamples (n : Nat) :=
   (check out (plain b), check (sub (push u empty) (left b)) (target 1 2),
     check (sub (push u empty) out) (target 1 2), check (sub (push u empty) out) (target 2 1))
 #eval [0,1,2,3].map twoExamples
+
+#eval [Demand.Reentry.problem, Demand.Reentry.ask Demand.Reentry.back, one, other].map Focus.answer?
+#eval [Focus.Repeat.before, Demand.Reentry.problem, Demand.BoundTarget.problem].map
+  (fun p => (Focus.visits 0 p.result (nf p.rhs),Focus.can 0 p.rhs))
+open Matching.Focus.DepthCases in
+#eval [goal,captured].map (fun t => (Focus.can 0 t,Focus.can 1 t))
+open Matching.Focus.DepthCases in
+#eval [positive,negative].map (fun v => Focus.answer? (Focus.problem v goal))
+open Matching.Focus.DepthCases in
+#eval [mixed, Focus.residual mixed].map (fun p => (p.unknowns.length,AtomPath.sorted p))
+
+open Matching.Demand.BoundTarget in
+#eval [problem.lhs,negative.lhs].map (fun v =>
+  check (sub (push (.lam (ident A _)) empty) v) target)
+
+#eval [Focus.constantTest (Tm.app (Tm.var .vz : Tm [Counting.Y] Counting.Y) Demand.Reentry.back) 4,
+  Focus.constantTest (Tm.con 2 : Tm [Counting.Y] A) 4]
