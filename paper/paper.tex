@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/07f0ec01923ee844d6e62ec78448392207233092/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/391edcbd53b2e2e9c8a889340895da1a4927fcb5/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -47,7 +47,8 @@ arbitrarily many base types. Colin Stirling states that his method extends
 to this setting. We examine the use of base types and give a separate,
 machine-checked decision procedure for positive matching through order
 four. We bound changes of result atom along a solution path by a
-quantity computed from the target. This gives a decision test for
+quantity computed from the target. We prove a sharp bound for
+canonical answers at every target depth. The method decides
 further inputs, including some with cycles between atoms. At any
 order we decide whether a solution exists with at most a given
 number of distinct free function variables in each subterm of its
@@ -713,15 +714,67 @@ equality after cutting. See \src{AtomPath}{fundamental} and
 \src{SortCut}{coverage}.
 \end{proof}
 
-\block{Why allow one extra change?}
-For distinct $a,b$, match $X\,Y=c_a$ with $X:b\to a$ and $Y:b$.
-The goal has depth zero by Definition 11 of~\cite{long}. The associated
-canonical problem has input $\lambda x\,y.x\,y$ and answer
-$\lambda z.z\,(\lambda w.c_a)\,d_b$. Every canonical answer has
-the form $\lambda z.z\,s\,t$ with $t:b$. The path from $z$ to $t$
-must change atom even if $s$ ignores $t$. Thus a count limited to
-the goal depth alone would fail on the whole canonical tree.
-This comparison on paper concerns an unused edge, outside the play.
+\newsection{The exact allowance for a terminal change}
+
+For a ground equation use the canonical answers $\lambda z.z\,t_1\ldots t_k$
+of Section 7. Count changes on the whole syntax tree, including the edge
+from $z$ into a component. For a binder-free first-order target let $d$
+be its depth in Definition 11 of~\cite{long}. A leaf has depth zero.
+A constructor adds one to the maximum depth of its arguments. Lean's
+\src{Tight}{branchDepth} acts on the normal code. It takes the maximum
+of the prefix depth and one plus the argument depth. Iterating along a
+head gives exactly this convention, regardless of its arity.
+
+\begin{theorem}\label{sharp}
+Every smallest canonical answer has at most $d+1$ changes on any
+branch. For each $d\ge 0$ there is a two-atom problem of target depth
+$d$ in which every canonical answer needs at least $d+1$ changes on
+some branch.
+\end{theorem}
+\begin{proof}
+Minimize the number of variable and constant occurrences, called heads.
+In the binding tree of the answer in Section 3.1 of~\cite{long}, each
+head has one preceding lambda block, possibly empty for a ground
+argument. The outer block precedes $z$. Thus the tree has twice as
+many nodes as heads. This comparison is on paper. The tile measure
+of the 2009 article is separate.
+
+Cut the given components as in Section 11 without first restricting
+the alphabet, then repack. Each replacement by a spare retains one head. If a path exceeds $F$, it has another change
+after exhausting the budget. The replaced subtree contains an application
+and has at least two heads. The new answer would then be strictly
+smaller. Hence a smallest answer has at most $F\le d+1$ changes.
+Lean records the equality case in \src{Minimal}{Improves}. See
+\src{Minimal}{smallest} and \src{Tight}{one_more}.
+
+For $d=0$, take distinct $a,b$, unknowns $X:b\to a$, $Y:b$ and
+match $X\,Y=c_a$. The answer $\lambda z.z\,(\lambda w.c_a)\,d_b$
+works. Every canonical answer $\lambda z.z\,s\,t$ has $t:b$, so the
+branch from $z$ to $t$ changes atom (\src{Boundary}{leaf_exact}).
+
+For $d=n+1$, alternate $a_0=a,a_1=b,a_2=a,\ldots$.
+Take $H_j:a_j\to a_{j+1}$ and $P:a_n\to a_n\to a_{n+1}$.
+Write $L_n(t)=H_{n-1}(\cdots H_0(t))$, with $L_0(t)=t$.
+For distinct $c_1,c_2:a$ let $k_s=\lambda w:b.c_s$.
+The sole unknown $X:(b\to a)\to a_n$ must solve
+\[
+ P\,(X\,k_1)\,(X\,k_2)\ \eqb\
+ P\,(L_n(c_1))\,(L_n(c_2)).
+\]
+Take $X=\lambda k.L_n(k\,d_b)$. For any long solution, $k$ is the
+only available variable at the outer body. It gives a leaf in both
+tests. Each required unary constructor therefore forces that same
+rigid head in the body and the comparison continues at its argument.
+At the two distinct leaves a constant cannot work. The body here
+must be $k\,s$ with $s:b$. Count one change from $z$ into the
+component, $n$ at the unary constructors and one into $s$.
+See \src{Alternating}{below} and \src{Tight}{tight_minima}.
+\end{proof}
+
+The last argument is ignored in the displayed solutions. This
+distinguishes a path in the full tree from the positions visited by
+a play in Section 6.5 of~\cite{long}. The example concerns the literal
+depth count. It does not refute the proposed overall size bound.
 
 \newsection{A decision test allowing cycles of atoms}
 
@@ -810,7 +863,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (389 across 53 modules), runs examples and invokes
+theorems individually (422 across 57 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic

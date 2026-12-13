@@ -27,7 +27,9 @@ The word *atoms* in LMCS Definition 3.8 and Remark 9.8 refers to ground constant
 
 In §6.5 the long manuscript relates changes in a play to changes on paths in a smallest solution. For the literal bound by goal depth, test a path ending in an unused argument. Let a and b be distinct, X : b → a and Y : b. Match X Y = c at atom a. Both unknowns occur in the left normal form. The associated interpolation equation is V (λx y. x y) = c, with canonical answer λz. z (λw. c) d where d : b. In any canonical answer λz. z s t, the path from z to the argument t crosses from a to b. This applies even to every smallest canonical answer. The goal depth is zero under Definition 11. The successful play of the displayed answer never needs t. With arbitrary interpolants the constant answer λz.c also works.
 
-The [formal change bound](atoms.md) allows a final step to a spare. The specific depth-zero comparison above is on paper. The manuscript says that the play bound constrains paths. This example distinguishes two readings of that statement. It leaves the proposed overall size bound undecided.
+[Boundary.lean](../formal/Boundary.lean) checks the leaf comparison. [Tight.lean](../formal/Tight.lean) extends it to every depth, matching the upper bound of one plus goal depth for smallest canonical answers. [Proof details](atoms.md#sharpness-on-canonical-answers). The formal size counts occurrences of variable and constant heads. In the manuscript’s §3.1 tree of a ground-result canonical answer there is one lambda block for each head, including dummy blocks on ground arguments and the outer block above z. Thus the total size of that tree is twice the head count. This correspondence of definitions is on paper.
+
+Section 6.5 says the bound on changes in a play constrains paths in a smallest solution. Counting all edges of the canonical syntax tree requires an extra unit. The examples do not concern just the positions visited during a play. They leave the proposed overall size bound undecided.
 
 ## Boundary test for the 2009 numerical formula
 

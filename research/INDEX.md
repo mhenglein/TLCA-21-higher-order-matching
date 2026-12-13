@@ -23,6 +23,8 @@
 | C012. Decision when ordinary arguments of order at least three change atom | Lean checked | [Type test](../formal/Mixed.lean), [proof guide](atoms.md), [inclusion and strictness](../formal/Cycle.lean) |
 | E004. Fixed types allow arbitrarily many charged descents while width stays two | Lean checked on the family of length at least two | [Exact count](../formal/Sharp.lean), [width separation](../formal/Two.lean) |
 | E005. A solvable fifth-order input can fail the type test | Lean checked | [Same-atom limit](../formal/Cycle.lean) |
+| C013. Every smallest canonical answer respects the change bound | Lean checked with head count as size | [Minimum proof](../formal/Minimal.lean), [conventions](atoms.md#sharpness-on-canonical-answers) |
+| E006. A terminal change is necessary at every target depth | Lean checked in canonical interpolation | [Leaf](../formal/Boundary.lean), [alternating atoms](../formal/Alternating.lean), [sharpness](../formal/Tight.lean) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)
