@@ -10,7 +10,7 @@ Work with a long, closed substitution over the reduced alphabet. A long form is 
 * A head is **rigid** if it is a constant or a variable with a rigid binder. The binders introduced by the leading lambda block of each of its arguments are rigid.
 * In an argument of an ordinary head, those new binders are ordinary. This leaves earlier binders' roles unchanged.
 
-The rigid depth of a head is its number of strict rigid ancestors in the tree. At depth k replace every rigid head with its whole application by the spare of the same result atom. Apply the same k throughout every component. The new spare is nullary. There are no other changes. [Prune.lean](../formal/Prune.lean) uses a pair of outputs so that the intermediate function parts of a single application are never cut separately.
+Within each component, before substitution, the rigid depth of a head is its number of strict rigid ancestors in the tree. At depth k replace every rigid head with its whole application by the spare of the same result atom. Apply the same k throughout every component. The new spare is nullary. There are no other changes. [Prune.lean](../formal/Prune.lean) uses a pair of outputs so that the intermediate function parts of a single application are never cut separately.
 
 **Lemma.** Let H count the occurrences of variable and constant heads in the long normal form of the instantiated left side. At most H natural numbers k can change that normal form. In particular some k between 0 and H inclusive preserves it. If this was a solution, H can be read from the target alone.
 
@@ -55,6 +55,6 @@ At the roots this gives a single bound (H + 1) Q. Combine the cut lemma with `he
 
 Let A be atom 0 and C : (A → A) → A a rigid constant. Match Y : A against C (λx.x). The earlier test would require 1 + r(A) ≤ r(A) for C. The new test accepts Y. Its obvious witness has two heads. Cutting layer 0 loses C. Cutting layer 1 replaces x, the rigid variable, by a spare. Cutting layer 2 changes nothing. The bound gives 3, while this witness needs just one lambda. Lean proves `old_rank_fails` and `rigid_example`. The latter includes an actual enumeration at depths 2 and 3 and a proof of the full decision's return value.
 
-If a **binder of an unknown** supplies a head of C's type, the inequality can still fail. In `loopProblem` it fails for every rank and there is a solution. See `still_outside`. Ordinary applications can forward an argument without printing any head. Their cut cannot spend a unit of slack by this proof.
+If a **binder of an unknown** supplies a head of C's type, the inequality can still fail. In `loopProblem` it fails for every rank and there is a solution. See `still_outside`. The [fourth-order proof](fourth.md) handles this example by allowing arbitrarily many ground binders. Ordinary applications can forward an argument without printing any head. Their cut cannot spend a unit of slack by this proof.
 
 An earlier sketch marked individual occurrences and tried to count their surviving copies. Review identified a missing invariant about copied binders and markers. The verified layer result needs no such injection. It bounds rigid depth after pruning. It makes no claim about the total number of surviving rigid occurrences across all components.

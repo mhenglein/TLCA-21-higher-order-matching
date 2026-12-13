@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154D69}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={Higher-order matching with many atoms},
+pdfauthor={TLCA 21 research project},
+pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ar}{\operatorname{ar}}
+\newcommand{\en}{\operatorname{end}}
+\newcommand{\nf}{\operatorname{nf}}
+\newcommand{\hdc}{\operatorname{heads}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6703f8031ca73c0fa8006dfee11a05852c24df78/formal/#1.lean}{\decl{#2}}}
+\newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsection}[1]{\clearpage\section{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\raggedbottom
+\makeatletter
+\def\ps@working{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\normalfont\small\rightmark\hfil\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{working}
+\markright{\small\textcolor{ink}{TLCA 21 \quad Higher-order matching with many atoms
+\hfill Working paper\hspace{1em}}}
+\title{\vspace{-11mm}Higher-order matching with many atoms\\[3pt]
+\large A Lean verification through order four and reductions at arbitrary order}
+\author{TLCA 21 research project}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paweł Urzyczyn asked whether higher-order matching is decidable with
+arbitrarily many base types. Colin Stirling states that his method extends
+to this setting. We examine the use of base types and give a separate,
+machine-checked decision procedure for positive matching through order
+four. A cut bounds the influence of rigid heads. A finite observation
+argument then removes the need to bound the number of base-type binders.
+At arbitrary order we reduce completeness to a bound on function binders
+and give a second sufficient condition using finitely many tests.
+The unrestricted stopping theorem remains unverified here.
+\end{abstract}
+
+\section{What is decided}
+
+A type is a rigid atom $i\in\N$ or an arrow. Put
+$\ord(i)=1$ and $\ord(A\to B)=\max(1+\ord(A),\ord(B))$.
+An input $P$ consists of a finite stack of unknowns $\Delta$, a left
+term $\Delta\vdash v:A$ and a closed target $\vdash u:A$.
+A solution is one simultaneous substitution $\sigma$ of closed, simply
+typed terms for the unknowns with $v\sigma\eqb u$. Repeated occurrences
+receive the same term. Substitution avoids capture. Types never change.
+Terms may use rigid constants indexed by type and natural number.
+In particular each atom has a spare $d_i$. The target may be a function.
+
+\begin{theorem}\label{main}
+If each unknown has order at most four,
+\src{Fourth}{solveFourth} terminates and returns true exactly when $P$
+has a solution. The number of atoms and the orders of rigid constants and
+the target are unrestricted.
+\end{theorem}
+
+This is a verification of a known range of decidability.
+Padovani proved a fourth-order result including disequations~\cite{pad}.
+Stirling's article and his longer manuscript address the general
+problem~\cite{lmcs,long}. We do not claim priority or infer present
+open status from the historical problem list~\cite{tlca}.
+
+\block{A two-atom check.}
+For $A\ne B$, solve $\lambda x.G(Fx)\eqb\lambda x.x$ with
+$F:A\to B\to A$ and $G:(B\to A)\to A$.
+Take $F=\lambda x y.x$ and $G=\lambda f.f\,d_B$.
+The reduction gives $(\lambda y.x)d_B=x$. Using $d_A$ would fail typing.
+If instead $F:A\to B$ and $G:B\to A$, interpret $A$ by two elements
+and $B$ by one. No composite can be the identity. Erasing the atom names
+would incorrectly admit two identity maps.
+
+\newsection{Equality, finite stages and the target model}
+
+\block{Equality.}
+Variables are typed de Bruijn indices. Alpha equality is implicit.
+The inductive congruence \decl{Conv} contains beta and eta and is closed
+under renaming and substitution. A long form begins with the lambdas
+required by its type. Its ground body has a variable or constant head
+applied to long arguments. A neutral term permits a prefix of that
+application. The code of a term uses binder levels, records the domain
+of each application and retains the serial of each constant. Code is
+injective at fixed context and type.
+
+Interpret arrows by full function spaces. At a ground type use functions
+from binder depth to code. At arrows, quoting applies a function to a
+reflected variable at the next free level, quotes one level deeper and
+adds a lambda. Reflection of a neutral function appends a quoted argument
+when it receives a value. Both operations recurse on type. Evaluation
+recurses on syntax.
+
+Conversion preserves evaluation by the semantic substitution lemma.
+For the converse, relate ground values to terms whose quoted codes give
+convertible long forms under all level-preserving weakenings. At arrows
+require related outputs for related arguments in every extension.
+Induction on type proves both quotation of related values and reflection
+of neutral terms. Induction on terms relates evaluation to syntactic
+substitution. In the lambda case extend the substitution with the new
+argument and use beta. Each term thus converts to a representative of
+its own code. Injectivity gives
+\[
+        t\eqb u \quad\Longleftrightarrow\quad \nf(t)=\nf(u).
+\]
+See \src{Normal}{normal_exists} and \src{Normal}{conv_iff}.
+
+\block{Finite stages.}
+Replace every constant outside the input alphabet by a function
+ignoring its arguments and returning the spare at its result atom.
+The transformation commutes with substitution, preserves conversion,
+and fixes the input. In a long witness the whole affected ground
+application can be replaced by that spare. The spare need not be fresh
+for a positive equality.
+
+Count one unit for each lambda and one for each fully applied head on a
+branch, including a nullary leaf. Generate long forms up to depth $d$
+by peeling lambdas or choosing an in-scope or permitted rigid head
+ending at the required atom. Each argument gets the preceding budget.
+Enumeration and the product over unknowns are finite. Normalization
+and alphabet reduction give \src{Search}{eventually},
+\[
+        P\text{ solvable} \quad\Longleftrightarrow\quad
+        \exists d\in\N,\ \operatorname{search}\ P\ d=\mathsf{true}.
+\]
+One miss by itself says nothing about later stages.
+
+\block{Finite observation.}
+Following Statman's finite completeness principle~\cite{stat}, take the
+pool of subtrees of $\nf(u)$ and $L$ equal to one plus its lambda
+height. Use the same finite ground carrier at every atom, a table of
+$L$ slots containing a pool code or failure. Clip ground readback to
+these slots and codes. Building an application or lambda code propagates failure. Simultaneous
+induction on neutral and long terms proves that a successful readback
+is exact, and that a term whose codes and depths fit succeeds.
+In particular $u$ succeeds. By conversion, equal denotations to $u$
+characterize its conversion class (\src{FiniteModel}{separates}).
+Arbitrary functions in this model need not be definable. The identity
+tables pass the impossible two-atom test on page 1.
+
+\newsection{A shared cut for rigid heads}
+
+Take a simultaneous closed long solution in the reduced alphabet.
+Classify binders inside each component before substitution.
+The leading binders are ordinary. A constant or a variable with a rigid
+binder is a rigid head. The leading lambda block of each argument of a
+rigid head introduces rigid binders. An ordinary head introduces ordinary
+binders in those blocks. Earlier roles stay unchanged.
+
+The rigid depth of a head counts its strict rigid ancestors in the
+component tree. The cut at $k$ replaces each whole ground application
+with rigid head at rigid depth $k$ by the spare of its result atom.
+A prefix of an application is never cut separately. Use the same $k$
+for every component and every copy.
+
+\begin{lemma}\label{cut}
+Let $H=\hdc(\nf(u))$ count the variable and constant occurrences
+in the long target. Some $0\le k\le H$ preserves the solution.
+\end{lemma}
+\begin{proof}
+Consider families indexed by an uncut case and by all $k\in\N$.
+At each readback depth a family of trees has slack $s$ if a list of
+exceptional indices has length plus $s$ at most the uncut head count,
+and every index outside it produces the uncut tree. The list may depend
+on the depth and may contain duplicates.
+
+A family \emph{reads} if its quotation has slack zero.
+It is \emph{bare} if reflected from a neutral family of slack one.
+A family is \emph{safe} at an atom if it has slack zero. At an arrow
+it must send any safe argument family to a safe family, pointwise.
+
+Reflected variables and constants are bare. Applying a bare function
+to an argument that reads gives a bare result. Concatenate exception
+lists and use additivity of the head count at applications.
+Simultaneous induction on type now proves that safe families read
+and bare families are safe. For quotation at an arrow, test with a
+fresh reflected variable. The enclosing lambda costs no heads.
+For reflection, a safe input reads by induction, so the application
+remains bare at the codomain.
+
+At ground type one may change a bare family arbitrarily at a single
+cut index and still get a safe family. Add the index to the list,
+using the reserved unit. Induct on the components and their neutral
+parts, assigning bare families to rigid binders and safe families to
+ordinary binders. A rigid head needs its arguments only to read,
+so quotation supplies bare variables to their leading lambdas.
+An ordinary head needs safe arguments. At full application the
+additional change at a rigid head occurs only at its own depth.
+The induction gives safety of every component.
+
+The unchanged left term preserves safety by structural induction.
+Quote the instantiated left term at depth zero. Its uncut code is the
+target. There are at most $H$ exceptions among $H+1$ possible indices.
+Use equality of normal codes at a missing index.
+\end{proof}
+
+The argument accommodates duplication without tracking residuals.
+The lemma bounds rigid depth. A total count of surviving occurrences
+would require a separate argument.
+See \src{Visibility}{cut_head}, \src{Prune}{prune_safe} and
+\src{Layer}{layer_solution}.
+
+\newsection{Compressing dependence on ground variables}
+
+Define the \emph{expense} of a term as the maximum number of lambdas
+binding variables of arrow type on a branch. At
+$f:(A\to A)\to A$, the body $f(\lambda x.f(\lambda y.f(\lambda z.x)))$
+has expense zero for atomic $A$, however many such blocks are nested.
+To exploit this measure we must avoid storing an unbounded stack of
+ground variables.
+
+Fix the target model of Section 2. A tape assigns an independent ground
+table to each natural-number position. A family of ground values indexed
+by tapes is \emph{tame} when each slot has the following property.
+If it returns code $c$ on even one tape, some list of at most
+$\hdc(c)$ positions determines that slot on \emph{all} tapes, including
+failures. A function family is tame when it preserves tame families
+pointwise. Call a value fixed when its constant family is tame.
+
+\begin{lemma}\label{support}
+For an open term of type $A$ in context $\Gamma$, the number of
+ground variables needed up to the observational relation below is
+bounded effectively by the model, $A$ and the list $\Gamma^f$ of
+arrow variables. The number of ground variables in $\Gamma$ does
+not enter this bound.
+\end{lemma}
+\begin{proof}
+A projection needs one position. A constant ground family needs none.
+Induction on types proves preservation by quotation and reflection.
+A successful clipped result has an underlying success with the same
+code. To quote a function, use a fixed reflected variable.
+An application in a neutral code requires two successful observations,
+so concatenate the two lists. Structural induction now proves tameness
+of evaluation in tame environments.
+
+At atoms let $E$ be equality. At an arrow relate two functions when
+both are fixed and they send related inputs to related outputs.
+This relation is symmetric and transitive. It need not relate arbitrary
+tables to themselves. Related values have the same readback, and
+reflected constant codes are self-related, by induction on types.
+A term is related to itself under related environments. The lambda
+case uses tameness to establish that both closures are fixed.
+Consequently one may replace components by related terms and keep
+a solution, by exact readback of the target.
+
+For a tame family self-related on each tape define
+\[
+ C(i)=L\max_{c\text{ in pool}}\hdc(c),\qquad
+ C(U\to V)=N_U C(V),
+\]
+where $N_U$ is the length of the finite value enumeration at $U$.
+At an atom concatenate supports across all slots, taking the empty
+list for a slot that never succeeds. At an arrow concatenate over all
+self-related arguments. On two tapes first compare the results at the
+same argument, then use self-relatedness on the second tape to pass
+to a related argument.
+
+Finally fix the arrow assignment and use tape projections for the
+ground variables. Concatenate over the finite enumeration of arrow
+assignments, skipping non-self-related entries. If that enumeration
+has length $N_{\Gamma^f}$, at most $N_{\Gamma^f}C(A)$ positions suffice.
+Replace each omitted variable by its typed spare. First compare the
+original term in two related environments. Then apply the support
+conclusion with the second arrow assignment held fixed. Transitivity
+gives the required replacement.
+\end{proof}
+
+\newsection{Bounding ordinary search depth}
+
+Let $T$ be the subtypes of the unknown types and the input constants.
+All subterms of a reduced-alphabet long witness, including partial
+applications, have types in $T$. This follows by simultaneous induction
+on long and neutral forms, using the type of the head to supply domains.
+The spare at a demanded atom adds no new subtype.
+
+\begin{lemma}\label{pump}
+Given an expense limit $n$, one can compute $N(P,n)$ such that
+a long solution within that expense and alphabet implies a solution
+at ordinary search depth at most $N(P,n)$.
+\end{lemma}
+\begin{proof}
+Let $W$ be $n$ plus the maximum of $N_\Theta C(A)$ over all stacks
+$\Theta$ of length at most $n$ from $T$ and all $A\in T$, with empty
+maximum zero. List all rows consisting of a context of length at most
+$W$ from $T$, a result type in $T$, a grammatical class (long or neutral)
+and a full function from context assignments to values at the result
+type. Let $N(P,n)$ be the list length.
+
+A row is seen by depth $j$ when a term of that depth or less realizes
+the row with the allowed alphabet. In \src{Width}{Seen} the width
+limit applies only at the root. The realizing term may have wider
+contexts internally. These sets grow. At some $j\le N(P,n)$ the next stage adds no row.
+
+Induct on the original syntax, permitting a substitution by variables
+or ground spares into a context $\Gamma$ of length at most $W$.
+Maintain $|\Gamma^f|+\text{remaining expense}\le n$.
+We seek a depth-$j$ term of the same class, related to the substituted
+term under all related environments. Write this relation as $\simeq$.
+
+The bridge to rows is \src{Width}{snap}. Given a rebuilt term $v$ of
+depth at most $j+1$, stability gives $w$ by depth $j$ with the same
+full row as $v$. Thus $v\simeq w$ since for related environments $e,e'$,
+$v(e)$ is related to $v(e')=w(e')$ by self-relatedness.
+When $t\simeq v$, transitivity gives $t\simeq w$.
+Only the rebuilt term needs its exact row preserved.
+For leaves take $v=t$ after substitution. For applications combine
+the two representatives. Application preserves $\simeq$ and keeping
+the class preserves neutrality.
+
+At a lambda, the extended context may have length $W+1$. The maintained
+inequality still holds for the body. Lemma~\ref{support} reduces the
+context back to at most $W$. Compose the substitutions and apply induction
+to the original body. Rename the representative back, preserving depth
+and class. Compose the support and induction comparisons by
+transitivity. Abstraction preserves $\simeq$. Apply the bridge in
+the original context. The new expense may be larger.
+Apply this to every component and use observational replacement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $Q$ be the largest number of arrow domains in the leading argument
+list of a type in $T$, with empty maximum zero. Cut at $k\le H$
+as in Lemma~\ref{cut}. Ordinary heads have order at most three.
+Their argument types have order at most two, so the leading lambdas
+of these arguments bind only ground variables. At a rigid head below
+the cut index each argument can add up to $Q$ function binders and
+increases rigid depth by one. At the cut the spare costs zero.
+The initial block costs at most $Q$. Thus expense is at most
+$n=(H+1)Q$. Apply Lemma~\ref{pump} and run the finite search at
+$N(P,n)$. Soundness follows from the equality check.
+\end{proof}
+
+See \src{Positions}{coordinates}, \src{Thin}{reduce_context},
+\src{Refold}{repack}, \src{Expense}{within} and
+\src{Fourth}{solveFourth_iff}. The full tables give a computable
+but very expensive bound.
+
+\newsection{A reduction at arbitrary order}
+
+\block{A wider sufficient condition.}
+Let $r$ assign a natural number to each atom. For a goal type, check
+its domains as heads. At a head ending at $i$, check each domain $U$
+as a goal and require
+\[
+ \#\{\text{arrow domains in the leading list of }U\}
+       + r(\en(U)) \le r(i).
+\]
+Here $\en(U)$ is its final atom. Start only the unknown types as goals.
+The rigid cut handles constants without rank conditions.
+Adding the final atom's rank to the block cost in the preceding proof
+gives \src{Fourth}{solveFunctions_iff} with supplied ranks.
+The fifth-order type $Y=(((A\to A)\to A)\to A)\to A$ fails for
+every rank, since $1+r(A)\le r(A)$ would be necessary. The equation
+$U=\lambda x.d_A$ at $Y$ is solvable.
+
+\block{Why another support argument needs care.}
+Consider $f_1(f_2(\cdots(f_n\,c)))$ with independent $f_i:A\to A$.
+The target model for the single constant $c$ distinguishes $c$ from
+a different spare. All identities return $c$. Changing just one
+function to the constant spare changes the observation. Every support
+valid on all such assignments needs at least $n$ positions
+(\src{Obstruction}{necessary}). This lower bound uses independent environments. A match may
+restrict how these calls occur.
+
+\begin{prop}\label{tests}
+For a fixed closed component $t:A$ there exists a finite list of
+positive tests sufficient for replacing it in a solution. The number
+of tests is bounded by $A$ and the target model alone.
+\end{prop}
+\begin{proof}
+A test weakens $t$ into a context and applies it to typed syntactic
+arguments down to its result atom. Record the function that this
+application induces from values at $A$ to the common ground carrier,
+and the context length. There are finitely many such keys with length
+below $L$. For each key with a successful observation choose one
+realizing test. Its normal code belongs to the target pool.
+Agreement by conversion on that test preserves every successful
+observation at that key.
+
+To justify replacement, order observations by preservation of successes.
+At atoms require this in every level-preserving context extension.
+At arrows test on pairs of related syntactic arguments in every
+extension. Quotation preserves this relation and reflection respects
+ordered neutral observations. Induction on syntax gives preservation
+by substitution and self-relatedness of all terms.
+It suffices to test the same syntactic argument on both sides,
+by induction on type.
+First compare at the old argument, then use self-relatedness of the
+replacement and transitivity to change the argument. This permits
+simultaneous replacement. The target succeeds, so its code is preserved.
+\end{proof}
+
+The list in \src{Probes}{finite_tests} depends on $t$. Its representatives
+are chosen in a proof. Their sizes are unbounded by this argument.
+\src{Uniform}{preserve_layer} extends the rigid cut to these tests
+by concatenating exception lists. An effective bound on the expense
+needed to pass all such finite lists would suffice by
+\src{InterpolationBound}{decision}. That premise remains open here.
+
+
+\newsection{Reading Stirling's argument}
+
+The historical question~\cite{tlca} describes the one-atom case as
+settled. Stirling explicitly states a generalization on page 3
+of~\cite{lmcs}. Section 6.5 of the longer manuscript~\cite{long}
+outlines the changes. We distinguish the published mathematical claim
+from our verification of parts of it.
+
+\block{Where an atom matters.}
+Label each tree node with the result atom of its type.
+Entering a lambda body retains that atom. A variable jump to the
+argument supplied for its binder retains it too. Passing a rigid
+head and descending into one of its arguments can change the result
+atom. In a successful play this consumes a step of the target branch.
+The long manuscript bounds these changes by the depth of the goal.
+Removal of an unused subtree (T1) needs a spare of its own atom.
+Omission of a path (T2) and unfolding require compatible result atoms,
+as well as the original binding conditions. Stirling proposes replacing
+the goal size by its square in the final bound. We have not verified the
+transfer from individual plays to the paths of the extracted term.
+
+\block{Opening the target.}
+To compare two functions at a fresh argument one must keep that
+argument unavailable to the unknowns. Consider
+\[
+       \lambda z.\,X(\lambda a.z)\ \eqb\ \lambda z.z,
+       \qquad X:(o\to o)\to o,\quad a,z:o.
+\]
+A witness is $\lambda g.g\,d_o$. With a forbidden new $c:o$ the opened
+test is $X(\lambda a.c)=c$. There is one play and right size zero in
+the conventions of~\cite{lmcs}. At $p=1$ and $\delta=0$ the printed
+factor $p^2\delta N(n)+p-1$ in Theorem 9.11 vanishes. A long witness
+with no nonterminal tile could only have a constant ground body.
+No permitted constant equals $c$. Thus this factor cannot be applied
+unchanged with that extra prohibition. If $c$ is available, the
+constant function returning $c$ works. The comparison with tile size
+is on paper. Lean checks the closed test and its first positive search
+depth in \src{Examples}{no_tiny} and \src{Examples}{first_hit}.
+
+\block{Canonical interpolation.}
+There is a second way to avoid exposing a target binder. For left
+term $v$ with unknowns $x_1,\ldots,x_k$, put
+$w=\lambda x_1\ldots x_k.v$. The associated equation is $Z\,w=u$.
+Stirling's Proposition 5 in~\cite{long} restricts the solution to
+$\lambda z.z\,t_1\ldots t_k$ with closed long components. Beta
+contraction gives exactly simultaneous substitution.
+The reverse direction reads off those components. Without the
+restriction $\lambda z.u$ would solve every such equation by ignoring
+$w$. See \src{Interpolation}{canonical_iff} and
+\src{Interpolation}{ignoring}. The formalization also permits an arrow
+result and leaves its binders in place. In that case the packed term
+need not itself be eta-long.
+
+\block{Equality is material.}
+Dudenhefner's mechanized undecidability theorem~\cite{beta} concerns
+matching with beta alone. The conversion test used throughout this
+paper includes eta.
+
+\newsection{A counting test with a unique canonical answer}
+
+On page 52 of~\cite{long}, in the proof of Theorem 37, a count of at least
+$(k+1)m^j$ level-$j$ nodes is used to infer at least $k$ embedded
+occurrences of one variable. Definition 34 counts binding generations. A variable
+bound at the root is at level one. A variable bound in an argument
+block of a level-$j$ head is at level $j+1$. Definition 35 requires
+the same binder for an embedded occurrence. We test a reading that
+counts all nodes of a given level on an original solution path.
+
+Use one atom $o$ and put $D=o\to o$, $R=D\to o$, $X=R\to o$,
+$Y=X\to o$. Choose distinct binary constants $P,C_1,C_2$, distinct
+unary constants $F,G$ and a ground constant $d$. For $s=1,2$ put
+\begin{align*}
+ x_s &= \lambda k:R.\, C_s(k\,F)(k\,G),&
+ w &= \lambda u:Y.\,P(u\,x_1)(u\,x_2),\\
+ B_s(0)&=d,&
+ B_s(n+1)&=C_s(F\,B_s(n))(G\,B_s(n)).
+\end{align*}
+Use eta-long versions of $F,G$ when supplied as arguments. The
+interpolation equation is
+\[
+       V\,w=P(B_1(n))(B_2(n)),\qquad V:(Y\to o)\to o .
+\]
+Its goal contains no binders. Lean checks order seven and recursive
+arity one for the type of $V$ (\src{Levels}{dimensions}). To compare
+with the manuscript, Definitions 2, 8 and 9 count only unknowns.
+Here $V$ is the sole unknown, so $m=1$ even with binary constants.
+
+\begin{prop}
+Among canonical solutions with a closed long component, the unique
+answer up to alpha is $\lambda z.z\,U_n$, where
+$U_n=\lambda x:X.T_n$ and $T_0=d$,
+$T_{i+1}=x(\lambda y.y\,T_i)$ with a new binder each time.
+\end{prop}
+\begin{proof}
+Substitution gives the two required trees by induction.
+Conversely, take a long component $\lambda x.M$. Induct on depth,
+allowing any number of older $y$ variables, all assigned $F$ in
+both runs. At positive depth the outputs have different heads
+$C_1,C_2$. Neither a constant nor an older $y$ can supply both. Hence $M=x(\lambda y.N)$. For the first input, the two
+child calls differ in the newest binder and require heads $F$ and
+$G$, respectively. Constants, $x$ and all older variables fail this
+comparison. Therefore $N=y\,M'$. Retain the left child for both
+inputs. The new older binder is now $F$ in both, and the induction
+applies to $M'$. At depth zero only $d$ can give the required leaf.
+\end{proof}
+
+This gives minimality among canonical solutions. Without that
+restriction, the function ignoring $w$ and returning the goal works.
+Lean uses zero-based binder identifiers starting with $z$ at 0
+and $x$ at 1. A separate scan counts binding generations starting
+at one. The scan records the distinct identifiers $2,3,\ldots,n+1$
+at generation three. See \src{Counting}{unique} and \src{Levels}{count_test}.
+
+\block{Comparison on paper.}
+Under Definition 34, $z$ is at level one, each occurrence of $x$ at
+level two and each $y$ at level three. At $n=k+1$ with $k>0$ the
+threshold for $j=3$ is met. No level-three occurrence is embedded
+under Definition 35, since each has a different binder.
+
+This rules out that unrestricted path count. The calls in this
+example produce observable constructors. An argument limited to
+noncontributing regions or to a fixed binder needs its own hypotheses
+and count. The example does not contradict the final depth bound
+or the decidability theorem.
+
+\newsection{Retractions, verification and remaining work}
+
+\block{Simple retractions.}
+For simple types $\rho,\tau$, use unknowns
+$F:\rho\to\tau$ and $G:\tau\to\rho$ in
+$\lambda x.G(Fx)\eqb\lambda x.x$. The environment for both maps
+is existential. With the available spares, one can close any extra
+free variables by constant functions at their result atoms.
+Conversely closed witnesses qualify in the empty environment.
+This proves \src{Retraction}{retract_iff} in the stated signature.
+For the pure environment formulation on paper, turn the finitely
+many rigid constants of witnesses and their conversion derivation
+into distinct fresh parameters of the same types.
+The argument does not require closed combinators in a pure,
+empty signature.
+
+Regnier and Urzyczyn~\cite{reg} study affine retractions over many
+atoms and prove that mutual simple retraction implies isomorphism.
+Stirling's separate tableau addresses general simple retractions
+over several base types~\cite{retract}. Polymorphic retractions in
+System F are a different question. The proposed implication for
+recursive types in TLCA 17 uses a polymorphic conjecture~\cite{reg,tlca}.
+Simple matching gives no rule for universal instantiation and does
+not settle that conjecture.
+
+\block{What the machine checked.}
+The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
+inventory and verification report. Run \decl{python3 -B scripts/check.py}.
+The build uses only local modules and Lean's \decl{Init}, checks named
+theorems individually (287 across 39 modules), runs examples and invokes
+\decl{leanchecker --fresh} on all modules. The allowed dependencies
+are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
+The search computes its bounds without choosing semantic
+representatives. The links in the text point to the verified Lean revision. Fresh replay uses the Lean kernel.
+Codex produced this development and text. Separate AI agents reviewed
+the mathematics and the code. There has been no external peer review.
+
+\block{Remaining step.}
+An effective bound on the expense of one reduced-alphabet solution
+per solvable input would suffice. The result on positive tests
+gives another sufficient condition. Neither supplies the unrestricted
+bound. The statements about Stirling's intended use of the counts
+remain a reading of the argument, separate from the formal examples.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{tlca} P. Urzyczyn. TLCA Open Problems,
+\href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{21, Higher-order matching with many atoms}
+and \href{https://tlca.di.unito.it/opltlca/opltlcasu24.html}{17, recursive types}.
+\bibitem{pad} V. Padovani. \href{https://doi.org/10.1017/S0960129500003108}{Decidability of fourth-order matching}. MSCS 10 (2000), 361--372.
+\bibitem{lmcs} C. Stirling. \href{https://lmcs.episciences.org/757/pdf}{Decidability of higher-order matching}. LMCS 5(3:2), 2009.
+\bibitem{long} C. Stirling. \href{https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab\&repid=rep1\&type=pdf}{An introduction to decidability of higher-order matching}.
+Long manuscript, Proposition 5 and Sections 6.1--6.5.
+\bibitem{stat} B. Srivathsan and I. Walukiewicz. \href{https://www.labri.fr/perso/igw/Papers/igw-statman.pdf}{An alternate proof of Statman's finite completeness theorem}.
+\bibitem{beta} A. Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.FSCD.2025.17}{Mechanized undecidability of higher-order beta-matching}. FSCD 2025.
+\bibitem{reg} L. Regnier and P. Urzyczyn. \href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}. Corrected version, 2002.
+\bibitem{retract} C. Stirling. \href{https://doi.org/10.1007/978-3-642-39212-2_36}{Proof systems for retracts in simply typed lambda calculus}. ICALP 2013, 398--409.
+\end{thebibliography}
+\endgroup
+\end{document}

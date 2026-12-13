@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Build the working paper from its single editable source in a fresh directory."""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "paper" / "paper.tex"
+PDF = SRC.with_suffix(".pdf")
+PIN = "Tectonic 0.17.0"
+
+
+def main():
+    flags = argparse.ArgumentParser(description=__doc__)
+    flags.add_argument("--offline", action="store_true", help="use cached TeX resources only")
+    flags.add_argument("--verify", action="store_true", help="compare the PDF byte for byte")
+    args = flags.parse_args()
+    exe = shutil.which("tectonic")
+    if not exe:
+        raise SystemExit(PIN + " is required")
+    version = subprocess.check_output([exe, "--version"], text=True, timeout=15).strip()
+    if version != PIN:
+        raise SystemExit(f"Expected {PIN}. Found {version}")
+    (ROOT / "work").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ROOT / "work", prefix="typeset-") as folder:
+        tmp = Path(folder)
+        shutil.copyfile(SRC, tmp / SRC.name)
+        env = dict(os.environ, TMPDIR=folder, SOURCE_DATE_EPOCH="1797120000",
+                   TZ="UTC", RAYON_NUM_THREADS="1")
+        cmd = [exe, "--untrusted", "-Z", "deterministic-mode", "--keep-logs", "--reruns", "2"]
+        if args.offline:
+            cmd.append("--only-cached")
+        subprocess.run(cmd + [SRC.name], cwd=tmp, env=env, timeout=150, check=True)
+        log = (tmp / "paper.log").read_text(errors="replace")
+        issues = [line for line in log.splitlines() if any(key in line for key in
+                  ("Overfull", "Missing character:", "undefined references",
+                   "LaTeX Warning:", "Package hyperref Warning:"))]
+        if issues:
+            raise SystemExit("\n".join(issues[:20]))
+        result = tmp / PDF.name
+        if args.verify:
+            if result.read_bytes() != PDF.read_bytes():
+                raise SystemExit("The checked-in PDF differs from this clean build")
+            print("Clean build matches paper/paper.pdf")
+        else:
+            result.replace(PDF)
+            print("Built paper/paper.pdf")
+
+
+if __name__ == "__main__":
+    main()

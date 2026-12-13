@@ -35,6 +35,30 @@ The size convention matters. Definition 7.9 counts simple tiles having atomic le
 
 This is not a counterexample to ordinary Definition 2.3 with an available c. In that case λg.c is legal. The forbidden set of Definition 3.6 comes from binders of right terms and the external test from p. 3 needs separate handling. It is also not a refutation of decidability or of Theorem 37. Fact 7.10 already gives a positive allowance in this example. The prose on p. 50 counts a term involving (δ + p)N(n). We do not silently substitute that expression for the printed bound. It would need a proof.
 
+## Counting variable occurrences on a path
+
+The [long manuscript](https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab&repid=rep1&type=pdf#page=52) uses a count in the proof of Theorem 37 after Definition 47. A literal reading takes at least (k + 1)mʲ level-j occurrences on any single original path to guarantee at least k embedded occurrences labelled by the same variable. Test this for a *smallest canonical* solution. Definitions 2, 8 and 9 use the maximum recursive arity of the unknown types. It is independent of the size of the goal.
+
+Use one atom o, types D = o → o, R = D → o, X = R → o, Y = X → o, binary constants P, C₁, C₂, unary constants F, G and a ground d. Choose the symbols distinct. For s = 1,2 use
+
+    xₛ = λk:R. Cₛ (k F) (k G)
+    w  = λu:Y. P (u x₁) (u x₂)
+    Bₛ(0)   = d
+    Bₛ(n+1) = Cₛ (F Bₛ(n)) (G Bₛ(n))
+    V w = P (B₁(n)) (B₂(n))
+
+Pass F and G in eta-long form. This is the associated interpolation of the matching equation with u free in the body of w. The single interpolation unknown V has type (Y → o) → o, order 7 and arity 1. The goal is binder-free. The canonical answer is λz.z Uₙ, with
+
+    Uₙ = λx:X. Tₙ
+    T₀ = d
+    Tᵢ₊₁ = x (λy. y Tᵢ)
+
+Use a new y at each step. Substitution proves success by induction. To see uniqueness, keep both inputs and allow any older y variables already assigned F. At positive depth the two required outputs start with different binary constants. A rigid constant head gives the same head in both cases. An older y would give F. Thus x must be the head. Its argument is λy.N. At the first input, two sibling calls have the same older assignments but differ on the newest y and require the distinct heads F and G. Only this y can work. Now keep the left child at each input, adding F to the older assignments. Recurse on the argument of y. At zero only d can give the required leaf. This forces the entire component, including in the presence of other typed constants. The unrestricted interpolant λz.P (B₁(n)) (B₂(n)) is legal outside the canonical restriction.
+
+By Definition 34, z is level 1, each x is level 2 and every y is level 3. Though each x refers to the same binder, each occurrence introduces a different y. No y is embedded under Definition 35. For n = k + 1 and k positive the number of y occurrences is (k + 1)m³. This disproves the literal count on the original path. It does not disprove the final bound. Each of these calls makes visible output. A version counting only noncontributing stages requires a separate proof. The next question is how to control the number of distinct introducing occurrences per level.
+
+[Spines](../formal/Spines.lean) and [Forced](../formal/Forced.lean) prove the head analysis. [Counting.unique](../formal/Counting.lean) gives uniqueness with exactly the stated canonical predicate. [Levels](../formal/Levels.lean) checks order, arity and the list of distinct binder identifiers in this unary path. The comparison to Definitions 34 and 35 is on paper. The code does not interpret arbitrary partition trees or their unfoldings.
+
 ## Retractions and #17
 
 For simple types ρ, τ, use two unknowns of types ρ → τ and τ → ρ and the equation λx.G (F x) = λx.x at ρ → ρ. The ambient finite parameter context is shared and existential. In one direction substitute the coder and decoder. In the other read them from the simultaneous substitution. Constants in the two witnesses can be regarded as extra free parameters of their declared types. Formally the Lean reduction `retract_iff` allows rigid constants and an ambient context. The additional pencil-and-paper translation to pure syntax replaces the finitely many rigid names used throughout the witnesses and a conversion derivation by distinct fresh variables in an extended context. Choose names avoiding all binders. Renaming, application, abstraction, beta and eta then remain valid, including freshness in eta. This does not produce closed combinators in the empty pure language.
