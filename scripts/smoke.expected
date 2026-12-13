@@ -59,3 +59,8 @@ false
 [(3, true), (5, true), (7, true), (9, true)]
 [(true, false, false, true), (true, false, false, false)]
 [true, false]
+[([[0], [0, 1]], [9, 8], [3, 3], false, true), ([[0], [0, 1], [0, 1]], [9, 8], [3, 3], false, true)]
+[[[0], [0, 1], [0, 1, 2]], [[0], [0, 1], [1, 2]], [[0], [0, 1], [0, 1, 0]]]
+[3, 2]
+[([6, 1], [2], true), ([6, 1], [2], false)]
+[true, false]

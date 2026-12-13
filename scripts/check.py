@@ -32,7 +32,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Tally Numbered Saving Together Histogram HeadLabels LeafTies "
            "StretchWidth Pruning Restricted Carried Charged Windows LocalDemand Endpoints "
            "Neutral Visible Unwrap ProjectionList Unseen Exposure Prefixes "
-           "ExposureExamples HiddenBodies Varying Sections Shared SharedTest SharedExamples").split()
+           "ExposureExamples HiddenBodies Varying Sections Shared SharedTest SharedExamples "
+           "PathWords PathRelation TypeMaps Reduction PathFactor SmallCarrier PathCases "
+           "TargetAlphabet TargetTypes PathLimits OneTarget").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

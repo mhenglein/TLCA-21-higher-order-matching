@@ -1,3 +1,4 @@
+import OneTarget
 import SharedExamples
 import HiddenBodies
 import Endpoints
@@ -164,3 +165,23 @@ open Matching.Exposure Matching.Exposure.Varying in
 
 open Matching.Exposure.Varying in
 #eval [Shared.passes g, Shared.passes Exposure.Varying.ignore]
+
+open Matching.PathWords Matching.PathWords.Cases in
+#eval [false,true].map (fun t => let p := family t 2
+  (budget p, p.unknowns.map Ty.order, (reduced p).unknowns.map Ty.order,
+   AtomPath.sorted p, accepts p))
+
+open Matching.TargetTypes in
+#eval [PathWords.budget skip, chopped, PathWords.tree (ident back [])]
+
+open Matching.TargetTypes in
+#eval [PathWords.budget skip, chopped].map (fun p => (PathWords.trim p Op).order)
+
+open Matching.TargetTypes Matching.TargetTypes.Example in
+#eval [false,true].map (fun m => let p := start m
+  (p.unknowns.map Ty.order, (restrict p).unknowns.map Ty.order,
+   check (sub (push Example.yes empty) (small m).lhs) (small m).rhs))
+
+open Matching.TargetTypes Matching.TargetTypes.Example in
+#eval [check (Matching.trim (symbols clash.rhs) clash.lhs) clash.rhs,
+  check (restrict clash).lhs (restrict clash).rhs]
