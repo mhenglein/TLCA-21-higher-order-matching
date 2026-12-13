@@ -1,3 +1,4 @@
+import PieceTests
 import CallTags
 import CallChecks
 import FeedCases
@@ -228,3 +229,12 @@ open Matching.Permissions Matching.Permissions.Checks in
 #eval (needed twice chosen == keep,
   run 2 trial chosen (enabled keep) == nf twice.rhs,
   run 2 trial chosen (enabled [keep.head!]) == nf twice.rhs)
+
+open Matching.Pieces in
+#eval
+  let body : Tm [A ⇒ A,A] A := .app (.var .vz) (.var (.vs .vz))
+  let e : Sub [A ⇒ A,A] [A] := push (ident A [A]) (push (.var .vz) empty)
+  let symbolic := sub (row 7 e) body
+  let underBinder : Tm [A] (A ⇒ A) := .lam (.con 7)
+  (nf symbolic, nf (plug (recover 7 e) symbolic), nf (sub e body),
+    nf (plug (recover 7 e) underBinder))

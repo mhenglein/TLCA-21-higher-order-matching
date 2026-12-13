@@ -5096,5 +5096,73 @@
   "Matching.Permissions.Checks.neither": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Pieces.under": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.interpret": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.restore": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.increases": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.agree": [],
+  "Matching.Pieces.surviving": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.lifted": [
+    "propext"
+  ],
+  "Matching.Pieces.shape": [
+    "propext"
+  ],
+  "Matching.Pieces.head_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.at_name": [
+    "propext"
+  ],
+  "Matching.Pieces.before": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.reinstate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.filled": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.normal_recover": [],
+  "Matching.Pieces.row_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.transfer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.tracks": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.open_tests": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
