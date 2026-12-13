@@ -1,3 +1,5 @@
+import Endpoints
+import LeafTies
 import FactorTests
 import Whole
 import Two
@@ -123,3 +125,21 @@ open Matching.Parameter in
 open Matching.Parameter in
 #eval [ident A [],.lam (Middle.fork (.con 0) (Middle.fork (.con 0)
     (Middle.fork (.var .vz) (.con 0))))].map (fun t => answer? t Middle.target)
+
+open Matching.Tally.LeafTies in
+#eval [none,some 8,some 0].map (fun x =>
+  (check (sub (subAt x) trial.lhs) trial.rhs,
+   Tally.mass (Tally.copies (B,x)) (subAt x),
+   Tally.total (Tally.copies (B,x)) A (nf Tally.LeafTies.right),
+   Tally.extra (code (Interpolation.pack A (subAt x)))))
+
+open Matching.Tally.LeafTies in
+#eval (Tally.mass Tally.slots (subAt none),Tally.total Tally.slots A (nf trial.rhs),
+  Visibility.heads (nf trial.rhs))
+
+open Matching.Recall in
+#eval [0,1,2,3].map (fun n => (Tally.mass Tally.slots (push (solution n) empty),
+  StretchWidth.target (instanceAt n) n,StretchWidth.bound (instanceAt n) n))
+
+open Matching.Recall in
+#eval [0,1,2,3].map (fun j => (Live.width (replay j),StretchWidth.recent (some 1) (replay j)))

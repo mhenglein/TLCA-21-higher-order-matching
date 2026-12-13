@@ -50,3 +50,7 @@ false
 [some true, some false, none]
 [false, true, false, false]
 [none, none]
+[(true, 1, 0, 6), (true, 1, 0, 6), (true, 1, 0, 5)]
+(1, 4, 5)
+[(0, 0, 2), (0, 18, 22), (0, 92, 98), (0, 330, 338)]
+[(1, 0), (2, 1), (3, 2), (4, 3)]

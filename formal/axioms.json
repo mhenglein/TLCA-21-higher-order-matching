@@ -3231,5 +3231,426 @@
   "Matching.Parameter.binary_pair": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Tally.variable_head": [],
+  "Matching.Tally.const_head": [],
+  "Matching.Tally.neutral_app": [
+    "propext"
+  ],
+  "Matching.Tally.read_reflect": [
+    "propext"
+  ],
+  "Matching.Tally.stable_term": [
+    "propext"
+  ],
+  "Matching.Tally.change": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.original": [
+    "propext"
+  ],
+  "Matching.Tally.extend_ok": [],
+  "Matching.Tally.source_app": [
+    "propext"
+  ],
+  "Matching.Tally.hit_zero": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.finish": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.cut_stable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.empty": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.join": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.positive": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.cheaper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.full": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.cut_saves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.ren_extra": [
+    "propext"
+  ],
+  "Matching.Tally.ren_saves": [
+    "propext"
+  ],
+  "Matching.Tally.baseline": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.variation": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.shorter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.packed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.control": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.reduce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.trimmed_exists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.nonleaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.histogram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.simultaneous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.multiplicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.slot_total": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.slot_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.counts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.function_label": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.long_code": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.all_fixed": [
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.solves": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.normal": [],
+  "Matching.Tally.LeafTies.inner_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.body_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.extra_min": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.silent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.minimum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.tied": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.LeafTies.spare_tie": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.parts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.filtered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.root_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.of_narrow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.necessary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.stays": [],
+  "Matching.StretchWidth.free_spare": [
+    "propext"
+  ],
+  "Matching.StretchWidth.kept": [
+    "propext"
+  ],
+  "Matching.StretchWidth.unused": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.preserve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.atoms": [],
+  "Matching.StretchWidth.guarded": [],
+  "Matching.StretchWidth.labels": [
+    "propext"
+  ],
+  "Matching.StretchWidth.varies": [
+    "propext"
+  ],
+  "Matching.StretchWidth.exists_min": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.atom_limit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.feed_le": [
+    "propext"
+  ],
+  "Matching.StretchWidth.component": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.paid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.portion": [
+    "propext"
+  ],
+  "Matching.StretchWidth.outside": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.starts_more": [],
+  "Matching.StretchWidth.starts_arg": [],
+  "Matching.StretchWidth.older": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.old_lam": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.old_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.old_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.old_reset": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.block_le": [
+    "propext"
+  ],
+  "Matching.StretchWidth.smaller": [
+    "propext"
+  ],
+  "Matching.StretchWidth.ready_more": [
+    "propext"
+  ],
+  "Matching.StretchWidth.ready_head": [
+    "propext"
+  ],
+  "Matching.StretchWidth.charge_left": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.enough": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.sum": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.left": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.at_head": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.atomic": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.pay": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.covers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.at_most_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.needs_recent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.lower_aux": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.room": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.enter_one": [],
+  "Matching.StretchWidth.replay_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.collect_ok": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StretchWidth.local_exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.tight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.ordinary": [],
+  "Matching.Tally.no_cost": [
+    "propext"
+  ],
+  "Matching.Tally.no_rigid": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Tally.separation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
