@@ -7,7 +7,7 @@ trap 'rm -rf "$run_dir"' EXIT
 export TMPDIR="$run_dir"
 export LEAN_PATH="$run_dir"
 cd formal
-for module in Syntax Semantics Normal Generate Support Search Retraction Examples FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders Visibility Prune Layer Weight Rigid Dependence Observe Coordinates Positions Thin Width Refold Expense Fourth Spines Forced Counting Levels PathCost Reuse Sharp Live Moves Trim Compact LiveDecision Whole Two AtomPath SortCut Mixed Cycle
+for module in Syntax Semantics Normal Generate Support Search Retraction Examples FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders Visibility Prune Layer Weight Rigid Dependence Observe Coordinates Positions Thin Width Refold Expense Fourth Spines Forced Counting Levels PathCost Reuse Sharp Live Moves Trim Compact LiveDecision Whole Two AtomPath SortCut Mixed Cycle Minimal Boundary Alternating Tight
 do
     lean -DwarningAsError=true -o "$run_dir/$module.olean" "$module.lean"
 done

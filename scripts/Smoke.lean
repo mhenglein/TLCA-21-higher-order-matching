@@ -1,6 +1,7 @@
 import Whole
 import Two
 import Cycle
+import Tight
 open Matching Matching.Examples
 def one : Problem := ⟨[A],A,.var .vz,.con 3⟩
 def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
@@ -29,3 +30,12 @@ def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
 #eval AtomPath.solveSorted other
 #eval [loopProblem, AtomPath.cyclic, fifthProblem].map AtomPath.sorted
 #eval AtomPath.fuel AtomPath.cyclic
+
+open Matching.AtomPath
+#eval [branchDepth (nf leaf.rhs),changes 0 (code (Interpolation.pack A leafSub))]
+def traceExample (n : Nat) : Nat × Nat × Bool :=
+  let p := Alternating.problem n
+  let t := Interpolation.pack (Alternating.T (n+1)) (push (Alternating.witness n) empty)
+  (branchDepth (nf p.rhs),changes p.result.result (code t),
+    check (.app t (Interpolation.close p.lhs)) p.rhs)
+#eval [0,1,2,3].map traceExample

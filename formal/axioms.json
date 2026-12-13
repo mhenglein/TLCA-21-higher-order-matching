@@ -1393,5 +1393,136 @@
     "Quot.sound",
     "propext"
   ],
-  "Matching.AtomPath.same_sort_limit": []
+  "Matching.AtomPath.same_sort_limit": [],
+  "Matching.AtomPath.head_count": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.spare_heads": [
+    "propext"
+  ],
+  "Matching.AtomPath.app_improves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.empty_improves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.cut_improves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.same_profile": [
+    "propext"
+  ],
+  "Matching.AtomPath.feed_improves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.pack_improves": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.alphabet": [],
+  "Matching.AtomPath.improve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.smallest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.leaf_fits": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.leaf_exact": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.flip": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.classify": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.last": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.split_head": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.at_leaf": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.below": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.le_branch": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.runs": [],
+  "Matching.AtomPath.Alternating.right_code": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.left_code": [
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.tower_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.depth_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.force_changes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.lower_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.Alternating.tight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.sharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.least_exists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.one_more": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.AtomPath.tight_minima": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
 }
