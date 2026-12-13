@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/00609ec100e5b3aa0121fd57daf710895b0dc37b/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7a6e1410daacd4497e664d555a12beb94069ef0f/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -46,20 +46,16 @@ Paweł Urzyczyn asked whether higher-order matching is decidable with
 arbitrarily many base types. Colin Stirling states that his method extends
 to this setting. We examine the use of base types and give a separate,
 machine-checked decision procedure for positive matching through order
-four. We bound changes of result atom along a solution path by a
-quantity computed from the target. We prove a sharp bound for
-canonical answers at every target depth. The method decides
-further inputs, including some with cycles between atoms. At any
-order we decide whether a solution exists with at most a given
-number of distinct free function variables in each subterm of its
-long components. Even with the left side fixed, the required
-number can grow without bound. A finite test on the left term and
-target supplies a sufficient width for some inputs at every order.
-We can remove some repeated calls and fix certain unknowns
-from the target alone. Adapting Padovani's cellular terms,
-we decide all orders for targets that reduce in long form to
-a ground variable or constant after leading lambdas. This also
-handles shared calls under rigid heads. The unrestricted
+four. We prove a sharp bound on changes of result atom for canonical
+answers with first-order targets. At all orders we decide matching
+with a given bound on the number of free function variables per
+subterm. This number can grow without bound even for one fixed
+left side. Adapting Padovani's cellular terms, we decide matching
+when the long target ends in a ground variable or constant after
+leading lambdas. For a map $r$ from a ground atom and a finite set
+of rigid symbols, we decide when solving $G\circ t=r$ reduces to
+solving $H\circ t=\mathrm{id}$ for every input map $t$ omitting
+those symbols. This includes inputs with unknowns. The unrestricted
 stopping theorem remains unverified here.
 \end{abstract}
 
@@ -1833,6 +1829,315 @@ four unconditionally would give a false negative
 using the target. Any general proof by width must allow it
 to affect the bound.
 
+\newsection{Changing rigid symbols and restoring solutions}
+
+A change of signature $F$ assigns to each typed rigid symbol a
+closed term of the same type. Extend it to terms by replacing the
+original occurrences simultaneously. Never apply $F$ again to
+the inserted terms. Write $Fv$ for this operation and $F\sigma$
+for its application to each component of a substitution.
+
+\begin{lemma}\label{restore}
+If $v\sigma\eqb u$, then $(Fv)(F\sigma)\eqb Fu$.
+For a converse, let $P=(v,u)$ and $Q=(v',u')$ have result types
+$A,B$ and unknown contexts $\Gamma,\Delta$. Suppose there is a
+closed $h:B\to A$ and a substitution $\rho$ from $\Gamma$ into
+$\Delta$ satisfying
+\[
+             v\rho\eqb h\,v',\qquad h\,u'\eqb u .
+\]
+Then every solution of $Q$ gives a solution of $P$.
+\end{lemma}
+\begin{proof}
+Closed replacements commute with weakening and substitution,
+so they preserve the generating conversion rules
+(\src{Relabel}{respects}, \src{Relabel}{forward}). In the other
+direction let $\tau$ solve $Q$. Substituting $\tau$ throughout
+the first equation gives $v(\rho\tau)\eqb h(v'\tau)\eqb h\,u'$.
+The second equation gives the required result. Each original
+unknown gets one term, including across repeated calls
+(\src{Restore}{backward}).
+\end{proof}
+
+\block{A computable choice.}
+Take $Q=(Fv,Fu)$. For each symbol in the target, choose its first
+argument whose type is exactly its result atom. Replace the
+symbol by that projection. Leave it unchanged if there is no
+such argument. To propose a repair of a ground result $x$ of the
+target's result atom, apply $u$ to $x$ in every slot of this atom
+and to spares in all other slots. Leave other ground results
+alone. At a function type make the repair pointwise after all
+arguments. This defines $h$ on the whole result and $\rho$ on
+each unknown. Check both equations of the lemma by normalization.
+
+When these checks and the structural check of Section~\ref{exposed}
+on $Q$ succeed, we have a decision (\src{Project}{exact_test}).
+A negative answer to $Q$ suffices even without the repairs.
+An extra refutation test replaces all non-target symbols by spares
+and looks for the conflict of Section 30.
+
+For both equations targeting $\lambda z.C\,z$ in Section 30,
+$C$ becomes the identity. The checks succeed. The positive
+search now needs only depth three, and masking $E$ gives the
+negative verdict (\src{ProjectExamples}{gained}).
+
+\newsection{An exact test for reducing to identity}\label{factor}
+
+Say that $r:A\to C$ \emph{factors through} $t:A\to B$ if some
+$G:B\to C$ satisfies $G\circ t\eqb r$. Here $r$ is closed.
+If $t$ is open in $\Delta$, the question is whether there are
+a closed substitution $\sigma$ for $\Delta$ and a closed $G$ with
+$G\circ(t\sigma)\eqb r$. The final unknown $G$ is separate
+from all unknowns in $t$ (\src{Factor}{factor}). For closed $t$,
+factoring the identity through $t$ means $t$ has a left inverse.
+
+Fix a finite list $K$ of typed constants. We ask when the following
+equivalence holds for \emph{every} type $B$ and input $t:A\to B$
+omitting every member of $K$. Write the equivalence as
+\[
+   r\text{ factors through }t
+    \quad\Longleftrightarrow\quad
+   \mathrm{id}_A\text{ factors through }t .
+   \tag{*}
+\]
+The restriction is syntactic and applies only to $t$. Both $G$
+and the solutions for the unknowns of $t$ may use $K$.
+The reverse implication always holds, by composing with $r$.
+
+Replace one symbol $s:D$ in $r$ by a parameter and put
+$r^s=\lambda x\,y.\,r[s:=y]\,x$, with fresh $x,y$.
+Repeat for $K$ in list order to obtain $w=r^K$.
+Each new parameter comes immediately after $x$. Thus for
+$K=[s_1,s_2]$ the parameters occur in order $y_2,y_1$.
+All copies of the same symbol use one parameter. Repeating a key
+introduces an unused parameter. The term $w$ avoids $K$.
+
+\begin{theorem}\label{universal}
+For closed inputs $t$, property $(*)$ holds universally if and only
+if $w$ has a left inverse. When $A$ is an atom this condition is
+decidable and is also necessary and sufficient for $(*)$ to hold
+universally over open inputs.
+\end{theorem}
+
+\begin{proof}[Closed inputs]
+Given $G\circ t\eqb r$, replace $s$ by the same fresh parameter
+in $G$ and $r$. Since $s$ is absent from $t$, this gives
+$G^s\circ t\eqb r^s$. Lean proves the substitution step by
+interpreting $s$ as the value of the parameter and using normal
+readback (\src{Parameter}{at_arg}, \src{Universal}{expose}).
+Supplying the original symbol as the argument gives the converse.
+Iteration gives equivalence of factoring $r$ and factoring $w$.
+A left inverse of $w$ now gives $(*)$. Conversely take $t=w$.
+The identity witnesses factoring $w$ through itself, so $r$ factors
+through $w$. By $(*)$, $w$ has a left inverse
+(\src{Universal}{criterion}).
+\end{proof}
+
+\newsection{Detecting a left inverse by two bits}\label{switch}
+
+The closed argument needs care for open $t$. A proposed $\sigma$
+may put symbols of $K$ into $t\sigma$. Abstracting them there
+would allow $\sigma$ to depend on the added parameters.
+We first prove a fact about a single closed map, using the
+realizable values and relation of Section 25. In this section
+interpret all rigid symbols by zero. Write $v(x)$ for evaluation
+of $v$ on a bit.
+
+\begin{lemma}\label{inverse}
+For closed $v:i\to B$ with source atom $i$, a left inverse exists
+if and only if $v(1)\not\preceq_i v(0)$.
+\end{lemma}
+\begin{proof}
+A left inverse is monotone on realizable arguments. If the
+comparison held, applying this inverse would imply $1\le 0$.
+
+For the converse, first suppose $B=D\to E$.
+By Section 25, failure of the comparison implies failure
+at some identical realizable argument $p:D$. We must turn $p$
+into a \emph{closed term}. Its realization may use arbitrary
+ground bits, whereas closed rigid values have been set to zero.
+
+Use a second bit $y$, independent of the source bit $x$.
+There is a closed $u:D$ such that the family $p_y$, equal to
+$p$ for $y=1$ and the value of $u$ for $y=0$, preserves the
+predicate of Section 26 for the two coordinates $x,y$.
+Indeed at a ground bit use the spare when switched off. The
+family is constant zero or the projection $y$. For a term
+evaluated in an environment, choose such a closed term for each
+environment entry and substitute. The predicate is preserved by
+term evaluation (\src{Switch}{close}).
+
+Consider $v(x)(p_y)$. It preserves the same predicate by
+application. The failed comparison at $y=1$ persists at $y=0$.
+At ground type the predicate \src{Routing}{Selects} requires
+a constant or a coordinate projection. Dependence on $x$ at
+$y=1$ forces projection onto $x$. At an arrow take an identical
+realizable argument witnessing failure at $y=1$. Hold it fixed
+for all four inputs and use induction at the smaller type
+(\src{Switch}{change}). Thus $\lambda x.v\,x\,u$ still fails
+the comparison (\src{Switch}{reduce}).
+
+Repeat until reaching an atom. It must be $i$, since all other
+atoms admit every comparison. The long form now has a single
+ground input $x$ and gives one at $x=1$. Only $x$ itself can do
+this, since any rigid head gives zero. The chosen arguments
+therefore give a left inverse by application. See
+\src{Switch}{identity} and \src{Switch}{exact_decoder}.
+\end{proof}
+
+\newsection{One replacement works for all open inputs}
+
+\begin{proof}[Completion of Theorem~\ref{universal}]
+Suppose $A=i$ and $w=r^K$ has a left inverse. We will find one
+change of signature $F$, fixing everything outside $K$, for
+which $Fr$ has a left inverse. In particular $F$ is independent
+of $t$, its unknowns and any proposed solution.
+
+For the empty list take the identity change of signature.
+For $K=s::L$ use induction on $L$ with target $r^s$.
+This gives a change $F$ fixing everything outside $L$ and
+a left inverse for $F(r^s)$. Its first argument after $x$
+is the parameter for $s$. By Lemma~\ref{inverse} and its
+argument step, there is a closed $u$ such that
+$\lambda x.F(r^s)\,x\,u$ still has a left inverse.
+Replace the entry for $s$ in $F$ by $u$, obtaining $F'$.
+Then
+\[
+             \lambda x.F(r^s)\,x\,u \eqb F'r .
+\]
+The change is simultaneous. An occurrence of $s$ inside
+a term previously chosen for a different symbol is left intact.
+Lean checks this by evaluating the two sides in the readback
+model (\src{Fixing}{apply_slot}, \src{Fixing}{specialize_all}).
+
+Let $k$ be a left inverse for $Fr$ for this final choice of $F$. Given
+$G\circ(t\sigma)\eqb r$, apply $F$ throughout. Since $Ft=t$,
+\[
+        (k\circ FG)\circ\bigl(t(F\sigma)\bigr)
+                   \eqb k\circ Fr \eqb \mathrm{id}_i .
+\]
+This is the required solution for identity
+(\src{Factor}{reduction}, \src{OpenFactor}{all_of_image}).
+Open inputs include the closed ones, so necessity follows too.
+
+To decide the universal condition, ask whether an unknown $k$
+solves $k\circ w\eqb\mathrm{id}_i$. Its target is terminal.
+Theorem~\ref{terminal} applies at any order. No algorithm
+for choosing the semantic witnesses in the proof is needed
+(\src{OpenFactor}{test_iff}).
+\end{proof}
+
+\block{An individual input.}
+Choose $K$ to contain every typed target symbol absent from $t$.
+If the test succeeds, decide the identity equation with the
+original unknowns and one final unknown. The open case uses
+\src{OpenFactor}{accepts} and \src{Factor}{solve}. The identity
+target is terminal (\src{OpenFactor}{match_iff}). No smaller allowed subset of the
+target symbols can succeed when this choice fails, by inclusion
+of the classes of inputs (\src{OpenFactor}{maximal}).
+Failure of the universal test is inconclusive for the particular
+equation.
+
+\newsection{Executing the test and checking types}
+
+\block{A shorter search.}
+For a closed map $v:i\to B$ use the proof of Lemma~\ref{inverse}.
+At $B=j$ fail if $j\ne i$, and otherwise check conversion with
+the identity. At $B=D\to E$, if $\ord(D)\le2$, try the projections
+onto ground arguments of the result atom of $D$ and the constant
+function returning its spare. The code generates this list by
+\decl{gen [] (D.arity + 1) [] D} (\src{Probe}{menu}).
+Recurse at $E$ with each candidate supplied to $v$. At higher
+argument orders use the terminal decision.
+
+To verify the list, take a closed argument of type $D$ in long
+form. Its parameters are all ground. Its body is either one of
+those parameters or has a rigid head. In the second case the
+value is always zero. Thus the list represents every possible
+closed value under the zero interpretation. Lemma~\ref{inverse}
+and its argument step show the test is exact
+(\src{Probe}{represent}, \src{Probe}{branch},
+\src{Probe}{inverse_iff}). In particular the universal test
+can use this shorter search for the abstracted parameters.
+
+\block{A constructor.}
+For $r=C:i\to i$ take $K=[C]$. Then $w=\lambda x\,f.f\,x$
+and $k=\lambda q.q\,(\lambda z.z)$ gives a left inverse.
+For $K=[]$ the test fails. Indeed, $C$ has no left inverse
+when interpreted as a constant function on two elements.
+Thus $G\circ\mathrm{id}=C$ succeeds. For a distinct rigid
+$E:i\to i$, $G\circ E=C$ fails. With $t=C$ the test returns
+no verdict although $G=\mathrm{id}$ works. These are calls of
+the closed-input wrapper \src{OpenFactor}{answer?}
+(\src{FactorTests}{closed_pair}).
+
+For the open input $t=X:i\to i$, the same assignment
+$X=C$, $G=\mathrm{id}$ solves the original task. Keeping $X=C$
+makes the identity task impossible. Choosing $X=\mathrm{id}$
+there solves it. This illustrates why the equivalence is about
+existence (\src{FactorTests}{changes}).
+
+\block{A connection with retractions.}
+For $X:i\to B$ and a target passing the universal test,
+$G\circ X=r$ holds for some $G,X$ exactly when $i$ is a
+retract of $B$. This is equivalent to $\en(B)=i$
+(\src{LastAtom}{exact_factor}). Indeed, an atom retracts
+into every type ending at that atom by ignoring arguments and
+supplying spares. A different result atom makes the comparison
+in Lemma~\ref{inverse} automatic. By composing these retractions
+we recover the general necessary head condition of Regnier and
+Urzyczyn~\cite[Lemma 3.3(2)]{reg} (\src{LastAtom}{same}).
+
+\newsection{A variable in a middle branch}
+
+Let $J:A\to A\to A$ and $d:A$ be rigid, with $A$ an atom. Put
+\[
+             r=\lambda z.J\,d\,(J\,z\,d).
+\]
+Selecting the first argument of $J$ twice gives $d$. Selecting
+the second argument twice also gives $d$. To reach $z$ we would
+need the second and then the first.
+
+\begin{prop}
+For every change of signature $F$, the map $Fr$ has no left
+inverse. For every list $K$, the universal condition of
+Section~\ref{factor} fails for $r$.
+\end{prop}
+\begin{proof}
+Use the zero interpretation of Section~\ref{switch}. A closed
+binary term applied to ground bits is constant or projects one
+of the inputs, by Section 26. Hence the two applications of
+$FJ$ give the same result for $z=0,1$ regardless of the value of
+$Fd$. A left inverse would distinguish them
+(\src{Middle}{no_decoder}). The construction of Section 34 rules
+out the universal condition. For each $K$, the term $r^K$ is
+a concrete input admitting a factorization of $r$ and no
+left inverse (\src{FactorTests}{avoided}).
+\end{proof}
+
+\block{Two matching equations.}
+For the fifth-order $U$ and $g$ of Section 23, consider
+\[
+     U\,g\eqb r,\qquad
+     \lambda z.U\,g\,\bigl(J\,d\,(J\,d\,(J\,z\,d))\bigr)\eqb r .
+\]
+Take $U=\lambda h.r$ for the first. For the second use the
+natural numbers, $d=0$, and
+$J(x,y)=\max(y-1,0)$ for $x=0$, with $J(x,y)=x$ otherwise.
+At $z=0$ and $z=2$ the argument to $U\,g$ is zero both times,
+but $r$ returns zero and one respectively. No solution exists.
+
+If $Fr$ is terminal, it must ignore its argument. The other
+possibility, identity, would have a left inverse. A constant
+answer for $U$ therefore solves even the transformed negative
+equation (\src{Middle}{flat}, \src{ProjectExamples}{erased}).
+No pointwise postcomposition can restore $r$, since interpreting
+$J$ by disjunction and $d$ by false makes $r$ the identity
+(\src{Middle}{no_pointwise}). Both equations receive no verdict
+from \src{Project}{answer?} with depth three
+(\src{ProjectExamples}{missed}). The separate proof of their
+answers leaves unrestricted matching open in this verification.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -1864,7 +2169,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (733 across 112 modules), runs examples and invokes
+theorems individually (836 across 126 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -1875,7 +2180,7 @@ the mathematics and the code. There has been no external peer review.
 \block{Remaining step.}
 An effective bound on the width of one long solution per solvable
 input would suffice. The argument for arbitrary order still needs
-a bound for constructed answers. Stirling's unfolding and the
+a bound for general targets with constructors. Stirling's unfolding and the
 extraction of compatible plays remain unverified here.
 
 \begingroup

@@ -6,12 +6,13 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**What changed.** At every order, Lean now decides targets that end in a single ground variable or ground constant after the leading lambdas of their long normal form. This covers both [previously missed identity targets](formal/CellExamples.lean). The proof adapts [Padovani’s cellular terms](https://arxiv.org/pdf/1210.3599). It also handles [several such requirements under rigid heads](research/observations.md#projection-targets-at-every-order), using the same solution for every call.
+**What changed.** Given a target map `r` from a ground atom, Lean [decides when we can replace it by the identity](formal/OpenFactor.lean) in every equation `G ∘ t = r` whose input map `t` omits specified constants. The final unknown `G` is separate. Other unknowns may recur in `t`. For a fresh unary symbol `C`, the equation `G ∘ X = C` with `X : A → B` and `C : A → A` is solvable exactly when `B` ends in atom `A`. [Proof and examples](research/observations.md#reducing-a-map-to-identity).
 
-**Remaining gap.** With a unary constructor `C`, [two equations targeting `λz.C z`](formal/Constructor.lean) receive no verdict from the combined decision or its depth-three test. Lean proves the first has a depth-four solution and the second has none. Unrestricted search eventually finds every positive input. This verification still lacks a general stopping rule for negative inputs.
+**Remaining gap.** The [new procedure](formal/Project.lean) resolves both previous unary examples. A [binary symbol used twice](formal/ProjectExamples.lean) gives a new pair where the procedure has no verdict at search depth three. Lean proves the two answers separately. Unrestricted search finds every positive input. A general stopping rule for negative inputs remains unverified.
 
 ## More checked results
 
+* At every order the [cellular decision](formal/CellDecision.lean) handles targets ending in a ground variable or constant after the leading lambdas of their long form. It adapts [Padovani’s cellular terms](https://arxiv.org/pdf/1210.3599) and handles [several requirements under rigid heads](research/observations.md#projection-targets-at-every-order) together.
 * [Removing unknowns with fixed outputs](formal/Residual.lean) preserves solvability. For a single ground constant, [one substitution and one conversion check suffice](formal/Literal.lean).
 * [Simplifying repeated calls](formal/Simplify.lean) can preserve every solution. [A family with one unknown called twice](formal/Classify.lean) has an exact description of its possible outputs.
 * [Finite tests](research/observations.md#a-computable-test-using-semantic-arguments) cover [both answers at every order from five up](formal/DemandExamples.lean). They include every target for a fixed left term that [forces growing width](formal/Family.lean). Width counts the distinct free function variables in each subterm of a long answer.
@@ -27,7 +28,7 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 112 modules from scratch, checks the [exact axioms](formal/axioms.json) of 733 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/00609ec100e5b3aa0121fd57daf710895b0dc37b) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 126 modules from scratch, checks the [exact axioms](formal/axioms.json) of 836 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7a6e1410daacd4497e664d555a12beb94069ef0f) use the checked revision. The full search bounds can be impractically large.
 
 The second command rebuilds the PDF from the single editable source and compares bytes. Omit `--verify` to write a new PDF. Use `--offline` with cached TeX resources.
 
