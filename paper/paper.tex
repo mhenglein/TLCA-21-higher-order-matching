@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ff882158ccffdbbcf06dcec4e56e857d46d971a8/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/00609ec100e5b3aa0121fd57daf710895b0dc37b/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -56,10 +56,11 @@ long components. Even with the left side fixed, the required
 number can grow without bound. A finite test on the left term and
 target supplies a sufficient width for some inputs at every order.
 We can remove some repeated calls and fix certain unknowns
-from the target alone. This decides every equation with a
-single ground constant as target. Two equations with opposite
-answers still escape the tests. The unrestricted stopping theorem
-remains unverified here.
+from the target alone. Adapting Padovani's cellular terms,
+we decide all orders for targets that reduce in long form to
+a ground variable or constant after leading lambdas. This also
+handles shared calls under rigid heads. The unrestricted
+stopping theorem remains unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -1402,7 +1403,7 @@ The original order-five input failed the type test. The smaller
 one passes (\src{DepthCases}{results}, \src{DepthCases}{smaller}).
 The formerly missed $U\,g=d$ now also succeeds (\src{Leaf}{gained}).
 
-\block{Two equations that still escape.}
+\block{Two limits of the fixed-output test.}
 Use only atom $A$ and put $D=A\to A$, $R=D\to A$,
 $g=\lambda k:R.k\,(\lambda x.k\,(\lambda y.x))$ and
 $U:(R\to A)\to D$. Write $I=\lambda z:A.z$. Then
@@ -1414,7 +1415,7 @@ $U:(R\to A)\to D$. Write $I=\lambda z:A.z$. Then
 have opposite answers. The first admits $U=\lambda h.I$.
 The second is impossible since the left body ignores $z$.
 Interpret $A$ by two elements and evaluate at both.
-The extended procedure gives no verdict on either input.
+Section 22 gives no verdict on either input. Section 24 resolves both.
 
 Indeed the observed variable in $I$ cannot be supplied by a closed
 ground term. The contraction leaves $g$ unchanged. To see why
@@ -1429,7 +1430,408 @@ at $\bot$ gives $\bot$ whereas $q(\bot)=v$.
 Thus $g$ is invalid. A table for $U$ returning the constant $v$
 function only at $g$ and constant failure otherwise makes either
 equation succeed with no successful test. Changing it to constant
-failure breaks success (\src{BoundTarget}{excludes}, \src{HiddenNo}{both}).
+failure breaks success (\src{BoundTarget}{Trial.excludes}, \src{HiddenNo}{both}).
+
+\newsection{Projection targets at every order}
+
+Call a long term \emph{terminal} if removing its leading lambdas
+leaves a single ground variable or a single ground constant.
+The variable may be bound by any of those lambdas. For example,
+$\lambda f\,x\,y.x$ is terminal when $x$ has ground type, even if
+$f$ has high order. The long form $\lambda f\,x.f\,x$ is not terminal.
+
+\begin{theorem}\label{terminal}
+For arbitrary simple types and any number of atoms, matching against
+a terminal long form is decidable. The same decision works for a
+family of such requirements under rigid heads in a single equation
+when the test \src{Shell}{shells} of Section~\ref{exposed} succeeds.
+\end{theorem}
+
+Padovani~\cite{cells} proved decidability results for atomic matching
+and minimal models. He gives a cellular representative for an
+observational equivalence class. We adapt his cell and stretching
+arguments to one positive observation at a time. We prove a width
+bound and use Theorem~\ref{live} to search. The proof needs no
+algorithm for computing Padovani's list of representatives.
+
+\block{The width to try.}
+Write $c(A)$ for the following number, called \src{Mould}{cap}
+in Lean. The arity $\ar(B)$ counts the outer arrows of $B$.
+\[
+ c(i)=0,\qquad
+ c(A\to B)=1+\max\{c(A)+\ar(B),\,c(B)\}.
+\]
+Thus $c(A_1\to\cdots\to A_m\to i)=m+\max_j c(A_j)$
+for $m>0$. Use the maximum over the declared unknowns, with
+zero for the empty stack. No count of all base types enters.
+
+For the example in Section 23, $D=A\to A$, $R=D\to A$
+and $H=R\to A$ have bounds one, two and three. The type of
+$U$ is $H\to A\to A$, so we try width $2+\max\{3,0\}=5$.
+This bounds the number of distinct free function variables at
+each subterm. A representative may have many more binders overall.
+
+\block{What one bit can see.}
+Interpret each base type by $\{0,1\}$ and use full function spaces.
+An arbitrary coloring $\chi(i,r)$ supplies a bit for each ground
+constant of atom $i$ and serial $r$. Every rigid function ignores
+its arguments and returns zero after full application.
+Suppose a ground term in a context has long form $x$.
+Set just that ground variable to one, every other ground variable
+and every ground constant to zero, and every function variable
+to the constantly zero function. Only $x$ can give one. Indeed,
+a ground application has a function head and yields zero. For a
+constant leaf, light up its typed serial instead and use zero for
+every variable. This is \src{Terminal}{leaf}.
+
+The next four sections show how to replace the solution terms once
+while preserving all these positive observations. We must do so
+before picking the particular leaf to test. Different occurrences
+of an unknown can contribute to different leaves.
+
+\newsection{Cells with ground inputs}
+
+For now set all rigid constants to zero, including the ground
+constants. We use the following restriction on assignments.
+At every ground type both bits are available. Close under
+evaluation of typed terms on assignments already available.
+Call the resulting values \emph{realizable}
+(\src{Signals}{Real}). In particular a realizable function
+applied to a realizable argument gives a realizable result.
+
+Fix the atom $i$ that we want to observe. At $i$ compare bits by
+implication, and at every other ground type allow every pair.
+Write $\preceq_i$ for the extension to arrows. Require
+$f(x)\preceq_i g(y)$ for all realizable $x\preceq_i y$.
+Related environments give related results by induction on terms.
+This proves reflexivity on realizable values by induction on
+their generation. Transitivity follows by induction on type,
+using reflexivity on the argument supplied to the middle function.
+To compare two realizable functions it therefore suffices to compare
+their results on identical realizable arguments
+(\src{Signals}{promote}).
+For example, the arrow comparison and transitivity give
+\[
+ f(x)\preceq_i g(x)\preceq_i g(y)
+       \quad\text{whenever }x\preceq_i y.
+\]
+The first inequality is the hypothesis on equal arguments.
+The second uses reflexivity of $g$.
+
+\block{Templates.}
+A template has ground holes of type $i$, local variables $\Delta$,
+a result type and an allowance $k$. We use finite hole sets
+(\src{Cells}{Small}). The two conditions in \src{Mould}{Kit}
+make sense for any index set.
+
+\begin{enumerate}
+\item In any ambient context $\Theta$ with a renaming of the local
+variables into it, put long terms of width at most $n$ in the
+holes. If $\Theta$ contains $h$ function variables and $h+k\le n$,
+there must be a term with the prescribed evaluation and width
+at most $n$ throughout. Require long form for an argument and
+neutral form for a head prefix.
+\item For any set $X$ and predicate on bit families indexed by
+$X$ containing the two constant families, lift the predicate to
+arrows by preservation on related families of inputs. The
+template must preserve this property of its holes and locals.
+\end{enumerate}
+
+Variables and the zero ground constant satisfy both conditions.
+Application uses a common allowance and index set. For separate
+templates, relabel into a disjoint sum first (\src{Cells}{Local.ap}).
+Abstraction costs one unit. Weaken the hole
+terms without increasing their width, build the body, then abstract.
+The parameter condition follows by application and abstraction of
+the lifted predicates. Fixing the holes to bits yields realizable
+values. One extra ground variable set to one and the ground spare
+for zero suffice to realize the prescribed bits
+(\src{Mould}{Kit.real}).
+
+\newsection{Selection and stretching}
+
+A cell is a ground template with just one local variable $y:A$
+and allowance $c(A)$. Freeze $y$ at any realizable value.
+If $J$ indexes the holes, use $X=\{0,1\}^J$ and the predicate
+that a bit family is constant or a coordinate projection.
+Any realizable value, held constant across $X$, satisfies the
+lifted predicate by induction on its generation
+(\src{Routing}{Real.routed}). Each hole supplies its own coordinate.
+Thus the output of the cell either is constant or always selects
+the same hole for that value of $y$ (\src{Cells}{chooses}).
+The choice can vary with $y$.
+For example, consider $y\,[\,]_1\,[\,]_2$ at
+$y:i\to i\to i$. Vary the inputs over $00,01,10,11$.
+The output vector must be one of
+\[
+                 0000,\quad 1111,\quad 0011,\quad 0101.
+\]
+A table for Boolean conjunction would give $0001$. Although
+it is monotone, it is excluded by this relation.
+
+\block{Generated observations.}
+Write $E_\Gamma$ for the realizable assignments to $\Gamma$.
+Generate functions $E_\Gamma\to\{0,1\}$ starting with zero and
+using a cell headed by a variable of $\Gamma$ with generated
+functions in its holes (\src{Cells}{Gen}). For the moment the
+result atom is $i$. Each generated function has a long representative
+of width at most $n$ if $h+c(A)\le n$ for every variable of type
+$A$ in $\Gamma$, where $h$ counts the function variables of
+$\Gamma$. Induct on the generation and apply the first template
+condition with the chosen variable as local
+(\src{Cells}{realize}).
+
+\block{Two groups of variables.}
+Split a context into outer variables $\Gamma$ and local variables
+$\Delta$. Write $e,d$ for their assignments. Say a family $v(e,d)$
+is local with allowance $k$ if it is computed by a template on
+$\Delta$ with that allowance, whose holes receive generated
+observations of $e$ alone (\src{Cells}{Local}).
+Assume $c(A)\le k$ for every local variable of type $A$.
+
+Let $F_e$ be any monotone test from bit functions on $E_\Delta$
+to bits, ordered pointwise. Suppose $e\mapsto F_e(v(e,-))$
+is generated over $\Gamma$ for every such local ground $v$.
+Then it is generated for every ground observation generated over
+the combined context (\src{Stretch}{separate}).
+
+The key calculation is valid for each monotone test $F$ and
+each bit function $u$.
+\[
+              F\bigl(\lambda d.F(u)\bigr)=F(u).
+\]
+If the answer is one, the new input is pointwise greater or equal.
+If the answer is zero, it is pointwise smaller or equal.
+Monotonicity gives the equality in both cases
+(\src{Stretch}{stretch}).
+
+\newsection{Separating variables under lambdas}
+
+\block{Proof of separation.}
+Induct on the generated observation. Zero is local.
+For a cell headed by an outer variable let $C_e$ denote its action
+on its holes, and let $u_j(e,d)$ be their contents.
+By induction $e\mapsto F_e(u_j(e,-))$ is generated for each $j$.
+Form the generated observation
+\[
+                 s(e)=C_e\bigl((F_e(u_j(e,-)))_j\bigr).
+\]
+We may use $s$ as a single ground hole of a local template.
+Testing this new constant-in-$d$ function gives the desired bit.
+If $C_e$ is constant, the inputs to the test coincide. If $C_e$
+selects $j$, use stretching for $u_j(e,-)$
+(\src{Stretch}{outer}).
+
+For a cell headed by a local variable the cell can be composed
+with local templates in all its holes, since the allowance covers
+its head. It therefore suffices to reduce the children to that case.
+Consider one hole at a time with the others fixed. Composing the
+test with the cell gives a monotone test of this hole, since the
+cell acts by a selection or a constant at every $d$.
+Induction on the finite list of holes and the induction hypothesis
+for each child give the result
+(\src{LocalCells}{combine}, \src{Stretch}{many}, \src{Stretch}{inner}).
+This argument concerns a specific test. No single local template
+has to simulate the original input on every test.
+In the outer case $F_e$ is essential. A child $u_j$ may still
+use the local assignment $d$. Replacing that child directly by
+an outer term would lose those uses before testing. Instead the
+induction supplies the entire function $e\mapsto F_e(u_j(e,-))$.
+
+\block{Higher types.}
+At an arrow, a test compares functions only on realizable values.
+Move its first argument into the local context. Given a monotone
+test $F$ on families $u(d)$ of realizable functions, define the
+body test on $v(d,x)$ to give one exactly if there is a realizable
+family $u$ with
+\[
+             F(u)=1,\qquad u(d)(x)\preceq_i v(d,x)
+           \quad\text{for all realizable }d,x.
+\]
+This is monotone by transitivity. On the actual body of a realizable
+family it agrees with $F$, by reflexivity in one direction and
+\src{Signals}{promote} in the other. The definition avoids
+assuming that an arbitrary body table comes from a function
+(\src{CellTests}{extension}).
+Indeed, whenever a family $w$ realizes $v$, it witnesses the body
+test if $F(w)=1$. Conversely any witness $u$ compares to $w$
+on every identical argument, hence $u\preceq_i w$ pointwise.
+Monotonicity now gives $F(w)=1$.
+
+Apply separation to the body and abstract each local template
+using \src{LocalCells}{bind}. At type $B$ reserve $\ar(B)$ units
+above each local variable's allowance. At $A\to B$ the formula
+for $c$ pays for one abstraction, $c(B)$ for the body and
+$c(A)+\ar(B)$ for the new local. At an unobserved atom any
+monotone test of realizable values is constant. The zero template
+suffices there (\src{CellTests}{restrict}).
+
+\newsection{A uniform representative of bounded width}
+
+\begin{lemma}\label{cellrep}
+Every closed term $t:A$ has one closed long representative $u:A$
+of width at most $c(A)$ throughout such that
+$[\![t]\!]_\chi\preceq_i[\![u]\!]_\chi$
+for every coloring $\chi$ and every atom $i$.
+\end{lemma}
+
+\begin{proof}
+We prove a one-sided observation property. It need not imply
+$\beta\eta$-conversion. First set all constants to zero.
+At type $B$ in a context
+$\Gamma$, expose the leading lambdas, placing their arguments
+in the context. Require generation of the resulting observation
+when $\en(B)=i$. This is \src{CellTests}{Ready}. We show this
+condition for every long term, by induction on its structure.
+
+The lambda case is immediate from the definition. For a neutral
+prefix use the following induction statement. Take any family of
+monotone tests of its value, one test per outer assignment.
+To prove generation of the tested output it suffices to do so on
+zero and on any neutral template with one head variable $y:A$
+from the context, allowance $c(A)$, and generated ground inputs.
+Require $c(B)\le c(A)$ for the current prefix type $B$.
+
+This holds at variables and constants. At $f\,v$, compose the
+test with application to $v$ and use the statement for $f$.
+Zero stays zero. For a head template apply the separation result
+of the previous section to $v$, starting with no locals.
+The induction hypothesis on the long argument supplies its
+\decl{Ready} condition. The test of that argument is monotone
+by reflexivity of the realized head function in the arrow relation.
+The resulting obligation concerns a local argument template with
+only ground inputs from $\Gamma$. Attach it to the head template.
+Its allowance fits because $c(C\to B)$ dominates both $c(C)$
+and $c(B)$ for argument type $C$. This proves the prefix
+statement (\src{Cellular}{Reach.ap}). At a fully applied head
+returning $i$, use the identity test and the cell generation rule
+(\src{Cellular}{ready}).
+
+Realize the generated observations and abstract back. At other
+ground atoms use the spare. The width calculation of Section 27
+applies at each abstraction (\src{Cellular}{make}).
+For arbitrary colors, first replace all ground constants of $t$
+by ground variables. Normalize, then apply this construction
+with $i=\en(A)$. The extra variables cost no function width.
+Restore the ground constants. By the term relation, changing any
+remaining zero spares to their actual colors can only improve the
+result. At type $A$, we start with no function variables. After crossing
+the leading lambdas there are at most $\ar(A)$ of them.
+For each introduced variable of type $B$, the quantity
+$\ar(A)+c(B)$ is at most $c(A)$. This is the hypothesis used
+in realizing each generated observation. All colored evaluations
+are realizable by the same ground-variable translation. For $i\ne\en(A)$ the
+relation is automatic. See \src{Colors}{expose},
+\src{Colors}{brighter} and \src{Recolor}{uniform}.
+\end{proof}
+
+\newsection{Matching under rigid heads}\label{exposed}
+
+\block{The input check.}
+Use the two long normal codes. At a full term stop with success
+if the target is terminal. Otherwise follow paired lambdas and
+application spines. Require equal argument types at paired
+applications. Check the arguments as full terms and the function
+prefixes as spines. A spine on the left must end at a constant or
+a bound variable. Only levels at least the original number of
+unknowns are bound on the left. This is \src{Shell}{shells}.
+The check need not compare rigid head names. If they conflict,
+the subsequent exact search will reject the equation.
+
+\begin{proof}[Proof of Theorem~\ref{terminal}]
+Start with a solution and replace each component once by
+Lemma~\ref{cellrep}. The assignment comparison extends to all
+subterms under related assignments by induction. This includes
+any extra binders crossed while reading a subgoal.
+At a terminal target position the original result has the indicated
+long form. Light up its leaf as in Section 24. The replacement
+must still give one, hence the same leaf. Apply this after crossing
+the leading lambdas (\src{Terminal}{observed}).
+
+At a rigid prefix the head stays fixed. In the normalizer the
+spine of an application contains the function spine and the quoted
+argument at the current depth. Equality of the original composite
+codes gives equality of these parts. Apply induction and reassemble
+them at that same depth (\src{Shell}{peel}). This proves that
+the whole replacement solves the original equation. Its components
+meet the stated width bound. Theorem~\ref{live} now gives the
+decision (\src{CellDecision}{cover}, \src{CellDecision}{solve_iff}).
+The existential choices in the proof never enter the search.
+The computation uses just the maximum of the type bounds and
+the bounded search. The latter enumerates typed terms over
+the reduced alphabet to the depth obtained in Section 10.
+\end{proof}
+
+\block{A shared unknown.}
+Take $U,g$ from Section 23, a second atom $B$, and distinct
+ground constants $d_j:A$. Bind $z:A$ and $p:A\to A\to B$.
+\[
+ \lambda z\,p.p\,(U\,g\,z)\,(U\,g\,d_6)
+       \eqb \lambda z\,p.p\,z\,d_n .
+\]
+The test follows the bound head $p$. Both arguments require a
+terminal result, giving a sufficient width of five. The equation
+holds for $n=6$ using $U=\lambda h\,x.x$. Conversely take $z=d_6$.
+The two left arguments coincide, forcing $d_n=d_6$ by equality
+at the rigid head. See \src{CellExamples}{useful} and
+\src{CellExamples}{exactly}.
+
+This example needs both the ground-constant colors and tests on
+bound variables. Checking the two calls with unrelated substitutions
+would allow $U=\lambda h\,x.x$ for the first call and
+$U=\lambda h\,x.d_n$ for the second. It would then miss the
+constraint $n=6$.
+
+\newsection{Where the bit observation stops}
+
+Both equations of Section 23 now have exact verdicts. Their
+targets are terminal, so the new decision applies even without
+special rules for those inputs (\src{CellExamples}{pair}).
+
+The executable \src{CellDecision}{answer?} uses the width decision
+on inputs passing Section~\ref{exposed}. Otherwise it tries the
+previous procedure. The result \decl{none} is inconclusive.
+The optional \src{Shortcuts}{test} first checks whether the left
+side gives equal results on two constants while the target
+distinguishes them. If so, substitution preserves the left equality
+and the match is impossible. It then tries a specified finite
+search depth before the combined decision. At depth three the
+positive example of Section 23 succeeds in that search. The
+two-constant test rejects the negative one. These are execution
+results from \texttt{scripts/Smoke.lean}.
+
+\block{One extra constructor.}
+Keep $U,g$ and let $C,E:A\to A$ be different rigid symbols.
+Consider the two equations
+\[
+ U\,g\eqb\lambda z.C\,z,\qquad
+ \lambda z.U\,g\,(E\,z)\eqb\lambda z.C\,z.
+\]
+The first has the depth-four witness $U=\lambda h\,z.C\,z$. In the second, interpret
+$C$ by the identity on two elements and $E$ by a constant.
+The left side is then constant whatever the solution term for $U$.
+This contradicts the identity on the right.
+
+Both fail the structural check since the unknown must produce
+an application. The two functions $\lambda z.C\,z$ and
+$\lambda z.E\,z$ compare in both directions for every coloring,
+yet have different normal forms (\src{Constructor}{lost}).
+The earlier procedures give no verdict either. For the finite
+test reuse the failed one-head observation from Section 23.
+A table for $U$ recognizing only $g$ can now return the code
+for $C\,z$ regardless of the final argument. Such a table has
+no successful valid test. Lean checks both outcomes and both
+missing verdicts with the depth-three preliminary search
+(\src{Constructor}{missed}, \src{Constructor}{still_open}).
+At depth four the search can find the positive witness.
+
+\block{The size restriction matters.}
+The fixed unknown $U:Y$ of Section 14 has $c(Y)=4$. For $n\ge4$ the matching problem there is solvable
+and needs width $n+1$. Applying the Boolean width test with
+four unconditionally would give a false negative
+(\src{CellExamples}{fails}). Section 17 handles that family
+using the target. Any general proof by width must allow it
+to affect the bound.
 
 \newsection{Retractions, verification and remaining work}
 
@@ -1440,7 +1842,9 @@ $\lambda x.G(Fx)\eqb\lambda x.x$. The environment for both maps
 is existential. With the available spares, one can close any extra
 free variables by constant functions at their result atoms.
 Conversely closed witnesses qualify in the empty environment.
-This proves \src{Retraction}{retract_iff} in the stated signature.
+This proves \src{Retraction}{retract_iff}. For an atom $\rho$ and
+arbitrary $\tau$, Theorem~\ref{terminal} decides the equation
+(\src{CellDecision}{atomic_retract}).
 For the pure environment formulation on paper, turn the finitely
 many rigid constants of witnesses and their conversion derivation
 into distinct fresh parameters of the same types.
@@ -1460,7 +1864,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (620 across 96 modules), runs examples and invokes
+theorems individually (733 across 112 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -1470,9 +1874,9 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 An effective bound on the width of one long solution per solvable
-input would suffice. Sections 15--23 give conditional decisions.
-We still need to control repeated calls and dependence on bound variables.
-The interpretation of Stirling's counts remains separate from the formal examples.
+input would suffice. The argument for arbitrary order still needs
+a bound for constructed answers. Stirling's unfolding and the
+extraction of compatible plays remain unverified here.
 
 \begingroup
 \small
@@ -1490,7 +1894,7 @@ Long manuscript, Proposition 5 and Sections 6.1--6.5.
 \bibitem{beta} A. Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.FSCD.2025.17}{Mechanized undecidability of higher-order beta-matching}. FSCD 2025.
 \bibitem{reg} L. Regnier and P. Urzyczyn. \href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}. Corrected version, 2002.
 \bibitem{retract} C. Stirling. \href{https://doi.org/10.1007/978-3-642-39212-2_36}{Proof systems for retracts in simply typed lambda calculus}. ICALP 2013, 398--409.
-\bibitem{cells} V. Padovani. \href{https://arxiv.org/abs/1210.3599}{Decidability of all minimal models}. 2012 revision, Propositions 1 and 3.
+\bibitem{cells} V. Padovani. \href{https://arxiv.org/abs/1210.3599}{Decidability of all minimal models}. 2012 revision, Propositions 1 and 3, Theorems 1 and 2.
 \end{thebibliography}
 \endgroup
 \end{document}

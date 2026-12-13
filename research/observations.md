@@ -81,9 +81,9 @@ The earlier U h = d becomes U (λk.k I) = d and now passes. In contrast, [U (λk
 
 ## Choosing a fixed output
 
-[Paper, §§21–23](../paper/paper.pdf#page=21) · [Selector](../formal/Select.lean) · [Reduction](../formal/Remove.lean) · [Current procedure](../formal/Residual.lean)
+[Paper, §§21–23](../paper/paper.pdf#page=21) · [Selector](../formal/Select.lean) · [Reduction](../formal/Remove.lean) · [Fixed-output procedure](../formal/Residual.lean)
 
-Start with `Focus.answer? P`. Like the earlier procedures it returns `some true` for yes, `some false` for no, and `none` when it gives no verdict. [Theorems](../formal/Residual.lean) show that it keeps all earlier answers. Use the Boolean `solveRest` as a decision only under its stated hypothesis. It substitutes false for a missing verdict.
+For the fixed-output step use `Focus.answer? P`. Like the earlier procedures it returns `some true` for yes, `some false` for no, and `none` when it gives no verdict. [Theorems](../formal/Residual.lean) show that it keeps all earlier answers. Use the Boolean `solveRest` as a decision only under its stated hypothesis. It substitutes false for a missing verdict.
 
 The [branch count](../formal/Visits.lean) exactly characterizes safety on normal readbacks. At the first marked result of an atom i on each branch, record the subtree and the number of lambdas crossed. An output x is usable if it is a closed ground term at i, its own depth-zero readback contains no strict argument ending in i, and every recorded subtree has that property and equals the readback of x at the recorded depth. If the list is empty, choose a spare.
 
@@ -95,4 +95,24 @@ A single ground constant as target makes every unknown removable, [even at arbit
 
 The removal rule also suffices when all unknowns end in one atom i, the target has type i, and no strict argument below its result ends in i. The target itself supplies the fixed output. A [different example](../formal/DepthCases.lean) leaves one unary function after removing a fifth-order unknown.
 
-The earlier dependent call g = λk.k (λx.k (λy.x)) is now covered in U g = d. With target I = λz.z, [U g = I](../formal/BoundTarget.lean) has solution λh.I. But [λz.U g d = I](../formal/HiddenNo.lean) has none, since the left body ignores z. The extended procedure gives no verdict on either input. An arbitrary table can return a fixed variable code, which a closed ground term cannot do. This is a concrete obstacle to treating all table assignments as terms.
+The earlier dependent call g = λk.k (λx.k (λy.x)) is now covered in U g = d. With target I = λz.z, [U g = I](../formal/BoundTarget.lean) has solution λh.I. But [λz.U g d = I](../formal/HiddenNo.lean) has none, since the left body ignores z. The fixed-output procedure gives no verdict on either input. An arbitrary table can return a fixed variable code, which a closed ground term cannot do. This is a concrete obstacle to treating all table assignments as terms.
+
+## Projection targets at every order
+
+[Paper, §§24–30](../paper/paper.pdf#page=24) · [Input test](../formal/Shell.lean) · [Decision](../formal/CellDecision.lean) · [Examples](../formal/CellExamples.lean)
+
+Use `Cellular.answer? P` for the combined procedure. It returns `some true`, `some false` or `none`. Use the Boolean `Cellular.solve P` only when `Cellular.shells P` succeeds. The [optional preliminary checks](../formal/Shortcuts.lean) in `Cellular.test P k` can find a contradiction or a short solution before invoking the same procedure. The depth k is only for the preliminary search. The complete width enumeration can be enormous.
+
+The new input test succeeds automatically when the target has a single variable or constant after all leading lambdas in long normal form. For example `λx y.x` qualifies if x has ground type. For other targets the test can follow rigid applications in the left long form to expose several such subgoals. A rigid head can be a constant or a bound variable. Each unknown receives one term for the whole equation.
+
+### Following the proof in Lean
+
+1. [Signals](../formal/Signals.lean) defines realizable values by closure of ground bits under term evaluation with zero constants. Implication at one atom and the universal relation at other atoms extend to arrows on these values. [Routing](../formal/Routing.lean) shows that these values preserve arbitrary relations containing the constant bit families.
+2. [Mould](../formal/Mould.lean) specifies a template with ground holes. [Cells](../formal/Cells.lean) proves selection for templates with one local variable. After fixing its value, the template returns a constant or selects one of its holes. The construction bounds function width after every filling. [LocalCells](../formal/LocalCells.lean) composes these templates and abstracts local variables.
+3. [Stretch](../formal/Stretch.lean) separates two groups of variables relative to a monotone bit test. [CellTests](../formal/CellTests.lean) moves this argument under lambdas. The test on body tables is defined by upward closure from realizable functions. This avoids assuming every table has a defining term.
+4. [Cellular](../formal/Cellular.lean) proves generation for every long term. [Colors](../formal/Colors.lean) and [Recolor](../formal/Recolor.lean) let the ground constants vary. The result is one long representative per closed component preserving every positive bit observation. Its width at each subterm is at most `cap` of its type.
+5. [Terminal](../formal/Terminal.lean) lights up only the required ground variable or serial. That bit uniquely identifies the leaf. [Shell](../formal/Shell.lean) recovers each exposed subgoal under the same substitution. [CellDecision](../formal/CellDecision.lean) then uses [exact width search](../formal/Whole.lean). The proof chooses auxiliary representatives and tests. The program computes a type bound and searches ordinary typed terms.
+
+### What changes with a constructor
+
+For `g = λk.k (λx.k (λy.x))` the old identity examples now have exact answers. Let C and E be different unary constants. The [new pair](../formal/Constructor.lean) has target `λz.C z`. The first left term `U g` has solution `λh z.C z`. The second, `λz.U g (E z)`, cannot work. Interpret C as the identity and E as a constant on two elements. The left side now ignores z whatever U is. The bit tests used for reconstruction interpret both C and E as constantly false and therefore lose their distinction. The combined procedure gives neither verdict, even after the optional depth-three checks. The proof of the two answers is independent of those checks.

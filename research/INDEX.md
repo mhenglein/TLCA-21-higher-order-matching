@@ -39,7 +39,12 @@
 | C021. Remove any unknown whose result permits this fixed answer | Lean checked for preservation of solvability | [One unknown](../formal/Assign.lean), [simultaneous reduction](../formal/Remove.lean), [partial decision](../formal/Residual.lean) |
 | C022. Matching a single ground constant | Lean checked at arbitrary order and with any number of unknowns | [Direct test](../formal/Literal.lean), [general procedure](../formal/Leaf.lean), [proof](observations.md#choosing-a-fixed-output) |
 | E011. Closing under binders, capture and loss of individual solutions | Lean checked | [Cases](../formal/DepthCases.lean) |
-| E012. The same functional target escapes the tests with opposite answers | Lean checked, no verdict on either | [Positive](../formal/BoundTarget.lean), [negative](../formal/HiddenNo.lean) |
+| E012. The same functional target escapes the fixed-output test with opposite answers | Lean checked, no verdict on either | [Positive](../formal/BoundTarget.lean), [negative](../formal/HiddenNo.lean) |
+| C023. One observation-preserving term of bounded width for every closed term | Lean checked, positive observations in the bit model | [Template](../formal/Mould.lean), [separation](../formal/Stretch.lean), [lifting](../formal/CellTests.lean), [reconstruction](../formal/Cellular.lean), [all colorings](../formal/Recolor.lean) |
+| C024. Terminal targets and multiple exposed requirements at all orders | Lean checked under the structural test, includes all simple retractions of an atom | [Leaf](../formal/Terminal.lean), [rigid spines](../formal/Shell.lean), [decision](../formal/CellDecision.lean), [proof guide](observations.md#projection-targets-at-every-order) |
+| C025. Resolve the identity pair and classify two shared calls under a bound head | Lean checked, with fast preliminary tests | [Shortcuts](../formal/Shortcuts.lean), [examples](../formal/CellExamples.lean), [smoke checks](../scripts/Smoke.lean) |
+| E013. The type-only width bound can reject solvable inputs without the guard | Lean checked for all n ≥ 4 in the family of §14 | [Counterexample](../formal/CellExamples.lean), [minimum width](../formal/Family.lean) |
+| E014. A unary constructor can defeat the combined procedure | Lean checked, opposite answers with no verdict from the procedure | [Invalid table](../formal/BoundTarget.lean), [constructor pair](../formal/Constructor.lean) |
 | A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
