@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Build standalone Lean sources, check the exact axiom inventory and replay the kernel."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "formal"
+PIN = "leanprover/lean4:v4.33.1"
+REV = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples "
+           "FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders "
+           "Visibility Prune Layer Weight Rigid").split()
+CORE = {"propext", "Quot.sound", "Classical.choice"}
+
+
+def require(ok, msg):
+    if not ok:
+        raise SystemExit(msg)
+
+
+def run(args, env, cwd):
+    p = subprocess.run(args, cwd=cwd, env=env, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    require(p.returncode == 0, f"{args[0]} failed ({p.returncode})\n{p.stdout}")
+    return p.stdout.strip()
+
+
+def declarations():
+    require(set(p.stem for p in SRC.glob("*.lean")) == set(MODULES),
+            "unexpected or missing Lean modules")
+    names = []
+    seen = {"Init"}
+    for mod in MODULES:
+        ns = []
+        s = (SRC / (mod + ".lean")).read_text()
+        require(not re.search(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|"
+                              r"implemented_by|extern|opaque|partial|run_tac)\b",
+                              re.sub(r"/-.*?-/", "", s, flags=re.S)),
+                "unaudited declaration or tactic in " + mod)
+        for line in s.splitlines():
+            if line.startswith("import "):
+                require(line.split()[1] in seen, "unverified dependency: " + line)
+            elif line.startswith("namespace "):
+                ns.append(line.split()[1])
+            elif line.startswith("end "):
+                require(ns.pop() == line.split()[1], "namespace mismatch")
+            elif line.startswith("theorem "):
+                names.append(".".join(ns + [line.split()[1]]))
+        require(not ns, "open namespace in " + mod)
+        seen.add(mod)
+    require(names and len(names) == len(set(names)), "empty or duplicate audit")
+    return names
+
+
+def inspect(lean, env, folder):
+    names = declarations()
+    audit = folder / "Audit.lean"
+    audit.write_text("".join("import " + m + "\n" for m in MODULES)
+                     + "".join("#print axioms " + n + "\n" for n in names))
+    out = run([lean, "-DwarningAsError=true", audit.name], env, folder)
+    found = {}
+    for name, ax in re.findall(r"'([^']+)' (?:does not depend on any axioms|"
+                               r"depends on axioms: \[([^\]]*)\])", out):
+        actual = sorted(x.strip() for x in ax.split(",") if x.strip())
+        require(set(actual) <= CORE, f"unexpected axioms: {name}: {actual}")
+        require(name not in found, "duplicate axiom line: " + name)
+        found[name] = actual
+    require(set(found) == set(names), "incomplete audit: " + str(set(names) ^ set(found)))
+    return found
+
+
+def digest():
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(SRC.glob("*.lean"))}
+
+
+def main():
+    lean = shutil.which("lean")
+    require(lean, "Lean 4.33.1 required")
+    require((SRC / "lean-toolchain").read_text().strip() == PIN, "toolchain pin mismatch")
+    expected = json.loads((SRC / "axioms.json").read_text())
+    names = declarations()
+    require(set(names) == set(expected), "inventory does not match source")
+    initial = digest()
+    (ROOT / "work").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="replay-", dir=ROOT / "work") as d:
+        folder = Path(d)
+        env = dict(os.environ, LEAN_PATH=d, TMPDIR=d)
+        env.pop("LEAN_SYSROOT", None)
+        version = run([lean, "--version"], env, SRC)
+        require("version 4.33.1," in version and REV in version, "wrong Lean: " + version)
+        checker = Path(run([lean, "--print-prefix"], env, SRC)) / "bin" / "leanchecker"
+        print(version, flush=True)
+        for m in MODULES:
+            out = run([lean, "-DwarningAsError=true", "-o", folder / (m + ".olean"),
+                       m + ".lean"], env, SRC)
+            require(not out, "unexpected output from " + m + ": " + out)
+            print("checked", m, flush=True)
+        actual = inspect(lean, env, folder)
+        require(actual == expected, "axiom drift: " + str([n for n in names
+                                                        if actual[n] != expected[n]]))
+        print("exact axiom checks", len(actual), flush=True)
+        smoke = ROOT / "scripts" / "Smoke.lean"
+        observed = run([lean, "-DwarningAsError=true", smoke], env, SRC)
+        require(observed == (ROOT / "scripts" / "smoke.expected").read_text().strip(),
+                "smoke mismatch: " + observed)
+        print("executable examples", observed, sep="\n", flush=True)
+        imports = folder / "Replay.lean"
+        imports.write_text("".join("import " + m + "\n" for m in MODULES))
+        run([lean, "-o", "Replay.olean", imports.name], env, folder)
+        replay = run([checker, "--fresh", "-v", "Replay"], env, folder)
+        require(replay == "replaying Replay with --fresh", "unexpected replay: " + replay)
+        require(initial == digest(), "source changed during replay")
+        print(replay, flush=True)
+    report = {"compiler": version, "modules": MODULES, "source_sha256": initial,
+              "exact_theorem_checks": len(names), "kernel": replay,
+              "smoke": observed.splitlines(), "checks": "PASS", "scope": "Only the declarations in the listed modules"}
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results" / "verification.json").write_text(json.dumps(report, indent=2) + "\n")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()

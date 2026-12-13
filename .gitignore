@@ -1,0 +1,7 @@
+/work/
+__pycache__/
+*.olean
+*.ilean
+*.trace
+/sources/*.pdf
+.DS_Store

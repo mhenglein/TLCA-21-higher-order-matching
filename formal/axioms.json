@@ -1,0 +1,568 @@
+{
+  "Matching.ren_id": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ren_ren": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.sub_ren": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ren_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.sub_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.sub_id": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.under_lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.eval_ren": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.eval_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Conv.semantic": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Var.lt": [
+    "propext"
+  ],
+  "Matching.Var.inj": [
+    "propext"
+  ],
+  "Matching.code_inj": [
+    "propext"
+  ],
+  "Matching.Conv.same_nf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Weak.comp": [
+    "propext"
+  ],
+  "Matching.weak_shift": [
+    "propext"
+  ],
+  "Matching.weak_id": [
+    "propext"
+  ],
+  "Matching.Rel.weaken": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rel.conv": [
+    "propext"
+  ],
+  "Matching.readback": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.fundamental": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.normal_exists": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.conv_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.check_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.locals_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.head_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.depth_pos": [
+    "propext"
+  ],
+  "Matching.gen_complete": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.locals_var": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.roots_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.finish_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.gen_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.gen_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ren_spare": [
+    "propext"
+  ],
+  "Matching.sub_spare": [
+    "propext"
+  ],
+  "Matching.app_spare": [
+    "propext"
+  ],
+  "Matching.trim_fix": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.trim_ren": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.trim_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Conv.trimmed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.compact": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.small_alphabet": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.sub_congr": [],
+  "Matching.empty_unique": [
+    "Quot.sound"
+  ],
+  "Matching.open_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.choices_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.search_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.search_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Good.mono": [],
+  "Matching.search_mono": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.compact_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.eventually": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.decide_of_cover": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.retract_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.distinct_atoms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.self": [],
+  "Matching.projection": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.twoSorts_yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.mismatch_no": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.erased_yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.no_at_any_depth": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.probe_yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.no_constant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.no_tiny": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.probe_depth": [],
+  "Matching.Examples.first_hit": [
+    "propext"
+  ],
+  "Matching.Examples.twoSorts_hit": [
+    "propext"
+  ],
+  "Matching.Code.held": [
+    "propext"
+  ],
+  "Matching.Frame.clipped": [
+    "propext"
+  ],
+  "Matching.Frame.exactCode": [
+    "propext"
+  ],
+  "Matching.Frame.acc_lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Frame.acc_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Frame.from_head": [
+    "propext"
+  ],
+  "Matching.Frame.recovered": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Frame.accurate_nf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.separates": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solves_iff_model": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.replace_values": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Table.fill_covers": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.possible_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.impossible": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.stabilizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Saturation.inside": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Saturation.monotone": [
+    "propext"
+  ],
+  "Matching.Saturation.app_cong": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Saturation.lam_cong": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Saturation.stable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Saturation.pump": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.allowedTree_iff": [
+    "propext"
+  ],
+  "Matching.accepted_iff": [
+    "propext"
+  ],
+  "Matching.shrink": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveIn_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveIn_sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.cover_of_menu": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ty.mem_pieces": [],
+  "Matching.Ty.pieces_closed": [
+    "propext"
+  ],
+  "Matching.menu_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.palette_closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Var.mem": [],
+  "Matching.root_known": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.result_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ranked_tree": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.le_peak": [
+    "propext"
+  ],
+  "Matching.ranked_covers": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveRanked_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ty.pos": [
+    "propext"
+  ],
+  "Matching.Ty.flat": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.low_rank": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveLow_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.semantic_false_positive": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.tower_order": [
+    "propext"
+  ],
+  "Matching.Examples.tower_result": [],
+  "Matching.Examples.tower_arity": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.tower_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.family_decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.unrankable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.loop_yes": [],
+  "Matching.Interpolation.feed_sub": [],
+  "Matching.Interpolation.feed_close": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Interpolation.unpack": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Interpolation.canonical_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Interpolation.ignoring": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.palette_symbol": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.binder_menu": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.menu_height": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.height_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.height_decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.bare_var": [],
+  "Matching.Visibility.bare_const": [],
+  "Matching.Visibility.bare_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.safe_reads_bare": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.cut_head": [
+    "propext"
+  ],
+  "Matching.Visibility.safe_term": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.missing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.intact": [
+    "propext"
+  ],
+  "Matching.Visibility.aligned_more": [],
+  "Matching.Visibility.realized_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.protect": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.prune_safe": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.layer_safe": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.substitution_control": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.layer_solution": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.weight_le": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.ok_more": [
+    "propext"
+  ],
+  "Matching.Visibility.at_base": [],
+  "Matching.Visibility.ground_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.child_bound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visibility.prune_weight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.flexible_covers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveFlexible_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.solveThird_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.old_rank_fails": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.rigid_example": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Examples.still_outside": [
+    "Quot.sound",
+    "propext"
+  ]
+}

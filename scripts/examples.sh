@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p work
+run_dir=$(mktemp -d "$PWD/work/examples-XXXXXX")
+trap 'rm -rf "$run_dir"' EXIT
+export TMPDIR="$run_dir"
+export LEAN_PATH="$run_dir"
+cd formal
+for module in Syntax Semantics Normal Generate Support Search Retraction Examples FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders Visibility Prune Layer Weight Rigid
+do
+    lean -DwarningAsError=true -o "$run_dir/$module.olean" "$module.lean"
+done
+lean ../scripts/Smoke.lean > "$run_dir/output"
+diff -u ../scripts/smoke.expected "$run_dir/output"
+cat "$run_dir/output"
