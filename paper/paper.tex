@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/391edcbd53b2e2e9c8a889340895da1a4927fcb5/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0f43b8c7bde296dbfcbf27b42f9808c6dbde894b/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -52,8 +52,9 @@ canonical answers at every target depth. The method decides
 further inputs, including some with cycles between atoms. At any
 order we decide whether a solution exists with at most a given
 number of distinct free function variables in each subterm of its
-long components. The unrestricted stopping theorem remains
-unverified here.
+long components. Even with the left side fixed, the required
+number can grow without bound. The unrestricted stopping theorem
+remains unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -834,6 +835,62 @@ fails. Its constant answer still solves the equation with that
 answer as target (\src{Cycle}{same_sort_limit}). A failed type test
 alone gives no negative decision.
 
+\newsection{A fixed left side can require any width}
+
+Section 10 gives an exact decision when a width limit is supplied.
+Could the unknown types and available constants determine a sufficient
+limit? We can even fix the entire left side and force any positive
+minimum width by varying the right side alone.
+
+Use the one-atom types, symbols and closed tests $x_1,x_2$ of Section 8.
+In particular, the sole unknown $U:Y$ has order five. Put
+\begin{align*}
+ E_i(0,s)&=s,\\
+ E_i(n+1,s)&=C_i\,(E_i(n,F\,s))\,(E_i(n,G\,s)),\\
+ A_i(n)&=E_i(n,C_i\,d\,d).
+\end{align*}
+Take the matching equation
+\[
+          P\,(U\,x_1)\,(U\,x_2)\ \eqb\ P\,(A_1(n))\,(A_2(n)).
+\]
+For example, $A_i(1)=C_i\,(F\,(C_i\,d\,d))\,(G\,(C_i\,d\,d))$.
+Each binary choice leaves a unary symbol to be printed later.
+
+\begin{theorem}
+For every $n\ge 0$ this equation has a first-order target of depth
+$2(n+1)$ in the convention of Section 12. It has a long solution of width at most $w$ throughout
+if and only if $n+1\le w$. The set of typed input constants is
+$\{P,C_1,C_2,F,G,d\}$ for every $n$.
+\end{theorem}
+\begin{proof}
+For an upper bound use $U=\lambda x.W_{n,0}$, where
+\begin{align*}
+ R_0&=x\,(\lambda y.d), &R_{j+1}&=y_{j+1}\,R_j,\\
+ W_{0,j}&=R_j, &W_{m+1,j}&=x\,(\lambda y_{j+1}.W_{m,j+1}).
+\end{align*}
+After $j$ choices, $R_j$ prints their unary symbols in reverse order
+around $C_i\,d\,d$. Each remaining call to $x_i$ makes both next
+choices. Induction gives the target. At most $x,y_1,\ldots,y_n$
+are needed simultaneously. The extra lambda of $R_0$ has a constant body.
+
+For the lower bound, compare both tests. While a binary choice
+remains, the required heads are $C_1$ and $C_2$. A rigid constant has
+the same head in both runs and an earlier $y$ gives $F$ or $G$.
+Thus a long body must start with $x\,(\lambda y_{j+1}.M)$.
+Both calls to $M$ are required. After $n$ steps the same subterm
+must work for all assignments of $x_1$ or $x_2$ to $x$ and of $F$
+or $G$ independently to the $n$ variables $y_j$. Changing any
+one coordinate changes its required output. Evaluation ignores
+variables absent from the free set, so all $n+1$ must occur free.
+The target depth counts the outer $P$, $n$ binary choices,
+$n$ unary applications and the final $C_i$.
+\end{proof}
+
+See \src{Depend}{all_free}, \src{ForcedWidth}{needs},
+\src{Recall}{exact_live} and \src{Family}{family}. The targets
+grow exponentially in $n$. This lower bound leaves room for a
+computable limit depending on the target.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -863,7 +920,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (422 across 57 modules), runs examples and invokes
+theorems individually (451 across 61 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic

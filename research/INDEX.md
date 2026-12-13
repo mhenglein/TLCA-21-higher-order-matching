@@ -25,6 +25,7 @@
 | E005. A solvable fifth-order input can fail the type test | Lean checked | [Same-atom limit](../formal/Cycle.lean) |
 | C013. Every smallest canonical answer respects the change bound | Lean checked with head count as size | [Minimum proof](../formal/Minimal.lean), [conventions](atoms.md#sharpness-on-canonical-answers) |
 | E006. A terminal change is necessary at every target depth | Lean checked in canonical interpolation | [Leaf](../formal/Boundary.lean), [alternating atoms](../formal/Alternating.lean), [sharpness](../formal/Tight.lean) |
+| E007. With the left side and vocabulary fixed, minimum width can grow without bound | Lean checked at order five | [Witness and lower bound](width.md#the-target-can-force-unbounded-width), [statement](../formal/Family.lean) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

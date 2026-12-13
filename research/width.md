@@ -45,3 +45,25 @@ G pays for a leading block. D pays for entering any one argument. G is zero at o
 At the closed component root S = d = 0. Some cut at k ≤ H preserves the solution by the independent semantic proof. This yields expense at most (H + 1) C. The argument bounds each component as originally written. The left term may make arbitrarily many copies during evaluation. No count on the substituted computation is claimed or needed. [PathCost](../formal/PathCost.lean) and [Reuse](../formal/Reuse.lean) implement the argument.
 
 For the example, x requires n charged descents along the only branch. Each y takes an argument of ground type, so its count is zero. Thus a fixed type and alphabet do not give a uniform bound on this count. The exact width decision still works at width two. For types passing the [atom test](atoms.md), the target gives a sufficient K.
+
+## The target can force unbounded width
+
+[Section 14](../paper/paper.pdf#page=14) changes only the right side of the [order-five examples](stirling.md#counting-variable-occurrences-on-a-path). Use the same unknown U and tests x₁, x₂. Keep the same six typed constants. The new equation is
+
+    P (U x₁) (U x₂) = P (A₁(n)) (A₂(n))
+    Aᵢ(n) = Eᵢ(n,Cᵢ d d)
+    Eᵢ(0,s) = s
+    Eᵢ(n+1,s) = Cᵢ (Eᵢ(n,F s)) (Eᵢ(n,G s)).
+
+The order of the symbols matters. Earlier choices are printed **inside** later choices. For n = 2 the path selecting F then G gives G (F (Cᵢ d d)). A witness for this input is
+
+    λx. x (λy₁. x (λy₂. y₂ (y₁ (x (λ_.d))))).
+
+The innermost application of y₂ contains x, y₁ and y₂ free. The width required here is exactly three.
+
+* [ForcedWidth](../formal/ForcedWidth.lean) forces the next x whenever there is still a binary choice. This uses two tests differing at x with older unary values held fixed. A constant head gives the same head in both runs. An older unary variable cannot produce a required binary head. Each x tests the same body twice. At depth n **all** choices of x and of the n unary variables occur.
+* [Depend](../formal/Depend.lean) encodes the choices by a bit per binder. Flipping any one bit changes the output word. If that level were absent from the free function references, evaluation could not change. Thus a single subterm of any long answer needs at least n + 1 distinct free function variables. No uniqueness or prior bound on the witness alphabet is assumed.
+* [Recall](../formal/Recall.lean) constructs a witness within that limit. The final call to x keeps x free at the point where all unary variables are needed. Its extra argument ignores its own binder.
+* [Family](../formal/Family.lean) checks equality of the input alphabets **as sets**. Their lists of occurrences can differ in order and multiplicity. The target is a first-order tree of branch depth 2(n + 1). The solution has minimum width n + 1. [Executable checks](../scripts/Smoke.lean) cover n = 0 through 3. The proof covers all n.
+
+Consequently a width bound computed from the left term, unknown types, result type and set of input constants alone cannot suffice. The target trees grow exponentially in n. Their depth grows linearly. This result puts no upper bound on the width needed for other inputs. A bound using the actual target is still possible.

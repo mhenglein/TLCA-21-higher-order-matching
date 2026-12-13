@@ -33,3 +33,5 @@ The [fourth-order argument](fourth.md) controls the number of independent ground
     f₁ (f₂ ( ... (fₙ c) ... )).
 
 At all identities it returns c. Change any one function to the constant returning the spare of serial 0. The result now differs. Both assignments are supplied by actual terms. Any list of positions determining the result over all admissible assignments must include every position. [Obstruction.necessary](../formal/Obstruction.lean) checks this for every n. An actual matching problem may constrain the assignments that can occur together.
+
+[Section 14 of the paper](../paper/paper.pdf#page=14) gives an [actual matching family](width.md#the-target-can-force-unbounded-width) in which independent choices are forced at one subterm. Its target grows with the number of choices. This is distinct from the semantic example above with one fixed target.
