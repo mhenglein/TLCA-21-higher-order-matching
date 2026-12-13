@@ -8,28 +8,36 @@ open Visibility
 def Flexible (P : Problem) (r : Nat → Nat) :=
   ∀ a ∈ P.unknowns, LongOK r a
 
-def rigidBound (P : Problem) (r : Nat → Nat) :=
-  (heads (nf P.rhs) + 1) * largest P r
+def countAll (r : Nat → Nat) : Fees := ⟨fun _ => 1,r⟩
+
+def rigidBound (P : Problem) (r : Nat → Nat) := budget P (countAll r)
 
 variable {P : Problem} {r : Nat → Nat}
 
+theorem countAll_arity (r : Nat → Nat) (a : Ty) :
+    arity (countAll r) a = a.arity := by
+  induction a <;> simp_all [arity,Ty.arity,countAll]
+
+theorem countAll_gate (r : Nat → Nat) (a : Ty) (q : Bool) :
+    allowed (countAll r) q a ↔ LongOK.gate r q a := by
+  induction a generalizing q with
+  | atom => cases q <;> exact Iff.rfl
+  | arr a b ha hb =>
+    cases q <;> simp only [allowed,LongOK.gate,ha,hb,countAll_arity] <;> exact Iff.rfl
+
+theorem countAll_height (r : Nat → Nat) {Γ : Ctx} {a : Ty} (t : Tm Γ a) :
+    cost (countAll r) t = height t := by
+  induction t <;> simp_all [cost,height,countAll]
+
 theorem flexible_covers (h : Flexible P r) (s : Solvable P) :
     HasHeight P (rigidBound P r) := by
-  obtain ⟨n,hit⟩ := (eventually P).mp s
-  obtain ⟨σ,e,g⟩ := search_iff.mp hit
-  obtain ⟨k,le,z⟩ := layer_solution e (fun i => (g i).1)
-  refine ⟨_,z,?_⟩
+  obtain ⟨σ,e,g⟩ := budget_covers (r := countAll r)
+    (fun a m => (countAll_gate r a true).mpr (h a m)) s
+  refine ⟨σ,e,?_⟩
   intro a x
-  obtain ⟨l,u,_⟩ := g x
-  have m : a ∈ P.palette := List.mem_flatMap.mpr
-    ⟨a,List.mem_append_left _ x.mem,a.mem_pieces⟩
-  have ctx : RoleOK P r closedRoles := ⟨by simp,by intro b i; cases i⟩
-  obtain ⟨lo,gu,d⟩ := (prune_weight P r k (σ x) closedRoles ctx u 0).1 l m false
-    (fun _ => h a x.mem) (Nat.zero_le _)
-  refine ⟨lo,gu,Nat.le_trans d ?_⟩
-  unfold rigidBound
-  rw [Nat.sub_zero,Nat.succ_mul]
-  exact Nat.add_le_add (Nat.mul_le_mul_right _ le) (weight_le r m)
+  obtain ⟨l,u,d⟩ := g x
+  rw [countAll_height] at d
+  exact ⟨l,u,d⟩
 
 def solveFlexible (P : Problem) (r : Nat → Nat) := solveHeight P (rigidBound P r)
 

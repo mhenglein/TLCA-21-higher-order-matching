@@ -15,7 +15,9 @@ PIN = "leanprover/lean4:v4.33.1"
 REV = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples "
            "FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders "
-           "Visibility Prune Layer Weight Rigid").split()
+           "Visibility Prune Layer Weight Rigid "
+           "Dependence Observe Coordinates Positions Thin Width Refold Expense Fourth Obstruction "
+           "Positive Probes InterpolationBound Uniform Spines Forced Counting Levels").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

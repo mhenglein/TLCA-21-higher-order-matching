@@ -2,6 +2,9 @@ true
 false
 true
 false
+true
+false
+[false, false, true]
 [false, false, false, true]
 [false, false, false, true]
 [false, false, false, true]
@@ -9,3 +12,5 @@ false
 [false, false, true, true]
 Matching.Code.lam (Matching.Code.var 0)
 Matching.Code.lam (Matching.Code.var 0)
+[2, 3, 4, 5]
+true
