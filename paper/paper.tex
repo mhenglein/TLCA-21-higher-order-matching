@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5f1a94d5060913659fb03ae283d3bade31b17fab/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bfd09bb6853db63c82d31fce7fea67046539cd0/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -55,8 +55,10 @@ number of distinct free function variables in each subterm of its
 long components. Even with the left side fixed, the required
 number can grow without bound. A finite test on the left term and
 target supplies a sufficient width for some inputs at every order.
-We give a solvable example outside the test. The unrestricted
-stopping theorem remains unverified here.
+A condition on the target lets us remove some repeated calls
+while preserving all solutions. A solvable input still escapes
+the combined checks. The unrestricted stopping theorem remains
+unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -1055,6 +1057,203 @@ returns no verdict here (\src{Reentry}{rejected},
 \src{DemandExamples}{omitted}). This is a limit of the test on
 full semantic tables. The constant solution ignores the argument.
 
+\newsection{When a repeated call can be removed}
+
+The failure in Section 17 involved tables that need not come from
+terms. We can sometimes remove the second call \emph{before} using
+tables. The key is to compare genuine terms at a single observation
+of the target.
+
+Padovani's stretching and shrinking lemmas~\cite{cells} compare
+terms by observation with ground constants. His warning before
+Proposition 1 illustrates the problem with higher-type constructors.
+Here we retain such constructors and restrict the target. Section 20
+shows what can go wrong if we drop this restriction.
+
+\block{A condition on a chosen atom.}
+In the long normal target count one result at the root, after
+crossing its leading lambdas. At a head with arguments, continue
+separately into each full argument, crossing its leading lambdas.
+Do not count the intermediate application prefixes as results.
+Informally, no branch should count atom $i$ twice. Siblings may both
+return $i$. Other atoms may repeat freely.
+
+Precisely, use \src{Focus}{Safe} on $\nf(u)$. The test
+\src{Focus}{safeAt} marks a full term ending in $i$ with the number
+of lambdas still to cross. At zero it checks that no argument
+strictly below ends in $i$. Otherwise it traverses each application
+prefix unmarked and checks every argument with its own mark,
+using the domain annotation. This defines safety for $i$.
+
+\begin{theorem}\label{absorption}
+Suppose the target is safe for $i$. Let $D=T\to i$ and let
+$k:D\to i$ and $x:D$ be terms in the local context. In the left
+side, replacing
+\[
+             k\,(\lambda z:T.\,k\,x) \quad\text{by}\quad k\,x
+\]
+preserves exactly the closing substitutions solving the equation,
+provided $z$ is fresh for $k,x$. The terms may share variables.
+There is no bound on the order of $T$ or the surrounding context.
+\end{theorem}
+
+\block{A functional target.}
+Take $i=A$, $A\ne B$ and a rigid $L:(A\to A)\to B$.
+The target $L\,(\lambda y:A.y)$ has a $B$ result followed by
+one $A$ result. The $A$ binder is not a further result.
+The observation inside the lambda is the bound variable at slot one.
+If we change $L$ to have type $(A\to A)\to A$, the root
+also counts as $A$, so the condition fails. This illustrates why
+merging different atoms can lose a valid use of the rule.
+
+\block{One observation.}
+Use the full normalizer of Section 2. Choose a slot $n$ and a code
+$c$ with no strict argument ending in $i$. Say a ground value $s$
+\emph{hits} if $s(n)=c$. At atom $i$, relate $s$ to $t$ by the implication
+that a hit on $s$ implies a hit on $t$. At arrows relate functions
+taking related arguments to related results.
+
+At any other atom require agreement of the readbacks at every slot,
+with the following exception. Compare codes structurally, tracking
+the mark just described. Variables and constants agree exactly.
+Crossing a lambda increments the slot. An application compares the
+prefix without a mark and gives the full argument its own mark.
+At a zero mark we may instead require only that, at slot $n$,
+a left code equal to $c$ forces the right code to be $c$.
+See \src{Focus}{Link} and \src{Watch}{Rel}.
+
+Two facts explain the restrictions. An unmarked comparison whose
+left code has no argument ending in $i$ gives equality by structural
+induction. At a zero mark with such a left code, even the structural
+alternative therefore preserves a hit. These are
+\src{Focus}{unchanged} and \src{Focus}{observed}.
+
+\newsection{Proof and executable simplification}
+
+\begin{proof}[Proof of Theorem~\ref{absorption}]
+Quotation of related values gives related codes with the full mark.
+Reflection of structurally related neutral prefixes gives related
+values. Prove both by induction on type. At $i$, quotation uses the
+exception. For reflection, a hit has left code $c$, so the first
+fact on the previous page gives equality. At other atoms use the
+unmarked comparison directly. At an arrow, quotation applies both
+functions to the same fresh reflected variable and crosses one lambda.
+Reflection extends both prefixes by the quoted related arguments.
+It follows by induction on terms that evaluation in related
+environments preserves the relation (\src{Watch}{view},
+\src{Watch}{term}). This includes rigid symbols of every order.
+
+Write $K(v)=\lambda z.v$. Let $k,l$ be related functions and $x,y$
+related inputs in the two environments. A hit on $k\,x$ implies a
+hit on $l\,y$. We need two comparisons.
+\begin{itemize}
+\item If $k\,x$ hits, $l\,y$ already hits. If it misses,
+$K(k\,x)$ is related to $y$ by vacuity. Thus $k(K(k\,x))$ is
+related to $l\,y$ in either case.
+\item If $l\,y$ hits, $x$ is related to $K(l\,y)$, hence $k\,x$
+is related to $l(K(l\,y))$. If $l\,y$ misses, $k\,x$ misses
+and the implication is again true.
+\end{itemize}
+This is \src{Absorb}{absorb}. Application and abstraction preserve
+the two comparisons. Any closing substitution provides related
+environments since each component is a term. Suppose one closed
+side reads back as the target. At every zero mark choose its actual
+slot and subtree as $(n,c)$. Safety makes this a permitted choice.
+The comparison thus forces that entire subtree on the other side.
+Everywhere else the structure agrees. Induction on the target
+recovers equality (\src{Focus}{recover}, \src{Watch}{ground}).
+Use the opposite comparison for the converse.
+\end{proof}
+
+\block{An executable pass.}
+At $k(\lambda z.t)$ with the required types, if $t$ is an application
+with last argument of type $D$, substitute a spare for $z$ in that
+argument to propose $x$. Check $t\eqb k\,x$ under the extra binder.
+Only then replace the application, stopping descent there.
+Otherwise recurse into its children. See \src{Contract}{simplify}
+and \src{Simplify}{solutions}. On failure of the two earlier tests,
+\src{Simplify}{check?} tries one pass for each distinct result atom
+from the input result and subtype list, skipping unsafe targets.
+It then retries both tests. Every verdict is exact
+(\src{Simplify}{checked}). A missing verdict leaves the input open.
+
+\block{Scope of the proof.}
+The law concerns matches against the specified target. It does
+not identify the two open terms by conversion. Nor does it require
+the two terms to agree on arbitrary tables. At higher types even
+a function's relation to itself can fail for a full table.
+A closing term, however, respects the relation for \emph{every}
+choice of the slot and tag. We exploit this distinction before
+trying the finite test again. The pass retains every solution.
+It need not find every opportunity to use the law.
+
+\newsection{Two calls on different branches}
+
+Let $A,B$ be different atoms, $P:A\to A\to B$ rigid and $d_j:A$
+distinct constants indexed by $j$. For any type $T$ put
+$D=T\to A$, $R=D\to A$, and $U:(R\to A)\to A$. Take
+\[
+ h_j=\lambda k:R.\,k\,(\lambda z:T.\,k\,(\lambda w:T.d_j)),
+ \qquad P(U\,h_1)(U\,h_2)\eqb P\,d_r\,d_s .
+\]
+\begin{prop}
+The extended procedure gives a verdict for every $T,r,s$. The answer
+is yes exactly if $r=s$ or $(r,s)=(1,2)$.
+\end{prop}
+\begin{proof}
+Both $A$ results are on separate branches. The pass for $A$ reduces
+each $h_j$ to $\lambda k.k\,(\lambda w.d_j)$. The other passes
+leave this reduction unchanged (\src{Branches}{ready}).
+The constant function $\lambda w.d_j$ is valid using no tests.
+Section 17's two operations now certify the simplified input
+(\src{TwoCalls}{flat}). The two arguments to $P$ have type $A$,
+independently of its result type $B$.
+
+Suppose a single closed term for $U$ produces the required constants.
+If $r\ne1$, observe the tag $d_r$ at slot zero. The constant function
+returning $d_1$ relates to the one returning $d_2$ since the former
+misses. Hence the simplified first argument relates to the second,
+and the output $d_r$ forces $d_s=d_r$. By reversing the comparison
+with tag $d_s$, $s\ne2$ also forces $r=s$. Thus distinct outputs
+must be $(1,2)$ in that order. Equal outputs use $\lambda h.d_r$.
+For $(1,2)$ use $\lambda h.h\,(\lambda q.q\,a)$ with any constant
+$a:T$. See \src{Classify}{classify} and \src{Classify}{answer}.
+For $\ord(T)=n+1$ the unknown has order $n+5$.
+\end{proof}
+
+\block{Worked examples.}
+At $T=A$ the same left side gives the following three equations.
+The last one fails even though each side of the pair separately
+allows a constant solution.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Target & Answer & Reason\\
+\midrule
+$P\,d_3\,d_3$ & Yes & Return $d_3$ without using the argument.\\
+$P\,d_1\,d_2$ & Yes & Apply $h$ to $\lambda q.q\,d_3$.\\
+$P\,d_2\,d_1$ & No & A hit at $d_2$ forces the second output to be $d_2$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{Why the side condition matters.}
+For $h,I$ from Section 17 let $k(q)=C(q\,d)$ with $C:o\to o$ rigid.
+Then $h\,k=C(C\,d)$ while $k\,I=C\,d$. The target $C(C\,d)$
+repeats $o$. The unguarded change would lose even this closed
+match (\src{RepeatExamples}{caution}).
+
+\block{A remaining failure.}
+The earlier $U\,h=d$ now passes since $I$ is valid
+(\src{RepeatExamples}{newly_solved}). Replace $h$ by
+$g=\lambda k.k\,(\lambda x.k\,(\lambda y.x))$. The new pass leaves
+this long input unchanged. At $k(q)=q(d)$, $g$ hits. A successful
+test at $q$ has $q(d)=d$. Replace $k$ by the table recognizing only
+$q$. The outer argument maps $x$ to $d$ just when $K(x)=q$.
+To equal $q$ at $d$ requires $q=K(d)$, but then it differs at
+$\bot$. Again no budget works, although the constant solution
+still works (\src{DependentCall}{remains}).
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -1084,7 +1283,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (515 across 74 modules), runs examples and invokes
+theorems individually (563 across 84 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -1094,7 +1293,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 An effective bound on the width of one long solution per solvable
-input would suffice. Sections 15--17 obtain one under a finite condition.
+input would suffice. Sections 15--20 do so under finite conditions.
 We still need to control repeated calls when their outputs are hidden.
 The interpretation of Stirling's counts remains separate from the formal examples.
 
@@ -1114,6 +1313,7 @@ Long manuscript, Proposition 5 and Sections 6.1--6.5.
 \bibitem{beta} A. Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.FSCD.2025.17}{Mechanized undecidability of higher-order beta-matching}. FSCD 2025.
 \bibitem{reg} L. Regnier and P. Urzyczyn. \href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}. Corrected version, 2002.
 \bibitem{retract} C. Stirling. \href{https://doi.org/10.1007/978-3-642-39212-2_36}{Proof systems for retracts in simply typed lambda calculus}. ICALP 2013, 398--409.
+\bibitem{cells} V. Padovani. \href{https://arxiv.org/abs/1210.3599}{Decidability of all minimal models}. 2012 revision, Propositions 1 and 3.
 \end{thebibliography}
 \endgroup
 \end{document}

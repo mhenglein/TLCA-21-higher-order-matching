@@ -30,6 +30,10 @@
 | C015. Compute a sufficient width from a finite condition | Lean checked, with a single check covering all root budgets | [Decision](../formal/DemandDecision.lean), [combined test](../formal/AllTests.lean), [proof](observations.md#a-computable-test-using-semantic-arguments) |
 | C016. One-atom families beyond the earlier type test | Lean checked for every order from five up and all closed ground targets for the stated left sides | [Dispatch](../formal/Dispatch.lean), [positive and negative verdicts](../formal/DemandExamples.lean) |
 | E008. Repeated calls can defeat the combined test | Lean checked, solvable for the stated target and rejected at every budget | [Hidden call](../formal/Reentry.lean), [combined verdict](../formal/DemandExamples.lean) |
+| C017. Remove a repeated call while retaining every solving substitution | Lean checked for a chosen atom with no repeat on any target branch | [Observation](../formal/Watch.lean), [law](../formal/Absorb.lean), [pass](../formal/Contract.lean), [decision](../formal/Simplify.lean) |
+| C018. Classify the two outputs of a shared unknown | Lean checked at unbounded order for the stated family | [Simplification](../formal/Branches.lean), [exact outputs](../formal/Classify.lean) |
+| E009. Dropping the target condition can destroy a closed match | Lean checked, together with strict improvement over the earlier test | [Examples](../formal/RepeatExamples.lean) |
+| E010. A long input with a call depending on an intervening binder escapes the new procedure | Lean checked, solvable and no verdict | [Dependent call](../formal/DependentCall.lean) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)
