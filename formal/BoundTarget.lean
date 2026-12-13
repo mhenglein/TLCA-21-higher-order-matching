@@ -9,105 +9,120 @@ abbrev T := H ⇒ D
 def target := ident A []
 def problem := single (.app (.var .vz : Tm [T] T) Reentry.back) target
 
-abbrev F := frame target
-def yes : F.Value A := F.clip (fun _ => some (.var 0))
-def fail : F.Value A := fun _ => none
-def slot : Path F A := (⟨1,by decide⟩ : Fin F.limit)
-def root : F.Value H := F.denote (Reentry.back (Γ := []))
-def first : F.Value R := fun q => q yes
-def just (q : F.Value D) : F.Value R := fun u =>
-  if (F.table D).eq u q then q yes else fail
+/-- Invalidation uses a one-head observation of the hidden argument.
+    The requested output may itself be a larger code. -/
+structure Trial where
+  target : Tm [] D
+  slot : Fin (frame target).limit
+  shines : (frame target).read ((frame target).clip (fun _ => some (.var 0))) slot.val =
+    some (.var 0)
+  out : (frame target).Value A
+  hit : ((frame target).view D).down (fun _ => out) 0 = some (nf target)
 
-theorem same (q : F.Value D) : just q q = q yes :=
-  if_pos (((F.table D).correct q q).mpr rfl)
+namespace Trial
+variable (w : Trial)
+abbrev F := frame w.target
+def problem := single (.app (.var .vz : Tm [T] T) Reentry.back) w.target
+def yes : w.F.Value A := w.F.clip (fun _ => some (.var 0))
+def fail : w.F.Value A := fun _ => none
+def root : w.F.Value H := w.F.denote (Reentry.back (Γ := []))
+def first : w.F.Value R := fun q => q w.yes
+def just (q : w.F.Value D) : w.F.Value R := fun u =>
+  if (w.F.table D).eq u q then q w.yes else w.fail
 
-theorem other {q u : F.Value D} (ne : u ≠ q) : just q u = fail :=
-  if_neg (fun h => ne (((F.table D).correct _ _).mp h))
+theorem same (q : w.F.Value D) : w.just q q = q w.yes :=
+  if_pos (((w.F.table D).correct q q).mpr rfl)
 
-theorem misses (q : F.Value D) (nz : q yes ≠ fail) : root (just q) = fail := by
-  change just q (fun x => just q (fun _ => x)) = fail
-  apply other
+theorem other {q u : w.F.Value D} (ne : u ≠ q) : w.just q u = w.fail :=
+  if_neg (fun h => ne (((w.F.table D).correct _ _).mp h))
+
+theorem misses (q : w.F.Value D) (nz : q w.yes ≠ w.fail) : w.root (w.just q) = w.fail := by
+  change w.just q (fun x => w.just q (fun _ => x)) = w.fail
+  apply w.other
   intro e
-  have y : just q (fun _ => yes) = q yes := congrFun e yes
-  by_cases h : (fun _ => yes) = q
-  · have n : just q (fun _ => fail) = q fail := congrFun e fail
-    have ne : (fun _ => fail) ≠ q := by
+  have y : w.just q (fun _ => w.yes) = q w.yes := congrFun e w.yes
+  by_cases h : (fun _ => w.yes) = q
+  · have n : w.just q (fun _ => w.fail) = q w.fail := congrFun e w.fail
+    have ne : (fun _ => w.fail) ≠ q := by
       intro eq
       apply nz
       rw [← eq]
-    rw [other ne,← h] at n
-    exact nz ((congrFun h yes).symm.trans n.symm)
-  · rw [other h] at y
+    rw [w.other ne,← h] at n
+    exact nz ((congrFun h w.yes).symm.trans n.symm)
+  · rw [w.other h] at y
     exact nz y.symm
 
-theorem invalid : ¬ Valid F H root := by
+theorem invalid : ¬ Valid w.F H w.root := by
   intro h
   obtain ⟨l,_,hit,d,p⟩ :=
-    ((arrow (a := R) (b := A)).mp h first).2 slot (.var 0) rfl
+    ((arrow (a := R) (b := A)).mp h w.first).2 w.slot (.var 0) w.shines
   have len : l.length ≤ 1 := Nat.le_trans (length_le hit) d
   cases l with
   | nil =>
-    have bad := p (fun _ => fail) (by intro _ i; cases i)
-    change (none : Option Code) = some (.var 0) at bad
-    cases bad
+    have bad := p (fun _ => w.fail) (by intro _ i; cases i)
+    change w.F.read w.fail w.slot.val = some (.var 0) at bad
+    unfold Frame.read at bad
+    split at bad <;> cases bad
   | cons s ss =>
     have e : ss = [] := List.eq_nil_of_length_eq_zero (Nat.eq_zero_of_le_zero
       (Nat.le_of_succ_le_succ len))
     subst ss
     obtain ⟨q,i⟩ := s
-    obtain ⟨c,w⟩ := hit _ List.mem_cons_self
-    change F.read (q yes) i.val = some c at w
-    have nz : q yes ≠ fail := by
+    obtain ⟨c,seen⟩ := hit _ List.mem_cons_self
+    change w.F.read (q w.yes) i.val = some c at seen
+    have nz : q w.yes ≠ w.fail := by
       intro f
-      rw [f] at w
-      unfold Frame.read at w
-      split at w <;> cases w
-    have bad := p (just q) (by
+      rw [f] at seen
+      unfold Frame.read at seen
+      split at seen <;> cases seen
+    have bad := p (w.just q) (by
       intro u m
       rw [List.mem_singleton.mp m]
-      change F.read (just q q) i.val = F.read (q yes) i.val
-      rw [same])
-    rw [misses q nz] at bad
-    cases bad
+      change w.F.read (w.just q q) i.val = w.F.read (q w.yes) i.val
+      rw [w.same])
+    rw [w.misses q nz] at bad
+    change w.F.read w.fail w.slot.val = some (.var 0) at bad
+    unfold Frame.read at bad
+    split at bad <;> cases bad
 
-def select : F.Value T := fun x =>
-  if (F.table H).eq x root then (fun _ => yes) else (fun _ => fail)
+def select : w.F.Value T := fun x =>
+  if (w.F.table H).eq x w.root then (fun _ => w.out) else (fun _ => w.fail)
 
-def set (x : F.Value T) : Env problem := extend (Γ := []) (a := T)
-  (D := F.Base) x (fun i => nomatch i)
+def set (x : w.F.Value T) : Env w.problem := extend (Γ := []) (a := T)
+  (D := w.F.Base) x (fun i => nomatch i)
 
-theorem accepts_root : select root = (fun _ => yes) :=
-  if_pos (((F.table H).correct _ _).mpr rfl)
+theorem accepts_root : w.select w.root = (fun _ => w.out) :=
+  if_pos (((w.F.table H).correct _ _).mpr rfl)
 
-theorem only {x : F.Value H} (h : x ≠ root) : select x = (fun _ => fail) :=
-  if_neg (fun e => h (((F.table H).correct _ _).mp e))
+theorem only {x : w.F.Value H} (h : x ≠ w.root) : w.select x = (fun _ => w.fail) :=
+  if_neg (fun e => h (((w.F.table H).correct _ _).mp e))
 
-theorem full_read (v : F.Value T) : read problem (set v) =
-    (F.view D).down (v root) 0 := rfl
+theorem full_read (v : w.F.Value T) : read w.problem (w.set v) =
+    (w.F.view D).down (v w.root) 0 := rfl
 
-theorem at_path (v : F.Value T) (x : F.Value H) (a : F.Value A) (i : Path F A) :
-    see (model problem) T (set v .vz) (x,a,i) = F.read (v x a) i.val := rfl
+theorem at_path (v : w.F.Value T) (x : w.F.Value H) (a : w.F.Value A) (i : Path w.F A) :
+    see (model w.problem) T (w.set v .vz) (x,a,i) = w.F.read (v x a) i.val := rfl
 
 theorem excludes (lhs : Tm [T] D)
-    (good : Success (single lhs target) (set select))
-    (miss : read (single lhs target) (set (fun _ _ => fail)) = none)
-    (k : Nat) : guard (single lhs target) k = false := by
+    (good : Success (single lhs w.target) (w.set w.select))
+    (miss : read (single lhs w.target) (w.set (fun _ _ => w.fail)) = none)
+    (k : Nat) : guard (single lhs w.target) k = false := by
   apply Bool.eq_false_iff.mpr
   intro h
-  obtain ⟨s,m,p⟩ := guard_iff.mp h (set select) good
+  obtain ⟨s,m,p⟩ := guard_iff.mp h (w.set w.select) good
   have noneLeft : s .vz = [] := by
     apply List.eq_nil_iff_forall_not_mem.mpr
     intro j r
     obtain ⟨t,u,_⟩ := m .vz
     obtain ⟨c,v⟩ := u j r
-    change Path F T at j
+    change Path w.F T at j
     obtain ⟨x,a,i⟩ := j
-    have valid : Valid F H x := ((pair (a := H) (b := D) (F := F) x (a,i)).mp (t _ r)).1
-    have ne : x ≠ root := fun e => invalid (e ▸ valid)
-    erw [at_path select x a i,only ne] at v
+    have valid : Valid w.F H x := ((pair (a := H) (b := D) (F := w.F) x (a,i)).mp (t _ r)).1
+    have ne : x ≠ w.root := fun e => w.invalid (e ▸ valid)
+    erw [w.at_path w.select x a i,w.only ne] at v
     unfold Frame.read at v
     split at v <;> cases v
-  have bad := p (set (fun _ _ => fail)) (by
+  have bad := p (w.set (fun _ _ => w.fail)) (by
     intro a i
     cases i with
     | vz =>
@@ -118,11 +133,18 @@ theorem excludes (lhs : Tm [T] D)
   erw [miss] at bad
   cases bad
 
-theorem rejects (k : Nat) : guard problem k = false := by
-  have good : Success problem (set select) := by
-    rw [Success,full_read,accepts_root]
-    rfl
-  exact excludes _ good rfl k
+theorem rejects (k : Nat) : guard w.problem k = false := by
+  have good : Success w.problem (w.set w.select) := by
+    rw [Success,w.full_read,w.accepts_root]
+    exact w.hit
+  exact w.excludes _ good rfl k
+
+end Trial
+
+def identityTrial : Trial :=
+  ⟨target,⟨1,by decide⟩,rfl,(frame target).clip (fun _ => some (.var 0)),rfl⟩
+
+theorem rejects (k : Nat) : guard problem k = false := identityTrial.rejects k
 
 theorem no_answer (P : Problem) (unchanged : Focus.prepare P = P)
     (rest : Focus.residual P = P) (direct : Focus.direct? P = none)

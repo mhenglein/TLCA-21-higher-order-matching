@@ -1,3 +1,4 @@
+import Constructor
 import Whole
 import Two
 import Cycle
@@ -93,3 +94,13 @@ open Matching.Demand.BoundTarget in
 
 #eval [Focus.constantTest (Tm.app (Tm.var .vz : Tm [Counting.Y] Counting.Y) Demand.Reentry.back) 4,
   Focus.constantTest (Tm.con 2 : Tm [Counting.Y] A) 4]
+
+#eval [one,other].map Cellular.answer?
+open Matching.Demand.BoundTarget in
+#eval [problem,negative].map (fun p => (Cellular.shells p,Cellular.widthLimit p,
+  Cellular.conflict p,search p 3,Cellular.test p 3))
+open Matching.Cellular.Examples in
+#eval [6,7].map (fun n => (Cellular.shells (shared n),Cellular.widthLimit (shared n),
+  check (sub (push (.lam (ident A _)) empty) (shared n).lhs) (goal n)))
+open Matching.Cellular.Constructor in
+#eval [positive,negative].map (fun p => (Cellular.shells p,Cellular.conflict p,search p 3))

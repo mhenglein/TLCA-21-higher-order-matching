@@ -41,3 +41,7 @@ false
 [(2, false), (1, true)]
 [true, false]
 [true, false]
+[some true, some false]
+[(true, 5, false, true, some true), (true, 5, true, false, some false)]
+[(true, 5, true), (true, 5, false)]
+[(false, false, false), (false, false, false)]

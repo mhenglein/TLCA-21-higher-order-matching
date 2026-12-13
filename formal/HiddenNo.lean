@@ -22,14 +22,26 @@ theorem impossible : ¬ Solvable negative := by
   simp only [constantLeft,ident,eval,extend] at h0 h1
   exact Bool.false_ne_true (h0.symm.trans h1)
 
-theorem read_const (v : F.Value T) : read negative (set v) =
-    (F.view D).down (fun _ => v root (F.interp A 0)) 0 := rfl
+namespace Trial
+variable (w : Trial)
 
-theorem no_budget (k : Nat) : guard negative k = false := by
-  have good : Success negative (set select) := by
-    erw [Success,read_const,accepts_root]
-    rfl
-  exact excludes _ good rfl k
+def feed (x : Tm [A,T] A) : Tm [T] D :=
+  .lam (.app (.app (.var (.vs .vz)) Reentry.back) x)
+
+theorem read_feed (x : Tm [A,T] A) (v : w.F.Value T) :
+    read (single (feed x) w.target) (w.set v) =
+    (w.F.view D).down (fun z => v w.root (eval w.F.interp (extend z (w.set v)) x)) 0 := rfl
+
+theorem no_budget (x : Tm [A,T] A) (k : Nat) : guard (single (feed x) w.target) k = false := by
+  have good : Success (single (feed x) w.target) (w.set w.select) := by
+    erw [Success,w.read_feed,w.accepts_root]
+    exact w.hit
+  exact w.excludes _ good rfl k
+
+end Trial
+
+theorem no_budget (k : Nat) : guard negative k = false :=
+  identityTrial.no_budget (.con 0) k
 
 theorem both : Solvable problem ∧ ¬ Solvable negative ∧
     Focus.answer? problem = none ∧ Focus.answer? negative = none :=
