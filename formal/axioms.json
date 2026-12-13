@@ -2794,5 +2794,442 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Relabel.ren_closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Relabel.sub_closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Relabel.rename": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Relabel.replace": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Relabel.respects": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Relabel.forward": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Restore.backward": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Restore.equivalent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Restore.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Restore.sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Restore.total": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.exact_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.impossible": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.result": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.verdict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.keeps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.retains": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.stops": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.factor": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.evaluate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.after": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.combine": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.invert": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.transfer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.decoded": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.reduction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.retract": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Factor.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.close": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.change": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.needed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.run_feed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.reduce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.enough": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Switch.exact_decoder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.neutral": [
+    "propext"
+  ],
+  "Matching.Probe.small": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.represent": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.branch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.atom": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Probe.inverse_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.retained": [
+    "propext"
+  ],
+  "Matching.Parameter.interpret": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.at_arg": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.unchanged": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.through": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.evaluates": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.sufficient": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.expose": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.specialize": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.remain": [
+    "propext"
+  ],
+  "Matching.Parameter.avoids": [
+    "propext"
+  ],
+  "Matching.Parameter.preserving": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.criterion": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.mapped": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.mapped_den": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.meaning": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.apply_slot": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.extend_fix": [
+    "propext"
+  ],
+  "Matching.Parameter.specialize_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.fixed": [],
+  "Matching.Parameter.all_of_image": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.contains": [],
+  "Matching.Parameter.open_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.exact_image": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.test_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.avoids_available": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.match_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.maximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.direct_retract": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.verdict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.witnesses": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.trans": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.into": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.atomic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LastAtom.exact_factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.selects_two": [],
+  "Matching.Middle.constant": [],
+  "Matching.Middle.closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.equal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.hidden": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.no_decoder": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.flat": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.no_pointwise": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Project.gained": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.no": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.erased": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Middle.missed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.counter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.free": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.occupied": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.factors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.blocked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.avoided": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.changes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.closed_pair": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Parameter.binary_pair": [
+    "Quot.sound",
+    "propext"
   ]
 }

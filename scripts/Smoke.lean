@@ -1,4 +1,4 @@
-import Constructor
+import FactorTests
 import Whole
 import Two
 import Cycle
@@ -104,3 +104,22 @@ open Matching.Cellular.Examples in
   check (sub (push (.lam (ident A _)) empty) (shared n).lhs) (goal n)))
 open Matching.Cellular.Constructor in
 #eval [positive,negative].map (fun p => (Cellular.shells p,Cellular.conflict p,search p 3))
+
+open Matching.Cellular.Constructor in
+#eval [positive,negative].map (fun p =>
+  (Project.accepts p,Project.conflict p,Project.answer? p 3))
+
+open Matching.Middle in
+#eval [positive,negative].map (fun p =>
+  (Project.accepts p,Project.conflict p,search (Project.reduced p) 3,search p 3))
+
+open Matching.Parameter in
+#eval [ident A [],unary 0 2,unary 0 1].map (fun t => answer? t (unary 0 1))
+
+open Matching.Parameter in
+#eval [decideAll [] (unary 0 1),decideAll [key 0 1] (unary 0 1),
+  decideAll [key 1 1] (unary 0 1),decideAll (symbols Middle.target) Middle.target]
+
+open Matching.Parameter in
+#eval [ident A [],.lam (Middle.fork (.con 0) (Middle.fork (.con 0)
+    (Middle.fork (.var .vz) (.con 0))))].map (fun t => answer? t Middle.target)

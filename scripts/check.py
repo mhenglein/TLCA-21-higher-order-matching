@@ -26,7 +26,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Focus Watch Absorb Contract Simplify RepeatExamples DependentCall TwoCalls Branches Classify "
            "Visits Outputs Assign Remove Decode Select Residual Leaf Literal BoundTarget HiddenNo DepthCases "
            "Signals Routing Mould Cells LocalCells Stretch CellTests Cellular "
-           "Colors Recolor Terminal Shell CellDecision Shortcuts CellExamples Constructor").split()
+           "Colors Recolor Terminal Shell CellDecision Shortcuts CellExamples Constructor "
+           "Relabel Restore Project Factor Switch Probe Parameter Universal "
+           "Fixing OpenFactor LastAtom Middle ProjectExamples FactorTests").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
