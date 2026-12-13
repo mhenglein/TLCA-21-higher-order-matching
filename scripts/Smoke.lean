@@ -1,3 +1,5 @@
+import FeedCases
+import DelayedZero
 import OneTarget
 import SharedExamples
 import HiddenBodies
@@ -185,3 +187,34 @@ open Matching.TargetTypes Matching.TargetTypes.Example in
 open Matching.TargetTypes Matching.TargetTypes.Example in
 #eval [check (Matching.trim (symbols clash.rhs) clash.lhs) clash.rhs,
   check (restrict clash).lhs (restrict clash).rhs]
+
+open Matching.Frontier Matching.Counting Matching.Recall Matching.Visibility in
+#eval [0,1,2].map (fun k =>
+  let u := solution 2
+  let σ : Sub [Y] [] := push u (empty : Sub [] [])
+  let i := (Var.vz : Var [Y] Y)
+  let p := Delayed.problem 2
+  let test := fun (c : Scope (Frontier.alphabet p) [] Y) =>
+    Frontier.check k c closedRoles false none u
+  (test (focus p σ i), test (varying p σ i Counting.left)))
+
+open Matching.Frontier.Delayed Matching.GroundSite Matching.Recall Matching.Counting in
+#eval [0,1,2].map (fun n =>
+  let σ : Sub [Y] [] := push (solution n) (empty : Sub [] [])
+  let ps := branches (circuit 1) (target n)
+  (ps.length, ps.any (fun p => Matching.check (sub σ p.left) p.right),
+   Matching.check (sub σ lhs) (target n),
+   Matching.check (sub σ Counting.left) (target n)))
+
+open Matching.GroundSite Matching.Frontier.Delayed in
+#eval [0,1,2,3].map (fun m =>
+  ((branches (circuit m) (.con 0)).length,
+   (branches (circuit m) (bin 5 (.con 6) (.con 7))).length))
+
+open Matching.RepeatedFeed Matching.RepeatedFeed.Cases in
+#eval [0,1,2].map (fun n =>
+  ((high 0 0 0 n).order, accepts A A A n (large n false), accepts A A A n (large n true),
+    Matching.check (lower A A A n (large n false)) (small false)))
+
+open Matching.RepeatedFeed Matching.RepeatedFeed.Cases in
+#eval [accepts A A A 1 once, accepts A A A 1 ignored]

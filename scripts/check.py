@@ -34,7 +34,11 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Neutral Visible Unwrap ProjectionList Unseen Exposure Prefixes "
            "ExposureExamples HiddenBodies Varying Sections Shared SharedTest SharedExamples "
            "PathWords PathRelation TypeMaps Reduction PathFactor SmallCarrier PathCases "
-           "TargetAlphabet TargetTypes PathLimits OneTarget").split()
+           "TargetAlphabet TargetTypes PathLimits OneTarget "
+           "Blanks OutputCut Plateau FrontierWidth FrontierRecall Delayed Stalled "
+           "PartialTarget Separation AllContexts ProbeWidth InnerTest "
+           "GroundSite GroundBranch GroundDecision DelayedDecision DelayedZero "
+           "RepeatedFeed FeedCheck FeedCases").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
