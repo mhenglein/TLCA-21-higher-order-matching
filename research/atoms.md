@@ -38,3 +38,32 @@ For a binder-free first-order target of depth d, [one_more](../formal/Tight.lean
 * [Tight](../formal/Tight.lean) packs the answer and counts the initial change. The [executable examples](../scripts/Smoke.lean) print pairs of target depth and answer changes plus the conversion test for depths 1 to 4. The proofs range over every natural depth.
 
 The answer as a whole can contain a terminal argument that a successful run ignores. Restricting to visited paths, or dropping canonicity and using a constant function returning the target, changes the claim. The proof gives no bound for same-atom stretches or for paths created by arbitrary unfolding.
+
+## Reading the order of atoms
+
+[Paper, §§49–54](../paper/paper.pdf#page=49) · [Words](../formal/PathWords.lean) · [Type reduction](../formal/Reduction.lean) · [Examples](../formal/PathCases.lean)
+
+For a matching problem P, `PathWords.budget P` reads the long normal target. Start each word with the result atom. Following the function prefix keeps it. Entering an argument appends the result atom of that argument. A lambda adds nothing. Write p[i] for the list of suffixes beginning at the first i of each word, using the empty suffix if i is absent.
+
+For an unknown of type D → E take i to be the final atom of E. If the final atom of D occurs in p[i], keep the domain and trim it with p[i]. Otherwise omit the domain. Trim E with p in both cases. The [typed maps](../formal/TypeMaps.lean) use a spare of type D to supply an omitted argument during compression. Expansion ignores that position. For a retained argument the domain maps run in the opposite direction from the result maps. A single expansion replaces all occurrences of the original unknown. Existence is preserved in both directions. The two answers need not be in bijection.
+
+The [logical relation](../formal/PathRelation.lean) tests one-way agreement on codes fitting the remaining words. Write q ≤ p if each word in q is a suffix of some word in p. Reusing a word is allowed. The arrow clause tests every q ≤ p with arguments related at q[i] and results related at q. This permits repeated uses under binders. At a dropped domain every pair is related. This proves the compression law without assuming that all functions in the tree model represent terms.
+
+* `PathWords.reduced P` is an unconditional equivalent problem.
+* `PathWords.accepts P` tests whether its new unknowns pass Section 13. If true, `PathWords.solve P` decides P. The proof covers all inputs that passed the old test.
+* [Limits](../formal/PathLimits.lean) include three distinct cases. Repeating A does not use up an A. The return in ABA matters. For ABC, omitting the full word and retaining only A, AB and BC can lose a solution. A call may go straight from A to C, with the intervening B supplied by the left term.
+* The [intermediate type theorem](../formal/PathFactor.lean) uses the words of a closed t. If both maps are free to vary, t factors through B exactly when it factors through the trimmed B. Set t to the identity for a simple retraction. [Earlier path conditions and scope](stirling.md#retractions-and-17).
+
+## The atoms needed by the whole equation
+
+[Paper, §§55–56](../paper/paper.pdf#page=55) · [Alphabet proof](../formal/TargetAlphabet.lean) · [Atom theorem](../formal/TargetTypes.lean) · [Checked examples](../formal/OneTarget.lean)
+
+Let I contain all atoms in the result type and all atoms in the full type of each rigid symbol in the normalized target. A type annotation inside an argument of a rigid symbol counts even when the target never calls that argument. Inspect the long target, since normalization can remove entire subterms.
+
+1. Trim the unknown types using the words of P.
+2. Run `Focus.residual` on the new input. It removes any unknown for which the fixed-output test succeeds. This includes all result atoms absent from the target words.
+3. Choose one fresh serial above every serial in the long target. Replace each typed symbol outside that target by a function returning the marker at its result atom. Normalize. The resulting problem is `TargetTypes.restrict P`.
+
+Stirling [Remark 5.1](https://lmcs.episciences.org/757/pdf#page=18) credits Padovani for a related alphabet restriction. For positive matching the proof here maps whole equations. Once an application of a replaced head is fully saturated, it returns a marker. Thus a long result with no marker must have been unchanged. Applying the replacement twice has the same effect as applying it once. These facts also transfer a solution back from the modified left side.
+
+`TargetTypes.bound` checks the types of all subterms and unknowns in the resulting problem. `TargetTypes.confined` gives the equivalence with existence of a long answer to that problem over I. It makes an existence claim. Arbitrary larger solutions can mention other atoms. Equality is still typed βη conversion checked by long normal forms. At a singleton I, `TargetTypes.one_atom` accepts a correct one-atom decision procedure as a hypothesis. It does not supply such a procedure. A mixed target can retain every original atom.

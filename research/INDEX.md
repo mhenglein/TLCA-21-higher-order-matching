@@ -63,6 +63,13 @@
 | C037. Characterize when an expression can replace an unknown in every one-variable context | Lean checked by one fresh rigid constant. Direct test for an atom | [Open section](../formal/Sections.lean) |
 | C038. Decide whether the specific two calls in §47 can realize every closed map from an atom to itself | Lean checked with no order restriction on D. Under this test, decide the displayed factor equations | [Construction](../formal/Shared.lean), [necessity](../formal/SharedTest.lean), [scope](observations.md#one-unknown-called-with-different-arguments) |
 | E019. Varying the first argument defeats the automatic proposal on a yes and a no input | Lean checked at preliminary depth three. The separate decision gives both answers | [Misses](../formal/Varying.lean), [decisions](../formal/SharedExamples.lean) |
+| C039. Trim unknown types by suffixes of target words | Lean checked, both directions, all orders | [Words](../formal/PathWords.lean), [relation](../formal/PathRelation.lean), [maps](../formal/TypeMaps.lean), [reduction](../formal/Reduction.lean) |
+| C040. Transfer factorization and simple retractions to a smaller type | Lean checked for a fixed closed target and both factors free to vary | [Factors and identity](../formal/PathFactor.lean) |
+| E020. Two retraction families of unbounded order | Lean checked, both answers, reduced unknown order three | [Cardinality](../formal/SmallCarrier.lean), [family](../formal/PathCases.lean) |
+| E021. Repeated letters, returns and skips | Lean checked. Trimming need not change the input types. Cutting a path into adjacent pairs can lose a solution | [Controls](../formal/PathLimits.lean) |
+| C041. Restrict other symbols to fresh ground markers on both sides of substitution | Lean checked for positive matching | [Freshness and reflection](../formal/TargetAlphabet.lean), [Stirling comparison](stirling.md#where-a-sort-can-matter) |
+| C042. Confine the input and a possible long answer to the target atoms | Lean checked. Reduces to one atom if all target types use just one | [Confinement](../formal/TargetTypes.lean), [scope](atoms.md#the-atoms-needed-by-the-whole-equation) |
+| E022. Reduce an order-six example to order two and test marker freshness | Lean checked, both verdicts | [Examples](../formal/OneTarget.lean) |
 | A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to finding a sufficient local bound | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 

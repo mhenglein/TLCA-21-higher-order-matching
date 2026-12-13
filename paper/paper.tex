@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e5ffaf0e6a86cbe64a5f6ae70b2b1edf5ef3e640/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/66de1eaf92a9082614f621edb35eb7e96b1a6a92/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -43,18 +43,18 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 
 \begin{abstract}
 Paweł Urzyczyn asked whether higher-order matching is decidable with
-arbitrarily many base types. Colin Stirling states that his method extends
-to this setting. We examine the role of base types and verify a separate
-decision procedure in Lean for positive matching through order four.
-At every order we bound changes of result atom, count rigid occurrences
-in smallest answers and decide existence at a given width. We adapt
-Padovani's cellular terms to decide matching when the long target ends
-in a ground variable or constant after leading lambdas. We characterize
-when factorization of a map from an atom reduces to matching the identity.
-A scan of the left side now gives a finite list for each visible unknown
-in every solution. A further test decides when two nested calls to the
-same unknown can represent every closed map from an atom to itself. A general
-stopping theorem remains unverified here.
+arbitrarily many base types. Colin Stirling states that his method
+extends to this setting. We examine the role of base types and verify
+a separate decision procedure in Lean for positive matching through
+order four. At any order, we use paths in the target to remove
+arguments from the types of unknowns. This preserves solvability
+and gives a corresponding reduction for simple retractions.
+The entire matching input can be confined to the atoms of the
+result type and of the rigid symbols in the long target.
+We also bound changes of atom, count rigid occurrences in smallest
+answers and decide existence at a given width. We adapt Padovani's
+cellular terms and give finite lists for visible unknowns. A general stopping
+theorem remains unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -2758,6 +2758,405 @@ at every call (\src{SharedExamples}{not_required}).
 Failure rules out universal replacement. It leaves the individual
 equation to other tests.
 
+\newsection{Which arguments can affect a match?}\label{paths}
+
+The type of an unknown can mention atoms that occur nowhere in
+the target. Even an atom that does occur can be irrelevant
+\emph{after a particular sequence of calls}. We use this fact to
+lower the types of the unknowns before deciding the equation.
+
+\block{Words from the target.}
+Write $\en(A)$ for the final atom of $A$. Read the long normal
+form of the closed target. At current result atom $i$, compute a list
+of words by the following rules (\src{PathWords}{words}).
+\begin{itemize}
+\item A variable or constant gives the one-letter word $i$.
+\item A lambda gives the words of its body.
+\item At $f\,u$ with $u:D$, keep the words of $f$ at $i$.
+Also take the words of $u$ at $\en(D)$ and prepend $i$ to each.
+\end{itemize}
+Start at the result atom of the equation. Call the list $p$.
+A word can end at the head of an application. Thus $J\,d\,x$
+for $J:B\to B\to A$ gives $A,AB,AB$.
+
+Let $p[i]$ retain in each word the suffix beginning at the first
+$i$, or the empty word if there is no $i$. It keeps that first $i$.
+Write $j\in_* p$ if some word contains $j$.
+
+\block{Trimming a type.}
+Put $T_p(i)=i$. At $D\to E$ set $q=p[\en(E)]$ and put
+\[
+ T_p(D\to E)=
+ \begin{cases}
+ T_q(D)\to T_p(E)&\text{if }\en(D)\in_*q,\\
+ T_p(E)&\text{otherwise}.
+ \end{cases}
+\]
+For $p=(A,AB)$ and $\en(D)=A$ with distinct $A,B$, this gives
+$T_p((D\to B)\to A)=B\to A$. After $A$ we can reach $B$.
+After that $B$ there is no later $A$. Both atoms occur in $p$.
+
+\begin{theorem}\label{trim}
+Replace each unknown $X:S$ by a new unknown $Y:T_p(S)$
+and use the expansion of $Y$ from Section~\ref{mapspage}
+at every occurrence of $X$. The resulting problem is solvable
+exactly when the original problem is solvable. It has the same
+target. No unknown increases in order.
+\end{theorem}
+There is no restriction on the number of atoms or on type order.
+We prove the result for the positive equations of Section 1.
+
+\newsection{Reading only the remaining words}\label{relpage}
+
+Write $q\preceq p$ when each word of $q$ is a suffix of some word
+of $p$. The same word of $p$ may serve several times. Then
+\[
+ p[i]\preceq p,\qquad p[i][i]=p[i],\qquad
+ q\preceq p\ \Longrightarrow\ q[i]\preceq p[i].
+\]
+For the last fact, removing an initial segment of a word can only
+move the first available $i$ to the right or remove it altogether
+(\src{PathWords}{later}, \src{PathWords}{closer}).
+
+\block{What the list can observe.}
+A variable or constant fits $p$ at $i$ if $i\in_* p$.
+A lambda fits if its body does. An application $f\,u$ fits
+if $f$ fits at $i$ and $u:D$ fits $p[i]$ at $\en(D)$.
+By induction, a code fits its own list of words.
+Enlarging the list under $\preceq$ preserves fitting.
+If a code fits at $i$, it still fits after the step to $p[i]$
+(\src{PathWords}{fits_words}, \src{PathWords}{larger},
+\src{PathWords}{fits_stay}).
+
+Use the tree model of Section 2. At atom $i$ define
+$x\mathrel{R^i_p}y$ to mean that at every readback depth where
+the code of $x$ fits $p$ at $i$, the two codes agree. At arrows use
+\[
+ f\mathrel{R^{D\to E}_p}g\quad\Longleftrightarrow\quad
+ \forall q\preceq p,\ \forall x,y,\quad
+ x\mathrel{R^D_{q[\en(E)]}}y
+ \ \Longrightarrow\ f(x)\mathrel{R^E_q}g(y).
+\]
+The observation condition applies only to the left value.
+No reflexivity assumption on arbitrary semantic functions is needed.
+
+\block{Three consequences.}
+Relations persist at smaller lists. At type $S$ every pair
+is related if $\en(S)\notin_* p$. Finally,
+$R^S_{p[\en(S)]}$ implies $R^S_p$.
+At a ground type the last assertion uses preservation of fitting.
+At an arrow take $q\preceq p$ and test at $q[\en(E)]$.
+Idempotence keeps the argument test unchanged and induction
+gives the required result at $q$ (\src{PathRelation}{lower},
+\src{PathRelation}{absent}, \src{PathRelation}{advance}).
+
+\block{Terms respect the relation.}
+Simultaneous induction on types proves preservation by quotation
+and reflection. In reflection an application that fits gives the
+two tests for the prefix and argument. Quotation at an arrow tests
+on the same fresh reflected variable. Induct on terms in related
+environments. Application restricts its argument to the smaller
+list. Under a lambda test the body at $q[\en(E)]$, where the
+bound variables are related, then use the last consequence above
+(\src{PathRelation}{view}, \src{PathRelation}{term}).
+
+\newsection{Maps in both directions}\label{mapspage}
+
+\begin{proof}[Proof of Theorem~\ref{trim}]
+For each $S$ construct closed maps
+$P_S:S\to T_p(S)$ and $U_S:T_p(S)\to S$.
+Their subscripts suppress the list. At atoms take identities.
+At an arrow $D\to E$ use $q$ for the domain maps and $p$
+for the codomain maps, where $q=p[\en(E)]$.
+If the argument is retained, put
+\[
+ P_{D\to E}(f)=\lambda x.P_E(f(U_D x)),\qquad
+ U_{D\to E}(g)=\lambda y.U_E(g(P_D y)).
+\]
+If the argument is dropped, put
+\[
+ P_{D\to E}(f)=P_E(f(d_D)),\qquad
+ U_{D\to E}(g)=\lambda y.U_E(g).
+\]
+Here $d_D$ ignores its arguments and returns the spare at
+$\en(D)$. This is the point at which an inhabitant matters.
+
+Write $J_S=U_S\circ P_S$. For every $r\preceq p$,
+\[
+ x\mathrel{R^S_r}y\quad\Longrightarrow\quad
+ x\mathrel{R^S_r}J_S(y).
+\]
+Induct on $S$. At an arrow take $s\preceq r$ and related inputs
+at $s[\en(E)]\preceq q$. If the argument is kept, induction lets
+us apply $J_D$ on the right. If dropped, every pair is related
+at that argument type, including the left input and $d_D$.
+In both cases the arrow hypothesis gives related outputs at $s$.
+Apply induction for $E$ (\src{TypeMaps}{project}).
+
+Given a solution, assign $P_S(\sigma X)$ to $Y$. Each occurrence
+in the original left term now sees $J_S(\sigma X)$.
+A closed term is related to itself by Section~\ref{relpage}.
+The left terms are therefore related. The old output is the
+target by conversion and fits its own list, so the two readbacks
+agree. Conversely any new answer for $Y$ expands by $U_S$.
+Composition of simultaneous substitutions proves the original equation
+(\src{PathRelation}{preserve}, \src{Reduction}{forward},
+\src{Reduction}{backward}, \src{Reduction}{equivalent}).
+Induction gives the order bound (\src{TypeMaps}{size}).
+\end{proof}
+
+\block{Decision after trimming.}
+Apply Section 13 to the reduced problem if its types pass.
+Every previously accepted type still passes, by the order bound
+and preservation of final atoms (\src{Reduction}{includes},
+\src{Reduction}{decision}). Trimming twice has the same effect
+on types as trimming once (\src{PathLimits}{again}).
+
+\newsection{Factorization through a smaller type}\label{pathfactor}
+
+Fix a closed map $t:S\to T$. Say it factors through $B$ if
+$t\eqb g\circ f$ for closed $f:S\to B$ and $g:B\to T$.
+Here both factors are unknown.
+
+\begin{theorem}\label{factorexact}
+For the words $p$ of the long normal form of $t$, the map $t$
+factors through $B$ exactly when it factors through $T_p(B)$.
+In particular, for $p$ obtained from the long identity on $\rho$,
+\[
+ \rho\text{ is a retract of }\tau
+ \quad\Longleftrightarrow\quad
+ \rho\text{ is a retract of }T_p(\tau).
+\]
+\end{theorem}
+
+\begin{proof}
+For the forward implication insert $J_B$ between $f$ and $g$.
+To compare $g\circ f$ with $g\circ J_B\circ f$, take
+$r\preceq p$ and related arguments at $s=r[\en(T)]$.
+Use $f$ at $s$, restricting the arguments further to
+$s[\en(B)]$. The two intermediate values are related at $s$.
+The previous proof allows $J_B$ on the right since $s\preceq p$.
+Now use $g$ at $r$. Readback at the target gives the equation.
+The two new factors are $P_B\circ f$ and $g\circ U_B$
+(\src{PathFactor}{insert}).
+
+In the reverse direction, $P_B\circ U_B$ acts as identity by
+induction on $B$. At a dropped domain the expanded map ignores
+the supplied spare. At a retained one use the two induction
+hypotheses. Insert this composite between the smaller factors
+(\src{TypeMaps}{section_value}, \src{PathFactor}{cancel},
+\src{PathFactor}{factors_iff}). For the identity, parameters
+can be closed using spares (\src{PathFactor}{through_id},
+\src{PathFactor}{retract_iff}).
+\end{proof}
+
+\block{Comparison with earlier work.}
+Padovani proved decidability of retractions over one ground type in
+\href{https://doi.org/10.1007/3-540-45413-6_29}{\emph{Retracts in Simple Types}}
+(TLCA 2001), as discussed by Stirling~\cite{retract}.
+Regnier and Urzyczyn~\cite{reg}, Theorem 4.4 and Proposition 4.5,
+obtain a necessary path condition for simple retractions.
+For each source path a receiving path must realize a word obtained
+by repeatedly replacing a letter $a$ by $aaa$, possibly zero times.
+Their paths are paths in types. Our list comes from a particular
+output term. It gives an equivalence between two existence questions.
+We make no claim of priority. The smaller type retracts into the
+larger one (\src{TypeMaps}{retract}). They need not be isomorphic.
+
+\newsection{From arbitrarily high order to order three}\label{pathcases}
+
+Take distinct atoms $A,B$, and any type $E$ ending in $A$.
+Use the receiving type and two possible sources
+\[
+ \tau_E=(E\to B)\to A,\qquad
+ \rho_1=B\to A,\qquad \rho_2=B\to B\to A.
+\]
+The identity on $\rho_1$ has long form $\lambda f\,x.f\,x$
+and words $A,AB$. For $\rho_2$ the form is
+$\lambda f\,x\,y.f\,x\,y$, giving $A,AB,AB$.
+In either case the trimmed receiving type is $B\to A$.
+Theorem~\ref{factorexact} gives
+\[
+ \rho_1\text{ retracts into }\tau_E,\qquad
+ \rho_2\text{ does not retract into }\tau_E .
+\]
+
+\block{Yes.}
+For a direct check choose any closed $d_E:E$. Send $f:\rho_1$
+to $\lambda k.f\,(k\,d_E)$ and send $h:\tau_E$ back to
+$\lambda x.h\,(\lambda y.x)$. The composite reduces to $f$
+up to $\eta$.
+
+\block{No.}
+On two points at both atoms there are sixteen binary operations
+and four unary operations. A left inverse would force an injection
+of the former into the latter. The Lean proof needs only five
+different binary operations. Use the two constants, both projections
+and the complement of the first projection. These are semantic inputs
+to the identity equation. No term representing complement is required
+(\src{SmallCarrier}{collision}, \src{SmallCarrier}{two_to_one},
+\src{PathCases}{exact_retract}).
+
+\block{An unbounded family.}
+Take $E_0=A$, $E_{k+1}=E_k\to A$, and put $E=E_{n+3}$.
+In the matching encoding both examples have unknowns of orders
+$n+7$ and $n+6$. The type test in Section 13 fails on $E_{n+3}$
+in the head role. The next domain ends in $A$ and has order at
+least three. Trimming gives the two unknown types
+\[
+   (B\to A)\to\rho_j,\qquad \rho_j\to(B\to A),
+\]
+both of order three. Lean checks the order calculation, failure of
+the earlier test, acceptance and the opposite verdicts for every $n$
+(\src{PathCases}{original}, \src{PathCases}{earlier},
+\src{PathCases}{compressed}, \src{PathCases}{answers}).
+The examples execute the type computations. The verdicts follow by
+proof without running the large enumeration.
+
+\newsection{Three checks on the path rule}\label{pathcontrols}
+
+\block{Coming back to an atom.}
+Put $\rho=(A\to B)\to A$ for two distinct atoms. Now the long
+identity is
+\[
+ \lambda h\,k.h\,(\lambda y.k\,y).
+\]
+Its words are $A,AB,ABA$. After $A$ and then $B$ a later $A$
+is still available. Thus $T_p(\rho)=\rho$. Losing that last $A$
+would give $B\to A$. This would change a yes answer to no for
+retracting $\rho$ into itself. With two points per atom, $\rho$
+has sixteen elements and $B\to A$ has four. The formal proof
+transports the five binary operations of Section~\ref{pathcases}
+to functionals $u\mapsto f(u(0),u(1))$ (\src{PathLimits}{returns}).
+
+\block{Skipping an atom.}
+Let $A,B,C$ be distinct, $F:B\to A$ and $G:C\to B$ rigid.
+Put $r=\lambda z.F\,(G\,z)$. Consider
+\[
+ \lambda z.X\,r\,z\eqb r,\qquad
+ X:(C\to A)\to C\to A .
+\]
+A solution is $\lambda h.h$. The words are $A,AB,ABC$.
+The move from $A$ straight to $C$ is legal since $C$ occurs
+somewhere after $A$. The left term supplies the intervening $B$.
+
+Suppose instead that the available words are only $A,AB,BC$.
+All the letters and adjacent pairs remain, but after the first
+step to $A$ no word contains $C$. This trims the unknown to
+$A\to A$ and loses both inputs of type $C$. Expansion ignores
+$z$ and supplies a spare to $r$. Interpreting all atoms by bits
+and $F,G$ by identity gives a contradiction, since $r$ still
+depends on $z$ (\src{PathLimits}{needed}).
+
+\block{Staying at one atom.}
+If a type uses only $A$ and $A\in_* p$, induction gives
+$T_p(S)=S$. Indeed the step to $A$ always retains an $A$
+(\src{PathLimits}{intact}). Thus the rule by itself gives no
+general bound on repeated calls at one atom.
+
+\newsection{The rigid symbols that have to remain}\label{markers}
+
+Let $u$ be the long normal target and $K$ its set of typed rigid
+symbols. Choose a serial number greater than any used in $K$.
+At each atom use this serial for a marker. Let $M$ fix the symbols
+of $K$ and send every other symbol to a function that ignores
+all its arguments and returns the marker at its final atom.
+Extend $M$ throughout terms, leaving variables alone.
+Write $L$ for long normalization.
+
+Stirling~\cite{lmcs}, Remark 5.1, restricts the alphabet of answers
+to right-hand symbols and a fresh ground constant. He credits a
+related observation to Padovani~\cite{pad}. The following conversion
+argument applies the replacement also to an open left term.
+
+\begin{lemma}\label{mask}
+For any term $s$ of the target type in the empty context,
+$M(s)\eqb u$ if and only if $s\eqb u$.
+For an open left side $v$, some simultaneous substitution solves $v\eqb u$ exactly when some such substitution solves $L(M(v))\eqb u$.
+\end{lemma}
+\begin{proof}
+Replacement commutes with substitution, respects conversion and
+is idempotent (\src{Relabel}{replace}, \src{Relabel}{respects},
+\src{TargetAlphabet}{twice}). It fixes $u$.
+
+On a long term, replacement and normalization leave only rigid symbols
+from $K$ and markers. If no marker remains, the original long
+term is unchanged. To see this, induct simultaneously on long
+terms and neutral prefixes. A prefix headed by a replaced symbol
+reduces to the constant function returning a marker at every
+remaining arity. At saturation that marker survives. For every
+other prefix, application preserves the prefix and its long
+argument. Therefore a marker-free result requires both parts to
+be unchanged. Under a lambda apply induction to the body
+(\src{TargetAlphabet}{normal_forms}). Applying this to $L(s)$
+gives the first assertion (\src{TargetAlphabet}{reflects}).
+
+Map a solution forward by applying $M$ to each component.
+Conversely suppose $L(M(v))\sigma\eqb u$. Applying $M$ once
+more gives $M(v\sigma)\eqb u$ by idempotence. The first assertion
+returns $v\sigma\eqb u$ (\src{TargetAlphabet}{equivalent}).
+The same reasoning allows any solution of the original problem
+to be replaced by the components $L(M(\sigma X))$ while retaining
+the original left side (\src{TargetAlphabet}{on_answers}).
+\end{proof}
+
+Freshness matters. At one atom the equation $c_9\eqb c_0$
+would become true if we used $c_0$ to stand for all other symbols
+(\src{OneTarget}{needs_fresh}).
+
+\newsection{Restricting the entire input to the target atoms}\label{targetatoms}
+
+\begin{theorem}\label{confined}
+Let $I$ contain the atoms of the result type and of the full types of
+all rigid symbols in the long normal target. There is an effective
+reduction to an equivalent input using only atoms in $I$.
+If solvable, that input has a simultaneous long solution using
+only those atoms.
+\end{theorem}
+\begin{proof}
+First trim the unknown types by Theorem~\ref{trim}.
+Next use the fixed-output removal of Sections 21--22 on the resulting
+problem. It removes, in particular, every unknown whose result
+atom never occurs in the target words. There is no observation
+to check at such an atom, so its ground spare suffices
+(\src{Leaf}{absent}, \src{TargetTypes}{retains}).
+Last apply Lemma~\ref{mask} to the resulting left side and
+normalize both sides. Each step preserves existence.
+
+To check the types, use the subformula property of long forms.
+Types of heads come from the context or the rigid signature.
+An application descends into a domain of such a type.
+Lambdas bind domains of the expected type. In particular all
+target words use only $I$. Every remaining unknown ends in
+one of those letters. Each retained domain ends in a letter of
+a suffix, so induction shows that its entire trimmed type uses
+only $I$ (\src{TargetTypes}{limited}, \src{TargetTypes}{context}).
+Apply the subformula argument again to the new left side.
+The replacement function retains its full type. After saturation
+and normalization the marker leaf uses only the expected atom.
+The same argument works on the long answer components of
+Lemma~\ref{mask} (\src{TargetTypes}{bound},
+\src{TargetTypes}{confined}).
+\end{proof}
+
+\block{A one-atom output language.}
+For $I=\{A\}$ a decision procedure for one atom would now suffice
+(\src{TargetTypes}{one_atom}). This requires the types of the
+target symbols as well as its result type to use only $A$.
+
+For instance, take $A\ne B$, $H=(((B\to B)\to B)\to B)\to B$,
+unknowns $U:H\to A\to A\to A$ and $Y:B$, rigid $F:B\to A$
+and $J:A\to A\to A$. Consider
+\[
+ \lambda z.U\,d_H\,(F\,Y)\,x\eqb\lambda z.J\,d_A\,z
+       \qquad(x=z\text{ or }x=d_A).
+\]
+The new left side is $\lambda z.V\,m_A\,x$ with a fresh marker
+$m_A$ and $V:A\to A\to A$. Use $V=\lambda w\,y.J\,d_A\,y$
+for $x=z$. For $x=d_A$ the left side is constant in $z$.
+Interpret $J$ as second projection on bits to refute equality
+(\src{OneTarget}{form}, \src{OneTarget}{answers}).
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -2789,7 +3188,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1044 across 155 modules), runs examples and invokes
+theorems individually (1135 across 166 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
