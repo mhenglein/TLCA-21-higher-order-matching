@@ -53,8 +53,8 @@ The entire matching input can be confined to the atoms of the
 result type and of the rigid symbols in the long target.
 We give a target-dependent width bound for a class of repeated
 calls with ground arguments. A simple retraction reduces other
-repeated calls to order three, even at one atom. A general stopping
-theorem remains unverified here.
+repeated calls to order three. On paper we reduce tests of cuts to
+one use at a target position. We still lack a general stopping bound.
 \end{abstract}
 
 \section{What is decided}
@@ -417,27 +417,24 @@ needed to pass all such finite lists would suffice by
 \src{InterpolationBound}{decision}. That premise remains open here.
 
 
-\newsection{Reading Stirling's argument}
+\newsection{Atoms, opening and canonical interpolation}
 
 The historical question~\cite{tlca} describes the one-atom case as
-settled. Stirling explicitly states a generalization on page 3
-of~\cite{lmcs}. Section 6.5 of the longer manuscript~\cite{long}
-outlines the changes. We distinguish the published mathematical claim
-from our verification of parts of it.
+settled. Stirling states a generalization on page 3 of~\cite{lmcs}
+and discusses the changes in Section 6.5 of~\cite{long}. Our
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/audit.pdf}{companion audit}
+examines the two arguments. Our bounds here use neither proof.
 
 \block{Where an atom matters.}
-Label each tree node with the result atom of its type.
-Entering a lambda body retains that atom. A variable jump to the
-argument supplied for its binder retains it too. Passing a rigid
-head and descending into one of its arguments can change the result
-atom. In a successful play this consumes a step of the target branch.
-The long manuscript bounds these changes by the depth of the goal.
-Removal of an unused subtree (T1) needs a spare of its own atom.
-Omission of a path (T2) and unfolding require compatible result atoms,
-as well as the original binding conditions. Stirling proposes replacing
-the goal size by its square in the final bound. We have not verified the
-transfer from individual plays to the paths of the extracted term.
-Section 11 proves a separate bound on original solution paths.
+Suppose a long form of type $A_1\to\cdots\to A_m\to i$ begins
+with its leading block of lambdas. Its ground body still returns
+$i$. The head of that body may have arguments whose final atoms
+differ from $i$. Thus a single descent can change the final atom,
+even when the argument is never used. Section 11 counts these
+changes on original solutions. Section 12 treats the extra step
+which a canonical answer can require. All discarded ground
+subtrees can receive a spare of their own atom. No identification
+of distinct atoms is needed.
 
 \block{Opening the target.}
 To compare two functions at a fresh argument one must keep that
@@ -446,22 +443,20 @@ argument unavailable to the unknowns. Consider
        \lambda z.\,X(\lambda a.z)\ \eqb\ \lambda z.z,
        \qquad X:(o\to o)\to o,\quad a,z:o.
 \]
-A witness is $\lambda g.g\,d_o$. With a forbidden new $c:o$ the opened
-test is $X(\lambda a.c)=c$. There is one play and right size zero in
-the conventions of~\cite{lmcs}. At $p=1$ and $\delta=0$ the printed
-factor $p^2\delta N(n)+p-1$ in Theorem 9.11 vanishes. A long witness
-with no nonterminal tile could only have a constant ground body.
-No permitted constant equals $c$. Thus this factor cannot be applied
-unchanged with that extra prohibition. If $c$ is available, the
-constant function returning $c$ works. The comparison with tile size
-is on paper. Lean checks the closed test and its first positive search
-depth in \src{Examples}{no_tiny} and \src{Examples}{first_hit}.
+A witness is $\lambda g.g\,d_o$. With a forbidden new $c:o$ the
+opened test is $X(\lambda a.c)=c$. A long solution $\lambda g.v$
+with a ground leaf as body could only use a constant, since $g$
+has function type. No permitted constant equals $c$. If $c$ is
+available, the constant function returning $c$ works. Under the
+closed convention depth two thus fails and three suffices. Lean
+checks the closed test and its first positive search depth in
+\src{Examples}{no_tiny} and \src{Examples}{first_hit}.
 
 \block{Canonical interpolation.}
 There is a second way to avoid exposing a target binder. For left
 term $v$ with unknowns $x_1,\ldots,x_k$, put
 $w=\lambda x_1\ldots x_k.v$. The associated equation is $Z\,w=u$.
-Stirling's Proposition 5 in~\cite{long} restricts the solution to
+For ground equations Stirling's Proposition 5 in~\cite{long} restricts the solution to
 $\lambda z.z\,t_1\ldots t_k$ with closed long components. Beta
 contraction gives exactly simultaneous substitution.
 The reverse direction reads off those components. Without the
@@ -478,13 +473,12 @@ paper includes eta.
 
 \newsection{A counting test with a unique canonical answer}
 
-On page 52 of~\cite{long}, in the proof of Theorem 37, a count of at least
-$(k+1)m^j$ level-$j$ nodes is used to infer at least $k$ embedded
-occurrences of one variable. Definition 34 counts binding generations. A variable
-bound at the root is at level one. A variable bound in an argument
-block of a level-$j$ head is at level $j+1$. Definition 35 requires
-the same binder for an embedded occurrence. We test a reading that
-counts all nodes of a given level on an original solution path.
+We test whether a bound on the number of types also bounds the
+number of distinct binders on a path. This example uses a single
+unknown of fixed type. It will also serve as a control for width.
+We follow the level convention of~\cite[Definitions 34--35]{long}.
+A variable bound at the root is at level one. A variable bound
+in an argument block of a level-$j$ head is at level $j+1$.
 
 Use one atom $o$ and put $D=o\to o$, $R=D\to o$, $X=R\to o$,
 $Y=X\to o$. Choose distinct binary constants $P,C_1,C_2$, distinct
@@ -531,17 +525,14 @@ and $x$ at 1. A separate scan counts binding generations starting
 at one. The scan records the distinct identifiers $2,3,\ldots,n+1$
 at generation three. See \src{Counting}{unique} and \src{Levels}{count_test}.
 
-\block{Comparison on paper.}
-Under Definition 34, $z$ is at level one, each occurrence of $x$ at
-level two and each $y$ at level three. At $n=k+1$ with $k>0$ the
-threshold for $j=3$ is met. No level-three occurrence is embedded
-under Definition 35, since each has a different binder.
-
-This rules out that unrestricted path count. The calls in this
-example produce observable constructors. An argument limited to
-noncontributing regions or to a fixed binder needs its own hypotheses
-and count. The example does not contradict the final depth bound
-or the decidability theorem.
+\block{How much is live?}
+The number of different $y$ binders is $n$. At any particular
+subterm only $x$ and at most one of these $y$ variables can be
+free. The recursive $T_i$ inside $y\,T_i$ uses no older $y$.
+At $n\ge 2$ both functions occur free at the first such application.
+Thus the number of binders encountered along a path may grow
+without increasing the number needed together. The next two
+sections give separate tests for these quantities.
 
 \newsection{Counting descents for one binder at a time}
 
@@ -3648,6 +3639,283 @@ open equality. See \src{FeedCases}{contrast},
 \src{FeedCases}{answers} and \src{FeedCases}{limited}.
 
 
+\newsection{Testing one use at a target position}\label{onesite}
+
+The next five sections are mathematical arguments. We want to
+control the number of free functions needed at one position in an
+answer. We first reduce observations of a term used many times to
+observations of a single use. The argument applies at every order.
+
+Let $T$ be a closed long target and $b$ a closed long term of type
+$A=A_1\to\cdots\to A_m\to o$ for an atom $o$. A trial is a term
+$H$ with only $p:A$ possibly free and $H[b/p]\eqb T$. For a
+component of a solution, first substitute the other components.
+A \emph{site} is a ground body $t:o$ at a specified position of
+$T$, in the context $\Gamma$ of its enclosing binders. A site trial
+replaces just $t$ by $p\,u_1\cdots u_m$ where
+$\Gamma\vdash u_j:A_j$, no $u_j$ contains $p$ free and
+$b\,\vec u\eqb t$ in $\Gamma$. The arguments may use the binders
+at that position. Use argument numbers as addresses in the
+long tree, recording binder types and de Bruijn indices. Leading
+lambda blocks are fixed by the type at each address.
+
+\begin{prop}\label{sitepass}
+For a closed $b':A$, all trials still give $T$ on $b'$ if and only
+if $b'\,\vec u\eqb t$ in every site trial.
+\end{prop}
+\begin{proof}
+A ground replacement cannot reduce across its boundary. This
+gives necessity. For sufficiency put $H$ and $b'$ in long form.
+At each step choose a fully applied $p$ with no $p$ ancestor
+in the current tree of full spines. Its position and binder context are those of a site
+of $T$. Indeed each lambda on the path keeps its binder. Each
+other head above it is rigid or bound and keeps its ordered
+argument positions when $p$ is filled. This also gives distinct
+positions for distinct outermost calls.
+
+Let $J$ be $H$ with just this head replaced by $b'$. Put
+$H'=\nf(J)$, keeping $p$ free. For the site test use arguments
+$u_j=v_j[b/p]$ where $v_j$ were the selected arguments in $H$.
+They have no free $p$. At the selected address $b\,\vec u\eqb t$.
+The hypothesis gives $b'\,\vec u\eqb t$ in the same context.
+Thus $J[b/p]\eqb T$, and $H'[b/p]\eqb T$.
+
+The count of pending calls can increase. For $m>0$ use instead
+a reduction on \emph{fully substituted} terms.
+\[
+      H[b'/p]=J[b'/p]\ \longrightarrow_\beta^+\ H'[b'/p].
+\]
+The equality is literal up to alpha. To obtain $H'$ contract
+the leading block of $b'$ against the complete spine. Recursively
+contract the blocks exposed at substituted heads. Every function
+head has its full list and argument lambdas remain in place, so
+this gives long form using beta alone. The first contraction exists
+since $m>0$. Each contraction survives substitution of $b'$ for
+the remaining $p$. Iteration therefore ends by strong normalization
+of simply typed beta reduction~\cite{sn}. For $m=0$ one occurrence
+disappears and none is created. At the end both fillings agree.
+\end{proof}
+
+\newsection{What one use detects about a cut}\label{sitecuts}
+
+Use the cuts of Section~\ref{cutout}, with a marker absent from
+$T$. Each cut of $b$ replaces a ground body by a marker in long form.
+A long term of type $\vec B\to i$ starts with the
+$\vec B$ binders. Its blank keeps them and replaces the ground
+body. A neutral prefix of that type sits in a complete spine with
+exactly $|\vec B|$ arguments left. Applying the blank to them
+contracts to the same marker at $i$. For prunings of $T$ write $V\wedge W$ for their
+intersection. Retain a node when both retain it and stop with a
+marker at the first missing ground body on each branch.
+
+\begin{lemma}\label{cutmeet}
+In an expression normalizing to $T$, mark disjoint occurrences of
+ground subterms in two groups. Cutting both groups gives the
+intersection of the outputs obtained by cutting one group at a time.
+\end{lemma}
+\begin{proof}
+At each marked occurrence put a separate fresh variable applied
+to its enclosing binders. Normalize with those variables free.
+Restore each body abstracted over its binders or supply the marker
+function. Conversion commutes with all four fillings. Above the
+first new head they agree on every binder, head and address, by
+the path argument of Proposition~\ref{sitepass}. At a new head one
+single cut and the double cut give a marker. The intersection
+stops there without inspecting its arguments. Each single cut
+prunes $T$ by the same argument with just its group abstracted.
+Normalization can nest the new heads. Copies or erasures below
+the first such head cannot affect this common prefix. One may
+use a temporary marker fresh for the whole expression, then rename
+only that fresh symbol to the chosen marker. No old occurrence survives in the common
+prefix since it would occur in $T$.
+\end{proof}
+
+\begin{prop}\label{siteeq}
+Two cuts $c,d$ of $b$ give equal outputs in all trials of $b$ for
+$T$ exactly when they do so in all site trials.
+\end{prop}
+\begin{proof}
+Only sufficiency needs proof. Expand one outermost call at a time
+as on the previous page, now with $b$ itself. At a step write
+$G(v,w)$ for $H$ with that one head filled by $v$ and all other
+$p$ heads filled by $w$, including those in its arguments.
+The full result is $\nf(G(b,b))=T$. In the unnormalized $G(b,b)$ the inserted copies of
+$b$ occupy disjoint positions, even when one call is in
+another's arguments. Applying Lemma~\ref{cutmeet} to the
+selected copy and all the rest gives
+\[
+  \nf(H[c/p])=\nf(G(c,b))\wedge\nf(G(b,c)).
+\]
+The first factor is the output on $c$ of a site trial. The second
+is the output on $c$ after one expansion, since the new trial is
+$\nf(G(b,p))$. The first is unchanged on switching to $d$ by
+hypothesis. The second is unchanged by induction on the number
+of remaining expansions in this finite sequence, starting with
+the final term with no $p$. This also writes every cut output
+as an intersection of a finite list of site outputs. The list
+depends on $H$ and $b$ and works for all cuts.
+\end{proof}
+
+\newsection{A necessary test for merging two variables}\label{mergesite}
+
+For a component in Section~\ref{trials}, put its unknown at
+the selected site and keep the surrounding target, including its
+binders. This is a whole trial over the declared unknowns. It can
+ignore the others. By Proposition~\ref{siteeq} choose one such trial
+for each distinguishable pair of actual cut values in the model
+of Lemma~\ref{alltrials}. All the outputs are prunings of $T$.
+The model reads each exactly, so the chosen trial distinguishes
+all cuts with that pair of values. This keeps the old length bound
+for actual cuts. We make no claim for arbitrary elements of the
+semantic relation \decl{Below}. This restriction to site trials
+has no Lean proof here.
+
+\block{Inside an answer.}
+For a solvable input choose a long solution over the finite alphabet
+of Section 2 minimizing the sum of free function counts over all
+syntax nodes of all components. Count each component once.
+Take a ground body $s$ in an answer component. Abstract all its
+enclosing binders $x_1,\ldots,x_m$, including the ground ones,
+to get $b=\lambda x_1\ldots x_m.s$. In that component put
+$p\,x_1\cdots x_m$ at just this occurrence. Substitute the changed
+component at every use and substitute the other components too.
+The result is a trial of $b$.
+
+\begin{prop}\label{sitepair}
+For any distinct function variables $x_i,x_j$ of the same type free
+in $s$, there is a site trial with
+\[
+      b\,\vec u\eqb t,\qquad
+      b\,(\vec u[i\leftarrow u_j])\ne_{\beta\eta}t.
+\]
+\end{prop}
+\begin{proof}
+Replacing $x_i$ by $x_j$ in $s$ preserves typing, long form and
+the alphabet. Renaming cannot increase the count below $s$.
+At $s$ it strictly decreases the count. The free set contributed to
+ancestors only shrinks because $x_j$ was already free there.
+Thus the change fails on the trial just constructed. Apply
+Proposition~\ref{sitepass} to the modified abstraction.
+\end{proof}
+
+\block{Finite columns.}
+For each ground site $t$ take the model of Section 2 for the
+\emph{open} target $t$ with its reflected binder environment
+(\src{FiniteModel}{separates}). Record the values of the arguments
+as one row. The two entries in Proposition~\ref{sitepair} must
+differ by compositionality and reflection at $t$. No assumption
+that arbitrary table entries have defining terms is needed.
+For a fixed site and argument types, choose one actual successful
+tuple per realized vector of values. Any other tuple with these
+values agrees in the model for every replacement. Thus it has
+the same success test by reflection at $t$. If the argument
+types are $A_1,\ldots,A_m$, this takes at most
+$\prod_i |F_t(A_i)|$ tuples at this site, where $F_t$ is the open
+target model. Choosing the tuples is existential.
+
+\newsection{How many tests would suffice?}\label{siterows}
+
+Let $B$ be the finite set of possible function binder types from
+the subtypes of the component types and the finite alphabet.
+For $A\in B$ let $q_A$ be the maximum of one and the cardinalities
+at $A$ of the models of all ground sites of $T$.
+
+Suppose that at every ground body in one minimizing solution we
+can separate all its free function variables of each type by at
+most $r$ rows as on the previous page. For fixed $s,A$ take the
+same rows for every variable of type $A$. A column belongs to
+the product of the carriers at $A$ of those rows' site models.
+Each factor has at most $q_A$ elements. Distinct columns therefore
+give a sufficient width of
+\[
+                         \sum_{A\in B} q_A^r.
+\]
+This covers all nodes. A head or partial application uses a subset
+of the free functions in its full spine. A lambda only removes
+variables. A computable $r(P)$ would give a decision by
+Theorem~\ref{live}. The effective length bound for a whole
+component does not give this number inside a body. The arity of
+its abstraction can grow with its enclosing context.
+
+\block{Why stopping at an early call fails.}
+Fix one atom $o$, $D=o\to o$, a rigid $d:o$ and
+$U:D\to D\to o$. With $f,g:D$ put
+\[
+ H_0=U\,f\,g,\qquad
+ H_{n+1}=U\,(\lambda z:o.H_n)\,(\lambda z:o.H_n)
+\]
+with $z$ fresh. For all $n$ the equation
+$\lambda f\,g.H_n\eqb\lambda f\,g.f\,(g\,d)$ has the unique
+long solution $\lambda x\,y.x\,(y\,d)$. A rigid head of its body
+cannot produce the bound head $f$. Either parameter at the head
+selects a constant function at a positive stage, leaving $H_{n-1}$
+under the same substitution. At zero, eta fixes the full answer.
+The displayed answer succeeds by the same reduction.
+
+The first $n$ call levels have identical arguments, yet replacing
+$x$ by $y$ gives $\lambda f\,g.g\,(g\,d)$. The site trial
+$\lambda f\,g.U\,f\,g$ separates them in one use. This rules
+out a fixed initial number of levels of the original left term
+independent of $n$. The width here stays two.
+
+\block{A limit of the test.}
+With $e:o$ distinct from $d$, the body $x_1(\cdots(x_m\,e))$
+passes the test for $d$ when just $x_i$ is constantly $d$ and
+the others are identities. Replacing $x_i$ by any $x_j$ with
+$j\ne i$ fails that test. Yet the single body $d$ passes all
+these tests. Pairwise necessity for a proposed body alone
+cannot establish that its width is minimal.
+
+\newsection{Tests reached at the first failure}\label{firstfailure}
+
+A refinement of Section~\ref{siterows} keeps track of where
+a separating test comes from. Fix $s,b,H$ as in
+Section~\ref{mergesite}, with $H$ in long form. For each ordered
+pair $i,j$ in Proposition~\ref{sitepair}, take $b'$ to be
+the abstraction after the identification. In the proof of
+Proposition~\ref{sitepass}, always expand the first outermost
+$p$ in argument order, using $b'$. At the start the $b$ filling
+succeeds and the $b'$ filling fails. At the end they agree and
+fail. Take the first step where the $b$ filling changes from
+success to failure. Its site and arguments with $b$ substituted
+for pending calls give a specific row of Proposition~\ref{sitepair}.
+This row is computable given the solution.
+
+\block{An ordered sequence at one site.}
+Let $h$ count all ground positions in $T$. Fix a function
+type $A$ and put $D(0)=0$, $D(l+1)=2+q_A D(l)$. If $s$ has
+at least $D(hr+1)$ free variables of type $A$, there are
+$r+1$ disjoint ordered pairs with the following properties.
+All their first failures occur at one target position.
+At each pair's row the two entries differ, and the entries
+of \emph{all} variables in later pairs have one common value.
+
+Indeed choose two of the available variables and take their
+row. Remove both and keep a largest group of remaining variables
+with the same value there. From $D(l+1)$ or more this leaves at
+least $D(l)$. After $hr+1$ choices some site occurs at least
+$r+1$ times. Retaining just these pairs preserves the conditions.
+Thus a computable bound $r(P)$ on such lengths in one minimizing
+solution would suffice. Sum $D(hr(P)+1)$ over types, using
+each type's own recurrence. We have no bound on the lengths.
+
+\block{Why the origin of a test matters.}
+Put $D_0=o\to o$, $L=(D_0\to o)\to o$ and $U:L\to o$.
+Match $U\,(\lambda k.k\,(\lambda z.d))=d$. For $m>0$ a
+solution with the body $s=x_1(\cdots(x_m\,e))$ of the previous
+page is
+\[
+        \lambda a.a\,(\lambda x_1.a\,(\lambda x_2.\cdots
+                 a\,(\lambda x_m.s)\cdots)).
+\]
+Here there are exactly $m$ applications of $a$, one per binder.
+Every $x_i$ receives the constant function returning $d$.
+Arbitrary site tests on $s$ give sequences of any length as
+$m$ grows, by using the previous page's test for the first
+index of each pair. Yet every identification succeeds in this
+actual input. There is no first failure, and $\lambda a.d$
+has width zero. This example also drops the minimizing hypothesis.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -3676,7 +3944,7 @@ Simple matching gives no rule for universal instantiation and does
 not settle that conjecture.
 
 \block{What the machine checked.}
-The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
+The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
 theorems individually (1270 across 186 modules), runs examples and invokes
@@ -3689,9 +3957,9 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 We still need an effective bound between changes detected by
-the trials of Section~\ref{testbound}, or another stopping rule. Stirling's
-unfolding and the extraction of compatible plays remain
-unverified here.
+the trials of Section~\ref{testbound}, a bound on the separating
+rows of Section~\ref{siterows}, or another stopping rule. The companion
+audit treats the game proof separately.
 
 \begingroup
 \small
@@ -3710,6 +3978,7 @@ Long manuscript, Proposition 5 and Sections 6.1--6.5.
 \bibitem{reg} L. Regnier and P. Urzyczyn. \href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}. Corrected version, 2002.
 \bibitem{retract} C. Stirling. \href{https://doi.org/10.1007/978-3-642-39212-2_36}{Proof systems for retracts in simply typed lambda calculus}. ICALP 2013, 398--409.
 \bibitem{cells} V. Padovani. \href{https://arxiv.org/abs/1210.3599}{Decidability of all minimal models}. 2012 revision, Propositions 1 and 3, Theorems 1 and 2.
+\bibitem{sn} J. R. Hindley and J. P. Seldin. \href{https://www.cambridge.org/core/books/abs/lambdacalculus-and-combinators/strong-normalization-proofs/D592E7222B63F05420A123E133EA578D}{Strong normalization proofs}. \emph{Lambda-Calculus and Combinators}, Appendix A3.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -1,18 +1,24 @@
 # TLCA 21. Higher-order matching with many atoms
 
-**[Read the working paper (PDF)](paper/paper.pdf)** · [Edit the LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
+**[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
+
+**[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**What changed.** Lean now [decides repeated calls at one atom](formal/DelayedDecision.lean) for a family with an order-five unknown and any number of nested calls. Every closed ground target of that atom is covered. An extra call changes the smallest example from yes to [no](formal/DelayedZero.lean). The proof [splits a ground argument](formal/GroundSite.lean) according to whether it survives in the output. [Paper, §§57–64](paper/paper.pdf#page=57) · [Proof guide](research/width.md#repeated-calls-at-one-atom).
+**What changed.** A [paper proof at every order](paper/paper.pdf#page=67) reduces two questions to tests that use the term once at a position in the target. Does a replacement preserve every successful test? Can any such test distinguish two cuts of the term? The proof allows repeated calls under binders. These results still need Lean verification.
 
-For a single unknown, a [second reduction](formal/FeedCheck.lean) recognizes an argument that calls its bound function twice. It reduces a one-atom family of [unbounded odd orders](formal/FeedCases.lean) to order three and gives both answers. [Paper, §§65–66](paper/paper.pdf#page=65).
+**Proof audit.** [Stirling’s numerical estimates](research/stirling.md#adding-the-tile-counts) alone leave cases of the printed bound unjustified. Both [numerical examples](paper/audit.pdf#page=2) fit it. A separate [binder example](paper/audit.pdf#page=4) defeats a literal count on original paths in the longer manuscript. Neither finding refutes decidability.
 
-**Remaining gap.** We need a computable bound on the number of free functions needed while [all successful tests](formal/ProbeWidth.lean) show no change at one atom, or another stopping rule. A function passed as an argument may hide part of its body. Unrestricted search eventually finds every positive instance.
+**Remaining gap.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. To stop in general we still need a computable sufficient width or another stopping rule. [Sections 70–71](paper/paper.pdf#page=70) reduce this to bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
 
 ## More checked results
+
+* Lean [decides repeated calls at one atom](formal/DelayedDecision.lean) for a family with an order-five unknown and any number of nested calls. Every closed ground target of that atom is covered. An extra call changes the smallest example from yes to [no](formal/DelayedZero.lean). The proof [splits a ground argument](formal/GroundSite.lean) according to whether it survives in the output. [Paper, §§57–64](paper/paper.pdf#page=57) · [Proof guide](research/width.md#repeated-calls-at-one-atom).
+
+* For a single unknown, a [second reduction](formal/FeedCheck.lean) recognizes an argument that calls its bound function twice. It reduces a one-atom family of [unbounded odd orders](formal/FeedCases.lean) to order three and gives both answers. [Paper, §§65–66](paper/paper.pdf#page=65).
 
 * Lean [removes arguments from unknown types](formal/Reduction.lean) using the order in which atoms occur along target paths. In a [family of simple retractions](formal/PathCases.lean) this lowers arbitrarily high orders to three and gives both yes and no answers. An [equivalent input](formal/TargetTypes.lean) needs only the atoms in the result type and the types of rigid symbols in the long target. If solvable, it has an answer using only those atoms. [Paper, §§49–56](paper/paper.pdf#page=49) · [Proof guide](research/atoms.md#reading-the-order-of-atoms).
 
@@ -36,9 +42,9 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 186 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,270 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [paper’s Lean links](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fea11a445c70417edf98664770b849f90a0c9527) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 186 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,270 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fea11a445c70417edf98664770b849f90a0c9527) use the checked revision. The full search bounds can be impractically large.
 
-The second command rebuilds the PDF from the single editable source and compares bytes. Omit `--verify` to write a new PDF. Use `--offline` with cached TeX resources.
+The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources.
 
 [Proof guide](research/proof.md) · [Results and counterexamples](research/INDEX.md) · [Stirling and retractions](research/stirling.md) · [Sources](research/sources.md) · [Current work](STATE.md) · [Internal AI review](reviews/2026-12-13.md)
 

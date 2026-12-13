@@ -1,6 +1,6 @@
 # Research records
 
-[Primary PDF](../paper/paper.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-13.md)
+[Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-13.md)
 
 | Record | Status | Evidence |
 | --- | --- | --- |
@@ -77,6 +77,12 @@
 | C046. Decide the order-five family at every nesting depth | Lean checked for all closed targets of the chosen atom | [Decision](../formal/DelayedDecision.lean), [both answers](../formal/DelayedZero.lean), [scope](width.md#repeated-calls-at-one-atom) |
 | C047. Recognize a repeated use of a bound function by a simple retraction | Lean checked for all simple types. The decision by lowering to order three starts with atoms | [Maps](../formal/RepeatedFeed.lean), [round trip](../formal/FeedCheck.lean), [controls](../formal/FeedCases.lean) |
 | A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
+| A003. Compare the numerical estimates in Theorem 9.11 | Arithmetic on paper. No counterexample to the theorem inferred | [Calculation and controls](stirling.md#adding-the-tile-counts) |
+| C048. Preserve all successful trials by testing one occurrence at a target site | Paper proof for arbitrary closed replacements | [Proposition and proof](../paper/paper.pdf#page=67) |
+| C049. Detect differences of two cuts by the same single-use tests | Paper proof for actual cuts. Trial arguments are existential | [Intersection proof](../paper/paper.pdf#page=68) |
+| C050. Separate live functions at a ground body of a minimizing solution | Paper proof. A uniform row bound remains open | [Tests at a body](../paper/paper.pdf#page=69) |
+| E024. Any fixed initial number of call levels can miss a needed distinction | Paper proof. Width stays two | [Worked example](../paper/paper.pdf#page=70) |
+| C051. A long sequence of first failures at one target position is necessary for large width | Paper proof for minimizing solutions. Length bound unresolved | [Recurrence and negative control](../paper/paper.pdf#page=71) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

@@ -1,5 +1,7 @@
 # What the matching proofs require from base types
 
+[Read the audit (PDF)](../paper/audit.pdf) · [Edit the LaTeX](../paper/audit.tex)
+
 See the [source register](sources.md) for editions. This is a partial proof audit. The Lean development checks the syntax, exercises a size-bound boundary case, and proves a different finite search theorem under an explicit condition. It has no formal theorem for Stirling's unrestricted unfolding.
 
 ## Equations and witnesses
@@ -42,6 +44,23 @@ The witness λg. g d works for any spare d : o. Opening the goal with a new forb
 The size convention matters. Definition 7.9 counts simple tiles having atomic leaves along a longest branch. The witness has one, the head g with its dummy lambda over the argument. A long term λg.v with zero such tiles has no application in v. Its ground body can only be a constant, since g has function type. No legal constant is c. Thus the displayed zero cannot be used **unchanged for this opened problem with the external freshness restriction**. In Lean, `probe_yes`, `no_tiny` and `first_hit` prove the equivalent closed-target facts. Lean counts the initial lambda and terminal leaf too, so here its depths are 3 and 2. The tile-count comparison is on paper.
 
 This is not a counterexample to ordinary Definition 2.3 with an available c. In that case λg.c is legal. The forbidden set of Definition 3.6 comes from binders of right terms and the external test from p. 3 needs separate handling. It is also not a refutation of decidability or of Theorem 37. Fact 7.10 already gives a positive allowance in this example. The prose on p. 50 counts a term involving (δ + p)N(n). We do not silently substitute that expression for the printed bound. It would need a proof.
+
+## Adding the tile counts
+
+[Stirling, Theorem 9.11 and proof, pp. 49–50](https://lmcs.episciences.org/757/pdf#page=49) · [Proof audit, §2](../paper/audit.pdf#page=2)
+
+This is a separate numerical check with ordinary interpolation inputs. Use p for plays and δ for total right size. In the branch with exclusions the proof allows A = (δ + p)N(n) tiles in its first group, up to p − 1 further special tiles and up to p − 1 extra separators per tile of the first group. The sum before multiplying by g(n) is
+
+    A + p − 1 + (p − 1)A = p(δ + p)N(n) + p − 1.
+
+The printed estimate uses p²δN(n) + p − 1. For positive p and N(n), it covers this sum if and only if (p − 1)δ ≥ p. For a numerical check take X : (o → o) → o, a unary f, ground d and I the identity. Here n = 1, α = 1, g(1) = 1 and N(1) = p.
+
+| Equations | p | δ | Printed | Sum | Witness |
+| --- | ---: | ---: | ---: | ---: | --- |
+| X I = f d | 1 | 1 | 1 | 2 | λh. f d |
+| X I = f d and X (λx. d) = d | 2 | 1 | 9 | 13 | λh. h (f d) |
+
+Each right term has one branch. In both cases the displayed witness fits the printed number. The table compares estimates. It gives no example requiring the maximum number of exclusions or separators. An additional argument might sharpen the count. For termination alone, a larger bound covering both branches would suffice if all the structural estimates hold. Consistent extraction after unfolding remains unverified in this project.
 
 ## Counting variable occurrences on a path
 

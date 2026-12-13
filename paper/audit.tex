@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154D69}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+pdftitle={An audit of Stirling's higher-order matching arguments},
+pdfauthor={TLCA 21 research project},
+pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fea11a445c70417edf98664770b849f90a0c9527/formal/#1.lean}{\texttt{\detokenize{#2}}}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsection}[1]{\clearpage\section{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\linespread{1.12}
+\raggedbottom
+\makeatletter
+\def\ps@working{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\normalfont\small\rightmark\hfil\thepage}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{working}
+\markright{\small\textcolor{ink}{TLCA 21 \quad Counting, unfolding and extraction
+\hfill Working paper\hspace{1em}}}
+\title{\vspace{-11mm}An audit of Stirling's higher-order matching arguments\\[3pt]
+\large Counting, unfolding and extraction}
+\author{TLCA 21 research project}
+\date{Working paper, 13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We check two counts in Colin Stirling's arguments for decidability
+of higher-order matching. In the 2009 LMCS article the stated
+numerical estimates alone do not imply the printed size bound in
+all parameter ranges. In a longer manuscript a literal count of
+nodes by level on an original path fails even for a unique
+canonical answer. We give an alternative count conditional on
+a bound for the preceding level. We also separate two ways
+to extract a term from finite records. These checks leave the
+general decidability claim unresolved by this audit.
+\end{abstract}
+
+\section{What is being checked}
+
+Paweł Urzyczyn's TLCA Problem 21~\cite{tlca} asks whether one
+decision procedure works for arbitrarily many base types.
+A simple type is a named atom or an arrow. Order starts at one
+for atoms, with $\mathrm{ord}(A\to B)=\max(1+\mathrm{ord}(A),
+\mathrm{ord}(B))$. A matching equation has term unknowns on the
+left and a closed target. One well-typed substitution must work
+at all occurrences, modulo alpha, beta and eta. We use long normal
+forms, rigid typed constants and a spare constant at each atom.
+There are no type unknowns.
+
+Stirling states generality on p.~3 of~\cite{lmcs}. In its
+Definition 2.3 an interpolation equation is $X\,\vec v=u$
+at ground type with fixed closed arguments and target.
+A finite family shares $X$. Dual interpolation also permits
+disequations. Stirling credits Schubert and Padovani for related
+reductions. Section 2 below tests positive instances.
+
+The longer manuscript~\cite{long} has different definitions and
+a different proof. Its Theorem 37 addresses a bound on depth.
+We check its original-path count separately from the LMCS estimate.
+Sections 4--5 discuss restrictions and repairs. Sections 6--7 state
+what would suffice for two kinds of extraction. Our
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
+develops independent matching bounds. The decision procedures
+there use neither disputed count.
+
+\newsection{Checking the count in Theorem 9.11}\label{printedcount}
+
+Consider Stirling's LMCS article~\cite[pp.~49--50]{lmcs}.
+This arithmetic check is separate from the external freshness
+condition in Section 3. Write $p$ for the number of plays,
+$\delta$ for the total right size, $\alpha$ for the arity,
+and $g(n)$ for the tile length factor. For order at most $2n+1$,
+Theorem 9.11 uses $g(1)=1$, $g(k+1)=(\alpha+1)^{g(k)}$ and
+$N(n)=p\sum_{i=1}^{g(n)}\alpha^i$. For a smallest solution $t$
+its printed estimate is
+\[
+                 |t|\le g(n)\bigl[p^2\delta N(n)+p-1\bigr].
+\]
+Here $|t|$ counts simple tiles with atomic leaves along a longest
+branch, as in Definition 7.9. A ground constant has right size
+zero. A fully applied head with arguments contributes one plus
+their right sizes. Opening lambdas adds no unit. Sum over the
+right terms (Definitions 3.7--3.8).
+
+\block{Adding the estimates.}
+In the case with exclusions the proof allows
+$A=(\delta+p)N(n)$ nonembedded tiles that are $x$-special or
+dependents of $x$-special tiles, plus $p-1$ further special
+tiles. It allows up to $p-1$ extra separators for each
+of the $A$ tiles. Adding these allowances gives
+\[
+ A+p-1+(p-1)A=p(\delta+p)N(n)+p-1.
+\]
+For $p>0$ and $N(n)>0$ the printed factor covers this sum
+exactly when $(p-1)\delta\ge p$. The numerical estimates alone
+therefore leave cases uncovered. An extra restriction on the
+counts could matter.
+
+\block{Two checks with ordinary constants.}
+Take $X:(o\to o)\to o$, $I=\lambda x:o.x$, $d:o$ and a rigid
+$f:o\to o$. For $X\,I=f\,d$ there is one play and $\delta=1$.
+At $n=1$, $\alpha=g(1)=1$ and $N(1)=1$. The printed estimate
+is one and the sum gives two. The witness $\lambda h.f\,d$ fits
+the printed estimate. Add $X\,(\lambda x:o.d)=d$. Now $p=2$,
+$\delta=1$ and $N(1)=2$. The printed estimate is nine and
+the sum gives thirteen. The witness $\lambda h.h\,(f\,d)$ has
+size two. These examples compare numbers. They do not force
+the worst case of the construction or refute the theorem.
+
+\block{A case that needs no unfolding.}
+For one positive equation with available right-hand symbols the
+constant answer $\lambda\vec x.u$ always works. By Definition
+6.1 each tile counted on a branch corresponds to an applied
+head counted by $\delta(u)$, so its size is at most $\delta(u)$.
+If $\delta(u)>0$, then $\alpha\ge1$ by Definition 3.6 and hence
+$N(n)\ge1$. Thus a witness fits the printed estimate even for
+$p=1$. This argument uses the ordinary witness convention.
+
+\block{Effect on termination.}
+If the structural estimates hold, a larger bound covering both
+branches is
+\[
+ g(n)\max\{\delta+2p-1,\ p(\delta+p)N(n)+p-1\}.
+\]
+Here $p$ can be bounded by the number of right branches
+(footnote 2 in Section 7 of~\cite{lmcs}). The expression is
+nondecreasing in $p$. The calculation supplies no proof of the
+unfolding, exclusion or extraction steps. This numerical discrepancy alone does not
+decide the matching question.
+
+
+\newsection{Opening and packing equations}
+
+\block{Freshness changes the set of answers.}
+To reduce equality at $A\to B$ to a test at $B$, apply both sides
+to a fresh $c:A$ unavailable to solutions. A solution of the
+original equation passes the test by congruence. For the converse,
+abstract the fresh constant and contract eta. The step uses
+freshness in the proposed substitution.
+
+Take $X:(o\to o)\to o$ and the closed-target equation
+\[
+             \lambda z:o.X\,(\lambda a:o.z)\eqb \lambda z:o.z .
+\]
+The witness $\lambda h.h\,d$ works with any $d:o$. The opened
+problem $X\,(\lambda a.c)=c$ has $p=1$ and $\delta=0$ by
+Definitions 3.7--3.8 of~\cite{lmcs}. The printed estimate on the
+preceding page gives zero. A long witness $\lambda h.v$ with no
+simple tile having an atomic leaf has no application in its
+ground body. Since $h$ has function type, only a constant is
+possible. No permitted one is $c$. The witness above has one
+such tile.
+
+Thus the zero bound cannot be carried over unchanged with this
+extra prohibition. In ordinary interpolation with $c$ available,
+$\lambda h.c$ works. The forbidden constants in Definition 3.6,
+arising from right-hand binders, are distinct from the extra
+restriction when opening a target on p.~3. Lean checks the
+closed-target example with its own depth convention in
+\src{Examples}{no_tiny} and \src{Examples}{first_hit}.
+The comparison with Definition 7.9 is mathematical.
+
+\block{A different reduction.}
+For a ground left side $v$ with unknowns $x_1,\ldots,x_k$ and target $u$,
+put $w=\lambda x_1\ldots x_k.v$. Proposition 5 of~\cite{long}
+uses the single equation $V\,w=u$ with canonical solutions
+\[
+                     V=\lambda z.z\,t_1\cdots t_k .
+\]
+Each $t_i$ is a closed long component independent of $z$.
+Substitution gives the original equation with all its unknowns
+filled together. Conversely the long normal forms of the
+components of a solution supply such a term. See \src{Interpolation}{canonical_iff}.
+Without this restriction $\lambda z.u$ always works
+(\src{Interpolation}{ignoring}). An estimate on unrestricted
+answers would need an additional argument to yield this form.
+In the following test, minimality refers to canonical answers.
+
+\newsection{A test of the binder count}
+
+In the proof of Theorem 37 on p.~52 of~\cite{long}, consider
+the inference from $(k+1)m^j$ nodes at level $j$ on a path of
+$t$ to $k$ embedded occurrences with one variable label.
+By Definitions 34--35 a root binder gives level one. A variable
+bound in an argument block of a level-$j$ variable has level $j+1$.
+Embedding requires an earlier occurrence above it with the same
+label and the same binding node. We test the inference when it
+counts all level-$j$ occurrences along an original solution path.
+
+Use one atom $o$, $D=o\to o$, $R=D\to o$, $X=R\to o$ and
+$Y=X\to o$. Take distinct binary rigid symbols $P,C_1,C_2$,
+unary $F,G$ and a ground $d$. For $s=1,2$ put
+\begin{align*}
+ x_s &= \lambda k:R.C_s\,(k\,F)\,(k\,G),&
+ w &= \lambda u:Y.P\,(u\,x_1)\,(u\,x_2),\\
+ B_s(0)&=d,& B_s(n+1)&=C_s\,(F\,B_s(n))\,(G\,B_s(n)).
+\end{align*}
+Eta-expand $F,G$ as arguments. Match
+\[
+ V\,w=P\,(B_1(n))\,(B_2(n)),\qquad V:(Y\to o)\to o .
+\]
+The target has no binders. The only unknown has order seven
+and maximum recursive arity $m=1$ under Definitions 2, 8 and 9
+of~\cite{long}. Definition 3.6 in~\cite{lmcs} also includes the widths
+of types of target subterms and their subtypes.
+
+\block{The unique canonical answer.}
+It is $\lambda z.z\,U_n$ with
+\[
+ U_n=\lambda x:X.T_n,\qquad T_0=d,\qquad
+ T_{i+1}=x\,(\lambda y.y\,T_i)
+\]
+using a new $y$ each time. Substitution proves success by
+induction. For uniqueness allow older $y$ variables all assigned
+$F$ in both runs. At positive depth the two outputs start with
+different $C_s$. A rigid head would agree in both and each older
+$y$ would give $F$. Thus the body is $x(\lambda y.N)$.
+For input $x_1$ the sibling results need distinct heads $F,G$.
+Only the new $y$ can produce this difference. Thus $N=y\,M$.
+Retain the left child on both inputs. The new older variable also
+receives $F$, so induction applies to $M$. At zero only $d$ works.
+
+Now $z,x,y$ have levels one, two and three. For $k>0$ take
+$n=k+1$. The $n=(k+1)m^3$ occurrences of $y$ all have
+different binders. None is embedded. This disproves the stated
+reading. It leaves the final depth estimate untested.
+
+\newsection{What would repair the path count?}
+
+\block{Count binders explicitly.}
+On one original path let $N_j$ count the level-$j$ occurrences,
+and $B_j$ the distinct binding variables labelling them. If
+$N_j>kB_j$ with $k\ge1$, some label occurs at least $k+1$ times.
+All but its first occurrence are embedded under Definition 35,
+since the occurrences lie on the same path. This is a direct
+pigeonhole argument. Counting only types or positions within
+a lambda block does not count the different blocks.
+
+Suppose each level-$(j-1)$ occurrence on that path introduces
+at most $m$ such binders in the chosen argument block, and all
+counted level-$j$ binders arise this way. Then
+\[
+                 B_j\le mN_{j-1}, \qquad
+       N_j>kmN_{j-1}\ \Longrightarrow\
+       \text{at least $k$ embeddings of one variable}.
+\]
+At the root use its actual number of parameters. The hypothesis
+concerns occurrences of the preceding level, even if many have
+one label. In Section 4 every $x$ on the path binds a fresh $y$
+in its argument. Here $N_2=B_3=n$. Bounding $N_2$ by the number
+of labels at level two would lose precisely this multiplicity.
+
+\block{Where a new estimate is needed.}
+The text discusses unfolding at stages with no contributing
+descendant under binding before making the path count. The
+example produces an observable constructor at each layer.
+A count confined to noncontributing stages would have to specify
+which occurrences it counts and why it bounds the distinct
+binding blocks there. For copied occurrences the identity of each
+binder must be tracked after copying. We have no such count for
+general unfoldings.
+
+\block{Changing atoms.}
+Section 6.5 of~\cite{long} discusses changes of atom along a play.
+An entire canonical term can include an unused argument. Let
+$a\ne b$, $X:b\to a$, $Y:b$ and $X\,Y=c:a$. The packed
+answer $\lambda z.z\,(\lambda w.c)\,d_b$ has a path to $d_b$
+that changes atom once. Every canonical answer has this edge,
+since the second component returns $b$. The target has depth
+zero in Definition 11. Thus a play estimate cannot be transferred
+unchanged to every edge of the canonical syntax tree. Lean checks
+the change count in \src{Boundary}{leaf_exact}. The location of
+the edge follows from canonical syntax. See \src{Tight}{tight_minima}
+for a family sharp for every least answer.
+
+\newsection{Unfolding and the cost of exclusions}
+
+We now use only the LMCS definitions~\cite[pp.~43--50]{lmcs}.
+A tile represents a head together with argument positions.
+An edge records a continuation at a specified atomic leaf of
+a tile. An interval of play is right invariant when the right
+term stays fixed. Definition 9.1 counts a tile as $x$-special
+if an interval changes the right term or reaches a final state.
+A further special tile can separate plays. The counts in
+Section 2 use Fact 9.2 and the subsequent argument in Theorem 9.11.
+
+Definition 9.4 constrains the edges, the visited families and the
+possible returns along a play. Definition 9.5 requires a top or
+embedded tile, its first dependent, and the exclusion of
+$x$-special contributions in the specified part of its family.
+Definition 9.6 composes tiles and changes the continuations.
+Proposition 9.7 states preservation of associated plays by
+companions. We have not verified all the correspondence cases
+or the passage to an extracted term.
+
+\block{Three different tasks.}
+First, show termination of one sequence of permitted compositions.
+The proof of Theorem 9.11 invokes decreasing level. A verification
+would need to specify the measure across all changed tiles and
+edges. A sufficient test is a fixed finite vector of counts by
+level in decreasing priority. If each step decreases its first
+changed entry, lexicographic order on that fixed product of
+natural numbers terminates the sequence. This condition has
+not been established for Definition 9.6 here.
+
+Second, justify restarting after a failure of the subterm property.
+Suppose there is a fixed set of at most $A$ original candidates.
+If every failure supplies a new candidate from this set to exclude,
+exclusions persist and a run with no candidate left must succeed,
+at most $A+1$ runs are needed. This follows by counting remaining
+candidates. To apply it one needs a map from each conflict after
+copying to a still eligible original candidate, and a reason why
+a failure always supplies one. A bound on the number of original
+candidates alone would not give this implication.
+
+Third, bound the size of the last run's extracted term after
+deletion. This requires counting separators introduced during
+composition as well as the special tiles of the initial tree.
+Section 2 takes the stated allowances as hypotheses. None of
+these conditional arguments disproves Proposition 9.7.
+
+\newsection{Which records determine a finite term?}
+
+Definition 9.9 of~\cite{lmcs} asks for a least equivalence of
+tiles with matching syntax. When equivalent parents have
+children at the same leaf, the children must be equivalent.
+Fact 9.10 states that extraction gives a term. We distinguish
+positive requirements on paths from identifying whole subterms.
+
+\block{Positive paths.}
+Expand each finite record into typed long syntax with a common
+root type. Give each node its address of argument numbers, full
+leading lambda block, rigid symbol or de Bruijn index, and
+argument types. Include every prefix. A missing ground body
+after a prescribed lambda block imposes no further requirement.
+An observed terminal must instead be a specified nullary head.
+
+If all common addresses agree in these labels and every record
+type checks in its path context, the union has a finite completion.
+Indeed the root type fixes its leading lambda block. Inductively
+the parent labels determine each argument type and its binder stack.
+The union therefore type checks. Fill each remaining ground hole
+with a spare at the correct atom. The last specified node on each
+branch belongs to one original record, which also contains its
+ancestors. The completed branch has at most one more head than
+the longest record. This says nothing yet about replaying binding
+jumps or about negative requirements on missing successors.
+
+\block{Identifying whole subterms.}
+Consider an abstract acyclic graph with three occurrences $r,p,q$,
+labelled by unary heads $F,G,G$ respectively. From the argument
+of $r$ draw edges to both $p$ and $q$. From the argument of $p$
+draw an edge to $q$. The rule at $r$ identifies $p$ and $q$.
+No second successor at $q$ must be compared. Identifying complete
+subterms would now require $s=G(s)$, impossible for a finite
+term by size. As positive paths with unspecified continuations,
+the records admit $F(G(G(d)))$.
+
+This tests the abstract closure conditions only. We have no
+instance of a play giving this graph. In particular it is no
+counterexample to Fact 9.10. A sufficient extra invariant is
+a depth increasing by one along each edge. Intersect a witnessing
+equivalence with equality of depth. The two conditions still
+hold, so the least equivalence relates only equal depths. Its
+class graph is acyclic. With consistent binder transport and
+compatible labels one can then build terms in decreasing depth.
+Establishing either construction for the game remains open here.
+
+\newsection{Evidence and scope}
+
+\block{What is established on paper.}
+Section 2 calculates the upper estimate obtained by adding the
+allowances printed in the LMCS proof. The last step would need
+a sharper count in some cases or a larger numerical bound.
+Section 3 checks the extra freshness restriction when opening a
+goal. The example in Section 4 defeats a literal inference about
+all nodes of a given level on an original path. Section 5 gives
+a corrected implication with an explicit binder count. Sections
+6--7 report conditional constructions and remaining obligations.
+They make no claim of an actual failing play.
+
+\block{What Lean checks.}
+The links below point to the checked Lean revision. They establish
+claims in the project's typed syntax with a finite input and
+arbitrarily many possible atoms.
+\begin{itemize}
+\item \src{Interpolation}{canonical_iff} gives both directions for
+canonical packing with a shared substitution.
+\item \src{Counting}{unique} proves the canonical uniqueness
+used in Section 4. \src{Levels}{dimensions} and
+\src{Levels}{count_test} check the order, recursive arity and
+the list of different binder identifiers in that example.
+\item \src{Boundary}{leaf_exact} checks the minimum change count
+for the leaf. \src{Tight}{tight_minima} attains depth plus one
+for all least canonical answers in a family at every depth.
+\end{itemize}
+Comparison with Stirling's definitions is on paper. No Lean file
+here implements general unfolding, verifies the numerical proof
+of Theorem 9.11 or establishes Theorem 37.
+
+The \href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{repository}
+provides the exact axiom inventory and the Lean 4.33.1 checks.
+Run \texttt{python3 -B scripts/check.py} and
+\texttt{python3 -B scripts/paper.py --verify} at its root.
+Codex produced this text and the formal development. Separate
+AI reviewers have checked parts of the arguments. There has
+been no external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{tlca} P. Urzyczyn.
+\href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{TLCA Open Problems, 21. Higher-order matching with many atoms}.
+Submitted in 2007.
+\bibitem{lmcs} C. Stirling.
+\href{https://lmcs.episciences.org/757/pdf}{Decidability of higher-order matching}.
+LMCS 5(3:2), 2009. Definitions 2.3, 3.6--3.8, 7.9 and 9.1--9.9,
+Fact 9.10 and Theorem 9.11.
+\bibitem{long} C. Stirling.
+\href{https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab\&repid=rep1\&type=pdf\#page=53}{An introduction to decidability of higher-order matching}.
+Long manuscript, Definitions 2, 8--9, 11, 34--35,
+Proposition 5, Theorem 37 and Section 6.5.
+\end{thebibliography}
+\end{document}

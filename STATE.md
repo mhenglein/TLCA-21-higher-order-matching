@@ -2,6 +2,15 @@
 
 [Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
+## Active research plan
+
+Use this split for subsequent work and handoffs. Keep both papers readable on their own.
+
+* **75% for the independent decision proof.** [Main PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex). Seek a computable sufficient width or another stopping proof for unrestricted positive simply typed βη matching with arbitrarily many base types. Use the verified foundation. Do not depend on disputed steps in Stirling. Test special cases only when they address a specific general step. Finish the Lean proof of termination, soundness and completeness, then repeat the axiom audit, clean kernel replay and independent review.
+* **25% for the proof audit.** [Audit PDF](paper/audit.pdf) · [LaTeX](paper/audit.tex). Check both counts, their assumptions and possible repairs, unfolding and extraction. Distinguish false intermediate statements, unsupported inferences and open verification questions. Keep the attribution and exact source references. A problem in one proof does not refute decidability.
+
+Publish only independently established results and public sources. Record which arguments have Lean proofs. Preserve the stable main paper paths and build both PDFs from their editable sources. Keep all project changes here.
+
 ## Established
 
 The current [checked revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fea11a445c70417edf98664770b849f90a0c9527) covers all unknowns through order four and [additional inputs at all orders](formal/CellDecision.lean). The test is executable and accepts some order-five types with cycles between atoms. A failed type test says nothing about solvability. The [unrestricted search](formal/Search.lean) is a positive semidecision.
@@ -50,6 +59,12 @@ The [width test](formal/Whole.lean) at any order decides whether a closed long s
 
 The [verification record](results/verification.json) covers 186 modules, 1,270 named theorem checks, 71 example outputs and a fresh kernel replay. The compiler revision and the digest of each module appear there. The [inventory](formal/axioms.json) gives the exact axiom set for each theorem. The proofs of `PathWords.equivalent`, `PathWords.retract_iff` and `TargetTypes.confined` use `propext` and `Quot.sound`. The guarded `PathWords.decision` also uses `Classical.choice`. `GroundSite.split` and `GroundSite.exact_branches` use `propext` and `Quot.sound`. The trial bound and the resulting decisions also use `Classical.choice`. `RepeatedFeed.retract` and `RepeatedFeed.accepts_iff` use `propext` and `Quot.sound`. `RepeatedFeed.verdict` also uses `Classical.choice`. The [review](reviews/2026-12-13.md) is internal.
 
+## On paper
+
+[Sections 67–71](paper/paper.pdf#page=67) reduce preservation of success and detection of different cuts to one use at a position in the target. The argument applies under binders. For cuts it uses an intersection of prunings. The existing Lean result on [finite trials](formal/AllContexts.lean) permits arbitrary repetitions. The single-use reduction and its application inside an answer have no Lean proof here.
+
+[The audit, §2](paper/audit.pdf#page=2) checks the arithmetic in the proof of [Stirling’s Theorem 9.11](research/stirling.md#adding-the-tile-counts). The stated numerical estimates alone leave cases uncovered. Both ordinary examples have small witnesses.
+
 ## Open in this verification
 
 It now suffices to find an effective function `k : Problem → Nat` and prove
@@ -62,7 +77,9 @@ It now suffices to find an effective function `k : Problem → Nat` and prove
 
 **Current priority.** Seek a general mathematical stopping argument. Limit further special-case formalization to direct tests of that argument.
 
-**Next proof question.** On one stretch of ordinary calls at the same atom, suppose every successful trial gives the same output at successive cuts. How many new functions must be kept simultaneously? The [delayed calls](formal/Stalled.lean) show why the original left side alone can hide unbounded growth. The [ground split](formal/GroundSite.lean) uses a common closing substitution. An inner expression depending on a function bound inside a supplied argument can remain open. The [§17 example](formal/Reentry.lean) reduces by a separate retraction. There is no such general reduction yet for several calls with distinct functional arguments that depend on the same binder.
+**Next proof question.** At a ground body of a minimizing solution, a test at a target position must detect any identification of two live functions of the same type. Can we bound the number of rows needed to separate the columns by a computable function of the input? The answer body can have many enclosing binders. This makes its abstraction wider than the unknown. The fixed number of target positions leaves the argument tuples uncontrolled. [Section 71](paper/paper.pdf#page=71) reduces the task to bounding sequences of pairs at one position. Each row must arise at the first failure when we identify the two functions. The example on that page shows why a test tuple chosen without that constraint can be misleading.
+
+**Relation to the trial bound.** On one stretch of ordinary calls at the same atom, suppose every successful trial gives the same output at successive cuts. How many new functions must be kept simultaneously? The [delayed calls](formal/Stalled.lean) show why the original left side alone can hide unbounded growth. The [ground split](formal/GroundSite.lean) uses a common closing substitution. An inner expression depending on a function bound inside a supplied argument can remain open. The [§17 example](formal/Reentry.lean) reduces by a separate retraction. There is no such general reduction yet for several calls with distinct functional arguments that depend on the same binder.
 
 1. **Calls with no visible unknown.** [Path trimming](formal/Reduction.lean) and [confinement](formal/TargetTypes.lean) can be used first. At a single atom the type trimming is the identity. The example with growing minimum width already uses one atom. The [finite elimination theorem](formal/Exposure.lean) reduces unrestricted matching to these residual problems. Some can still pass the existing checks. A general procedure must also handle shared calls with different higher-order arguments. The [section criterion](formal/Sections.lean) reduces universal replacement to matching one fresh constant. At arbitrary function type this can itself be a hard instance. In particular, a repeated constant in the input cannot be treated as fresh. A failed section test can still leave a solvable equation.
 2. **Limits of the reductions.** The [uniform change of symbols](formal/Middle.lean) cannot handle the earlier binary example by exposing its parameter. The [failed contraction](formal/RepeatExamples.lean) and [width lower bound](formal/Family.lean) rule out reusing the same stretching law and type-only bound without further conditions.
@@ -75,6 +92,8 @@ The [first checkpoint](https://github.com/mhenglein/TLCA-21-higher-order-matchin
 
 Sections 57–66 cover shared cuts, finite trials, a decision for arbitrarily nested delays and an order-three reduction for a repeated bound call. The public proof revision is linked above.
 
-The [paper history on main](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/paper.tex) identifies each publication commit. In a checkout, `git log -1 --format=%H -- paper/paper.tex` gives its full identifier. The branch review found only `main` on GitHub and no open issues or pull requests. No branch or discussion required removal. The reference notes contain proof details, source comparisons and negative controls. There is one manuscript and one compiled PDF.
+[The repeated-call revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0f990d34b2aab1fde997665c0ce1f9c16b0a86c7) passed public file checks for all 211 files and a clean PDF rebuild. The two-paper revision adds the site argument and a separate audit. It keeps the same checked Lean sources and extends the paper build to both files.
 
-For this and every later paper update, keep editable LaTeX and its matching compiled PDF on public `main`. Keep the stable paths `paper/paper.tex` and `paper/paper.pdf`, all local build inputs, a reproducible build command and direct README links. Build from clean sources, inspect the PDF and verify the files, links and commit on GitHub. Keep scope, prior credit, review records and outstanding work current. Only this project's own material belongs in the repository.
+The [paper history on main](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/paper.tex) identifies each publication commit. In a checkout, `git log -1 --format=%H -- paper/paper.tex` gives its full identifier. The branch review found only `main` on GitHub and no open issues or pull requests. No branch or discussion required removal. The reference notes contain proof details, source comparisons and negative controls. The audit has its [own publication history](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/audit.tex).
+
+For this and every later paper update, keep editable LaTeX and its matching compiled PDF on public `main`. Keep the stable paths `paper/paper.tex`, `paper/paper.pdf`, `paper/audit.tex` and `paper/audit.pdf`, all local build inputs, a reproducible build command and direct README links. Build from clean sources, inspect the PDF and verify the files, links and commit on GitHub. Keep scope, prior credit, review records and outstanding work current. Only this project's own material belongs in the repository.
