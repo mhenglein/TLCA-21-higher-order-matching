@@ -38,7 +38,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Blanks OutputCut Plateau FrontierWidth FrontierRecall Delayed Stalled "
            "PartialTarget Separation AllContexts ProbeWidth InnerTest "
            "GroundSite GroundBranch GroundDecision DelayedDecision DelayedZero "
-           "RepeatedFeed FeedCheck FeedCases").split()
+           "RepeatedFeed FeedCheck FeedCases "
+           "Permissions CallSupport CallBound CallTags CallChecks").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

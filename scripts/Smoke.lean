@@ -1,3 +1,5 @@
+import CallTags
+import CallChecks
 import FeedCases
 import DelayedZero
 import OneTarget
@@ -218,3 +220,11 @@ open Matching.RepeatedFeed Matching.RepeatedFeed.Cases in
 
 open Matching.RepeatedFeed Matching.RepeatedFeed.Cases in
 #eval [accepts A A A 1 once, accepts A A A 1 ignored]
+
+open Matching.Permissions Matching.Permissions.Checks in
+#eval [0,1,2,3,4].map (fun n => (budget (chain n), (needed (chain n) (sample n)).length))
+
+open Matching.Permissions Matching.Permissions.Checks in
+#eval (needed twice chosen == keep,
+  run 2 trial chosen (enabled keep) == nf twice.rhs,
+  run 2 trial chosen (enabled [keep.head!]) == nf twice.rhs)

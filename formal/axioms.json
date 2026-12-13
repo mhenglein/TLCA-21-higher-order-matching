@@ -4923,5 +4923,178 @@
   "Matching.RepeatedFeed.Cases.limited": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Permissions.together": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.free": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.one": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Cost.more": [],
+  "Matching.Permissions.Cost.and": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.fresh": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.applied": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.spend": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.bounded": [],
+  "Matching.Permissions.read_up": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.answer_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.input_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.controlled": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.normal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.support": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.on_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.except_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.essential": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.limited_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.exists_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.address": [
+    "propext"
+  ],
+  "Matching.Permissions.unique": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.component": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.locate": [
+    "propext"
+  ],
+  "Matching.Permissions.agrees": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.typed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.listed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.compute": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.feed_long": [],
+  "Matching.Permissions.Checks.take_long": [],
+  "Matching.Permissions.Checks.feed_depth": [
+    "propext"
+  ],
+  "Matching.Permissions.Checks.ordinary": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.price": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.length": [],
+  "Matching.Permissions.Checks.after": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.distinct": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.execute": [
+    "propext"
+  ],
+  "Matching.Permissions.Checks.tight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.attained": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.copied": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.entry": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.emits": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Permissions.Checks.neither": [
+    "Quot.sound",
+    "propext"
   ]
 }
