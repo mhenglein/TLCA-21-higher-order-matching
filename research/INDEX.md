@@ -70,7 +70,13 @@
 | C041. Restrict other symbols to fresh ground markers on both sides of substitution | Lean checked for positive matching | [Freshness and reflection](../formal/TargetAlphabet.lean), [Stirling comparison](stirling.md#where-a-sort-can-matter) |
 | C042. Confine the input and a possible long answer to the target atoms | Lean checked. Reduces to one atom if all target types use just one | [Confinement](../formal/TargetTypes.lean), [scope](atoms.md#the-atoms-needed-by-the-whole-equation) |
 | E022. Reduce an order-six example to order two and test marker freshness | Lean checked, both verdicts | [Examples](../formal/OneTarget.lean) |
+| C043. Measure progress by changes in the whole output | Lean checked for all orders. Recovers a local width bound | [Filling](../formal/Blanks.lean), [count](../formal/FrontierWidth.lean) |
+| E023. Delaying calls hides n needed functions | Lean checked, exact minima for positive n | [Direct](../formal/FrontierRecall.lean), [delayed](../formal/Stalled.lean), [inner trial](../formal/InnerTest.lean) |
+| C044. Bound the number of trials needed to witness every change | Lean checked. The trials are existential. A sufficient width between changes would give a decision | [Finite list](../formal/AllContexts.lean), [transfer](../formal/ProbeWidth.lean) |
+| C045. Split ground calls into finitely many matching requirements | Lean checked, preserves every solution with arbitrary shared unknowns | [Split](../formal/GroundSite.lean), [branches](../formal/GroundBranch.lean), [guarded decision](../formal/GroundDecision.lean) |
+| C046. Decide the order-five family at every nesting depth | Lean checked for all closed targets of the chosen atom | [Decision](../formal/DelayedDecision.lean), [both answers](../formal/DelayedZero.lean), [scope](width.md#repeated-calls-at-one-atom) |
+| C047. Recognize a repeated use of a bound function by a simple retraction | Lean checked for all simple types. The decision by lowering to order three starts with atoms | [Maps](../formal/RepeatedFeed.lean), [round trip](../formal/FeedCheck.lean), [controls](../formal/FeedCases.lean) |
 | A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
-| Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to finding a sufficient local bound | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
+| Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

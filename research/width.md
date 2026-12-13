@@ -89,3 +89,41 @@ There is then a solution of full width at most **(F + 1)(k + C) + W**. The first
 This gives a precise implication. If the full test at this computed bound returns false, no local witness of width k exists. A positive full-width result proves solvability and need not certify this particular local limit. For example, take n = 1 and k = 0 in the family above. Here F = C = 1 and W = 0. The full test succeeds at two, but the least local width is one. This follows from the bounds. The examples compute the estimates without running the full search. Finding a computable sufficient k for every solvable input would finish this route.
 
 In [the fixed family above](#the-target-can-force-unbounded-width), x belongs to the initial block. Its repeated calls introduce the n functions y in one stretch. The [minimum local width](../formal/LocalDemand.lean) is exactly n. The witness uses only ordinary heads and a ground spare, so [all its rigid prices with free spares vanish](../formal/Endpoints.lean). For n = 2 the minima are two locally and three overall. The computed full bound with k = 2 is 98. This is a sufficient estimate, far above the minimum. [Executable checks](../scripts/Smoke.lean) include n = 0 through 3.
+
+## Repeated calls at one atom
+
+[Paper, §§57–64](../paper/paper.pdf#page=57) · [Trial bound](../formal/ProbeWidth.lean) · [Ground decision](../formal/GroundDecision.lean) · [Examples](../scripts/Smoke.lean)
+
+A cut replaces one subterm of an answer component by a blank of the same type. The blank takes all its arguments and returns a marker at its result atom. Compare the **whole output** before and after moving the cut. Repeated uses of the component receive the same replacement. The [filling proof](../formal/Blanks.lean) works at all orders.
+
+At an ordinary call staying at the same atom, restart the count if the cut output changes. Include the new argument's leading binders. [Transferring the count](../formal/FrontierWidth.lean) back to the old local width costs at most a factor of one plus the number of nodes in the long target. This score counts applications and lambdas.
+
+In the [direct example](../formal/FrontierRecall.lean), each binary choice prints a new constructor. Delaying the output with another call to U changes the minimum. Let `h(z) = λk. k (λy. z)`. Replace each `U xᵢ` by `U (h (U xᵢ))`. The two tests must still produce different heads. For positive n the same solution works. All n pending functions are needed before a single cut change is visible.
+
+| Minimum for positive n | Direct | Delayed |
+| --- | ---: | ---: |
+| Local count of §40 | n | n |
+| With changes detected in the original left term | 1 | n |
+| With all successful trials | 1 | 1 |
+
+At n = 0 the delayed problem [fails](../formal/DelayedZero.lean). In both versions a solution has to pass the direct tests. They now force `λx. x (λy. d)`. This returns d on the outer call, which cannot be either binary target.
+
+A trial is any term over the same unknown declarations and result type giving the original long target under this substitution. The direct test is available for the delayed witness. [A finite list](../formal/AllContexts.lean) detects every cut difference. Only the length bound is effective. The proof chooses one separating trial per distinguishable pair of entries in a finite table. A [sufficient bound](../formal/ProbeWidth.lean) on the count with these extra restarts would give the unrestricted decision.
+
+### A bound without trial synthesis
+
+[GroundSite.split](../formal/GroundSite.lean) needs only two distinct constants at the input atom. After closing the unknowns, a function on a ground input either ignores that input or retains a full copy of its long form. In the first case both constants produce the target. In the second case the argument occurs at a typed site of the target. Closing open sites by spares may add candidates. Every candidate must pass the full equations.
+
+The [branch construction](../formal/GroundBranch.lean) keeps one substitution for the gate and its child. It packages every conjunction under rigid heads. Take the largest computed width over the finite list if **all** branch guards pass. The [decision proof](../formal/GroundDecision.lean) transfers that bound back to the original equation. A failed guard gives no verdict.
+
+For the [delayed calls](../formal/DelayedDecision.lean) the guards always pass, at any finite nesting depth and for every closed ground target of the chosen atom. The internal types and rigid signature can involve other atoms. The examples count branches with duplicates. They check one witness directly and on the branches. They do not run the full semantic search.
+
+The [order-three reductions](../formal/PathCases.lean) still give both answers. Their type change does not explain the delayed result. The unknown here has order five, and the proof uses the actual shape of the calls. There is no need to identify distinct atoms.
+
+### A repeated bound call
+
+Consider a call depending on a function bound inside the argument, as in [Reentry.again](../formal/Reentry.lean). The inner ground expression is open under that binder even after substituting for all unknowns. Guessing a single closed value for it would require an additional argument. For the pattern `E f = λk. k (λw. k f)`, use `D x = λz. x (λy. y z)`. Substitution gives `D (E f) z = f z`. The [typed proof](../formal/RepeatedFeed.lean) works for any simple input and output types.
+
+The [reduction](../formal/FeedCheck.lean) checks a given left term by lowering and expanding it with the same maps at every occurrence. The check is open βη equality with the high unknown still a variable. At order five, the argument of the earlier counterexample is exactly `E I` for the identity I. The reduction succeeds even though the earlier semantic test fails for every budget on that target. A separate [solvable input](../formal/FeedCases.lean) fails this new check.
+
+The collapse to order three works at every odd order from three up for the stated type pattern. The atom parameters can all coincide. It does not cover arbitrary bound calls. A next case would allow several arguments that use the same bound function in different ways, without one common decoder already given.

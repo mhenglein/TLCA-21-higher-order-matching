@@ -85,6 +85,12 @@ One sufficient condition for identification is a depth on tile occurrences that 
 
 We have not constructed a play with the three-node graph. The example tests an abstraction that forgets the play conditions. In particular it says nothing about which edges are possible under Definition 9.4 or after Definition 9.6. To finish the game proof by the first construction, one still has to obtain consistent typed addresses for the copied tiles, prove that the completed term reproduces all required plays including binding jumps, and bound the expanded paths after the exclusion process. A proof using literal identification of whole subterms would also need to justify a well-founded order on those classes.
 
+## Comparing cut outputs and right terms
+
+[Stirling, Definition 5.4](https://lmcs.episciences.org/757/pdf#page=18) compares the right terms of game states in one play. [Definition 7.1 and T1](https://lmcs.episciences.org/757/pdf#page=29) use avoidance by every play to justify a replacement. T2 has additional hypotheses on a tile. The [output comparison](../formal/OutputCut.lean) in §§57–61 of our paper instead evaluates two modified substitutions, at all shared occurrences together. A constant cut output by itself supplies neither avoidance nor the conditions of T2.
+
+The [delayed example](../formal/Stalled.lean) needs n simultaneously live function variables on a path where the cut output stays fixed. The [inner trial](../formal/InnerTest.lean) distinguishes each step. This checks a limit of our count. It makes no claim against a bound on Stirling’s game or his extraction procedure.
+
 ## Retractions and #17
 
 For simple types ρ, τ, use two unknowns of types ρ → τ and τ → ρ and the equation λx.G (F x) = λx.x at ρ → ρ. The ambient finite parameter context is shared and existential. In one direction substitute the coder and decoder. In the other read them from the simultaneous substitution. Constants in the two witnesses can be regarded as extra free parameters of their declared types. Formally the Lean reduction `retract_iff` allows rigid constants and an ambient context. The additional pencil-and-paper translation to pure syntax replaces the finitely many rigid names used throughout the witnesses and a conversion derivation by distinct fresh variables in an extended context. Choose names avoiding all binders. Renaming, application, abstraction, beta and eta then remain valid, including freshness in eta. This does not produce closed combinators in the empty pure language.

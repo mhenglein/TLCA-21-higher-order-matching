@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/66de1eaf92a9082614f621edb35eb7e96b1a6a92/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fea11a445c70417edf98664770b849f90a0c9527/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -51,9 +51,9 @@ arguments from the types of unknowns. This preserves solvability
 and gives a corresponding reduction for simple retractions.
 The entire matching input can be confined to the atoms of the
 result type and of the rigid symbols in the long target.
-We also bound changes of atom, count rigid occurrences in smallest
-answers and decide existence at a given width. We adapt Padovani's
-cellular terms and give finite lists for visible unknowns. A general stopping
+We give a target-dependent width bound for a class of repeated
+calls with ground arguments. A simple retraction reduces other
+repeated calls to order three, even at one atom. A general stopping
 theorem remains unverified here.
 \end{abstract}
 
@@ -3157,6 +3157,497 @@ for $x=z$. For $x=d_A$ the left side is constant in $z$.
 Interpret $J$ as second projection on bits to refute equality
 (\src{OneTarget}{form}, \src{OneTarget}{answers}).
 
+\newsection{What changes when we cut a call?}\label{cutout}
+
+There is a useful distinction even when all the types end in the
+same atom. Some calls reveal more of the target as soon as we
+enter an argument. Others leave the visible output unchanged.
+We can restart the count of free functions in the first case.
+Stirling compares right terms along a play~\cite[Definition 5.4]{lmcs}.
+Here we compare outputs of changed substitutions. We make no
+identification of the two tests.
+
+\block{The observation.}
+Fix a long solution $\sigma$, one unknown $U$ and an occurrence of a
+subterm $s$ of $\sigma U$. Write $T=\nf(u)$ for the long form of the closed target. Use a serial $j$ larger
+than every serial of a rigid symbol in $T$. At type $B$ a blank
+$\bot_B$ takes all its arguments and returns the constant numbered
+$j$ at $\en B$. Replace $s$ by $\bot_B$ in its own binder context.
+Install this changed component at \emph{every} occurrence of $U$ in
+the left side, keep the other components and normalize the whole
+result. Call this tree the cut output. All comparisons use the same
+$j$. It need not be fresh for the left side or for the chosen answer.
+
+\begin{lemma}\label{fillholes}
+Moving a cut down one edge can only fill marker leaves in the
+output. Moving to a lambda body or to the function side of an
+application leaves the output unchanged. The full output $T$
+fills every cut output.
+\end{lemma}
+\begin{proof}
+Order two codes by allowing the first to become the second by
+replacing leaves numbered $j$ by arbitrary trees. All other labels,
+including the domain of an application, are preserved. At an atom
+relate two semantic values when their codes are so ordered at
+every binder depth. At an arrow require related arguments to
+give related results. By simultaneous induction on type, quoting
+related values gives ordered trees, and reflection of ordered
+neutral codes gives related values. At an arrow the first statement
+uses the same fresh variable on both sides. The second uses the
+first statement on the supplied argument.
+
+Relate open terms when they give related values under related
+environments. Induction on syntax relates every term to itself.
+The blank is below every term of its type, by induction on type.
+The relation is preserved under abstraction and application, hence
+through the component and the entire substitution. Moving to the
+argument of $f\,s$ replaces a blank by $f\,\bot$. Moving to the
+function replaces it by $\bot\,s$, convertible to the old blank.
+The lambda case follows from the definition of the blank.
+See \src{Blanks}{view}, \src{Blanks}{compare_sub} and
+\src{OutputCut}{focus}.
+\end{proof}
+
+\newsection{Counting only the most recent functions}\label{cutcount}
+
+Give a code one point for each variable, lambda, application and
+non-marker constant. Write $s(c)$ for this score. Only a marker
+leaf has score zero. By induction, filling holes cannot decrease
+the score, and equal scores imply equal codes on a filling step
+(\src{Blanks}{increases}). Thus there are at most $s(T)$ changes
+on any path. Here applications and lambdas count separately,
+unlike the head count in Section 16.
+
+\block{A modified local count.}
+Use Section~\ref{local} at the component root, at a rigid head
+and on a change of result atom. When entering an argument of
+an ordinary head with unchanged result atom, compare the two cut
+outputs. If they differ, put a new mark at the current context
+length, just \emph{before} entering the argument. Its leading
+function binders count. If they agree, keep the existing mark,
+setting it at the current length if absent. As before, count
+distinct free functions at or above the mark at each subterm.
+With no mark count zero. This is executable on a given answer
+(\src{Plateau}{check}).
+
+\begin{prop}\label{cutsufficient}
+If this count never exceeds $k$ on a long solution, the original
+local width on that same solution is at most $(1+s(T))k$.
+Conversely the modified count never exceeds the original one.
+\end{prop}
+\begin{proof}
+At a subterm with cut output $c$, consider functions that the
+old mark counts and the new one omits. At most $s(c)k$ of them
+are free there. At the root there are none. Moving to a lambda
+body cannot add such a function, since a new binder lies after
+both marks whenever present. A function prefix uses a subset
+of the free functions. A rigid descent or change of atom clears
+both marks.
+
+On an ordinary descent at the same atom, if the output is
+unchanged, the difference cannot grow. If it changes, the new
+mark can move past at most $k$ further live functions, by the
+hypothesis at the parent. This costs one strict increase in score.
+Induction proves the assertion. Add the at most $k$ functions still
+counted, and use Lemma~\ref{fillholes}. The converse holds because
+the new mark is always at least as recent as the old one.
+See \src{Plateau}{right}, \src{FrontierWidth}{stretch} and
+\src{FrontierWidth}{from_stretch}.
+\end{proof}
+
+This gives a sufficient condition for an algorithm. The next
+example shows why a constant value of $k$ would fail.
+
+\newsection{One extra use can hide every change}\label{delay}
+
+Use Section 14 with $D=o\to o$, $R=D\to o$, $X=R\to o$ and
+$U:X\to o$. Set $x_i=\lambda k.C_i(k\,F)(k\,G)$ and
+$h(z)=\lambda k.k\,(\lambda y:o.z)$. Keep the same target
+$T_n=P\,(A_1(n))\,(A_2(n))$ and compare two left sides
+\[
+ L=P\,(U\,x_1)\,(U\,x_2),\qquad
+ L'=P\,(U\,(h(U\,x_1)))\,(U\,(h(U\,x_2))).
+\]
+
+\begin{theorem}\label{delaywidth}
+For $n>0$ the minimum modified count of Section~\ref{cutcount}
+is one for $L$ and $n$ for $L'$. The original local minimum is
+$n$ for both, and $L$ still needs full width $n+1$.
+At $n=0$, $L$ succeeds with
+count zero and $L'$ has no solution.
+\end{theorem}
+\begin{proof}
+For $L$, take $\lambda x.W_{n,0}$ of Section 14. At each of the
+first $n$ calls of $x$, entering its argument changes a marker to
+a $C_i$ node with two marker children in a visible position.
+The mark moves before each new $y$. The final replay introduces
+no further used function. A zero bound for $n>0$ contradicts
+Proposition~\ref{cutsufficient} and Section 42.
+
+Write $p$ for a long answer for $U$. Two runs of $p\,(h(z))$
+on different $z$ either give the same head or both return their own
+$z$. Indeed the only possible heads of the body are a rigid
+symbol, $x$ or a previously bound $y_j$. A rigid head is fixed.
+A call $x\,(\lambda y.M)$ continues at $M$ with $y=\lambda w.z$.
+Any such $y$ returns $z$. Since the targets start with different
+$C_i$, every solution of $L'$ solves $L$.
+
+Its first $n$ calls are therefore forced as in Section 14.
+Cutting at any of these calls, or just inside its argument block,
+makes the outer runs return the marker. Both runs share the cut,
+including their inner uses of $p$. The observation stays
+$P\,\bot_o\,\bot_o$. No mark moves past any of the $n$ needed
+functions. For $n>0$ the witness has original local width $n$. Its replay
+starts with a $y$ and returns the inner result.
+
+At zero, the two direct tests force $p=\lambda x.x\,(\lambda y.d)$.
+After the first call a rigid head must be $d$ alone, while $x$
+or $y$ would give an application. The outer runs both give $d$,
+which fails. See \src{FrontierRecall}{exact_limit},
+\src{Delayed}{dispatch}, \src{Stalled}{exact_limit} and
+\src{DelayedZero}{impossible}.
+\end{proof}
+
+\newsection{All trials that give the same target}\label{trials}
+
+The inner tests in Section~\ref{delay} reveal information that the
+outer tests hide. This suggests measuring progress in more than
+one left term at once.
+
+\block{Trials.}
+For a fixed long solution $\sigma$, take any term $\Delta\vdash w:A$
+such that $\nf(w\sigma)=T$. It can copy unknowns, omit them or use
+other rigid symbols. For one component, observe its cuts in a list
+of these trials. Move the mark on an ordinary descent at the same
+atom if \emph{any} observation changes. Different components may
+use different lists. Write $\mathcal T(P,k)$ if some long solution
+admits such finite lists with count at most $k$ at every subterm.
+The original left side is an available trial.
+
+\begin{lemma}\label{alltrials}
+For each component there is a bounded list detecting every cut
+difference seen by any trial. Its length bound is computable from
+the component type and $T$.
+\end{lemma}
+\begin{proof}
+Take all prunings of $T$ obtained by replacing any subtrees with
+marker leaves, including $T$ itself. Use the finite model of
+Section 2 with the parts of all these trees in its pool and a depth
+limit one above their maximum binder depth. Even a pruning that
+does not encode a typed term can be included. By
+Lemma~\ref{fillholes} this model quotes every actual cut output
+of a trial exactly (\src{PartialTarget}{observes}).
+
+For a component of type $B$ consider ordered pairs of entries in
+its finite table. Select one trial for a pair if it distinguishes
+some two closed replacements below the component with these
+respective values. Below refers to the open-term relation of
+Section~\ref{cutout}, specialized to closed terms.
+The whole changed components from any two cuts qualify.
+A selected trial distinguishes every such pair of replacements
+with those values. Indeed substitution is compositional in this
+model, and both quotations are exact. A difference in any trial
+therefore survives in the list, which has at most as many entries
+as the product table. See \src{AllContexts}{distinguishes} and
+\src{AllContexts}{finite}.
+\end{proof}
+
+This is an existence argument. The list need never be computed.
+We have neither decided which tables are definable nor bounded
+the syntax of a trial.
+
+\newsection{Bounding width with alternative trials}\label{testbound}
+
+Let $M$ be the largest length of the product tables of
+Lemma~\ref{alltrials} over the unknown types, with zero for no
+unknowns. Write $S=1+s(T)$.
+
+\begin{theorem}\label{reducedbound}
+If $\mathcal T(P,k)$ holds, a long solution of original local width
+at most $(1+MS)k$ exists. Conversely, original local width at
+most $k$ suffices for $\mathcal T(P,k)$.
+\end{theorem}
+\begin{proof}
+For each component replace the chosen trials by the list in
+Lemma~\ref{alltrials}. No change of output is lost. To see this
+under a lambda or inside an application, extend each replacement
+back to the parent by rebuilding its context. The relation to
+the full term is preserved. At a right edge compare the blank
+for the whole application with the function applied to a blank.
+Thus every old move of the mark still takes place. Additional
+moves only exclude more old variables. See
+\src{Separation}{transfer} and \src{ProbeWidth}{all_iff}.
+
+Encode a list of observations as an ordered tree, adding one
+application node per entry and ending with a marker. This is
+bookkeeping on codes. It requires no new term constructor.
+The final score of a list of length $l$ is $lS$, since each trial
+finishes at $T$. Apply the counting argument of
+Proposition~\ref{cutsufficient} to the joint output and use
+$l\le M$. For the converse take the original left side alone.
+See \src{AllContexts}{score_batch}, \src{ProbeWidth}{uniform}
+and \src{ProbeWidth}{direct}.
+\end{proof}
+
+\block{Application to the delayed calls.}
+For $n>0$, use the witness of Section~\ref{delay} and the direct
+trial $L$ in place of $L'$. Its bound is one. Zero would force
+original local width zero and contradict the lower bound for $L'$.
+Thus the exact minimum is one (\src{InnerTest}{test_limit}).
+
+\block{What remains to prove.}
+A computable $k(P)$ with $\mathcal T(P,k(P))$ on every solvable
+input would suffice. The program computes $(1+MS)k(P)$ and calls
+the local width procedure. It never consults a solution or any
+trials. The hypothesis on $k$ is explicit in
+\src{ProbeWidth}{via_tests}. The following sections supply a
+bound for a class of repeated calls.
+
+\newsection{Splitting a call with a ground argument}\label{groundsplit}
+
+Now fix a ground atom $o$ and a closed target $t:B$, possibly
+of function type. Traverse $\nf(t)$. At each subterm of type $o$
+take a copy with its free variables replaced by closed spares of
+their types. This finite list $D_o(t)$ may contain duplicates
+and extra candidates. A closed subtree contributes itself even
+when it occurs under binders (\src{GroundSite}{sites}).
+
+\begin{lemma}\label{splitgate}
+Let $f:o\to B$ and $u:o$ be closed. Choose two distinct rigid
+constants $c_0,c_1:o$. Then $f\,u\eqb t$ holds exactly when
+at least one of the following holds.
+\begin{enumerate}
+\item $f\,c_0\eqb t$ and $f\,c_1\eqb t$.
+\item Some $v\in D_o(t)$ satisfies $f\,v\eqb t$ and $u\eqb v$.
+\end{enumerate}
+No freshness condition on $c_0,c_1$ is needed.
+\end{lemma}
+\begin{proof}
+Normalize $f$ to $\lambda x.M$. For any closed $w:o$, substituting
+$\nf(w)$ for $x$ in $M$ preserves long normal form. An occurrence
+of $x$ cannot take arguments. Renaming under binders preserves the
+long form of the inserted tree. These are the neutral substitution
+facts of Section 43.
+
+If $x$ is absent, the first condition follows from success.
+If $x$ occurs, the resulting tree contains a copy of $\nf(u)$.
+Closing the surrounding variables does not change it. Hence the
+second condition holds. Conversely, the second implies success
+by congruence. In the first, any occurrence of $x$ would show
+different constants at the very same tree position in the two
+long outputs. Thus $M$ ignores $x$ and success follows.
+
+The Lean induction tracks four substitutions. If the two actual
+arguments give different trees, the two constant probes differ
+as well, and a copy of the first argument is present. At a binder
+the equality test survives weakening because substituting a spare
+undoes the shift. See \src{GroundSite}{through},
+\src{GroundSite}{tested} and \src{GroundSite}{split}.
+\end{proof}
+
+The ground hypothesis matters. A functional argument can be
+applied to an input that erases part of its body. For instance,
+$(\lambda g.g\,d)\,(\lambda x.x)$ gives $d$, with no subtree
+representing the supplied identity function.
+
+\newsection{Keeping the unknowns shared in every branch}\label{circuits}
+
+Fix the unknown context $\Delta$ and one atom $o$ for the
+connections between expressions. Allow a leaf $v:o$, a call
+$f(e)$ with $f:o\to o$, and a rigid binary node $C(e_1,e_2)$.
+Both $v$ and $f$ may use any unknowns of $\Delta$, including
+ones also used by their children. This is an input decomposition,
+not a change to the term language. The leaf case allows any term.
+
+\block{Finite branching.}
+For a target $t:o$, generate a list of ordinary matching equations.
+A leaf gives one equation. At a rigid binary node read the two
+children of the long target and check that rebuilding with $C$
+gives $t$. Return no branches on failure. Otherwise recursively
+combine every pair of branches for the two children.
+At $f(e)$ include the single branch testing $f\,c_0$ and $f\,c_1$
+against $t$. Also, for each $v\in D_o(t)$, combine $f\,v\eqb t$
+with every branch for $e\eqb v$. Each combination pairs left
+sides and right sides under the same rigid binary symbol.
+
+\begin{theorem}\label{branches}
+A substitution solves the original equation exactly when it
+solves some branch. If each branch passes the finite test of
+Section 16 at the head count of its own long target, the maximum
+of their computed widths suffices for the original equation.
+Use zero for an empty list.
+\end{theorem}
+\begin{proof}
+Induct on the expression with the substitution fixed.
+Rigid pairing reflects both equations by injectivity of long
+codes. At a call apply Lemma~\ref{splitgate} after the common
+substitution. In the first case no constraint on the child is
+needed. In the second, require the very same substitution at
+the child. This proves \src{GroundBranch}{exact_branches}.
+
+For a solvable input take a successful branch. Theorem~\ref{demand}
+gives a possibly different long solution of that branch within
+its computed width. By the first assertion this new substitution
+also solves the original equation within the branch bound. Apply
+Theorem~\ref{live} at the maximum. See
+\src{GroundDecision}{sufficient} and \src{GroundDecision}{decision}.
+\end{proof}
+
+The recursion decreases the given expression. It need not decrease
+the target. A failed branch guard leaves the general test inconclusive.
+
+\newsection{Any number of delays and any target}\label{manydelays}
+
+With one unknown $U:Y$, say a ground expression $v$ is safe if
+$\lambda U.v$ is valid in every finite frame of Section 15.
+Here the frame may have any finite code pool and slot limit.
+Suppose the leaves are safe and, at every call $f(e)$, $f\,w$
+is safe for every closed $w:o$. Each branch left side is then
+safe. Indeed, the closure under rigid pairs follows by combining
+the successful tests for the two children. Their costs add and
+fit the paired output. Apply induction to the branch construction.
+Safety implies the branch guard at the required head count by
+\src{Fan}{single_guard} and \src{GroundDecision}{covers}.
+These are sufficient hypotheses, separate from the executable
+finite check on a particular input.
+
+\begin{theorem}
+With $x_i,h$ as in Section~\ref{delay}, put
+\[
+ u_{i,0}=U\,x_i,\qquad
+ u_{i,m+1}=W\,u_{i,m},\qquad W=\lambda z:o.U\,(h(z)).
+\]
+For every $m\ge0$ and every closed $t:o$, the problem
+$P\,u_{1,m}\,u_{2,m}\eqb t$ has a terminating, sound and
+complete decision procedure.
+\end{theorem}
+\begin{proof}
+Each layer is the application of $W$ in the recurrence. One beta
+step gives $W\,u_{i,m}\eqb U\,(h(u_{i,m}))$.
+The leaf $U\,x_i$ is safe by Section 17. For a closed $w$,
+$\lambda y:o.w$ is valid. No observation of $y$ is required.
+Thus $h(w)=\lambda k.k\,(\lambda y.w)$ is valid by the single
+call rule. Apply this rule again to $\lambda U.U\,(h(w))$.
+Consequently each layer satisfies the hypothesis above.
+Use Theorem~\ref{branches}. See \src{DelayedDecision}{safe},
+\src{DelayedDecision}{every_depth} and, for the literal left side
+$L'$, \src{DelayedDecision}{decision}.
+\end{proof}
+
+\block{Checks.}
+At $m=1$ and $t=T_n$ the procedure answers yes exactly for
+$n>0$ (\src{DelayedZero}{answers}). At $n=0,1,2$ the lists have
+$16,100,576$ branches respectively, counting duplicates. Testing
+$\lambda x.W_{n,0}$ on those lists gives the same results as
+testing it on $L'$. These small runs check the split and this
+witness. The correctness proof covers all substitutions. We did
+not enumerate the large semantic tables to get these numbers.
+
+\block{Limit.}
+In the last example of Section 17 the inner call depends on a
+function bound inside the supplied argument. Its ground result
+is open at that position. The split above applies after a common
+closing substitution. A different reduction handles that example.
+We have no general proof that suitable branches will pass the guard.
+
+\newsection{Recovering an argument used under a binder}\label{feed}
+
+We can undo a particular repeated call even when the inner
+expression depends on a bound function. The construction is a
+simple type retraction followed by the substitution rule of
+Section~\ref{sections}.
+
+For any simple types $a,b$, put $a^+=(a\to b)\to b$. Define
+\begin{align*}
+ E &: (a\to b)\to(a^+\to b),&
+ E\,f &= \lambda k:a^+.\, k\,(\lambda w:a.\, k\,f),\\
+ D &: (a^+\to b)\to(a\to b),&
+ D\,x &= \lambda z:a.\, x\,(\lambda y:a\to b.\,y\,z).
+\end{align*}
+Both occurrences of $k$ refer to the same binder.
+To evaluate $D(E\,f)$ at $z$, put $k_z=\lambda y.y\,z$.
+Then $k_z(\lambda w.k_z f)$ reduces to $k_z f$ and hence to
+$f\,z$. Eta gives $D\circ E\eqb\mathrm{id}$.
+This proves \src{RepeatedFeed}{retract}. The types $a,b$ index
+ordinary simple types. There is no polymorphic instantiation.
+
+\begin{prop}\label{feedmap}
+Let $q$ have one declared unknown $V:(a\to b)\to c$ and any
+result type. In $q$ substitute $\lambda f.U(E\,f)$ for $V$,
+where $U:(a^+\to b)\to c$. Write $R(q)$ for the new term.
+For every closed target $t$, $R(q)\eqb t$ is solvable exactly
+when $q\eqb t$ is solvable.
+\end{prop}
+\begin{proof}
+Given a closed value of $U$, compose it with $E$ to obtain
+a value of $V$. Conversely, given $V$, take $U=\lambda x.V(D\,x)$.
+The composite substitution acts as the identity on $V$ by
+the displayed calculation and eta. Both substitutions respect
+binders. The same witness works simultaneously at all uses,
+including $V$ inside an argument to $V$.
+This is \src{RepeatedFeed}{section_exists} followed by
+\src{Sections}{universal}.
+\end{proof}
+
+Iterate from $a_0=a$ with $a_{m+1}=(a_m\to b)\to b$ and
+write $R_n$ for $n$ successive substitutions.
+Solvability is preserved at each step. If $a,b,c$ are atoms,
+the new unknown has order $2n+3$. They may all be the same
+atom. The original problem has order three, so the earlier
+decision applies whatever the order of $t$.
+See \src{RepeatedFeed}{order} and \src{RepeatedFeed}{decision}.
+
+\newsection{Checking the reduction on the given left term}\label{feedcheck}
+
+Suppose only the larger term $v$ is supplied, with its one
+unknown of type $(a_n\to b)\to c$ and the chosen decomposition
+of that type. Compute $L_n(v)$ by the reverse substitutions of
+Proposition~\ref{feedmap}, last layer first. Test the open equality
+\[
+                         v\eqb R_n(L_n(v)).
+\]
+
+\begin{theorem}
+The test passes exactly when $v\eqb R_n(q)$ for some $q$.
+For atoms $a,b,c$ and every closed target, success gives a
+decision by running the order-three procedure on $L_n(v)$.
+\end{theorem}
+\begin{proof}
+A passing test supplies $q=L_n(v)$. Conversely,
+$L_n(R_n(q))\eqb q$ by induction, using $D\circ E\eqb\mathrm{id}$
+at each layer. Both substitutions preserve open conversion.
+Thus $v\eqb R_n(q)$ implies the test equality.
+Now use Proposition~\ref{feedmap} at every layer.
+See \src{FeedCheck}{round}, \src{FeedCheck}{accepts_iff},
+\src{FeedCheck}{verdict} and \src{FeedCheck}{covered}.
+\end{proof}
+
+\block{A case missed by the semantic test.}
+Take $a=b=c=o$ and $I=\lambda y:o.y$. At $n=1$ the term
+$R_1(V\,I)$ converts to $U\,(\lambda k.k\,(\lambda w.k\,I))$,
+the last example of Section 17. For target $d$ the earlier guard
+fails at every budget. This new test passes. Its scope includes
+any use of the recovered operation, even under lambdas.
+
+\block{Two calls to the same unknown.}
+For $n\ge0$ apply $R_n$ to the following two left terms and
+keep the target $\lambda z.P\,d\,z$.
+\[
+ \lambda z.P\,(V\,I)\,(V\,(\lambda w.z)),\qquad
+ \lambda z.P\,(V\,I)\,(V\,(\lambda w.d)).
+\]
+Both tests pass. The first equation has the answer
+$V=\lambda f.f\,d$ before expansion. In the second the left
+side ignores $z$. On a two-element ground set interpret $P$
+as second projection. The target is the identity, so no choice
+of $V$ can work.
+
+The check can also fail on a solvable input. At one layer,
+$U\,(\lambda k.d)\eqb d$ has a constant answer but fails the
+open equality. See \src{FeedCases}{contrast},
+\src{FeedCases}{answers} and \src{FeedCases}{limited}.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -3188,7 +3679,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1135 across 166 modules), runs examples and invokes
+theorems individually (1270 across 186 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -3197,8 +3688,8 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-We still need an effective local width bound as in
-Section~\ref{local} or a different stopping argument. Stirling's
+We still need an effective bound between changes detected by
+the trials of Section~\ref{testbound}, or another stopping rule. Stirling's
 unfolding and the extraction of compatible plays remain
 unverified here.
 
