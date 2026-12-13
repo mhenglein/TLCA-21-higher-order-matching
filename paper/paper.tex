@@ -54,7 +54,9 @@ result type and of the rigid symbols in the long target.
 At every order we compute which heads of a given solution need
 permission to use rigid input syntax. Their number is bounded by
 the product of two input counts. Repeated calls can still return
-to earlier arguments. A general stopping bound remains open here.
+to earlier arguments. In a trimmed answer we bound the number of
+ground subterms using only the original parameters, excluding spare
+leaves. A general stopping bound remains open here.
 \end{abstract}
 
 \section{What is decided}
@@ -4125,6 +4127,254 @@ A computable sufficient $r$ is missing. The callback blocks a
 direct use of the selection argument of Section 26. The verified
 implication \src{CallBound}{decision} still requires compression.
 
+\newsection{Counting ground subterms with no new free variables}\label{pieces}
+
+The next four sections give a paper argument at arbitrary order.
+We ask how often a body can return to its original set of variables,
+even across intervening binders. We use the single-use argument
+of Section~\ref{onesite}. We need no assumption about how often
+the left side calls the answer.
+
+Take a ground body $s:i$ in a component of a long solution.
+Let $\Gamma$ list its free variables, with $\Phi$ the sublist of
+function variables. Use binder identities throughout. Count ground
+subterm occurrences $v$ in $s$ satisfying
+\[
+                 \mathrm{FV}(v)\subseteq\Gamma .
+\]
+Include $s$ itself. A subterm can bind variables of its own.
+The condition says it uses no variable bound \emph{between}
+$s$ and $v$. For the ground sites $t:i$ of $T$ put
+\[
+     L=\sum_{t:i}\hdc(t)\prod_{x:A\ \mathrm{in}\ \Phi}|F_t(A)|,
+\]
+using the finite model of the open site from Section~\ref{mergesite}.
+The empty product is one. The number of ground variables in
+$\Gamma$ does not enter the formula. At a component body one may
+use all the leading parameters for $\Gamma$, giving a bound from
+the input alone. For an internal $s$ the function types in $\Phi$
+are parameters of the estimate.
+
+\begin{theorem}\label{piececount}
+In every trimmed answer of Section~\ref{prices} there are at most
+$\max(0,2L-1)$ such occurrences other than ground spare leaves.
+At most $L$ occurrences are free ground variables of $s$.
+\end{theorem}
+
+\block{Choosing rows.}
+Abstract $\Gamma$ in $s$ and put a fresh variable applied to
+$\Gamma$ at that occurrence, as in Section~\ref{mergesite}.
+For $b=\lambda\Gamma.s$, preserving all successful site tests
+suffices. At each site $t$ keep one successful tuple per realized
+vector of \emph{function} argument values. Compare coordinatewise
+in that site's model $F_t$ under its reflected assignment.
+Keep its function terms as a row $e$. Give each ground variable
+of $\Gamma$ a distinct ground constant $q$, fresh for the input,
+answer and selected tuples. Write $s_e$ for the normal form on
+$e$ and these constants. It need not equal $t$. For $s=g\,a$,
+$g=\lambda x.x$ and $a=c$, the row gives $q$ where the test gives $c$.
+
+\block{Ground substitution lemma.}
+In a long form, replacing ground names simultaneously by long
+terms of the same types preserves long form and cannot decrease
+head count. Indeed, rename binders to avoid capture and induct
+on full spines under their leading lambdas. A replaced head has
+no arguments. Its replacement has at least one head. Every other
+head remains with all its arguments, to which induction applies.
+
+\block{Restoring a test.}
+Let $s'$ use only $\Gamma$ as free variables and no fresh names.
+If $s'_e=s_e$ on every row, it passes all successful site tests
+of $s$. For a successful tuple $(f,g)$ of function and ground
+arguments choose $e$ with the same function vector as $f$. By
+compositionality and \src{FiniteModel}{separates},
+$\nf(s[e,g])=t$. In both row outputs restore the $q$'s to
+$\nf(g)$ coordinatewise. By conversion and the lemma this gives
+\[
+           \nf(s'[e,g])=s'_e[\nf(g)/q]=s_e[\nf(g)/q]=t .
+\]
+Switching $e$ back to $f$ preserves success by the same model.
+Simultaneous replacement allows $g$ itself to mention fresh names.
+In particular $\hdc(s_e)\le\hdc(t)$ for each chosen row.
+The proof bounds the number of rows without computing them.
+
+
+\newsection{How one output pays for several pieces}\label{pieceproof}
+
+\block{Splitting the syntax.}
+Make a tree of the indicated ground occurrences, including spare
+leaves for now. In the piece at $v$, replace the nearest proper
+descendants in this tree by distinct fresh ground constants $p_j$
+of the respective types. They name the children $v_j$.
+All these bodies can be taken back to $\Gamma$ without capture.
+Avoid the input, answer, selected arguments and $q$'s in naming
+children. Any proper ground subterm left in a piece, except a hole,
+still uses a binder introduced inside the piece. Replacing children
+could not remove such a use, since the children use only $\Gamma$.
+
+For row $e$, evaluate the piece with the same arguments as before,
+leaving the $p_j$ in place. Call its long output $D_{v,e}$.
+The full output $v_e$ is obtained by putting $(v_j)_e$ at each
+$p_j$, even under binders. Indeed substitution respects conversion
+and these are ground replacements. In particular a callback can
+duplicate or discard a hole. Both effects are visible in $D_{v,e}$.
+
+\block{Passing rows down.}
+Give $s$ every chosen row. Pass a row once to each child whose
+name occurs in $D_{v,e}$. Call a node active if it receives at least
+one row. Inductively, preserving each piece's output on the rows
+it receives and rebuilding its active children preserves every
+$s_e$. A child absent from all those outputs may be replaced by
+its spare. In a trimmed answer any inactive subtree must already
+be a spare. Otherwise the replacement would reduce the head count
+or win the tie on leaves. This covers an inactive root as well.
+
+\block{Counting.}
+At each active node and incoming row count the heads of $D_{v,e}$
+other than child names. Count the $q$'s. If $m_j$ counts the
+occurrences of $p_j$, this contribution is exactly
+\[
+         \hdc(v_e)-\sum_j m_j\,\hdc((v_j)_e).
+\]
+Each used child receives the row only once. Hence the total
+contribution is at most $\sum_e\hdc(s_e)\le L$. A free ground
+variable occurrence is an active leaf contributing at least one.
+
+An active node contributing zero in total returns a single child
+name on each row. If all these names choose the same child,
+replace the node by that child in $\Gamma$. This keeps its outputs,
+including when the node is used more than once. There are strictly
+fewer heads, which contradicts minimality. Thus every such node has
+at least two active children. In a nonempty finite tree the number
+of branching nodes is at most the number of leaves minus one.
+Every active leaf contributes positively, so there are at most
+$L$ positive nodes and at most $L-1$ zero nodes. An empty active
+tree contributes nothing. This proves Theorem~\ref{piececount}.
+
+\block{Why branching matters.}
+Take $s=f\,c\,d$ with distinct nonspare ground constants.
+For two tests giving $f$ the first and second projections the root
+contributes zero, but both children are needed. There are three
+nodes for two observed heads. These two tests illustrate the tree
+count alone. We do not claim sharpness of the model bound $L$.
+
+\newsection{Which pieces still need a width bound?}\label{piecewidth}
+
+Apply the construction at the body of each component, using its
+leading parameters. Unused parameters may be included in $\Gamma$.
+Let $a(t)$ count the heads with at least one argument, once per head.
+Call a piece exceptional if some incoming row gives an application
+in $D_{v,e}$. There are at most
+\[
+                 \sum_{t:i}a(t)\prod_{x:A\ \mathrm{in}\ \Phi}|F_t(A)|
+\]
+exceptional pieces in that component. Repeat the preceding count
+with $a$ in place of $\hdc$. Ground holes contribute no application.
+This estimate and the following construction do not need minimality.
+
+\block{Rebuilding the other pieces.}
+Put $h=|\Phi|$ and $c=c(\Phi\to i)$ as in Section 24, with one arrow
+per function parameter. This number is independent of the final atom.
+In each active nonexceptional piece keep the $q$'s and child names
+as constants, and abstract $\Phi$. Apply Lemma~\ref{cellrep} to this
+closed term. It gives one long representative of width at most $c$.
+On every incoming row the old output is a single ground leaf.
+The representative gives the same leaf, even for arguments open
+in the site's binder context. Indeed, apply the bit comparison to
+those arguments under the assignment lighting just the desired
+leaf, as in Section 29 (\src{Terminal}{observed}). This works for
+child names and $q$'s as well. There is no requirement that the
+individual functions called inside the piece act as projections.
+Replace any unrelated fresh names in a representative by spares.
+They occur in neither its required outputs nor the selected arguments.
+
+Keep exceptional pieces unchanged. Restore ground parameters and
+insert the rebuilt child bodies without capture. Fill inactive
+children with spares. A name copied by a representative receives
+the same rebuilt child everywhere. At each old row only the children
+in its preserved output matter. Section~\ref{pieceproof} and the row
+argument then give success. Replace components one at a time. Each
+replacement preserves every successful trial for the original
+component, including the context with the others already changed.
+
+\block{The residual bound.}
+At each subterm of an exceptional piece, count its distinct free
+functions that were introduced \emph{inside} that piece. Let $r$ be
+an upper bound before inserting the children.
+The rebuilt component has width at most $h+\max(c,r)$. Within a
+piece, plugging can add only leading parameters to a free set.
+Inside an inserted child no intervening binder is used. Thus the
+bound does not multiply with the depth of the tree. A computable
+sufficient $r$ for one solution would now give a decision by
+Theorem~\ref{live}. We lack this bound even at one atom.
+
+\block{A test of the limit.}
+In the witness $W_{n,0}$ of Section 14 for $n>0$, only $W_{n,0}$,
+$R_0$ and the spare $d$ use no variables beyond $x$. Replacing $R_0$ by
+$p$ leaves one piece giving $E_i(n,p)$ on the two original tests
+$x_i$. The part corresponding to $R_n$ still uses all $n$ variables $y_j$. For one test, $p$ occurs $2^n$ times. The three pieces contribute
+$(n+1)2^n-1$, one and one heads, respectively. Indeed the first has
+$2^n-1$ binary heads and $n$ unary heads per leaf. The next is
+$C_i$ applied to two copies of the last hole. At $n=1$ this counts
+five heads against nine in the output. The number of pieces alone
+cannot bound their internal width as the target varies.
+
+
+\newsection{How often can a path return to a given width?}\label{returns}
+
+The ground-variable part of Theorem~\ref{piececount} also gives
+a path bound. Here we count a visit to a ground body by the width
+at its root. Its proper subterms can be much wider.
+
+Let $\mathcal B$ be the finite set of subtypes of the unknown types,
+the result type and the types of constants in $T$. Write $I$ for
+its atoms. These types suffice in every trimmed answer. Indeed
+Section~\ref{prices} bounds occurrences of each applied constant by
+its occurrences in $T$. The subformula argument of
+Section~\ref{targetatoms} then applies, since a ground spare only
+fills an expected atom.
+
+For a given $k$, maximize $L$ in Section~\ref{pieces} over $i\in I$
+and lists $\Phi$ of at most $k$ function types in $\mathcal B$,
+allowing repetitions. Call the result $L_k$. Let $F$ be the full
+finite model chosen for $T$ in Section 2. For a type list $\Delta$
+write $N(\Delta)=\prod_{A\ \mathrm{in}\ \Delta}|F(A)|$.
+
+\begin{prop}\label{returnbound}
+On each syntax path of a trimmed answer component, the number of
+ground bodies of width at most $k$ is at most
+\[
+ Q(P,k)=\sum_{i\in I}\;
+       \sum_{\Delta\in\mathcal B^{\le k+L_k}}
+                |F(i)|^{N(\Delta)} .
+\]
+There is no width restriction on intervening bodies.
+\end{prop}
+\begin{proof}
+For each counted body, list its distinct free variables in order
+of first occurrence. At most $k$ are functions. There are at most
+$L_k$ free ground occurrences by Theorem~\ref{piececount} applied
+at this very body. Keep the list $\Delta$ of types of all distinct free variables, the
+result atom $i$ and the function assigning the body's denotation
+to each valuation of the list in $F$. There are at most $Q(P,k)$
+records.
+
+If one record repeats, take the lower body and rename its free
+variables to the corresponding variables on the upper list.
+Avoid capture. Replace the upper body by this term. It is long and
+well typed and agrees in $F$ under every assignment there, by the
+equality of the tables. Thus the whole substituted left term keeps
+its denotation. Separation at $T$ gives the same match. A proper
+ground descendant contains strictly fewer heads, contradicting
+minimality.
+\end{proof}
+
+The estimate controls the number of returns to any specified width
+even when the identities of the live variables change. It gives no
+upper bound on the largest width first attained between those returns.
+The argument is on paper.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -4165,11 +4415,10 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-We still need an effective bound between changes detected by
-the trials of Section~\ref{testbound}, a bound on the separating
-rows of Section~\ref{siterows}, a width bound between permitted heads
-in Section~\ref{permlimit}, or another stopping rule. The companion
-audit treats the game proof separately.
+A computable width bound within the exceptional pieces of
+Section~\ref{piecewidth} would suffice. Other possible routes are
+Sections~\ref{testbound}, \ref{siterows} and \ref{permlimit}.
+The companion audit treats the game proof separately.
 
 \begingroup
 \small

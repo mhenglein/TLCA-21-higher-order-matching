@@ -86,6 +86,9 @@
 | C052. A bounded set of permissions suffices simultaneously at every order | Lean checked on each long solution. Necessary and sufficient for the masked evaluation. A masked hit implies ordinary success | [Relation](../formal/Permissions.lean), [bound](../formal/CallSupport.lean), [equivalence](../formal/CallBound.lean), [computable support](../formal/CallTags.lean) |
 | E025. Sharpness and the limit of selection | Lean checked. A given answer can attain the bound. A restricted call can still produce a constructor via a callback | [Examples](../formal/CallChecks.lean), [interpretation](../paper/paper.pdf#page=75) |
 | A004. A sequence of typed compositions with fixed nodes terminates | Paper proof for a single unfolding run. No bound on restarts or on initial solutions | [Proof](../paper/audit.pdf#page=6), [source comparison](stirling.md#termination-of-a-single-unfolding-run) |
+| C053. Bound ground occurrences using only the starting variables in a trimmed answer | Paper proof. Spare leaves excluded. Uses function argument vectors only | [Theorem 50](../paper/paper.pdf#page=76), [tree count](../paper/paper.pdf#page=77) |
+| C054. Only pieces producing an application on some assigned row still need a width bound | Paper proof. Their number is bounded. Their internal width remains open | [Rebuilding pieces and the example](../paper/paper.pdf#page=78) |
+| C055. Bound visits to ground bodies of width at most k on a path in any trimmed answer | Paper proof. The parts in between may be wider | [Proposition 51](../paper/paper.pdf#page=79) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)
