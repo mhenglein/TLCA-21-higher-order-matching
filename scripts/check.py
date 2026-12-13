@@ -30,7 +30,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Relabel Restore Project Factor Switch Probe Parameter Universal "
            "Fixing OpenFactor LastAtom Middle ProjectExamples FactorTests "
            "Tally Numbered Saving Together Histogram HeadLabels LeafTies "
-           "StretchWidth Pruning Restricted Carried Charged Windows LocalDemand Endpoints").split()
+           "StretchWidth Pruning Restricted Carried Charged Windows LocalDemand Endpoints "
+           "Neutral Visible Unwrap ProjectionList Unseen Exposure Prefixes "
+           "ExposureExamples HiddenBodies Varying Sections Shared SharedTest SharedExamples").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

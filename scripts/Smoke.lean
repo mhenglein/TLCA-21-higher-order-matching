@@ -1,3 +1,5 @@
+import SharedExamples
+import HiddenBodies
 import Endpoints
 import LeafTies
 import FactorTests
@@ -143,3 +145,22 @@ open Matching.Recall in
 
 open Matching.Recall in
 #eval [0,1,2,3].map (fun j => (Live.width (replay j),StretchWidth.recent (some 1) (replay j)))
+
+open Matching.Exposure in
+#eval [Middle.positive,Middle.negative].map (fun p =>
+  (hidden p, eligible p, (menu Middle.target Counting.D).length, try? p 3))
+
+open Matching.Exposure in
+#eval [false,true].map (fun z =>
+  (ready (nested z), profile (nested z), (residuals (nested z)).length, solve (nested z)))
+
+open Matching.Exposure in
+#eval [0,1,2,3].map (fun n => (body (large n),
+  check (sub (push (large n) empty) Middle.positive.lhs) Middle.target))
+
+open Matching.Exposure Matching.Exposure.Varying in
+#eval [false,true].map (fun z => let p := exampleAt z
+  (hidden p, (step p).isSome, eligible p, direct z))
+
+open Matching.Exposure.Varying in
+#eval [Shared.passes g, Shared.passes Exposure.Varying.ignore]
