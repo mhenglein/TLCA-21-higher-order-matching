@@ -83,6 +83,9 @@
 | C050. Separate live functions at a ground body of a minimizing solution | Paper proof. A uniform row bound remains open | [Tests at a body](../paper/paper.pdf#page=69) |
 | E024. Any fixed initial number of call levels can miss a needed distinction | Paper proof. Width stays two | [Worked example](../paper/paper.pdf#page=70) |
 | C051. A long sequence of first failures at one target position is necessary for large width | Paper proof for minimizing solutions. Length bound unresolved | [Recurrence and negative control](../paper/paper.pdf#page=71) |
+| C052. A bounded set of permissions suffices simultaneously at every order | Lean checked on each long solution. Necessary and sufficient for the masked evaluation. A masked hit implies ordinary success | [Relation](../formal/Permissions.lean), [bound](../formal/CallSupport.lean), [equivalence](../formal/CallBound.lean), [computable support](../formal/CallTags.lean) |
+| E025. Sharpness and the limit of selection | Lean checked. A given answer can attain the bound. A restricted call can still produce a constructor via a callback | [Examples](../formal/CallChecks.lean), [interpretation](../paper/paper.pdf#page=75) |
+| A004. A sequence of typed compositions with fixed nodes terminates | Paper proof for a single unfolding run. No bound on restarts or on initial solutions | [Proof](../paper/audit.pdf#page=6), [source comparison](stirling.md#termination-of-a-single-unfolding-run) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

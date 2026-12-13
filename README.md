@@ -8,11 +8,13 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**What changed.** A [paper proof at every order](paper/paper.pdf#page=67) reduces two questions to tests that use the term once at a position in the target. Does a replacement preserve every successful test? Can any such test distinguish two cuts of the term? The proof allows repeated calls under binders. These results still need Lean verification.
+**What changed.** [Theorem 49](paper/paper.pdf#page=72) gives a bound for every long solution, at any order. A call can pass control to another function with access to rigid input symbols turned off. [Lean computes](formal/CallTags.lean) the smallest set of answer positions that must keep access. Its size is at most the number of target heads times the maximum argument depth of the long left term, counting depth zero as one. [One example](formal/CallChecks.lean) attains the bound. Another shows how a restricted call can still produce `F(F d)` through a callback.
 
-**Proof audit.** [Stirling’s numerical estimates](research/stirling.md#adding-the-tile-counts) alone leave cases of the printed bound unjustified. Both [numerical examples](paper/audit.pdf#page=2) fit it. A separate [binder example](paper/audit.pdf#page=4) defeats a literal count on original paths in the longer manuscript. Neither finding refutes decidability.
+**Proof audit.** [Stirling’s numerical estimates](research/stirling.md#adding-the-tile-counts) alone leave cases of the printed bound unjustified. A [binder example](paper/audit.pdf#page=4) defeats a literal count on original paths in the longer manuscript. [An order argument](paper/audit.pdf#page=6) proves termination of one run of typed unfolding with fixed nodes. Restarts and extraction still need verification. Neither counting issue refutes decidability.
 
 **Remaining gap.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. To stop in general we still need a computable sufficient width or another stopping rule. [Sections 70–71](paper/paper.pdf#page=70) reduce this to bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
+
+The [single-use argument](paper/paper.pdf#page=67) reduces preservation of successful trials and comparison of cuts to tests at target positions. This result and the [width estimate between permitted heads](paper/paper.pdf#page=75) are on paper. We lack a computable bound on how many functions stay live between those heads.
 
 ## More checked results
 
@@ -42,7 +44,7 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 186 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,270 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fea11a445c70417edf98664770b849f90a0c9527) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 191 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,317 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/9e28c22dd11a83d4e1f65c1ab0377b0a6e2ba6f5) use the checked revision. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources.
 

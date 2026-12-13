@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fea11a445c70417edf98664770b849f90a0c9527/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/9e28c22dd11a83d4e1f65c1ab0377b0a6e2ba6f5/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -51,10 +51,10 @@ arguments from the types of unknowns. This preserves solvability
 and gives a corresponding reduction for simple retractions.
 The entire matching input can be confined to the atoms of the
 result type and of the rigid symbols in the long target.
-We give a target-dependent width bound for a class of repeated
-calls with ground arguments. A simple retraction reduces other
-repeated calls to order three. On paper we reduce tests of cuts to
-one use at a target position. We still lack a general stopping bound.
+At every order we compute which heads of a given solution need
+permission to use rigid input syntax. Their number is bounded by
+the product of two input counts. Repeated calls can still return
+to earlier arguments. A general stopping bound remains open here.
 \end{abstract}
 
 \section{What is decided}
@@ -3916,6 +3916,215 @@ index of each pair. Yet every identification succeeds in this
 actual input. There is no first failure, and $\lambda a.d$
 has width zero. This example also drops the minimizing hypothesis.
 
+\newsection{Which calls need access to the input?}\label{callsupport}
+
+Here is a different way to count contributions at arbitrary order.
+It works directly on a given long answer. A call can pass control
+to another part of the answer even when we have denied it access
+to the rigid symbols of its input. We make this distinction precise
+in Section~\ref{permeval}.
+
+Take $v$ to be the $\beta$-normal, $\eta$-long form of the left
+term with its unknowns still free, and $T$ the corresponding
+form of the closed target. Require every component of each
+candidate to be closed and long. Give each occurrence of a variable or constant
+in a long answer component a distinct tag. A tag consists of the
+component index and a path through its binary syntax. Record a
+zero for a lambda body or the function of an application and a one
+for an argument. The parent determines what zero means.
+Lean stores the path in reverse order. All copies of a component use the original tags. A mask
+assigns each tag a bit. A one grants permission. We call the set
+of tags granted permission $M$.
+
+Let $d(v)$ count the largest number of steps into arguments on
+one path in $v$. It ignores lambdas and steps into the function
+of an application. Let $\hdc(T)$ count all occurrences of
+variables and constants, including leaves. Put
+\[
+          K=\max(1,d(v)),\qquad B=K\,\hdc(T).
+\]
+Both numbers come from the normalized input. There is no factor
+for the number of atoms.
+
+\begin{theorem}\label{supportthm}
+For each long solution $\sigma$ there is a computable set $S$
+of at most $B$ of its tags such that the masked evaluation of
+$v$ gives $T$ exactly when $S\subseteq M$. For any long candidate,
+a masked evaluation giving $T$ implies that the candidate solves
+the original equation.
+\end{theorem}
+
+In particular, turn off one tag at a time. The tests that fail
+give exactly $S$. Turning off \emph{all} the other tags together
+still succeeds. The set depends on $\sigma$. Its size counts
+syntax positions, even if a position is visited many times.
+The theorem supplies no bound on the total number of positions
+or on the number of variables bound above one of them.
+
+\block{Proof outline.}
+We adapt the simultaneous readback argument of Sections 37--39.
+There, each rigid head reserves its own price. Here a head pays
+for a list of permissions carried through the left term. The
+masked evaluation is an auxiliary calculation. Nothing changes
+in the typing or equality of the matching problem.
+
+\newsection{The two versions of an argument}\label{permeval}
+
+Choose a marker serial $j$ greater than all constant serials
+in $T$, or zero if $T$ has none. At each type $A$ write
+$\bot_A$ for the function ignoring its inputs and returning the
+marker at the result atom. At an atom it is that marker itself.
+Use the readback semantics of Section 2 with one change. Now
+a function receives an argument with two versions, indexed
+by $0,1$. Atoms still give codes at each readback depth.
+Writing $V_A$ for the new values gives
+\[
+   V_i=\N\to\mathrm{Code},\qquad
+   V_{A\to D}=(\{0,1\}\to V_A)\to V_D .
+\]
+To read back a function, supply a fresh reflected variable at
+one and the blank at zero, then put a lambda around the result.
+When applying a reflected neutral, append the quoted argument
+at one. This also describes the action of a rigid constant.
+
+\block{In a component.}
+At a variable occurrence, take the version selected by its
+tag. A constant occurrence gives the reflected constant if
+permitted and the blank otherwise. At an application pass
+the same argument value in both versions. The argument's
+own calls still consult their tags. At a lambda bind the
+incoming pair of values.
+
+\block{In the left term.}
+Start with a bit $r=1$. An unknown gives its component in both
+versions. A variable takes version $r$ of its binding. A constant
+uses $r$ to choose between reflection and the blank. At a lambda
+bind the incoming pair, keeping $r$. In an application evaluate
+the function with $r$ and supply the argument with versions
+\[
+              b\longmapsto
+                 \text{value of the argument at }r\land b.
+\]
+Thus restricting a call also restricts the input syntax passed on
+through its arguments. A call back to a component can still use
+the component's own permissions, including those at older
+captured variables. See \src{CallSupport}{answer},
+\src{CallSupport}{input} and \src{Permissions}{view}.
+
+For example, if the input gives $\lambda k.k\,d$, a restricted
+call can still invoke the supplied $k$. Asking for the argument
+$d$ now gives a blank even if $k$ asks for its permitted version.
+If $k$ ignores the argument and uses a constant of its own,
+that constant has its own tag.
+
+\newsection{The simultaneous bound}\label{permbound}
+
+A gate is the conjunction of a list of permissions. Its cost is
+at most $q$ if it has such a list of length at most $q$.
+Write $R_p(A)$ for a relation between an ordinary value and a
+family of new values indexed by masks. The side $p$ is either
+answer or input. Fix $K$ and $j$ as above.
+
+At an atom and each readback depth take the ordinary code $c$.
+Require a list of at most $K\,\hdc(c)$ tags, independent of
+the mask at that depth. For every mask the new code must be
+a pruning of $c$. Keeping the listed tags must give $c$.
+Conversely, if every serial in the new code is less than $j$,
+all listed tags must have been kept.
+At an arrow, test on any ordinary argument and family of paired
+arguments. Require the two results to be related on the same
+side whenever selecting the argument version by \emph{any}
+gate costing at most $q_p$ gives related arguments on the
+opposite side. Here $q_{\rm answer}=1$ and $q_{\rm input}=K$.
+
+\block{Readback.}
+Related values quote to codes satisfying the atomic condition.
+A reflected neutral satisfies the relation on either side if
+the supporting list for its code has length at most
+$K\,\hdc(c)-K$ and the whole reflection is guarded by a gate
+of cost at most $K$.
+Prove both by induction on type. Quote a function with the fresh
+variable of Section~\ref{permeval}. It qualifies by reflection.
+Apply a neutral by quoting its argument at one, a gate of cost zero.
+Concatenate lists and keep the reserve, since head counts add.
+At saturation append the guarding list. A failed gate leaves
+the marker. Otherwise the claim follows from the unguarded code.
+An initial variable or constant has one head and an empty list,
+so can reserve all $K$ units (\src{Permissions}{read_up}).
+
+\block{Evaluation.}
+Induct on long forms and neutral prefixes. A long form uses its
+own side and a prefix the opposite side. They agree at an atom.
+For a lambda, the argument hypothesis is exactly the condition
+on the new binding. An answer variable uses one tag and an
+answer argument ignores the incoming gate. On the input side
+maintain a gate of cost at most $a$ with $a+d(t)\le K$ at syntax
+$t$. A step into an argument adds at most one to $a$. A function
+prefix costs nothing extra. Constants use reflection.
+At the root take $a=0$ and quote (\src{CallSupport}{controlled}).
+
+\newsection{What the bound buys and what it misses}\label{permlimit}
+
+A masked result equal to $T$ has all serials below $j$. Thus
+the list is covered, so the ordinary result equals $T$ too.
+On a solution, keeping the list suffices. A tag outside the
+syntax cannot affect evaluation. Filter the actual syntax tags
+by failure on single removals. Paths through distinct argument
+and function branches are disjoint, as are the components.
+The filtered list has no duplicates and is contained in the
+readback list with the same membership. This proves
+Theorem~\ref{supportthm} (\src{CallBound}{support},
+\src{CallBound}{sound}, \src{CallTags}{compute}).
+
+\block{A single target head.}
+Let $A_0=o$, $A_{n+1}=(A_n\to o)\to o$ and $U:A_n\to o$.
+Set $e_0(d)=d$, $e_{n+1}(d)=\lambda k.k\,e_n(d)$,
+$b_0=\lambda x.x$ and $b_{n+1}=\lambda x.x\,b_n$.
+For $\lambda d.U\,e_n(d)\eqb\lambda d.d$ take $U=b_n$.
+Each step passes the conjunction so far into the next argument.
+Reading $d$ needs all $n+1$ distinct tags. This attains $B=n+1$
+for the given answer (\src{CallChecks}{attained}). No minimum
+over other answers is asserted.
+
+\block{A callback.}
+Take $D=o\to o$, $H=(D\to o)\to o$, $U:H\to o$,
+$F:D$ and $d:o$. Use
+\[
+ h=\lambda k.k\,(\lambda a.k\,(\lambda b.a)),\qquad
+ U=\lambda x.x\,(\lambda y.F\,(y\,d)).
+\]
+Then $U\,h\eqb F(F\,d)$ with just the tags of $F,d$ enabled.
+Indeed $k=\lambda y.F\,(y\,d)$ is an answer argument. The
+first value of $y$ sends $a$ to $k\,(\lambda b.a)=F\,a$
+even with the input permission off. The restricted function is
+neither constant nor the identity (\src{CallChecks}{copied},
+\src{CallChecks}{entry}, \src{CallChecks}{emits}, \src{CallChecks}{neither}).
+
+The same input $h$ admits a stronger example on paper.
+Let $C[z]$ be any ground tree of first-order constructors with
+one ground variable $z$, possibly repeated. Use the callback
+$k=\lambda y.C[y\,d]$ and answer $\lambda x.x\,k$.
+Deny access at $x$ and every $y$ and permit the constants.
+On an argument $a$ supplied by the answer, the restricted
+function $\lambda a.k\,(\lambda b.a)$ still returns $C[a]$.
+Indeed the inner $y$ now returns $a$ and the two versions
+of that ground argument coincide. The whole result is
+$C[C[d]]$. Thus even a fixed input can return an arbitrary
+such operation through a restricted variable as the answer
+and target vary. The constants in the callback still cost
+permissions.
+
+\block{Remaining compression.}
+Enable exactly $S$. On a syntax path restart the count of recent free functions
+just before entering an argument of a permitted head. Count the
+leading binders at the root too. A bound $r$ throughout each
+interval gives width at most $(B+1)r$ on paper. Indeed the
+intervals partition the binders on a path. Any earlier variable
+still free was already free when its interval ended.
+A computable sufficient $r$ is missing. The callback blocks a
+direct use of the selection argument of Section 26. The verified
+implication \src{CallBound}{decision} still requires compression.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -3947,7 +4156,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1270 across 186 modules), runs examples and invokes
+theorems individually (1317 across 191 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -3958,7 +4167,8 @@ the mathematics and the code. There has been no external peer review.
 \block{Remaining step.}
 We still need an effective bound between changes detected by
 the trials of Section~\ref{testbound}, a bound on the separating
-rows of Section~\ref{siterows}, or another stopping rule. The companion
+rows of Section~\ref{siterows}, a width bound between permitted heads
+in Section~\ref{permlimit}, or another stopping rule. The companion
 audit treats the game proof separately.
 
 \begingroup

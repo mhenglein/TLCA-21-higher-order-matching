@@ -186,7 +186,12 @@
     "DelayedZero",
     "RepeatedFeed",
     "FeedCheck",
-    "FeedCases"
+    "FeedCases",
+    "Permissions",
+    "CallSupport",
+    "CallBound",
+    "CallTags",
+    "CallChecks"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -203,6 +208,10 @@
     "BoundTarget.lean": "14f53a21360fa1a2e444d289a940e518a096ddb4675bac211f12ed4879e664c3",
     "Boundary.lean": "a8206ec69e919b109e7d146af258a8da9d5c65bb9682e2a2f4af3b78e2d40752",
     "Branches.lean": "7297b4d5fea4a83b7c25e7262d62f3bfd19a0a5c8a71d622b2b0d9ab866475ee",
+    "CallBound.lean": "fc54f247b88c85a042d15a83c8cc66057664d782fab46e7240f5ece0500d6684",
+    "CallChecks.lean": "ac3bdd1003495428fd1625c5886f90413d5e2a790b55935fe58d7e4d01456b3a",
+    "CallSupport.lean": "f4aadd831d9c1b56e9b3de52d5cfee27eaee4fb373d7659ce9662500be5fcce8",
+    "CallTags.lean": "89af46a0bbc911468464330e8298dd8b97bb8bd44aed8f836fbda21efefe1710",
     "Carried.lean": "bb94c70baac65f4796de01cd1e793a6a09b55e8afc69f193a9fb1c43f3038609",
     "CellDecision.lean": "b3c5435081554eb7f41edb3744e98563febefaaf2b8aa8e107088db4192856ab",
     "CellExamples.lean": "1df1039fe88f83496dc10a111fc944fbf70487d24415bd84bdd89c300a642eb5",
@@ -292,6 +301,7 @@
     "PathLimits.lean": "3c97cf56124910b959b44633689739d9d44bd87d1820fd9b72dff4973afb1854",
     "PathRelation.lean": "32877deabc89ef658a0d576a592378ef3d6c9eeb5ad99b649531dfa8f023fa91",
     "PathWords.lean": "e071d6a4e4aadb4c41c060052b9117a9e6d12af0885eadd37b7a233e5176c432",
+    "Permissions.lean": "9b69e19dba3e6654d17ab07a03114c901befcfc5175b1425e0509c8d037dba3d",
     "Plans.lean": "27e9f498d0b663b74c831f82b4c1ff6801a4462710c161c2ccb71aaa7effc8e5",
     "Plateau.lean": "1c2d52c867d0dcd188f5a4b5b5182434d018f24c533db417edcec7cf4f5ebc7e",
     "Positions.lean": "faf4a37366c3c9cb656684c301aa55c795336618f0a9a9763c26a7c1a80f5669",
@@ -376,7 +386,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1270,
+  "exact_theorem_checks": 1317,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",
@@ -449,7 +459,9 @@
     "[(16, false, false, true), (100, true, true, true), (576, true, true, true)]",
     "[(0, 1), (0, 4), (0, 9), (0, 16)]",
     "[(3, true, true, true), (5, true, true, true), (7, true, true, true)]",
-    "[true, false]"
+    "[true, false]",
+    "[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]",
+    "(true, true, false)"
   ],
   "checks": "PASS",
   "scope": "Only the declarations in the listed modules"

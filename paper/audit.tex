@@ -7,7 +7,7 @@
 pdftitle={An audit of Stirling's higher-order matching arguments},
 pdfauthor={TLCA 21 research project},
 pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fea11a445c70417edf98664770b849f90a0c9527/formal/#1.lean}{\texttt{\detokenize{#2}}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/9e28c22dd11a83d4e1f65c1ab0377b0a6e2ba6f5/formal/#1.lean}{\texttt{\detokenize{#2}}}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -37,8 +37,9 @@ numerical estimates alone do not imply the printed size bound in
 all parameter ranges. In a longer manuscript a literal count of
 nodes by level on an original path fails even for a unique
 canonical answer. We give an alternative count conditional on
-a bound for the preceding level. We also separate two ways
-to extract a term from finite records. These checks leave the
+a bound for the preceding level. A sum of type orders gives
+termination of each fixed-node unfolding run. We separate two
+ways to extract a term from finite records. These checks leave the
 general decidability claim unresolved by this audit.
 \end{abstract}
 
@@ -64,8 +65,9 @@ reductions. Section 2 below tests positive instances.
 The longer manuscript~\cite{long} has different definitions and
 a different proof. Its Theorem 37 addresses a bound on depth.
 We check its original-path count separately from the LMCS estimate.
-Sections 4--5 discuss restrictions and repairs. Sections 6--7 state
-what would suffice for two kinds of extraction. Our
+Sections 4--5 discuss restrictions and repairs. Section 6 proves
+termination of a single unfolding run. Sections 7--8 examine
+restarts and two ways to extract a term. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -280,51 +282,101 @@ the change count in \src{Boundary}{leaf_exact}. The location of
 the edge follows from canonical syntax. See \src{Tight}{tight_minima}
 for a family sharp for every least answer.
 
-\newsection{Unfolding and the cost of exclusions}
+\newsection{Why one unfolding run terminates}\label{onetrace}
 
-We now use only the LMCS definitions~\cite[pp.~43--50]{lmcs}.
-A tile represents a head together with argument positions.
-An edge records a continuation at a specified atomic leaf of
-a tile. An interval of play is right invariant when the right
-term stays fixed. Definition 9.1 counts a tile as $x$-special
-if an interval changes the right term or reaches a final state.
-A further special tile can separate plays. The counts in
-Section 2 use Fact 9.2 and the subsequent argument in Theorem 9.11.
+Use the finite tree on pp.~43--46 of~\cite{lmcs}. A slot is
+a current node $\tau_m^{\Pi'}$ in that tree. Several plays
+can share it. Each slot contains a \emph{basic tile}, a region
+with exactly one free variable occurrence or constant, at its
+root. A slot can contain many simple tiles. These internal
+pieces are not extra slots.
 
-Definition 9.4 constrains the edges, the visited families and the
-possible returns along a play. Definition 9.5 requires a top or
-embedded tile, its first dependent, and the exclusion of
-$x$-special contributions in the specified part of its family.
-Definition 9.6 composes tiles and changes the continuations.
-Proposition 9.7 states preservation of associated plays by
-companions. We have not verified all the correspondence cases
-or the passage to an extracted term.
+\block{Order of a dependent head.}
+Let $o(s)$ be the simple type order of the root head of the
+basic tile in slot $s$. By Definitions 6.1--6.4, if $t$ depends
+on $s$ then
+\[
+                        o(t)+2\le o(s).
+\]
+Indeed, consider an argument of type $A$ of a head of type $H$.
+A variable of type $C$ bound by the argument's initial lambda
+block satisfies
+$\mathrm{ord}(H)\ge 1+\mathrm{ord}(A)\ge 2+\mathrm{ord}(C)$.
+An empty block binds nothing. In a composite basic tile,
+every head strictly inside the tile must be bound by an earlier
+block on its path. Otherwise it would give a second free
+occurrence or constant. Induction down the tile therefore gives
+the same order drop from the root for all variables bound inside
+it. Apply this to the head of an immediate dependent, then iterate
+for a chain of dependencies. This proof also works for distinct
+result atoms.
 
-\block{Three different tasks.}
-First, show termination of one sequence of permitted compositions.
-The proof of Theorem 9.11 invokes decreasing level. A verification
-would need to specify the measure across all changed tiles and
-edges. A sufficient test is a fixed finite vector of counts by
-level in decreasing priority. If each step decreases its first
-changed entry, lexicographic order on that fixed product of
-natural numbers terminates the sequence. This condition has
-not been established for Definition 9.6 here.
+\block{An explicit decreasing integer.}
+Take $M$ at least every initial root order. Count
+\[
+          \Phi=\sum_{\text{slots }s}
+                      \left\lfloor\frac{M-o(s)}{2}\right\rfloor .
+\]
+In Definition 9.6, $\tau_k$ is unfolded at its dependent
+$\tau_m$. The new tile in slot $m$ has the root of $\tau_k$.
+The set of slots is unchanged and all other root orders stay
+fixed. Thus $M$ remains an upper bound and $\Phi$ decreases by
+at least one. Redirecting edges cannot change this calculation.
+There are at most $\Phi_0$ such steps in a run, with any choice
+of eligible pair. If the orders are $5,3,1$ and the second head
+is replaced by a copy of the first, the sum drops from three to two.
 
-Second, justify restarting after a failure of the subterm property.
-Suppose there is a fixed set of at most $A$ original candidates.
-If every failure supplies a new candidate from this set to exclude,
-exclusions persist and a run with no candidate left must succeed,
-at most $A+1$ runs are needed. This follows by counting remaining
-candidates. To apply it one needs a map from each conflict after
-copying to a still eligible original candidate, and a reason why
-a failure always supplies one. A bound on the number of original
-candidates alone would not give this implication.
+The argument uses the fixed nodes and typed basic compositions
+of Definitions 9.5--9.6. It does not cover a variant that splits
+a node into several slots. The initial sum depends on a tree from
+an existing solution. It supplies no search bound on the size
+of a smallest solution.
 
-Third, bound the size of the last run's extracted term after
-deletion. This requires counting separators introduced during
-composition as well as the special tiles of the initial tree.
-Section 2 takes the stated allowances as hypotheses. None of
-these conditional arguments disproves Proposition 9.7.
+\newsection{Companions and exclusions}\label{exclude}
+
+An edge records a continuation at an atomic leaf of a tile.
+An interval is right invariant if the right term stays fixed.
+Definition 9.1 counts a tile as $x$-special if an interval changes
+the right term or reaches a final state. A further special tile
+can separate plays. Section 2 uses Fact 9.2 and the allowances
+in Theorem 9.11.
+
+\block{Preserving play.}
+Definition 9.5 requires a top or embedded tile, a first dependent
+and restrictions on $x$-special contributions in the family.
+Definition 9.6 changes the continuations. In particular, a jump
+back to the old tile can become a jump to the copy inside the
+new tile. The matching of plays in Proposition 9.7 allows a
+single position to correspond to an entire right-invariant
+interval. Comparing the numbers of positions would lose this
+case.
+
+A verification has to follow the look-up entry used at such a
+jump. The copied binder must lead to the intended continuation
+with its saved environment. This includes later visits to the
+composite. One must also account for every play that shares the
+replaced slot, and justify that the companion plays exhaust the
+new choices. The order calculation in Section~\ref{onetrace}
+needs none of these facts. We have not verified all the
+correspondence cases.
+
+\block{Restarting after a conflict.}
+Assume there is a fixed set of at most $A$ original candidates.
+Suppose every failed extraction supplies a still eligible candidate
+to exclude, exclusions persist and a run with no candidate left
+must succeed. Then at most $A+1$ runs are needed. This follows
+by counting remaining candidates. Applying the estimate in
+Theorem 9.11 requires tracing a conflict after copying back to
+a new candidate in the stated set. A bound on the number of
+original candidates alone would not give this implication.
+
+\block{Size after deletion.}
+Finally one needs to bound the last extracted term after applying
+the deletion rule T2. This requires counting separators introduced
+during composition as well as special tiles of the initial tree.
+Section 2 takes the stated allowances as hypotheses. Neither
+termination of one run nor a bound on restarts supplies the
+separator estimate.
 
 \newsection{Which records determine a finite term?}
 
@@ -371,7 +423,13 @@ equivalence with equality of depth. The two conditions still
 hold, so the least equivalence relates only equal depths. Its
 class graph is acyclic. With consistent binder transport and
 compatible labels one can then build terms in decreasing depth.
-Establishing either construction for the game remains open here.
+
+For edges between consecutive stages, the stage number itself
+works when each slot has a fixed stage. This applies if every
+tile is top or constant and the edges are exactly the single
+continuations per play and stage from Definition 9.4(3). Even
+then the rank does not imply agreement of the labels. General
+unfolding can redirect edges to earlier stages.
 
 \newsection{Evidence and scope}
 
@@ -382,9 +440,10 @@ a sharper count in some cases or a larger numerical bound.
 Section 3 checks the extra freshness restriction when opening a
 goal. The example in Section 4 defeats a literal inference about
 all nodes of a given level on an original path. Section 5 gives
-a corrected implication with an explicit binder count. Sections
-6--7 report conditional constructions and remaining obligations.
-They make no claim of an actual failing play.
+a corrected implication with an explicit binder count. Section 6
+bounds the steps of a fixed-node unfolding run. Sections 7--8
+state what remains for play, restarts and extraction. We have
+no example of an actual failing play.
 
 \block{What Lean checks.}
 The links below point to the checked Lean revision. They establish
@@ -419,7 +478,7 @@ been no external peer review.
 Submitted in 2007.
 \bibitem{lmcs} C. Stirling.
 \href{https://lmcs.episciences.org/757/pdf}{Decidability of higher-order matching}.
-LMCS 5(3:2), 2009. Definitions 2.3, 3.6--3.8, 7.9 and 9.1--9.9,
+LMCS 5(3:2), 2009. Definitions 2.3, 3.6--3.8, 6.1--6.4, 7.9 and 9.1--9.9,
 Fact 9.10 and Theorem 9.11.
 \bibitem{long} C. Stirling.
 \href{https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab\&repid=rep1\&type=pdf\#page=53}{An introduction to decidability of higher-order matching}.
