@@ -1,6 +1,6 @@
 # Research records
 
-[Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-13.md)
+[Primary PDF](../paper/paper.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-13.md)
 
 | Record | Status | Evidence |
 | --- | --- | --- |
@@ -17,5 +17,12 @@
 | E002. Function dependence need not have bounded support | Lean checked for independent assignments | [Lower bound](../formal/Obstruction.lean) |
 | E003. Distinct binders at level three | Lean checked for canonical solutions on an original unary path | [Unique solution](../formal/Counting.lean), [path and scope](stirling.md#counting-variable-occurrences-on-a-path) |
 | Q001. Effective bound on nested function binders without type conditions | Unresolved in this verification | [Exact implication](../formal/Expense.lean) |
+| C009. Count costly descents per ordinary binder | Lean checked under a supplied bound | [Path weights](../formal/PathCost.lean), [decision](../formal/Reuse.lean) |
+| C010. Exact decision at a given width at any order | Lean checked | [Width proof](width.md), [compact contexts](../formal/Compact.lean), [decision](../formal/Whole.lean) |
+| C011. Bound changes of result atom in one simultaneous solution | Lean checked at all orders | [Relation](../formal/AtomPath.lean), [cuts](../formal/SortCut.lean) |
+| C012. Decision when ordinary arguments of order at least three change atom | Lean checked | [Type test](../formal/Mixed.lean), [proof guide](atoms.md), [inclusion and strictness](../formal/Cycle.lean) |
+| E004. Fixed types allow arbitrarily many charged descents while width stays two | Lean checked on the family of length at least two | [Exact count](../formal/Sharp.lean), [width separation](../formal/Two.lean) |
+| E005. A solvable fifth-order input can fail the type test | Lean checked | [Same-atom limit](../formal/Cycle.lean) |
+| Q002. Effective sufficient width without type conditions | Unresolved in this verification | [Conditional theorem](../formal/Whole.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

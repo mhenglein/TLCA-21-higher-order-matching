@@ -1,4 +1,6 @@
-# A verified finite search with a condition on binders
+# Guide to the Lean proofs
+
+The [working paper](../paper/paper.pdf) is the main account. These notes trace the intermediate decisions in the code, including the earlier rank and fixed-menu results.
 
 ## A two-atom example
 
@@ -86,6 +88,12 @@ The [rigid layer argument](rigid.md) now bounds the contribution of all constant
 
 A [finite support argument](fourth.md) reduces the remaining obligation to the lambda height counting only binders of arrow type. This gives a decision for all single-equation inputs with unknowns of order at most four. It subsumes the order-three case.
 
+### 9. Decide width and count changes of atom
+
+[Section 10 of the paper](../paper/paper.pdf#page=10) uses a weaker requirement than bounding all nested function binders. A [width limit](width.md) bounds only the function variables free in each individual subterm. Unlike the transformation of step 8, the depth reduction here preserves the supplied width limit. [Live.exact_width](../formal/Whole.lean) is therefore an exact decision with the limit as input.
+
+The [atom-change proof](atoms.md) obtains an unconditional bound on changes of result atom. When the [type test](../formal/Mixed.lean) succeeds, each ordinary descent that introduces a function binder changes atom. The per-binder bound of [Reuse.lean](../formal/Reuse.lean) then gives a limit for step 8. [Cycle.lean](../formal/Cycle.lean) proves this covers every input accepted by the previous function rank and a further case at order five.
+
 ### The remaining implication
 
-With o a single atom, an available head of type (o → o) → o would require 1 + r(o) ≤ r(o). This can arise inside a fourth-order witness. Even the solvable `loopProblem` fails the step 7 test. Step 8 covers this example, but the fifth-order `fifthProblem` instead fails the new test. For the concrete route in step 6 the missing theorem is a computable function b on the input with `Solvable P → HasHeight P (b P)`. It only needs **one** simultaneous solution within the limit. The more general step 4 permits any effectively selected list M containing a whole solution. A bound on all well-typed candidates is unnecessary and generally impossible. The step 8 condition `Solvable P → Ground.Affordable P (b P)` is weaker still. Neither finite completeness nor the existence of an unspecified finite solution supplies such an algorithm.
+With o a single atom, an available head of type (o → o) → o would require 1 + r(o) ≤ r(o). This can arise inside a fourth-order witness. Even the solvable `loopProblem` fails the step 7 test. Step 8 covers this example, but the fifth-order `fifthProblem` fails both the function rank and the atom test. For the concrete route in step 6 the missing theorem is a computable function b on the input with `Solvable P → HasHeight P (b P)`. It only needs **one** simultaneous solution within the limit. The more general step 4 permits any effectively selected list M containing a whole solution. A bound on all well-typed candidates is unnecessary and generally impossible. The step 8 condition `Solvable P → Ground.Affordable P (b P)` is weaker still. It suffices even to cover the [width](../formal/Whole.lean) in step 9. Neither finite completeness nor the existence of an unspecified finite solution supplies such an algorithm.

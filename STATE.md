@@ -1,33 +1,31 @@
-# State on 13 December 2026
+# Research status on 13 December 2026
 
-The [first GitHub checkpoint](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e1af8fb8daf21417a08f66f96da215bd6f3a34ec) covers order three. This version covers order four. Work on the unrestricted theorem continues.
+[Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
-## Publication task
+## Established
 
-For this and every later paper update, keep editable LaTeX and its matching compiled PDF on the public default branch. Include all local build inputs, a reproducible build command and direct README links. Before calling a publication complete, build from clean sources, inspect the PDF and verify the files, links and commit on GitHub. Keep the research status and attribution in sync. Only this project's own material belongs in the repository.
+The current [checked revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/07f0ec01923ee844d6e62ec78448392207233092) covers all unknowns through order four and a [larger class](research/atoms.md). The test is executable and accepts some order-five types with cycles between atoms. A failed type test says nothing about solvability. The [unrestricted search](formal/Search.lean) is a positive semidecision.
 
-The [working paper](paper/paper.pdf) and [editable source](paper/paper.tex) cover the established bounds, two checks on the interpretation of Stirling's proofs and the remaining steps. The underlying all-order research goal remains active.
+The [width test](formal/Whole.lean) at any order decides whether a closed long solution has at most n free variables of function type at each subterm. A [family](research/width.md) has exact width two for lengths at least two. The minimum number of charged descents for one binder grows with length. The [atom bound](formal/SortCut.lean) applies to simultaneous solutions regardless of order. It controls only changes of result atom.
 
-## Established in this checkout
+The [verification record](results/verification.json) covers 53 modules, 389 named theorem checks, the executable examples and a fresh kernel replay. The compiler revision and the digest of each module appear there. The [inventory](formal/axioms.json) gives the exact axiom set for each theorem. The [review](reviews/2026-12-13.md) is internal.
 
-* [Input and equality conventions](research/problem.md). Positive simply typed matching, rigid atoms indexed by natural numbers, unlimited typed rigid constants, a closed target and capture-free simultaneous substitution. A pure closed, finite-signature solver would be a different contract.
-* [Lean checks](results/verification.json). A clean run checked 39 Lean modules and the exact axioms of 287 named theorems, ran the executable examples and passed the bundled kernel's fresh replay. See [verification script](scripts/check.py). Source digests identify the checked tree.
-* [Proof](research/proof.md). Conversion, unrestricted positive semidecision, a target-specific finite model, and termination with soundness and completeness for a fixed set of typing judgements. `height_iff` decides existence of a long solution over the restricted alphabet with a specified lambda height, without bounding application chains in the specification. `solveRanked_iff` discharges coverage if the input types satisfy the atom inequalities. `solveLow_iff` handles unknowns of order at most 3 and input constants of order at most 2.
-* [Rigid layer proof](research/rigid.md). `solveFlexible_iff` assumes a supplied rank function satisfying inequalities only for the unknowns. `solveThird_iff` handles unknowns up to order 3 with arbitrary constants. `still_outside` rules out simply applying that theorem to every fourth-order input.
-* [Ground-variable proof](research/fourth.md). `solveFourth_iff` handles all unknowns up to order 4 with arbitrary constants. `solveFunctions_iff` works at arbitrary order under a supplied rank condition which counts only function binders.
-* [Positive tests](research/observations.md). A bounded number of successful tests controls replacement of an individual solution component. A single cut suffices for all of them. Full independent dependence on function variables can still grow without bound.
-* [Counting test](research/stirling.md#counting-variable-occurrences-on-a-path). The canonical solution of a family of interpolation problems is unique. Its level-three occurrences can all have distinct binders.
-* `Interpolation.canonical_iff` proves the canonical packing step. `retract_iff` proves the simple retraction equation in the formal parameter convention. [Stirling audit](research/stirling.md) distinguishes the versions, the external probe restriction, simple and polymorphic retractions, and #17.
-* [Review](reviews/2026-12-13.md). Independent internal review of the mathematics and Lean, with further review needed after any change to the main result. No external review.
+## Open in this verification
 
-## Missing theorem
+Find an effective function `b : Problem → Nat` and prove
 
-Produce an **effective** b : Problem → Nat and a proof of `∀ P, Solvable P → Ground.Affordable P (b P)`, or give another complete decision algorithm. The current `Ground.expense_decision` is an implication. It suffices to count only lambdas binding arrow types. A proof using an abstract bound, classical solvability test, or noncomputable witness selection cannot supply the executable decision requested. The unrestricted statement has not been formally verified here.
+```lean
+∀ P, Solvable P → Live.ExistsWidth P (b P)
+```
 
-The all-order risk is repeated use of variables that can introduce new binders of the same result type. [Fourth.lean](formal/Fourth.lean) exhibits a solvable fifth-order input which fails the current rank criterion. The semantic false positive in [Stress.lean](formal/Stress.lean) also rules out deciding solely by all function assignments in the target model.
+Then [Live.width_decision](formal/Whole.lean) gives the unrestricted terminating Boolean test. A bound on nested function binders would also suffice, as would a suitable bound for the [finite positive test lists](research/observations.md). Classical choice of a witness or a noncomputable test for solvability cannot provide an executable bound.
 
-## Next work
+1. **Same-atom paths.** Analyse long paths retaining one result atom. Distinguish function variables still free at the next subterm from the full list of surrounding binders. The [counting family](research/stirling.md#counting-variable-occurrences-on-a-path) and [independent function assignments](formal/Obstruction.lean) rule out two simple counts.
+2. **Audit of the game proof.** Check deletion, copying and consistent extraction with shared occurrences. The semantic proof of a change bound applies before unfolding. No numerical estimate from an unverified extraction is an axiom of this project.
+3. **Review.** Keep the negative controls. Recheck the source digests and seek fresh mathematical and Lean review when changing the main theorem.
 
-1. Test a corrected path count using the number of actual introducing occurrences at the preceding level. Distinguish repeated binders from distinct binders with a common ancestor. Bound the contribution of ordinary heads that introduce function binders. They can pass their argument to the result and leave no printed head. The rigid-layer proof cannot charge for this step. Check candidate deletion rules against assignments that both forward and inspect their arguments.
-2. Formalize the symmetric game of Stirling's longer manuscript. For the unrestricted route, target only the bound on nesting of the lambda blocks needed by one canonical solution. Check that copying preserves types, binders and canonical shape, and that the extraction remains consistent when plays share subterms. Follow §6.5 for changes of atom and probes. Do not import the numerical bound as an axiom.
-3. Keep the failed shortcuts as regression tests. Recheck all source digests and seek a second mathematical and Lean review after deriving coverage.
+## Publication and repository checks
+
+The [first checkpoint](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e1af8fb8daf21417a08f66f96da215bd6f3a34ec) covered order three. The [first public paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7298aaaeac220fd0ca5d6838aab8e31adec72b1f) covered order four. This revision adds §§9–12. The branch review found only `main` on GitHub and no open issues or pull requests. No branch or discussion required removal. The reference notes contain proof details, source comparisons and negative controls. There is one manuscript and one compiled PDF.
+
+For this and every later paper update, keep editable LaTeX and its matching compiled PDF on public `main`. Keep the stable paths `paper/paper.tex` and `paper/paper.pdf`, all local build inputs, a reproducible build command and direct README links. Build from clean sources, inspect the PDF and verify the files, links and commit on GitHub. Keep scope, prior credit, review records and outstanding work current. Only this project's own material belongs in the repository.

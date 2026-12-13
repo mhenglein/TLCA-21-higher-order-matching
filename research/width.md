@@ -1,0 +1,47 @@
+# How many function variables does one subterm use?
+
+[Paper, §§9–10](../paper/paper.pdf#page=9) · [Claim register](INDEX.md)
+
+At any order and for any natural number n, [Live.exact_width](../formal/Whole.lean) gives a terminating sound and complete test for this question.
+
+> Does a closed long solution exist in which every subterm of every component has at most n distinct free variables of arrow type?
+
+We use the [usual project signature](problem.md), including arbitrary typed constants. Width counts a variable only once, even if it is used several times. A variable bound outside a subterm and used inside it is free in that subterm. Width ignores variables of ground type. It includes the function and argument subterms of every application, even a partial application.
+
+The bound is a separate input to this decision. Producing a sufficient n for every solvable problem remains the central task here.
+
+## An example that separates the bounds
+
+Take the [counting example](stirling.md#counting-variable-occurrences-on-a-path). In the original matching equation the unknown has order five. The forced long answer is
+
+    Uₙ = λx. Tₙ
+    T₀ = d
+    Tᵢ₊₁ = x (λy. y Tᵢ).
+
+Each occurrence introduces a fresh y. Expense is n + 1 because x and all n variables y have arrow type. The subterm y Tᵢ uses at most two free function variables, namely its own y and x. Older y variables are absent. At n ≥ 2 both occur at the first such subterm. Hence **two is necessary and sufficient** for every n ≥ 2, however long the chain. [Two.lean](../formal/Two.lean) proves that the two decisions differ and [Sharp.lean](../formal/Sharp.lean) proves the rank test fails at every n.
+
+## Proof of the width decision
+
+1. **Limit the constants.** If a long solution uses a constant outside the input, the [alphabet argument](proof.md) replaces each full application of that head by a ground spare of the appropriate type. This removes free references without adding any. The replacement preserves the equation and width condition. [Whole.lean](../formal/Whole.lean) checks the transformation, including the case in which a partial application disappears along with its arguments. We can therefore search the reduced alphabet.
+2. **Count rows.** Use the target model, subtype palette and numerical bounds W and N(P,n) from [the fourth-order proof](fourth.md). Record root contexts of length at most W, with all types from the palette. Each row also records the result type, syntactic class and full semantic function. Now a row is seen at stage j only if a realizing term of depth at most j passes the width test throughout. Internal contexts can be longer than W. At some j ≤ N(P,n) the next stage adds no row.
+3. **Preserve the free set.** Induct on original subterms to find depth-j representatives of the same class that agree on related environments. Require width at most n everywhere and require the set of free arrow variables of the representative to be a subset of that of the original subterm. After application take unions of free sets. Under a lambda remove the new variable. Thus a rebuilt parent still has width at most n, although its depth may be j + 1. The free set condition matters. Two replacements each using n variables could otherwise use disjoint sets and fail the check at their parent.
+4. **Restrict the rebuilt term to the variables it uses.** Keep every ground variable and exactly the function variables occurring free at the root. Reconstruct the rebuilt term in that context. It embeds back by an injective renaming. Under an abstraction extend the embedding by the identity on the newest binder. Taking the inverse preserves the number of distinct free function variables throughout. The compacted term is still of depth at most j + 1. [Live](../formal/Live.lean), [Moves](../formal/Moves.lean) and [Trim](../formal/Trim.lean) check the level arithmetic, including dropping a binder at a lambda.
+5. **Reduce the ground context and apply stability.** The previous step leaves at most n function variables. The [ground support theorem](fourth.md) now gives a root context of length at most W. Substituting variables or ground spares preserves depth and cannot increase any width. This term has a row at stage j + 1. Pick a stage-j realization of that row. It passes the width test by definition of this version of a row. The two full functions agree in this context. Self-relatedness gives observational agreement between the terms. Rename back through both embeddings. Every available function variable comes from the free set in step 4, including any function variable the new representative uses. Transitivity gives the induction conclusion. See [Compact](../formal/Compact.lean) and [LiveDecision](../formal/LiveDecision.lean).
+6. **Decide.** Replace all components simultaneously. The equation remains true since the target succeeds in its own readback model. Run the ordinary finite generator up to N(P,n), filter on width and check conversion. This proves completeness. Every positive answer directly yields the required long terms, proving soundness. No algorithm to locate the stable stage is used.
+
+At a closed root the expense of a long term bounds its width throughout. [Live.from_expense](../formal/Whole.lean) verifies this implication. The converse with the same numerical bound fails by the example above.
+
+## A separate count per binder
+
+There is another sufficient condition which addresses the [path-counting issue](stirling.md#counting-variable-occurrences-on-a-path). In each original solution component classify ordinary and rigid binders as in the [cut proof](rigid.md). On a branch count a descent from a head to an argument of order at least three, separately for each ordinary binder whose variable is the head. These are exactly the argument blocks that introduce at least one function variable. At an application the path either stays in the function prefix or enters this argument. Take the larger of the two branch sums. Passing under further binders does not reset an older binder's count.
+
+Assume all these counts are at most K in one reduced-alphabet long solution. Define G and D recursively, both zero at atoms.
+
+    G(A → B) = G(B) + [A is an arrow] + K D(A)
+    D(A → B) = max(G(A), D(B))
+
+G pays for a leading block. D pays for entering any one argument. G is zero at order at most two. Put C equal to the largest G in the palette. At rigid depth d with shared cut k, let S be the largest branch sum for descents charged only to the surrounding ordinary variables, each weighted by D of its type. A goal of type B costs at most S + (k − d) C + G(B) after cutting. The corresponding neutral prefix costs at most S + (k − d) C when the head survives. These follow by simultaneous induction. An ordinary binder of type A adds at most K D(A) to S below it. A rigid binder adds nothing to S. Entering an argument of a rigid head increases d by one and the spare at the cut costs nothing. The actual argument type determines which descents pay. No step erases atom labels.
+
+At the closed component root S = d = 0. Some cut at k ≤ H preserves the solution by the independent semantic proof. This yields expense at most (H + 1) C. The argument bounds each component as originally written. The left term may make arbitrarily many copies during evaluation. No count on the substituted computation is claimed or needed. [PathCost](../formal/PathCost.lean) and [Reuse](../formal/Reuse.lean) implement the argument.
+
+For the example, x requires n charged descents along the only branch. Each y takes an argument of ground type, so its count is zero. Thus a fixed type and alphabet do not give a uniform bound on this count. The exact width decision still works at width two. For types passing the [atom test](atoms.md), the target gives a sufficient K.

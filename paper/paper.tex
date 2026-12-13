@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6703f8031ca73c0fa8006dfee11a05852c24df78/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/07f0ec01923ee844d6e62ec78448392207233092/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -35,7 +35,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \markright{\small\textcolor{ink}{TLCA 21 \quad Higher-order matching with many atoms
 \hfill Working paper\hspace{1em}}}
 \title{\vspace{-11mm}Higher-order matching with many atoms\\[3pt]
-\large A Lean verification through order four and reductions at arbitrary order}
+\large A Lean verification through order four and a test for higher orders}
 \author{TLCA 21 research project}
 \date{Working paper, 13 December 2026}
 \begin{document}
@@ -46,11 +46,13 @@ Paweł Urzyczyn asked whether higher-order matching is decidable with
 arbitrarily many base types. Colin Stirling states that his method extends
 to this setting. We examine the use of base types and give a separate,
 machine-checked decision procedure for positive matching through order
-four. A cut bounds the influence of rigid heads. A finite observation
-argument then removes the need to bound the number of base-type binders.
-At arbitrary order we reduce completeness to a bound on function binders
-and give a second sufficient condition using finitely many tests.
-The unrestricted stopping theorem remains unverified here.
+four. We bound changes of result atom along a solution path by a
+quantity computed from the target. This gives a decision test for
+further inputs, including some with cycles between atoms. At any
+order we decide whether a solution exists with at most a given
+number of distinct free function variables in each subterm of its
+long components. The unrestricted stopping theorem remains
+unverified here.
 \end{abstract}
 
 \section{What is decided}
@@ -433,6 +435,7 @@ Omission of a path (T2) and unfolding require compatible result atoms,
 as well as the original binding conditions. Stirling proposes replacing
 the goal size by its square in the final bound. We have not verified the
 transfer from individual plays to the paths of the extracted term.
+Section 11 proves a separate bound on original solution paths.
 
 \block{Opening the target.}
 To compare two functions at a fresh argument one must keep that
@@ -538,6 +541,246 @@ noncontributing regions or to a fixed binder needs its own hypotheses
 and count. The example does not contradict the final depth bound
 or the decidability theorem.
 
+\newsection{Counting descents for one binder at a time}
+
+A replacement for the path count should distinguish new binders from
+repeated uses of the same binder. Consider an original long solution
+component, before applying any substitution. Classify binders as in
+Section 3. Follow a branch from a head to one of its arguments, of
+type $U$. Count this descent for the head's binder if the binder is
+ordinary and $\ord(U)\ge 3$. The latter condition says that the
+leading block of $U$ introduces a variable of function type. Take the maximum separately
+for each binder over all branches. Reuse of a name in another scope
+introduces a separate count. A branch follows one argument, so
+counts on sibling branches do not add.
+
+\begin{prop}\label{reuse}
+Suppose some reduced-alphabet long solution has all these counts at
+most $K$. Define $G,D$ by structural recursion on types, with
+$G(i)=D(i)=0$ and
+\begin{align*}
+ G(U\to V)&=G(V)+\epsilon(U)+K D(U),\\
+ D(U\to V)&=\max\{G(U),D(V)\}.
+\end{align*}
+Here $\epsilon$ is one on arrows and zero on atoms.
+Put $C=\max_{A\in T}G(A)$, taking zero for an empty palette.
+Then there is a solution of expense at most $(H+1)C$.
+\end{prop}
+\begin{proof}
+The value $G$ allows for a leading block. The value $D$ bounds
+$G$ of any one argument of a head. By induction $G(U)=0$ for
+$\ord(U)\le 2$.
+
+Take the shared cut $k$ from Lemma~\ref{cut}. In a subterm at
+rigid depth $d\le k$, label each surrounding ordinary variable of
+type $A$ by $D(A)$ and all others by zero. Let $S$ be the maximum
+sum of labels on counted descents along a branch, ignoring binders
+introduced inside the subterm. Induct on the original syntax.
+For a long goal $B$ bound expense after the cut by
+$S+(k-d)C+G(B)$. For a neutral prefix use $S+(k-d)C$ when its
+full head survives the cut.
+
+An ordinary lambda adds its own cost. Labelling its new binder
+adds at most $K D(U)$ to $S$ since each branch has at most $K$
+such descents. A rigid lambda adds only its own cost.
+An ordinary descent pays for the argument block from its head
+label, or the block costs zero. A surviving rigid descent increases
+$d$ by one, releasing $C$. At the cut a rigid head becomes a ground
+spare of expense zero. At the closed root $S=d=0$. Apply $k\le H$.
+\end{proof}
+
+See \src{PathCost}{trips}, \src{Reuse}{affordable} and
+\src{Reuse}{decideWith_iff}. In the original matching problem of
+Section 8 the least $K$ is exactly $n$. The forced component $U_n$
+uses $x$ in $n$ counted descents and each $y$ in none
+(\src{Sharp}{exact_count}). Even a fixed type and alphabet thus
+allow arbitrarily large counts. We have no general computable $K(P)$.
+
+\newsection{Deciding a bound on free function variables}
+
+Let the \emph{width} of an open term be the number of distinct
+variables of function type free in it. In a closed component, measure
+each subterm in its own context. A variable bound strictly outside
+a subterm can therefore contribute to its width. Include partial
+applications. A lambda removes its bound variable from the free
+set at the root of the abstraction.
+
+\begin{theorem}\label{live}
+Given a problem $P$ at any order and $n\in\N$, one can decide
+whether $P$ has a closed long solution with width at most $n$
+at every subterm of every component. The test allows the full
+typed constant supply and arbitrarily deep binding.
+\end{theorem}
+\begin{proof}
+First restrict the alphabet as in Section 2. Replacing a disallowed
+fully applied head by a ground spare deletes references and cannot
+increase width. The transformation preserves the equation.
+
+Use $W$ and $N(P,n)$ of Section 5. In \src{Compact}{Seen} admit a row at stage $j$
+only when its realizing term satisfies the width test throughout.
+The context length restriction $W$ still applies only at the root.
+Fix a stable stage $j\le N(P,n)$. By induction on a subterm $t$
+obtain a representative of depth at most $j$ in the same context
+and class, related by $\simeq$, which passes the width test and has
+\emph{no new free function variables} at its root.
+
+For a leaf, start with the leaf itself. Otherwise rebuild by
+application or abstraction from the representatives of the children.
+Free sets combine by union or removal of the binder. The rebuilt
+term $v$ thus satisfies the same width test, has the required free
+set inclusion and is related to $t$. Its depth is at most $j+1$.
+
+Keep all ground variables and exactly the function variables free
+in $v$. This is an exact change of context. The inclusion back is
+injective, so width at every internal subterm is unchanged.
+Now Lemma~\ref{support} reduces the ground context, since at most
+$n$ function variables remain. Substitution of variables or ground
+spares preserves depth and cannot increase width. The root now fits
+$W$. Apply stability. Only here do we use equality of full rows.
+Self-relatedness gives $\simeq$ as in Section 5. The new term passes
+the width test. Rename back through both inclusions. All available
+function variables come from the free set of $v$. Compose the
+comparisons by transitivity (\src{Compact}{snap_small}).
+
+Search through depth $N(P,n)$, testing both width and conversion.
+The induction proves completeness. The tests give soundness.
+See \src{LiveDecision}{pump} and \src{Whole}{exact_width}.
+\end{proof}
+
+For Section 8 the least width bound is two for every $n\ge 2$.
+Only $x$ and the current $y$ are needed, and both occur free in
+$y\,T_{n-1}$. Lean proves both decisions in \src{Two}{separation}.
+For closed components an expense limit implies the same width limit
+(\src{Whole}{from_expense}). Here the forced $U_n$ has expense $n+1$.
+
+\newsection{Bounding changes of result atom}
+
+Stirling's Section 6.5~\cite{long} motivates counting changes of atom.
+Here is a direct argument for original witnesses. Write $\en A$ for
+the final atom of $A$. Put $\delta(i,j)=0$ for $i=j$ and $1$ otherwise.
+For a code rooted at atom $i$, count zero at a variable or constant,
+ignore lambdas and put
+\[
+ c_i(f\,s)=\max\{c_i(f),\ \delta(i,\en U)+c_{\en U}(s)\},
+ \qquad s:U .
+\]
+Thus $c$ counts changes on a single branch. Use the long normal
+code of the target. Set $i=\en A$ for the result type $A$ of $P$
+and put $F=1+c_i(\nf(u))$.
+
+\begin{theorem}\label{atoms}
+Every solvable $P$ has a simultaneous long solution in the reduced
+alphabet such that each component $t:B$ satisfies
+$\delta(i,\en B)+c_{\en B}(t)\le F$.
+\end{theorem}
+\begin{proof}
+At budget zero replace the entire term by the long constant function
+returning the spare of its result atom. At positive budget keep the
+outer constructor. Decrease the budget only in the argument of an
+application, by the indicated $\delta$. This preserves long forms.
+An application prefix in a long head keeps the positive budget.
+Induction gives $c$ at most the initial budget. The last change may
+lead to a spare, hence the extra unit.
+
+Use the tree interpretation of Section 2. At atom $j$ define
+$R_j(n,x,y)$ to mean that for every depth $d$, if $c_j(x(d))<n$
+then $x(d)=y(d)$. At $U\to V$ require, for all $m\le n$,
+\[
+ R_U(m-\delta(\en V,\en U),x,y)\ \Longrightarrow\
+ R_V(m,f(x),g(y)).
+\]
+Subtraction stops at zero. The relations weaken to smaller indices
+and are universal at zero. Simultaneous induction on type shows that
+related values quote to codes satisfying the ground implication, and
+neutral codes satisfying it reflect to related values. For quotation,
+apply at $m=n$ to the same reflected variable. For reflection, a cost
+below $m$ forces the prefix cost below $m$ and the quoted argument
+cost below $m-\delta$. Both codes therefore agree.
+
+At atom $j$ and index $n$ relate environments at each variable of
+type $B$ by $R_B(n-\delta(j,\en B))$. Moving to atom $k$ at index
+$n-\delta(j,k)$ preserves this condition by the triangle inequality.
+Induction on terms now relates evaluation to evaluation with or
+without cutting, at any index up to the budget. Application uses
+this change of atom. Abstraction extends the environments by the
+related argument at the smaller index. Constants reflect identically.
+
+Cut every component $B$ at $F-\delta(i,\en B)$. The induction first
+relates both substitutions and then the unchanged left term at $F$.
+At depth zero the original left normal code equals $\nf(u)$ by
+solvability, so its cost is strictly below $F$. Quotation gives
+equality after cutting. See \src{AtomPath}{fundamental} and
+\src{SortCut}{coverage}.
+\end{proof}
+
+\block{Why allow one extra change?}
+For distinct $a,b$, match $X\,Y=c_a$ with $X:b\to a$ and $Y:b$.
+The goal has depth zero by Definition 11 of~\cite{long}. The associated
+canonical problem has input $\lambda x\,y.x\,y$ and answer
+$\lambda z.z\,(\lambda w.c_a)\,d_b$. Every canonical answer has
+the form $\lambda z.z\,s\,t$ with $t:b$. The path from $z$ to $t$
+must change atom even if $s$ ignores $t$. Thus a count limited to
+the goal depth alone would fail on the whole canonical tree.
+This comparison on paper concerns an unused edge, outside the play.
+
+\newsection{A decision test allowing cycles of atoms}
+
+An ordinary descent counted in Section 9 need not be visible as a
+printed constructor of the result. We can still charge it to Section 11
+if its argument has a different final atom from its head.
+
+\block{The type test.}
+Check each unknown type as a goal. At atoms accept. At arrows use
+two rules, determined by the place of the type in the long form.
+\begin{itemize}
+\item For a goal $U\to V$, check $U$ as a head and $V$ as a goal.
+\item For a head $U\to V$, check $U$ as a goal and $V$ as a head.
+Require $\ord(U)\le 2$ or $\en U\ne\en V$.
+\end{itemize}
+There is no check on the types of rigid constants.
+
+\begin{theorem}
+If the type test accepts, \src{Mixed}{solveSorted} terminates and
+returns true exactly when $P$ has a solution.
+\end{theorem}
+\begin{proof}
+In the solution of Theorem~\ref{atoms}, each ordinary variable has
+a type passing the head check. Indeed an ordinary leading lambda
+uses the goal rule. Each application of an ordinary head passes
+the goal check to its argument and the head check to the remaining
+prefix. Rigid heads introduce only rigid binders in their argument
+blocks. Previously bound variables keep their own roles.
+
+Fix any ordinary binder. On a branch every descent counted for this
+binder has an argument of order at least three. It therefore pays
+one in $c$, including under later binders. At application both
+measures take maxima. Each binder's count is at most $F$.
+Proposition~\ref{reuse} at $K=F$ and Lemma~\ref{pump} give an
+effective search depth. The conversion check gives soundness.
+See \src{Mixed}{step} and \src{Mixed}{solveSorted_iff}.
+\end{proof}
+
+\block{A strict increase in scope.}
+All unknowns through order four pass, since their ordinary heads
+have order at most three. The previous rank test required
+$e(U)+r(\en U)\le r(\en V)$ at each head, where $e(U)$ counts
+function binders in the leading block of $U$. If the atoms coincide
+this forces $e(U)=0$, hence $\ord(U)\le 2$. Thus every ranked
+input passes (\src{Cycle}{of_rank}).
+
+For distinct $a,b$, set $D=a\to a$, $L=(D\to b)\to a$ and
+$M=(D\to a)\to b$. Let the sole unknown have type $L\to M\to a$,
+order five. Equate it to
+$\lambda f\,g.\,f\,(\lambda x.\,g\,(\lambda y.\,c_a))$.
+This target has two changes, so $F=3$. The rank test would need
+$1+r(b)\le r(a)$ and $1+r(a)\le r(b)$. Both changes pass the new
+test (\src{Cycle}{cycle_outside}, \src{Cycle}{cycle_inside}).
+
+At one atom $a$ the order-five type $((D\to a)\to a)\to a$
+fails. Its constant answer still solves the equation with that
+answer as target (\src{Cycle}{same_sort_limit}). A failed type test
+alone gives no negative decision.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -567,7 +810,7 @@ not settle that conjecture.
 The \repo\ contains the editable paper, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (287 across 39 modules), runs examples and invokes
+theorems individually (389 across 53 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -576,10 +819,9 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-An effective bound on the expense of one reduced-alphabet solution
-per solvable input would suffice. The result on positive tests
-gives another sufficient condition. Neither supplies the unrestricted
-bound. The statements about Stirling's intended use of the counts
+An effective bound on the width of one long solution per solvable
+input would suffice. The result on positive tests gives another
+sufficient condition. Neither supplies the unrestricted bound. The statements about Stirling's intended use of the counts
 remain a reading of the argument, separate from the formal examples.
 
 \begingroup
