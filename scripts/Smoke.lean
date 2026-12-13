@@ -3,6 +3,7 @@ import Two
 import Cycle
 import Tight
 import Family
+import DemandExamples
 open Matching Matching.Examples
 def one : Problem := ⟨[A],A,.var .vz,.con 3⟩
 def other : Problem := ⟨[A],A,.app (.lam (.con 2)) (.var .vz),.con 3⟩
@@ -47,3 +48,11 @@ def widthExample (n : Nat) : Nat × Bool × Bool × Bool :=
   (branchDepth (nf p.rhs),Live.narrow n t,Live.narrow (n+1) t,
     check (sub (push t empty) Counting.left) (Recall.target n))
 #eval [0,1,2,3].map widthExample
+
+#eval [0,1].map (Demand.decide? one)
+#eval [one,other].map (fun p => Demand.decide? p (Demand.maximum p))
+#eval [one,other].map Demand.sufficientTests
+
+def testH (x : Tm [] Counting.H) :=
+  (Demand.access Demand.Reentry.F Counting.H).1 (Demand.Reentry.F.denote x)
+#eval [Demand.Dispatch.send Counting.D 1,Counting.tester 1,Demand.Reentry.again].map testH
