@@ -91,7 +91,7 @@ def inventory(proof, expected, permitted):
     return count
 
 
-def verify(args, tmp):
+def verify(args, tmp, extend=None):
     archive = get_archive(args.archive, check.ARCHIVE, tmp / "upstream.tar.gz")
     src = get_archive(args.exporter, EXPORT_SRC, tmp / "exporter.tar.gz")
     external, obj, tool = tmp / "source", tmp / "obj", tmp / "exporter"
@@ -104,13 +104,17 @@ def verify(args, tmp):
     report = json.loads(check.REPORT.read_text())
     check.require(check.digest(sources) == report["imported_sources_sha256"], "Wrong sources")
     check.require(names == sorted(report["axioms"]), "Theorem list differs from verified.json")
+    top = check.TOP
+    if extend is not None:
+        order, top, names = extend(order, tmp)
+    selected = check.source_files(order)
     env, compiler = toolchain(VERSION, REVISION, obj)
     other, binary = toolchain("4.36.0", CHECKER_REV, obj)
     for i, (name, (family, folder, rel)) in enumerate(order.items(), 1):
         dest = obj / Path(rel).with_suffix(".olean")
         dest.parent.mkdir(parents=True, exist_ok=True)
         opts = ["-DwarningAsError=true"] if family != "external" else []
-        if family == "formal":
+        if family in ("formal", "queue"):
             opts.append("-Dlinter.deprecated=false")
         check.run([compiler / "lean", "-j1", "-M", "1250", *opts, "-o", dest, rel], folder, env)
         if i % 25 == 0 or i == len(order):
@@ -120,7 +124,7 @@ def verify(args, tmp):
     proof = tmp / "proof.ndjson"
     with proof.open("wb") as out:
         subprocess.run([compiler / "lean", "-j1", "-M", "3950", "--run", "Main.lean",
-                        *check.TOP, "--", *names], cwd=tool, env=env, stdout=out, check=True)
+                        *top, "--", *names], cwd=tool, env=env, stdout=out, check=True)
     count = inventory(proof, names, set().union(*report["axioms"].values()))
     result = check.run([binary / "leanchecker", "--from-export", proof], obj, other)
     print(result.strip(), flush=True)
@@ -141,7 +145,8 @@ def verify(args, tmp):
     print(proc.stdout.strip(), flush=True)
     check.require(re.search(f"^Checked {count} declarations with no errors$", proc.stdout, re.M),
                   "Nanoda acceptance missing")
-    check.require(check.source_files(check.plan(external)) == sources, "Sources changed")
+    check.require(check.source_files(order) == selected, "Sources changed")
+    check.require(check.source_files(check.plan(external)) == sources, "Scan import list changed")
     print("PASS")
 
 
