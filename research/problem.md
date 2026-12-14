@@ -14,7 +14,9 @@ Separate these conventions.
 
 Stirling Definition 2.2 specifies simultaneous terms. Definition 2.3 requires closed long solutions for interpolation. Atomic **output terms** in Padovani's sense are different from a restriction to one base type. Matching with beta alone, unification with unknowns on both sides, and polymorphic instantiation are separate problems.
 
-## Route and success criteria
+## Original verification plan
+
+The [order-five reduction](scans/README.md) answers the decision question negatively. The proposed general stopping proof in step 3 is impossible. The positive search, restricted decision results and numerical audit remain separate results.
 
 1. Define typed syntax, renaming, substitution and the inductive beta-eta theory. Compute long normal codes by evaluation. Prove exactly that code equality decides this theory.
 2. Lift to simultaneous candidates. Give a finite enumeration with soundness, an explicit coverage theorem, and a proof that every positive instance appears at some finite stage. Verify a many-sort example, including what goes wrong if labels are erased.

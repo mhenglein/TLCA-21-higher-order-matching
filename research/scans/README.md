@@ -95,4 +95,8 @@ python3 -B research/scans/check_export.py
 
 It uses Lean 4.34.1 for the proof and [lean4export at 076e8e57](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680) for the dependency closure of the named theorems. The script checks both exporter source hashes. The default Lean kernel and Nanoda from the 4.36.0 distribution then check the same export. The script checks theorem names, the union of axioms and the declaration count. Both kernels share the elaboration and exporter. The per-theorem dependencies come from the separate Lean audit. For offline use, provide the two source archives with `--archive` and `--exporter`.
 
-The [published transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/9bfbcda847c7c73c1ef1414a26e0eefffa1bb7fa/research/scans) places ScanJoin in `research/scans/`. The development branch also checks it with the main build and keeps it in `formal/`. The replay uses one copy with the logical name `bridge/ScanJoin.lean` in either layout.
+The [published transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/9bfbcda847c7c73c1ef1414a26e0eefffa1bb7fa/research/scans) places ScanJoin in `research/scans/`. [The integrated version](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/f61efcc4986a70db92616b05c0e2bbc38b2219b5/formal/ScanJoin.lean) and this branch keep it in `formal/` for the main build. The replay uses one copy with the logical name `bridge/ScanJoin.lean` in either layout.
+
+### Compare the two reductions
+
+The [joint check](common/README.md) also reads the independent queue proof at `ad4242e` from local Git. The two bit formats agree after translation on all strings. The two hard input families have different type restrictions. Neither undecidability theorem depends on translating between the formats.
