@@ -36,3 +36,17 @@ We get more. Use [the packing of all tests of bounded arity](../../formal/Packin
 The program d on input x applies this search to the system for Tsukada's self-application table on x. On its own description, [the table has a solution exactly if d halts](https://github.com/agent-tsukada/hom-lean/blob/main/Computability/Diagonal.lean). By the [verified halting specification](ScanLimitDivergeProgram.lean), this is equivalent to failure of Full. But a solution implies Full. Consequently this one table is unsolvable and satisfies Full.
 
 [The same equation](ScanLimitFailure.lean) has the single-group property. All finite tests here refer to the particular logical relations just defined. The proof makes no assertion about arbitrary mathematical tests of an instance.
+
+## Undecidable even with the promise
+
+Suppose an algorithm may assume that the supplied system passes **every** test in Full. It still cannot decide whether one term realizes all the rows. Nor can it compute a sufficient live width. The promise comes with no proof, no semantic assignment and no bound.
+
+[The reduction](ScanLimitPromise.lean) works more generally. Fix any uniformly effective sequence of Boolean tests on PCP tables that accept every solvable table at every stage. We reduce arbitrary PCP to PCP on tables passing all those tests. The sequence must be fixed before constructing the reduction.
+
+1. For any program d and original table p, [build a new table](ScanLimitParameter.lean) whose solution means that d halts on the pair consisting of its own program text and p. This construction uses the universal interpreter and does not run d.
+2. Choose d to count upwards from zero. At stage n, stop if p has a nonempty match of length at most n, or if test n rejects the **new** table. The input supplies all the information needed to rebuild that table. One program d works for every p.
+3. A rejection would force the program to halt, giving a match in the new table and contradicting soundness of that very test. So every output passes every test. The only possible reason to halt is a match in p, and any such match suffices.
+
+Take test n to be the conjunction of the model tests at all pairs of size indices below n. The theorem `promised` now gives an effective map preserving solvability in both directions with image inside Full. [The machine theorems](ScanLimitDecision.lean) cover the raw ordered group and the packed equation. For the native equation, `Assured` requires the fifth-order signature, no rejection by any OneWorld budget and one common assignment winning before readback, reading correctly and passing all valid seeds. Full implies this promise on compiled systems.
+
+[The width argument](ScanLimitEstimate.lean) bounds a match in the **new** table. That suffices to decide the old table by the equivalence just proved. A proposed estimator must return a number on every promised input including the negative ones. Whatever number it chooses there, `hard_full` supplies a solvable fully passing system where a single ordered sample needs more width than estimated. The estimator may see either the raw rows or the packed equation. A procedure that halts only on solvable inputs is outside this result.

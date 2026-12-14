@@ -17,7 +17,7 @@ PIN = "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0"
 ARCHIVE = "https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/" + PIN
 UPSTREAM = "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635"
 TOOLCHAIN = "leanprover/lean4:v4.34.1"
-TOP = ["ScanLimitFailure"]
+TOP = ["ScanLimitEstimate"]
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 REPORT = HERE / "verified.json"
 

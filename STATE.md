@@ -6,9 +6,11 @@
 
 **Undecidable.** The [checked single-equation reduction](research/scans/README.md) from binary PCP uses [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). It rules out a general Turing decider already at order five over one atom. The earlier PDFs and notes record the search for a positive proof and the separate numerical audit. Dates and open questions there should be read historically. [No computable width suffices](research/scans/ScanNoWidth.lean) even on the reduction image. Earlier decidable fragments remain valid.
 
-**Next question.** Does undecidability persist under the promise of passing all [finite model tests](research/scans/limit.md)? External review of the audit remains welcome.
+**Open question.** Can we exhibit a small, explicit unsolvable ordered group at order five that passes all the [finite model tests](research/scans/limit.md), with a direct proof in place of self-application? External review of the numerical audit remains welcome.
 
 ## Established
+
+* [Undecidability under the promise](research/scans/limit.md#undecidable-even-with-the-promise). Every binary PCP table maps effectively to a table with the same solvability status that passes all the finite model tests. Even on this class, no machine decides whether one term realizes the ordered group. No total program estimates a sufficient live width.
 
 * [A permanent failure](research/scans/limit.md). The checked diagonal specifies a single unsolvable fifth-order instance with every OneWorld stage equal to none. Even before readback, one fixed assignment wins in its finite target frame and passes every valid seed. No candidate realizes it. The construction supplies the program existentially.
 
