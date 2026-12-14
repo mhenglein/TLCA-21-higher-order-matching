@@ -11751,15 +11751,22 @@ has a fixed direct argument position as in
 Theorem~\ref{routethm} at all sufficiently large budgets.
 \end{prop}
 \begin{proof}
-The fixed body bit qualifies. For any permanently selected
-strictly smaller test there is a uniform bound on the number
-of relevant coordinates of its bit on derived columns over
-$\{x,y\}^t$, for all sufficiently large fitting budgets.
-Indeed there is a missing dimension and budget. Too many
-sensitive coordinates at any row would give that witness
-by keeping positions with a common orientation and freezing
-the rest, then lowering the budget. Lemma~\ref{simonproduct}
-gives the support bound. Take a common bound for all such tests.
+The fixed body bit qualifies. The type $a$ cannot be atomic.
+All atomic values lie in $E_a$ and hence together by
+Section~\ref{rootclass}.
+
+\block{Support on a binary product.}
+For any permanently selected strictly smaller test choose a
+missing dimension $r\ge1$ and budget $d'$ fitting $2^r$.
+At $d\ge d'$ on a fitting product $\{x,y\}^t$, suppose a row
+has $2r-1$ sensitive coordinates for this bit. At least $r$
+start at one common letter. Vary those $r$ independently
+and freeze all others at that row. The givens pull back to
+projections or constant inside columns. Transfer to $d'$.
+The constant row of the chosen letter and each single change
+give the missing witness. Thus sensitivity is at most $2r-2$.
+Lemma~\ref{simonproduct} bounds support. Take a common bound
+over the finitely many such tests.
 
 Take witnesses for $b$ with dimensions tending to infinity.
 Keep a fixed baseline, called $x$, along a subsequence.
@@ -11798,7 +11805,9 @@ keeping the rigid head itself. The same conjunction argument
 now bounds sensitivity, again impossible.
 
 Thus a direct argument supplies the head on the full list.
-The construction of Section~\ref{routecalls} gives a route.
+Apply the construction of Section~\ref{routecalls} directly
+to this spine (\src{CallRoute}{follow}). We have already
+proved the head assertion without assuming $x\notin E_a$.
 There are finitely many positions and maps on the full query
 lists. Keep one choice on a cofinal subsequence. Validity has
 stabilized there on both lists, so the same position, query
@@ -11810,15 +11819,23 @@ the same chosen row for each valid call.
 \end{proof}
 
 \block{A lower argument with the same test.}
-After freezing the head coordinate, exclude the bounded
-supports for all strictly smaller selected bits on each
-argument column at every fixed valid call. Only a bounded
-number of positions are excluded since the query lists are
-finite. Compare the successful row with the failing row for
-any remaining switch, in that order. By \src{RootPart}{nest}
-the smaller tests selected under $b$ were included.
-By \src{RootPart}{transmit} some direct argument loses $b$
-itself at a common call. By pigeonholing, a single argument
+On the remaining product write $v_l$ for the $l$th direct
+input column of $x$. For each $l$, each valid query $u$ at
+its type, and each strictly smaller ground test selected under
+$b$ at the end of $u$, exclude the support of the bit of
+$v_l[u]$ on the whole product. This is a derived column by
+applying fixed inside arguments. By \src{RootPart}{nest} and
+stabilization these tests were covered on the preceding page.
+The union has bounded size since all three lists are finite.
+
+For any remaining single switch orient its two rows $s,t$ with
+success first. Let $q,r$ consist of the input tuples there
+and the same slot $n$. Each paired argument is
+$(v_l(s),v_l(t))$ for some $l$. All the excluded bits agree
+on this pair, verifying \src{RootPart}{Smaller} for these
+$q,r$ simultaneously at every required $u$. The function $x$
+compares with itself. By \src{RootPart}{transmit} some input
+loses $b$ at a common call. By pigeonholing, a single argument
 position and call work for arbitrarily many switches. Freeze
 the other coordinates. The argument has lower order but
 its column still uses the original letters of type $a$.
@@ -11874,7 +11891,18 @@ has stabilized, so the same plug comparison works for routes
 chosen at different sufficiently large budgets.
 \end{proof}
 
-The converse fails. In Section~\ref{staronce} the two numerals
+\block{Distinguishing two members is insufficient.}
+For $G$ testing $f\,a\,b$ with distinct constants $a,b:i$
+and $f:i\to i\to j$, consider the functions constantly $a$
+and constantly $b$. Applying a projection to $a$ can distinguish
+them. It changes at only one coordinate, even on a large
+product. Every derived bit on their product has the uniform
+bound of Section~\ref{blozero} since both lie in $E$.
+A witness would require \emph{every} single switch to change
+the same bit of one column.
+
+The converse to the head assertion fails.
+In Section~\ref{staronce} the two numerals
 share their head but the test for $h\,a$ separates them.
 
 
