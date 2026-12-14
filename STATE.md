@@ -6,7 +6,7 @@
 
 **Undecidable.** [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative result at order five. The repository now has two proofs.
 
-* The [independent proof](research/undecidability/diagonal.md) builds a finite queue controller and makes it simulate a proposed machine on a matching problem about its own code. [Lean rules out a decider and recognition of negative instances](research/undecidability/AdvUndecidable.lean) for one constant-free equation over two atoms with one order-eight unknown. No witness restrictions or external undecidability premises are needed.
+* The [independent proof](research/undecidability/diagonal.md) builds a finite queue controller and makes it simulate a proposed machine on a matching problem about its own code. [Lean rules out a decider and recognition of negative instances](research/undecidability/AdvPackMachine.lean) for one constant-free equation over two atoms with one order-eight unknown and [the same right side of order three](research/undecidability/packed.md) in every instance. No witness restrictions or external undecidability premises are needed.
 * The [transfer of Tsukada's proof](research/scans/README.md) reaches one ground equation at order five with one atom. [Further results using that proof](research/fixed_target/README.md) include the fixed pure identity target, a [ground-target classification](research/fixed_target/ground.md) and [pure contextual equivalence at a fixed numeral](research/fixed_target/observation.md).
 
 [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
@@ -21,6 +21,18 @@ See [reproduction instructions](README.md#reproduce). The papers above and the r
 Publish only independently established results and public sources. Record which arguments have Lean proofs. Preserve the stable main paper paths and build both PDFs from their editable sources. Keep all project changes here.
 
 ## Established
+
+* [Two proofs of undecidability](research/scans/common/README.md). The order-five transfer uses Tsukada’s reduction. The [separate queue argument](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ad4242ea9c71656c25efb9353bbbca4f6e6cd0c1/research/undecidability/AdvUndecidable.lean) uses one order-eight unknown and two atoms without constants. They address the same typed problem. The joint check verifies translations between the two encodings, including invalid strings.
+
+* [Undecidability under the promise](research/scans/limit.md#undecidable-even-with-the-promise). Every binary PCP table maps effectively to a table with the same solvability status that passes all the finite model tests. Even on this class, no machine decides whether one term realizes the ordered group. No total program estimates a sufficient live width.
+
+* [A permanent failure](research/scans/limit.md). The checked diagonal specifies a single unsolvable fifth-order instance with every OneWorld stage equal to none. Even before readback, one fixed assignment wins in its finite target frame and passes every valid seed. No candidate realizes it. The construction supplies the program existentially.
+
+* [One ordered group](research/scans/README.md#one-ordered-group-is-enough). In the original rows one fixed trial supplies a prefix of every visit word, repetitions included. Satisfying the first trial and satisfying all others each cost width zero. Their simultaneous realization is undecidable. [An estimator-dependent table](research/scans/ScanVisitChallenge.lean) defeats any proposed total width program.
+
+* [Width lower bound](research/scans/README.md#why-no-computable-width-works). Distinct active positions in Tsukada’s extraction require distinct free function variables in a subterm. A [finite program](research/scans/ScanBounded.lean) tests the resulting length bound. This proves the obstruction without a machine implementation of the bounded matching search.
+
+* [The single-equation reduction](research/scans/ScanPost.lean) and [no-machine theorem](research/scans/ScanMachine.lean) use a separate [replay](research/scans/README.md#reproduce). [An order-seven test of default edits](research/segments.md) requires arbitrarily many protected calls on particular long answers and has a width-zero alternative.
 
 * [One callback with several operations](research/loft.md). In a minimum on trials, a path contains at most the sum of 3h−1 selected calls for h output heads per trial. Each operation takes one operand with ground inputs. The recursive type check gives [both verdicts](formal/LoftPair.lean) at order six and [one replacement](formal/LoftSuite.lean) for all qualifying probes. A private function breaks the conversion at order seven.
 
@@ -136,7 +148,7 @@ The [verification record](results/verification.json) covers 796 modules, 4,337 n
 
 [One finite relation](formal/OneWorld.lean). At stage k, try depth k + 1 and look for a relation on k + 1 positions that separates every candidate assignment giving the target. The relation may contain columns with no term representative. [Packing](formal/Packing.lean) proves equivalence of eventual rejection with rejection by the row test without path restrictions. The packing proof uses classical choice. Enumeration at a given size is executable without constructing the packed relation.
 
-[One fixed assignment](formal/LimitTest.lean). If every budget has some assignment that passes and gives the target, one assignment does so at all budgets. The same tuple passes every valid finite proposal. The conditional program uses the open implication only for termination. It advances one stage at a time, without inspecting a proof or computing a stopping index in advance. The smaller packed size in [Proposition 106](paper/paper.pdf#page=151) is on paper.
+[One fixed assignment](formal/LimitTest.lean). If every budget has some assignment that passes and gives the target, one assignment does so at all budgets. The same tuple passes every valid finite proposal. The conditional program uses sufficiency only for termination. [Sufficiency fails on a negative input](research/scans/ScanLimitFailure.lean). It advances one stage at a time, without inspecting a proof or computing a stopping index in advance. The smaller packed size in [Proposition 106](paper/paper.pdf#page=151) is on paper.
 
 [Tests that change with the context](formal/Directed.lean). Lean proves that separation by tests with a common row bound is equivalent to eventual rejection. The [sample criterion](formal/Samples.lean) requires a common term only at requested types. A [fresh variable](formal/SampleMaps.lean) suffices at an extension to a full table. [Reusing a variable](formal/SampleFold.lean) in the same context requires enough variables of its type and a local interpolation bound. If a closed term at an atom preserves every success, [constant functions](formal/Ceiling.lean) can supply all unknowns ending there. These reductions apply at all orders. None constructs suitable tests for all negative inputs.
 

@@ -86,6 +86,30 @@ def combine(scans, tmp):
     return order, [module], ROOTS + extra
 
 
+def replay(tmp):
+    """Check the selected dependencies in Lean and replay the joint import closure."""
+    obj = tmp / "obj"
+    env, binary = check_export.toolchain(check_export.VERSION, check_export.REVISION, obj)
+    names = ROOTS + check.declarations({"bridge/SameProblem.lean":
+                                      (COMMON / "SameProblem.lean").read_bytes()})
+    audit = tmp / "ReviewBoth.lean"
+    audit.write_text("import SameProblem\n" + "".join("#print axioms " + n + "\n" for n in names))
+    log = check.run([binary / "lean", "-j1", "-M", "1800", "-DwarningAsError=true",
+                     audit.name], tmp, env)
+    found = {}
+    for name, ax in re.findall(r"'([^']+)' (?:does not depend on any axioms|"
+                               r"depends on axioms: \[([^\]]*)\])", log):
+        deps = sorted(x.strip() for x in ax.split(",") if x.strip())
+        require(name not in found and set(deps) <= check.CORE, "Unexpected dependency " + name)
+        found[name] = deps
+    require(set(names) == set(found), "Incomplete joint audit")
+    print(log.strip(), flush=True)
+    checker = binary.parent / "src/lean/LeanChecker.lean"
+    print(check.run([binary / "lean", "-j1", "-M", "2300", "--run", checker,
+                     "--fresh", "-v", "SameProblem"], obj, env).strip(), flush=True)
+    print("Joint replay passed", flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="local hom-lean source tar.gz for offline replay")
@@ -94,3 +118,4 @@ if __name__ == "__main__":
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work, prefix="scans-common-") as tmp:
         check_export.verify(parser.parse_args(), Path(tmp), combine)
+        replay(Path(tmp))

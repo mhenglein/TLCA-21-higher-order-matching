@@ -14,6 +14,8 @@ Both reductions use exactly [Matching.Problem and Matching.Solvable](../../../fo
 
 Orders count atoms as one. The type of the unknown can vary within each family. The queue proof comes from [issue 2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2). Its imports contain neither the scan proof nor Tsukada's modules. Its unrestricted converse uses [board_equation](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ad4242ea9c71656c25efb9353bbbca4f6e6cd0c1/research/undecidability/AdvReduction.lean) for arbitrary substitutions. The earlier restricted theorem about scripts would be insufficient.
 
+The pinned comparison uses the original queue construction. The [later fixed-target proof](../../undecidability/packed.md) keeps the order-eight unknown and uses one fixed right side of order three.
+
 ## What the check establishes
 
 * Both parsers accept exactly the canonical code of each problem. Translating an arbitrary string to the other format preserves its full decoding result. We send malformed strings to the empty string, which both parsers reject. A valid string survives a round trip unchanged. Positive language membership agrees in both directions.
@@ -33,3 +35,5 @@ python3 -B research/scans/compare.py
 The script reads the queue sources using `git archive`, without changing branches. It checks a digest of the 260 reachable source files, including the 85 local foundation files, before compilation. It also checks the pinned 303-module scan closure. There are 78 identical shared modules. Together with [SameProblem](SameProblem.lean) the combined build has 486 modules.
 
 The optional arguments `--archive` and `--exporter` accept the same two source archives as [check_export.py](../check_export.py). The export selects twelve existing results and the comparison theorems. It checks the dependencies of these roots. The separate audits give the broader theorem inventories for the individual routes.
+
+The comparison also audits dependencies by theorem and requests a fresh Lean replay of the shared environment. The [review notes](../../../reviews/2026-12-14.md#comparing-the-two-routes) record the checks, including the hash of the joint export.

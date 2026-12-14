@@ -1,26 +1,21 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/f61efcc4986a70db92616b05c0e2bbc38b2219b5) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/4b6fd9eef7e74db8f6c074b846cf4875648c101f)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/21481c5ac5ef26bc8a09f1051b6a1d88c2637799) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/2b2369f371832d4853561ad61ee7121da6a6d232)
 
-Main includes the verified work through `2677e74c95761f8393b5d42b7f7897165139762b` and supersedes the earlier draft for those results. This snapshot uses research revision `2677e74c95761f8393b5d42b7f7897165139762b`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `fb21feb6fa436e2133d861a66179005921d61e13` and supersedes prior drafts for those results. This snapshot uses research revision `fb21feb6fa436e2133d861a66179005921d61e13`. Any further sources below are provisional.
 
 ## Where to resume
 
-Run the common checker on the independent queue proof and the order-five proof. Compare their bit decoders and solution predicates in one environment and validate the export. Preserve the separate proofs and attribution on main.
+The two routes are complete. Main includes the joint encoding comparison and the separate fixed-target refinement. No automatic continuation. For independent review, reproduce research/scans/compare.py, then review the printer and extraction proof for the fixed-target construction.
 
 ## Verification
 
-Read the latest issue and check ownership before editing. Use the pinned tools from a clean checkout.
+Check current ownership and read the issue before resuming. The integration check covered file integrity for provisional sources. Recheck any new claims and reconcile the inventories before publication. Keep this note off main.
 
 ```sh
 python3 -B scripts/check.py
 ```
 
-Only file integrity was checked for the unfinished changes. Shared inventories and release notes may still need updating. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
-
 ## Differences from the baseline
 
-- `research/scans/check_export.py`
-- `research/scans/common/README.md`
-- `research/scans/common/SameProblem.lean`
-- `research/scans/compare.py`
+Only this resumption note differs from main. Earlier drafts are retained in the history.
