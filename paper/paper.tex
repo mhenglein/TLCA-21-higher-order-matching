@@ -7272,6 +7272,110 @@ those terms. Neither the bound of Proposition~\ref{colsystemiff}
 nor existence of the families of Theorem~\ref{colbudget} has
 been proved in general.
 
+\newsection{Replacing one function by smaller arguments}\label{collex}
+
+Change the choice of minimum in Section~\ref{colsmall}. Among
+ground non-term operations agreeing locally with terms on $r$
+rows, minimize the counts of variables at each order, starting
+with the highest order in the palette. This is a finite tuple
+of natural numbers with lexicographic order. As before, for
+$r\ge M^{Np}$ the length exceeds $Np$, whatever the minimum.
+Identifying two variables still decreases the tuple. Thus we
+have the same common head. The proof of
+Proposition~\ref{shortestground} now permits replacing any
+variable by a term over the others and \emph{arbitrarily many}
+fresh palette variables of strictly lower order.
+
+\begin{prop}\label{onequery}
+Suppose the common head is a variable
+$h:H=D_1\to\cdots\to D_s\to i$. Some member of $Q_H$
+is neither constant nor of the following form, for any $j$,
+\[
+ (x_1,\ldots,x_s)\longmapsto x_j(u_1,\ldots,u_t),
+ \qquad D_j=B_1\to\cdots\to B_t\to i .
+\]
+The $u_l\in Q_{B_l}$ may be arbitrary fixed values.
+\end{prop}
+\begin{proof}
+Whenever $D_j$ ends at $i$, take fresh $y_l:B_l$. Replace $h$ by
+$\lambda x_1\ldots x_s.x_j\,y_1\cdots y_t$.
+All new types belong to the palette and have order below that
+of $H$. The specialized operation thus has one term $t_j$ over
+the other variables and the $y_l$. Supply
+$\lambda y_1\ldots y_t.t_j$ in position $j$ of $h$, and
+typed spares for positions ending elsewhere.
+
+If $h$ has the displayed value, the application selects this
+argument at $y_l=u_l$. Its answer is precisely the specified
+output for that $h$. No terms denoting the $u_l$ are needed.
+At constant $h$ use the diagonal argument of
+Section~\ref{colsmall}. If those cases exhausted $Q_H$, the
+application would define the counterexample everywhere.
+\end{proof}
+
+For instance, at $H=(i\to i)\to i$ the specialization is
+$h=\lambda x.x\,y$. A single term $t(y)$ must work for every
+$y$ at once. This handles all evaluation maps, without assuming
+that every member of $Q_H$ is an evaluation map or a constant.
+
+\newsection{A finite test for a proposed reconstruction}\label{coldecode}
+
+Fix any variable $h:H$ in the new minimum. Let $i$ be the output atom of $v$.
+Freeze the remaining assignment $e$ and write $a(u)=v(e,u)$
+for $u\in Q_H$. These functions belong to a fixed finite list
+independent of the number of frozen variables.
+
+\begin{lemma}\label{collist}
+Every such $a$ lies in $Q_{H\to i}$. If $h$ is the common
+head as in Proposition~\ref{onequery}, we can use just the list
+\[
+ a(u)=u\bigl(b_1(u),\ldots,b_s(u)\bigr),
+          \qquad b_j\in Q_{H\to D_j}.
+\]
+\end{lemma}
+\begin{proof}
+Choose equal marked variables avoiding $h$. We can do this
+before choosing $u$, since $m-1>|Q_A|$ for the marked type
+$A$ under the bounds of Theorem~\ref{commonhead}. The term
+on that diagonal works for all $u$. Abstract $h$ and evaluate
+at representatives of the frozen classes. With head $h$ do
+this separately for its arguments. Section~\ref{roworder}
+applies also to the extra arrow types, adding them to the
+finite list for computing probe values if necessary.
+\end{proof}
+
+\block{The test.}
+Supply finitely many alphabet terms $p_l:H$ in contexts
+$\Delta_l$ of palette variables of order below $H$. Write
+$[\Delta_l]i$ for the type abstracting those variables before $i$.
+Supply an alphabet term $T:i$ with inputs $h:H$ and one input of type
+$[\Delta_l]i$ per test. Check
+\[
+    T\bigl(u,(\lambda y.\,a(p_l(y)))_l\bigr)=a(u)
+\]
+on all $u$ and all $a$ on the applicable list. Here $y$ denotes
+a whole tuple. The displayed functions are classes by composition
+and abstraction. The test is finite for given terms.
+
+\begin{prop}\label{coldecodeprop}
+A passing reconstruction excludes this variable in that minimum.
+\end{prop}
+\begin{proof}
+For each $l$, substituting $p_l$ for $h$ gives an operation
+represented by one term in the remaining variables and $\Delta_l$,
+by the new minimum. Abstract $\Delta_l$ and supply these terms
+to $T$ together with $h$. At every $e$ the displayed test now
+gives the required value for all $u$, a contradiction.
+\end{proof}
+\block{A limit for arbitrary variables.}
+Use the alphabet and target of Section~\ref{colfail}, with
+$H=i$. The larger list contains identity and constant bottom.
+There are no lower orders, and every closed alphabet term at $i$
+normalizes to the spare. Thus these two functions give identical
+test answers, yet disagree on the successful probe. No $T$ works
+for that list. This does not address the smaller head list, or
+show that the example has a counterexample to interpolation.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
