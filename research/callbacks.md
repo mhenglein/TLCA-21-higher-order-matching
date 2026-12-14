@@ -1,6 +1,6 @@
 # First visits with several unary callbacks
 
-**Status.** [Lean proves a local bound](../formal/CallbackSplice.lean) on the number of individual edits that can change one test. A new edit can replace a call by a bounded program using only the children and ground-argument operators derived from the caller. The caller can distinguish callbacks, duplicate them and reenter them with different inputs. The local theorem alone does not bound the width of a solution. **Unrestricted termination is open.**
+**Status.** [Lean proves a local bound](../formal/CallbackSplice.lean) on the number of individual edits that can change one test. A new edit can replace a call by a bounded program using only the children and ground-argument operators derived from the caller. The caller can distinguish callbacks, duplicate them and reenter them with different inputs. [The width proof](callback-width.md) realizes the program and uses this estimate on every trial. **Unrestricted termination is open.**
 
 ## The obstruction and the proposed edit
 
@@ -72,10 +72,10 @@ where prefix and suffix compose the unary contexts determined by the W probes be
 * If i = p and the suffix is the identity, use A and, for repeated positions, W. Two positive contributions have strictly smaller combined score. In the remaining tight case the scan agrees.
 * If i = p and the suffix is proper, use B. At a size tie the prefix costs zero and the suffix has one application. The scan keeps it unless it comes from the returning position itself. In that case all formal labels of the suffix already occur in B. Replacing the fresh unary symbol loses a distinct label, [making the estimate strict](../formal/CallbackPattern.lean).
 
-## Independent check and next question
+## Independent check and application
 
 [The finite evaluator](callbacks_check.py) computes outputs by running the original caller and its ground gates. For each selected child it tries subsets of probes against every replacement in a finite callback menu. On 99,709 trials with two or three children it found 19,348 changed results. In 268 the cheapest sufficient probe set plus one used the full budget. These counts are computational evidence. They cover a finite menu of unary words.
 
 One tight example uses a returning position followed by another call to the same position. Compare `M q = f (q a)` with `M' q = f (q (q a))`. They agree on W and A. The caller `k (λx. k (λ_. x))` returns `f (f a)` on M and `f (f (f a))` on M'. The scan returns `f a` on M. The fresh unary experiment on M has two applications and one formal label. Its score is 9 and the original score is 10.
 
-The next question is whether one minimum-cost term with the gates available can enforce this bound on every path simultaneously. It requires a strict decrease after normalization and a width argument when the gates are put back. In a gate branch the new unary binder does not occur in the expression for zⱼ. Counting all enclosing function binders would miss this distinction.
+[A least-cost term](callback-width.md) enforces the bound simultaneously on the trials. When the gates are put back, the new unary binder does not occur in the expression for zⱼ. This gives a bound on live width.

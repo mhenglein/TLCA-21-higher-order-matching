@@ -106,7 +106,15 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "CallbackPattern CallbackPrefix CallbackSupplies CallbackInspect "
            "CallbackFinite CallbackVisit CallbackGate CallbackGreedy CallbackBalance "
            "CallbackSpend CallbackSwitch CallbackSyntax CallbackSpine CallbackClass "
-           "CallbackSplice").split()
+           "CallbackSplice "
+           "CallbackBind CallbackCurry CallbackProgram CallbackBranch CallbackCode "
+           "CallbackSumRate CallbackRates CallbackPart CallbackSafe CallbackPrice "
+           "CallbackVector CallbackRowTerm CallbackChoice CallbackPaid "
+           "CallbackEntries CallbackFixed CallbackRigid CallbackSequence "
+           "CallbackPath CallbackSmall CallbackDraw CallbackFold CallbackInk "
+           "CallbackCut CallbackSlots CallbackSums CallbackTerm CallbackShrink "
+           "CallbackBudget CallbackWidth CallbackBound CallbackDecide "
+           "CallbackExamples").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
