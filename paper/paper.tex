@@ -10794,15 +10794,25 @@ of the edges only. The graph is finite even with no bound on
 the number of arguments allowed in this definition.
 
 \block{Products of edges.}
-Within one block let each independent coordinate choose between
-the two ends of one edge. A variable reading that coordinate
-gives a related column for the per-code bound $L$ of
-Section~\ref{blozero}. Indeed, for each argument of $H$ the
-choice between $x_i,y_i$ is determined by that same coordinate,
-so the proof of Proposition~\ref{bloadvance} applies. The constant
-column of $H$ is related by its probe derivation. Apply the arrow
-clause $r$ times. Neither this step nor the constant-column
-proof charges the number of arguments of $H$ to $L$.
+Take at most $d$ rows within one block. Let each coordinate
+choose between the two ends of one edge. Use the relation of
+Section~\ref{blozero} on \emph{columns}. At ground type the
+truth of each test at each slot must depend on at most $L(c)$
+coordinates. There is no comparison of two endpoint values by
+the two-row order. The endpoints may give different answers.
+
+For each argument of $H$, form the column choosing $x_i$ or
+$y_i$ by the same coordinate as the edge. Give this column
+related inputs down to ground. For any code $c$, fixing the
+selector fixes which member's determination rule to use. Fix
+also the supports for all proper-subtree tests of the inputs.
+The cost is at most $1+sVH D_0^{|c|-1}\le L(c)$ as in
+Proposition~\ref{bloadvance}. Thus each argument column is
+related. Independently, lift the constant column of $H$ by
+its probe derivation on these rows. Applying its arrow clause
+$r$ times gives a related edge column. We never sum the costs
+of the $r$ columns. The palette bound is on the types of the
+varying inputs, with no arity restriction on the fixed $H$.
 
 All of $E_a$ lies in one component by taking $H$ to be identity.
 Under the larger budget of Section~\ref{routeedgecap}, no edge
@@ -10810,7 +10820,8 @@ leaves $E_a$. Otherwise take $m=L(c)+1$ independent
 copies of this edge for the test in Theorem~\ref{routebound}.
 The input probes and seed are constant inside columns. The
 expression for the composed test therefore has support at most
-$L(c)$, contrary to that theorem. The row bound for this argument follows next.
+$L(c)$, contrary to that theorem. In particular the identity
+and constant from Section~\ref{blolimit} lie in distinct components.
 
 \block{Example.}
 For distinct observable ground constants $a,b:i$, the functions
@@ -10952,7 +10963,10 @@ of edges or vertices by a row map. Section~\ref{routeedges}
 and the preservation proof of Section~\ref{blozero} give the
 $L(c)$ bound on this product, for any fixed valid query.
 Lemma~\ref{edgelemma} gives the new bound on the full block.
-Summing over codes, queries and labels costs at most $MVW''$.
+Summing over pool codes, valid queries and labels costs at
+most $MVW''$. These are sets of raw coordinates on the original
+grid. The relation for partial codes is used on the restrictions
+only. An actual slot fails when no pool code succeeds.
 
 At a binder write any preimage of the required value in the
 unused coordinate. On reselecting labels compose patterns with
@@ -10969,6 +10983,52 @@ Thus the separating deep variable must change component.
 The missing step is to exclude arbitrarily large simultaneous
 failures even with these changes. The graph need not collapse
 all functions with the same head.
+
+\newsection{Computing the edges at a fixed budget}\label{routepair}
+
+First the apparent unbounded arity in Section~\ref{routeedges}
+can be removed. In any witness for an edge, identify positions
+with the same triple $(b_i,x_i,y_i)$. Abstract one variable for
+each distinct triple and pass it to $H$ at all corresponding
+positions. This new function is inside by closure under term
+evaluation with $H$ as a parameter. The two applications are
+unchanged. It suffices to try arities up to
+$\sum_{b\in U}|E_b|^2$. For each resulting type compute its
+inside values using the finite probe palette of
+Section~\ref{roworder}, including that type and its subtypes.
+At fixed $d$ there are finitely many worlds of at most $d$
+rows with subsets of the possible typed columns as givens.
+Iterate the derivation rules to closure. The premises at a
+lambda range over finite tables and row maps. The definition
+of $E$ then uses only finite tests.
+
+\block{A larger graph using two rows.}
+Take one world of two rows with constant probe columns and
+all ordered pairs $(x,y)\in E_b^2$ at palette types as givens.
+Join $v,w$ at palette type $a$ if the column $(v,w)$ has a
+long derivation there at budget $d$. This graph too is computable
+by the same finite closure. The extra givens have palette types,
+so the argument discarding outside probes still applies.
+Each entry is inside by \src{RowOrder}{at_row}. Interchanging
+the rows preserves the givens. Every earlier edge qualifies by
+pulling in the constant column of $H$ and applying it to the
+indicated pairs.
+
+Proposition~\ref{componentprop} still holds for this graph.
+In the product-of-edges argument, map each test row to the
+endpoint it takes on the coordinate under consideration.
+Each given pulls back either to a fixed probe or to an $E$
+choice on this one coordinate. Apply derivation preservation
+from Section~\ref{blozero} with this row map. This proves the
+same edge bound, so the no-edge argument and the entire
+component proof apply.
+
+Moreover, two rows of a long derivation at $d$ give adjacent
+outputs whenever every given restricts to a derivable pair.
+Use \src{RowKripke}{substitute} into the two-row world.
+This permits comparing actual pairs of rows, without requiring
+a common expression for all outputs. There is still no bound
+on the budget at which a missed negative can be excluded.
 
 \newsection{Retractions, verification and remaining work}
 

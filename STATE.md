@@ -99,7 +99,7 @@ The [verification record](results/verification.json) covers 254 modules, 1,885 n
 
 ## On paper
 
-[Grouping connected functions](paper/paper.pdf#page=208). At each type join outputs of one common inside function on two tuples of E values. A bound on the number of coordinates needed by a test on each product of edges extends to whole components, with a larger bound. The [argument](paper/paper.pdf#page=210) adapts Nisan and Szegedy. The [finite check](research/component_check.py) shows why a local bound need not hold unchanged. [Proposition 139](paper/paper.pdf#page=211) forces a change of component on the deep variables.
+[Grouping connected functions](paper/paper.pdf#page=208). At each type join outputs of one common inside function on two tuples of E values. A bound on the number of coordinates needed by a test on each product of edges extends to whole components, with a larger bound. The [argument](paper/paper.pdf#page=210) adapts Nisan and Szegedy. The [finite check](research/component_check.py) shows why a local bound need not hold unchanged. [Proposition 139](paper/paper.pdf#page=211) forces a change of component on the deep variables. [Section 212](paper/paper.pdf#page=212) gives a finite arity bound for testing edges and an alternative construction by derivability on two rows.
 
 [Reconstructing lookup tables](paper/audit.pdf#page=19). For each right leaf and each equation, replay the prescribed number of steps on the common partial tree, rejecting any inspection of a hole. This tests ordinary plays. We have no proof producing such data from an arbitrary unfolded tree.
 
