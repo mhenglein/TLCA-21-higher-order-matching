@@ -11804,10 +11804,14 @@ probes to constant probes. Use substitution on each argument,
 keeping the rigid head itself. The same conjunction argument
 now bounds sensitivity, again impossible.
 
-Thus a direct argument supplies the head on the full list.
-Apply the construction of Section~\ref{routecalls} directly
-to this spine (\src{CallRoute}{follow}). We have already
-proved the head assertion without assuming $x\notin E_a$.
+Read \src{CallHead}{open_table} backwards through the function
+premise of each application. The only other neutral rules are
+variable and constant. The preceding exclusion leaves a direct
+input variable. This starts \src{CallHead}{Spine} by its head
+rule. Reattach each application with its original argument
+derivation by the spine application rule. Thus
+\src{CallRoute}{follow} applies directly, without using
+\src{CallHead}{table} or assuming $x\notin E_a$.
 There are finitely many positions and maps on the full query
 lists. Keep one choice on a cofinal subsequence. Validity has
 stabilized there on both lists, so the same position, query
@@ -11835,13 +11839,13 @@ $(v_l(s),v_l(t))$ for some $l$. All the excluded bits agree
 on this pair, verifying \src{RootPart}{Smaller} for these
 $q,r$ simultaneously at every required $u$. The function $x$
 compares with itself. By \src{RootPart}{transmit} some input
-loses $b$ at a common call. By pigeonholing, a single argument
-position and call work for arbitrarily many switches. Freeze
-the other coordinates. The argument has lower order but
-its column still uses the original letters of type $a$.
-The argument position obtained by this proof need not be the
-head position. An order drop in the result column does not
-imply one for the letters.
+loses $b$ at a common call. If the excluded union has size at
+most $D$, in each original dimension $m>D+1$ some pair $(l,u)$
+works on at least $(m-1-D)/\sum_l N(a_l)$ switches, where
+$a_l$ is input type $l$. Freeze all other coordinates and keep
+one such pair along a subsequence. This lowers the order of
+the tested column. The letters still have type $a$, and $l$
+need not be the head position.
 
 
 
@@ -11921,9 +11925,10 @@ across rows for each proper subtree of $c$. The truth may vary
 between calls. This uses all slots.
 
 \begin{theorem}\label{factorone}
-Allow arbitrary constant inside columns. Require every other
-given to be uniform on the proper tests. For each such given
-of type $a$ ending at $i$, require $N(a)\le d$ and require
+Allow arbitrary constant inside columns. Require every varying
+given column itself to be uniform on the proper tests across
+all rows. For each varying given of type $a$ ending at $i$,
+require $N(a)\le d$ and require
 every direct argument ending at $i$ to be ground.
 For a derived column of type $i$ and a fixed slot, the bit
 testing $c$ is either constant or exactly the bit testing $c$
@@ -11991,8 +11996,8 @@ Take $c=h\,a$ in Section~\ref{staronce} with proper tests $h,a$.
 Both are constant-code tests. On any product of the two numerals,
 every derived column is uniform on these tests. Indeed
 \src{StarUnary}{same_leaf} applies at either serial and any
-slot. Use \src{CallCode}{along} between any two rows in both
-directions and supply common inside arguments. The leaf $a$
+slot. Apply \src{CallCode}{along} in each direction to the
+two rows, then use the same inside arguments. The leaf $a$
 witnesses the hypothesis at the result atom.
 
 Give a second derivation any number of these columns of order
