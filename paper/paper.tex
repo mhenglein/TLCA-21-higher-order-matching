@@ -7983,18 +7983,19 @@ of $H$-inputs still to consider.
 The following argument applies to the observable classes of
 Section~\ref{interpolatecols}, even with more atoms. Mark some
 input variables of type $H=(i\to i)\to i$, for a fixed atom $i$.
-Keep all other types arbitrary. For each marked input use
+Other input types may be arbitrary. For each marked input use
 $\pi(h)=\lambda y:i.h(\lambda z:i.y)$ as in
 Section~\ref{wordsubst}. Use the spare in place of $d_0$ in
 $\widehat{x}$ if necessary. We still have $\pi(\widehat{x})=x$.
 
 \begin{prop}\label{projectfew}
-Let $F$ be an operation agreeing on each list of at most $r$
-assignments with some term whose long form has at most $B$
-leaves. Suppose $r\ge 2(B+1)$. All but at most $B$ marked
-inputs can be replaced by unary inputs. The resulting operation
-still agrees locally with terms on $r$ rows, and a term for it
-gives one for $F$.
+Let $F:Q_\Gamma\to Q_i$ agree on each list of at most $r$
+assignments with a $\beta$-normal, $\eta$-long term with at most
+$B$ leaves. Suppose $r\ge 2(B+1)$. All but at most $B$ marked
+inputs can be replaced by fresh inputs $x:i\to i$. Put
+$G=F[\widehat{x}/h]$ for these replacements. Then $G$ agrees
+locally with terms on $r$ rows, with no leaf bound asserted,
+and a term for $G$ gives one for $F$.
 \end{prop}
 \begin{proof}
 Call a marked coordinate essential here if two assignments
