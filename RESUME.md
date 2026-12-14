@@ -1,12 +1,12 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/52094bde8e3a6dd4fff7b779d2b7d58de5791fb3) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/b5efe5a6be3d85ef6b0e66f9da7232dab9b3699d)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/9bfbcda847c7c73c1ef1414a26e0eefffa1bb7fa) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/be4574ba9ab80bb2dd72c92cf9066c5a93ee09ad)
 
-Main includes the verified work through `5d348caba1194f95462d135367a750c5cd9b8db0` and supersedes the earlier draft for those results. This snapshot uses research revision `5d348caba1194f95462d135367a750c5cd9b8db0`. This draft now matches the published research. Earlier work is preserved in the branch history.
+Main includes the verified work through `313d220f86e17520ca3c18491c279f04801f7216` and supersedes the earlier draft for those results. This snapshot uses research revision `313d220f86e17520ca3c18491c279f04801f7216`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-The bound counts repeated first-order calls across a minimum solution. Test whether first uses can be bounded without restricting the result types. General decidability remains disputed.
+Main contains the replayed transfer of Tsukada’s reduction, including ScanJoin inside research/scans for the separate 4.34.1 build. The provisional core placement and Segment modules require the complete 4.33.1 audit. Reconcile the duplicate ScanJoin location and keep the two search paths isolated. Recheck the single-equation receipt after any move. The separate queue argument still has a control premise.
 
 ## Verification
 
@@ -20,4 +20,15 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-The previous draft is superseded by main. Only this resumption note differs.
+- `formal/ScanJoin.lean`
+- `formal/SegmentActive.lean`
+- `formal/SegmentAnd.lean`
+- `formal/SegmentGates.lean`
+- `formal/SegmentMask.lean`
+- `formal/SegmentSites.lean`
+- `formal/SegmentStack.lean`
+- `formal/SegmentWide.lean`
+- `formal/axioms.json`
+- `research/loft.md`
+- `research/segments.md`
+- `scripts/check.py`

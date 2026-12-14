@@ -1,0 +1,370 @@
+{
+  "lean": "4.34.1",
+  "upstream": "https://github.com/agent-tsukada/hom-lean",
+  "revision": "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0",
+  "upstream_lean_sha256": "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635",
+  "imported_sources_sha256": "2b390aac3a7acd57aa9c2d5554047ade3326b443c83bc304ed06bbb6afdb3186",
+  "modules": {
+    "external": [
+      "AsciiNotation",
+      "GroundConversion",
+      "TypedSpines",
+      "PaperSyntax",
+      "TermNotation",
+      "Queries",
+      "Chain",
+      "ChainSemantics",
+      "Surface",
+      "TwoValued",
+      "Deduplication",
+      "Body",
+      "Reification",
+      "Replay",
+      "OrderLists",
+      "CanonicalBase",
+      "Spine",
+      "Routes",
+      "ScanLists",
+      "Reentry",
+      "RingPaid",
+      "SupportElimination",
+      "RingForms",
+      "Purification",
+      "BodyRelations",
+      "StateTrees",
+      "Distribution",
+      "StateProbes",
+      "Wrappers",
+      "Expansion",
+      "Pullback",
+      "StateLinks",
+      "Payment",
+      "Coverage",
+      "ChainExtraction",
+      "ExtractedWord",
+      "FirstCalibration",
+      "QueryFragment",
+      "PCP",
+      "OrderQueries",
+      "DoubleScan",
+      "GapQueries",
+      "NextQuery",
+      "Canonical",
+      "PCPWords",
+      "Lexical",
+      "Factorization",
+      "ListOrder",
+      "FinalCalibration",
+      "Intervals",
+      "Decoding",
+      "TripleVisit",
+      "Encoding",
+      "Reduction",
+      "Computability.Programs",
+      "Computability.Lists",
+      "Computability.Numbers",
+      "PostInterface",
+      "BinaryCards",
+      "RowHistory",
+      "PointedRows",
+      "TapeMachine",
+      "HaltingReduction",
+      "MachineDiagonal",
+      "MachineEncoding",
+      "BinarySyntax",
+      "Computability.Printing",
+      "Computability.Alphabet",
+      "Computability.Templates",
+      "Computability.PCPPrinter",
+      "SymbolicTelescope",
+      "WitnessRoundtrip",
+      "PhysicalIndices",
+      "NormalForms",
+      "Visit.Spines",
+      "Visit.Terms",
+      "Visit.Semantics",
+      "Visit.Queries",
+      "Visit.FirstOccurrence",
+      "Visit.Execution",
+      "Visit.FirstCoverage",
+      "Visit.Installation",
+      "PaperOrders",
+      "LabelIndices",
+      "MatchingSyntax",
+      "PaperAlphabet",
+      "PaperInstance",
+      "Computability.Regular",
+      "Computability.Control",
+      "Computability.Pointed",
+      "Computability.Tape",
+      "Computability.Bank",
+      "Computability.StackLanguage",
+      "Computability.TreeBits",
+      "Computability.Registers",
+      "Computability.TreeRead",
+      "Computability.StackPacking",
+      "Computability.Histories",
+      "Computability.ProgramCards",
+      "Computability.Evaluator",
+      "Computability.Universal",
+      "Computability.Diagonal",
+      "Computability.MachineSimulation"
+    ],
+    "formal": [
+      "Syntax",
+      "Semantics",
+      "Normal",
+      "Generate",
+      "Support",
+      "Search"
+    ],
+    "bridge": [
+      "ScanJoin",
+      "ScanEmbed",
+      "ScanCollapse",
+      "ScanValues",
+      "ScanRows",
+      "ScanPost",
+      "ScanSyntax",
+      "ScanParse",
+      "ScanBits",
+      "ScanWrite",
+      "ScanPrintRows",
+      "ScanEffective",
+      "ScanSignature",
+      "ScanMachine"
+    ]
+  },
+  "axioms": {
+    "Matching.Scan.back": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.base": [],
+    "Matching.Scan.closed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.degree": [],
+    "Matching.Scan.down": [
+      "propext"
+    ],
+    "Matching.Scan.eff_lines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.effective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.encode_in": [],
+    "Matching.Scan.encode_out": [],
+    "Matching.Scan.eq_lines": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.eq_number": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.eq_type": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.equivalent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.expand_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.expand_node": [
+      "propext"
+    ],
+    "Matching.Scan.faithful": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.fifth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.fifth_undecidable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.from_stated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.gather_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.ground": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.interpret": [
+      "propext"
+    ],
+    "Matching.Scan.ix_name": [],
+    "Matching.Scan.language_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.left_eff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.mono_code": [],
+    "Matching.Scan.mono_one": [],
+    "Matching.Scan.no_machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.no_machine_on_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.no_program": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.one": [],
+    "Matching.Scan.open_reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.pair_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.paired": [
+      "propext"
+    ],
+    "Matching.Scan.parse_shape": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.promote": [],
+    "Matching.Scan.put_code": [],
+    "Matching.Scan.put_ren": [],
+    "Matching.Scan.put_sub": [],
+    "Matching.Scan.read_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.read_context": [],
+    "Matching.Scan.read_ix": [],
+    "Matching.Scan.read_symbol": [
+      "propext"
+    ],
+    "Matching.Scan.read_term": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.read_ty": [],
+    "Matching.Scan.recovery": [
+      "propext"
+    ],
+    "Matching.Scan.reduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.ren_code": [],
+    "Matching.Scan.rendering": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.retract": [],
+    "Matching.Scan.right_eff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.row_back": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.row_eqn": [
+      "propext"
+    ],
+    "Matching.Scan.row_forward": [
+      "propext"
+    ],
+    "Matching.Scan.rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.shift_code": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.side_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.simple_move": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.simple_pair": [],
+    "Matching.Scan.simple_put": [],
+    "Matching.Scan.simple_ren": [],
+    "Matching.Scan.simple_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.single": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.system_lines": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.tail_eff": [],
+    "Matching.Scan.transport": [],
+    "Matching.Scan.typed_term": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.undecidable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.up": [],
+    "Matching.Scan.write_left": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.write_right": [
+      "propext"
+    ],
+    "Matching.Scan.write_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "fresh_replay": [
+    "ScanMachine"
+  ]
+}

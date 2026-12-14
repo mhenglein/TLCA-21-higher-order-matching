@@ -1,20 +1,24 @@
 # TLCA 21. Higher-order matching with many atoms
 
+**Undecidable, already with one fifth-order unknown.** [Takeshi Tsukada’s preprint](https://hexagonmath.org/pdf/2612.02069v1) gives the reduction. We [checked the transfer](research/scans/README.md) to one ground equation in this repository, with unrestricted typed solutions. The hard inputs use a single base type, so they also rule out an algorithm for arbitrarily many base types. [Lean theorem](research/scans/ScanMachine.lean) · [Reproduce](research/scans/README.md#reproduce)
+
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
-[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses. General decidability remains disputed.
+[A restricted decision procedure](research/loft.md) allows several operations in one callback. Separately, the [single-equation queue construction](research/undecidability/equation.md) depends on an unproved control premise.
+
+[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses.
 
 **[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md)** to check the body below a prescribed depth-n prefix. The equation itself admits a constant solution. The example leaves the minimum size of solutions in general unsettled.
 
 **Testing undecidability.** [One witness works for every rule count](research/undecidability/README.md) in the direct βη version of the five-test construction. The β-only reduction therefore needs a different encoding here. Neither direction is settled in general.
 
-**Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. The counterexample leaves the general stopping problem open.
+**Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. This example concerns the three-call test alone.
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
-**Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
+**Decidable fragments.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
 **Unary callbacks at arbitrary target height.** [Lean computes a sufficient width](research/relay.md) when each direct parameter of an unknown has order at most three or type `((o → o) → … → (o → o) → o) → o` at any atom o. [The decision](formal/RelayDecision.lean) allows sharing and repeated calls. It covers the [growing-width and reentry examples](formal/RelayExamples.lean).
 
@@ -28,7 +32,9 @@
 
 **Repeated first-order calls.** At every order, [Lean bounds nested repeats](research/selector-use.md) of order-two variables across a minimum solution by the target head count minus one. The [growing-width family](formal/SelectorUseDepth.lean) has a unique long solution with zero repeats. Its required width still grows.
 
-**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. **These results do not refute decidability.**
+**Several operations in one callback.** [Lean decides another fragment](research/loft.md) through order six. Each high variable takes one callback. The callback receives ground inputs and operations, each acting on a function of ground inputs. The sorts and arities can differ. [Both verdicts](formal/LoftPair.lean) occur beyond six earlier checks.
+
+**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. The separate reduction above establishes undecidability.
 
 **Combining tests under binders.** [Lean gives strictly cheaper tests](research/choices.md) when a ground template combines children and one child alone fails. [An order-five pair](formal/ChoiceGates.lean) forces a choice that needs more than independent selections.
 
@@ -153,7 +159,7 @@ python3 -B research/move_check.py
 python3 -B research/neutral_check.py
 ```
 
-The first command compiles 749 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,153 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The first command compiles 796 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,337 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

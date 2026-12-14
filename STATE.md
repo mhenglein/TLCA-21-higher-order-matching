@@ -2,9 +2,11 @@
 
 [Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
-## Active research plan
+## Decision status
 
-Use this split for subsequent work and handoffs. Keep both papers readable on their own.
+[Tsukada’s reduction and its transfer](research/scans/README.md) give a negative answer in the repository formulation. One ground equation with a single fifth-order unknown suffices. The separate scripts for unrestricted hardness and the decidable fragments use different Lean versions. The papers linked above predate the new result.
+
+## Earlier research plan
 
 * **75% for the independent decision proof.** [Main PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex). Seek a computable sufficient width or another stopping proof for unrestricted positive simply typed βη matching with arbitrarily many base types. Use the verified foundation. Do not depend on disputed steps in Stirling. Test special cases only when they address a specific general step. Finish the Lean proof of termination, soundness and completeness, then repeat the axiom audit, clean kernel replay and independent review.
 * **25% for the proof audit.** [Audit PDF](paper/audit.pdf) · [LaTeX](paper/audit.tex). Check both counts, their assumptions and possible repairs, unfolding and extraction. Distinguish false intermediate statements, unsupported inferences and open verification questions. Keep the attribution and exact source references. A problem in one proof does not refute decidability.
@@ -12,6 +14,8 @@ Use this split for subsequent work and handoffs. Keep both papers readable on th
 Publish only independently established results and public sources. Record which arguments have Lean proofs. Preserve the stable main paper paths and build both PDFs from their editable sources. Keep all project changes here.
 
 ## Established
+
+* [One callback with several operations](research/loft.md). In a minimum on trials, a path contains at most the sum of 3h−1 selected calls for h output heads per trial. Each operation takes one operand with ground inputs. The recursive type check gives [both verdicts](formal/LoftPair.lean) at order six and [one replacement](formal/LoftSuite.lean) for all qualifying probes. A private function breaks the conversion at order seven.
 
 * [Repeated first-order calls](research/selector-use.md) in any minimum long solution over the allowed alphabet total strictly fewer than the heads of the normal target. Each use under an earlier call of the same order-two variable counts once. The [growing-width family](formal/SelectorUseDepth.lean) forces one long answer with zero repeats. The number of distinct live binders still needs an input-dependent bound.
 
@@ -121,7 +125,7 @@ The [width test](formal/Whole.lean) at any order decides whether a closed long s
 
 [A sufficient row budget](formal/RowTransfer.lean). Lean proves the conditional equivalence for the unannotated row rules. Use one family of columns at n rows and a comparison budget d of at least two. A larger derivation transfers to a smaller world with separately derivable inputs. The test at max(d,n) is complete if the closure and recovery conditions in [Theorem 86](paper/paper.pdf#page=125) hold. Both this theorem and the executable verdict above use only `propext` and `Quot.sound`.
 
-The [verification record](results/verification.json) covers 749 modules, 4,153 named theorem checks, 79 example outputs and a fresh kernel replay. The compiler revision and the digest of each module appear there. The [inventory](formal/axioms.json) gives the exact axiom set for each theorem. The proofs of `PathWords.equivalent`, `PathWords.retract_iff` and `TargetTypes.confined` use `propext` and `Quot.sound`. The guarded `PathWords.decision` also uses `Classical.choice`. `GroundSite.split` and `GroundSite.exact_branches` use `propext` and `Quot.sound`. The trial bound and the resulting decisions also use `Classical.choice`. `RepeatedFeed.retract` and `RepeatedFeed.accepts_iff` use `propext` and `Quot.sound`. `RepeatedFeed.verdict` also uses `Classical.choice`. `Permissions.support`, `Permissions.sound` and `Permissions.exists_iff` use `propext` and `Quot.sound`. The executable support theorem `Permissions.compute` and the conditional `Permissions.decision` also use `Classical.choice`. The [review](reviews/2026-12-14.md) is internal.
+The [verification record](results/verification.json) covers 796 modules, 4,337 named theorem checks, 79 example outputs and a fresh kernel replay. The compiler revision and the digest of each module appear there. The [inventory](formal/axioms.json) gives the exact axiom set for each theorem. The proofs of `PathWords.equivalent`, `PathWords.retract_iff` and `TargetTypes.confined` use `propext` and `Quot.sound`. The guarded `PathWords.decision` also uses `Classical.choice`. `GroundSite.split` and `GroundSite.exact_branches` use `propext` and `Quot.sound`. The trial bound and the resulting decisions also use `Classical.choice`. `RepeatedFeed.retract` and `RepeatedFeed.accepts_iff` use `propext` and `Quot.sound`. `RepeatedFeed.verdict` also uses `Classical.choice`. `Permissions.support`, `Permissions.sound` and `Permissions.exists_iff` use `propext` and `Quot.sound`. The executable support theorem `Permissions.compute` and the conditional `Permissions.decision` also use `Classical.choice`. The [review](reviews/2026-12-14.md) is internal.
 
 [One finite relation](formal/OneWorld.lean). At stage k, try depth k + 1 and look for a relation on k + 1 positions that separates every candidate assignment giving the target. The relation may contain columns with no term representative. [Packing](formal/Packing.lean) proves equivalence of eventual rejection with rejection by the row test without path restrictions. The packing proof uses classical choice. Enumeration at a given size is executable without constructing the packed relation.
 
@@ -221,7 +225,7 @@ The [verification record](results/verification.json) covers 749 modules, 4,153 n
 
 [The audit, §6](paper/audit.pdf#page=6) gives a decreasing integer for each run of typed compositions with fixed nodes. The initial sum depends on a solution. It gives no bound on restarts and does not verify preservation of plays or extraction.
 
-## Open in this verification
+## Earlier open questions, before the fifth-order reduction
 
 It now suffices to find an effective function `k : Problem → Nat` and prove
 
