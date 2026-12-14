@@ -20,11 +20,13 @@ is the Church type. With a register `T = C → … → C → C`, try
 ```text
 H = T → A
 S = T → T → (T → T → A) → A
-Y = T → H → S → S → S → A
+Y = T → T → H → S → S → S → A
 ```
 
-This drops the second atom and reduces the order of the unknown by
-one. It also lets a substitution put an operation inside a register
+The [unknown](AdvDirectOps.lean#L104) takes two initial registers.
+The old proof obtained a spare register by returning early from a
+callback. With direct answers we supply it explicitly. This drops the
+second atom and reduces the order of the unknown by one. It also lets a substitution put an operation inside a register
 or a register inside an operation. The preceding example is why we
 cannot assume these terms respect the intended input boundaries.
 
@@ -52,12 +54,23 @@ cannot assume these terms respect the intended input boundaries.
   positive sample](AdvDirectWorld.lean#L332) rules out all failure
   cases uniformly in the enlarged family. Pointwise definability is
   required for the [fresh endpoint argument](AdvProbeIterator.lean#L130).
+* [Registers](AdvDirectRegister.lean#L138) are probed in fresh
+  numerical inputs. A [child](AdvDirectRegister.lean#L187) first
+  receives two fresh registers. Its one circuit must work for all
+  choices of those registers. Both [typed operations](AdvDirectOps.lean#L163)
+  preserve the relation, so [any closed replacement](AdvDirectOps.lean#L270)
+  does too.
+* [Converse](AdvDirectConverse.lean#L103). The [one equation](AdvDirectConverse.lean#L28)
+  has Church two as its right side. Its first test ensures one genuine
+  positive answer. If the total is 2, the same holds in the predicting
+  circuit. The [gate argument](AdvDirectConverse.lean#L81) yields a
+  winning plan. This implication has no restriction on the form of a
+  closed replacement.
 
 ## What remains
 
-Verify the supplied operations in this relation, including a child
-that can mention older registers. Then show both directions for closed
-syntax, check the numerical target and print the whole equation from a
-machine code. These obligations remain separate from the arithmetic
-lemma above. Run `python3 -B research/undecidability/check.py` to check
-the current results together with the earlier proof.
+Build the witness for a winning plan, check the precise input fragment
+and print the whole equation from a machine code. The converse alone
+does not establish undecidability. Run
+`python3 -B research/undecidability/check.py` to check the current
+results together with the earlier proof.

@@ -51,7 +51,7 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit `--proof`. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,537 local theorems across 50 queue files and builds 85
+  It audits 1,578 local theorems across 53 queue files and builds 85
   foundation modules. Both modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
@@ -93,7 +93,7 @@ unbounded length.
 ## Other results and proof history
 
 * [The order-seven experiment](direct.md) tests direct answers.
-  Its arithmetic and binder lemmas are partial results.
+  The direction from a solution to a winning plan is checked.
 * [Single occurrence](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
   works independently of queue machines.
