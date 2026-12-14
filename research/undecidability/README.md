@@ -8,10 +8,11 @@ arity grows with the machine. [Both sides and a complete family of witnesses](Ad
 use only these atoms and no constants. Open solutions give the same
 answer.
 
-The [source argument](queue.md#why-this-is-an-undecidable-source) reduces directed word
-reachability to queue acceptance. This gives an undecidability argument
+[Source.reduction](AdvThue.lean) proves both directions from finite
+directed word reachability to matching. This gives an undecidability argument
 for [TLCA 21](../problem.md). The external source theorem and the
-computability inference are separate from the checked equivalence.
+[effectiveness argument](source.md) are separate from the checked
+equivalence.
 The conclusion conflicts with [Stirling's claim](https://lmcs.episciences.org/757/pdf#page=3).
 [Issue #2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2)
 tracks independent review.
