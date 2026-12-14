@@ -5909,5 +5909,84 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Rows.reindex": [],
+  "Matching.Rows.pull": [],
+  "Matching.Rows.invoke": [],
+  "Matching.Rows.preserve": [],
+  "Matching.Rows.reflect_reify": [],
+  "Matching.Rows.constants": [],
+  "Matching.Rows.characterize": [],
+  "Matching.Rows.canonical_iff": [],
+  "Matching.Rows.substitute": [],
+  "Matching.Rows.application": [],
+  "Matching.Rows.term": [],
+  "Matching.Rows.evaluate": [],
+  "Matching.Rows.invariant": [
+    "propext"
+  ],
+  "Matching.Rows.read_of_win": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.simultaneous": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.reject": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.reject_read": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.separator": [
+    "propext"
+  ],
+  "Matching.Rows.same": [],
+  "Matching.Rows.decrease": [
+    "propext"
+  ],
+  "Matching.Rows.enter": [
+    "propext"
+  ],
+  "Matching.Rows.inside_app": [
+    "propext"
+  ],
+  "Matching.Rows.at_row": [
+    "propext"
+  ],
+  "Matching.Rows.sides": [
+    "propext"
+  ],
+  "Matching.Rows.probe": [
+    "propext"
+  ],
+  "Matching.Rows.observe": [
+    "propext"
+  ],
+  "Matching.Rows.constant_below": [
+    "propext"
+  ],
+  "Matching.Rows.compare_rows": [
+    "propext"
+  ],
+  "Matching.Rows.reflexive": [
+    "propext"
+  ],
+  "Matching.Rows.transitive": [
+    "propext"
+  ],
+  "Matching.Rows.diagonal": [
+    "propext"
+  ],
+  "Matching.Rows.term_below": [
+    "propext"
+  ],
+  "Matching.Rows.allowed_term": [],
+  "Matching.Rows.realize": [
+    "Quot.sound",
+    "propext"
   ]
 }

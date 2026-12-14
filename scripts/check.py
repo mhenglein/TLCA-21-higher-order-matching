@@ -43,7 +43,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "RowMerge StirlingBoundTables StirlingBoundCalls StirlingBoundCount StirlingBoundSizes "
            "StirlingBoundTerms StirlingBoundWitness StirlingBoundSyntax StirlingBoundEnvironments "
            "StirlingBoundLower StirlingBoundArithmetic StirlingBoundBeta StirlingBoundParameters "
-           "StirlingBoundGame StirlingBoundTermination StirlingBound").split()
+           "StirlingBoundGame StirlingBoundTermination StirlingBound "
+           "RowKripke RowOrder").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
