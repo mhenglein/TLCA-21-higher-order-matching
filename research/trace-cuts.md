@@ -13,8 +13,11 @@ Above a threshold computed from Γ, **one term per group at width n
 suffices to get one term for the whole list at width n**. In each
 group we also get a common order of first visits, preserved by
 independent mixing of the supplies. These results have Lean proofs
-at arbitrary order. Finding a sufficient n inside the groups
-remains **open**.
+at arbitrary order. [There is no computable sufficient width in general](scans/README.md#one-ordered-group-is-enough).
+The ordered rows of Tsukada’s reduction form one group. One fixed
+row supplies a prefix of every raw visit word for every marking. Its
+demand and the remaining demands separately fit at width zero.
+[Joint realization is undecidable](scans/ScanVisitMachine.lean).
 
 ## Reading the visits
 
@@ -210,7 +213,7 @@ on 295,361 word lists and 129 lists of first-order selectors. The
 latter check closes the observations under arbitrary terms built from
 the supplied binary operations, darkness and the indicated bits.
 
-**Next question.** Can one shorten a compulsory prefix using the
+**Question for restricted families.** Can one shorten a compulsory prefix using the
 freedom to mix its parameter supplies while retaining the actual
 outputs on the original trials? A solution must preserve the required
 interactions below the first head. The order condition alone gives

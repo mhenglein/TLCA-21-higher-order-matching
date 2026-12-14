@@ -6,9 +6,11 @@
 
 **Undecidable.** The [checked single-equation reduction](research/scans/README.md) from binary PCP uses [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). It rules out a general Turing decider already at order five over one atom. The earlier PDFs and notes record the search for a positive proof and the separate numerical audit. Dates and open questions there should be read historically. [No computable width suffices](research/scans/ScanNoWidth.lean) even on the reduction image. Earlier decidable fragments remain valid.
 
-**Next question.** Identify a maximal group of first-visit tests that defeats a proposed estimator. Also seek an explicit unsolvable input surviving every stage of [the relaxed search](formal/LimitTest.lean). The machine theorem alone does not name such an input. External review of the audit remains welcome.
+**Next question.** Seek an explicit unsolvable input surviving every stage of [the relaxed search](formal/LimitTest.lean). The machine theorem alone does not name such an input. External review of the audit remains welcome.
 
 ## Established
+
+* [One ordered group](research/scans/README.md#one-ordered-group-is-enough). In the original rows one fixed trial supplies a prefix of every visit word, repetitions included. Satisfying the first trial and satisfying all others each cost width zero. Their simultaneous realization is undecidable. [An estimator-dependent table](research/scans/ScanVisitChallenge.lean) defeats any proposed total width program.
 
 * [Width lower bound](research/scans/README.md#why-no-computable-width-works). Distinct active positions in Tsukada’s extraction require distinct free function variables in a subterm. A [finite program](research/scans/ScanBounded.lean) tests the resulting length bound. This proves the obstruction without a machine implementation of the bounded matching search.
 

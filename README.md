@@ -14,7 +14,7 @@
 
 **Unary callbacks at arbitrary target height.** [Lean computes a sufficient width](research/relay.md) when each direct parameter of an unknown has order at most three or type `((o → o) → … → (o → o) → o) → o` at any atom o. [The decision](formal/RelayDecision.lean) allows sharing and repeated calls. It covers the [growing-width and reentry examples](formal/RelayExamples.lean).
 
-**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. No computable width can suffice for all such groups.
+**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. [One group is already undecidable](research/scans/README.md#one-ordered-group-is-enough). A single fixed trial has a prefix of every other visit sequence, even with repetitions. The first trial and the remaining list separately fit at width zero.
 
 **Compatible calls through order six.** [Lean decides matching](formal/CompleteHeadDecision.lean) when the calls to each high-order parameter slot fit a common pattern after cutting at rigid heads. [The proof](research/completions.md) bounds the total uses of those parameters by the number of heads in the normal target. [Examples](formal/CompleteHeadExamples.lean) include nested calls and a solvable order-five input outside the check.
 

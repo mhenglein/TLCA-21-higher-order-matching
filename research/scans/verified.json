@@ -3,7 +3,7 @@
   "upstream": "https://github.com/agent-tsukada/hom-lean",
   "revision": "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0",
   "upstream_lean_sha256": "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635",
-  "imported_sources_sha256": "604d09ead401e0e1bd0de05917bec46ea27a6645d7533fe398ac9c5c444e827d",
+  "imported_sources_sha256": "4bea76fad93993ae0fbd3bc99a44fcd2437f082a484cfafe16c90325860ae56e",
   "modules": {
     "external": [
       "AsciiNotation",
@@ -146,7 +146,92 @@
       "Trim",
       "Compact",
       "LiveDecision",
-      "Whole"
+      "Whole",
+      "Tally",
+      "Numbered",
+      "AtomPath",
+      "SortCut",
+      "Minimal",
+      "Saving",
+      "Together",
+      "Boundary",
+      "Alternating",
+      "Tight",
+      "Histogram",
+      "HeadLabels",
+      "Focus",
+      "Watch",
+      "Outputs",
+      "Ask",
+      "Access",
+      "AccessView",
+      "Profiles",
+      "Requests",
+      "Rebuild",
+      "Plans",
+      "DemandDecision",
+      "PathCost",
+      "Reuse",
+      "Mixed",
+      "AllTests",
+      "Absorb",
+      "Contract",
+      "Simplify",
+      "Assign",
+      "Remove",
+      "Decode",
+      "Neutral",
+      "ChoiceRows",
+      "ChoiceParts",
+      "ChoiceFocus",
+      "ChoiceMaps",
+      "ChoiceSplit",
+      "ChoiceExpose",
+      "ChoiceStatic",
+      "ChoiceTemplate",
+      "ChoiceHoles",
+      "ChoiceReduce",
+      "ChoiceList",
+      "ChoiceBuild",
+      "ChoiceAssemble",
+      "ChoiceApply",
+      "ChoiceFamily",
+      "Signals",
+      "Routing",
+      "Mould",
+      "Cells",
+      "LocalCells",
+      "Stretch",
+      "CellTests",
+      "Cellular",
+      "TraceCutBase",
+      "TraceCutWord",
+      "TraceCutFirst",
+      "TraceCutSites",
+      "TraceCutGate",
+      "TraceCutPick",
+      "GroundSite",
+      "GroundBranch",
+      "Fan",
+      "GroundDecision",
+      "TraceCutWidth",
+      "TraceCutPaste",
+      "TraceCutCore",
+      "TraceCutOrder",
+      "TraceCutBound",
+      "Positive",
+      "Probes",
+      "TraceCutProbe",
+      "TraceCutSuite",
+      "TraceCutDecision",
+      "TraceCutSingle",
+      "TraceCutCell",
+      "TraceCutMix",
+      "TraceCutConverse",
+      "TraceCutFactor",
+      "TraceCutCompose",
+      "TraceCutIsolate",
+      "TraceCutGroup"
     ],
     "bridge": [
       "ScanJoin",
@@ -172,7 +257,19 @@
       "ScanBoundedWords",
       "ScanBounded",
       "ScanShort",
-      "ScanNoWidth"
+      "ScanNoWidth",
+      "ScanTape",
+      "ScanVisit",
+      "ScanVisitCalls",
+      "ScanVisitRows",
+      "ScanPool",
+      "ScanVisitApply",
+      "ScanVisitWidth",
+      "ScanVisitOne",
+      "ScanVisitDemand",
+      "ScanVisitDiagonal",
+      "ScanVisitChallenge",
+      "ScanVisitMachine"
     ]
   },
   "axioms": {
@@ -215,7 +312,44 @@
       "Quot.sound",
       "propext"
     ],
+    "Matching.Scan.Pool.contains": [
+      "propext"
+    ],
+    "Matching.Scan.Pool.covers": [
+      "propext"
+    ],
+    "Matching.Scan.Pool.entry": [
+      "propext"
+    ],
+    "Matching.Scan.Pool.level_right": [
+      "propext"
+    ],
+    "Matching.Scan.Pool.room": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Matching.Scan.Short.solution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Tape.no_machine_width": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Tape.no_output": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Tape.numeral_eff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Tape.simulate_all": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -289,6 +423,159 @@
       "propext"
     ],
     "Matching.Scan.Track.under": [
+      "propext"
+    ],
+    "Matching.Scan.Visit.add": [],
+    "Matching.Scan.Visit.all": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.apart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.bad_group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.bad_run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.base_calls": [
+      "propext"
+    ],
+    "Matching.Scan.Visit.before_word": [],
+    "Matching.Scan.Visit.close": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.common_alloc": [],
+    "Matching.Scan.Visit.defeat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.demands": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.failed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.feed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.first": [],
+    "Matching.Scan.Visit.follows": [],
+    "Matching.Scan.Visit.goal": [
+      "propext"
+    ],
+    "Matching.Scan.Visit.group_of_common": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.hard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.has_body": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.input": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.joint": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.least": [],
+    "Matching.Scan.Visit.lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.lift_arg": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.no_groups": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.no_realization_machine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.on_equation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.on_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.one_group": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.other_calls": [],
+    "Matching.Scan.Visit.outrun": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.realization": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.rebuild": [
+      "Quot.sound"
+    ],
+    "Matching.Scan.Visit.same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.sample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.strip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.tail": [],
+    "Matching.Scan.Visit.tools": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Visit.zero": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "Matching.Scan.back": [
@@ -545,6 +832,6 @@
     ]
   },
   "fresh_replay": [
-    "ScanNoWidth"
+    "ScanVisitMachine"
   ]
 }
