@@ -13,7 +13,7 @@ open TypedSpines (arrows)
 variable {g ts : List GT}
 
 /-- Universal check for a single nonempty finite carrier and a
-single nonempty set of worlds. Relations and monoids are enumerated. -/
+single nonempty set of positions. Relations and monoids are enumerated. -/
 def examine (p : Input) (w dom : Data) :=
   every (maps (maps w w) flags.tag) fun act =>
     every (maps (maps w dom) flags.tag) fun base => passes p w dom act base

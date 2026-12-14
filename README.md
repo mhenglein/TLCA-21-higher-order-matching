@@ -4,7 +4,7 @@
 
 **No computable width suffices.** [Lean proves](research/scans/ScanShort.lean) that any width-n solution of the compiled equation yields a nonempty PCP match of at most n tiles. [Every total estimator](research/scans/ScanNoWidth.lean) in the tree-WHILE model underestimates some solvable equation. [Proof](research/scans/README.md#why-no-computable-width-works).
 
-**The two-sided search can run forever.** For [one unsolvable order-five equation](research/scans/limit.md), Lean proves that all [stages](formal/OneWorld.lean) return no verdict. One assignment wins in its finite target frame and passes every valid seed. [No candidate denotes it](research/scans/ScanLimitFailure.lean).
+**The two-sided search can run forever.** For [one unsolvable order-five equation](research/scans/limit.md), Lean proves that all [stages](formal/OneWorld.lean) return no verdict. One assignment wins in its finite target frame and passes every valid seed. [No candidate denotes it](research/scans/ScanLimitFailure.lean). Even with the promise that every finite model test in [this family](research/scans/limit.md#undecidable-even-with-the-promise) passes, matching remains undecidable and no total program computes a sufficient width.
 
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
