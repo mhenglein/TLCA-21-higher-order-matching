@@ -1,12 +1,12 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/83bc27a8231f54317db5b13e93ed065702628f10) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/3e1df69c5a6717b4c6640008d6729950c490edfb)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/2f0ee5acd63cbd57cb8bab60495d73e8b64cd91e) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/ad52e9a6801e83ec391541c46fe16cb84316d510)
 
-Main includes the verified work through `efdad9d0ed38046a3b5cf7d3170f8fb78b9a9d5f` and supersedes the earlier draft for those results. This snapshot uses research revision `efdad9d0ed38046a3b5cf7d3170f8fb78b9a9d5f` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `8aa8ce338de09b1aa3c0531181230268e784b4c5` and supersedes the earlier draft for those results. This snapshot uses research revision `8aa8ce338de09b1aa3c0531181230268e784b4c5`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Main bounds individual edits under the specified probe conditions. Review the proposed width proof for several unary callbacks, including reinsertion and the exact parameter types. Regenerate the verification receipt after a clean replay. General termination and the disputed published argument remain unresolved.
+Main contains the restricted decision, the two-input obstruction, and the separately verified five-test bypass. Review the proposed bound between designated calls and the exact hypotheses on trials. Regenerate the receipts and replay every affected import. Neither unrestricted termination nor undecidability follows.
 
 ## Verification
 
@@ -21,41 +21,31 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 ## Differences from the baseline
 
 - `STATE.md`
-- `formal/CallbackBind.lean`
-- `formal/CallbackBound.lean`
-- `formal/CallbackBranch.lean`
-- `formal/CallbackBudget.lean`
-- `formal/CallbackChoice.lean`
-- `formal/CallbackCode.lean`
-- `formal/CallbackCurry.lean`
-- `formal/CallbackCut.lean`
-- `formal/CallbackDecide.lean`
-- `formal/CallbackDraw.lean`
-- `formal/CallbackEntries.lean`
-- `formal/CallbackExamples.lean`
-- `formal/CallbackFixed.lean`
-- `formal/CallbackFold.lean`
-- `formal/CallbackInk.lean`
-- `formal/CallbackPaid.lean`
-- `formal/CallbackPart.lean`
-- `formal/CallbackPath.lean`
-- `formal/CallbackPrice.lean`
-- `formal/CallbackProgram.lean`
-- `formal/CallbackRates.lean`
-- `formal/CallbackRigid.lean`
-- `formal/CallbackRowTerm.lean`
-- `formal/CallbackSafe.lean`
-- `formal/CallbackSequence.lean`
-- `formal/CallbackShrink.lean`
-- `formal/CallbackSlots.lean`
-- `formal/CallbackSmall.lean`
-- `formal/CallbackSumRate.lean`
-- `formal/CallbackSums.lean`
-- `formal/CallbackTerm.lean`
-- `formal/CallbackVector.lean`
-- `formal/CallbackWidth.lean`
+- `formal/StretchBare.lean`
+- `formal/StretchCheaper.lean`
+- `formal/StretchCompatible.lean`
+- `formal/StretchControl.lean`
+- `formal/StretchCost.lean`
+- `formal/StretchCover.lean`
+- `formal/StretchDiscount.lean`
+- `formal/StretchEdit.lean`
+- `formal/StretchFormal.lean`
+- `formal/StretchLocal.lean`
+- `formal/StretchMinimum.lean`
+- `formal/StretchObserve.lean`
+- `formal/StretchPath.lean`
+- `formal/StretchPlan.lean`
+- `formal/StretchRates.lean`
+- `formal/StretchRegular.lean`
+- `formal/StretchSample.lean`
+- `formal/StretchSegments.lean`
+- `formal/StretchShorten.lean`
+- `formal/StretchSpan.lean`
+- `formal/StretchSplit.lean`
+- `formal/StretchTop.lean`
+- `formal/StretchTrial.lean`
+- `formal/StretchWalk.lean`
 - `formal/axioms.json`
 - `research/INDEX.md`
-- `research/callback-width.md`
-- `research/callbacks.md`
+- `research/stretch.md`
 - `scripts/check.py`
