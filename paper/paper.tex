@@ -6261,9 +6261,9 @@ In the list version, derivations transfer along arbitrary selections
 of at most $b$ rows, even with repetitions. Induct on height.
 At a head pull back the chosen argument columns. At a lambda,
 each required child list selects pairs of an old position and an
-argument. Its image has at most $b$ positions in the old expanded
-child. Take the whole old child if it fits, otherwise extend that
-image to a $b$-element subset. Use induction on this old premise
+argument. Take the set of distinct selected positions in the old expanded
+child, removing repetitions. It has size at most $b$. Take the whole old child if it fits, otherwise extend that
+set to a $b$-element subset. Use induction on this old premise
 to permute, repeat or drop rows. Keep variables named and merge
 synonyms as in Section~\ref{upperproof}. This also covers the empty
 selection. Thus the list rule supplies every map premise at smaller
@@ -6464,7 +6464,10 @@ context over the alphabet satisfying
                   v(z)\preceq[\![ t]\!](z)
                   \qquad(z\in S(\Gamma)).
 \]
-Allow the term to have redexes. A negative input passing every
+Terms may have redexes. By conversion to long form their
+denotations also have representatives using only subtypes of
+the context, result and alphabet types. Reduction introduces no
+constant and eta expansion uses only binders. A negative input passing every
 unrestricted relaxed test has a deficient closed component in a
 single surviving tuple, by finiteness and Theorem~\ref{rowimprove}.
 Otherwise take a representative for each component and use a
@@ -6504,9 +6507,11 @@ at a goal with result atom $i$. Its column must come from one
 ordinary term over the available variables and alphabet,
 evaluated on all rows. Require a derivation of each argument
 column at $B_j$ on the same rows, and check that pointwise
-application yields the required column. A derivation with these heads implies
-ordinary acceptance by evaluation and closure under application,
-followed at lambdas by the original rule. Conversely the previous
+application yields the required column. This implies ordinary
+relaxed acceptance by induction. Evaluation gives a long judgment
+even for a head with redexes. The application theorem takes two
+long judgments to another long judgment. Lambdas use the original
+rule. Conversely the previous
 heads are still allowed. At any fixed state only the head type and
 its column matter. These determine the allowed argument lists,
 and no head syntax passes to a child. There are finitely many
@@ -6516,7 +6521,8 @@ columns is unnecessary here.
 \newsection{Height and ground support after a change}\label{rowheight}
 
 Measure height by counting one per rule with the heads of
-Section~\ref{rowcompress}. The size of a head term adds no cost.
+Section~\ref{rowcompress}. Bundle every neutral prefix into the
+full ground rule. The size of a head term adds no cost.
 
 \begin{lemma}\label{rowheightlemma}
 Suppose $r$ maps new rows to old rows. For each old variable
@@ -6550,7 +6556,11 @@ Let $p$ count the ground variables. Take a one-world system
 with $|G^p|$ positions and only the identity step. Its ground
 relations are the finite tape conditions of Section~\ref{finitepreserve}.
 The lifted relations are exactly $T_p$. Constants and probes
-satisfy them by reflection. At $b\ge\max(2,|G^p|)$,
+satisfy them at every type by the simultaneous quotation and
+reflection induction of Section 4. Their neutral codes are constant
+on tapes. Application joins the supports of the two parts and
+quotation tests a function with a reflected variable of smaller
+type. Clipping can only remove successes. At $b\ge\max(2,|G^p|)$,
 \src{RowOrder}{at_system} therefore puts the constant family
 of each member of $S$ in $T_p$.
 
@@ -6562,7 +6572,8 @@ The resulting family is tame, so every slot that succeeds anywhere
 has a bounded support on all tapes. Take the union over slots,
 lists and function assignments as in Proposition~\ref{survground}.
 This gives the stated bound. Project away the other ground
-variables and restore them by typed spares. On $S$-assignments
+variables and restore them by typed spares. This changes only
+positions outside the union. On $S$-assignments
 both outputs belong to $S$, and every tested slot is unchanged.
 The diagonal test gives $(*)$.
 \end{proof}
