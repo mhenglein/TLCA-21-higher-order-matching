@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d5b4bbd74ee3f48c99b8be2a7527bad43fd91457/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/418bfd2d648ab04c905a5e20fed25a527c9f8bd8/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -9357,7 +9357,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d5b4bbd74ee3f48c99b8be2a7527bad43fd91457/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/418bfd2d648ab04c905a5e20fed25a527c9f8bd8/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -9718,8 +9718,8 @@ variables of an actual solution.
 \newsection{Varying all the ground inputs at once}\label{blockintro}
 
 We now strengthen the test in Theorem~\ref{escapethm}. We allow
-any number of slots. The new argument forces repeated use of
-\emph{function} variables at odd argument depth at least three,
+any number of slots. The new argument forces a growing number of
+\emph{function} columns at odd argument depth at least three,
 even with the leading parameters fixed. We change the grids and
 the order in which we choose the budgets.
 
@@ -9764,7 +9764,9 @@ No bound on the number of variables is assumed
 For an unknown type $A$, let $\ar(A)$ count its direct arguments.
 Let $W$ be the sum of the head counts of all codes in the frame
 pool. Let $B$ be one plus the sum of the lengths of the full
-value tables over $U$. Count repetitions in these lists. Put
+value tables over $U$. Count repetitions in these lists. The Lean
+names for $B,V$ are \src{BlockSlice}{size} and
+\src{BlockGrowth}{volume}. Put
 \[
        V=\sum_{t\in U}N(t),\qquad
        M\ge\max\{N(A),V B^{\ar(A)+q}\},\qquad p\ge 1+MVW .
@@ -9983,9 +9985,9 @@ Some signature occurs at more than $B^{\ar(A)+q}$ distinct
 labels. Otherwise take at most that many labels for each of the
 $N(T)$ listed signatures. The resulting list of at most $M$
 groups covers $L$, a contradiction. Keep such a signature.
-For each vector in $R$ of palette type, retain a largest class
-of labels on which that vector is constant. There are fewer than
-$B$ values to choose from each time. This leaves more than
+For each vector in $R$ of palette type, retain a constant-value
+class containing at least a fraction $1/B$ of the labels still
+available. There are fewer than $B$ values at each step. This leaves more than
 $B^q$ labels (\src{BlockSlice}{same_signature},
 \src{BlockSlice}{fixed_roots}).
 
@@ -10053,7 +10055,7 @@ the order drop bounds the number of calls at that atom.
 
 \newsection{One concrete call for many deletions}\label{blockcommon}
 
-Here and in the next section we give a further argument on paper.
+The counting argument here and in the next section is on paper.
 Use the same shortest list $L$, with $j$ groups. Let $H$ count
 the codes in the pool. Let $C$ be the product of the full value
 table lengths over the palette. A tape specifies all passive
@@ -10076,18 +10078,23 @@ that for every $g,h\in I$,
    r& h\ne g.
    \end{cases}
 \]
-Here $h$ denotes the row at this tape in block $h$, and $t_g$
-meets every group of $L$ except the one at $g$ with this signature.
+Read $h$ at this tape in block $h$. Each $t_g$ meets every group
+of $L$ except the one at $g$ with this signature. Only the indicated
+query is compared in the display. The tape can depend on $L$.
 \end{prop}
 
 \block{Proof.}
 For each deleted group choose a term and a witness to its failure
 as in Section~\ref{blocksep}. Fix the witness query for now.
-Each of the two replies, from $v$ and from this term, depends on
-at most $W$ positions within that block. For $v$ use permanence
-at $d$ and the proof of Lemma~\ref{blockshort} before taking
-unions. For the term use the same logical relation under evaluation.
-A reply always absent needs no positions.
+\emph{Single-query bound.} Either column, $v$ or the term value,
+has its entire answer to this query determined on this block by
+at most $W$ positions. For $v$ apply preservation at $d$ using
+permanence. For a term, \src{BlockContext}{respect_vars} relates
+the variables, \src{BlockRelation}{respects} relates constants
+and \src{RowKripke}{term} relates the evaluation. If every row of
+the block fails, take the empty set. Otherwise use any successful
+row in \src{BlockBound}{trace}. Its positions determine the answer
+on the entire block, even at a witness where this term fails.
 
 Choose the tape uniformly from the product of passive choices,
 using the same tape in every block. Each position has at most
@@ -10117,8 +10124,12 @@ $t_g$ satisfies
 \]
 Otherwise term monotonicity from $h$ to $g$ would carry $r$
 to the diagonal. For the free-variable restriction, change the
-unused variables at $h$ to their values at $g$. The term keeps
-its value, and the unused inputs now compare by reflexivity.
+unused variables at $h$ to their values at $g$. Evaluation is
+unchanged by induction on the term. A variable reads its own
+entry, application uses the two induction hypotheses and a lambda
+extends both assignments by the same argument. Constants are
+fixed. The unused inputs now compare by reflexivity. Apply
+\src{RowOrder}{term_below} to the changed assignment and $e_g$.
 The coordinate variables and designated vectors agree, so $w$
 must read a deep function vector. Lemma~\ref{queryorder} gives
 a valid call successful on $e_h(w)$ whose reply is missing or
@@ -10138,6 +10149,421 @@ constants. Applying the variable to a fixed constant gives the
 matrix. The constant answer $r$ still works everywhere in this
 example. A stopping proof must use the simultaneous failure
 across groups or another property of the original input.
+
+
+\newsection{Which functions can vary together?}\label{bloclass}
+
+The example at the end of Section~\ref{blockanti} uses functions
+that ignore their arguments. We can require a failure even when
+tests vary all such functions at once. This extension is on
+paper. It uses a different grid from the Lean theorem. We
+require a term to work on every actual class member. We never
+infer equal outputs just from membership in the same class.
+
+At type $a$, put in one class $J_a$ the passive values
+and all members of $S_d(a)$ whose ground result is constant
+on the \emph{full} argument product. At an atom take $J_a=S_d(a)$.
+Make every remaining member of $S_d(a)$ a singleton class.
+A group now fixes the block and just the class at each argument.
+Within the group use all choices from those classes, all rows
+of the block and all slots.
+
+\block{Why a mixed choice is allowed.}
+Change the ground relation of Section~\ref{blocksparse}.
+For each slot and each code $c$ separately, require the predicate
+that the answer is $c$ to depend on at most $\hdc(c)$ coordinates
+within one block. Use this condition on partial codes too, before
+clipping, for every code. Dependence means agreement on these
+coordinates forces the same truth value on any two rows of the
+block. Lift to arrows as before.
+
+Quotation and reflection preserve this condition. A clipped
+success requires the same code before clipping. To test a lambda
+code, test its body one slot later. To test an application code,
+test the two specified parts. A wrong outer constructor or type
+makes the predicate false. Constant partial codes need no
+coordinates. These are precisely the induction steps for
+\src{FiniteModel}{view}. Thus probes and rigid symbols are
+related, and any fixed member of $S_d$ gives a related constant
+column by preservation of its probe derivation.
+
+\begin{lemma}\label{mixcell}
+A variable whose value is determined by one coordinate and
+ranges over $J_a$ within one block is related in this new sense.
+\end{lemma}
+At ground type one coordinate suffices, since every code has
+at least one head. We give the arrow case on the next page.
+
+\newsection{A separate test for each code}\label{blocode}
+
+\begin{proof}[Proof of Lemma~\ref{mixcell} at arrows]
+Write $a=a_1\to\cdots\to a_k\to o$, where $o$ is an atom.
+Supply any $k$ related argument columns. This suffices for
+the arrow lifting since the only row map is the identity.
+Fix slot $z$ and desired code $c$. One coordinate determines
+the variable value. For each possible value choose a description
+as constant or reflected, fixing one in case of overlap.
+
+In the constant case the coordinate alone decides the test.
+In the reflected case a necessary condition, by
+\src{FiniteModel}{combine}, is a decomposition
+\[
+                 c=(\cdots(c_0\,c_1)\cdots c_k)
+\]
+with the indicated argument types on the $k$ outer applications.
+This decomposition is unique if it exists. If it fails, no
+reflected case succeeds. Otherwise check the reflecting partial
+code at $z$ against $c_0$ and the quoted arguments at $z$
+against $c_1,\ldots,c_k$, with the usual final clip.
+Choose one reflecting code per value, so the first check uses
+only the original coordinate. The same argument checks work
+for every reflected value. By quotation the total cost is at most
+\[
+                  1+\sum_{i=1}^k\hdc(c_i)\le\hdc(c).
+\]
+This one set controls the predicate also on rows taking the
+constant case.
+\end{proof}
+
+\block{A uniform bound.}
+If a column is related, feed the constant inputs of a fixed
+valid query. Union the sets for every possible successful pool
+code at its slot. This costs at most $W$ coordinates and covers
+failure as well, since failure means that none of those tests
+holds. Union again over all $M$ blocks and all queries at any
+one palette type. At most $MVW$ coordinates determine the
+valid answers for this column within each block. Different codes
+may use different sets. Requiring the whole slot to have a
+small support just because one short code succeeds would not
+justify the mixed case.
+
+\newsection{Coordinates indexed by patterns}\label{blopattern}
+
+A pattern at a function type $a$ assigns each of the $M$ labels
+either a star for $J_a$ or a fixed singleton outside $J_a$.
+Provide $p$ distinct coordinates per pattern, each holding any
+member of $J_a$. A variable reading one of these coordinates
+uses its value at star labels and the specified singleton at
+other labels. Keep $p$ further, separate coordinates per type for
+ordinary passive variables, as in Section~\ref{blockintro}.
+A tape independently fills every coordinate. Coordinates here
+are individual typed entries, including their pattern and index.
+
+To choose $n$ before $d$, include coordinates for all potential
+patterns using the full carriers, ignoring inadmissible patterns.
+Take the product of the full value tables for all these entries,
+times the $M$ labels. For each usable coordinate map an entry
+outside its prescribed set to a fixed probe. Equivalently we can
+use the product of the actual choices and repeat rows to this
+fixed length. Choose $d\ge\max(2,n)$ as before. There is no
+iteration to determine the grid size.
+
+\block{Allowed variables and tests.}
+All types are in the palette. Ordinary coordinates are unrestricted.
+A variable reading a pattern must have active type and either
+be deep or have its typed pattern in the list $R$ of length
+at most $\ar(A)$. Tests now allow ordinary passive inputs or
+any allowed pattern for each argument. The latter requires
+all members of the selected class in each block. Use ordinary
+passive inputs at ground arguments. The readback test remains
+available. On each block a variable reading a pattern is either
+constant or covered by Lemma~\ref{mixcell}.
+
+\begin{prop}\label{blomixed}
+Under the missed-negative hypothesis, use the sizes of
+Section~\ref{blockmain} with this new $n$. Some allowed grid
+has a permanent critical column without support on which every
+list of at most $M$ class groups has a common term. A shortest
+failure has length $M<j\le M N(T)$.
+\end{prop}
+
+\newsection{When two patterns become the same}\label{blosplit}
+
+\block{Proof of Proposition~\ref{blomixed}.}
+Assume no such column exists. As in Lemma~\ref{blockbad},
+choose a uniform $k\ge d$ for permanence. A derivable critical
+column then has support if every list of at most $M$ class groups
+has a common term. Run the induction of Section~\ref{blockrecover} afresh at $k$,
+with all class members quantified in the long conclusion.
+Ordinary coordinates start the reflected case. Pattern variables
+start the supported case, since their types are active. At a
+lambda choose a coordinate of the requested kind outside the
+controlling set by Section~\ref{blocode} and $p>MVW$. Even if older variables
+read it, redirect all those readers to the new binder. They
+read exactly its value at every label, including singleton labels.
+There we need no change to the tape. At a star we set only that
+coordinate to the requested member. The function keeps its success
+on this very input. The body sees the same value for each renamed
+reader. All other variables keep their values. Thus abstraction
+answers the whole test, as in Section~\ref{blockreuse}.
+
+At a supported application we need the short-list property for
+the critical argument column $v$. Take any such list, allow
+repetitions, and assign each group a new label as in
+Section~\ref{blockpacket}. Let $\rho$ send each new label to
+its requested old label, filling spare labels arbitrarily. The
+test at the new labels uses their requested classes. All
+function domains of this critical type are deep, so this is an
+allowed test. The difficulty is that two old patterns can become
+the same after composition with $\rho$.
+
+Mark the at most $MVW$ old coordinates controlling $v$ in
+Section~\ref{blocode}. This applies by reindexing its derivation
+to the old grid and lowering to $d$. Keep ordinary coordinates
+unchanged. For each type and composed pattern separately, give
+each marked old pattern coordinate in that class its own new
+coordinate. Send all unmarked ones of that class to one further
+new coordinate. There is room because $p\ge MVW+1$.
+Compose every pattern in $R$ with $\rho$ as well. Use the same
+context variables, now reading at the assigned new coordinates.
+
+
+\newsection{Restoring the original assignments}\label{blorestore}
+
+Send a new row at $g$ to an old row at $\rho(g)$ by reading
+each old coordinate from its assigned new coordinate. Every
+old variable now pulls back to its new reading. Compose this
+map with the map into the derivation. The induction hypothesis
+on the argument supplies one term $w$ answering the chosen
+test on these new rows. This applies to the \emph{original}
+argument subderivation with a new row map. We never require
+the result column on all old tapes to be invariant under an
+arbitrary merging of variables.
+
+\block{The renaming.}
+For each new coordinate read by several variables choose one
+of them as representative. Rename all of them in $w$ to that
+representative. All have the same type and the same pattern
+after composition. Fix the renaming independently of the row
+and of the query. Ordinary variables can be left alone.
+
+Take an original group and an arbitrary row at its label.
+Use the new label assigned to the group. Copy the original
+ordinary tape entries. For each new pattern coordinate copy
+the old tape entry of its representative. Where no variable
+reads it, give priority to the old marked coordinate assigned
+to it, if any. Fill the rest arbitrarily. No marked coordinate
+shares its new coordinate with any other old one. Therefore
+mapping back preserves all marked entries, and every required
+success of $v$ survives. At a star the new variable reads its
+representative's old tape entry. At a singleton it reads that
+representative's prescribed value at the original label. Thus
+the renamed term on the original row has the value of $w$ on
+the new row and meets the group. Only the argument column uses the support
+bound here. The term comparison is exact under the renaming.
+This proves the short-list property needed in the induction.
+
+At the root take one label for each listed query and use the
+patterns of its valid arguments, padding with stars as needed.
+One pattern per function argument suffices for $R$. As in
+Section~\ref{blockpacket} this contradicts
+Theorem~\ref{callobstruction}. The upper bound on $j$ follows
+by enumerating labels and class tuples, since each tuple has
+a representative query.\hfill$\square$
+
+\newsection{A necessary change of function class}\label{blooutside}
+
+\begin{prop}\label{blochanged}
+In Proposition~\ref{blomixed} some argument type $b$ of $T$
+has a value in $S_d(b)$ outside $J_b$. Moreover a fixed positive
+fraction of the labels can be selected so that for each ordered
+pair $g\ne h$ of them a deep function variable free in the
+deletion term for $g$ changes class between $g$ and $h$.
+\end{prop}
+\begin{proof}
+If all argument classes were unique, one group per label would
+cover every query, contradicting $j>M$.
+
+Use Proposition~\ref{blockmatrix}'s counting proof, now with
+the support calculation of Section~\ref{blocode}. Each individual
+coordinate has at most $B$ possible values. Fix a single tape
+by averaging, then fix a query and reply pair, and for every
+designated pattern in $R$ fix its local class. There are at most
+$B$ classes per type, since they partition the inside values.
+Consequently the selected label set satisfies
+\[
+               M<j\le |I|\, B^{2W+\ar(A)} V H(H+1).
+\]
+The shared query fixes the class tuple, so each selected label
+still represents only one deleted group. The ordered comparison
+in Section~\ref{blockanti} gives a free variable with
+$e_h(w)\not\preceq_d e_g(w)$. When its classes agree, this
+variable reads either the same tape entry or the same singleton
+in both blocks. The two values would be equal. Thus its classes
+differ. Ordinary coordinates and designated patterns cannot do
+this, so the type is deep.
+\end{proof}
+
+A change of class forces a value which neither ignores all its
+arguments nor comes from reflection. This excludes explaining
+all the variation by arbitrary constant functions. The argument
+still permits a switch between a projection and a constant.
+At one atom, a unary identity and a function constantly returning
+a different observable ground value already show why this
+case matters. The challenge is to use the other groups of the
+same failing list while resolving such switches.
+
+
+\newsection{A call that passes on the same code}\label{bloexact}
+
+We next enlarge $J_a$. Lean checks the locality lemma below
+and the last step of Proposition~\ref{bloadvance}. The changes
+to the grid argument remain on paper. For a value
+$x\in S_d(a)$ and set $D$ of codes, its $D$-observations are the
+truth values of $x[u]=c$ for all valid queries $u$ and $c\in D$.
+Use the actual subtree pool of the target. Write $D_c$ for all
+subtrees of $c$ including $c$ itself, and $D_c^-$ for the proper
+subtrees. Both are closed under taking subtrees. Here $S_d$
+is \src{RowOrder}{Inside}. Paired inputs are the values in
+corresponding direct argument positions of two curried calls.
+
+\begin{lemma}\label{blolocal}
+For any subtree-closed $D$, if the $D$-successes of each input
+on the left persist on the right, then so do the $D$-successes
+of a fixed $S_d$ function on the two input tuples. All inputs
+must be in their $S_d$ classes. The same holds for any set
+of triples (result atom, slot, code) closed under the following steps.
+\[
+\begin{aligned}
+   (i,n,\lambda b)&\longmapsto(i,n+1,b),\\
+   (i,n,f\,@_a\,x)&\longmapsto(i,n,f),\quad
+                       (\operatorname{result}(a),n,x).
+\end{aligned}
+\]
+Here $a$ is the argument type recorded by the application,
+and $\operatorname{result}(a)$ its result atom.
+\end{lemma}
+\begin{proof}
+Repeat the two-row argument of \src{RowOrder}{compare_rows}.
+At ground type keep membership in $S_d$ on both sides but
+require preservation only for the selected triples. At arrows keep
+membership and require that related arguments give related
+results. This is a preorder once all inside values are shown
+self-related. Transitivity follows by induction at arrows by
+using an intermediate argument related to itself.
+
+For clarity, self-relatedness does not need transitivity.
+Quotation preserves the specified successes and reflection of
+partial codes preserving them gives related values, provided
+the reflected values belong to $S_d$. Prove both together by
+induction on type, as in Section~\ref{bloclass}. The required
+body and application tests are precisely the displayed steps.
+The unlabelled case selects all atoms and slots for $D$.
+Probes and constants
+belong to $S_d$ and are related. At an application inside
+membership follows from closure. Induction on a derivation
+therefore relates the two selected rows when the givens are
+related. At a lambda use \src{RowOrder}{at_row} for membership,
+then its body on the two rows with any related arguments.
+Apply this to a probe derivation twice on the same row.
+
+Finally the relation is exactly preservation of the stated
+observations on inside values. At arrows test the same input
+on both sides for necessity. Conversely, for related $x,y$
+compare $f(x)$ with $g(x)$ by induction and $g(x)$ with $g(y)$
+by self-relatedness. See \src{CallCode}{view},
+\src{CallCode}{along}, \src{CallCode}{compare} and
+\src{CallTransmit}{locality} applied to \src{CallCode}{self}.
+\end{proof}
+
+\newsection{Grouping by dependence on proper subtrees}\label{blozero}
+
+For each palette type $a$ replace $J_a$ by the following single class
+$E_a$. It contains those members of $S_d(a)$ for which, at
+each slot and each pool code $c$, the truth of returning $c$
+is determined on inside arguments by their $D_c^-$-observations.
+The determining function can depend on the member, slot and
+code. Equivalently, for each pair of valid calls to the same slot,
+agreement on every such input test implies that success with
+$c$ on the first call persists on the second. Constant functions qualify. So do passive values by the
+decomposition in Section~\ref{blocode}. Indeed each required
+argument quotation is tested by supplying probes and inspecting
+the body code at the advanced slot. An impossible shape or
+out-of-range slot gives a constant false test. Every tested
+body code is still a proper subtree of $c$.
+
+\block{An adjusted coordinate bound.}
+Let $s$ be the maximum arity in the palette, or zero for the
+empty palette. With $|c|$ counting all syntax nodes put
+\[
+       D_0=2+sVH,\qquad L(c)=D_0^{|c|},\qquad
+       W'=\sum_{c\text{ in pool}}L(c).
+\]
+In Section~\ref{bloclass} use the bound $L(c)$ for each
+predicate, including partial codes outside the pool. Lambda
+and application still work, since $L$ dominates the sum for
+the immediate children. Require pointwise membership in $S_d$
+at every type in the logical lifting. Quantify at arrows only
+over such related columns. For reflection assume inside
+membership of the reflected column.
+
+Here are details of preservation with this additional condition.
+Use induction on a derivation with a map from the $n$ testing rows
+to its world, as in \src{RowKripke}{preserve}. The givens pull
+back to related columns. Membership at each row follows by
+\src{RowOrder}{at_row}. At a lambda, use its premise on the
+$n\le d$ rows with the given map and any related input column.
+For the body use the identity map, since the old variables pull
+back as before and the fresh variable is that input. For an
+ordinary term, the same argument is structural, using
+\src{CallDemand}{model_eval} for membership. In particular
+constant columns of any inside values are related, by their probe
+derivations. These steps use neither the grouping assumption
+nor the coordinate lemma.
+
+\newsection{Where a smaller-code argument stops}\label{blolimit}
+
+\begin{prop}\label{bloadvance}
+Propositions~\ref{blomixed} and \ref{blochanged} hold with
+$E$ in place of $J$ and $W'$ in place of $W$. Each value
+in $S_d(a)$ outside $E_a$ admits two inside input tuples agreeing
+on all proper-subtree tests for some $c$, yet losing the same
+code $c$ at the same slot and result atom both at the output
+and at one corresponding pair of inputs.
+\end{prop}
+\begin{proof}
+A coordinate selecting a member of $E_a$ is related. Give it
+related argument columns. To decide an output test for $c$,
+use that coordinate and all the proper-subtree tests on the
+arguments. There are at most $sVH$ such tests. Each costs at
+most $D_0^{|c|-1}$ coordinates by applying the argument column
+to the constant inputs of the test. Thus
+\[
+                1+sVH D_0^{|c|-1}\le L(c).
+\]
+This proves the replacement for Lemma~\ref{mixcell}. All
+subsequent unions, reindexings, renamings and counts are unchanged
+with the new bounds. Use the full carriers again to size the
+tape before choosing $d$.
+
+For a value outside $E_a$, take tuples witnessing failure of
+determination. Orient them so the output test for $c$ succeeds
+on the left alone. Close just this output triple under the
+steps of Lemma~\ref{blolocal}. Some input must lose a success
+in that set. Every nonempty path strictly decreases the number
+of syntax nodes (\src{CallCode}{path}). Agreement on $D_c^-$
+therefore leaves only the starting triple. See
+\src{CallTransmit}{Determined}, \src{CallTransmit}{transmit}
+and \src{CallTransmit}{outside}. The input query can have
+different arguments. Loss means absence or a different code.
+This compares values, without identifying
+a particular play or reduction step. For a variable changing
+class, the witness at its value outside $E$ need not be the
+query used to separate the two deletion terms.
+\end{proof}
+
+\block{A control at one atom.}
+Take the target $f\,a\,b$ for distinct ground constants $a,b$
+and binary $f$. Try allowing each of $m$ independent unary
+variables to be either the identity or $\lambda x.b$ in a
+single class. The term
+$y_1(y_2(\cdots(y_m\,a)))$ returns $a$ at slot zero precisely
+when all are identities. Any set determining this one predicate
+must include all $m$ coordinates. Each possible input function
+is a closed alphabet term. This refutes a uniform coordinate
+bound for the proposed larger class. It says nothing against
+termination. The remaining problem is to handle repeated
+transfers of the same code across function calls.
 
 \newsection{Retractions, verification and remaining work}
 
@@ -10170,7 +10596,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1826 across 247 modules), runs examples and invokes
+theorems individually (1840 across 249 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
