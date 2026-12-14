@@ -8627,5 +8627,199 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Routes.Path.restrict": [
+    "propext"
+  ],
+  "Matching.Routes.Path.answer": [
+    "propext"
+  ],
+  "Matching.Routes.Path.tail": [
+    "propext"
+  ],
+  "Matching.Routes.from_spine": [
+    "propext"
+  ],
+  "Matching.Routes.shrink": [
+    "propext"
+  ],
+  "Matching.Routes.constant_ground": [],
+  "Matching.Routes.At.fixed": [
+    "propext"
+  ],
+  "Matching.Routes.small": [],
+  "Matching.Routes.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.chosen": [],
+  "Matching.Routes.entry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.ready": [
+    "propext"
+  ],
+  "Matching.Routes.linked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.third": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.endpoints": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Light.lt": [
+    "propext"
+  ],
+  "Matching.Routes.Light.ok": [
+    "propext"
+  ],
+  "Matching.Routes.jump": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.exposed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.index": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.pointed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.focus_jump": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.focus_outside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.one": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.raw": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.decode": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.signal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.distinct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.share": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.from_leaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.projection": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.functional": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.retime": [
+    "propext"
+  ],
+  "Matching.Routes.show_light": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.leaf_short": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.short_leaf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.varies": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.Focus.changeBudget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.rises": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.slot_bound": [
+    "propext"
+  ],
+  "Matching.Routes.Every.real": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Routes.residual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
