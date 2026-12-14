@@ -4,7 +4,7 @@
 
 [Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
-[Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
+[Current guide](../paper/matching.pdf) · [Earlier bounds](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
 
 The [order-five machine theorem](scans/README.md) supersedes the earlier search for general termination. Any older question proposing a sufficient criterion for unrestricted decision should be read in that light. The historical notes and PDFs retain their original conclusions.
 

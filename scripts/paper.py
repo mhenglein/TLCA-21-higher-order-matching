@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build both papers, each from its own editable source in a fresh directory."""
+"""Build all three papers, each from its own editable source in a fresh directory."""
 import argparse
 import os
 from pathlib import Path
@@ -8,14 +8,14 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPERS = ("paper", "audit")
+PAPERS = ("matching", "paper", "audit")
 PIN = "Tectonic 0.17.0"
 
 
 def main():
     flags = argparse.ArgumentParser(description=__doc__)
     flags.add_argument("--offline", action="store_true", help="use cached TeX resources only")
-    flags.add_argument("--verify", action="store_true", help="compare both PDFs byte for byte")
+    flags.add_argument("--verify", action="store_true", help="compare all three PDFs byte for byte")
     args = flags.parse_args()
     exe = shutil.which("tectonic")
     if not exe:
