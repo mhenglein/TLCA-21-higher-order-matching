@@ -90,7 +90,13 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "TraceCutBound TraceCutProbe TraceCutSuite TraceCutDecision "
            "TraceCutReentry TraceCutSingle TraceCutCell TraceCutMix TraceCutConverse "
            "TraceCutFactor TraceCutColours TraceCutChange TraceCutDiagonal "
-           "TraceCutCompose TraceCutIsolate TraceCutGroup").split()
+           "TraceCutCompose TraceCutIsolate TraceCutGroup "
+           "CompleteHeadCost CompleteHeadReady CompleteHeadStep "
+           "CompleteHeadNormalize CompleteHeadPlan CompleteHeadEdit CompleteHeadRate "
+           "CompleteHeadLeast CompleteHeadPoint CompleteHeadSafe CompleteHeadRole "
+           "CompleteHeadHoles CompleteHeadImage CompleteHeadProject "
+           "CompleteHeadCheck CompleteHeadScan CompleteHeadInfer CompleteHeadWeight "
+           "CompleteHeadBound CompleteHeadDecision CompleteHeadExamples").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
