@@ -30,7 +30,7 @@ grows with the machine.
 combined list of rigid symbols is empty. Every subterm has a type built
 from atoms 0 and 1. The proof follows the construction, including each
 [arithmetic operation](AdvBareWitness.lean#L152) and [nested callback](AdvBareWitness.lean#L232).
-A [structural lemma](AdvBareWitness.lean#L28) propagates the binder checks to all
+A [structural lemma](AdvBareWitness.lean#L30) propagates the binder checks to all
 subterms.
 
 [all_conventions](AdvBareWitness.lean#L493) shows that whenever any solution

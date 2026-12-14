@@ -173,4 +173,107 @@ theorem pure_nine (j : Nat) (M : Queue.Machine m) :
   · rintro ⟨σ,v,_⟩
     exact (nine_iff j M).mpr ⟨σ,v⟩
 
+
+/-! Count level zero literally in both encodings. This level refers
+only to the unknown. Every binder in the equation has a higher level.
+The argument of the call omits level zero even after readback. -/
+
+def calls : Code → Nat
+  | .var i => if i = 0 then 1 else 0
+  | .con _ => 0
+  | .lam t => calls t
+  | .app _ f x => calls f + calls x
+
+def Clear (s : Spine) := ∀ k, 0 < k → calls (s k) = 0
+
+def Clean : (a : Ty) → Obj a → Prop
+  | .atom _, v => Clear v
+  | .arr a b, v => ∀ x, Clean a x → Clean b (v x)
+
+theorem clear_bridge (a : Ty) :
+    (∀ v, Clean a v → Clear ((bridge a).down v)) ∧
+    (∀ s, Clear s → Clean a ((bridge a).up s)) := by
+  induction a with
+  | atom => exact ⟨fun _ p => p,fun _ p => p⟩
+  | arr a b i k =>
+    constructor
+    · intro v h n d
+      have u : Clear (fun _ => .var n) := fun _ _ => if_neg (Nat.ne_of_gt d)
+      exact k.1 _ (h _ (i.2 _ u)) (n+1) (Nat.succ_pos _)
+    · intro s h x u
+      apply k.2
+      intro n d
+      exact congr (congrArg Nat.add (h n d)) (i.1 x u n d)
+
+theorem clean_eval (v : Tm Γ a) (e : Assignment Tree Γ)
+    (h : ∀ {b} (x : Var Γ b), Clean b (e x)) : Clean a (eval rigid e v) := by
+  induction v with
+  | var x => exact h x
+  | con => exact (clear_bridge _).2 _ (fun _ _ => rfl)
+  | app _ _ i k => exact i e h _ (k e h)
+  | lam _ i =>
+    intro x p
+    apply i
+    intro b y
+    cases y with
+    | vz => exact p
+    | vs z => exact h z
+
+theorem before (v : Tm Γ a) (ρ : Ren Γ Δ) (h : ∀ {b} (x : Var Γ b), 0 < (ρ x).level)
+    (d : 0 < Δ.length) :
+    calls (code (ren ρ v)) = 0 := by
+  induction v generalizing Δ with
+  | var x => exact if_neg (Nat.ne_of_gt (h x))
+  | con => rfl
+  | app _ _ i k => exact congr (congrArg Nat.add (i ρ h d)) (k ρ h d)
+  | lam _ i =>
+    apply i (rlift ρ) _ (Nat.succ_pos _)
+    intro b x
+    cases x with
+    | vz => exact d
+    | vs y => exact h y
+
+
+theorem after_readback (v : Tm Γ a) (ρ : Ren Γ Δ)
+    (h : ∀ {b} (x : Var Γ b), 0 < (ρ x).level) (d : 0 < Δ.length) :
+    calls (nf (ren ρ v)) = 0 := by
+  have p : Clean a (eval rigid reflectVars (ren ρ v)) := by
+    rw [eval_ren]
+    apply clean_eval
+    intro b x
+    exact (clear_bridge b).2 _ (fun _ _ => if_neg (Nat.ne_of_gt (h x)))
+  exact (clear_bridge a).1 _ p _ d
+
+theorem separated (j : Nat) (T : Ty) (x : Var (Scope j) a) :
+    0 < (insert T j x).level := by
+  cases x with
+  | vz => exact Nat.succ_pos _
+  | vs y => cases y with
+    | vz => exact Nat.succ_pos _
+    | vs z => cases z with
+      | vz => exact Nat.succ_pos _
+      | vs u => cases u
+
+theorem nf_lam (v : Tm (a :: Γ) b) : nf (.lam v) = .lam (nf v) := by
+  have e : @extend Γ a Tree ((bridge a).up (fun _ => .var Γ.length)) reflectVars =
+      @reflectVars (a :: Γ) := by
+    funext _ i
+    cases i <;> rfl
+  change Code.lam ((bridge b).down (eval rigid (extend _ reflectVars) v)
+    (Γ.length+1)) = _
+  rw [e]
+  rfl
+
+theorem Single.count {P : Problem} (h : Single j P) :
+    calls (code P.lhs) = 1 ∧ calls (nf P.lhs) = 1 := by
+  obtain ⟨_,t,v,_,_,rfl,_⟩ := h
+  let ρ := @insert (Subject j t) j
+  change calls (code (sole v)) = 1 ∧ calls (nf (sole v)) = 1
+  unfold sole
+  rw [nf_lam,nf_lam,nf_lam]
+  change 1 + calls (code (ren ρ v)) = 1 ∧ 1 + calls (nf (ren ρ v)) = 1
+  rw [before v ρ (separated _ _) (Nat.succ_pos _),
+      after_readback v ρ (separated _ _) (Nat.succ_pos _)]
+  exact ⟨rfl,rfl⟩
+
 end Matching.Adversary.Marker

@@ -12,9 +12,10 @@ each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
 undecidability theorem.
 
-[One occurrence of the unknown](origin.md) suffices with this same
-target if its order is raised to ten. The proof handles nested calls
-by recording which observer supplied the answer.
+[One head occurrence](marker.md) before and after normalization
+suffices at order nine, even over one atom. The target is always
+`λf x g. g (f (f x))`. With repeated calls, the same target works
+at order seven. Both variants can also use the earlier two-atom types.
 
 The key [equivalence](AdvReduction.lean#L357) turns acceptance by a finite
 binary queue machine into solvability of [one equation](equation.md).
@@ -42,6 +43,13 @@ python3 -B research/undecidability/check.py --direct
 ```
 
 This builds 47 modules and audits 1,164 local theorems. For the
+[one-call theorem](AdvMarkerMachine.lean#L133), run
+
+```sh
+python3 -B research/undecidability/check.py --once
+```
+
+This builds 51 modules and audits 1,229 local theorems. For the
 order-eight theorem with the continuation target, run
 
 ```sh
@@ -61,9 +69,9 @@ There is no external download in this command.
 * **For replay with cached builds**, add `--reuse` instead. A change
   to the compiler, a file or any of its imports invalidates its cache
   entry. Use only your own trusted local cache.
-* **For the complete archive**, omit both selection flags. This also checks the
+* **For the complete archive**, omit the selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,720 local theorems across 59 queue files and builds 85
+  It audits 1,741 local theorems across 60 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
@@ -111,7 +119,7 @@ unbounded length.
   function to remove any dependence on the parameters inside `t`. The [queue specialization](AdvMarkerQueue.lean#L175)
   takes the order to nine. Its [type and occurrence checks](AdvMarkerFragment.lean#L112)
   also cover the earlier two-atom target.
-* [Single occurrence](origin.md) retains the fixed target and raises
+* The earlier [single-occurrence proof](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
   works independently of queue machines.
 * [Directed word reachability](source.md) is another reduction to

@@ -17,7 +17,7 @@ simulation and no external undecidability theorem.
 python3 -B research/undecidability/check.py --direct
 ```
 
-This builds 47 modules with the pinned Lean, audits 1,157 local
+This builds 47 modules with the pinned Lean, audits 1,164 local
 theorems and replays the proof in a fresh kernel. Add `--edit` only
 for local edits. It skips fresh replay.
 
