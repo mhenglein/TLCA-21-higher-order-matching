@@ -13904,5 +13904,340 @@
   ],
   "Matching.StretchOps.excluded": [
     "propext"
+  ],
+  "Matching.Visit.positive": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Small.lam": [
+    "propext"
+  ],
+  "Matching.Visit.Prefix.base": [
+    "propext"
+  ],
+  "Matching.Visit.Prefix.app": [
+    "propext"
+  ],
+  "Matching.Visit.simple_term": [
+    "propext"
+  ],
+  "Matching.Visit.compress": [
+    "propext"
+  ],
+  "Matching.Visit.shrink": [
+    "propext"
+  ],
+  "Matching.Visit.substitute_default": [],
+  "Matching.Visit.ends": [],
+  "Matching.Visit.parts": [],
+  "Matching.Visit.unite": [],
+  "Matching.Visit.both_sizes": [
+    "propext"
+  ],
+  "Matching.Visit.Board.tail": [],
+  "Matching.Visit.Board.mono": [],
+  "Matching.Visit.Board.enter": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.exists_board": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Board.undo": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Board.untouched": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.stay": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.goLeft": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.goRight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.cross": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.pad_conv": [],
+  "Matching.Visit.change_pad": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.fewer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.pair": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Along.plan": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.packet": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.pay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Plan.all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.shorten": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Minimum.tree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.minimum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.pass": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.pass_fill": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.job": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.head_fill": [],
+  "Matching.Visit.expand": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.actual": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.step": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.regular": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Minimum.best": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Best.under": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Best.first": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Best.second": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.specialize_cost": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.sample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.cap_mono": [],
+  "Matching.Visit.Best.visit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Best.local_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.left": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.right": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.lam": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.asLong": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.atHead": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.argument": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.less_arg": [
+    "propext"
+  ],
+  "Matching.Visit.start_le": [],
+  "Matching.Visit.Reserve.room": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Reserve.left": [
+    "propext"
+  ],
+  "Matching.Visit.Reserve.right": [
+    "propext"
+  ],
+  "Matching.Visit.Reserve.enter": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Valid.reserve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Reserve.mark": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Route.width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.width_at": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.narrow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.groups": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.solve_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.Setup.more": [],
+  "Matching.Visit.inexpensive": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.callback": [
+    "propext"
+  ],
+  "Matching.Visit.basic": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.single": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.growing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.reentry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.linear": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.together": [
+    "propext"
+  ],
+  "Matching.Visit.twin_range": [
+    "propext"
+  ],
+  "Matching.Visit.twins": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.branches": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Visit.fork": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
