@@ -21,9 +21,19 @@ variable {B : Board (Fin d)}
 open Powers (nil numeral)
 open Arena.Code.Pack (Item Kind score script total)
 
+/-- One occurrence of the operation term per row. -/
+def shareStep (k : Kind) : Tm Γ (A ⇒ C ⇒ C) :=
+  .lam (.lam (Pack.stepTm k (.var (.vs .vz)) (.var .vz)))
+
+theorem eval_share (k : Kind) (e : Assignment Counts Γ) (v : Tm Γ A) (x : Tm Γ C) :
+    eval dark e (.app (.app (shareStep k) v) x) =
+      Pack.applyStep k (eval dark e v) (eval dark e x) :=
+  Pack.eval_step k (extend (a := C) (eval dark e x) (extend (a := A) (eval dark e v) e))
+    (.var (.vs .vz)) (.var .vz)
+
 def checkList (B : Board (Fin d)) (P : Palette (Fin d)) (v : Tm Γ (Goal d))
     (l : List (Item (Fin d))) : Tm Γ C :=
-  l.foldr (fun i x => Pack.stepTm i.1 (runTm B P v i.2) x) (numeral 2)
+  l.foldr (fun i x => Tm.app (.app (shareStep i.1) (runTm B P v i.2)) x) (numeral 2)
 
 def equation (B : Board (Fin d)) (P : Palette (Fin d)) : Problem :=
   ⟨[Goal d],C,checkList B P (.var .vz) (script B P),numeral 2⟩
@@ -36,8 +46,8 @@ theorem eval_list (B : Board (Fin d)) (P : Palette (Fin d)) (v : Tm Γ (Goal d))
   induction l with
   | nil => exact eval_n _ _
   | cons i l ih =>
-    change eval dark e (Pack.stepTm _ (runTm B P v _) (checkList B P v l)) = _
-    rw [Pack.eval_step,eval_run,ih]
+    change eval dark e (.app (.app (shareStep _) (runTm B P v _)) (checkList B P v l)) = _
+    rw [eval_share,eval_run,ih]
     rfl
 
 theorem solve_iff (B : Board (Fin d)) (P : Palette (Fin d)) (σ : Sub [Goal d] []) :

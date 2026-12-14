@@ -25,15 +25,6 @@ theorem square_acts {f : Wire} {v : Model A} (h : Acts f v) :
   have a : Means (f one) (v (count 1)) := h (number one)
   exact (a.mul a).mul (h i)
 
-theorem square_cold {f : Wire} {v : Model A} (h : Acts f v) (e : f one = one) :
-    Acts f (square v) := by
-  have q : timesSquare f = f := by
-    funext x
-    unfold timesSquare
-    rw [e]
-    cases f x <;> rfl
-  exact q ▸ square_acts h
-
 theorem finish_acts (B : Board (Fin d)) (m : Mode (Fin d))
     {s v} (h : Reads s v) : Acts (timesSquare (stopAt B m s)) (finishAt B m v) := by
   apply square_acts
@@ -178,9 +169,13 @@ separate continuation type occurs here. -/
 
 open Powers (numeral nil)
 
-def squareTm (v : Tm Γ A) (x : Tm Γ C) : Tm Γ C :=
+/- Bind the body once. All three arithmetic uses point to the binder. -/
+def squareOp : Tm Γ (A ⇒ A) :=
+  let v : Tm (C :: A :: Γ) A := .var (.vs .vz)
   let t := Tm.app v (numeral 1)
-  Powers.join (Powers.join t t) (.app v x)
+  .lam (.lam (Powers.join (Powers.join t t) (.app v (.var .vz))))
+
+def squareTm (v : Tm Γ A) (x : Tm Γ C) : Tm Γ C := .app (.app squareOp v) x
 
 def endBody (B : Board (Fin d)) (m : Mode (Fin d)) (s : StateTm d Γ) (x : Tm Γ C) :=
   testTm x (testTm (sampleTm s) (squareTm
@@ -205,9 +200,12 @@ def actionTm (B : Board (Fin d)) (P : Palette (Fin d)) (a : Act) (m : Mode (Fin 
 
 theorem eval_square (e : Assignment Counts Γ) (v : Tm Γ A) (x : Tm Γ C) :
     eval dark e (squareTm v x) = square (eval dark e v) (eval dark e x) := by
-  have l : Denotes e (.app v (numeral 1)) (eval dark e v (count 1)) :=
-    congrArg (eval dark e v) (eval_n e 1)
-  exact denotes_mul e (denotes_mul e l l) (y := .app v x) rfl
+  let z : Assignment Counts (C :: A :: Γ) :=
+    extend (eval dark e x) (extend (eval dark e v) e)
+  let t : Tm (C :: A :: Γ) A := .var (.vs .vz)
+  have l : Denotes z (.app t (numeral 1)) (eval dark e v (count 1)) :=
+    congrArg (eval dark e v) (eval_n z 1)
+  exact denotes_mul z (denotes_mul z l l) (y := .app t (.var .vz)) rfl
 
 theorem eval_endBody (e : Assignment Counts Γ) (B : Board (Fin d)) (m : Mode (Fin d))
     (s : StateTm d Γ) (x : Tm Γ C) :

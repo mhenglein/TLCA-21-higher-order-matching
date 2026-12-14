@@ -207,8 +207,10 @@ theorem simple_test {v x : Tm Γ C} (p : Simple v) (q : Simple x) :
 
 theorem simple_square {h : Tm Γ A} {x : Tm Γ C} (p : Simple h) (q : Simple x) :
     Simple (squareTm h x) := by
-  have k : Simple (.app h (numeral 1)) := ⟨p,simple_numeral 1⟩
-  exact simple_join (simple_join k k) (v := _) (u := .app h x) ⟨p,q⟩
+  refine ⟨⟨⟨small_A,small_C,?_⟩,p⟩,q⟩
+  let v : Tm (C :: A :: Γ) A := .var (.vs .vz)
+  have k : Simple (.app v (numeral 1)) := ⟨True.intro,simple_numeral 1⟩
+  exact simple_join (simple_join k k) (u := .app v (.var .vz)) ⟨True.intro,True.intro⟩
 
 theorem simple_halt (B : Board (Fin d)) (m : Mode (Fin d)) :
     Simple (haltTm (Γ := Γ) B m) := by
@@ -268,7 +270,9 @@ theorem simple_list (B : Board (Fin d)) (P : Palette (Fin d)) {v : Tm Γ (Goal d
     (h : Simple v) (l : List (Pack.Item (Fin d))) : Simple (checkList B P v l) := by
   induction l with
   | nil => exact simple_numeral 2
-  | cons i _ ih => exact simple_step (simple_run B P h i.2) ih i.1
+  | cons i _ ih =>
+    refine ⟨⟨⟨small_A,small_C,?_⟩,simple_run B P h i.2⟩,ih⟩
+    apply simple_step <;> exact True.intro
 
 theorem simple_program (p : Plan n) (f : Frame Γ d n) : Simple (program f p) := by
   induction p generalizing Γ with

@@ -44,7 +44,7 @@ def declarations(code, module):
     require(not namespace, "Unclosed namespace in " + module)
 
 
-def sources(proof=False):
+def sources(proof=False, direct=False):
     paths, names, visiting = {}, [], set()
 
     def add(module):
@@ -65,7 +65,10 @@ def sources(proof=False):
         visiting.remove(module)
         paths[module] = path
 
-    if proof:
+    if direct:
+        add("AdvDirectMachine")
+        require("Matching.Adversary.Run.Seven.undecidable" in names, "Missing direct theorem")
+    elif proof:
         add("AdvPackMachine")
         require("Matching.Adversary.Run.Packed.undecidable" in names, "Missing queue theorem")
     else:
@@ -77,12 +80,16 @@ def sources(proof=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--proof", action="store_true",
-                        help="only the fixed-target machine theorem and its imports")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--proof", action="store_true",
+                       help="the order-eight theorem and its imports")
+    group.add_argument("--direct", action="store_true",
+                       help="the one-atom order-seven theorem and its imports")
     lean_build.options(parser)
     args = parser.parse_args()
-    paths, names = sources(args.proof)
-    print("Fixed-target proof" if args.proof else "All queue results and experiments", flush=True)
+    paths, names = sources(args.proof, args.direct)
+    selection = "Direct order-seven proof" if args.direct else "Order-eight proof"
+    print(selection if args.proof or args.direct else "All queue results and experiments", flush=True)
 
     def digest():
         return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}
@@ -129,7 +136,7 @@ def main():
             log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
             require(log == "replaying Replay with --fresh", log)
             print(log, flush=True)
-        require(before == digest() and sources(args.proof) == (paths, names), "Sources changed during replay")
+        require(before == digest() and sources(args.proof, args.direct) == (paths, names), "Sources changed during replay")
     print("Edit check passed. Fresh replay skipped." if args.edit else "PASS")
 
 

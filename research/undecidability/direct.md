@@ -1,12 +1,25 @@
 # Direct answers at order seven
 
-[Issue #4](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/4)
-asks whether the independent proof can use an unknown of order seven.
-Lean checks [both directions of the reduction](AdvDirectWitness.lean#L266)
-from queue-machine acceptance to a single equation with [one order-seven
-unknown](AdvDirectWitness.lean#L287) and the fixed target Church two.
-The [order-eight proof](README.md) already has a machine-level printer
-and diagonal argument. Those final steps for this version are pending.
+**[No tape machine decides these matching problems](AdvDirectMachine.lean#L266).**
+There is one unknown of order seven, one ground atom and no rigid
+symbols. The target is always Church two, `λf x. f (f x)`. Both inputs
+and a complete family of solving substitutions have order at most
+seven at every subterm. The unknown's arity grows with the controller.
+The converse covers arbitrary well-typed substitutions.
+
+This answers [issue #4](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/4).
+It lowers the bound in the [queue proof](README.md). Takeshi Tsukada's
+[earlier result](https://hexagonmath.org/pdf/2612.02069v1#page=4)
+reaches order five. This construction uses the independent queue
+simulation and no external undecidability theorem.
+
+```sh
+python3 -B research/undecidability/check.py --direct
+```
+
+This builds 47 modules with the pinned Lean, audits 1,157 local
+theorems and replays the proof in a fresh kernel. Add `--edit` only
+for local edits. It skips fresh replay.
 
 ## Why the extra test matters
 
@@ -26,7 +39,7 @@ S = T → T → (T → T → A) → A
 Y = T → T → H → S → S → S → A
 ```
 
-The [unknown](AdvDirectOps.lean#L104) takes two initial registers.
+The [unknown](AdvDirectOps.lean#L95) takes two initial registers.
 The old proof obtained a spare register by returning early from a
 callback. With direct answers we supply it explicitly. This drops the
 second atom and reduces the order of the unknown by one. It also lets a substitution put an operation inside a register
@@ -60,13 +73,13 @@ cannot assume these terms respect the intended input boundaries.
 * [Registers](AdvDirectRegister.lean#L138) are probed in fresh
   numerical inputs. A [child](AdvDirectRegister.lean#L187) first
   receives two fresh registers. Its one circuit must work for all
-  choices of those registers. Both [typed operations](AdvDirectOps.lean#L163)
-  preserve the relation, so [any closed replacement](AdvDirectOps.lean#L270)
+  choices of those registers. Both [typed operations](AdvDirectOps.lean#L154)
+  preserve the relation, so [any closed replacement](AdvDirectOps.lean#L268)
   does too.
-* [Converse](AdvDirectConverse.lean#L103). The [one equation](AdvDirectConverse.lean#L28)
+* [Converse](AdvDirectConverse.lean#L113). The [one equation](AdvDirectConverse.lean#L38)
   has Church two as its right side. Its first test ensures one genuine
   positive answer. If the total is 2, the same holds in the predicting
-  circuit. The [gate argument](AdvDirectConverse.lean#L81) yields a
+  circuit. The [gate argument](AdvDirectConverse.lean#L91) yields a
   winning plan. This implication has no restriction on the form of a
   closed replacement.
 * [Forward direction](AdvDirectWitness.lean#L251). Compile a winning
@@ -75,15 +88,26 @@ cannot assume these terms respect the intended input boundaries.
   this fact only on the constant assignment c. The operation calls the
   child only at the pair (c,c) there. [The proof](AdvDirectWitness.lean#L30)
   avoids a stronger and unnecessary claim about arbitrary SAME rows.
-* [Syntax certificate](AdvDirectFragment.lean#L283). All types in both
+* [Syntax certificate](AdvDirectFragment.lean#L287). All types in both
   sides use just atom zero. Every subterm has order at most seven.
   This includes any intermediate redexes. The same bounds hold for the
-  [witness family](AdvDirectFragment.lean#L306). Neither side nor these
+  [witness family](AdvDirectFragment.lean#L310). Neither side nor these
   witnesses contain constants. Arbitrary solutions and pure witnesses
-  give [the same solvability answer](AdvDirectFragment.lean#L322).
+  give [the same solvability answer](AdvDirectFragment.lean#L326).
+* [Printer](AdvDirectMachine.lean#L225). A finite program prints the
+  unknown type, the full left side and the numeral. Each row binds
+  the result of one call to the unknown. The three uses of an operation
+  in its arithmetic test also share a single body.
+* [Diagonal](AdvDirectMachine.lean#L262). For every proposed decider,
+  the [machine construction](diagonal.md) gives a problem solvable
+  exactly when the machine answers no. This also [rules out a
+  recognizer for the negative instances](AdvDirectMachine.lean#L282).
 
-## What remains
+## Scope
 
-Implement the machine that prints this version of the equation. Run
-`python3 -B research/undecidability/check.py` to check these results
-together with the earlier proof.
+The input is an ordinary typed matching equation under βη conversion.
+The word “order” counts a ground atom as one. The bound controls the
+types of all subterms, but does not bound type size. This proof neither
+claims optimal order nor settles whether a fixed bound on type size is
+possible. The [single-occurrence proof](origin.md) uses a different
+construction.

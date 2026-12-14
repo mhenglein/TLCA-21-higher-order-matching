@@ -1,7 +1,12 @@
 # An independent proof of undecidability by queues
 
-**[No deterministic tape machine decides higher-order βη matching](AdvPackMachine.lean#L165),
-even for the one fixed target `λf x g. g (f (f x))`.**
+**[One ground atom and order seven suffice](direct.md).**
+The new [direct proof](AdvDirectMachine.lean#L266) fixes the target
+to Church two. It replaces the continuation with a second evaluation
+at 1 that keeps captured numbers from changing a successful test.
+
+[No deterministic tape machine decides higher-order βη matching](AdvPackMachine.lean#L165),
+even for the one fixed target `λf x g. g (f (f x))`.
 The [diagonal argument](diagonal.md) constructs a counterexample for
 each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
@@ -30,7 +35,14 @@ tracks this route and its checks.
 ## Reproduce the checks
 
 Use Python 3.9 or later and the [pinned Lean 4.33.1](../../formal/lean-toolchain).
-From the repository root, run
+From the repository root, for the one-atom theorem with target Church two, run
+
+```sh
+python3 -B research/undecidability/check.py --direct
+```
+
+This builds 47 modules and audits 1,157 local theorems. For the
+order-eight theorem with the continuation target, run
 
 ```sh
 python3 -B research/undecidability/check.py --proof
@@ -49,13 +61,13 @@ There is no external download in this command.
 * **For replay with cached builds**, add `--reuse` instead. A change
   to the compiler, a file or any of its imports invalidates its cache
   entry. Use only your own trusted local cache.
-* **For the complete archive**, omit `--proof`. This also checks the
+* **For the complete archive**, omit both selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,641 local theorems across 55 queue files and builds 85
-  foundation modules. Both modes support `--jobs 1` on limited memory.
+  It audits 1,669 local theorems across 56 queue files and builds 85
+  foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
-## The proof in six steps
+## The order-eight proof in six steps
 
 Write 0 and then 1 to an empty queue. Its first read must return 0.
 The challenge is to enforce that order when a substitution can refer
@@ -92,8 +104,6 @@ unbounded length.
 
 ## Other results and proof history
 
-* [The order-seven experiment](direct.md) tests direct answers.
-  Both directions use one atom and order at most seven throughout.
 * [Single occurrence](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
   works independently of queue machines.
