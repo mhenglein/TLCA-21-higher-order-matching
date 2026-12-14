@@ -220,7 +220,11 @@
     "Samples",
     "SampleMaps",
     "SampleFold",
-    "Ceiling"
+    "Ceiling",
+    "CallDemand",
+    "CallObstruction",
+    "CallReplies",
+    "CallCount"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -239,6 +243,10 @@
     "Branches.lean": "7297b4d5fea4a83b7c25e7262d62f3bfd19a0a5c8a71d622b2b0d9ab866475ee",
     "CallBound.lean": "fc54f247b88c85a042d15a83c8cc66057664d782fab46e7240f5ece0500d6684",
     "CallChecks.lean": "ac3bdd1003495428fd1625c5886f90413d5e2a790b55935fe58d7e4d01456b3a",
+    "CallCount.lean": "c008a43d2c03e71011b7d1dc1c8496638876dab947ce20038181fde858a9c5d9",
+    "CallDemand.lean": "202ea5cd5161ad33478d4f25b42b8214822561fa9b0c31655683b998ae251d89",
+    "CallObstruction.lean": "2e5ef6b7a9a078ea1e9ffaa156c7148d40ba6d671ca0ab172c122987a03b4c59",
+    "CallReplies.lean": "e813c231a1ee49fa30c893cc0347cdf853be08c8d290e6fe938664959839b7e1",
     "CallSupport.lean": "f4aadd831d9c1b56e9b3de52d5cfee27eaee4fb373d7659ce9662500be5fcce8",
     "CallTags.lean": "89af46a0bbc911468464330e8298dd8b97bb8bd44aed8f836fbda21efefe1710",
     "Carried.lean": "bb94c70baac65f4796de01cd1e793a6a09b55e8afc69f193a9fb1c43f3038609",
@@ -444,7 +452,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1666,
+  "exact_theorem_checks": 1703,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",
@@ -524,7 +532,8 @@
     "[some true, none, some false]",
     "(some true, some false, false)",
     "(none, some true, true)",
-    "[(1, 1), (2, 4), (4, 16), (8, 64)]"
+    "[(1, 1), (2, 4), (4, 16), (8, 64)]",
+    "(1, [Matching.Code.con 1], 2, [Matching.Code.con 1, Matching.Code.con 2])"
   ],
   "checks": "PASS",
   "scope": "Only the declarations in the listed modules"

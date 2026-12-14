@@ -1,3 +1,4 @@
+import CallCount
 import SampleFold
 import LimitTest
 import ColumnTest
@@ -264,3 +265,20 @@ private def laterMatch : Problem :=
   let i := Ty.atom 0
   let F := frame (.con 0 : Tm [] i)
   [0,1,2,3].map fun r => (Samples.Chart.slots F i r, Samples.Chart.slots F (i ⇒ i) r)
+
+open Matching.CallDemand in
+#eval
+  let i := Ty.atom 0
+  let j := Ty.atom 1
+  let k := Ty.atom 2
+  let G := ((i ⇒ i) ⇒ j) ⇒ j
+  let target : Tm [] k := .app (.app (.con (a := j ⇒ j ⇒ k) 3) (.con 1)) (.con 2)
+  let exam : Tm [G ⇒ j] j := .app (.var .vz) (.lam (.app (.var .vz) (.con 4)))
+  let t : Tm [G ⇒ j] k := .app (.app (.con (a := j ⇒ j ⇒ k) 3) exam) (.con 2)
+  let v : Tm [j ⇒ j] k := .app (.app (.con (a := j ⇒ j ⇒ k) 3)
+    (.app (.var .vz) (.con 1))) (.app (.var .vz) (.con 2))
+  let F := frame target
+  let w : Sub [G ⇒ j] [] := push (.lam (.con 1)) empty
+  let r : Sub [j ⇒ j] [] := push (.lam (.var .vz)) empty
+  (cost F (fun _ => true) t, CallDemand.log F (fun _ => true) (values F w) t (start F k 0),
+   cost F (fun _ => true) v, CallDemand.log F (fun _ => true) (values F r) v (start F k 0))

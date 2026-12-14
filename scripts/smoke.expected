@@ -76,3 +76,4 @@ false
 (some true, some false, false)
 (none, some true, true)
 [(1, 1), (2, 4), (4, 16), (8, 64)]
+(1, [Matching.Code.con 1], 2, [Matching.Code.con 1, Matching.Code.con 2])
