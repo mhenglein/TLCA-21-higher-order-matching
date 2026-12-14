@@ -37,7 +37,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \title{\vspace{-11mm}Higher-order matching with many atoms\\[3pt]
 \large A Lean verification through order four and tests for higher orders}
 \author{TLCA 21 research project}
-\date{Working paper, 13 December 2026}
+\date{Working paper, 14 December 2026}
 \begin{document}
 \maketitle
 
@@ -4588,6 +4588,201 @@ leaves $k=0$ although the hidden body has width $n$. The general
 argument gives no bound on $k$.
 
 
+\newsection{Splitting tests across a local binder}\label{rowsplit}
+
+A cut can help even when the removed body uses newly bound functions.
+We will replace it by a solution to fewer tests. We need not move
+that body across its binders.
+
+\block{The tests.}
+At a component body in Section~\ref{pieces}, treat the ground
+parameters as the distinct names $q$ already used on the rows.
+The remaining context is the list $\Phi$ of function parameters.
+Take the finite rows of Section~\ref{pieces}. Each row $e$
+substitutes terms of serials below $k$ for $\Phi$ in a site context $\Omega_e$. Its
+original target $U^0_e$ is the symbolic output. Allow all constants
+of serial below $k$, the $q$'s and additional ground names fresh
+for the original data. Use the same alphabet for every body.
+
+Take any sublist of rows and any common result atom $i$.
+On each retained row, prune $U^0_e$ by replacing disjoint ground
+bodies by additional names of their types. Names may repeat.
+Choose as $U_e:i$ any ground subtree of the result that uses no
+intervening binder. Keep $\Omega_e$ and drop the intervening
+binders. This includes the original tests. Further pruning and
+taking such subtrees stay in the family, by composing the edits.
+
+A long body $s:i$ may use only $\Phi$ as free variables and must
+give $\nf(s[e])=U_e$ on each retained row, writing $U_e$ for the current target. Its \emph{local width}
+is the maximum, over its subterms, of the number of free functions
+outside $\Phi$. The empty list admits a spare.
+
+\block{Joining answers.}
+Let $z:i$ be a fresh ground name. Suppose a body $b$ gives $z$
+on a group $I$ of rows and the required $U_e$ on the others.
+If $r$ gives $U_e$ on $I$, then $b[r/z]$ works on all rows.
+Indeed $z$ is absent from every substitution and required output.
+Thus on each row we have
+\[
+            (b[r/z])[e]\eqb \nf(b[e])[r[e]/z].
+\]
+On the right, normalize the inserted term if needed.
+Replacement of a ground name creates no redex at the join.
+Rename binders first. Inside an inserted copy only its own local
+functions count. Outside, insertion adds no free function except
+possibly members of $\Phi$. The local width is therefore at most
+the maximum of the two widths. The same proof applies simultaneously
+to several distinct fresh names with disjoint groups of rows.
+
+\block{An example and a limit.}
+Take $s=f\,(\lambda d.F(d\,a))$ with $F:o\to o$ rigid,
+$d:o\to o$ and $I=\lambda u.u$. The rows $f=\lambda k.k\,I$
+and $f=\lambda k.c$ give $F\,a$ and $c$. Cutting $F(d\,a)$
+gives $z,c$. Insert $F\,a$ for $z$. The local function $d$ is
+no longer used. If the first row instead gives $f$ the term
+$\lambda k.F(k\,I)$, the cut gives $F\,z$. Inserting that row's
+whole answer $F(F\,a)$ now gives three $F$'s instead of two.
+
+\block{A failure of a proposed budget.}
+Fix $r_0\ge c(\Phi\to i)$ with the curried convention of
+Section~\ref{piecewidth}. This cap is independent of $i$.
+Suppose some solvable problem above has
+no solution of local width at most $r_0$. Among such problems with
+a chosen solution $s$, minimize lexicographically
+\[
+          \left(\#\text{rows},\quad\sum_e a(U_e),\quad a(s)\right),
+\]
+where $a$ counts applied heads. We make no trimming assumption.
+
+
+\newsection{What every remaining cut must do}\label{rowsplitresult}
+
+\begin{prop}\label{rowsplitprop}
+In the chosen minimum some target contains an application.
+On this same list of substitutions no body over $\Phi$ can
+return only two fresh names of type $i$ and use both. At every applied ground occurrence in $s$,
+cutting it to a fresh ground name either returns that name as the
+whole output on \emph{every} row, or exposes the name below an
+application on at least one row.
+\end{prop}
+\begin{proof}
+If all targets are leaves, apply Lemma~\ref{cellrep} to
+$\lambda\Phi.s$ and use \src{PieceTests}{open_tests} on each row.
+Erase any added symbols outside the allowed alphabet by Section 2.
+They occur in neither the row substitutions nor the required leaves.
+The resulting body fits the budget.
+
+More generally, suppose a body gives the required targets except
+that some are replaced by fresh names, including at least one
+target containing an application. This new problem has smaller
+second coordinate. It therefore has a solution in budget. If each
+name serves only a proper subset of the rows, solve the original
+requirements for each such subset in budget by the first coordinate.
+Join those solutions into the bounded solution of the new problem.
+This contradicts the choice of the minimum. In particular,
+returning a different fresh name on each side of any nontrivial
+partition would replace every target, including an application.
+
+Cut one applied ground occurrence to a fresh $z$ of its own atom.
+By the argument of Section~\ref{sitecuts}, an output without $z$
+is unchanged. Suppose no output contains $z$ below an application.
+Each changed output must then be $z$ itself, forcing its atom to
+be $i$. The cut body witnesses the new requirements with strictly
+fewer applied heads and no increase in either earlier coordinate.
+So these requirements have a solution in budget. If no row changed,
+this already contradicts the choice. If a proper nonempty set changed,
+fill the bounded solution of the cut tests with a bounded
+solution for that subset.
+\end{proof}
+
+\block{Why an applied head matters.}
+An applied occurrence here is the complete ground application,
+including all arguments of its head. Cutting it saves at least
+one applied head in the body even if the affected targets were
+already leaves. We use this third coordinate only when the
+first two do not decrease.
+
+\block{The initial part of the tree.}
+The applied heads giving a whole marker on all rows form a
+prefix. Indeed a deeper cut fills marker leaves of an earlier
+cut as in Section~\ref{movecuts}. If the deeper output is just
+the marker, any earlier nonmarker head would have survived.
+The root belongs to the prefix because
+some target contains an application. Beyond it every cut at an applied head exposes
+a marker under an application. The positions of these markers
+form a subset of the head positions of the targets. Their total
+number of possible subsets is at most $2^L$ by
+Section~\ref{pieces}. Many cuts can still give the same subset.
+
+\block{What would suffice.}
+Ruling out these minima at a computable budget from the matching
+input would bound each component's width by $|\Phi|+r_0$.
+For the original list erase additional names, restore $q$ to
+the ground parameters and apply Section~\ref{pieces}.
+The reduction need not compute the rows. Both this argument
+and the next are on paper.
+
+\newsection{When no independent replacement exists}\label{norowfill}
+
+Let $s$ be the minimum of Section~\ref{rowsplit}. At an applied
+ground occurrence $w:j$ in $s$, cut to a fresh name $z:j$. Write
+$V_e$ for the resulting outputs. The whole marker on every row
+is one case. In the other case, even an unbounded replacement
+independent of the intervening binders is impossible.
+
+\begin{prop}\label{nofill}
+Unless $V_e=z$ for all $e$, there is no body $r:j$ over $\Phi$
+with $V_e[r[e]/z]\eqb U_e$ on every row. In particular every
+proper applied ground occurrence in $s$ uses an intervening binder.
+\end{prop}
+\begin{proof}
+Suppose $r$ works. Each $V_e$ is a pruning of $U_e$. The cut
+body has fewer applied heads than $s$. Hence by minimality some
+body in budget gives these $V_e$.
+
+Keep just the rows where $z$ occurs. On such a row put
+$R_e=\nf(r[e])$. Replacing $z$ by $R_e$ preserves long form and
+gives $U_e$. At every occurrence of $z$ the corresponding subtree
+of $U_e$ is therefore $R_e$, weakened under any intervening
+binders. It uses none of them. Thus the targets $R_e$ belong to
+the allowed family. If some row was dropped we have fewer rows.
+Otherwise on some row $z$ is below an application, so
+$a(R_e)<a(U_e)$ there and $a(R_e)\le a(U_e)$ everywhere.
+We have a solution, namely $r$, so there is one in budget.
+Insert it for $z$ in the first bounded body. The joining argument
+of Section~\ref{rowsplit} works under every binder and at every
+copy of $z$. This contradicts the choice of $s$.
+
+If $w$ uses only $\Phi$, it supplies such an $r$ itself. Thus
+$V_e=z$ everywhere. Filling $z$ with $w$ restores $s$, and on
+row $e$ the joining identity gives $\nf(s[e])=\nf(w[e])$.
+Using a proper $w$ alone would save at least the root application.
+\end{proof}
+
+\block{Two ways the replacement can fail.}
+Take $s=f\,(\lambda d.d\,a)$ with $d:o\to o$. Cut $d\,a$
+to $z$. For $f=\lambda k.P\,(k\,I)\,(k\,(\lambda u.b))$ with
+$I$ the identity and $a,b$ distinct, the cut gives $P\,z\,z$
+in place of $P\,a\,b$. One replacement would have to give
+both $a$ and $b$ on the same row. Alternatively take
+$f=\lambda k.K\,(\lambda d.k\,d)$ with rigid
+$K:((o\to o)\to o)\to o$, passing $d$ in long form. Then
+$K\,(\lambda d.z)$ would have to become $K\,(\lambda d.d\,a)$.
+The inserted term cannot refer to the bound $d$. Neither test
+asserts minimality.
+
+\block{A one-node prefix can still require large width.}
+Take the two rows $x=x_i$ with original targets $A_i(n)$ of
+Section 14, and $n>r_0\ge c(Y)$. Include the six rigid input symbols below $k$. The pair needs local width at
+least $n$ since only $x$ is exempt. So a minimum failure exists.
+Its targets are closed first-order trees even after pruning.
+A rigid root of its witness could take only ground arguments.
+By Proposition~\ref{nofill} these would all be leaves, giving
+local width zero. Thus the root must be $x$. Every proper cut
+leaves $C_i$ at the root on row $i$. The prefix consists of one
+node, while the target grows. A bound depending on the target remains possible.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -4630,7 +4825,7 @@ the mathematics and the code. There has been no external peer review.
 \block{Remaining step.}
 A computable width bound within the exceptional pieces of
 Section~\ref{piecewidth} would suffice. Other possible routes are
-Sections~\ref{testbound}, \ref{siterows} and \ref{permlimit}.
+Sections~\ref{testbound}, \ref{siterows}, \ref{permlimit} and \ref{rowsplitresult}.
 The companion audit treats the game proof separately.
 
 \begingroup

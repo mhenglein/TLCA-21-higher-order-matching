@@ -96,6 +96,9 @@
 | A005. Two positive equations refute the printed Theorem 9.11 size bound | Paper proof. Order seven, arity seven, constant goals. Does not concern undecidability | [Theorem 1](../paper/audit.pdf#page=9), [nested calls](../paper/audit.pdf#page=11), [small tests](table_check.py) |
 | A006. A fixed goal at order nine admits no polynomial bound in arity on minimum canonical depth | Paper proof for the packed family with the canonical restriction | [Comparison with Theorem 37](../paper/audit.pdf#page=12) |
 | A007. Even the sum of the allowances in Theorem 9.11 is too small | Paper proof. Order nine, arity seven, two unary goals, two plays | [Theorem 2](../paper/audit.pdf#page=13) |
+| C059. Split the tested rows when a marker is the whole result on some rows and absent elsewhere | Paper proof for local width over fixed function parameters, allowing fresh ground names in the family | [Joining](../paper/paper.pdf#page=83), [Proposition 54](../paper/paper.pdf#page=84) |
+| C060. Every proper applied ground subterm in a minimum failure uses an intervening binder | Paper proof. Beyond the initial prefix even an arbitrary replacement using only the original parameters fails | [Proposition 55](../paper/paper.pdf#page=85) |
+| E027. The initial prefix can have one node while the necessary local width grows | Paper argument using the checked family with varying target | [One-node example](../paper/paper.pdf#page=85), [family](../formal/Family.lean) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)
