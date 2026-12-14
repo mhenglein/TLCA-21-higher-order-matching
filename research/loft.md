@@ -8,7 +8,7 @@ K = S₁ → … → Sₘ → o
 Sᵢ = any atom, or (a₁ → … → aᵣ → o) → o
 ```
 
-Every aⱼ is an atom. The sorts and lengths can differ between operations. Zero lengths are allowed. The [check](../formal/LoftRankTypes.lean) starts at the parameters of each unknown and under each constant's arguments in the problem alphabet. It checks newly bound variables recursively. Constants need no head test. The [order consequences](../formal/LoftRange.lean) are at most six for unknowns and seven for constants. The dispatcher also retains [the earlier decisions](../formal/SideDecision.lean). **General termination is open.**
+Every aⱼ is an atom. The sorts and lengths can differ between operations. Zero lengths are allowed. The [check](../formal/LoftRankTypes.lean) starts at the parameters of each unknown and under each constant's arguments in the problem alphabet. It checks newly bound variables recursively. Constants need no head test. The [order consequences](../formal/LoftRange.lean) are at most six for unknowns and seven for constants. The dispatcher also retains [the earlier decisions](../formal/SideDecision.lean). [General termination is impossible](scans/README.md).
 
 ## How to remove layers
 

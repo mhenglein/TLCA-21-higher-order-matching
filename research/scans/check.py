@@ -17,7 +17,7 @@ PIN = "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0"
 ARCHIVE = "https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/" + PIN
 UPSTREAM = "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635"
 TOOLCHAIN = "leanprover/lean4:v4.34.1"
-TOP = ["ScanMachine"]
+TOP = ["ScanLimitEstimate"]
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 REPORT = HERE / "verified.json"
 
@@ -69,32 +69,36 @@ def plan(external):
         if module.split(".")[0] in ("Init", "Lean", "Std"):
             return
         rel = module.replace(".", "/") + ".lean"
-        if family == "bridge" and not (HERE / rel).is_file():
-            family = "formal" if module in {"ScanJoin", "Search", "Whole"} else "external"
+        # ScanJoin also belongs to the core build on the research branch.
+        # Normalize both placements to the same logical source in the audit.
+        if family == "bridge" and not (HERE / rel).is_file() and module != "ScanJoin":
+            family = "formal" if module in {"Search", "Whole", "TraceCutGroup", "TraceCutSuite", "Probes", "LimitTest"} else "external"
+        src = projects[family]
+        if module == "ScanJoin" and not (src / rel).is_file():
+            src = projects["formal"]
         require(module not in visiting, "Cycle through " + module)
         if module in done:
             require(done[module][0] == family, "Conflicting origins for " + module)
             return
         visiting.add(module)
-        path = projects[family] / rel
+        path = src / rel
         text = path.read_text()
         for dep in re.findall(r"^import ([.\w]+)", text, re.M):
             visit(dep, family)
         visiting.remove(module)
-        done[module] = (family, projects[family], rel)
+        done[module] = (family, src, rel)
 
     for name in TOP:
         visit(name, "bridge")
     bridge = {name for name in done if done[name][0] == "bridge"}
-    require(bridge == {p.stem for p in HERE.glob("*.lean")}, "Unverified bridge sources")
+    require(bridge == {p.stem for p in HERE.glob("*.lean")} | {"ScanJoin"}, "Unverified bridge sources")
     return done
 
 
 def declarations(sources):
     names = []
     for module, data in sources.items():
-        if module.startswith("external/") or not (
-                module.startswith("bridge/") or module == "formal/ScanJoin.lean"):
+        if not module.startswith("bridge/"):
             continue
         text = data.decode()
         require(not re.search(r"\b(sorry|sorryAx|admit|axiom|unsafe|opaque|partial|"
@@ -111,6 +115,7 @@ def declarations(sources):
         require(not stack, "Unclosed namespace in " + module)
     require(names and len(set(names)) == len(names), "Invalid audit index")
     return sorted(names)
+
 def source_files(order):
     return {f"{group}/{rel}": (root / rel).read_bytes()
             for group, root, rel in order.values()}
