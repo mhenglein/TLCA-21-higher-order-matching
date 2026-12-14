@@ -2,6 +2,8 @@
 
 **[Undecidable already at order five](research/scans/README.md).** [Lean rules out a Turing decider](research/scans/ScanMachine.lean) for one positive ground βη equation with a single order-five unknown, one input atom and three allowed input symbols. Solutions may use additional typed symbols and atoms. This uses [Takeshi Tsukada’s newly released reduction](https://hexagonmath.org/pdf/2612.02069v1#page=1) and [formalization](https://github.com/agent-tsukada/hom-lean). We verified the transfer to our own problem, including the program that prints its bits. [Replay instructions](research/scans/README.md#reproduce) · [Record](research/scans/verified.json). The PDFs and earlier research notes predate this result.
 
+**No computable width suffices.** [Lean proves](research/scans/ScanShort.lean) that any width-n solution of the compiled equation yields a nonempty PCP match of at most n tiles. [Every total estimator](research/scans/ScanNoWidth.lean) in the tree-WHILE model underestimates some solvable equation. [Proof](research/scans/README.md#why-no-computable-width-works).
+
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)

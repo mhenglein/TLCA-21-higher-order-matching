@@ -32,9 +32,24 @@ In the [printer](ScanWrite.lean), a source row is one node followed by two print
 
 If a proposed [tape machine](https://github.com/agent-tsukada/hom-lean/blob/main/MachineDiagonal.lean) halts with the right answer on just these outputs, run that printer followed by its simulator. This decides PCP, a contradiction. [ScanMachine](ScanMachine.lean) proves the image restriction, the order-five restriction and the unrestricted statement. It also rules out deciding the language of bit strings. The image version imposes no behavior on invalid encodings.
 
-## Consequences for search
+## Why no computable width works
 
-A computable sufficient width would give a decision algorithm by the [total bounded search](../../formal/Whole.lean). This mathematical implication uses the computability of that explicit finite search. The machine proof above does not formalize a compiler for it. The obstruction concerns an effective bound. Each solvable input still has some finite witness.
+Count distinct free function variables in a subterm of a long solution, and take the maximum over subterms. The [checked lower bound](ScanShort.lean) is
+
+```text
+Live.ExistsWidth (instanceOf p) n  →  Short p n.
+```
+
+In words, **every** width-n solution of the compiled equation gives a nonempty match of at most n tiles in table p. The proof does not assume the solution is the canonical one built from a tile sequence.
+
+* [Tsukada’s extraction](https://github.com/agent-tsukada/hom-lean/blob/main/Reduction.lean) uses symbolic evaluation of the recovered term. Along the initial chain of allocations number the physical positions from zero. Each position supplies four unary fields. A reader examines several words. The O word determines which of the earlier positions are active. Read off the active labels in allocation order and retain the tile starts.
+* [Track the positions](ScanCharge.lean) by assigning each field variable the tag of its position. All four fields of one allocation get the same tag. At depth d, references below d in a field path must have their tags available. At a [ground body](ScanChargeTerms.lean) one may restrict the available tags to the image of the original free function variables there. Thus at most n distinct earlier positions can occur on this path. Extra constants cause no difficulty. We charge the original term during the symbolic evaluation, without claiming that collapsing it preserves long form.
+* [A new allocation](ScanChargeHeads.lean) passes tag d to the continuation and advances the depth by one. This cannot supply any missing earlier tag. At the reader the bound for the O argument pays for the positions used. [The selected indices](ScanChargeRead.lean) form a filtered range without repetition, even when their labels repeat. Mapping to labels and dropping non-starts cannot increase their number.
+* [A finite WHILE program](ScanBounded.lean) enumerates [exactly the nonempty sequences up to a given length](ScanBoundedSearch.lean) and [compares the two words](ScanBoundedWords.lean). Compose the equation printer, any proposed total estimate and this test. On solvable inputs the estimate would include a match. On unsolvable inputs the test always fails.
+
+So [no tree-WHILE program](ScanNoWidth.lean) on the equation bits returning a unary natural can supply a sufficient width, even if required to halt only on the image of this reduction. On negative instances in that image **any number** is allowed, but the program must still return one. Each solvable instance has some finite witness. The proof needs no translation of [the bounded search](../../formal/Whole.lean) into machine code.
+
+## Consequences for search
 
 In the same way the [ordered-test criterion](../../formal/TraceCutDecision.lean) cannot have a computable sufficient width for all inputs, and the [two-sided search](../../formal/LimitTest.lean) cannot halt correctly on every input. These consequences do not identify a particular nonterminating instance. Finding an explicit negative instance surviving every relaxed test remains a useful question.
 

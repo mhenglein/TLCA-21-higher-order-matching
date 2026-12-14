@@ -4,17 +4,19 @@
 
 ## Decision status
 
-**Undecidable.** The [checked single-equation reduction](research/scans/README.md) from binary PCP uses [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). It rules out a general Turing decider already at order five over one atom. The earlier PDFs and notes record the search for a positive proof and the separate numerical audit. Dates and open questions there should be read historically. No computable width can suffice at all orders, since [the fixed-width procedure](formal/Whole.lean) would decide matching. Earlier decidable fragments remain valid.
+**Undecidable.** The [checked single-equation reduction](research/scans/README.md) from binary PCP uses [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). It rules out a general Turing decider already at order five over one atom. The earlier PDFs and notes record the search for a positive proof and the separate numerical audit. Dates and open questions there should be read historically. [No computable width suffices](research/scans/ScanNoWidth.lean) even on the reduction image. Earlier decidable fragments remain valid.
 
-**Next question.** Give a direct checked connection between an arbitrary solution's live function width and the length of the extracted PCP sequence. Also seek an explicit unsolvable input surviving every stage of [the relaxed search](formal/LimitTest.lean). The machine theorem alone does not name such an input. External review of the audit remains welcome.
+**Next question.** Identify a maximal group of first-visit tests that defeats a proposed estimator. Also seek an explicit unsolvable input surviving every stage of [the relaxed search](formal/LimitTest.lean). The machine theorem alone does not name such an input. External review of the audit remains welcome.
 
 ## Established
+
+* [Width lower bound](research/scans/README.md#why-no-computable-width-works). Distinct active positions in Tsukada’s extraction require distinct free function variables in a subterm. A [finite program](research/scans/ScanBounded.lean) tests the resulting length bound. This proves the obstruction without a machine implementation of the bounded matching search.
 
 * [The single-equation reduction](research/scans/ScanPost.lean) and [no-machine theorem](research/scans/ScanMachine.lean) use a separate [replay](research/scans/README.md#reproduce). [An order-seven test of default edits](research/segments.md) requires arbitrarily many protected calls on particular long answers and has a width-zero alternative.
 
 * [One callback with several operations](research/loft.md). In a minimum on trials, a path contains at most the sum of 3h−1 selected calls for h output heads per trial. Each operation takes one operand with ground inputs. The recursive type check gives [both verdicts](formal/LoftPair.lean) at order six and [one replacement](formal/LoftSuite.lean) for all qualifying probes. A private function breaks the conversion at order seven.
 
-* [Repeated first-order calls](research/selector-use.md) in any minimum long solution over the allowed alphabet total strictly fewer than the heads of the normal target. Each use under an earlier call of the same order-two variable counts once. The [growing-width family](formal/SelectorUseDepth.lean) forces one long answer with zero repeats. The number of distinct live binders still needs an input-dependent bound.
+* [Repeated first-order calls](research/selector-use.md) in any minimum long solution over the allowed alphabet total strictly fewer than the heads of the normal target. Each use under an earlier call of the same order-two variable counts once. The [growing-width family](formal/SelectorUseDepth.lean) forces one long answer with zero repeats. The repeat count alone cannot control distinct live binders.
 
 * [Repeated unary heads](research/repeat-head.md). At every order, in a minimum long solution [the total number of nested repeats](formal/RepeatHeadProblem.lean) of variables o → o across the entire substitution is strictly below the head count of the normal target. [Editing whole blocks](research/repeat-head-twin.md) also bounds literal Twin steps in a minimum on trials satisfying the specified signal equations. First uses of distinct binders remain uncontrolled.
 
