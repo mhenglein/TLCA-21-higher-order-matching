@@ -11,6 +11,9 @@ reachability. The checked game theorem [Queue.graphs](AdvGraphRun.lean)
 allows fixed references to earlier states. This note concerns the
 missing reduction from those games to unrestricted matching.
 
+The [numerical step](guard.md) has since been checked. The Lean
+version uses the same input and binding counts for all steps.
+
 ## The two sorts
 
 Let o be the data atom and r a different answer atom. Write U = o → o,
@@ -26,11 +29,11 @@ There is one unknown X with the following parameters, returning R.
 | --- | --- |
 | initial | T |
 | stop | T → R |
-| write0 and write1 | T → (T → T → R) → R |
-| read | T → T → (T → R) → R |
+| write0, write1 and read | T → T → (T → T → R) → R |
 
-A write takes a state and binds a label and a state. A read takes a
-state and a label and binds a state. Stop takes a state. These roles
+A write takes a state, ignores the second input in the game and binds
+a label and a state. A read takes a state and a label and binds a dummy
+register and a state. Stop takes a state. These roles
 are checked by the game interpretations. The final observation always
 has the form (λu. X args (λa. u (a n))) = (λu. u m), with u fresh at C → r.
 Use finitely many such tests, with the same X. They can be combined at
@@ -56,7 +59,7 @@ cannot match either probe. The wrapper is needed because the user
 can apply a supplied functional inside a lambda, passing it an
 argument with access to the surrounding variables.
 
-### Circuit lemma to check
+### Circuit lemma
 
 Take a pure term over supplied protected registers and protected unary
 answers. There is a family of trials. Register masks and the operations
@@ -115,7 +118,9 @@ case. For each argument p supplied to B, consider p id.
    This follows from the ordinary typed word property, or from long
    normal forms with successor and zero free. Setting g to identity
    rules out every successor and forces the endpoint x. The length
-   is read at successor and zero. By the family invariant it is either
+   is read at successor and a fresh endpoint, then setting this endpoint
+   to zero. See [the saturation case](guard.md#why-the-fresh-endpoint-matters)
+   if the result uses an older endpoint. By the family invariant it is either
    zero everywhere or positive with capped value given by a circuit.
 3. At zero iterations the test returns its endpoint. At a positive
    number it passes the enclosed result unchanged. When all arguments
@@ -133,18 +138,17 @@ from a failure at the successor test alone.
 ## Compiling control
 
 An operation has a nonempty list of supplies for its continuation h.
-For a write these are pairs of registers, for a read individual
-registers. They do not depend on user arguments. For instance, with
+Each supply is a pair of registers. They do not depend on user arguments. For instance, with
 two possible supplies use
 
 ```text
-write s h k = h p₁ t₁ (λa₁. h p₂ t₂ (λa₂. k (B(combine s a₁ a₂))))
+write s t h k = h p₁ t₁ (λa₁. h p₂ t₂ (λa₂. k (B(combine s t a₁ a₂))))
 ```
 
 Use the same nesting for longer lists. Stop has no callback and sends
 B(combine s) to k. Each combine is a function at A defined on positive
 inputs below. Before returning its value at x, check s on all ones,
-the label argument on all ones if present, and each aᵢ at 1. For
+the second input on all ones if present, and each aᵢ at 1. For
 these preliminary checks only use
 
 ```text
@@ -335,5 +339,5 @@ with both successors in a write. Stop forces acceptance. Recursing
 over the finite expression gives a single graph with fixed references.
 [Queue.graphs](AdvGraphRun.lean) would then supply an accepting run.
 
-This is a candidate argument. The control extraction, circuit lemma
-and path comparisons are particular targets for independent checks.
+This is a candidate argument. The control extraction and path comparisons
+are particular targets for independent checks.
