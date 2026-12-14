@@ -60,7 +60,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "Meet MeetNumeral MeetBox MeetGrid MeetBind MeetRestore MeetConjunction MeetLimits "
            "OrderWord OrderWordBlocks OrderWordTests OrderWordForced OrderWordCapacity "
            "OrderWordWidth OrderWordDouble OrderWordReset OrderWordSingle OrderWordFamily "
-           "OrderWordDrop OrderWordPack").split()
+           "OrderWordDrop OrderWordPack "
+           "Group GroupExpr GroupBind GroupTest GroupLift GroupLocal GroupMany "
+           "GroupExtend GroupApply GroupTerms GroupCover GroupLeaf").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
