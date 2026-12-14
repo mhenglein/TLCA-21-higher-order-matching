@@ -190,3 +190,20 @@ dependencies in a fresh temporary directory. It treats warnings as errors,
 checks the axiom dependencies of each new theorem against the repository's
 three allowed core axioms, then runs `leanchecker --fresh`. The main
 verification script and its inventory are unchanged.
+
+### Independent export check
+
+A second check uses the Lean 4.36.0 distribution with `leanexport`,
+`leanchecker` and `nanoda_bin` in the same bin directory. Supply its
+absolute path as the only argument.
+
+```sh
+python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin
+```
+
+[The export checker](check_export.py) rebuilds the same sources in a
+fresh directory. It checks that each requested theorem occurs in the
+export and that every axiom is permitted. The Lean kernel and Nanoda
+then check the same proof data. The newer compiler warns about renamed
+conditional lemmas. Use the pinned version above for the separate
+warnings-as-errors check. Neither script changes the working tree.
