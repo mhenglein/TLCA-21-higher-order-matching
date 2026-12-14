@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Clean, targeted replay of the adversarial results and their Lean dependencies."""
+
+from collections import Counter
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+
+HERE = Path(__file__).resolve().parent
+FORMAL = HERE.parents[1] / "formal"
+REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+CORE = {"propext", "Quot.sound", "Classical.choice"}
+FORBIDDEN = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|"
+                       r"implemented_by|extern|opaque|partial|run_tac)\b")
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def sources():
+    paths, names, visiting = {}, [], set()
+
+    def add(module):
+        if module == "Init" or module in paths:
+            return
+        require(module not in visiting, "Import cycle at " + module)
+        visiting.add(module)
+        files = [p for p in (HERE / (module + ".lean"), FORMAL / (module + ".lean"))
+                 if p.is_file()]
+        require(len(files) == 1, "Missing or ambiguous module " + module)
+        path = files[0]
+        code = re.sub(r"/-.*?-/", "", path.read_text(), flags=re.S)
+        require(not FORBIDDEN.search(code), "Unaudited declaration or tactic in " + module)
+        for dep in re.findall(r"^import (\w+)$", code, re.M):
+            add(dep)
+        if path.parent == HERE:
+            namespace, = re.findall(r"^namespace ([\w.]+)$", code, re.M)
+            require(namespace.startswith("Matching.Adversary"), "Unexpected namespace " + namespace)
+            names.extend(namespace + "." + name for name in re.findall(r"^theorem (\S+)", code, re.M))
+        visiting.remove(module)
+        paths[module] = path
+
+    for source in sorted(HERE.glob("*.lean")):
+        add(source.stem)
+    require(names and len(names) == len(set(names)), "Empty or duplicate theorem list")
+    return paths, names
+
+
+def main():
+    paths, names = sources()
+
+    def digest():
+        return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}
+
+    before = digest()
+    with TemporaryDirectory(prefix="tlca21-adversary-") as tmp:
+        folder = Path(tmp)
+        env = dict(os.environ, LEAN_PATH=tmp, TMPDIR=tmp)
+        env.pop("LEAN_SYSROOT", None)
+
+        def run(*cmd, cwd=folder):
+            process = subprocess.run(cmd, cwd=cwd, env=env, text=True,
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            require(process.returncode == 0, f"{cmd} failed\n{process.stdout}")
+            return process.stdout.strip()
+
+        binary = Path(run("lean", "--print-prefix", cwd=FORMAL)) / "bin"
+        lean = [binary / "lean", "-j2", "-DwarningAsError=true"]
+        version = run(binary / "lean", "--version")
+        require("version 4.33.1," in version and REVISION in version, version)
+        print(version, flush=True)
+        for module, path in paths.items():
+            result = run(*lean, "-o", folder / (module + ".olean"), path.name, cwd=path.parent)
+            require(not result, result)
+            if path.parent == HERE:
+                print("checked", module, flush=True)
+        print("compiled", len(paths), "modules including dependencies", flush=True)
+
+        replay = folder / "Replay.lean"
+        replay.write_text("".join(f"import {module}\n" for module in paths))
+        require(not run(*lean, "-o", "Replay.olean", replay.name), "Unexpected compiler output")
+        audit = folder / "Audit.lean"
+        audit.write_text("import Replay\n" + "".join(f"#print axioms {n}\n" for n in names))
+        found = {}
+        for line in run(*lean, audit.name).splitlines():
+            match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|"
+                                 r"depends on axioms: \[([^\]]*)\])", line)
+            require(match, line)
+            name, axioms = match.groups()
+            used = tuple(sorted(axioms.split(", "))) if axioms else ()
+            require(name not in found and set(used) <= CORE, line)
+            found[name] = used
+        require(set(names) == set(found), "Incomplete audit " + str(set(names) ^ set(found)))
+        for used, count in sorted(Counter(found.values()).items()):
+            print(count, "theorems", used, flush=True)
+        print("audited", len(names), "new theorems", flush=True)
+        log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
+        require(log == "replaying Replay with --fresh", log)
+        print(log, flush=True)
+        require(before == digest() and sources() == (paths, names), "Sources changed during replay")
+    print("PASS")
+
+
+if __name__ == "__main__":
+    main()
