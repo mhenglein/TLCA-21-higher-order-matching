@@ -53,9 +53,9 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 If each left side must have the form `Z F` for one closed argument F, [two rows still suffice at order seven](interpolation.md). The proof handles all nested uses of the argument inside Z. The order-five results above allow more general left sides.
 
-## Ground decision procedure
+## Classification of fixed ground targets
 
-[The subtree test](ground.md) gives an executable procedure at every order for unary chains ending at a or at `p a a`, even when the left side can use all of a, c and p.
+[Every fixed list of constructor trees over a, c and p admits a classification](ground.md). For example, matching `c (p a a)` is decidable at every order. Matching `p a (c a)` is undecidable already at order five. The theorem includes both the general subtree algorithm and the hard case for every remaining list.
 
 ## Machine statements
 
