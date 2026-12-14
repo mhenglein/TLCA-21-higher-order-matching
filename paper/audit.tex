@@ -930,35 +930,39 @@ one tries to lift it to unfolded records. We take the idea of
 ignoring unvisited subtrees from Stirling's T1 on p.~29.
 
 Fix a problem and a finite set of records. Use common forbidden names.
-For each complete record supply an ordinary typed long candidate
+For each complete record supply a closed typed long candidate
 of the right type, avoiding those constants. Different records may
 use different candidates. Check each play from the initial position
 on its own candidate, recording the initial equation choice and
-every subsequent choice at B1, C2 or C3. Use the same convention
-for naming binders by lexical address across the candidates.
+every subsequent choice at B1, C2 or C3. Name candidate binders
+by full lexical address and index within the block. Use syntactic
+equality with these names fixed.
 
 \block{Two further checks.}
 Keep the addresses of all candidate nodes visited or inspected
-by the moves, including the child lambda blocks put in a lookup
-table. Keep their prefixes with the labels of Section 8. Require
-agreement at every shared address. Also require all initial choices
+by the moves, including every address in any saved table and
+every C4 target. Keep all prefixes with the labels of Section 8.
+Require agreement at shared addresses. Keep the full lambda blocks,
+so that only ground bodies need filling. Require all initial choices
 to be present. At each subsequent choice in each record, every legal
 alternative must occur in a record with that same preceding choice
 history. Use the actual branch numbers, including when two branches
 have identical labels.
 
 \block{Claim.}
-Every legal completion of this union has exactly the recorded
-complete plays, up to repeated listings and replacement of stored
-candidate subtrees by their copies at the same addresses.
+Every closed typed long completion avoiding the forbidden constants
+has exactly the listed plays, up to duplicates and the replacement
+of stored candidate subtrees at their original addresses.
 
 \block{Proof.}
 Fix one record and replay its choices. Relate current positions by
-candidate address and equal state. Relate stored entries recursively
-by equal input expressions, corresponding candidate addresses and
-related saved tables with the same position indices. This recursion
-is well founded on earlier saved positions (pp.~9--11). Initially
-the tables are empty. Rule A extends the substitution at the same
+equal candidate address and state. Related tables have the same
+typed keys and saved position indices. Corresponding $\theta$
+entries have identical input expressions and related saved $\xi$.
+For $\xi$ require the same typed candidate address in its path
+context and related saved $\theta$. This recursion descends in
+the indices by Definition 4.2. Initially both tables are empty.
+Rule A extends the substitution at the same
 binder block. A3 retrieves the same expression and related table.
 B1 sees the same choices. Rule C stores the same child addresses
 with related saved substitutions. C1--C3 compare the same input
@@ -966,13 +970,16 @@ and right expressions. C4 retrieves the same address and restores
 the related substitution. Thus even a later return agrees. Terminal
 states agree as well.
 
-Conversely every new play follows a listed initial choice. Between
-choices the moves are forced. At a choice the second check supplies
-a record continuing the chosen history. The finite tree of listed
-histories therefore exhausts the plays. This test allows different
-saved tables on different visits. Definition 9.9 alone supplies
-no such replay data. We have not derived these records or their
-coverage from Proposition 9.7.
+Now compare two records in this same completion. From the same
+initial choice, moves between choices are forced. Inductively a
+common choice history reaches the same next site, state and tables
+or the same terminal outcome. Thus the second check covers every
+alternative at that very site, including immediate termination.
+Every play follows this finite tree of histories. Distinct visits
+can still have different tables.
+
+Definition 9.9 alone supplies no such replay data. We have not
+derived the records or their coverage from Proposition 9.7.
 
 \newsection{Evidence and scope}
 

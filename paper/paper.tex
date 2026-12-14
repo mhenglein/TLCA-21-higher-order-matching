@@ -9413,7 +9413,7 @@ This is \src{CallEscape}{unbounded} with
 \src{CallRecover}{critical_lower}. The point is the strict
 inequality on the left. Although there are at most $M$ rows, a
 single term works on every $M$ demands. The right inequality comes
-from enumeration. The grid and column may depend on $M$.
+from enumeration. The grid, critical type and column may depend on $M$.
 Sections~\ref{escapegrid}--\ref{escapeproof} prove the result.
 We first trace what can go wrong at a call.
 
@@ -9436,6 +9436,13 @@ Those subcodes are the readbacks of one input column applied to
 a sequence of permanent columns on this grid, extended by the
 probes on the path.
 \end{prop}
+
+Lean expresses the application sequence inductively in
+\src{CallSource}{Driven}. Its first constructor selects a variable
+with the required input column. Each further constructor applies
+one argument admitted at the specified budgets. In
+\src{CallInputs}{Source} the budget parameter means all $k\ge n$.
+This describes existence without computing a list of terms.
 
 \block{Path rules.}
 Start at the result atom. At a common application with the same
@@ -9689,12 +9696,22 @@ have paths of odd length at least three. Thus conclusion 2 is
 available precisely where the short failing list is used.
 Row selection changes no variable types.
 
-No readback probe is needed in this induction. A successful arrow
-readback would require success at a slot at least one, impossible.
-On zero rows use a spare term. The cutoff of
-Lemma~\ref{escapeuniform} still applies. The count above now
-forces unboundedly many distinct columns at some one type reached
-at odd depth at least three, of order at most $\ord(A)-3$.
+More explicitly, write $\mathcal C$ for this class and $D(T)$
+for the list of direct argument types of $T$. For a query at
+$U\to V$ the premise $\Gamma+D(U\to V)\in\mathcal C$
+means $\Gamma+[U]+D(V)\in\mathcal C$. Hence both
+$\Gamma+[U]\in\mathcal C$ and the full premise for the body hold.
+All these variable types are active.
+
+For conclusion 1 no lambda extension is needed. Readback at a
+slot $p$ on an arrow calls the body at $p+1$. Further arrow
+steps only increase the slot. The final atomic lookup is out of
+range, so no nonempty list of such readbacks can succeed. On
+zero rows use a spare term. Lemma~\ref{escapeuniform} still
+applies. Since the original arguments have fixed multiplicities
+and the palette is finite, some type at odd depth at least three
+must supply unboundedly many columns. Its order is at most
+$\ord(A)-3$.
 These are semantic columns. They need not be free function
 variables of an actual solution.
 
