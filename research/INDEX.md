@@ -77,7 +77,7 @@
 | C046. Decide the order-five family at every nesting depth | Lean checked for all closed targets of the chosen atom | [Decision](../formal/DelayedDecision.lean), [both answers](../formal/DelayedZero.lean), [scope](width.md#repeated-calls-at-one-atom) |
 | C047. Recognize a repeated use of a bound function by a simple retraction | Lean checked for all simple types. The decision by lowering to order three starts with atoms | [Maps](../formal/RepeatedFeed.lean), [round trip](../formal/FeedCheck.lean), [controls](../formal/FeedCases.lean) |
 | A002. Combine compatible typed records by address | Paper argument only. Applicability after unfolding remains open here | [Conditional construction and graph check](stirling.md#what-compatible-paths-can-certify) |
-| A003. Compare the numerical estimates in Theorem 9.11 | Arithmetic on paper. No counterexample to the theorem inferred | [Calculation and controls](stirling.md#adding-the-tile-counts) |
+| A003. Compare the numerical estimates in Theorem 9.11 | Arithmetic alone is inconclusive. See A005 for a separate construction | [Calculation and controls](stirling.md#adding-the-tile-counts) |
 | C048. Preserve all successful trials by testing one occurrence at a target site | Paper proof for arbitrary closed replacements | [Proposition and proof](../paper/paper.pdf#page=67) |
 | C049. Detect differences of two cuts by the same single-use tests | Paper proof for actual cuts. Trial arguments are existential | [Intersection proof](../paper/paper.pdf#page=68) |
 | C050. Separate live functions at a ground body of a minimizing solution | Paper proof. A uniform row bound remains open | [Tests at a body](../paper/paper.pdf#page=69) |
@@ -93,6 +93,9 @@
 | C057. At most L disjoint descents without the indicated use of an earlier function | Paper proof for trimmed answers. A chosen descendant must use no intervening binder | [Proposition 52](../paper/paper.pdf#page=80), [path bound](../paper/paper.pdf#page=81) |
 | E026. Equal cuts can hide a failed deletion | Single test on paper. No assertion of minimality | [Two calls and a repeated constructor](../paper/paper.pdf#page=81) |
 | C058. Hide disjoint ground subtrees when computing the function factor of the count | Paper proof. Each hidden subtree must use no intervening binder and cannot be a spare leaf | [Proposition 53](../paper/paper.pdf#page=82) |
+| A005. Two positive equations refute the printed Theorem 9.11 size bound | Paper proof. Order seven, arity seven, constant goals. Does not concern undecidability | [Theorem 1](../paper/audit.pdf#page=9), [nested calls](../paper/audit.pdf#page=11), [small tests](table_check.py) |
+| A006. A fixed goal at order nine admits no polynomial bound in arity on minimum canonical depth | Paper proof for the packed family with the canonical restriction | [Comparison with Theorem 37](../paper/audit.pdf#page=12) |
+| A007. Even the sum of the allowances in Theorem 9.11 is too small | Paper proof. Order nine, arity seven, two unary goals, two plays | [Theorem 2](../paper/audit.pdf#page=13) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

@@ -4,6 +4,14 @@
 
 See the [source register](sources.md) for editions. This is a partial proof audit. The Lean development checks the syntax, exercises a size-bound boundary case, and proves a different finite search theorem under an explicit condition. It has no formal theorem for Stirling's unrestricted unfolding.
 
+## The size bound itself
+
+[The counterexample, §§9–12](../paper/audit.pdf#page=9) is independent of the arithmetic check below. Use one atom, two ordinary equations, two ground constants and an order-seven unknown. The unknown must give different answers on two functions that differ at one leaf of a finite decision tree. Choose that leaf outside every choice string obtainable from short terms. The proof counts short arguments with their outer values supplied. It allows calls back to the function being distinguished.
+
+For five input bits the maximum subtype arity is seven. Theorem 9.11 allows 2^24 applied heads on a branch. The proof rules out every solution up to 2^28. All the terms exist as finite trees, although constructing the full input is impractical. The [small test](table_check.py) checks the lookup calculation and the parameter arithmetic. It does not check the full theorem. The [same construction under canonical packing](../paper/audit.pdf#page=12) rules out a fixed-order polynomial bound in arity as in Theorem 37. Without the canonical restriction one may return the entire fixed goal.
+
+[A second family member](../paper/audit.pdf#page=13) has order nine at the same arity. Wrap every outer leaf and goal with a unary rigid symbol interpreted as the identity in the separating test. With p = δ = 2 the arithmetic in the two estimates agrees. The common number still fails, so one needs a different structural estimate.
+
 ## Equations and witnesses
 
 **LMCS §§2-3.** Countably many typed variables and rigid constants. Each name has a unique type. Order counts atoms as 1. An input has one closed target and only term unknowns on the left. Its order is the maximum order of an unknown. We can also allow several equations with a shared substitution by using a new rigid head applied to the left terms on one side and to the right terms on the other. Its arguments may have different types. Rigidity and injectivity on long forms give the converse. If a new head can appear inside proposed solutions and the initial language forbids it, replace it there by a constant function returning a spare of its result sort, using the equality after decomposition.
@@ -60,7 +68,7 @@ The printed estimate uses p²δN(n) + p − 1. For positive p and N(n), it cover
 | X I = f d | 1 | 1 | 1 | 2 | λh. f d |
 | X I = f d and X (λx. d) = d | 2 | 1 | 9 | 13 | λh. h (f d) |
 
-Each right term has one branch. In both cases the displayed witness fits the printed number. The table compares estimates. It gives no example requiring the maximum number of exclusions or separators. An additional argument might sharpen the count. For termination alone, a larger bound covering both branches would suffice if all the structural estimates hold. Consistent extraction after unfolding remains unverified in this project.
+Each right term has one branch. In both cases the displayed witness fits the printed number. The table compares estimates. It gives no example requiring the maximum number of exclusions or separators. An additional argument might sharpen the count. For termination alone a valid larger bound would suffice. The separate order-nine example in §13 rules out taking the allowances here as a complete set of valid estimates. Consistent extraction after unfolding remains unverified in this project.
 
 ## Counting variable occurrences on a path
 
@@ -82,7 +90,7 @@ Pass F and G in eta-long form. This is the associated interpolation of the match
 
 Use a new y at each step. Substitution proves success by induction. To see uniqueness, keep both inputs and allow any older y variables already assigned F. At positive depth the two required outputs start with different binary constants. A rigid constant head gives the same head in both cases. An older y would give F. Thus x must be the head. Its argument is λy.N. At the first input, two sibling calls have the same older assignments but differ on the newest y and require the distinct heads F and G. Only this y can work. Now keep the left child at each input, adding F to the older assignments. Recurse on the argument of y. At zero only d can give the required leaf. This forces the entire component, including in the presence of other typed constants. The unrestricted interpolant λz.P (B₁(n)) (B₂(n)) is legal outside the canonical restriction.
 
-By Definition 34, z is level 1, each x is level 2 and every y is level 3. Though each x refers to the same binder, each occurrence introduces a different y. No y is embedded under Definition 35. For n = k + 1 and k positive the number of y occurrences is (k + 1)m³. This disproves the literal count on the original path. It does not disprove the final bound. Each of these calls makes visible output. A version counting only noncontributing stages requires a separate proof. [A separate count](width.md) charges descents for each binder. It needs an explicit bound. In this family the least bound is n, while two free function variables per subterm suffice for all n.
+By Definition 34, z is level 1, each x is level 2 and every y is level 3. Though each x refers to the same binder, each occurrence introduces a different y. No y is embedded under Definition 35. For n = k + 1 and k positive the number of y occurrences is (k + 1)m³. This disproves the literal count on the original path. This path example alone does not disprove the final bound. The table argument in §12 is separate. Each of these calls makes visible output. A version counting only noncontributing stages requires a separate proof. [A separate count](width.md) charges descents for each binder. It needs an explicit bound. In this family the least bound is n, while two free function variables per subterm suffice for all n.
 
 [Spines](../formal/Spines.lean) and [Forced](../formal/Forced.lean) prove the head analysis. [Counting.unique](../formal/Counting.lean) gives uniqueness with exactly the stated canonical predicate. [Levels](../formal/Levels.lean) checks order, arity and the list of distinct binder identifiers in this unary path. The comparison to Definitions 34 and 35 is on paper. The code does not interpret arbitrary partition trees or their unfoldings.
 

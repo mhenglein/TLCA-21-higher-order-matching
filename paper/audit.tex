@@ -8,6 +8,7 @@ pdftitle={An audit of Stirling's higher-order matching arguments},
 pdfauthor={TLCA 21 research project},
 pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
 \newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e04416c8bfe4faab24818fe69673e610b134f001/formal/#1.lean}{\texttt{\detokenize{#2}}}}
+\newtheorem{theorem}{Theorem}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -26,21 +27,23 @@ pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
 \title{\vspace{-11mm}An audit of Stirling's higher-order matching arguments\\[3pt]
 \large Counting, unfolding and extraction}
 \author{TLCA 21 research project}
-\date{Working paper, 13 December 2026}
+\date{Working paper, 14 December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We check two counts in Colin Stirling's arguments for decidability
-of higher-order matching. In the 2009 LMCS article the stated
-numerical estimates alone do not imply the printed size bound in
-all parameter ranges. In a longer manuscript a literal count of
-nodes by level on an original path fails even for a unique
-canonical answer. We give an alternative count conditional on
-a bound for the preceding level. A sum of type orders gives
-termination of each fixed-node unfolding run. We separate two
-ways to extract a term from finite records. These checks leave the
-general decidability claim unresolved by this audit.
+We give a counterexample to the numerical bound in Theorem 9.11
+of Colin Stirling's 2009 LMCS article on higher-order matching.
+Two ordinary positive equations at one atom have a solution of
+order seven, but every solution exceeds the printed bound.
+An order-nine pair has positive right size and also rules out
+repair by adding the stated allowances. The argument uses finite
+tables and a count of short terms,
+independent of the game. The same family rules out a polynomial
+dependence on arity for the canonical depth estimate in a longer
+manuscript. We also examine its binder count and prove termination
+of a single fixed-node unfolding run. The counterexample concerns
+solution size. It does not disprove decidability.
 \end{abstract}
 
 \section{What is being checked}
@@ -60,14 +63,15 @@ Definition 2.3 an interpolation equation is $X\,\vec v=u$
 at ground type with fixed closed arguments and target.
 A finite family shares $X$. Dual interpolation also permits
 disequations. Stirling credits Schubert and Padovani for related
-reductions. Section 2 below tests positive instances.
+reductions. We use only positive equations for the counterexamples.
 
 The longer manuscript~\cite{long} has different definitions and
 a different proof. Its Theorem 37 addresses a bound on depth.
 We check its original-path count separately from the LMCS estimate.
 Sections 4--5 discuss restrictions and repairs. Section 6 proves
 termination of a single unfolding run. Sections 7--8 examine
-restarts and two ways to extract a term. Our
+restarts and two ways to extract a term. Sections 9--13 give
+the independent counterexample and its scope. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -431,19 +435,302 @@ continuations per play and stage from Definition 9.4(3). Even
 then the rank does not imply agreement of the labels. General
 unfolding can redirect edges to earlier stages.
 
+\newsection{Two equations that exceed the printed bound}\label{diagonal}
+
+We now give a separate test of the \emph{statement} of
+Theorem 9.11. All terms are finite. The left arguments are
+extremely large. The theorem's parameters permit this.
+
+\begin{theorem}\label{large}
+There is a positive interpolation problem of order seven over
+one atom, with arity seven and just two equations with constant
+right sides, which has a solution but none with $|t|\le 2^{28}$.
+Here $|t|$ is Definition 7.9 of~\cite{lmcs}.
+\end{theorem}
+
+\block{Tables at simple types.}
+Use distinct ground constants $a,b:o$ and an integer $m\ge5$.
+Let $B=o\to o\to o$, with bit $0$ choosing the first argument
+and bit $1$ the second. This uses the standard representation
+by projections, also used in matching by Wierzbicki~\cite{wier}. Use
+\[
+ Q=\underbrace{B\to\cdots\to B}_{m\ {\rm inputs}}\to B,\qquad
+ Z=Q\to B,\qquad G=Z\to B,\qquad Y=G\to o.
+\]
+Their orders are $3,4,5,6$. The type $Y\to o$ has order seven
+and its maximum subtype arity is $m+2$. A table on a finite
+ordered domain is a bit string with one entry per input.
+Use lexicographic order at every level.
+
+A list of bit queries gives a binary decision tree. At a node
+apply the query to the two ground subtrees. At a leaf use the
+entry indexed by the string of previous answers. More precisely,
+a bit entry chooses one of two ground parameters. Abstract those
+parameters to return type $B$. Every query is a variable applied
+to its indicated arguments and then to the two subtrees. This is
+long syntax, with all copies of binders renamed apart.
+
+\begin{itemize}
+\item For each table $f$ on $m$ bits, $q_f:Q$ queries the $m$
+bit parameters and returns $f$ of the resulting string. There are
+$K=2^{2^m}$ tables.
+\item For each table $S$ on these $K$ indices, $z_S:Z$ queries
+its parameter $q$ on all $2^m$ tuples of bit projections.
+The resulting string for $q_f$ is exactly $f$. Thus $z_S\,q_f$
+returns the bit $S(f)$. There are $N=2^K$ choices of $S$.
+\item For each bit string $H$ indexed by the $N$ possible $S$,
+$g_H:G$ queries its parameter $z$ on all the $q_f$. On $z_S$
+the resulting string is $S$, so $g_H\,z_S$ returns the bit $H(S)$.
+\end{itemize}
+These equations follow by beta reduction, taking one selected
+child at each step. There are $2^N$ choices of $H$.
+No primitive conditional or test for equality of functions is used.
+
+\block{A small lookup.}
+With one input bit instead of $m$, the four $q_f$ represent
+$00,01,10,11$. A table $S=0100$ selects the second continuation
+only on $01$. The corresponding $z_S$ queries $q$ on both bit
+projections, with two queries along each path. Applying it to
+$\lambda p\,u\,v.p\,u\,v$ gives the second projection.
+
+\newsection{A pair of tests and a missing string}\label{missing}
+
+Build two closed terms $y_* ,y_H:Y$. In each term abstract $g:G$.
+Query $g\,z_S$ once per $S$ in the same order along every branch.
+Take the complete tree, including both children at each query.
+In $y_*$ all leaves are $a$. In $y_H$ change just the leaf at
+string $H$ to $b$. In particular $y_*$ is independent of $H$.
+Consider
+\[
+             X\,y_* = a,\qquad X\,y_H = b,\qquad X:Y\to o.
+\]
+For every $H$ the closed long answer $\lambda y.y\,g_H$ works.
+We will choose $H$ that no short argument inside a candidate can
+supply, even if that argument calls $y$ again.
+
+\block{The model and the syntax.}
+Use a full set model on $\{0,1\}$ interpreting $b$ by $1$, every
+other ground constant by $0$ and every rigid function by constant
+zero. A solution must distinguish $y_*$ and $y_H$ in this model
+by soundness. In a long candidate replace every constant-headed full spine
+by $a$, except for $b$. This preserves its denotation and can only
+shorten paths. This erasure is used only in the model. Each
+applied head with its block of argument
+lambdas is a simple tile with atomic leaves. Ground arguments
+have dummy lambdas. A nullary head has no such leaves
+(Definitions 6.1 and 7.9 of~\cite{lmcs}). Write \emph{applied depth}
+for the maximum number of applied heads on a path.
+
+After the initial $\lambda y$ the remaining possible heads and
+the variables bound in their arguments are precisely as follows.
+\[
+\begin{array}{c|c|l}
+ \text{head type}&\text{arguments}&\text{new binders in the first argument}\\ \hline
+ Y&G&Z,o,o\\
+ Z&Q,o,o&m\text{ of type }B,\ \ o,o\\
+ B&o,o&\text{none}\\
+ o&\text{none}&\text{none}
+\end{array}
+\]
+This follows by induction on long spines. In particular there
+is no bound variable of type $G$ or $Q$ in the body. Such terms
+occur as arguments. Every head has at most three children.
+
+\block{Which strings must we avoid?}
+Take any long argument of type $G$ of applied depth at most
+$D=K/16$ in this grammar. Supply its free variables by the
+following closed terms. Give $y$ the term $y_*$, each free
+$Z$ one of the $z_S$, each free $B$ a bit projection and each
+ground variable $a$ or $b$. Call the result $g_0$.
+The initial $\lambda z\,u\,v$ of the argument keeps its bound
+variables. If $g_0\,z_S$ acts as a projection on the two-element carrier
+for every $S$, record the string of its choices. Otherwise
+record nothing.
+
+\newsection{Why a short answer cannot distinguish the tests}\label{short}
+
+\block{Counting the strings.}
+Encode the argument \emph{before} expanding the supplied values.
+Use one node per saturated head. Ordered child positions in a
+ternary tree of depth $D$ take fewer than $3^{D+1}$ slots.
+The expected type determines every leading binder block.
+A node label is a bound index, one of the supplied values or
+padding. The $Z$ values take $N$ labels. The remaining supplied
+values and padding take at most sixteen. Internal binders need
+at most $(m+2)(D+1)\le K^2$ indices. This also covers the
+initial block of the argument. Thus there are fewer than
+$2^{K+1}$ labels per slot. This counts even open arguments
+inside nested calls. The labels of free occurrences give the values directly,
+so no external variable name is needed for decoding.
+No bound on the expanded size of $z_S$ or $y_*$ is used.
+
+Since $K^2+16<2^K$, the count is valid even with distinct labels
+for the two projections and both ground constants.
+There are fewer than $2^N$ codes because
+\[
+ \log_2(\#\text{codes})\le 3^{D+1}(K+1)<2^K=N.
+\]
+Indeed $2(D+1)+2^m+1<K$ for $m\ge5$. Choose the first string $H$
+not recorded. The choice is effective by finite enumeration.
+Each code gives at most one string, since the two projections
+differ on $0,1$.
+
+\block{Nested calls.}
+For every ground body of applied depth at most $D$ in this
+grammar, compare its value at $y_*$ with its value at $y_H$,
+keeping all other free assignments as on the preceding page.
+They agree. Induct on the body, allowing every such assignment.
+Ground leaves agree. A $B$ head selects the same child.
+A $Z$ head is assigned a fixed $z_S$. Its $Q$ argument is used
+only on bit projections and two ground continuations. All those
+values agree by induction on the argument body. Evaluation of
+the fixed tree from the leaves up gives agreement at the $Z$ head.
+In particular, the two ground children of this head agree by
+induction too.
+
+At a $Y$ head the argument $g$ may itself contain $y$. By induction
+on its body, the two interpretations of $g$ agree on every $z_S$
+and pair of ground values. Both outer trees therefore use the
+same binary operation at each level, namely that of $g_0\,z_S$.
+This operation is a projection or a constant. Indeed all supplied
+values are denoted by closed terms. Apply $g_0\,z_S$ to two fresh
+ground variables and normalize. The only possible heads are these
+variables and $a,b$. This step would fail for arbitrary function
+tables.
+
+If some level has a constant operation it erases every difference
+below it. Otherwise the common projections select one recorded
+string. It differs from $H$, so both trees return $a$.
+This finishes the induction. No candidate of depth at most $D$
+can solve the two equations. At $m=5$, $D=2^{28}$, proving
+Theorem~\ref{large}.
+
+\newsection{Scope of the counterexample}\label{impact}
+
+\block{The LMCS bound.}
+Use $m=5$ in Section~\ref{diagonal}. Both right terms are
+constants, with no bound variables, so $\delta=0$ and there are
+no forbidden names. There are two plays, one for each equation.
+There is no branch choice once a ground right constant is fixed
+(Section 5 of~\cite{lmcs}). Arity is seven by Definition 3.6.
+Taking $n=3$ in Theorem 9.11 gives
+\[
+ g(3)=8^8=2^{24},\qquad
+ g(3)(p^2\delta N(3)+p-1)=2^{24}<2^{28}.
+\]
+Here $N(3)$ is Stirling's factor, distinct from our table count
+$N$. Even $g(3)(\delta+2p-1)=3\cdot2^{24}$ is too small for this
+input. The theorem as printed has no exclusion for $\delta=0$.
+Every solution exceeds its bound, independently of which minimum
+one takes. Section~\ref{positive} tests the larger conditional
+expression at the end of Section~\ref{printedcount} separately.
+
+\block{Depth and width.}
+The witness $\lambda y.y\,g_H$ has applied depth at most
+$1+K+m$. Along a path it uses at most one outer $y$, then at
+most $K$ calls to $z$, then at most $m$ bit queries inside
+a closed $q_f$. Hence the minimum lies in $(K/16,1+K+m]$.
+At each subterm at most $m$ distinct function variables are
+free. Inside $q_f$ only its own bits can be free. Outside these
+closed arguments, $g_H$ uses only $z$ and ground parameters.
+This is consistent with the width method of the companion paper.
+
+\block{The canonical reading of the longer manuscript.}
+Let $P:o\to o\to o$ be rigid. Pack the two equations using
+\[
+ W=\lambda X.P\,(X\,y_*)\,(X\,y_H),\qquad
+ V\,W=P\,a\,b,\qquad V:((Y\to o)\to o)\to o .
+\]
+Use the canonical form $\lambda z.z\,t$ of Proposition 5
+of~\cite{long}, with $t$ closed. The rigid head forces $t$ to
+solve both original equations. Conversely our witness supplies
+such a $t$. This interpolation has order nine, recursive arity
+$m+2$ and a fixed binder-free goal. The syntax tree of a canonical
+answer contains the entire tree of $t$. Its depth is therefore
+at least the number of applied heads along any branch of $t$.
+
+For this family the minimum canonical depth exceeds
+$2^{2^m}/16$. This eventually exceeds every polynomial in the
+arity, including the estimate $4n^2(m+2)^{2n-2}|P\,a\,b|$ in
+Theorem 37 read with the canonical restriction and $n=4$.
+This comparison needs only that the size of the fixed goal is
+constant. For unrestricted interpolants the constant answer
+$\lambda z.P\,a\,b$ works.
+
+\block{What follows.}
+The construction tests numerical bounds. It gives no negative
+answer to the decision question. In particular Padovani's work
+on atomic matching~\cite{pad} applies to the two constant goals.
+The large left arguments also rule out interpreting this as
+a lower bound of the same magnitude in the total input length.
+
+
+\newsection{Positive right size and the proposed repair}\label{positive}
+
+Merely adding the allowances from Section 2 cannot fix the size
+theorem. We can also avoid the special case of constant goals.
+
+\begin{theorem}\label{larger}
+There are two solvable positive equations with order nine,
+arity seven and $p=\delta=2$ for which both the printed estimate
+and the larger conditional expression of Section 2 are too small.
+\end{theorem}
+\begin{proof}
+Keep $m=5$ and the closed tables through type $G$ of Section 9.
+There are $K'=2^N$ such $G$ tables $g_H$. Add two levels
+\[
+       Z'=G\to B,\quad G'=Z'\to B,\quad Y'=G'\to o,\quad
+       X':Y'\to o .
+\]
+A $Z'$ table queries its $G$ parameter on all $N$ terms $z_S$.
+Their answers identify $H$. Thus there are $N'=2^{K'}$ such
+$Z'$ tables. A $G'$ table queries its $Z'$ parameter on all the
+$g_H$, realizing any string on the $N'$ indices.
+
+Build the two outer trees as in Section 10 with parameter $g':G'$
+querying all $Z'$ tables. Now use a rigid unary $F$ and leaves
+$F\,a$ everywhere except for the one changed leaf $F\,b$ in the
+second tree. Require $X'$ on the two trees to give $F\,a$ and
+$F\,b$ respectively. Applying the supplied tree to the $G'$ table
+for the chosen string solves the pair. In the two-element model
+interpret $F$ by the identity. Erase each $F$ in a candidate by
+keeping its argument. Other constant heads are treated as before.
+The outer trees then act just like those with unwrapped leaves.
+
+Repeat Section 11 at $D'=K'/16=2^{N-4}$. The initial variable
+has type $Y'$ and binds $Z',o,o$ in its argument. The only
+extra kind of head is $Z'$. It binds $Z,o,o$ in its first
+argument of type $G$, which it calls only on the old $z_S$
+and two ground values. Induction therefore applies with both
+$Z'$ and $Z$ assigned their respective tables. The branching
+factor is still three and the label count is at most
+$N'+N+7(D'+1)+16<2^{K'+1}$. As before choose a missing string.
+Every solution exceeds $D'$.
+
+The goals give two plays and two applied heads in total. Put
+$g=g(4)=8^{2^{24}}=2^{3\cdot 2^{24}}$ and write
+$N(4)=2\sum_{j=1}^g7^j$ as in Theorem 9.11. Both estimates give
+$g(8N(4)+1)$. Since $N(4)<7^{g+1}$,
+\[
+ \log_2\bigl(g(8N(4)+1)\bigr)<5g<N-4,\qquad N=2^{2^{32}}.
+\]
+Thus even where the arithmetic agrees, the structural argument
+cannot yield all the asserted estimates together.
+\end{proof}
+
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
-Section 2 calculates the upper estimate obtained by adding the
-allowances printed in the LMCS proof. The last step would need
-a sharper count in some cases or a larger numerical bound.
-Section 3 checks the extra freshness restriction when opening a
-goal. The example in Section 4 defeats a literal inference about
-all nodes of a given level on an original path. Section 5 gives
-a corrected implication with an explicit binder count. Section 6
-bounds the steps of a fixed-node unfolding run. Sections 7--8
-state what remains for play, restarts and extraction. We have
-no example of an actual failing play.
+Sections 2--5 test the arithmetic, freshness and binder
+assumptions. Sections 6--8 separate termination of one run
+from the remaining cases for play, restarts and extraction.
+Theorem~\ref{large} concerns two positive equations under
+Definition 2.3 itself. It uses no extra freshness condition.
+We have not isolated a failing play. The finite calculation
+in \texttt{research/table\_check.py} tests the construction at
+reduced sizes and checks the numerical comparison at $m=5$.
+It does not generate the large terms.
 
 \block{What Lean checks.}
 The links below point to the checked Lean revision. They establish
@@ -460,9 +747,9 @@ the list of different binder identifiers in that example.
 for the leaf. \src{Tight}{tight_minima} attains depth plus one
 for all least canonical answers in a family at every depth.
 \end{itemize}
-Comparison with Stirling's definitions is on paper. No Lean file
-here implements general unfolding, verifies the numerical proof
-of Theorem 9.11 or establishes Theorem 37.
+The comparison with the sources and the table argument of
+Sections 9--13 are on paper. No Lean file here implements general
+unfolding or proves either new lower bound.
 
 The \href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{repository}
 provides the exact axiom inventory and the Lean 4.33.1 checks.
@@ -484,5 +771,11 @@ Fact 9.10 and Theorem 9.11.
 \href{https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab\&repid=rep1\&type=pdf\#page=53}{An introduction to decidability of higher-order matching}.
 Long manuscript, Definitions 2, 8--9, 11, 34--35,
 Proposition 5, Theorem 37 and Section 6.5.
+\bibitem{pad} V. Padovani.
+\href{https://arxiv.org/abs/1210.3599}{Decidability of All Minimal Models}.
+Revised 2012. See the introduction on selectors and atomic matching.
+\bibitem{wier} T. Wierzbicki.
+\href{https://citeseerx.ist.psu.edu/document?doi=5593c02080624c64808d4170e8978cac0832d50f\&repid=rep1\&type=pdf}{Complexity of the higher order matching}.
+See the Boolean encoding by two projections.
 \end{thebibliography}
 \end{document}

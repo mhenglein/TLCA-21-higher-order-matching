@@ -1,4 +1,4 @@
-# Research status on 13 December 2026
+# Research status on 14 December 2026
 
 [Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
@@ -77,6 +77,8 @@ The [verification record](results/verification.json) covers 192 modules, 1,336 n
 
 [Proposition 53](paper/paper.pdf#page=82). Hide any disjoint nonspare ground descendants that use no intervening binder. Theorem 50 still bounds the retained tree, counting each hidden child once. The bound uses only the functions free outside the hidden subtrees. Restoring a retained child adds its head count minus one. Neither pruning in the count makes a copy.
 
+[Audit Theorem 1](paper/audit.pdf#page=9). Two finite test trees at arity seven give a counterexample to the printed size bound in Theorem 9.11. Both targets are ordinary ground constants. At arity seven the printed number is 2^24 while every solution exceeds 2^28 applied heads along a branch. The proof chooses a table outside all short codes and treats nested calls by induction. The displayed witness has width at most five. The [canonical packing](paper/audit.pdf#page=12) also rules out a polynomial depth bound in arity at order nine with the same fixed goal. [Audit Theorem 2](paper/audit.pdf#page=13) extends the construction to order nine. The two targets are now unary applications. The sum of the proof’s allowances agrees with the printed bound and is also too small. The [finite control](research/table_check.py) checks reduced tables and the large-instance arithmetic. These lower bounds are on paper. The open goal for the audit includes formalizing that argument, reviewing the size conventions, and testing replacement estimates. The general decision proof uses neither size bound.
+
 [The audit, §2](paper/audit.pdf#page=2) checks the arithmetic in the proof of [Stirling’s Theorem 9.11](research/stirling.md#adding-the-tile-counts). The stated numerical estimates alone leave cases uncovered. Both ordinary examples have small witnesses.
 
 [The audit, §6](paper/audit.pdf#page=6) gives a decreasing integer for each run of typed compositions with fixed nodes. The initial sum depends on a solution. It gives no bound on restarts and does not verify preservation of plays or extraction.
@@ -117,6 +119,8 @@ Sections 57–66 cover shared cuts, finite trials, a decision for arbitrarily ne
 [The repeated-call revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0f990d34b2aab1fde997665c0ce1f9c16b0a86c7) passed public file checks for all 211 files and a clean PDF rebuild. The [two-paper revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0e66e74df1c1865a7ec7cfc338a60f190fcf822a) added the site argument, a separate audit and a build for both papers.
 
 The [permission proof](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/9e28c22dd11a83d4e1f65c1ab0377b0a6e2ba6f5) supplies Sections 72–75. The companion audit now proves termination of a fixed-node unfolding run on paper. The two arguments are independent. The [publication](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/48f8c6960aa3ee0d51ff62bd253b9babbb244d97) matched all 218 files on public main. Both PDFs rebuilt exactly and all 419 Lean links pointed to the checked files. Sections 76–82 give the tree count, the residual width problem, the bound on returns, the test for deletion and the count with hidden subtrees. The [new proof revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e04416c8bfe4faab24818fe69673e610b134f001) adds the local lemmas for these sections.
+
+The [ground-subterm revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/a681709de2586b89d93b00cc260ac81233829c7d) records the replay and Sections 76–82. The [audit history](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/audit.tex) identifies the separate table argument. Use `git log -1 --format=%H -- paper/audit.tex` for its latest commit. At the release check the only remote branch was main. No open issues or pull requests required action.
 
 The [paper history on main](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/paper.tex) identifies each publication commit. In a checkout, `git log -1 --format=%H -- paper/paper.tex` gives its full identifier. The branch review found only `main` on GitHub and no open issues or pull requests. No branch or discussion required removal. The reference notes contain proof details, source comparisons and negative controls. The audit has its [own publication history](https://github.com/mhenglein/TLCA-21-higher-order-matching/commits/main/paper/audit.tex).
 

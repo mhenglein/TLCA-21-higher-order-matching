@@ -1,6 +1,6 @@
 # Source register and attribution
 
-Checked 13 December 2026. The PDFs kept locally for research are indexed in [SHA256SUMS](../sources/SHA256SUMS). They are excluded from this repository and are unnecessary for the build. The URLs below point to the authors or the archive. The references are evidence about specific statements. A negative search cannot certify that nothing else exists.
+Checked 13–14 December 2026. The PDFs kept locally for research are indexed in [SHA256SUMS](../sources/SHA256SUMS). They are excluded from this repository and are unnecessary for the build. The URLs below point to the authors or the archive. The references are evidence about specific statements. A negative search cannot certify that nothing else exists.
 
 ## Matching
 
@@ -11,6 +11,8 @@ Checked 13 December 2026. The PDFs kept locally for research are indexed in [SHA
 5. B. Srivathsan and Igor Walukiewicz, [An alternate proof of Statman's finite completeness theorem](https://www.labri.fr/perso/igw/Papers/igw-statman.pdf), §1 and construction. Saved as `srivathsan-walukiewicz.pdf`. Credit Richard Statman for the separating finite model theorem. See also [On Statman's Finite Completeness Theorem](https://arxiv.org/abs/2309.03602). Our target-specific partial readback tables are a direct implementation for these typed terms. We make no priority claim.
 6. Andrej Dudenhefner, [Mechanized Undecidability of Higher-Order Beta-Matching](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSCD.2025.17), FSCD 2025, Theorem 8 and mechanized reduction. This verifies a negative result for beta alone in Coq. The paper distinguishes Stirling's positive beta-eta statement. [Gilles Dowek's third-order article](https://arxiv.org/abs/2306.01473) is earlier work reposted on arXiv. Its historical open-status remarks do not update Stirling. [Aleksy Schubert's December 2024 seminar](https://mimuw.edu.pl/en/seminars/talk/higher-order-matching-unfolding-and-recapitulation-2/) revisits unfolding.
 7. J. Roger Hindley and Jonathan P. Seldin, [Strong normalization proofs](https://www.cambridge.org/core/books/abs/lambdacalculus-and-combinators/strong-normalization-proofs/D592E7222B63F05420A123E133EA578D), Appendix A3 of *Lambda-Calculus and Combinators*. The paper argument in §67 uses strong normalization of simply typed beta reduction on a fully substituted term. It treats the finitely many rigid constants as inert typed variables for this purpose.
+
+8. Tomasz Wierzbicki, [Complexity of the higher order matching](https://citeseerx.ist.psu.edu/document?doi=5593c02080624c64808d4170e8978cac0832d50f&repid=rep1&type=pdf). See the standard representation of truth values as the two projections at a binary type. The audit uses this representation to describe lookup trees. The estimate in the audit is about answer depth for fixed parameters, separate from decision time as a function of input length.
 
 ## Related restrictions on occurrences
 

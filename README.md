@@ -8,7 +8,9 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**New on paper.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
+**Counterexamples on paper.** [The audit, §§9–12](paper/audit.pdf#page=9) gives two solvable equations over one atom. [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) gives a branch bound of 16,777,216 for this input. Every solution needs more than 268,435,456 applied heads on some branch. Our witness uses at most five free functions at any one subterm. A [second example](paper/audit.pdf#page=13) rules out fixing the formula by simply adding the proof’s allowances. Both left arguments are enormous but finite. The [small checks](research/table_check.py) test the construction and arithmetic. These lower bounds have no Lean proof here. **They do not refute decidability.**
+
+**Independent bounds.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
 
 **New in Lean.** [Symbolic tests](formal/PieceTests.lean) group test cases by the values of the function arguments alone. The proof restores arbitrary ground arguments, including under binders. Lean also checks the replacement step for a test returning a single leaf. The full tree count and width argument are still on paper.
 
@@ -16,7 +18,7 @@
 
 [Theorem 49](paper/paper.pdf#page=72) gives a bound for every long solution, at any order. A call can pass control to another function with access to rigid input symbols turned off. [Lean computes](formal/CallTags.lean) the smallest set of answer positions that must keep access. Its size is at most the number of target heads times the maximum argument depth of the long left term, counting depth zero as one. [One example](formal/CallChecks.lean) attains the bound. Another shows how a restricted call can still produce `F(F d)` through a callback.
 
-**Proof audit.** [Stirling’s numerical estimates](research/stirling.md#adding-the-tile-counts) alone leave cases of the printed bound unjustified. A [binder example](paper/audit.pdf#page=4) defeats a literal count on original paths in the longer manuscript. [An order argument](paper/audit.pdf#page=6) proves termination of one run of typed unfolding with fixed nodes. Restarts and extraction still need verification. Neither counting issue refutes decidability.
+The [canonical depth bound](paper/audit.pdf#page=12) in the longer manuscript also fails for the packed family. The [arithmetic discrepancy](research/stirling.md#adding-the-tile-counts) and [binder example](paper/audit.pdf#page=4) are separate from the counterexample. [One fixed-node unfolding run terminates](paper/audit.pdf#page=6). Restarts and extraction still need verification.
 
 **Remaining gap.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. To stop in general we still need a computable sufficient width or another stopping rule. [Sections 70–71](paper/paper.pdf#page=70) reduce this to bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
 
@@ -48,11 +50,12 @@ Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. 
 ```sh
 python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
+python3 -B research/table_check.py
 ```
 
 The first command compiles 192 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,336 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e04416c8bfe4faab24818fe69673e610b134f001) use the checked revision. The full search bounds can be impractically large.
 
-The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources.
+The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit.
 
 [Proof guide](research/proof.md) · [Results and counterexamples](research/INDEX.md) · [Stirling and retractions](research/stirling.md) · [Sources](research/sources.md) · [Current work](STATE.md) · [Internal AI review](reviews/2026-12-13.md)
 
