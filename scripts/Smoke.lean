@@ -1,3 +1,4 @@
+import ColumnTest
 import PieceTests
 import CallTags
 import CallChecks
@@ -238,3 +239,8 @@ open Matching.Pieces in
   let underBinder : Tm [A] (A ⇒ A) := .lam (.con 7)
   (nf symbolic, nf (plug (recover 7 e) symbolic), nf (sub e body),
     nf (plug (recover 7 e) underBinder))
+
+#eval
+  let good : Problem := ⟨[A ⇒ A],A,.app (.var .vz) (.con 0),.con 0⟩
+  let bad : Problem := ⟨[A],A,.app (.con (a := A ⇒ A) 4) (.var .vz),.con 0⟩
+  [ColumnTest.stage good [A] 2, ColumnTest.stage bad [A, A] 3, ColumnTest.stage other [] 1]

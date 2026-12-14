@@ -5994,5 +5994,89 @@
   ],
   "Matching.Rows.inside_decrease": [
     "propext"
+  ],
+  "Matching.ColumnTest.positions_all": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.maps_all": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.rule_at": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.variable_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.constant_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.apply_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.abstract_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.fundamental": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.admitted_iff": [
+    "propext"
+  ],
+  "Matching.ColumnTest.feasible_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.required": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.reject": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.sample_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.close": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.witness": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.verdict": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.ColumnTest.total_at": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.transfer": [
+    "propext"
+  ],
+  "Matching.Rows.inside_at": [
+    "propext"
+  ],
+  "Matching.Rows.covered": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Rows.pack_above": [
+    "propext"
+  ],
+  "Matching.Rows.sufficient": [
+    "Quot.sound",
+    "propext"
   ]
 }
