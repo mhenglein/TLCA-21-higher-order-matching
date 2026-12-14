@@ -16350,5 +16350,134 @@
   "Matching.Loft.range": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Segment.closed_bit": [],
+  "Matching.Segment.closed_gate": [],
+  "Matching.Segment.move": [],
+  "Matching.Segment.normal_bit": [],
+  "Matching.Segment.normal_gate": [],
+  "Matching.Segment.raised": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.carry_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.end_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.finish": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.meet": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.higher": [
+    "propext"
+  ],
+  "Matching.Segment.carry_long": [
+    "propext"
+  ],
+  "Matching.Segment.end_long": [
+    "propext"
+  ],
+  "Matching.Segment.stack_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.long": [
+    "propext"
+  ],
+  "Matching.Segment.read": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.form": [
+    "propext"
+  ],
+  "Matching.Segment.result": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.full_on": [
+    "propext"
+  ],
+  "Matching.Segment.yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.iff_on": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.on_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.covers": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.no_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.outer": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.carry_refs": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.end_refs": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.grows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.consume": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.wide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Segment.solutions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Scan.pair_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Scan.closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Scan.rows": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Scan.single": [
+    "Quot.sound",
+    "propext"
   ]
 }

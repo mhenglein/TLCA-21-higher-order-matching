@@ -2,6 +2,8 @@
 
 [Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
 
+The [order-five machine theorem](scans/README.md) supersedes the earlier search for general termination. Any older question proposing a sufficient criterion for unrestricted decision should be read in that light. The historical notes and PDFs retain their original conclusions.
+
 | Record | Status | Evidence |
 | --- | --- | --- |
 | A001. Audit Stirling's proof | In progress | [Both versions and the distinction about probes](stirling.md), [sources](sources.md) |
@@ -16,7 +18,7 @@
 | C008. A finite positive test list and a common cut | Lean checked at all orders | [Proof and limits](observations.md), [probes](../formal/Probes.lean), [cut](../formal/Uniform.lean) |
 | E002. Function dependence need not have bounded support | Lean checked for independent assignments | [Lower bound](../formal/Obstruction.lean) |
 | E003. Distinct binders at level three | Lean checked for canonical solutions on an original unary path | [Unique solution](../formal/Counting.lean), [path and scope](stirling.md#counting-variable-occurrences-on-a-path) |
-| Q001. Effective bound on nested function binders without type conditions | Unresolved in this verification | [Exact implication](../formal/Expense.lean) |
+| Q001. Effective bound on nested function binders without type conditions | No. It would yield a decision procedure | [Exact implication](../formal/Expense.lean) |
 | C009. Count costly descents per ordinary binder | Lean checked under a supplied bound | [Path weights](../formal/PathCost.lean), [decision](../formal/Reuse.lean) |
 | C010. Exact decision at a given width at any order | Lean checked | [Width proof](width.md), [compact contexts](../formal/Compact.lean), [decision](../formal/Whole.lean) |
 | C011. Bound changes of result atom in one simultaneous solution | Lean checked at all orders | [Relation](../formal/AtomPath.lean), [cuts](../formal/SortCut.lean) |
@@ -230,15 +232,18 @@
 | C180. The growing-width family has a unique long solution with zero nested repeats of first-order variable heads | Lean proof even with extra constants. This rules out a bound on width from the repeat count alone | [Levels](../formal/SelectorUseWord.lean), [uniqueness](../formal/SelectorUseRecall.lean), [width](../formal/SelectorUseDepth.lean) |
 | C181. On a path one can keep at most the sum of 3h−1 layers of selected calls y W over trials with h output heads | Lean proof for fixed heads taking one callback with any number of ground slots and unary operations on operands with ground inputs | [Guide](loft.md), [round trip](../formal/LoftRoundTrip.lean), [support](../formal/LoftSupport.lean), [savings](../formal/LoftCap.lean) |
 | C182. A type check for these calls gives a computable width, one replacement for all qualifying probes and both verdicts | Lean proof at arbitrary target height. The check bounds unknown order by six. One order-seven call breaks the conversion | [Schedule](../formal/LoftRankBound.lean), [decision](../formal/LoftDecision.lean), [probes](../formal/LoftSuite.lean), [pair](../formal/LoftPair.lean), [limit](../formal/LoftLimit.lean) |
+| C183. For a fixed order-seven equation with a three-head target, every one of n+1 calls can matter under the specified forwarding default | Lean proof for long answers exceeding width n. The same equation has a width-zero solution | [Guide](segments.md), [conjunction](../formal/SegmentAnd.lean), [support](../formal/SegmentSites.lean), [width](../formal/SegmentWide.lean) |
+| C184. Binary PCP is equivalent to solvability of one ground equation with one fifth-order unknown, one input atom and three input symbols | Lean 4.34.1 with [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). Unrestricted solution constants and types | [Guide](scans/README.md), [packing](../formal/ScanJoin.lean), [recovery](scans/ScanRows.lean), [reduction](scans/ScanPost.lean), [signature](scans/ScanSignature.lean) |
+| C185. No tape machine decides all such equations, even on the reduction image | Lean 4.34.1 with the pinned dependency. The printer is a single WHILE program | [Exact syntax](scans/ScanBits.lean), [effectiveness](scans/ScanEffective.lean), [machine theorem](scans/ScanMachine.lean), [replay](scans/verified.json) |
 | Q011. Can the decrease in the type of a tested argument be extended to the types of its varying inputs while retaining simultaneous failure? | Open for shortest failures. C131 excludes doing this for arbitrary product witnesses using only local readings | [§228](../paper/paper.pdf#page=228), [§231](../paper/paper.pdf#page=231) |
 | Q010. Can a change between limiting classes be used to meet the simultaneous tests by one term? | Open. We can fix the original output bit. Word columns need not be represented by terms | [§218](../paper/paper.pdf#page=218), [§226](../paper/paper.pdf#page=226) |
 | Q009. Can every change of component be detected by preserving an arbitrary ground parameter on one side alone? | No for inside unary experiments, even at one atom | [C120](../paper/paper.pdf#page=213) |
 | Q008. Can repeated transfers of the same code be controlled in a shortest simultaneous failure? | Open. Combining identity and a constant in one unrestricted class loses the coordinate bound | [One-atom control](../paper/paper.pdf#page=203) |
 | Q007. Can one combine deletion terms across query signatures in the presence of all the simultaneous tests? | Open. The reply matrix alone allows a common solution | [§194](../paper/paper.pdf#page=194), [simultaneous tests](../formal/BlockRecover.lean) |
-| Q006. Can the permanent columns of Theorem 122 be ruled out at one cap per unknown? | Open. A positive answer would prove the stopping condition | [§§178–184](../paper/paper.pdf#page=178) |
-| Q005. Does a universal tuple with successful readback imply existence of some solution? | Open. A counterexample would defeat the search in §150 | [Theorem 107](../paper/paper.pdf#page=152) |
+| Q006. Can the permanent columns of Theorem 122 be ruled out at one cap per unknown? | No. A positive answer would prove the stopping condition | [§§178–184](../paper/paper.pdf#page=178) |
+| Q005. Does a universal tuple with successful readback imply existence of some solution? | No by undecidability and the search in §150. An explicit counterexample remains open | [Theorem 107](../paper/paper.pdf#page=152) |
 | Q004. Can finite families always meet the row closure and recovery conditions on a negative input? | Open. Only constant columns at unknown types need recovery | [§127](../paper/paper.pdf#page=127) |
-| Q003. Does every negative instance eventually fail the relaxed test? | Open. A persistent binder must repeatedly introduce functions at the same result atom if rejection fails forever | [Theorem 76](../paper/paper.pdf#page=113) |
-| Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
+| Q003. Does every negative instance eventually fail the relaxed test? | No by undecidability. A persistent binder must repeatedly introduce functions at the same result atom if rejection fails forever | [Theorem 76](../paper/paper.pdf#page=113) |
+| Q002. Effective sufficient width without type conditions | No by the [machine theorem](scans/README.md). Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

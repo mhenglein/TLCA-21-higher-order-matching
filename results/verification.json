@@ -796,7 +796,15 @@
     "LoftExamples",
     "LoftPair",
     "LoftLimit",
-    "LoftRange"
+    "LoftRange",
+    "SegmentGates",
+    "SegmentAnd",
+    "SegmentStack",
+    "SegmentMask",
+    "SegmentSites",
+    "SegmentActive",
+    "SegmentWide",
+    "ScanJoin"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -1319,8 +1327,16 @@
     "Samples.lean": "78d482e4c44ef4bd88160ea0d01155181f2d8c0b51a5c18ef28926ad5ddb52be",
     "Saturation.lean": "80ac6729931f9a30e79b98aecd94c450d15c49f76719e66a1043d216c35ea256",
     "Saving.lean": "060e58d4201c2e5b4b878669c6b51f3be9f89e05582e6129fd0f992b0612b9fc",
+    "ScanJoin.lean": "a1a58058b9d6502f11503cf6a42fab6502789688dc359d7a507da9a54e01e45b",
     "Search.lean": "bacedd79b485d4313d6e5031453c3c46167a8a625b878f4bc8fc2bb367336631",
     "Sections.lean": "0bd51583ce8f2b2e008e6a959ff1a3dc4f97afce277128a6011aca2777622a55",
+    "SegmentActive.lean": "5e888ddb69cee043cddaecfe033b7b0ec7b60572beb8b2a85d671e56b2e4190e",
+    "SegmentAnd.lean": "fb2fccf2ef2c1e38f20ecdbb12bd63c2d8d9245cf14063f6a07b777cb0c43af5",
+    "SegmentGates.lean": "e754bcf9e645b63582679764079d77758d10b258b970273b7693994c7db953fd",
+    "SegmentMask.lean": "c0182160042d38ba7fc410d9b6b474e078e415819e34f3b110c6553dbf2e7dfa",
+    "SegmentSites.lean": "a36b22c53132c31730b73716a502f83d0edb05e524d82a66ee940109ea441658",
+    "SegmentStack.lean": "bbaac7d4954556fb2d162a8662bc21b3e68947ad9f021ff4fa81df7bd68f4336",
+    "SegmentWide.lean": "cafc0830b23d59b231b68b288cd5abecba6aca6f1f3cfd5cfafb638587e5d198",
     "Select.lean": "bd4834668f8deec3ce44db410aac271282c6d4dc24d66a59ee84edcb9697910f",
     "SelectorUseApply.lean": "a5e308be09eff7158f604457402e7e5207a67e1c3355ad3350ea643c45197948",
     "SelectorUseBundle.lean": "36c8457c58b1c7550f006b4d00c9d61b38ddcdd77d1a475e506e3c241d900a0b",
@@ -1596,7 +1612,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 4337,
+  "exact_theorem_checks": 4373,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

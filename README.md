@@ -1,16 +1,18 @@
 # TLCA 21. Higher-order matching with many atoms
 
+**[Undecidable already at order five](research/scans/README.md).** [Lean rules out a Turing decider](research/scans/ScanMachine.lean) for one positive ground βη equation with a single order-five unknown, one input atom and three allowed input symbols. Solutions may use additional typed symbols and atoms. This uses [Takeshi Tsukada’s newly released reduction](https://hexagonmath.org/pdf/2612.02069v1#page=1) and [formalization](https://github.com/agent-tsukada/hom-lean). We verified the transfer to our own problem, including the program that prints its bits. [Replay instructions](research/scans/README.md#reproduce) · [Record](research/scans/verified.json). The PDFs and earlier research notes predate this result.
+
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
-**Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
+**Decidable fragments.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
 **Unary callbacks at arbitrary target height.** [Lean computes a sufficient width](research/relay.md) when each direct parameter of an unknown has order at most three or type `((o → o) → … → (o → o) → o) → o` at any atom o. [The decision](formal/RelayDecision.lean) allows sharing and repeated calls. It covers the [growing-width and reentry examples](formal/RelayExamples.lean).
 
-**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. A sufficient width inside a group remains open.
+**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. No computable width can suffice for all such groups.
 
 **Compatible calls through order six.** [Lean decides matching](formal/CompleteHeadDecision.lean) when the calls to each high-order parameter slot fit a common pattern after cutting at rigid heads. [The proof](research/completions.md) bounds the total uses of those parameters by the number of heads in the normal target. [Examples](formal/CompleteHeadExamples.lean) include nested calls and a solvable order-five input outside the check.
 
@@ -32,7 +34,7 @@
 
 **At the first structured target.** At `F a`, [six fixed observations](research/six-rows.md) can pass the relaxed rules at any prescribed budget yet admit no common term. The types have order at most four and their arity grows. This concerns grids of inputs.
 
-**Mixing assignments.** If mixing two successful assignments always succeeds, [Lean lets us merge positions](formal/MeetRestore.lean) even when every input matters. [The rule covers all positive Church numerals](research/meet.md) for a rigid application to a leaf. **General termination remains open.**
+**Mixing assignments.** If mixing two successful assignments always succeeds, [Lean lets us merge positions](formal/MeetRestore.lean) even when every input matters. [The rule covers all positive Church numerals](research/meet.md) for a rigid application to a leaf.
 
 **New audit result.** [Figure 8](https://lmcs.episciences.org/757/pdf#page=31) uses the wrong saved data at position 21. [Both corrected runs](paper/audit.pdf#page=21) still win. A [separate example](paper/audit.pdf#page=22) shows why a replay needs the saved return address.
 
@@ -48,7 +50,7 @@
 
 **Compressing a word of unary variables.** At target `F a` [one function suffices](formal/OrderWordPack.lean) to store any one word and feed it back through the original expression. [Two opposite readings](research/word-blocks.md) can defeat this change of context. At `F (F a)` [one reading can already require n functions](formal/OrderWordFamily.lean). These examples have terms.
 
-**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups. **General termination remains open.**
+**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups.
 
 **Testing the original target.** [Lean proves](formal/RootStable.lean) that one test for the original target works at every search budget. If a negative input escapes every finite test, one unknown resists every closed replacement. A call exposing the loss can depend on the replacement and stay fixed across budgets. [On paper](paper/paper.pdf#page=223), this narrows the stopping problem to finding one term that works across the groups.
 
@@ -60,7 +62,7 @@
 
 **Finding the argument with three rows.** [Lean identifies a fixed head position](formal/RouteHead.lean) when smaller codes cannot explain a loss. Two rows locate it and the remaining rows allow arbitrary inputs. [How far leaf agreement gets us](research/routes.md).
 
-**One argument for all calls.** If smaller pieces cannot determine a function’s output tests, [Lean proves](formal/CallRoute.lean) that one argument position supplies the head for every valid call, provided the finite table fits. The [argument type has lower order](paper/paper.pdf#page=205). Its value can change between calls. This leaves general termination unresolved.
+**One argument for all calls.** If smaller pieces cannot determine a function’s output tests, [Lean proves](formal/CallRoute.lean) that one argument position supplies the head for every valid call, provided the finite table fits. The [argument type has lower order](paper/paper.pdf#page=205). Its value can change between calls.
 
 **Which functions can vary together?** Mixing such a function with one determined by smaller pieces can make [one output depend on arbitrarily many choices](formal/CallRepeat.lean). A [paper proof](paper/paper.pdf#page=208) shows how to group other functions connected through a common expression. [Both grouping rules are computable at a fixed budget](paper/paper.pdf#page=212). We still need to rule out [failures across the groups](paper/paper.pdf#page=211).
 
@@ -147,7 +149,9 @@ python3 -B research/move_check.py
 python3 -B research/neutral_check.py
 ```
 
-The first command compiles 796 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,337 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The order-five negative result has its [own check](research/scans/README.md#reproduce) using Lean 4.34.1.
+
+The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

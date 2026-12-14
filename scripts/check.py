@@ -166,7 +166,9 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "LoftAligned LoftFirst LoftTested LoftSub LoftRounds LoftRoundTrip "
            "LoftRetract LoftProxy LoftPlug LoftChain LoftPasses LoftProtect "
            "LoftRelate LoftFinish LoftName LoftBoard LoftSupport LoftPlan LoftAlong "
-           "LoftCap LoftDecision LoftSuite LoftExamples LoftPair LoftLimit LoftRange").split()
+           "LoftCap LoftDecision LoftSuite LoftExamples LoftPair LoftLimit LoftRange "
+           "SegmentGates SegmentAnd SegmentStack SegmentMask SegmentSites "
+           "SegmentActive SegmentWide ScanJoin").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

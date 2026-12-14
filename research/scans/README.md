@@ -1,0 +1,51 @@
+# Undecidability for one ground equation
+
+**[Lean result](ScanMachine.lean).** No Turing machine correctly decides all positive simply typed βη matching problems, even with these input restrictions.
+
+* There is one equation with ground result and one unknown of order five. The unknown can occur repeatedly. Its arity varies.
+* Only one base type o occurs. The allowed input constants are a ground symbol a, a unary symbol c and a binary symbol p.
+* The solution may use all the extra constants and atoms of [our syntax](../../formal/Syntax.lean). [Closing spare variables](../../formal/Search.lean) also covers open answers.
+
+This gives a negative answer to [TLCA 21](https://tlca.di.unito.it/opltlca/opltlcasu28.html) under the [stated conventions](../problem.md). Atoms have order one. [Fourth-order decidability](../../formal/Fourth.lean) and the positive results under additional conditions remain valid. The [two numerical counterexamples](../../paper/audit.pdf) are independent of this proof.
+
+## What is imported
+
+The reduction from binary Post correspondence to matching systems is due to Takeshi Tsukada, [Undecidability of Fifth-Order βη-Matching](https://hexagonmath.org/pdf/2612.02069v1#page=1), Theorem 1.6. [Section 6.3](https://hexagonmath.org/pdf/2612.02069v1#page=48) describes the [Lean artifact](https://github.com/agent-tsukada/hom-lean). Its formalized theorem concerns systems. A single ground equation appears in [Corollary 1.7(iii)](https://hexagonmath.org/pdf/2612.02069v1#page=4). Here we verify that transfer to our exact problem and give a machine theorem on its bit encoding.
+
+1. [HOM.PCP.reduction_correct](https://github.com/agent-tsukada/hom-lean/blob/main/Reduction.lean) equates a nonempty solution of a binary tile table with one closed term solving every compiled row. [HOM.Matching](https://github.com/agent-tsukada/hom-lean/blob/main/PaperSyntax.lean) records the unknown type by its parameters. Each row applies that term to closed arguments and asks for a or c a. The [source equality](https://github.com/agent-tsukada/hom-lean/blob/main/GroundConversion.lean) is inductive βη conversion. The natural number interpretation is complete at **closed ground type** in the source signature.
+2. [The diagonal proof](https://github.com/agent-tsukada/hom-lean/blob/main/Computability/Diagonal.lean) rules out a finite WHILE program deciding binary PCP. [The simulator](https://github.com/agent-tsukada/hom-lean/blob/main/Computability/MachineSimulation.lean) implements halting runs of tape machines in this language. [Printing operations](https://github.com/agent-tsukada/hom-lean/blob/main/Computability/PCPPrinter.lean) implement the allocation and test rows.
+3. We import the typed reduction directly. The proof needs no assumption about the transcription of formulas from the preprint and no step from Stirling's game.
+
+## Why extra symbols cannot give a spurious solution
+
+[ScanJoin](../../formal/ScanJoin.lean) packs each row L = R by putting `p L R` on the left and `p R R` on the right. Join these pairs by right-nested applications of p, ending at a. Equality of two such nodes implies equality of both children by comparing long normal forms. This holds for each fixed substitution, including one using p. The same unknown is shared across rows.
+
+[Embed](ScanEmbed.lean) sends the source atom to atom zero and a and c to their designated constants. It commutes with renaming and substitution and preserves βη conversion. In the other direction, [collapse](ScanCollapse.lean) sends every base type to o. It fixes c and sends every other constant to a function ignoring all arguments and returning a. [A logical relation](ScanValues.lean) compares that syntax to one full interpretation of the original term. At ground type it gives equality of natural numbers. Evaluate **each already separated row** in that interpretation. The recovered term solves every row, by source ground completeness. This gives [equivalence of solvability](ScanRows.lean). A failing candidate can become successful under collapse, which is harmless in this direction.
+
+[Matching.Scan.from_stated](ScanPost.lean) gives the exact mathematical statement with the binary words and tile indices exposed. [ScanSignature](ScanSignature.lean) checks all type and symbol restrictions syntactically.
+
+## Why the translation is effective
+
+[ScanSyntax](ScanSyntax.lean) prints the context, result type and both terms. It includes indices, binder types, atom names and typed constant identifiers. [ScanParse](ScanParse.lean) reconstructs intrinsically typed terms and [ScanBits](ScanBits.lean) proves the decoder is a left inverse on **all** problems.
+
+In the [printer](ScanWrite.lean), a source row is one node followed by two printed terms. Drop that node and prepend the fixed application prefix for p to both terms together. Fold the resulting words into the left tree. [The targets](ScanPrintRows.lean) start with a and all remaining targets are c a. Their number follows from the same list. [Scan.effective](ScanEffective.lean) proves one finite program prints exactly the bits of the resulting equation, for every valid binary PCP table.
+
+If a proposed [tape machine](https://github.com/agent-tsukada/hom-lean/blob/main/MachineDiagonal.lean) halts with the right answer on just these outputs, run that printer followed by its simulator. This decides PCP, a contradiction. [ScanMachine](ScanMachine.lean) proves the image restriction, the order-five restriction and the unrestricted statement. It also rules out deciding the language of bit strings. The image version imposes no behavior on invalid encodings.
+
+## Consequences for search
+
+A computable sufficient width would give a decision algorithm by the [total bounded search](../../formal/Whole.lean). This mathematical implication uses the computability of that explicit finite search. The machine proof above does not formalize a compiler for it. The obstruction concerns an effective bound. Each solvable input still has some finite witness.
+
+In the same way the [ordered-test criterion](../../formal/TraceCutDecision.lean) cannot have a computable sufficient width for all inputs, and the [two-sided search](../../formal/LimitTest.lean) cannot halt correctly on every input. These consequences do not identify a particular nonterminating instance. Finding an explicit negative instance surviving every relaxed test remains a useful question.
+
+## Reproduce
+
+Use Python 3, curl and Lean 4.34.1. From the repository root run
+
+```sh
+python3 -B research/scans/check.py
+```
+
+The [script](check.py) downloads the upstream source archive and verifies a digest of all 175 Lean source files before using them. For offline replay give `--archive path/to/archive.tar.gz`. It compiles the required modules serially, compares [exact theorem dependencies](verified.json) and runs the pinned Lean kernel checker with `--fresh`. Only the three core axioms are allowed. The bridge compiles the relevant local files under the common toolchain, turning off deprecation warnings for the existing Lean 4.33.1 sources. It isolates imports because the two projects both contain modules called Reduction and Reentry. The [main check](../../scripts/check.py) uses Lean 4.33.1 and does not fetch the external source.
+
+The snapshot is [agent-tsukada/hom-lean](https://github.com/agent-tsukada/hom-lean) at `c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0`, by Takeshi Tsukada, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). External source links above are for browsing. The pin and source digest control the replay. We use its modules unchanged and adapt the representation of source terms and output rows to the larger local language in separate modules. The proof of the single-equation machine theorem, encoding, parser and verification harness are local contributions.
