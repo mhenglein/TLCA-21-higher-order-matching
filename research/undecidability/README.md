@@ -17,8 +17,9 @@ and [Stirling's claim for many atoms](https://lmcs.episciences.org/757/pdf#page=
 The [unrestricted proposal](candidate.md) builds on the
 [queue reduction with restricted witnesses](queue.md) and the
 [proof for reused states](graph.md). The [numerical interface](guard.md),
-[mode comparisons](gates.md) and [typed operations](engine.md) are
-checked parts of the unrestricted argument.
+[mode comparisons](gates.md), [typed operations](engine.md) and
+[single equation](equation.md) have been checked. The control premise
+is still open.
 
 Earlier steps cover [hidden bits](hidden.md), [sequential tests](sequential.md),
 [numerical calibration](calibration.md), [branching](branching.md),
