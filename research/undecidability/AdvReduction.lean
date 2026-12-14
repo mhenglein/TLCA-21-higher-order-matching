@@ -1,4 +1,5 @@
 import AdvProblem
+import AdvControlResult
 
 /-! Reduce the queue problem to ordinary positive matching.
 Both endpoints quantify over all terms permitted by the repository. -/
@@ -14,9 +15,6 @@ variable {Γ Δ : Ctx} {a b : Ty}
 variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
   {v : Results d 1} {f : Wires (Fin d) 1}
 
-def Controls (B : Board (Fin d)) (P : Palette (Fin d)) :=
-  ∀ t, Extracts (language B) (engine B P) t
-
 theorem test_iff (B : Board (Fin d)) (P : Palette (Fin d))
     (σ : Sub [Unknown d] []) (i) :
     Conv (sub σ (leftTest B P i)) (rightTest i) ↔
@@ -30,17 +28,20 @@ theorem solve_iff (B : Board (Fin d)) (P : Palette (Fin d))
   rw [sub_bundle,bundle_iff]
   exact forall_congr' fun _ => forall_congr' fun _ => test_iff B P σ _
 
-theorem board_equation (c : Controls B P) :
+theorem board_equation (B : Board (Fin d)) (P : Palette (Fin d)) :
     common B ↔ Solvable (equation B P) := by
   constructor
   · rintro ⟨p,h⟩
     exact ⟨push (witness _ p) empty,(solve_iff _ _ _).mpr (win_accepted p h)⟩
   · rintro ⟨σ,h⟩
-    exact accept_win (c _) ((solve_iff B P σ).mp h)
+    exact accept_win (extract_control (valid B P) _) ((solve_iff B P σ).mp h)
 
-theorem reduction (M : Queue.Machine m)
-    (c : Controls (board M) (canonical (m+6))) :
+theorem reduction (M : Queue.Machine m) :
     Queue.acceptsQueue M ↔ Solvable (instanceOf M) :=
-  (board_iff M).trans (board_equation c)
+  (board_iff M).trans (board_equation (board M) (canonical (m+6)))
+
+theorem open_reduction (M : Queue.Machine m) :
+    Queue.acceptsQueue M ↔ OpenSolvable (instanceOf M) :=
+  (reduction M).trans (Matching.open_iff _).symm
 
 end Matching.Adversary.Arena.Code

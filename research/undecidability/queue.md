@@ -8,6 +8,7 @@ the result type of the equation and its target stay fixed.
 This proves a result about *restricted* witnesses. It does **not** prove
 undecidability of TLCA 21. [Lean also checks](AdvQueueEscape.lean)
 that dropping the restriction gives a solution on **every** machine.
+A [later equation](control.md) overcomes this problem.
 
 ## Example
 
@@ -67,8 +68,9 @@ replace each action by the corresponding block of bit actions and
 determinize. The queue is block-aligned at each encoded action boundary,
 so this preserves acceptance in both directions.
 
-This source argument is on paper. The Lean equivalence below starts
-with the finite binary machine.
+The [checked source reduction](source.md) uses a self-delimiting
+binary code instead of fixed-length blocks. The Lean equivalence
+below starts with the finite binary machine.
 
 ## Nine interpretations of one script
 

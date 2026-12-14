@@ -1,25 +1,49 @@
-# Can positive βη matching enforce an unbounded rewrite?
+# An independent proof of undecidability by queues
 
-**The direct transfer of the β-only reduction accepts every input.** One
-closed term solves all five tests without reading a rewrite rule. Adding
-arbitrary tests for single leaves to the fresh first-order guard still
-gives a decidable class. A small example shows why the proof breaks when
-one argument can pass a value to another.
+**[No deterministic tape machine decides higher-order βη matching](AdvUndecidable.lean).**
+The [diagonal argument](diagonal.md) constructs a counterexample for
+each proposed machine. Lean checks the simulation, the printer for
+the entire matching problem and the contradiction. It uses no external
+undecidability theorem.
 
-These results leave the general decision question open in this
-investigation. They do not dispute the published β-only theorem.
+The key [equivalence](AdvReduction.lean) turns acceptance by a finite
+binary queue machine into solvability of [one equation](equation.md).
+The [one unknown](AdvScope.lean) has order eight. Its register arity
+grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean)
+use just two ground atoms and no constants. The converse covers
+arbitrary well-typed replacements. Open solutions give the same answer.
+
+Takeshi Tsukada's [earlier preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4)
+gives a stronger bound of order five with one atom. The queue reduction
+was developed independently. Its proof imports only the repository's
+Lean foundations and the files here. The [order-five transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/scans)
+and [fixed-target extensions](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/fixed_target) use Tsukada's work.
+The negative answer contradicts [Stirling's decidability claim](https://lmcs.episciences.org/757/pdf#page=3).
 [Issue #2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2)
-tracks this independent direction. See the [problem conventions](../problem.md)
-and [Stirling's claim for many atoms](https://lmcs.episciences.org/757/pdf#page=3).
+tracks this route and its checks.
 
 ## Research route
 
-The [unrestricted proposal](candidate.md) builds on the
-[queue reduction with restricted witnesses](queue.md) and the
-[proof for reused states](graph.md). The [numerical interface](guard.md),
-[mode comparisons](gates.md), [typed operations](engine.md) and
-[single equation](equation.md) have been checked. The control premise
-is still open.
+Start with [the equation](equation.md) and [control extraction](control.md).
+The remaining links are the [numerical interface](guard.md),
+[mode comparisons](gates.md), [typed operations](engine.md),
+[proof for reused states](graph.md) and [queue machine](queue.md).
+The [initial proposal](candidate.md) gives intuition. Its verified
+successors take precedence.
+
+The [machine proof](diagonal.md) uses the queue equivalence directly.
+As a separate application, [Source.reduction](AdvThue.lean) translates
+[finite directed word reachability](source.md) into matching. That
+application also gives a shorter argument if one takes the classical
+undecidability of word reachability as given.
+
+## Earlier results
+
+One closed term solves all five tests in the direct βη transfer of
+a published β-only reduction. This leaves the original β-only theorem
+intact. The fresh first-order guard with arbitrary tests for single
+leaves also gives a decidable class. An example shows why that proof
+breaks when one argument can pass a value to another.
 
 Earlier steps cover [hidden bits](hidden.md), [sequential tests](sequential.md),
 [numerical calibration](calibration.md), [branching](branching.md),
@@ -171,3 +195,20 @@ dependencies in a fresh temporary directory. It treats warnings as errors,
 checks the axiom dependencies of each new theorem against the repository's
 three allowed core axioms, then runs `leanchecker --fresh`. The main
 verification script and its inventory are unchanged.
+
+### Independent export check
+
+A second check uses the Lean 4.36.0 distribution with `leanexport`,
+`leanchecker` and `nanoda_bin` in the same bin directory. Supply its
+absolute path as the only argument.
+
+```sh
+python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin
+```
+
+[The export checker](check_export.py) rebuilds the same sources in a
+fresh directory. It checks that each requested theorem occurs in the
+export and that every axiom is permitted. The Lean kernel and Nanoda
+then check the same proof data. The newer compiler warns about renamed
+conditional lemmas. Use the pinned version above for the separate
+warnings-as-errors check. Neither script changes the working tree.
