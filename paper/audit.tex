@@ -1078,6 +1078,56 @@ An original tile name with an interval of corresponding moves
 does not provide these data. We have no construction of bounded
 certificates from Proposition 9.7.
 
+\newsection{Counting addresses on a single play}\label{addrbound}
+
+Consider ordinary positive interpolation with a nonempty list
+of equations and a common winning candidate. Use all its
+complete plays, or the records of Section~\ref{partialtree}
+after successful coverage and replay. Let $K$ be the largest
+number of \emph{distinct applied-head addresses} visited as
+control positions in any one play. Count variables, constants
+and terminal heads. Repeated visits to one address cost one.
+A stored address alone does not count.
+
+\block{Every visit brings its lexical ancestors.}
+Start at the root. Maintain the invariant that each address
+in a saved $\xi$ entry is an immediate child of a position
+already visited in this play. This includes saved environments
+inside older entries. The tables start empty. By Definition 4.2
+and Figure 3 of~\cite{lmcs}, rule C writes only children of
+the current position. A3 and C4 restore earlier data. A C4
+lookup may even use the entry just written, whose parent is
+the current position. The other moves stay put or descend to
+an immediate child. Induction now gives prefix closure of the
+visited addresses within each play. It does not imply that C4
+follows a child of its current position.
+
+\block{A bound with one extra head.}
+Retain all visited heads and the required lambda blocks. Fill
+each missing ground body with a spare, as in Stirling's T1 and
+Section~\ref{partialtree}. A stored child may never be entered.
+Its typed address remains available. The replay proof gives a
+winning completion. On any branch take the last visited head.
+The play visiting it contains all the preceding heads on that
+branch. At most one spare follows. The applied depth is at most
+$K+1$, with no multiplier for the number of plays.
+
+The extra head can occur. For $X\,(\lambda u^o.a)=a$ take
+$\lambda p^{o\to o}.p\,d$ with spare $d:o$. Only $p$ is
+visited among applied heads. Rule C stores its child and C1
+ends the play. The completed branch has two heads.
+
+\block{What this reduces.}
+Conversely depth $D$ bounds $K$ by $\sum_{j=0}^{D-1}b^j$ for
+maximum head arity $b$. Use Remark 5.1 and include the subtypes
+of the candidate type and the allowed constants for variable
+heads. Thus the two existence bounds are interconvertible for
+ordinary winning trees, using Theorem 4.9. In Theorem~\ref{large}
+some play must visit at least $2^{28}$ distinct heads or pruning
+would contradict the depth lower bound. This gives no upper
+bound on $K$ from unfolding.
+
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -1087,7 +1137,7 @@ from the remaining cases for play, restarts and extraction.
 Section~\ref{splitdepth} supplies an acyclic graph under explicit
 assumptions on the final records. Section~\ref{replaytest} gives
 a replay test for records from ordinary terms.
-Sections~\ref{branches}--\ref{partialtree} check coverage and replay on partial trees.
+Sections~\ref{branches}--\ref{addrbound} cover replay and address counts.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
 We have not isolated a failing play. The finite calculation

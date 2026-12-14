@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bd16c45d91960e09d0ef856443c75fa78a8b8f4/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c89f93aba8792c396f4da281865a81cb4ba898e/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -9357,7 +9357,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bd16c45d91960e09d0ef856443c75fa78a8b8f4/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c89f93aba8792c396f4da281865a81cb4ba898e/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -11040,6 +11040,359 @@ This permits comparing actual pairs of rows, without requiring
 a common expression for all outputs. There is still no bound
 on the budget at which a missed negative can be excluded.
 
+\newsection{Can a ground parameter detect every change?}\label{staronce}
+
+\begin{prop}\label{onceprop}
+In the one-atom problem $X\,h\,a\eqb h\,a$ take $a:o$ and
+$h:o\to o$ rigid, with serials 1 and 2. Write $U_0=o\to o$,
+$A=U_0\to U_0$ and $X:A$. Put
+\[
+       P=\lambda u\,x.u\,x,\qquad Q=\lambda u\,x.u\,(u\,x).
+\]
+For $d\ge\max(2,N(U_0))$, every $H\in S_d(A\to U_0)$ satisfies
+\[
+ (\forall z\in S_d(o),\ H\,P\,z=z)
+ \quad\Longleftrightarrow\quad
+ (\forall z\in S_d(o),\ H\,Q\,z=z).
+\]
+Yet $P,Q$ lie in different components of Section~\ref{routepair}
+for all sufficiently large $d$.
+\end{prop}
+\begin{proof}
+Use the closed set containing just the test for the leaf $a$
+at slot zero and atom $o$. Let $b(z)$ be its bit. By the
+logical relation of Section~\ref{bloexact}, every inside unary
+$u$ preserves the order of those bits. Thus
+$b(u\,z)=b(u\,(u\,z))$. If $b(u\,z)=1$, use
+$b(z)\le b(u\,z)$. Otherwise use the reverse inequality.
+The two numerals therefore preserve this test in both directions
+on common valid calls. By \src{CallCode}{compare} they are
+related both ways, so $H$ preserves the agreement.
+
+If one unary result is identity, the other returns the leaf
+on $a$ but fails the test on the blank probe. Hence it is outside
+$E$, since the leaf has no proper parts. Its only possible
+argument position gives identity on all inside inputs by
+\src{CallRepeat}{whole}. See \src{StarUnary}{no_separator} and
+\src{StarTest}{sample_identity}.
+
+For separation give independent variables $Z_j$ the choices
+$P,Q$. In
+\[
+                      (Z_1(Z_2(\cdots(Z_t\,h))))\,a
+\]
+the all-$P$ row returns $h\,a$. Any single $Q$ returns
+$h\,(h\,a)$, absent from the pool. All $t$ coordinates matter.
+If the two values were connected, run the same expression on
+the full product of that component. Section~\ref{routepair}
+and Lemma~\ref{edgelemma} bound its support by $l B^{l+1}$
+for $l=L(h\,a)$. Choose $t$ larger, then $d\ge B^t$ also
+satisfying Section~\ref{routeedgecap}. This is impossible.
+\end{proof}
+
+\newsection{Testing single changes on a whole product}\label{starworld}
+
+Fix a nonempty set $R\subseteq S_d(a)$ of a palette type.
+Take $m\ge1$ with $|R|^m\le d$. On the rows $R^m$ give the
+$m$ projections and all constant inside columns. Ask whether
+there is a long derivation at $d$ of a ground column $v$ with
+the following property. For some $x\ne y$ in $R$, atom $i$ in
+the palette, valid slot $n$ and pool code $c$, the bit
+\[
+                      [v(\mathbf z)_n=c]
+\]
+differs between $\mathbf z=x^m$ and each row changing one
+entry to $y$. Either sign is allowed. We call this a
+\emph{witness on $R$}. It must cover the whole product although
+we compare only $m+1$ rows.
+
+\block{Effectivity.}
+Constant inside columns can be replaced by constant probes.
+Each such probe is inside, and each constant inside column can
+be pulled from its one-row derivation by the constant row map.
+Use substitution. Now apply the finite palette proof of
+Section~\ref{roworder}, with the projections as additional
+givens of palette type. Thus existence is decidable for fixed
+$m,d$. The output is one derivable column. No term realizing
+it on this product is assumed.
+
+\block{Restriction.}
+For a smaller positive dimension keep its coordinates and fill
+the others with $x$. At any smaller budget fitting the new product
+and at least two, the resulting column is still derivable.
+Use \src{RowTransfer}{transfer} and
+\src{RowOrder}{inside_decrease}. Each unused projection becomes
+a constant inside column. This proves persistence of absence
+when increasing both dimension and budget on a fixed set.
+
+\block{Scope of the Lean proof.}
+\src{Star}{Witness} uses just the baseline and the single
+changes. Lean proves restriction from a derivation with the
+specified pullbacks, reduction of the dimension and budget, and
+selection of one such column at all fitting budgets when $x$
+is permanently inside and witnesses with fixed data exist at
+each budget (\src{Star}{restrict}, \src{Star}{decrease},
+\src{Star}{permanent}). A valid fixed call can be applied
+to a derived column (\src{StarDrive}{test}). The induction
+\src{StarDrive}{repeated} keeps a seed and a changed state.
+For $P,Q$ they are $h$ and $Q\,h$. It gives
+\src{StarTest}{sample_sensitive} for all $m+1\le d$ with
+$d\ge2$. Lean also checks the image argument in
+Section~\ref{starline}. The counting and limiting arguments
+are on paper.
+
+\newsection{Counting directions that can change an answer}\label{starsimon}
+
+Let $f$ be Boolean on a product of finite connected undirected
+graphs, each of size at most $B$. At a point count the coordinates
+in which \emph{some} move to a neighbour changes $f$. Call the
+maximum count the sensitivity. A coordinate is relevant if two
+points differing only there have different outputs.
+
+\begin{lemma}\label{simonproduct}
+If the sensitivity is at most $s\ge1$, the number of relevant
+coordinates is at most $sB^{2s-1}/2$.
+\end{lemma}
+\begin{proof}
+We adapt H.-U. Simon's argument on the Boolean cube, as presented
+by Hatami, Kulkarni and Pankratov in
+\href{https://toc.cs.uchicago.edu/articles/gs004/gs004.pdf\#page=5}{\emph{Variations on the Sensitivity Conjecture}, Section 3}.
+Use the uniform product measure.
+
+First suppose a nonempty set $D$ has, at each of its points,
+at most $r$ coordinate directions admitting a move outside.
+Then $D$ has measure at least $B^{-r}$. Induct on the dimension.
+This holds for the empty product. Slice at the first coordinate.
+If every slice is nonempty, apply induction to each and average.
+Otherwise take a nonempty slice adjacent to an empty one by
+connectedness. All its points spend one direction there, so
+$r\ge1$. The slice has relative measure at least $B^{1-r}$,
+and its weight is at least $1/B$.
+
+For a relevant coordinate fix an edge whose two slices differ
+somewhere, using a path between unequal values. On the product
+of the other coordinates let $D$ be their disagreement set.
+At any point of $D$, the chosen coordinate is sensitive at
+both endpoints. Any direction leaving $D$ changes at least
+one endpoint's answer, leaving at most $2(s-1)$ such directions.
+Thus $D$ has measure at least $B^{-2(s-1)}$. Both endpoints
+contribute, so the probability that this coordinate is sensitive
+is at least $2B^{1-2s}$. Sum over coordinates and use the upper
+bound $s$ on the expectation.
+\end{proof}
+
+If sensitivity is zero the function is constant by connectedness.
+The relevant coordinates determine the value by changing the
+others one at a time. The argument counts directions even if
+a vertex has many neighbours in one direction. The finite check
+\decl{research/star_check.py} includes this case.
+
+
+\newsection{A grouping test using every choice}\label{starclasses}
+
+Fix $m>L_*$ and $d\ge\max(2,V,B^m)$. For every nonempty
+$R\subseteq S_d(a)$ without a witness on $R$ at $m,d$, join
+all its members. Use the components of the resulting graph.
+It contains the edges of Section~\ref{routepair}. Indeed for
+such an edge the two-element product in each coordinate has
+support bound $L(c)$ for the output test by that section,
+including constant inside givens. Hence it cannot exhibit
+$m$ sensitive directions. All of $E_a$ is therefore connected.
+
+\begin{prop}\label{starprop}
+Proposition~\ref{componentprop} holds for these components with
+\[
+      s_0=(m-1)2^B B^2,\qquad J=s_0 B^{2s_0-1},\qquad W_0=H J
+\]
+in place of $W''$. As before take $d$ also large enough for
+the enlarged grid, with $p>MVW_0$.
+\end{prop}
+\begin{proof}
+Work on a single label's independent raw coordinates from
+Section~\ref{routecomponents}. Join equal decodings and lift
+the component edges to all preimages. For an ordinary passive
+coordinate use the complete graph, since its values are in $E$
+and every passive pair qualifies. These graphs are connected.
+For a pulled column transfer the derivation to the block
+at budget $d$, with the readings as givens. Each original
+given pulls back to a single coordinate reading as in
+Section~\ref{blopattern}. Apply the column to the constant
+inside arguments of a fixed valid query. Ordinary terms
+also qualify by \src{RowKripke}{evaluate}.
+
+At one tape choose one adjacent change per sensitive direction
+of the ground bit. Equal decodings cannot change it, by
+Proposition~\ref{rowmono} both ways. For each change $x\to y$ choose a
+witness-free set $R$ joining them within the available range.
+For passive choices use the pair itself. There are at most
+$2^B B^2$ typed triples $(R,x,y)$, counting the type on each
+value. If more than $s_0$ directions are sensitive, $m$ have
+the same triple.
+
+Restrict to $R^m$ by choosing raw preimages independently.
+Keep the actual baseline and changed entries for $x,y$ at
+each position and freeze the other coordinates. Every given
+pulls back to a projection or a constant inside column, even
+if several variables read it. This gives the forbidden witness.
+Lemma~\ref{simonproduct} bounds the support by $J$. Sum over
+the $H$ codes and use the unchanged marking, renaming and
+averaging proof of Section~\ref{routecomponents}.
+\end{proof}
+
+\newsection{The limiting partition}\label{starlimit}
+
+Write $S_\infty(a)=\bigcap_{d\ge2}S_d(a)$. These sets stabilize
+simultaneously on the finite palette by decrease and finiteness.
+For a nonempty subset $R$ of one such set, call $R$ bounded if
+there is \emph{some} $m>L_*$ and $d\ge\max(2,V,B^m)$ without a
+witness on $R$. Absence persists at every larger dimension and
+budget satisfying the same size conditions, by restriction.
+Choose common $m_0,d_0$ realizing absence for every bounded
+set, increasing $d_0$ also for stabilization and $B^{m_0}$.
+There are finitely many sets. We have no algorithm here to
+recognize when this choice is sufficient.
+
+\begin{theorem}\label{stablethm}
+At each type the maximal bounded sets partition $S_\infty$.
+They are the components of Section~\ref{starclasses} for
+$m_0$ and all $d\ge d_0$. A missed negative forces the
+failures of Proposition~\ref{starprop} with this one partition
+for arbitrarily large $M$.
+\end{theorem}
+\begin{proof}
+Every bounded set is contained in a component by construction.
+Conversely let $C$ be a component. On $C^t$ with its projections
+and constant inside columns, at any $d\ge\max(d_0,B^t)$,
+the sensitivity argument of Proposition~\ref{starprop} applies
+directly with $m_0$. Each adjacent change can still use all of
+its supporting set in $C$. Thus every ground bit has at most
+$s_0$ sensitive directions at a point. Lemma~\ref{simonproduct}
+bounds its entire support by $J$. Take $t>\max(J,L_*)$.
+A witness would need all $t$ coordinates, even if its two
+letters were far apart in the graph. Thus $C$ is bounded.
+Every singleton qualifies as well. For the last assertion fix
+$m_0$ first and increase $d$ as needed for each grid.
+\end{proof}
+
+\block{A consequence for the example.}
+The two numerals of Proposition~\ref{onceprop} remain separate.
+Indeed their expression is derivable on the full power of
+\emph{any} set containing both, by evaluation on the projections.
+It changes the output on all the prescribed single switches.
+This also illustrates why an unbounded family of witnesses alone
+cannot contradict solvability. $X=P$ solves that problem.
+
+\newsection{A uniform consequence of two different classes}\label{starword}
+
+\begin{prop}\label{wordprop}
+Given distinct limiting components of a type $a$, name them
+$C,D$ in a suitable order. There are an atom $i$, a member
+$y\in D$ and a function $w$ from finite words over $D$ to
+ground tables at $i$ with $w(\epsilon)\ne w(y)$. For every $t$
+the column on $(C\cup D)^t$ obtained by erasing all letters of
+$C$ and applying $w$ is derivable from projections and constant
+inside columns at every fitting budget $d\ge2$. On $D^t$ only
+a bounded number of positions matter, uniformly in $t$.
+\end{prop}
+\begin{proof}
+The union $R$ is unbounded by Theorem~\ref{stablethm}. Choose
+witnesses with dimensions and budgets tending to infinity and
+fix $x,y,i,n,c$ and the sign on a subsequence. They must cross
+components. Otherwise restrict to the component containing both
+by substituting its projections, contradicting boundedness.
+Name the component of $x$ first.
+
+Fix $t$. In a sufficiently large witness colour each $j$-subset
+of positions, $1\le j\le t$, by the table of outputs for all
+ordered assignments there of letters other than $x$, using $x$
+elsewhere. There are finitely many colours for each $j$.
+Apply the finite Ramsey theorem successively to obtain $t$
+positions homogeneous separately for each size. Keep them and
+fix the rest at $x$. The output now depends only on the ordered
+word remaining after erasing $x$. By transfer it is derivable at
+every smaller fitting budget. Take $t$ tending to infinity.
+Pass to successive infinite subsequences agreeing on all words
+through length $1,2,\ldots$, using finiteness. Their consistent
+restrictions define one word function. For any fixed length and
+budget choose a sufficiently large agreeing witness and pad by
+$x$. The fixed bit distinguishes the empty word and $y$.
+
+In any word insert arbitrarily many $x$'s at one gap. If inserting
+$z\in C$ there changed the output, some slot and code would
+distinguish the tables. Vary the inserted positions over $C$,
+fixing all other letters. This would give a witness on $C$ at
+arbitrarily large dimensions and budgets. Thus every letter
+of $C$ can be erased. Finally on $D^t$ the support bound in
+Theorem~\ref{stablethm}'s proof is $J$ per bit. Take the union
+over the finitely many slots and codes.
+\end{proof}
+
+No commutativity is asserted. Permanence gives no common term
+for these columns. The missing step is to control simultaneous
+deletions across these classes, even with the erasure property.
+
+
+\newsection{Application respects the classes}\label{starline}
+
+The next assertion is effective at each fixed $m,d$ of
+Section~\ref{starclasses}. It needs no stabilization.
+
+\begin{prop}\label{lineprop}
+Let $R$ have no witness at $m,d$. Use the rows $R$, their
+identity projection and all constant inside givens. The image
+of every derivable column $v$ of palette type has no witness
+at the same $m,d$.
+\end{prop}
+\begin{proof}
+By row evaluation $T=v(R)$ consists of inside values.
+Suppose there is a witness on $T^m$. Map $R^m$ to $T^m$
+by applying $v$ in every position. Both products fit since
+$d\ge B^m$. Each projection pulls back to a copy of the
+derivation of $v$ on the corresponding coordinate of $R^m$.
+These copies are derivable by reindexing. Constant inside
+givens remain available. Thus \src{RowKripke}{substitute}
+pulls the witness back to $R^m$. Choose one preimage each
+of the baseline and changed letter and use these same two
+preimages at every position. The resulting column on $R^m$
+passes all the single-change tests, a contradiction.
+\end{proof}
+
+Lean checks this implication for supplied finite numberings
+with all tuples represented. Number $R$ without repetition,
+list $T$ by its distinct outputs and take the induced surjection.
+These meet the consistency and coverage hypotheses of
+\src{StarImage}{image}. The proof uses
+\src{StarImage}{copy_axis} and \src{StarImage}{pull_power}.
+
+\block{From a line to a product.}
+Take a product of entire components fitting $d$, with its
+projections and constant inside columns as givens. Every
+derivable column of palette type takes values in a single
+component. Indeed fix the other coordinates and move along
+an edge. The two endpoints belong to some witness-free set
+$R$ contained in that factor. Restrict the line to all of $R$
+by substitution. Frozen projections become constant inside
+columns. Proposition~\ref{lineprop} puts the two outputs in
+one component. Join any two input rows by successive edge
+moves. The same conclusion holds for ordinary terms by
+\src{RowKripke}{evaluate}.
+
+In particular, applying the two projections of a function
+component and an argument component induces a well-defined
+operation on components. This holds also for the limiting
+partition by taking the common parameters of
+Theorem~\ref{stablethm}. No assertion about arbitrary correlated
+subsets of a product follows. The proof uses the intermediate
+rows of the line.
+
+\block{A limit on reconstruction.}
+Ground values all lie in $E$ and hence in one component.
+Thus $P$ and $Q$ of Proposition~\ref{onceprop} can be in
+different components even though every fully applied ground
+result lies in the same component. The operation on classes
+alone cannot recover the successful ground tests.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -11071,7 +11424,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1885 across 254 modules), runs examples and invokes
+theorems individually (1906 across 259 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -11081,7 +11434,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by excluding the failures in Proposition~\ref{componentprop}.
+by excluding the failures in Theorem~\ref{stablethm}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 
