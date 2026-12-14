@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/418bfd2d648ab04c905a5e20fed25a527c9f8bd8/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bd16c45d91960e09d0ef856443c75fa78a8b8f4/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -9357,7 +9357,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/418bfd2d648ab04c905a5e20fed25a527c9f8bd8/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3bd16c45d91960e09d0ef856443c75fa78a8b8f4/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -10595,6 +10595,381 @@ bound for the proposed larger class. It says nothing against
 termination. The remaining problem is to handle repeated
 transfers of the same code across function calls.
 
+\newsection{Loss at an occurrence of the target}\label{routefocus}
+
+Write $D(P)$ for the triples reached by starting with
+$(\operatorname{result}(A),0,\nf(u))$ for the target $u:A$
+and following the steps of Lemma~\ref{blolocal}. Each occurrence
+contributes one triple. Repeated triples count only once.
+An input of type $a$ preserves the selected successes of another
+if, on every valid query with slot $n$, it keeps each successful
+reply $c$ of the other with $(\operatorname{result}(a),n,c)\in D(P)$.
+
+\begin{prop}\label{routeblocked}
+If the search misses a negative input, there is a fixed passing
+assignment printing the target and one fixed unknown for which
+every closed alphabet replacement loses a selected success.
+This holds at every comparison budget $d\ge2$.
+\end{prop}
+\begin{proof}
+Use Theorem~\ref{callobstruction}'s maximal assignment. If a
+replacement kept all selected successes, compare the old and
+new values using the relation of Lemma~\ref{blolocal} for $D(P)$.
+They are related by the observation characterization. The other
+components are self-related. The left term respects this relation
+by evaluating on the two rows. Quotation preserves the initial
+triple and hence the whole target. A closed alphabet term passes
+at every budget, so the new assignment still passes and has
+one more named component, a contradiction. See
+\src{CallFocus}{term}, \src{CallFocus}{read},
+\src{CallFocus}{locked} and \src{CallFocus}{obstruction}.
+\end{proof}
+
+\block{One fixed finite set of tests.}
+On paper one may retain just the queries valid at every budget.
+For each query in the finite full list that ever becomes invalid,
+choose its first such budget. Take the maximum of two and all
+these numbers. Validity decreases with the budget by
+\src{RowOrder}{inside_decrease}, so at this maximum precisely
+the permanently valid queries remain. Apply
+Proposition~\ref{routeblocked} there. The losing query can depend
+on the replacement. The argument supplies no algorithm to
+recognize the last change.
+
+\block{Example.}
+For $\lambda x^i.h\,x$ with $h:i\to j$ the root has atom $j$
+at slot zero. The body and the occurrence of $h$ have atom $j$
+at slot one. The occurrence of $x$ has atom $i$ at slot one.
+The selection does not permit arbitrary recombinations of
+these atoms and slots.
+
+\newsection{One argument position for every call}\label{routehead}
+
+Return to $E_a$ of Section~\ref{blozero}. The next theorem
+uses the full test set. Write $q_k$ for the argument at position
+$k$ of a valid query $q$. The slot is separate from its arguments.
+Let $N(a)$ count the full query list, including inadmissible entries.
+
+\begin{theorem}\label{routethm}
+Suppose $d\ge\max(2,N(a))$ and $f\in S_d(a)\setminus E_a$.
+There is one direct argument position $k$ of type $b$ ending at
+the same atom as $a$, and one map $U$ taking valid queries at
+$a$ to valid queries at $b$, such that
+\[
+              \ord(b)<\ord(a),\qquad
+              f[q]=q_k[U(q)]
+\]
+with the same slot on both sides. For every closed set of triples
+$D$ as in Lemma~\ref{blolocal}, if corresponding inputs of $q,r$
+preserve $D$-successes from $q$ to $r$, the corresponding inputs
+of $U(q),U(r)$ also preserve them.
+\end{theorem}
+
+\block{Proof.}
+Use one row per entry of the full list. Open the derivation of
+$f$ on this whole table, taking the first argument column at
+the first lambda and retaining all rows at every later lambda.
+The available variables then consist of probes and one column
+per direct argument. The result is a neutral derivation at an
+atom, with exactly the required ground values before reading
+the slots (\src{CallHead}{supply}, \src{CallHead}{open_table}).
+
+Choose the two rows witnessing $f\notin E_a$, with success $c$
+lost. For the tests on proper subtrees of $c$, all givens are
+related from the first row to the second. Thus the arguments
+of any neutral prefix are related on those tests by
+\src{CallCode}{along}. A rigid or probe head preserves the
+success $c$. Indeed its initial code is identical on the two
+rows. At each application, any requested application code in
+$c$ needs its left part at the preceding prefix and its right
+part from quoting the argument. This right part is always a
+proper subtree of $c$. Final clipping preserves the success.
+This contradicts the loss.
+
+\newsection{The calls made to the selected argument}\label{routecalls}
+
+Consequently the head of the neutral derivation is a column
+of direct inputs. The head choice was made for the entire
+table. All arguments applied to it have derivations on that
+same table (\src{CallHead}{classify}, \src{CallHead}{table}).
+For a valid $q$ take one occurrence in the table. Read those
+derived arguments in its row and append its original slot.
+This defines $U(q)$. Every given in this row is inside, so
+each of the derived arguments is inside by
+\src{RowOrder}{at_row}. The resulting call gives the asserted
+equality even in case of failure.
+
+For any $D$ as in the theorem, the two chosen rows of the
+givens are related whenever the hypothesis on $q,r$ holds.
+Apply \src{CallCode}{along} to each argument derivation.
+The remaining ground tail adds no argument tests. The tests
+on the arguments already supplied to the selected head remain.
+The formal statements are \src{CallRoute}{follow},
+\src{CallRoute}{route} and \src{CallRoute}{transport}.
+The strict order decrease follows from the type of a direct
+argument.\hfill$\square$
+
+\block{Why the decrease is insufficient.}
+The selected value $q_k$ can change with $q$. Also the map
+$U$ can use all the arguments of $q$, including $q_k$ itself.
+For example, take $i$ ground and
+\[
+            f=\lambda p^{i\to i}.\lambda x^i.p\,x.
+\]
+At a slot observing $a:i$, let $p$ be identity or constantly
+$b:i$, and $x$ be $a$ or $b$, with distinct observable constants.
+The output is $a$ exactly for identity together with $x=a$.
+There are no proper tests for the leaf $a$. The head is $p$
+on all four calls, but the call to $p$ supplies the varying $x$.
+No single test on just one of the two inputs decides this bit.
+Nor is a proposed replacement required to use the same head.
+
+One can follow a single call while the selected functions remain
+outside $E$ if $d$ covers the query lists at all these types.
+The orders then decrease to an $E$ value at latest at an atom.
+This does not bound the size of the derivations that produced
+the intervening inputs or give one term for all the rows.
+
+\newsection{A limit on grouping functions}\label{routemix}
+
+\begin{theorem}\label{routebound}
+Fix $d\ge\max(2,N(a))$. Take $f\in S_d(a)\setminus E_a$
+and $g\in E_a$. Allow independent choices between them at
+$m$ positions. One fixed code test can depend on all $m$
+positions, for every $m\ge1$.
+\end{theorem}
+\begin{proof}
+With $k,b$ from Theorem~\ref{routethm}, give a function $v$
+the constant function returning $z$ at position $k$, and fixed
+probes at all other positions. If $b$ is ground give it $z$
+itself. Write $T_v(z)$ for the resulting ground table. Constant
+functions over an inside value are inside by weakening. For
+every inside $z$, we have $T_f(z)=z$ by applying the theorem
+at every slot (\src{CallRepeat}{whole}).
+
+Choose an inside ground result $x$ returning some $c$ at slot
+$n$ from a witness to $f\notin E_a$. Let $y$ be a probe with
+level absent from the pool, so all its slots fail. Every success
+of $x$ has size $|c|$. To see this, relate two ground tables
+if any success of the first and any success of the second
+have equal size, even at different slots. Lift along arrows.
+Clipping preserves this relation. Application adds the two
+sizes and one. Quotation at a lambda adds one, using related
+probes even at different levels. Thus every inside value relates
+to itself by preservation on two rows (\src{CallSwitch}{sizes},
+\src{CallSwitch}{uniform}).
+
+For $x,y$ the constant inputs agree on all proper-subtree
+tests for $c$. Thus $T_g$ cannot both keep the success on $x$
+and miss it on $y$ (\src{CallSwitch}{strict_miss}).
+Choose $z$ among them where the bit changes. Compose $m$
+copies of $T_f$ on $z$. Replacing any one copy by $T_g$
+changes the bit since all other copies act as identity, also
+on $T_g(z)$. See \src{CallRepeat}{unbounded}.
+\end{proof}
+
+This calculation is in Lean for lists of semantic values. In
+terms each step applies a fresh variable to the indicated probes
+and the preceding ground expression under unused lambdas.
+The probes and seed may be fixed passive parameters. Any set
+determining the bit must include every switch. Thus $E_a$
+cannot be enlarged while keeping a uniform coordinate bound
+for unrestricted independent choices of its members.
+
+
+\newsection{Grouping by a common expression}\label{routeedges}
+
+The other classes of Section~\ref{blozero} need not stay
+singletons. We give a grouping on paper. Fix $d\ge\max(2,V)$.
+At each palette type $a$ make an undirected graph on $S_d(a)$.
+Join two values if they have the form
+\[
+     H\,x_1\ldots x_r,\qquad H\,y_1\ldots y_r,\qquad
+     H\in S_d(b_1\to\cdots\to b_r\to a),\qquad
+     x_i,y_i\in E_{b_i},
+\]
+where each $b_i$ is in the palette. Allow loops. The common
+function need not have a term representative. We use existence
+of the edges only. The graph is finite even with no bound on
+the number of arguments allowed in this definition.
+
+\block{Products of edges.}
+Within one block let each independent coordinate choose between
+the two ends of one edge. A variable reading that coordinate
+gives a related column for the per-code bound $L$ of
+Section~\ref{blozero}. Indeed, for each argument of $H$ the
+choice between $x_i,y_i$ is determined by that same coordinate,
+so the proof of Proposition~\ref{bloadvance} applies. The constant
+column of $H$ is related by its probe derivation. Apply the arrow
+clause $r$ times. Neither this step nor the constant-column
+proof charges the number of arguments of $H$ to $L$.
+
+All of $E_a$ lies in one component by taking $H$ to be identity.
+Under the larger budget of Section~\ref{routeedgecap}, no edge
+leaves $E_a$. Otherwise take $m=L(c)+1$ independent
+copies of this edge for the test in Theorem~\ref{routebound}.
+The input probes and seed are constant inside columns. The
+expression for the composed test therefore has support at most
+$L(c)$, contrary to that theorem. The row bound for this argument follows next.
+
+\block{Example.}
+For distinct observable ground constants $a,b:i$, the functions
+$\lambda p^{i\to i}.p\,a$ and $\lambda p^{i\to i}.p\,b$
+are adjacent via $H=\lambda z^i.\lambda p^{i\to i}.p\,z$.
+They differ on identity. Both lie outside $E$ by varying $p$
+between two constant functions, testing a leaf.
+
+\newsection{How many rows does the edge test need?}\label{routeedgecap}
+
+The usual
+preservation proof for a derivation of an inside value at budget
+$d$ applies on at most $d$ rows. The product of $m$ edges need
+not fit. Here is a way to remove the issue for the assertion
+that no edge leaves $E$.
+
+For a fixed palette and frame, set
+$L_*=\max(\{L(c):c\text{ in the pool}\}\cup\{1\})$.
+For the rest of the grouping argument require
+\[
+                   d\ge\max(2,V,L_*+2).
+\]
+This bound is available before constructing the graph. Choose $m=L(c)+1$ in that assertion. Take only the
+all-$f$ row and the $m$ rows changing just one occurrence
+to $g$. These $m+1$ rows fit. Give each occurrence its own
+coordinate. Agreement on any $m-1$ coordinates still allows
+the all-$f$ row and a row with the opposite answer. The
+support proof on this subset uses only that each variable
+reads its edge via a single coordinate. It needs no closure
+of the rows under changes of coordinates.
+At each switch a fresh variable has the indicated edge column. In the expression for the step, the
+selected argument is the preceding expression under the full
+block of lambdas of $b$ with unused binders, and all remaining
+arguments are free variables fixed at their probes. Take one
+more ground variable for the seed. No closed syntax for an
+arbitrary member of $S_d$ is needed. The same argument applies
+to a restriction to one edge per coordinate in any grid of at
+most $d$ rows.
+
+\block{A second distinction.}
+Agreement on just the head position need not put two functions
+in the same component. For a ground type $i$ choose two
+observable constants $a,b:i$, and put $I=\lambda x^i.x$ and
+$Z=\lambda x^i.b$. The functions
+\[
+             \lambda p.p\,I,\qquad \lambda p.p\,Z,
+             \qquad p:(i\to i)\to i
+\]
+both call $p$. They are outside $E$ by taking $p$ constant.
+Supplying $p=\lambda h.h\,z$ changes the first into identity
+on $z$ and the second into the constant $b$. Indeed, application
+of any fixed inside function taking a vertex to a palette
+type preserves adjacency by composition with $H$. Abstract
+over $z$ in this example. A path between the two vertices
+would give a path from $I$ to $Z$, contradicting the no-edge
+assertion at $i\to i$. Here include all displayed types and
+subtypes in the palette.
+
+\newsection{From edge tests to entire components}\label{routedegree}
+
+\begin{lemma}\label{edgelemma}
+Let a Boolean function on a finite product of connected graphs
+of size at most $B$ depend on at most $l\ge1$ coordinates
+on every product of edges or single vertices. On the whole
+product it depends on at most $l B^{l+1}$ coordinates.
+\end{lemma}
+\begin{proof}
+We adapt the degree argument of Nisan and Szegedy
+(\href{https://web.vu.lt/mif/s.jukna/boolean/Nisan-Szegedy.pdf}{\emph{On the degree of Boolean functions as real polynomials}},
+1994). A difference in a coordinate subtracts the slices at two
+fixed values. Mixed differences in $l+1$ distinct coordinates
+vanish when each difference follows an edge, by the hypothesis
+on that box. For arbitrary endpoints telescope along paths,
+expanding the mixed difference as a sum of edge differences.
+
+Use independent uniform inputs. Write $P_i$ for averaging
+coordinate $i$ and $Q_i=1-P_i$. These commuting orthogonal
+projections give an orthogonal expansion by multiplying out
+$\prod_i(P_i+Q_i)$. A summand with more than $l$ factors $Q_i$
+vanishes since each such factor averages differences from the
+current value. Call the maximum number of $Q_i$ factors in a
+nonzero summand the degree. For the given Boolean function $F$
+we have
+\[
+                   \sum_i \|Q_i F\|_2^2\le l\|F\|_2^2\le l.
+\]
+Indeed each summand is counted once per $Q_i$ in it.
+
+A nonzero real function of degree at most $r$ is nonzero on
+a fraction at least $B^{-r}$. A nonzero constant suffices for
+$r=0$. Otherwise subtract two distinct slices at a relevant
+coordinate. Only summands involving it survive and their
+remaining degree is at most $r-1$. Where this difference is
+nonzero at least one entry in the slice direction is nonzero,
+giving the assertion by induction.
+
+For a relevant $i$ apply this to a nonzero slice difference
+of $F$. On at least a fraction $B^{1-l}$ of the other inputs
+both Boolean values occur. The variance over $i$ there is at
+least $B^{-2}$ by counting ordered pairs. Its average is
+$\|Q_i F\|_2^2$. Each relevant coordinate thus costs at least
+$B^{-l-1}$ in the sum.
+\end{proof}
+
+\block{Why allow a larger bound?}
+Take a path $0,1,2$ and two bits $y,z$. Return $y,0,z$
+respectively at the three vertices. Either path edge uses only
+two coordinates. The whole product uses three. Among the
+4096 Boolean tables on this product, 16 have these two support
+counts (\decl{research/component_check.py}).
+
+\newsection{A necessary change of component}\label{routecomponents}
+
+\begin{prop}\label{componentprop}
+The failures of Propositions~\ref{blomixed} and \ref{blochanged}
+are necessary also with the connected components of
+Section~\ref{routeedges} as classes. Use the enlarged row grid
+below and replace $W$ throughout those bounds by
+\[
+                   W''=\sum_{c\text{ in pool}} L(c) B^{L(c)+1}.
+\]
+\end{prop}
+\begin{proof}
+A pattern $\theta$ now gives one component per label. Use one
+independent raw entry in $\{1,\ldots,B\}$ per pattern coordinate,
+common to all labels. Fix a surjection from this set onto each
+component. A variable reading that coordinate decodes it by
+the surjection for the local component. Use separate coordinates
+for ordinary passive choices, with the same convention.
+Reserve $p\ge1+MVW''$ copies per pattern. Before choosing $d$
+allow all nonempty subsets of full carriers in potential patterns,
+ignoring unused entries. Take $d$ at least the resulting number
+of rows and the bound of Section~\ref{routeedgecap}.
+
+Within one label connect raw entries when their decodings are
+equal or adjacent. This gives a connected graph per coordinate,
+including passive coordinates. Restrict the rows to any product
+of edges or vertices by a row map. Section~\ref{routeedges}
+and the preservation proof of Section~\ref{blozero} give the
+$L(c)$ bound on this product, for any fixed valid query.
+Lemma~\ref{edgelemma} gives the new bound on the full block.
+Summing over codes, queries and labels costs at most $MVW''$.
+
+At a binder write any preimage of the required value in the
+unused coordinate. On reselecting labels compose patterns with
+the label map, preserve each marked raw entry separately, and
+rename as in Sections~\ref{blosplit}--\ref{blorestore}.
+Copy the representative's raw entry, so the decoder at the
+reselected label gives exactly its old value. The root uses
+the components of the listed arguments. Averaging still costs
+at most $B^{2W''}$, and equal local components at a shared
+coordinate give identical readings on the common tape.
+Thus the separating deep variable must change component.
+\end{proof}
+
+The missing step is to exclude arbitrarily large simultaneous
+failures even with these changes. The graph need not collapse
+all functions with the same head.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -10626,7 +11001,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1840 across 249 modules), runs examples and invokes
+theorems individually (1885 across 254 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -10636,7 +11011,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by excluding the sequences in Theorem~\ref{blockthm}.
+by excluding the failures in Proposition~\ref{componentprop}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 

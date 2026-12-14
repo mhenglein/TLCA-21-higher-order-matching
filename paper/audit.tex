@@ -1031,6 +1031,53 @@ Proposition 6.23 also allows different choices on noninvariant
 prefixes. We have not derived legal ordinary records with the
 required coverage from Proposition 9.7.
 
+\newsection{Checking a partial tree without stored tables}\label{partialtree}
+
+Here is a finite certificate for positive equations using
+Stirling's ordinary game. It needs no separate complete candidate
+for each play and no supplied copies of the two lookup tables.
+
+\block{Data.}
+Give one finite partial tree as in Section 8, with compatible
+typed prefixes, all required lambda blocks and no forbidden
+constants. A hole may replace a ground body. Retain the complete
+problem and the common list of forbidden names. For each equation
+and each leaf word of Section~\ref{branches}, give a finite step
+count. The equation index fixes all initial expressions.
+
+\block{Test.}
+Begin each run with empty tables. Replay exactly the given number
+of moves of Figure 3. Use the next letter only at B1, C2 or C3.
+Keep lexical addresses including child indices, and identify a
+binder by its block address and index. On the input side use
+the corresponding lexical names. Reconstruct the tables with
+their actual stage indices. In particular C stores \emph{all}
+required child addresses with the current substitution. C4 uses
+the target of the lookup and restores its saved substitution.
+Reject an undefined lookup, missing address, wrong type, attempt
+to inspect a hole, illegal choice or early termination. Require
+exactly the terminal state $q[\exists]$ at the end, with the
+whole word consumed.
+
+\block{Correctness.}
+Fill every hole with a spare at its atom. For any legal completion,
+induct on the number of moves. The state and address are the
+same. Table keys, saved indices and expressions agree, with
+candidate subtrees represented by their addresses. The induction
+for saved environments descends in stage indices. Rule A extends
+the table for the same block. B uses the same child. Rule C
+stores the same addresses, also for children never followed.
+A3 and C4 restore the same saved data. This is the replay argument
+of Section~\ref{replaytest} with each inspection confined to the
+partial tree. The leaf words therefore give coverage by
+Section~\ref{branches}. Every completion wins.
+
+This checks finite data. A proposed copy must have an address
+in the final tree, and a return to it must pass the actual lookup.
+An original tile name with an interval of corresponding moves
+does not provide these data. We have no construction of bounded
+certificates from Proposition 9.7.
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -1040,7 +1087,7 @@ from the remaining cases for play, restarts and extraction.
 Section~\ref{splitdepth} supplies an acyclic graph under explicit
 assumptions on the final records. Section~\ref{replaytest} gives
 a replay test for records from ordinary terms.
-Section~\ref{branches} checks coverage for positive equations.
+Sections~\ref{branches}--\ref{partialtree} check coverage and replay on partial trees.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
 We have not isolated a failing play. The finite calculation
