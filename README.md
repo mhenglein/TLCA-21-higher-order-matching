@@ -2,6 +2,10 @@
 
 **[Undecidable already at order five](research/scans/README.md).** [Lean rules out a Turing decider](research/scans/ScanMachine.lean) for one positive ground βη equation with a single order-five unknown, one input atom and three allowed input symbols. Solutions may use additional typed symbols and atoms. This uses [Takeshi Tsukada’s newly released reduction](https://hexagonmath.org/pdf/2612.02069v1#page=1) and [formalization](https://github.com/agent-tsukada/hom-lean). We verified the transfer to our own problem, including the program that prints its bits. [Replay instructions](research/scans/README.md#reproduce) · [Record](research/scans/verified.json). The PDFs and earlier research notes predate this result.
 
+**[Independent proof by queues](research/undecidability/diagonal.md).** The [Lean theorem](research/undecidability/AdvUndecidable.lean) constructs a counterexample for any proposed decider using one order-eight unknown, two ground atoms and no constants. The proof does not use Tsukada’s reduction.
+
+**[One fixed target](research/fixed_target/README.md).** Extending Tsukada’s result, one order-five unknown suffices with one base type, no input constants and the same identity target throughout. [Observing a Church numeral](research/fixed_target/observation.md) in pure contexts gives a further distinction. Testing zero is decidable at every order. Testing any fixed positive numeral is undecidable already at order six.
+
 **No computable width suffices.** [Lean proves](research/scans/ScanShort.lean) that any width-n solution of the compiled equation yields a nonempty PCP match of at most n tiles. [Every total estimator](research/scans/ScanNoWidth.lean) in the tree-WHILE model underestimates some solvable equation. [Proof](research/scans/README.md#why-no-computable-width-works).
 
 **The two-sided search can run forever.** For [one unsolvable order-five equation](research/scans/limit.md), Lean proves that all [stages](formal/OneWorld.lean) return no verdict. One assignment wins in its finite target frame and passes every valid seed. [No candidate denotes it](research/scans/ScanLimitFailure.lean).
