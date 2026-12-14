@@ -4,6 +4,8 @@
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
+[A restricted decision procedure](research/loft.md) allows several operations in one callback. Separately, the [single-equation queue construction](research/undecidability/equation.md) depends on an unproved control premise.
+
 [A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses. General decidability remains disputed.
 
 **[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md)** to check the body below a prescribed depth-n prefix. The equation itself admits a constant solution. The example leaves the minimum size of solutions in general unsettled.

@@ -12,6 +12,20 @@ investigation. They do not dispute the published β-only theorem.
 tracks this independent direction. See the [problem conventions](../problem.md)
 and [Stirling's claim for many atoms](https://lmcs.episciences.org/757/pdf#page=3).
 
+## Research route
+
+The [unrestricted proposal](candidate.md) builds on the
+[queue reduction with restricted witnesses](queue.md) and the
+[proof for reused states](graph.md). The [numerical interface](guard.md),
+[mode comparisons](gates.md), [typed operations](engine.md) and
+[single equation](equation.md) have been checked. The control premise
+is still open.
+
+Earlier steps cover [hidden bits](hidden.md), [sequential tests](sequential.md),
+[numerical calibration](calibration.md), [branching](branching.md),
+[switches](switches.md), [colour choices](colours.md) and
+[conjunctions](conjunction.md). All use the [same checker](#reproduce-the-checks).
+
 ## One negative source, one positive equation
 
 Use the two rules `00 → 10` and `01 → 11`. The final letter never changes.
