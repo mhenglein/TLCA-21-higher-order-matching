@@ -24,6 +24,10 @@ For [§§123–124](../paper/paper.pdf#page=123), we use the fixed seven-element
 
 For [§§126–127](../paper/paper.pdf#page=126), B. A. Davey, M. G. Jackson, J. G. Pitkethly and Cs. Szabó, *Finite degree: algebras in general and semigroups in particular*, Semigroup Forum 83 (2011), 89–110, Theorem 2.9, via Igor Dolinka, [Finite bands are finitely related](https://arxiv.org/pdf/1509.04509#page=3), Theorem 2.2. The cited characterization concerns ordinary finite algebras. We give the needed typed implication directly. We do not assume that a theorem about bands applies to the model of matching.
 
+For [§§135–141](../paper/paper.pdf#page=135), see Daniel Glasson, [Finitely and non-finitely related words](https://arxiv.org/pdf/2404.10203#page=8), Definition 4.1 and Theorem 4.4. Glasson credits Lee for earlier chain words. We adapt the cycle to unary functions that can also ignore their argument and to rigid letters in the signature.
+
+For [§§142–147](../paper/paper.pdf#page=142), see Markus Steindl, [Not all nilpotent monoids are finitely related](https://arxiv.org/pdf/2201.02375#page=6), Theorems 2.4 and 2.5. We use the positive ordering idea in the proof of Theorem 2.4 separately between first occurrences. The reset operations and two terminal symbols need additional tests.
+
 ## Related restrictions on occurrences
 
 * Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.

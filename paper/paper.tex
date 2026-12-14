@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a6cd80e530ba2ddd94ffe6c0db887f1ed717d7f4/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/92b8677399fe4375ab1279335aceac47f7821747/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -49,19 +49,17 @@ a separate decision procedure in Lean for positive matching through
 order four. At any order, we use paths in the target to remove
 arguments from the types of unknowns. This preserves solvability
 and gives a corresponding reduction for simple retractions.
-The entire matching input can be confined to the atoms of the
-result type and of the rigid symbols in the long target.
-At every order we compute which heads of a given solution need
-permission to use rigid input syntax. Their number is bounded by
-the product of two input counts. Repeated calls can still return
-to earlier arguments. In a trimmed answer we bound the number of
-ground subterms using only the original parameters, excluding spare
-leaves. We test replacement through order five and show why repeated
-calls can need growing lists of tests with a fixed target.
+We restrict the matching input to the atoms of the result type
+and of the rigid symbols in the long target. We bound how many
+heads need permission to use rigid symbols. Repeated calls can
+need growing lists of tests even for a fixed target.
 Lean verifies a sufficient condition for a finite row budget at
-any order. On paper we reduce the search for such a budget to
-a local interpolation question. Loader's theorem rules out
-one stronger approach. General termination remains open here.
+any order. It also checks a search for finite relations excluding
+all solutions. The search stops exactly when every assignment
+passing all the relations and printing the target implies existence
+of a solution. On paper two words defeat one proposed proof by
+local interpolation. A larger pool restores interpolation for
+unary variables in this model. General termination remains open.
 \end{abstract}
 
 \section{What is decided}
@@ -6429,9 +6427,9 @@ the model, which implies the required readback. Rejection using
 either test is sound by \src{RowKripke}{reject} and
 \src{RowKripke}{reject_read}. The bound comparison is
 \src{RowKripke}{decrease}. Lean does not implement finite
-saturation here. Lemma~\ref{mapbridge}, the finite restrictions of
-the system and of the probe palette, and the limiting arguments
-below are on paper. We link the supporting Lean lemmas.
+saturation here. Lemma~\ref{mapbridge}, the probe palette restriction
+and the limiting arguments below are on paper. Section~\ref{seedpack}
+checks the finite restriction for closed row tests in Lean.
 
 \block{The limit.}
 Put $S(A)=\bigcap_{b\ge2} S_b(A)$. Membership decreases by
@@ -6998,7 +6996,7 @@ Using full carriers instead of the classes gives the same
 local argument for (1). Finitely many representable columns at
 $U$ have a common finite depth bound by normalization. Thus
 Theorem~\ref{noglobal} rules out that full-carrier hypothesis
-in general. It leaves the question for the classes open.
+in general. Theorem~\ref{wordnegative} below addresses the classes.
 
 \newsection{A limit of one-sided agreement}\label{colfail}
 
@@ -7047,8 +7045,8 @@ alone is $Z$. The required result in both cases is $y$.
 \end{proof}
 The identity argument itself exposes the failure. It is an
 allowed test in (2). This example defeats the one-sided local
-inference, leaving both the exact hypothesis and the full
-test (2) unresolved in general.
+inference. In Section~\ref{wordframe} we give a different
+example defeating the exact hypothesis.
 
 
 \newsection{Distinguishing a variable head}\label{colheads}
@@ -7219,8 +7217,8 @@ Mark more than $N$ variables of the same type.
 Theorem~\ref{commonhead} supplies $H$ and all pair solutions,
 contradicting the bound.
 \end{proof}
-This equivalence is on paper. It leaves open whether such a
-bound exists, even without asking for a formula.
+This equivalence is on paper. Section~\ref{wordcycle} gives
+unbounded failures on one fixed input.
 
 
 \newsection{Substitution into a smaller context}\label{colsmall}
@@ -7268,9 +7266,8 @@ and the fact that they select separate positions. With other
 values of $h$ several requirements can constrain the same
 argument. A rigid head can also constrain several arguments
 together. The common head gives no independent choice of
-those terms. Neither the bound of Proposition~\ref{colsystemiff}
-nor existence of the families of Theorem~\ref{colbudget} has
-been proved in general.
+those terms. The examples below show why allowing more general
+families in Theorem~\ref{colbudget} matters.
 
 \newsection{Replacing one function by smaller arguments}\label{collex}
 
@@ -7380,6 +7377,807 @@ test answers, yet disagree on the successful probe. No $T$ works
 for that list. This does not address the smaller head list, or
 show that the example has a counterexample to interpolation.
 
+\newsection{Two words that defeat local interpolation}\label{wordframe}
+
+The sufficient hypothesis in Section~\ref{interpolatecols}
+fails in general. We give one fixed input for which it fails
+at \emph{every} comparison budget $d\ge2$. We will also exhibit
+a different family satisfying Theorem~\ref{colbudget} for this
+very input.
+
+\block{Prior work.}
+We adapt the directed cycle of chain words in Daniel Glasson's
+\href{https://arxiv.org/pdf/2404.10203\#page=8}{\emph{Finitely
+and non-finitely related words}}, Definition 4.1 and the proof
+of Theorem 4.4. Glasson discusses the earlier use of these words
+by Lee and the connection with Markus Steindl's
+\href{https://arxiv.org/pdf/2201.02375}{\emph{Not all nilpotent
+monoids are finitely related}}, Theorem 2.5. Here a variable can
+ignore its input, constants may occur inside terms, and the
+carriers themselves come from a bounded derivation. We verify
+the construction directly with those features.
+
+\block{One equation.}
+Take two distinct atoms $i,j$. Write $A=i\to i$ and $H=A\to i$.
+Take rigid $a,b:A$, terminals $d_0,d_1:i$ and
+$C:i\to i\to i\to i\to j$, all with distinct positive serials.
+In particular neither terminal is the spare, of serial zero.
+Juxtaposed letters denote composition, first letter outermost. Set
+\[
+       P=ababab,\qquad R=abbaba .
+\]
+Use the one unknown $X:H$ in
+\[
+ C\,(X\,a)\,(X\,b)\,(X\,a)\,(X\,b)
+ \ \eqb\ C\,(P\,d_0)\,(R\,d_0)\,(P\,d_1)\,(R\,d_1).
+\]
+This is a negative order-three equation. For example, the
+identical first and third arguments would have to give different
+long forms. The question here is whether the proposed general
+proof works even on this input.
+
+\block{Ground values.}
+The frame has one slot. At $i$ the observable classes are
+failure $\bot$ and $w\,d_e$ for a suffix $w$ of either word
+and $e=0,1$. Indeed a ground goal at the probe world can only
+use the two letters, the two terminals, a spare or a probe.
+Every applied probe fails since the pool has no variable code.
+These possibilities give exactly the stated values, by building
+from the terminal out. Thus $|Q_i|=2\cdot13+1=27$.
+
+\newsection{Why two rows already determine unary values}\label{wordunary}
+
+For a word $u$ write $L_u$ for prepending $u$ with failure
+when the result leaves the list. Prepending to failure gives
+failure. Since suffixes are retained, $L_uL_v=L_{uv}$.
+A reset is a function $K_c$ returning a fixed $c\in Q_i$.
+This includes $K_\bot$.
+
+\begin{lemma}\label{prefixform}
+For every $d\ge2$, $Q_A$ consists of the 27 resets and the
+20 distinct nonzero prefix actions $L_u$, one for each factor
+of $P$ or $R$ including the empty word.
+\end{lemma}
+\begin{proof}
+Take a function in $S_d(A)$. On any two ground arguments
+its two outputs must agree with a common reset or prefix action.
+Indeed use the two-position premise of the lambda rule, repeating
+the single old position. In that premise the only new variable
+is ground. A derivation at $i$ builds a word ending at a terminal,
+a spare or the new variable, or fails throughout at a probe.
+This uses no definability assumption for arbitrary relaxed values.
+
+If the output on $\bot$ succeeds, every pair containing $\bot$
+forces the same reset. Otherwise suppose there is a success on
+$w\,d_e$. Comparison with $\bot$ forces its output to be
+$uw\,d_e$ for a unique word $u$. On the twin $w\,d_{1-e}$
+the output cannot be the same, by comparison with $\bot$.
+Comparing the twins therefore forces the common prefix $u$,
+and the second output succeeds too, by the duplication of the
+two target words. For any third input, its output differs from
+at least one of these two. Pair it with that one. The successful
+output on the chosen twin fixes $u$ uniquely by cancellation.
+This proves agreement everywhere, using only pairs.
+
+Every reset is represented by ignoring the input. A prefix has
+a success exactly when it is a factor of one of the two words.
+Each such action is represented by the corresponding word
+on the bound variable. Distinct actions differ at an input
+where one succeeds. Counting the distinct factors gives 20.
+\end{proof}
+
+All statements concern the action on $Q_i$. By the common-argument
+test this action determines the class at $A$. In particular,
+identity, $L_a$ and $L_b$ are maximal for the positive order.
+Any function above one of them must agree on a successful twin
+pair, ruling out a reset and fixing the prefix.
+
+\newsection{A different cut on each list}\label{wordcuts}
+
+Take $n\ge3$ variables $x_1,\ldots,x_n:A$. On the directed
+cycle $1\to2\to\cdots\to n\to1$ cut one edge $c$ and
+list the vertices $v_1,\ldots,v_n$ starting after the cut.
+Write $z_k=x_{v_k}$. Use the word
+\[
+  B_c=x_1\cdots x_n\ \cdot\
+       z_1\,(z_2z_1)\,(z_3z_2)\cdots(z_nz_{n-1})\,z_n .
+\]
+Apply it to $d_0$. The initial segment, in the same order at
+every cut, handles resets. The remainder contains each variable
+twice. On two successive vertices in the list the remainder
+projects to $z_k z_{k+1}z_k z_{k+1}$. On two nonsuccessive
+vertices it gives two copies of the first followed by two
+of the second.
+
+\block{Active edges.}
+For an edge with endpoints $p<q$, call the assignment with
+$x_p=L_a$, $x_q=L_b$ and all others identity its active row.
+Each row activates at most one edge.
+
+\begin{lemma}\label{wordcut}
+On any assignment all cuts other than its active edge, if any,
+give the same output. On a forward active row that output is
+$P\,d_0$, and on the active row for $n\to1$ it is $R\,d_0$.
+Cutting the active edge instead gives failure.
+\end{lemma}
+\begin{proof}
+Any reset settles the answer in the shared initial segment.
+Otherwise take the sum of lengths of the assigned prefixes.
+The final word has three times that length, so a sum above
+two fails for every cut. With no letters the result is $d_0$.
+One nonempty prefix $u$ gives $uuu$ at every cut, subject
+to the same suffix test. This leaves two single letters. For success the initial segment must print $ab$.
+For a pair separated in the list the full word is $abaabb$ or
+$abbbaa$, both absent. A pair successive in the list is an
+uncut cycle edge. Its two possible orientations give $ababab$
+and $abbaba$ respectively. Cutting that edge separates the pair.
+\end{proof}
+
+Define $w_n:Q_A^n\to Q_i$ by taking the common output in the
+lemma. For example $n=3$ gives the successive tests $(a,b,1)$,
+$(1,a,b)$ and $(a,1,b)$, writing $1$ for identity.
+The answers have word parts $P,P,R$.
+
+\newsection{No term can meet all the edge tests}\label{wordcycle}
+
+\begin{theorem}\label{wordnegative}
+For the input of Section~\ref{wordframe} and every $d\ge2$,
+$w_n$ agrees with one term on any list of fewer than $n$
+assignments. No term even lies above $w_n$ everywhere.
+Consequently the finite relational basis hypothesis of
+Theorem~\ref{qbudget} fails at every comparison budget.
+\end{theorem}
+\begin{proof}
+A list of fewer than $n$ rows misses some active edge.
+Use the term $B_c\,d_0$ cutting that edge.
+
+For the other assertion normalize a proposed term in the context
+of the $n$ variables. A long form at $i$ is a word in these
+variables and $a,b$, applied to a terminal or the spare.
+The symbol $C$ ends at $j$. At all identities the required
+output is $d_0$. This forces exactly that terminal and excludes
+every rigid letter. Positive comparison preserves this success.
+
+Now inspect the active rows. For each forward edge the two
+variables, read in their order of occurrence with all others
+deleted, must alternate three times beginning with the smaller.
+This follows from the exact code of $P\,d_0$. Hence the second
+occurrence of $x_k$ precedes the second of $x_{k+1}$ for
+$1\le k<n$. But the row for $n\to1$ forces the projection
+$x_1 x_n x_n x_1 x_n x_1$, putting the second occurrence of
+$x_n$ before the second of $x_1$. No linear word satisfies
+these comparisons.
+\end{proof}
+
+\block{An unbounded family for Proposition~\ref{colsystemiff}.}
+Identifying any two variables prevents activation of every
+edge incident with either one. Cut one such edge. On that
+entire diagonal $B_c\,d_0$ gives a solution headed by the image
+of $x_1$. Thus the simultaneous equations of
+Section~\ref{colsystem} fail with $n$ marked variables for
+arbitrarily large $n$, even with this fixed unary head type.
+The varying contexts are tests of a single finite model.
+They are not a family of increasingly difficult matching inputs.
+
+\newsection{Even substitutions can miss an edge}\label{wordsubst}
+
+Let $U$ be any context in the palette of this input. Count one
+position for each variable of type $A$ or $H$ and write $k$
+for their total. A variable of type $A$ gives a unary value
+directly. For $h:H$ use
+\[
+       \pi(h)=\lambda y:i.h\,(\lambda z:i.y).
+\]
+These $k$ values can be assigned independently. At type $H$
+use $\widehat{x}=\lambda f:A.x\,(f\,d_0)$ for $x:A$.
+Then $\pi(\widehat{x})=x$. Also $\pi(h)$ belongs to $Q_A$
+by term evaluation, so Lemma~\ref{prefixform} applies.
+
+\begin{lemma}\label{wordsub}
+If $k<n$, then for any $n$ terms of type $A$ over $U$ there is
+an edge whose active row never occurs as the tuple of outputs.
+Hence substituting this tuple into $w_n$ gives a term operation.
+\end{lemma}
+\begin{proof}
+Normalize each term to $\lambda y.t$. A long ground body
+follows a single path. It can pass through a rigid letter, an
+$A$-variable, or $h\,(\lambda z.t')$ for an $H$-variable $h$.
+The other function types end at $j$. Its leaf is a terminal,
+a spare or a ground variable. If it is not $y$, the term
+always gives a reset as a function of $y$, ruling out every
+active row. If it is $y$, no inner bound variable occurs.
+If the suffix $t'$ has value $g$ then $\lambda z.t'$ has
+class $K_g$. Hence this step returns $h(K_g)=\pi(h)(g)$.
+Induction from the leaf gives a fixed word per output in the
+$k$ unary values and the two letters, even for nested calls.
+
+Suppose every edge can be activated. For each output some edge
+requires identity there. To obtain identity every factor must
+be identity, since a reset in the word gives a reset and prefix
+lengths add until failure. In particular there are no rigid
+letters. Now activate an edge. Each endpoint needs a factor
+supplying its own letter. That factor cannot occur in any
+other output, since the other endpoint needs a different
+letter and all other outputs are identity. Thus every vertex
+has a private input position, requiring $k\ge n$.
+This contradiction gives the omitted edge. Cutting it yields
+one word working on the whole tuple.
+\end{proof}
+
+The omitted edge conclusion also holds for functions lying
+pointwise below the tuple of term operations. An active row
+in those functions would persist above it by maximality in
+Lemma~\ref{prefixform}.
+
+\newsection{Which finite families this rules out}\label{wordscope}
+
+\begin{theorem}\label{wordfamilies}
+Take $U$ as above, $k\ge2$, and rows $Q_U$. No family meeting
+conditions 1 and 2 of Theorem~\ref{colbudget} can include all
+columns represented on classes by terms over $U$ and require
+every accepted column to lie on classes below such a term.
+\end{theorem}
+\begin{proof}
+Set $n=k+1$. At each assignment $e$ take the function
+$f(e)$ sending $x:A$ to $w_n$ on the $k$ unary values of $e$
+followed by $x$. This function belongs to $Q_H$. Among these
+rows with $e$ fixed, some edge is never active. Indeed a
+nonidentity pattern in the fixed positions specifies either
+the entire edge or at most one edge with the new last position.
+Use the word for that cut, abstract $x$ and evaluate the other
+positions at $e$. Choose representatives in $S_d(H)$.
+
+Test (2) on this column. For every stable map $s$, the $k$
+unary columns pulled back by $s$ are accepted, since each
+original column is a term operation. Add any accepted argument
+column at $A$. All $n$ columns have term upper bounds over $U$.
+An active row persists at these upper bounds by maximality.
+Lemma~\ref{wordsub} gives a missed edge. Its cut word on these
+accepted columns gives the output, accepted by condition 1.
+Equality of ground classes here is actual equality since there
+is just one slot. Thus (2) admits $f$. In its supposed upper
+term replace the $k$ variables by distinct $x_r$ or
+$\widehat{x_r}$ according to type, and the rest by typed spares.
+Apply to $x_n$. The resulting term lies above $w_n$,
+contradicting Theorem~\ref{wordnegative}.
+\end{proof}
+
+\block{Why the row criterion survives.}
+Condition 3 only concerns constant columns at unknown types.
+At $d\ge47$ accept all $S_d$-valued columns at palette types,
+even with just one row. Closure is immediate. For recovery
+at $H$, take one lambda premise containing representatives
+of all 47 unary classes. Its ground proof uses only letters,
+the unary argument, terminals, spares and probes. An applied
+probe fails everywhere and can be replaced by the spare.
+Thus one ordinary term gives the whole table on classes.
+Abstraction gives the required closed representative.
+The general question in Section~\ref{colrow} remains open.
+
+\newsection{Two limits of reconstructing one variable}\label{worddecoder}
+
+The smaller list in Lemma~\ref{collist} can itself defeat the
+test of Proposition~\ref{coldecodeprop}. Take $w_n$ from
+Section~\ref{wordcycle} and vary its first variable $h:A$.
+Freeze the others. The resulting function of $h$ has the form
+$h\mapsto h(b(h))$ with $b\in Q_{A\to i}$. Indeed choose a cut
+that is never active with those other positions fixed, as in
+Section~\ref{wordscope}. Remove the leading $h$ from its word
+and abstract $h$ in the rest.
+
+Every proposed substitution of lower order for $h$, with the
+other arguments left as variables, gives a term operation by
+Lemma~\ref{wordsub}. A successful reconstruction would combine
+these terms after abstraction into a term for $w_n$, impossible.
+Here every element of $Q_A$ even has a closed representative.
+The problem is rebuilding the answer from the values tested.
+
+\block{A different obstruction with a probe.}
+With one atom, take a positive-serial ground constant $c$,
+an unknown $X:i\to i$, and the equation
+\[
+             \lambda f:i\to i.X\,c\ \eqb\ \lambda f:i\to i.f\,c .
+\]
+On the smaller list for a head $h:i\to i$ consider
+\[
+             a_1(h)=h(h(c)),\qquad a_2(h)=h(c).
+\]
+Both have the prescribed form, with argument functions given
+by ordinary terms. Any alphabet term of type $i\to i$ with
+only ground variables free is identity or constant on each
+assignment, by its long form. Thus $a_1$ and $a_2$ agree
+after every allowed substitution, on every assignment to its
+fresh variables.
+
+In the probe world let $u$ be the reflected variable of level
+zero at $i\to i$. The code for applying that variable to $c$
+occurs in the target, but applying it again gives a code outside
+the pool. Hence $a_2(u)$ succeeds and $a_1(u)$ fails. A proposed
+reconstruction receives identical data for both at $h=u$.
+Here even distinguishing the two functions by tests fails.
+This example does not require a locally interpolable non-term
+operation.
+
+\newsection{What changes with a larger pool}\label{wordfull}
+
+The target-specific loss of codes was essential. Enlarge the
+pool of Section~\ref{wordframe} by including \emph{all} words in
+$a,b$ of length at most $L\ge6$ on both terminals, with their
+subcodes. Keep the single slot. The target still fits, and the
+readback proof still applies. This is a change to the comparison
+model. All previous results about that particular two-word pool
+refer to the original model.
+
+At $i$ we now have all those words and failure. The proof of
+Lemma~\ref{prefixform} gives exactly their resets and the prefix
+actions of length at most $L$. In particular cutting an active
+edge in the old proof can now give a visible word such as
+$abbbaa$ instead of failure. The next result shows that no
+replacement cycle can refute exact interpolation in the same
+unary contexts.
+
+\begin{theorem}\label{wordpositive}
+Let $s=|Q_A|$ in this enlarged model. For any context consisting
+of variables of types $A$ and $i$, any operation at $i$ agreeing
+with alphabet terms on each list of at most
+\[
+                      r=s^{s+L+5}
+\]
+assignments is a term operation. The result holds at every
+$d\ge2$.
+\end{theorem}
+
+\block{Method and credit.}
+Steindl, \href{https://arxiv.org/pdf/2201.02375\#page=6}{proof
+of Theorem 2.4}, orders the occurrences of variables in a
+word for a free nilpotent monoid with identity. There a pair
+is visible when its combined length fits. We use the same
+ordering principle between successive first occurrences.
+A reset may hide every later letter, so we need compatible
+orders at an unbounded number of different stopping positions.
+Fixed rigid letters also count against the length limit.
+
+\block{Reduction to unary variables.}
+Replace every ground input by a fresh unary variable applied
+to $d_0$. Local agreement persists by substitution. If the
+resulting operation has a term, substitute the constant map
+to the original ground variable for each new unary variable.
+It suffices to treat unary inputs $x_1,\ldots,x_m$. Every
+long ground term over them is a word in these variables and
+the two rigid letters ending at one of the terminals or the
+spare.
+
+\newsection{Visible first occurrences}\label{wordfirst}
+
+\begin{proof}[Proof of Theorem~\ref{wordpositive}, first part]
+Write $F$ for the operation in the unary context.
+We repeatedly use the following consequence of local agreement.
+Choose at most $s+L+5$ disjoint nonempty groups of variables,
+identify members of each group and fix every other variable at
+identity. On this whole restriction one word gives $F$, since
+there are at most $r$ rows. A single variable can form its own
+group. This lets us justify any assertion involving a bounded
+number of tests by using one common word for them.
+
+\block{Detecting positions.}
+With all other inputs identity, give $x$ in turn the two resets
+to $d_0,d_1$. Call $x$ visible if the results differ.
+In any representing word on this test it first occurs with at
+most $L$ rigid letters before it. The answers give exactly
+those preceding letters in order. Otherwise it is absent or
+its first occurrence follows more than $L$ rigid letters.
+For two visible variables give them different terminal resets.
+The surviving terminal determines the earlier one. Triples
+have a common word, so this gives a strict total order.
+
+Call the first occurrence of each visible variable a cut.
+Also include an end cut if $F$ at all identities succeeds.
+In that case record its terminal. For each cut $t$ write $g_t$
+for the preceding rigid word obtained above and $\ell_t$
+for its length. At the end these come from the all-identity
+answer. Earlier rigid words are prefixes of later ones by
+the two-cut restriction.
+
+\block{Groups.}
+In any restriction a group is visible exactly if some member
+is visible. To see this, split the group into two nonempty
+parts. On their two-variable restriction its first occurrence
+is the earlier of the two parts, so detection on the union is
+the disjunction of detection on the parts. Induct on size.
+Likewise, a group disjoint from a visible variable $t$ occurs
+before $t$ exactly when some member does. Use the two parts
+and $t$ together, testing the group with the reset to $d_1$
+and $t$ with the reset to $d_0$. For a visible end cut this
+is just the visibility assertion. These facts concern the
+first occurrence, regardless of later repetitions.
+\end{proof}
+
+\newsection{What a cut determines}\label{wordcounts}
+
+At a variable cut $t$ set that variable to the reset to $d_0$.
+At an end cut use the recorded terminal. Keep untested variables
+at identity. For each earlier visible $x$ use $L_a$ and $L_b$
+in turn. The two results either both fail or both succeed.
+In the latter case, positions at which they differ give exactly
+the occurrences of $x$ before $t$ in the projection retaining
+$x$ and the rigid letters.
+
+Thus the count recorded at $t$ is
+\[
+             c_t(x)=\min\{\#_t(x),L-\ell_t+1\}.
+\]
+Here $\#_t(x)$ is the true count in any word representing these
+tests. The top entry $L-\ell_t+1$ means saturation, detected by
+failure. For $x$ at or after $t$ record zero.
+Comparing two cuts in one restriction with $x$ shows that
+saturation persists. Up to the last unsaturated cut the counts
+are exact and nondecreasing. At and after saturation a falling
+threshold can reduce the recorded count.
+
+If $x,y$ are distinct earlier variables and
+\[
+                  c_t(x)+c_t(y)+\ell_t\le L, \tag{3}
+\]
+their entire relative order before $t$ is determined. Give
+each independently one of the two letters. All four answers
+succeed. Varying one letter at a time marks its positions,
+leaving exactly the known rigid word in the other positions.
+The same observation works for one unsaturated variable by
+itself.
+
+\block{Successive segments.}
+Begin with the rigid word before the first cut. Between consecutive
+cuts $p,t$ build a segment from the first $p$, inclusive, to
+just before $t$. Its rigid letters are the suffix of $g_t$
+after $g_p$. For $x$ unsaturated at $t$ insert exactly
+$c_t(x)-c_p(x)$ copies. For a newly saturated $x$ insert
+$\max(0,L-\ell_t+1-c_p(x))$ copies. For a previously saturated
+$x$ insert none. This gives at least the threshold count once
+saturated. The variable $p$ gets at least one copy since its
+old count is zero. It must start this segment. All later cuts
+therefore retain the intended first occurrences.
+
+\newsection{Ordering one segment}\label{wordorder}
+
+Previously saturated variables have no new copies. Set aside
+the newly saturated copies until the final step. Number each
+other variable's new copies in order. Include each new rigid
+letter as a separate position.
+Use the precedence constraints below.
+\begin{itemize}
+\item Order each variable's own copies and all the rigid letters
+in their respective orders.
+\item Compare every unsaturated variable with all rigid letters,
+and compare every pair satisfying (3), using their projections
+before $t$.
+\end{itemize}
+Take only the new copies in these comparisons. This is
+well-defined using a restriction with $p,t$ and the variables
+under comparison. The earlier copies form the corresponding
+prefix by inspection in that word. In particular the constraints
+on a prefix never change. If a pair satisfies (3) now, it
+satisfied the length inequality at every earlier cut.
+
+\block{Acyclicity.}
+Every triangle is consistently ordered, using a restriction
+on $p,t$ and at most three further variables. A longer shortest
+directed cycle could have no chord, since a chord in either
+direction shortens the cycle. Give a rigid position weight zero
+and a variable position weight $c_t(x)$. Let $v$ have minimum weight
+on the cycle. Rigid positions and copies of the same variable
+are already comparable to $v$. For any other position $y$,
+at least one cycle neighbor $z$ is rigid or a copy of a different
+variable. Otherwise the two neighbors are copies of
+the same variable and form a chord. Hence their weights satisfy
+$w(v)+w(y)\le w(z)+w(y)\le L-\ell_t$ by (3) or by
+nonsaturation if $z$ is rigid. Thus $v$ is adjacent to every
+position, giving a chord.
+
+If $p$ is unsaturated, its first occurrence has no incoming
+edge. Each required comparison involving it can be read in a
+word starting that segment at $p$. Take a linear extension
+starting there. If $p$ is newly saturated, put its first copy
+before the linear extension. In either case put all remaining
+saturated copies last. They have no order constraint at this
+cut or later. A nonempty prefix for one of them would exceed
+the length budget. This finishes the segment.
+
+If there is an end cut, append its recorded terminal after
+building all segments. Otherwise append the last visible variable
+and the spare after building up to that variable's cut. If
+there were no cuts, use just the spare.
+
+\newsection{Why the reset tests suffice}\label{wordvisible}
+
+Here are the precise consequences of visibility needed for
+arbitrary assignments. Work first inside one word on groups
+representing a restriction. Erase all identity inputs. Read
+from left to right, appending rigid letters and the strings
+of nonempty prefix actions until the first reset. At that
+reset append its value in place of the rest of the word. If
+there is no reset append the actual terminal. A failure value
+at the stopping point gives failure. Otherwise success means
+exactly that the accumulated length, including any string on
+the reset value, is at most $L$. This rule follows by induction
+from composition. In the full pool every suffix of a word that
+fits is available.
+
+\begin{lemma}\label{stopgroup}
+In such a representing word the following statements hold.
+\begin{enumerate}
+\item A group invisible in the two terminal tests cannot be
+the first reset of a successful evaluation.
+\item If no reset group is visible and evaluation at all
+identities fails, the current evaluation fails.
+\item Before a visible variable cut $t$, precisely the groups
+that beat $t$ in the two terminal tests have an occurrence.
+For an end cut these are precisely the visible groups.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+An invisible group is absent or has more than $L$ rigid letters
+before its first occurrence. In the latter case even a reset
+returning the empty string on a terminal would come too late.
+Other prefix actions can only lengthen the string. This proves
+the first assertion. For the second we can therefore assume
+there is no reset in the word. The all-identity failure then
+comes from the spare or too many rigid letters. Adding prefixes
+cannot remove either cause. For the third assertion, a group
+occurring before $t$ wins their test because the number of
+preceding rigid letters is at most $\ell_t$. Otherwise $t$
+wins. The end case uses the same length bound.
+\end{proof}
+
+These are statements about positions in the chosen word,
+independent of which actual actions its groups will receive.
+Section~\ref{wordfirst} identifies the same positions relative
+to the chosen cut by tests on individual variables. Thus a
+group assigned a nonempty prefix contributes before a variable
+cut exactly when one of its members first occurs there.
+
+\newsection{Checking an arbitrary assignment}\label{wordverify}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{wordpositive}]
+Fix an assignment. Take the earliest visible variable assigned
+a reset. Use its cut $t$, or use the end if there is no such
+variable. If the end is invisible and there is no visible
+reset, the answer is failure. Indeed group variables by assigned
+action, using at most $s$ groups. In the representing word for
+this restriction no reset group is visible, by the group test.
+Lemma~\ref{stopgroup} gives failure. The constructed word
+also fails, since it ends in the spare with no reset before it.
+
+Otherwise single out $t$ if it is a variable. Among visible
+variables before $t$ with nonempty prefix actions, single out
+all if there are at most $L$, or any $L+1$ if there are more.
+Group the remaining variables by assigned action. This uses
+at most $1+(L+1)+s$ groups. In a word representing this
+restriction no other reset group occurs before $t$. Each
+singled-out earlier variable occurs before it. If there are
+$L+1$, both words therefore fail.
+
+In the remaining case all other groups given nonempty prefixes
+occur only after the cut or are absent, by the group test.
+By Lemma~\ref{stopgroup} the words use the same rigid letters, the same value
+at the cut and the same set of active earlier variables.
+If the cut value is failure, or a contributing variable is
+saturated, both answers fail. Otherwise the counts agree
+exactly. We can therefore check the length including the word
+on the cut value and the lengths contributed by the assigned
+prefixes. Overflow is identical on the two sides.
+
+If the length fits, every contributing pair satisfies (3).
+The order of every contributing occurrence relative to every
+other one and to the rigid letters agrees by construction.
+Consequently the printed words and terminals agree. This proves
+equality on the arbitrary assignment.
+\end{proof}
+
+The theorem repairs the unary interpolation step for this
+enlargement. It concerns operations with ground output and
+ground or unary inputs at $i$. The next section reduces the number
+of $H$-inputs still to consider.
+
+\newsection{How many higher inputs must stay?}\label{wordproject}
+
+The following argument applies to the observable classes of
+Section~\ref{interpolatecols}, even with more atoms. Mark some
+input variables of type $H=(i\to i)\to i$, for a fixed atom $i$.
+Keep all other types arbitrary. For each marked input use
+$\pi(h)=\lambda y:i.h(\lambda z:i.y)$ as in
+Section~\ref{wordsubst}. Use the spare in place of $d_0$ in
+$\widehat{x}$ if necessary. We still have $\pi(\widehat{x})=x$.
+
+\begin{prop}\label{projectfew}
+Let $F$ be an operation agreeing on each list of at most $r$
+assignments with some term whose long form has at most $B$
+leaves. Suppose $r\ge 2(B+1)$. All but at most $B$ marked
+inputs can be replaced by unary inputs. The resulting operation
+still agrees locally with terms on $r$ rows, and a term for it
+gives one for $F$.
+\end{prop}
+\begin{proof}
+Call a marked coordinate essential here if two assignments
+differing only at that coordinate give distinct outputs despite
+agreeing after applying $\pi$ there. For each such pair, a long
+term representing the two outputs must have an occurrence
+$h(\lambda z.t)$ of this variable with $z$ free in $t$. Otherwise
+every occurrence factors through $\pi(h)$, working outwards
+from the innermost occurrences. Indeed $h(\lambda z.t)$ with
+$z$ unused gives $\pi(h)(t)$, also under other binders.
+
+If $B+1$ coordinates were essential, collect their pairs in
+one list. In a representing long form, each required occurrence
+binds a ground variable used at a leaf. Distinct binders
+require distinct leaves, contradicting the bound. Replace each
+inessential coordinate by $\widehat{x}$ for a fresh unary $x$.
+Local agreement persists by substitution, without asserting a
+leaf bound after substitution. Conversely substitute $\pi(h)$
+for each $x$ in a representing term. Changing one coordinate
+at a time proves equality with $F$ by inessentiality.
+\end{proof}
+
+For the enlarged pool with ground output at $i$ and inputs of
+types $i,A,H$, every long form follows one path and has one
+leaf. So for $r\ge4$ it remains to handle at most one $H$.
+With none, Theorem~\ref{wordpositive} applies at its stated
+bound. With one, a head can use a genuinely nonconstant
+argument. This case remains open here. The proposition supplies
+no leaf bound in arbitrary contexts.
+
+\newsection{Searching for a single finite relation}\label{seed}
+
+Return to the original frame and an arbitrary input. We give a
+second, executable way to reject equations. It needs neither
+interpolation on classes nor representatives for all accepted
+columns. It uses the full finite carriers $V_A$ of the frame.
+Take $N=k+1$ positions. A proposal consists of
+\begin{itemize}
+\item a set $M$ of maps from $[N]$ to itself, and
+\item for each palette atom $i$, a subset $R^i$ of $V_i^N$.
+\end{itemize}
+Require $M$ to contain the identity and be closed under composition.
+Require each subset to contain the constant spare and to be closed
+under the selected maps. Other atoms have the full relation.
+At an arrow use the rule of Section~\ref{rowcanonical},
+with only one world and $M$ as steps. Check each input symbol
+as a constant column of its type. All tests are finite, including
+the quantification over argument columns at arrows.
+
+Say the proposal \emph{separates} if no assignment to the unknowns
+both gives the target by readback and has all its components
+related as constant columns. A valid separating proposal proves
+a negative answer.
+
+\begin{theorem}\label{seedstage}
+At each $k$ one can check all these proposals and also search
+for a solution at depth $k+1$. Either definitive answer is
+correct. Some stage gives a definitive answer exactly if there
+is a solution or a valid separating proposal at some size.
+\end{theorem}
+\begin{proof}
+Use \src{OneWorld}{seeds_cover} and \src{OneWorld}{refutes_iff}
+for enumeration. Values off the finite list of atoms are ignored.
+The recursive test is the lifted relation by
+\src{OneWorld}{lift_iff}. The symbol checks and a separation
+exclude any tuple passing the row test at $k+1$ and giving
+the required readback, by \src{OneWorld}{excludes_budget}.
+In particular they exclude every actual solution. Conversely
+positive search eventually finds any solution after support
+reduction. See \src{OneWorld}{verdict} and
+\src{OneWorld}{stops_iff}.
+\end{proof}
+
+For example, in $\lambda y:i.X\eqb\lambda y:i.y$ with $X:i$,
+take one position and admit just the spare at $i$. The spare
+cannot print the bound variable. This rejection and a positive
+example run in the Lean checks.
+
+\newsection{Combining all worlds into one}\label{seedpack}
+
+\begin{prop}\label{pack}
+Suppose that at budget $b\ge1$ no assignment passing the row
+rule gives the target by readback. A valid separating proposal
+exists with
+\[
+             N=\sum_{m=1}^b m\,2^{\sum_{A\in T}|V_A|^m}
+\]
+positions, where $T$ is the finite subtype palette without
+duplicates. Conversely any separation at $N$ implies failure
+of this row test at $N$.
+\end{prop}
+\begin{proof}
+The converse is \src{OneWorld}{excludes_budget}. For the forward
+direction use the finite canonical system of
+Section~\ref{rowcanonical}. Keep all worlds with $1$ to $b$
+positions and arbitrary sets of available columns of types in
+$T$. Empty worlds add no test. Their unique column at every
+type has a closed term, obtained by abstracting a spare.
+All extensions at palette arrows stay within the palette.
+Thus the neutral and long arguments there still give the
+canonical equivalence at these types. In particular at the
+one-position world with no given columns we recover precisely
+the closed row test.
+
+Use a separate block for each world. The total number of
+positions is the displayed sum. Take the product of the ground
+relations. For each destination block $s$ independently choose
+a source $t$ and a step $t\xrightarrow{r}s$. Use $r$ on that
+block. These maps include the identity, compose block by block
+and preserve the product ground relations.
+
+At every palette type the lift is the product of the original
+lifts. Induct on type. At an arrow, a product of related
+functions passes every combined map by testing each destination
+with its own source and using induction. Conversely fix one
+step and a related argument at its destination. Make the map
+identity on every other destination. Fill all other argument
+blocks with the value of a closed term returning a spare.
+These values are related by the term rule. Induction now
+permits this combined argument. Apply the proposed function
+column and read the desired result on that one block.
+
+This equality proves the symbol tests. A surviving tuple would
+survive at the one-position world, contrary to the hypothesis.
+\end{proof}
+
+\src{Packing}{rejection} checks existence in both directions.
+Lean includes empty worlds and uses extra unused positions,
+so the sharper displayed count is on paper. Classical choice
+enters the existence proof. The search needs no such choice.
+
+\newsection{One fixed tuple and the missing implication}\label{seedlimit}
+
+Call a tuple $e$ \emph{universal} if its components are related
+as constant columns in every valid proposal, at every positive
+size. This property does not refer to readback, terms representing
+the tuple, or the existence of a solution.
+
+\begin{theorem}\label{limitrun}
+The search of Section~\ref{seed} eventually returns a definitive
+answer on an input if and only if the following implication
+holds on that input.
+\[
+   \forall e,\quad
+   \bigl(e\text{ reads back the target and is universal}\bigr)
+   \ \Longrightarrow\ \text{the equation has a solution}.
+\]
+\end{theorem}
+\begin{proof}
+A tuple is universal exactly when its components pass at every
+row budget. For one direction use the packed relation for each
+budget and restrict to its root block. For the other use the
+one-world system for the given proposal. See
+\src{LimitTest}{universal_iff}.
+
+Suppose every budget has a passing tuple giving the target.
+The set of such tuples decreases with the budget, by
+\src{RowKripke}{decrease}. It is a subset of one finite
+assignment table. If every tuple eventually dropped out,
+the maximum of their first failure budgets would leave none.
+Thus one tuple works throughout. This gives
+\src{LimitTest}{one_tuple}.
+
+If the search never stops, there is no solution and no separating
+proposal. By Proposition~\ref{pack} every budget has a passing
+tuple giving the target. Use the preceding paragraph. Conversely
+a counterexample to the implication precludes both a positive
+answer and any separation. See \src{LimitTest}{exact_condition}.
+\end{proof}
+
+\block{A conditional program.}
+\src{LimitTest}{solve} starts at zero and keeps advancing while
+the stage returns no answer. Given the displayed implication,
+classical choice gives a stopping stage. Lean uses that stage
+only in the termination proof. The program does not compute it
+in advance. \src{LimitTest}{correct} verifies both verdicts.
+For $X:i$ and $X\eqb a\,c$ with rigid $a:i\to i$ and $c:i$,
+stage zero gives no answer and stage one gives success.
+These finite tables can be very large even at low order.
+
+The implication remains open in general. It asks for some
+solution, which need not represent the given tuple.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -7411,7 +8209,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1592 across 212 modules), runs examples and invokes
+theorems individually (1630 across 215 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -7420,8 +8218,8 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-Seek the finite families of Theorem~\ref{colbudget} or exclude
-the path of Theorem~\ref{oneescape} on negative inputs.
+Prove the implication in Theorem~\ref{limitrun}, for instance
+by finding the finite families of Theorem~\ref{colbudget}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 
