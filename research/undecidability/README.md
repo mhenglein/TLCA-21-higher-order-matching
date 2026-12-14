@@ -32,6 +32,16 @@ The remaining links are the [numerical interface](guard.md),
 The [initial proposal](candidate.md) gives intuition. Its verified
 successors take precedence.
 
+## Machine-level extension in progress
+
+A [finite tree program](AdvRun.lean) can use tests, composition, pairing,
+choice and iteration. [Exact computation](AdvCompute.lean) requires one
+program to give exactly one prescribed output on every input in a family.
+The [loop rule](AdvComputeLoop.lean), [natural number operations](AdvComputeNat.lean),
+[arithmetic](AdvComputeOps.lean) and [list fold](AdvComputeFold.lean)
+allow a translation to be checked in this model. The final goal is to
+diagonalize against a putative matching algorithm using queues directly.
+
 ## Earlier results
 
 One closed term solves all five tests in the direct βη transfer of
