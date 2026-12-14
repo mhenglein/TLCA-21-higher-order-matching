@@ -6243,5 +6243,118 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Directed.Tests.cover": [
+    "propext"
+  ],
+  "Matching.Directed.passes_of_retains": [
+    "propext"
+  ],
+  "Matching.Directed.excludes": [
+    "propext"
+  ],
+  "Matching.Directed.uniform_closed": [
+    "propext"
+  ],
+  "Matching.Directed.rejection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Directed.exact_budget": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Directed.termination_condition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Directed.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.same_value": [
+    "propext"
+  ],
+  "Matching.Samples.rename_uses": [],
+  "Matching.Samples.Chart.free": [
+    "propext"
+  ],
+  "Matching.Samples.Chart.shift": [
+    "propext"
+  ],
+  "Matching.Samples.Chart.sample": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.lambda": [
+    "propext"
+  ],
+  "Matching.Samples.Chart.closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.recovers": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.condition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.map_exists": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Samples.Chart.fits_of_retract": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Samples.Chart.fresh": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Samples.Chart.bounded": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Samples.swap_here": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.swap_away": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.old_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.new_pair": [],
+  "Matching.Samples.fold_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.collide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Samples.Chart.recycle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

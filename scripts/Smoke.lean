@@ -1,3 +1,4 @@
+import SampleFold
 import LimitTest
 import ColumnTest
 import PieceTests
@@ -258,3 +259,8 @@ private def laterMatch : Problem :=
 
 #eval (OneWorld.stage laterMatch 0, OneWorld.stage laterMatch 1,
   LimitTest.solve laterMatch (fun _ _ _ => search_sound (n := 2) (by decide)))
+
+#eval
+  let i := Ty.atom 0
+  let F := frame (.con 0 : Tm [] i)
+  [0,1,2,3].map fun r => (Samples.Chart.slots F i r, Samples.Chart.slots F (i ⇒ i) r)
