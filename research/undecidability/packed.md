@@ -62,3 +62,17 @@ This is stronger than preserving the yes or no answer. It relies on
 the specific control and data theorems for these rows. It makes no
 assumption that arbitrary Church functions are increasing or that
 one scalar test can check an unrestricted list of equations.
+
+
+## A machine cannot solve this fixed target
+
+[The row printer](AdvPrintPack.lean) emits one partially applied step
+per row. [A right fold](AdvPrintFixed.lean) joins them into the actual
+term, including all the de Bruijn levels under binders. The right-hand
+term and the result type are constant parts of that printer.
+
+[The compiler theorem](AdvCompile.lean) isolates the part of the
+[direct diagonal](diagonal.md) that works for any exact encoding of
+queue acceptance. [Packed.undecidable](AdvPackMachine.lean) instantiates
+it for the displayed target. It also covers pure and open solutions,
+and rules out recognition of the negative instances alone.

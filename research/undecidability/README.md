@@ -1,6 +1,7 @@
 # An independent proof of undecidability by queues
 
-**[No deterministic tape machine decides higher-order βη matching](AdvUndecidable.lean).**
+**[No deterministic tape machine decides higher-order βη matching](AdvPackMachine.lean),
+even for the one fixed target `λf x g. g (f (f x))`.**
 The [diagonal argument](diagonal.md) constructs a counterexample for
 each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
@@ -24,7 +25,9 @@ tracks this route and its checks.
 
 ## Research route
 
-Start with [the equation](equation.md) and [control extraction](control.md).
+Start with [the original equation](equation.md) and [control extraction](control.md).
+The [fixed target proof](packed.md) compresses all the original tests
+to one Church numeral observed through a function g.
 The remaining links are the [numerical interface](guard.md),
 [mode comparisons](gates.md), [typed operations](engine.md),
 [proof for reused states](graph.md) and [queue machine](queue.md).

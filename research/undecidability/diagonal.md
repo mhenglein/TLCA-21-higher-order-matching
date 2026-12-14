@@ -71,7 +71,8 @@ of the syntax of P.
   programs. [machine_diagonal](AdvUndecidable.lean) specializes the
   result to the no state of any tape machine. Its `Restricted` promise
   requires one order-eight unknown, no constants, only two ground atoms
-  and a fixed result type of order seven. The target term may vary.
+  and a fixed result type of order seven. The target term may vary in that version. The [compressed proof](packed.md)
+  keeps the entire right side fixed at order three.
 
 ## Stronger conclusions
 
