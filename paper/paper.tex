@@ -11249,8 +11249,9 @@ witness on $R$. Absence persists at every larger dimension and
 budget satisfying the same size conditions, by restriction.
 Choose common $m_0,d_0$ realizing absence for every bounded
 set, increasing $d_0$ also for stabilization and $B^{m_0}$.
-There are finitely many sets. We have no algorithm here to
-recognize when this choice is sufficient.
+For $d\ge d_0$ the vertex set at each type is exactly
+$S_d(a)=S_\infty(a)$. We have no algorithm here to
+recognize a sufficient $d_0$.
 
 \begin{theorem}\label{stablethm}
 At each type the maximal bounded sets partition $S_\infty$.
@@ -11317,19 +11318,27 @@ restrictions define one word function. For any fixed length and
 budget choose a sufficiently large agreeing witness and pad by
 $x$. The fixed bit distinguishes the empty word and $y$.
 
-In any word insert arbitrarily many $x$'s at one gap. If inserting
-$z\in C$ there changed the output, some slot and code would
-distinguish the tables. Vary the inserted positions over $C$,
-fixing all other letters. This would give a witness on $C$ at
-arbitrarily large dimensions and budgets. Thus every letter
-of $C$ can be erased. Finally on $D^t$ the support bound in
-Theorem~\ref{stablethm}'s proof is $J$ per bit. Take the union
-over the finitely many slots and codes.
+Write $W$ for this function before erasing $C$. Suppose
+$W(uzv)\ne W(uv)$ for words $u,v$ over $R\setminus\{x\}$
+and $z\in C\setminus\{x\}$. Choose a slot and code distinguishing
+the tables. For any $r\ge1$ pull the column of length
+$|u|+r+|v|$ back along
+\[
+          C^r\longrightarrow R^{|u|+r+|v|},\qquad
+          \mathbf b\longmapsto u\,\mathbf b\,v .
+\]
+Take the budget large enough for both products. Each given
+becomes a projection or a constant inside column. At $x^r$
+the value is $W(uv)$. Changing any one $x$ to $z$ gives
+$W(uzv)$ since all other padding is erased. This contradicts
+boundedness of $C$. Delete the letters of $C$ one at a time
+to obtain $w$. On $D^t$ take a sufficiently large budget and
+use the support bound $J$ per bit from Theorem~\ref{stablethm}.
+Take the union over the finitely many slots and codes.
 \end{proof}
 
-No commutativity is asserted. Permanence gives no common term
-for these columns. The missing step is to control simultaneous
-deletions across these classes, even with the erasure property.
+This preserves letter order. We still need to control simultaneous
+deletions across classes. We have obtained no common term.
 
 
 \newsection{Application respects the classes}\label{starline}
@@ -11338,10 +11347,12 @@ The next assertion is effective at each fixed $m,d$ of
 Section~\ref{starclasses}. It needs no stabilization.
 
 \begin{prop}\label{lineprop}
-Let $R$ have no witness at $m,d$. Use the rows $R$, their
-identity projection and all constant inside givens. The image
-of every derivable column $v$ of palette type has no witness
-at the same $m,d$.
+Take $m>L_*$, $d\ge\max(2,V,B^m)$ and a finite nonempty
+$R\subseteq S_d(a)$ with no witness at $m,d$. Here $a$
+is in the palette and $|R|\le B\le d$. On the rows $R$
+give only the identity projection and constant inside columns.
+If $v$ is derivable in this world at a palette type, its image
+has no witness at the same $m,d$.
 \end{prop}
 \begin{proof}
 By row evaluation $T=v(R)$ consists of inside values.
@@ -11380,8 +11391,8 @@ moves. The same conclusion holds for ordinary terms by
 In particular, applying the two projections of a function
 component and an argument component induces a well-defined
 operation on components. This holds also for the limiting
-partition by taking the common parameters of
-Theorem~\ref{stablethm}. No assertion about arbitrary correlated
+partition by using $m_0$ of Theorem~\ref{stablethm} and
+$d\ge d_0$ large enough for the product. No assertion about arbitrary correlated
 subsets of a product follows. The proof uses the intermediate
 rows of the line.
 
