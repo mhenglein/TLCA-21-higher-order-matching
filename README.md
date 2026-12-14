@@ -8,9 +8,13 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
-**New on paper.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
+**New on paper.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
 
-**New in Lean.** [Theorem 49](paper/paper.pdf#page=72) gives a bound for every long solution, at any order. A call can pass control to another function with access to rigid input symbols turned off. [Lean computes](formal/CallTags.lean) the smallest set of answer positions that must keep access. Its size is at most the number of target heads times the maximum argument depth of the long left term, counting depth zero as one. [One example](formal/CallChecks.lean) attains the bound. Another shows how a restricted call can still produce `F(F d)` through a callback.
+**New in Lean.** [Symbolic tests](formal/PieceTests.lean) group test cases by the values of the function arguments alone. The proof restores arbitrary ground arguments, including under binders. Lean also checks the replacement step for a test returning a single leaf. The full tree count and width argument are still on paper.
+
+[Proposition 52](paper/paper.pdf#page=80) narrows the remaining difficulty. When two cuts have the same output, an earlier local function can block deletion. In [one example](paper/paper.pdf#page=81) both cuts return the marker, yet deleting the intervening calls changes `F c` to `F(F c)`.
+
+[Theorem 49](paper/paper.pdf#page=72) gives a bound for every long solution, at any order. A call can pass control to another function with access to rigid input symbols turned off. [Lean computes](formal/CallTags.lean) the smallest set of answer positions that must keep access. Its size is at most the number of target heads times the maximum argument depth of the long left term, counting depth zero as one. [One example](formal/CallChecks.lean) attains the bound. Another shows how a restricted call can still produce `F(F d)` through a callback.
 
 **Proof audit.** [Stirling’s numerical estimates](research/stirling.md#adding-the-tile-counts) alone leave cases of the printed bound unjustified. A [binder example](paper/audit.pdf#page=4) defeats a literal count on original paths in the longer manuscript. [An order argument](paper/audit.pdf#page=6) proves termination of one run of typed unfolding with fixed nodes. Restarts and extraction still need verification. Neither counting issue refutes decidability.
 
@@ -46,7 +50,7 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 ```
 
-The first command compiles 191 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,317 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/9e28c22dd11a83d4e1f65c1ab0377b0a6e2ba6f5) use the checked revision. The full search bounds can be impractically large.
+The first command compiles 192 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,336 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e04416c8bfe4faab24818fe69673e610b134f001) use the checked revision. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources.
 

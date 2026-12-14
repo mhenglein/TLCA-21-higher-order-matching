@@ -191,7 +191,8 @@
     "CallSupport",
     "CallBound",
     "CallTags",
-    "CallChecks"
+    "CallChecks",
+    "PieceTests"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -302,6 +303,7 @@
     "PathRelation.lean": "32877deabc89ef658a0d576a592378ef3d6c9eeb5ad99b649531dfa8f023fa91",
     "PathWords.lean": "e071d6a4e4aadb4c41c060052b9117a9e6d12af0885eadd37b7a233e5176c432",
     "Permissions.lean": "9b69e19dba3e6654d17ab07a03114c901befcfc5175b1425e0509c8d037dba3d",
+    "PieceTests.lean": "37a35c9beb1af4537f1259629e021258e3cf77d8cdb42cb2a6f8505a451987fd",
     "Plans.lean": "27e9f498d0b663b74c831f82b4c1ff6801a4462710c161c2ccb71aaa7effc8e5",
     "Plateau.lean": "1c2d52c867d0dcd188f5a4b5b5182434d018f24c533db417edcec7cf4f5ebc7e",
     "Positions.lean": "faf4a37366c3c9cb656684c301aa55c795336618f0a9a9763c26a7c1a80f5669",
@@ -386,7 +388,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1317,
+  "exact_theorem_checks": 1336,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",
@@ -461,7 +463,8 @@
     "[(3, true, true, true), (5, true, true, true), (7, true, true, true)]",
     "[true, false]",
     "[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]",
-    "(true, true, false)"
+    "(true, true, false)",
+    "(Matching.Code.con 7, Matching.Code.var 0, Matching.Code.var 0, Matching.Code.lam (Matching.Code.var 0))"
   ],
   "checks": "PASS",
   "scope": "Only the declarations in the listed modules"

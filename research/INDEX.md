@@ -89,6 +89,10 @@
 | C053. Bound ground occurrences using only the starting variables in a trimmed answer | Paper proof. Spare leaves excluded. Uses function argument vectors only | [Theorem 50](../paper/paper.pdf#page=76), [tree count](../paper/paper.pdf#page=77) |
 | C054. Only pieces producing an application on some assigned row still need a width bound | Paper proof. Their number is bounded. Their internal width remains open | [Rebuilding pieces and the example](../paper/paper.pdf#page=78) |
 | C055. Bound visits to ground bodies of width at most k on a path in any trimmed answer | Paper proof. The parts in between may be wider | [Proposition 51](../paper/paper.pdf#page=79) |
+| C056. Transfer a symbolic test to every actual tuple in one function class. Rebuild a terminal test with a single bounded representative | Lean checked. Ground substitution, head bound and agreement on surviving names included. No global tree or width theorem in Lean | [PieceTests](../formal/PieceTests.lean), [scope](../paper/paper.pdf#page=79) |
+| C057. At most L disjoint descents without the indicated use of an earlier function | Paper proof for trimmed answers. A chosen descendant must use no intervening binder | [Proposition 52](../paper/paper.pdf#page=80), [path bound](../paper/paper.pdf#page=81) |
+| E026. Equal cuts can hide a failed deletion | Single test on paper. No assertion of minimality | [Two calls and a repeated constructor](../paper/paper.pdf#page=81) |
+| C058. Hide disjoint ground subtrees when computing the function factor of the count | Paper proof. Each hidden subtree must use no intervening binder and cannot be a spare leaf | [Proposition 53](../paper/paper.pdf#page=82) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)
