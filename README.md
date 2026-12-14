@@ -10,7 +10,21 @@
 
 **The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. **These results do not refute decidability.**
 
+**New independent result.** [Lean proves](formal/RootStable.lean) that one test for the original target works at every search budget. If a negative input escapes every finite test, one unknown resists every closed replacement. A call exposing the loss can depend on the replacement and stay fixed across budgets. [On paper](paper/paper.pdf#page=223), this narrows the stopping problem to finding one term that works across the groups. **General termination remains open.**
+
+**New audit result.** [Figure 8](https://lmcs.episciences.org/757/pdf#page=31) uses the wrong saved data at position 21. [Both corrected runs](paper/audit.pdf#page=21) still win. A [separate example](paper/audit.pdf#page=22) shows why a replay needs the saved return address.
+
+<details>
+<summary>Evidence for the numerical counterexamples</summary>
+
 **What Lean verifies.** [Both pairs](formal/StirlingBound.lean) have closed long witnesses by β reduction. The lower bounds cover all closed long βη solutions, for any play count up to two. Lean checks the parameters, the [arithmetic](formal/StirlingBoundArithmetic.lean) and exactly two complete plays for each closed long candidate under the [specialized rules](formal/StirlingBoundTermination.lean). [Sections 14–15 of the audit](paper/audit.pdf#page=14) explain how these definitions correspond to the article. The proof works symbolically. The [small checks](research/table_check.py) use reduced tables.
+
+</details>
+
+<details>
+<summary>Research guide and earlier results</summary>
+
+**A limit on reducing the order.** [Theorem 152](paper/paper.pdf#page=230) shows why combining local readings of order at most two can fail. In the one-atom example below, one reading must already detect every switch on one call. This paper result leaves open a reduction using extra information from a shortest failure.
 
 **A test that fails at one atom.** In [the equation X h a = h a](paper/paper.pdf#page=213), consider applying a function once or twice. [Lean checks](formal/StarTest.lean) that both choices pass the same tests for preserving a ground input once the query table fits. Yet one fixed output can depend on arbitrarily many such choices. This rules out using those identity tests alone to group functions.
 
@@ -82,6 +96,8 @@ The [single-use argument](paper/paper.pdf#page=67) and the [width estimate betwe
 * Lean proves a [sharp bound on changes of base type](formal/Tight.lean). A canonical answer packs one closed term per unknown. For a first-order target of depth d, each smallest such answer has at most d + 1 changes per path. Two atoms suffice to force all d + 1. Even a leaf target can require an unused argument of a different type. [Worked examples](research/atoms.md#sharpness-on-canonical-answers).
 * The [type test](formal/Mixed.lean) accepts [an order-five input](formal/Cycle.lean) that goes from A to B and back. At any order we can [decide existence at a given width](formal/Whole.lean).
 
+</details>
+
 ## Reproduce
 
 Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
@@ -97,11 +113,12 @@ python3 -B research/edge_check.py
 python3 -B research/pattern_check.py
 python3 -B research/component_check.py
 python3 -B research/star_check.py
+python3 -B research/move_check.py
 ```
 
-The first command compiles 259 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,906 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/2c89f93aba8792c396f4da281865a81cb4ba898e) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The first command compiles 266 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,945 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
-The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The last tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables.
+The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The last [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf.
 
 To check just the two numerical counterexamples with their dependencies, run [the smaller check](scripts/check_stirling_bound.py) with `python3 -B scripts/check_stirling_bound.py`. It builds 18 modules, checks the 190 new theorem declarations against the three allowed axioms and replays the imports. The full check above compares exact dependencies theorem by theorem.
 

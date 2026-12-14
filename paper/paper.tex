@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c89f93aba8792c396f4da281865a81cb4ba898e/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/b98f9fa7c6772244c01b64d598ec009fc6861847/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -58,8 +58,9 @@ any order. It also checks a search for finite relations excluding
 all solutions. The search stops exactly when every assignment
 passing all the relations and printing the target implies existence
 of a solution. Lean checks sufficient tests on the calls to an unknown.
-A missed negative forces arbitrarily long sequences of function
-variables distinguished by calls within a minimal failing list.
+If a negative input escapes all finite tests, a shortest failing list
+must distinguish arbitrarily many functions by calls. A single
+test for the target works across all budgets.
 General termination remains open.
 \end{abstract}
 
@@ -9357,7 +9358,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c89f93aba8792c396f4da281865a81cb4ba898e/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/b98f9fa7c6772244c01b64d598ec009fc6861847/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -11404,6 +11405,568 @@ result lies in the same component. The operation on classes
 alone cannot recover the successful ground tests.
 
 
+\newsection{Which tests can detect the target?}\label{rootbits}
+
+The classes in Section~\ref{starlimit} use every output bit.
+A change of class might have a witness only for a test unrelated
+to the lost answer. We rebuild the classes for the original target
+alone. We first identify exactly which calls this requires.
+
+Fix the frame, alphabet and $d\ge2$. An inside value at type $a$
+is a member of $S_d(a)$. Write $D_a(z,n)$ for quotation and
+$U_a(s)$ for reflection of a partial code $s$. For a goal
+$G=(T,p,t)$ write $G(z)$ for $D_T(z,p)=t$, with failure treated
+as false. Usually $G$ is the output type, slot zero and long
+target code of the problem.
+
+\block{Two kinds of test.}
+In both cases require the occurrence triple of
+Section~\ref{routefocus} (the result atom of $a$, slot $n$,
+code $c$) to be reachable from the corresponding triple of $G$.
+Select the value test $(a,n,c)$ when some inside $H:a\to T$
+satisfies
+\[
+                 G(H z)\ \Longleftrightarrow\ D_a(z,n)=c
+                  \quad\text{for every model value }z .
+\]
+Select the prefix test when some such $H$ satisfies instead
+\[
+              G(H(U_a(s)))\ \Longleftrightarrow\ s(n)=c
+                   \quad\text{for every partial code }s .
+\]
+See \src{RootBit}{Down} and \src{RootBit}{Up}. The quantifiers
+on the right include inputs outside the inside sets. A tester
+is a semantic function. We do not assume a term for it.
+
+\block{Splitting a success.}
+Identity selects $G$. Under a leading lambda use
+$z\mapsto H(\lambda x.z)$ and advance the slot. At an atom a
+successful value test yields a prefix test because the slot and
+code survive clipping. Now suppose the selected prefix test asks
+for $f\,x$ at slot $n$, with domain $a$. Suppose the actual
+inside prefix $U_{a\to b}(s)$ and inside argument $v$ give
+$s(n)=f$ and $D_a(v,n)=x$. The maps
+\[
+             g\mapsto H(g\,v),\qquad
+             z\mapsto H(U_{a\to b}(s)\,z)
+\]
+select respectively the prefix $f$ and the value test for $x$.
+Use the definition of application on codes
+(\src{RootBit}{left}, \src{RootBit}{right}). Both maps are inside
+by closure under application and closed combinators. We use
+the actual sibling on the successful row.
+
+\newsection{A comparison for exactly one goal}\label{rootorder}
+
+At atoms compare inside values by preservation of positive
+selected value tests. At arrows compare inside functions by
+requiring ordered results on each pair of ordered inputs.
+Write $x\le_G y$ for this relation at budget $d$.
+
+\begin{prop}\label{goalprop}
+For inside $x,y:a$, the following conditions are equivalent.
+\begin{enumerate}
+\item Every inside $H:a\to T$ satisfies $G(H x)\Rightarrow G(H y)$.
+\item On each common valid call at $a$, every successful selected
+ground test on $x$ also succeeds on $y$.
+\item $x\le_G y$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Ordered values preserve selected quotations. Reflections of
+two partial codes preserving selected prefix tests are ordered
+when both reflections are inside. Prove these assertions together
+by type induction. At atoms use clipping. To quote an arrow use
+the same reflected probe on both sides and the lambda step of
+Section~\ref{rootbits}. To apply reflections use the two tests
+obtained by splitting the successful application. No successful
+sibling on the new row is needed as a hypothesis.
+See \src{RootOrder}{append} and \src{RootOrder}{both}.
+
+Every derivation preserves this comparison between any two
+rows whose givens compare. At a lambda take the premise on
+those two rows and extend by any ordered input pair. Constants
+and probes use reflection. Hence inside values compare with
+themselves. Transitivity follows at arrows by repeating the
+second input on the second comparison
+(\src{RootOrder}{transport}, \src{RootOrder}{same},
+\src{RootOrder}{chain}).
+
+Apply an inside $H$ to an ordered pair and use the selected
+root test to obtain 1 from 3. Compose any valid call with its
+ground tester to obtain 2 from 1. For 2 to 3 induct on the type.
+At an arrow first use the same old argument on both sides,
+then use self-comparison of the new function to increase the
+argument. At atoms a success guarantees a valid slot.
+See \src{RootContext}{exact_test} and \src{RootContext}{compare}.
+\end{proof}
+
+This equivalence uses all inside continuations. A witnessing
+call need not be executed by the given left term.
+
+\newsection{The same tests at every budget}\label{rootstable}
+
+\begin{prop}\label{rootlost}
+Suppose the search misses a negative input. There are one
+fixed maximal passing assignment printing the target and one
+unnamed component such that, for each closed alphabet replacement,
+one call and one selected ground test distinguish the old value
+from the replacement at every $d\ge2$. The old value succeeds.
+Even the inside tester can be held fixed for that replacement.
+\end{prop}
+\begin{proof}
+Take the assignment of Proposition~\ref{routeblocked}.
+At a fixed budget a replacement preserving all selected calls
+increases the component by Proposition~\ref{goalprop}.
+The left term preserves the comparison and therefore still
+prints the target. The new component passes at every budget
+and is named, contradicting maximality
+(\src{RootContext}{read}, \src{RootLoss}{obstruction}).
+
+The call lies in a fixed finite list, and its tester lies in
+a fixed finite function carrier. The pairs meeting the conditions
+decrease with the budget by \src{RowOrder}{inside_decrease}.
+The old reply fixes the code. Intersect the nonempty sets by
+\src{LimitTest}{fixed}. See \src{RootStable}{steady_loss}
+and \src{RootStable}{fixed_obstruction}.
+\end{proof}
+
+\block{A single output bit.}
+If $G$ succeeds anywhere, take the fixed call starting with its
+quotation probes. Strip one lambda and increment the slot once
+per argument. There is a unique body code $c_*$ and a final
+slot $n_*$. For \emph{every} output value the call returns $c_*$
+exactly when $G$ holds. At every budget the call is valid and
+the body test is selected. Lean proves this simultaneously for
+all budgets in \src{RootStable}{uniform}. The actual target
+denotation provides a success (\src{RootPower}{instance_test}).
+
+Thus on any fitting grid of Section~\ref{starworld} a derived
+output column can switch $G$ on all the specified rows exactly
+when a derived ground column can switch this one bit. Apply
+the fixed call in one direction and the tester in the other
+(\src{RootPower}{from_goal}, \src{RootPower}{to_goal}).
+For example $\lambda x^i.h\,x$ gives the bit for $h\,x$
+at slot one, at the result atom of $h$. The count of atoms
+outside the input is irrelevant.
+
+\newsection{Grouping for the original target alone}\label{rootclass}
+
+In Section~\ref{starclasses} now forbid witnesses only for the
+fixed bit of Section~\ref{rootstable}. Include its output atom
+in the observation palette. A group specifies a label and a
+class for each argument. Require one term to preserve every
+\emph{selected} ground success on all the group's calls and rows.
+For support require one term whose value is above the column
+in $\le_G$ at every row. Proposition~\ref{goalprop} makes this
+equivalent to meeting all groups. These changes define new
+classes and new failures.
+
+\begin{theorem}\label{rootfailure}
+For the new tests the partition and shortest failure conclusions
+of Theorem~\ref{stablethm} hold. With its fixed partition, a
+missed negative forces permanent critical columns at types $T'$
+with shortest failing lists of lengths $M<j\le M N(T')$ for
+arbitrarily large $M$.
+\end{theorem}
+\begin{proof}
+Every witness-free set for all bits remains witness-free for
+the fixed bit, so all the old passive edges remain available.
+At any fixed $m,d$ use the same effectivity and restriction
+proofs. On a block take a pulled column and a valid call.
+For each selected ground reply postcompose the call with the
+inside tester and open the output by the fixed probes.
+Every switch of this predicate switches the fixed bit on the
+same rows. The converse for this particular predicate is
+unnecessary. These compositions use constant inside columns.
+The sensitivity proof of Proposition~\ref{starprop} now gives
+$J$ controlling raw coordinates for each selected predicate.
+In particular this works for the fixed bit itself. Thus the
+partition proof of Theorem~\ref{stablethm} applies verbatim to
+that bit. The image proof of Proposition~\ref{lineprop} also
+works since it retains the test.
+
+Use the same grid sizes with $p>MVHJ$. For one column mark
+the union over labels, valid queries and selected codes,
+at most $MVHJ$ coordinates. No bound on other predicates is
+needed. Choose the permanence budget $k$ as before. Givens,
+orders, selections and marks for recovery all use the same
+comparison budget $d$, even for a derivation at $k\ge d$.
+It remains to recover a common term if no such failure exists.
+
+\newsection{Recovering just the required successes}\label{rootrecover}
+
+Suppose at the chosen sizes there is no asserted failure.
+Every derivable critical column at $k$ is permanent on these
+grids. If every list of at most $M$ groups has an answer, the
+column must then have support. Indeed all groups together
+number at most $M N(T')$ by taking representative queries.
+Run the induction of Sections~\ref{blosplit}--\ref{blorestore}
+on derivations with the permitted row maps.
+
+\block{Neutral prefixes.}
+For an active head use support by $\le_G$ and require the
+remaining arguments to be critical. For constants and passive
+variables keep a term and two reflected prefixes as in
+\src{BlockTests}{Head}, requiring only preservation of selected
+prefix successes. Initially the two partial codes agree.
+All entries are inside by row evaluation and the context
+conditions. In the reflected application case the induction
+hypothesis supplies one term for the argument on the test
+allowing all passive inputs. This includes every successful
+quotation call. By \src{RootPower}{opening} each selected
+quotation success is exactly a selected ground success on
+that call. Use \src{RootOrder}{append} on each row. At ground
+type reflection and clipping give the required comparison.
+
+\block{Active application.}
+The critical argument has support. For each short list assign
+one new label per group. Compose all patterns with the resulting
+label map. As in Section~\ref{blosplit} give each marked old
+coordinate a distinct copy within its composed pattern and use
+one further copy for the rest. The argument subderivation with
+this new row map answers the prescribed classes since its
+argument types are deep. Rename to representatives as in
+Section~\ref{blorestore}. Restoring marked raw entries preserves
+the old selected success on the \emph{same} query. The term has
+exactly its old evaluation under this renaming. This proves
+the short-list condition. Combine supports by the arrow clause.
+
+\block{Abstraction and root.}
+Redirect readers of a spare coordinate to the binder. Writing
+any preimage of the requested input leaves all marks untouched,
+so the success at that very call survives. The same proof uses
+a passive coordinate for an ordinary binder. Finally use one
+label per valid root call, prescribing its input classes. The
+single resulting closed term preserves all selected successes
+of the chosen component, contradicting Proposition~\ref{rootlost}.
+\end{proof}
+
+\newsection{A common target across many deletions}\label{rootmatrix}
+
+\begin{prop}\label{rootmany}
+For each shortest failure of Theorem~\ref{rootfailure} there
+are a single tape, one valid query, one selected ground reply
+and a set $I$ of labels with
+\[
+               j\le |I|\, B^{2J+\ar(A)} V H .
+\]
+At those data the original column succeeds on every label
+in $I$. For each $g\in I$ there is a deletion term succeeding
+at every other label of $I$ and missing at $g$.
+\end{prop}
+\begin{proof}
+Choose one term meeting the other groups for each deletion.
+It must miss a selected success in the deleted group. Keep
+the query and the successful code of this witness. The two
+predicates on the tape each use at most $J$ raw coordinates
+by Section~\ref{rootclass}. On a fraction at least $B^{-2J}$
+of all tapes the old value still succeeds and the term still
+misses. Average, then partition by query, code and local classes
+of designated patterns. These cost $VH B^{\ar(A)}$ choices.
+A label and query fix the deleted group, which occurs only once.
+Success on that group by all other terms gives the claim.
+\end{proof}
+
+Choose one tester for this reply. Applying the common query,
+then this tester, gives the very same matrix for $G$.
+On every row map these parameters pull back to themselves.
+This needs no simultaneous choice of a losing call for all
+closed replacements. As $M$ increases we can fix the type,
+query, code and tester on an unbounded subsequence by finiteness.
+
+For each ordered pair $h\ne g$ some free deep variable of the
+term for $g$ has values $x$ at $h$ and $y$ at $g$ with
+$x\not\le_G y$. Otherwise \src{RootContext}{term} would carry
+the success to $g$, using the free-variable argument of
+Section~\ref{blockanti}. The two values must change class since
+equal local classes decode the same raw entry on the common
+tape. By \src{RootLoss}{loss} some selected call distinguishes
+them in that direction. This last call may vary. We used equality
+of actual readings here. Two arbitrary members of one class
+need not compare.
+
+\newsection{The output bit of a separating product}\label{rootwords}
+
+Fix the limiting classes for $G$. For any two letters $x,y$ of
+one type in different classes, even $\{x,y\}$ has witnesses
+in every dimension and at every fitting budget $d\ge2$ for
+the fixed bit. Otherwise absence persists for all sufficiently
+large sizes, joining the two. Thus this holds for the actual
+values identified in Section~\ref{rootmatrix}. Either letter
+may be the baseline. The direction of a positive loss need
+not be the direction of a product witness.
+
+\block{Erasing a whole class.}
+For two distinct classes $C,D$ use the proof of
+Proposition~\ref{wordprop} on $C\cup D$. Extract the same
+ordered pair of letters along an unbounded sequence of
+dimensions. After naming the classes let the baseline lie in
+$C$ and the switch $y$ in $D$. If they lay in the same class,
+restricting to that class would contradict boundedness.
+Colour subsets only by the Boolean output tables for the
+fixed test. The Ramsey and subsequence argument gives a
+consistent Boolean function of words with the baseline
+letter erased. If inserting any other member of $C$ changes
+this bit, the block insertion map in Section~\ref{starword}
+produces witnesses on $C$ of every length, a contradiction.
+
+Thus for a Boolean word function $w$ over $D$ we have
+$w(\epsilon)\ne w(y)$. For each length and fitting budget
+there is a derivable column whose fixed bit is $w$ after
+erasing $C$. On $D^t$ at most $J$ positions matter to the bit,
+using a large enough budget for the bound. We assert erasure
+only for this bit. Other entries of a ground table may change.
+In particular one cannot take an arbitrary witness from the
+old partition and demand that it detects the new goal.
+
+\block{Nested tests.}
+If a value test is selected for $G$, and another is selected
+for that value test as goal, the latter is selected for $G$.
+Compose the paths and the inside testers
+(\src{RootPart}{nest}). At a ground goal a lost success between
+two calls of the same inside function must occur on some
+input, either at a strictly smaller selected code or at the
+very same atom, slot and code. This is
+\src{RootPart}{transmit}. It needs only forward preservation
+on smaller selected tests.
+
+
+\newsection{A smallest test with unbounded sensitivity}\label{rootminimal}
+
+There is a further restriction on the \emph{letters} in
+Section~\ref{rootwords}. Use only ground tests selected for
+$G$ at every budget. They form a finite set since the target
+has finitely many occurrence triples. Selection decreases with
+$d$ and therefore stabilizes on this set of possible triples.
+We make no claim to compute its last change.
+
+\begin{prop}\label{minimalpair}
+Let $x,y:a$ lie in different limiting classes for $G$.
+Choose a smallest permanently selected ground test $b=(i,n,c)$
+admitting witnesses on $\{x,y\}$ at arbitrarily large dimensions
+and budgets, minimizing the number of nodes of $c$. Then
+$i=\en(a)$, the result atom of $a$. Some choice of baseline
+has a fixed direct argument position as in
+Theorem~\ref{routethm} at all sufficiently large budgets.
+\end{prop}
+\begin{proof}
+The fixed body bit qualifies. For any permanently selected
+strictly smaller test there is a uniform bound on the number
+of relevant coordinates of its bit on derived columns over
+$\{x,y\}^t$, for all sufficiently large fitting budgets.
+Indeed there is a missing dimension and budget. Too many
+sensitive coordinates at any row would give that witness
+by keeping positions with a common orientation and freezing
+the rest, then lowering the budget. Lemma~\ref{simonproduct}
+gives the support bound. Take a common bound for all such tests.
+
+Take witnesses for $b$ with dimensions tending to infinity.
+Keep a fixed baseline, called $x$, along a subsequence.
+By substitution replace constant inside givens with probes.
+At ground type the derivation is neutral. Suppose its head
+is rigid or a probe. On a successful row decompose $c$ along
+the head applications. On every row the bit is exactly the
+conjunction of the corresponding quotation tests on the
+argument columns, since the head is fixed and the final
+clip admits $c$. A nullary head gives a constant bit.
+
+Each argument test is selected by splitting on the successful
+row. Opening it with its quotation probes gives a selected
+strictly smaller ground test on a derived column. Compose
+testers back to $G$. At the large budgets in question these
+ground tests are permanently selected. At most $|c|$ such
+tests occur, contradicting unbounded sensitivity. Thus the
+head is a projection, proving $i=\en(a)$.
+
+\newsection{What the baseline must pass on}\label{roothead}
+
+Fix that projection's coordinate at $x$. This leaves all the
+other single changes, on a full binary product of dimension
+one less. The column is now $x$ applied to its original argument
+columns restricted to this product. Open $x$ on the full
+query list as in Section~\ref{routehead}. Use the actual tuple
+of arguments and slot $n$ to select one list row for every
+row of the product. These calls are valid by row evaluation.
+
+Suppose the head on the full list is rigid or a probe.
+Each argument subderivation of this head pulls back to a
+derivable column over the product. Indeed the direct input
+givens pull back to the restricted argument columns and the
+probes to constant probes. Use substitution on each argument,
+keeping the rigid head itself. The same conjunction argument
+now bounds sensitivity, again impossible.
+
+Thus a direct argument supplies the head on the full list.
+The construction of Section~\ref{routecalls} gives a route.
+There are finitely many positions and maps on the full query
+lists. Keep one choice on a cofinal subsequence. Validity has
+stabilized there on both lists, so the same position, query
+map and answer equalities work at every sufficiently large
+budget. For the preservation clause, the chosen spine
+derivations at larger budgets transfer to smaller ones on
+the same full list. Apply \src{CallRoute}{follow} there with
+the same chosen row for each valid call.
+\end{proof}
+
+\block{A lower argument with the same test.}
+After freezing the head coordinate, exclude the bounded
+supports for all strictly smaller selected bits on each
+argument column at every fixed valid call. Only a bounded
+number of positions are excluded since the query lists are
+finite. Compare the successful row with the failing row for
+any remaining switch, in that order. By \src{RootPart}{nest}
+the smaller tests selected under $b$ were included.
+By \src{RootPart}{transmit} some direct argument loses $b$
+itself at a common call. By pigeonholing, a single argument
+position and call work for arbitrarily many switches. Freeze
+the other coordinates. The argument has lower order but
+its column still uses the original letters of type $a$.
+The argument position obtained by this proof need not be the
+head position. An order drop in the result column does not
+imply one for the letters.
+
+
+
+\newsection{When can two heads share a class?}\label{rootroutes}
+
+Call an atom $i$ visible here if a permanently selected test
+$(i,n,c)$ succeeds on some permanently inside ground value.
+The selections and the inside values are for this one input.
+For a type $a$ take the eventual $E_a$ of Section~\ref{routehead},
+restricted to permanently inside values. This is well defined
+by stabilization of the finitely many valid query sets involved
+in its definition.
+
+\begin{prop}\label{rootheads}
+If $\en(a)$ is invisible, all permanently inside values at $a$
+lie in one limiting class for $G$. Otherwise $E_a$ is one
+whole class. Outside it every class has a unique direct head
+position common to all its members.
+\end{prop}
+\begin{proof}
+If two classes exist, Proposition~\ref{minimalpair} gives a
+permanently selected test at $\en(a)$. A successful row of
+each large witness supplies an inside ground value realizing
+it. By finiteness and decrease, one such value is permanently
+inside. This proves the first assertion.
+
+Now take a visible test and a permanent successful value $v$.
+For large budgets all of $E_a$ lies together by
+Section~\ref{rootclass}. It is nonempty since a constant function
+returning a blank probe qualifies. For any $x$ outside $E_a$
+take a route with head $k$ from Theorem~\ref{routethm}.
+Supplying at $k$ a constant function returning $z$ and fixing
+all other inputs gives the identity on inside ground values
+by the route equality at every slot. If $y\in E_a$, use probes
+elsewhere. By \src{CallSwitch}{strict_miss} its corresponding
+map disagrees on the visible bit for $v$ or a blank value.
+Repeat the identity construction of Theorem~\ref{routebound}
+with this seed. It is derivable on every fitting full power of
+any set containing both letters, and the selected tester sends
+the switch to $G$. Thus the two cannot share a bounded class.
+
+If $y$ routes through another position, fix that position at
+the constant blank and use $v$ as seed. Its map returns blank,
+so the same argument separates the two. This also excludes
+two routes with different positions for one value. Validity
+has stabilized, so the same plug comparison works for routes
+chosen at different sufficiently large budgets.
+\end{proof}
+
+The converse fails. In Section~\ref{staronce} the two numerals
+share their head but the test for $h\,a$ separates them.
+
+
+\newsection{When one input already has to give the whole answer}\label{rootfactor}
+
+The last step of Section~\ref{roothead} suggests replacing high
+order letters by several lower order readings of them. There
+is an obstruction even with unlimited use of these readings.
+
+Fix $d\ge2$, a nonempty set of at most $d$ rows, a pool code
+$c$ and an atom $i$. Suppose some proper subtree $b$ of $c$
+can be read at some slot on an inside ground value of type $i$.
+Call a column uniform on the proper tests if it is pointwise
+inside and each fixed valid call has a constant truth value
+across rows for each proper subtree of $c$. The truth may vary
+between calls. This uses all slots.
+
+\begin{theorem}\label{factorone}
+Allow arbitrary constant inside columns. Require every other
+given to be uniform on the proper tests. For each such given
+of type $a$ ending at $i$, require $N(a)\le d$ and require
+every direct argument ending at $i$ to be ground.
+For a derived column of type $i$ and a fixed slot, the bit
+testing $c$ is either constant or exactly the bit testing $c$
+on \emph{one} given ending at $i$ at \emph{one} fixed valid call.
+\end{theorem}
+\begin{proof}
+Let $\mathcal B$ be the family of Boolean columns allowed by
+the conclusion. Use the following relation at ground types.
+Require inside entries and constant truth for every proper
+test, and at $i$ also require every slot's $c$-bit to belong
+to $\mathcal B$. Lift along arrows as in Section~\ref{blozero},
+including pointwise inside membership.
+
+Use the same conditions on partial codes, omitting membership.
+Quotation and reflection preserve the conditions, assuming
+inside membership of reflections. Indeed an application code
+is tested through its two proper parts. Both tests are constant,
+even when the application is $c$. For a lambda use its strictly
+smaller body test at the next slot. Clipping keeps the bit or
+makes it constantly false. These are the type induction steps
+of Section~\ref{bloclass}. Consequently the preservation proof
+of Section~\ref{blozero} applies. In particular constant inside
+columns are related. This uses no closure of $\mathcal B$
+under Boolean operations.
+
+\newsection{Proof and a limit on lowering the order}\label{rootfactorproof}
+
+It remains to check a given. Supply related columns at all
+its direct arguments. For each proper test replace the supplied
+tuple in every row by the tuple from the first row. This preserves
+the test by Lemma~\ref{blolocal} in both directions. Indeed related
+argument columns agree on proper tests at each fixed call by
+applying them to constant inside inputs. The resulting test
+is constant by hypothesis on the given.
+
+For a given ending at $i$ with every entry in $E_a$, the same
+replacement preserves the $c$-bit by definition of $E_a$.
+It therefore gives a member of $\mathcal B$. Otherwise one
+entry routes through a direct ground input $k$ by
+Theorem~\ref{routethm}. Its output is that input at every slot.
+Give $k$ the value witnessing $b$ or a blank. Fix all other
+inputs, choosing blanks at the other ground positions.
+Every entry must distinguish these two calls at $b$, by
+uniformity. The two inputs at $k$ agree on every proper test
+for $b$, by the equal-size property of \src{CallSwitch}{uniform}.
+Thus no entry belongs to $E_a$. No different head position
+can distinguish the calls since that position would also be
+ground and fixed. All entries return input $k$. Its related
+column supplies the required bit. This proves the theorem.
+\end{proof}
+
+\block{The two numerals again.}
+Take $c=h\,a$ in Section~\ref{staronce} with proper tests $h,a$.
+Both are constant-code tests. On any product of the two numerals,
+every derived column is uniform on these tests. Indeed
+\src{StarUnary}{same_leaf} applies at either serial and any
+slot. Use \src{CallCode}{along} between any two rows in both
+directions and supply common inside arguments. The leaf $a$
+witnesses the hypothesis at the result atom.
+
+Give a second derivation any number of these columns of order
+at most two over the single atom, with their query lists fitting
+$d$. If it reproduces the bit of the iterated expression, one
+column alone must do so at a fixed call. It must already
+distinguish every single switch. Thus readings that each omit
+even one direction cannot suffice, however many are combined.
+The input itself is solvable. This rules out a general way of
+replacing letters in product witnesses, leaving recovery for
+shortest failures open.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -11435,7 +11998,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1906 across 259 modules), runs examples and invokes
+theorems individually (1945 across 266 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -11445,7 +12008,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by excluding the failures in Theorem~\ref{stablethm}.
+by excluding the failures in Theorem~\ref{rootfailure}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 

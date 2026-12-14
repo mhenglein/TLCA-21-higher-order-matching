@@ -73,7 +73,8 @@ termination of a single unfolding run. Sections 7--8 examine
 restarts and two ways to extract a term. Sections 9--13 give
 the examples. Sections 14--15 describe their Lean proofs.
 Sections~\ref{splitdepth}--\ref{branches} give conditional tests
-for the graph and for replay. Our
+for the graph and for replay. Sections~\ref{addrbound}--\ref{returns} examine
+visited addresses and the printed trace in Figure 8. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -1128,6 +1129,108 @@ would contradict the depth lower bound. This gives no upper
 bound on $K$ from unfolding.
 
 
+\newsection{A correction to the second play in Example 7.4}\label{moves}
+
+We replayed the two equations of Example 7.4 of~\cite{lmcs}.
+In Figure 8 (p.~31) distinguish the \emph{position} in the play,
+used as a table subscript, from the tree address in parentheses.
+Put $b=y_3\,y_4$ and $w=\lambda y_3\,y_4.y_3\,b$.
+Both $b$ and $y_4$ are ground. The following discrepancies are
+with the move rules of Figure 3 (p.~10).
+
+\block{At position 20.}
+The tree address is (16), the leaf $s$, and the left term is
+$b$. Rule C for a ground term leaves $\xi$ unchanged.
+The lookup for $y_3$ in $\xi_{19}$ gives address (15)
+with the table saved at position 18. Rule C4 passes the
+arguments of $b$, just $y_4$. Thus the next record must have
+\[
+  (15),\qquad q[(y_4),a],\qquad \theta_{21}=\theta_{18},
+       \qquad \xi_{21}=\xi_{19}.
+\]
+Figure 8 passes $b$, keeps $\theta_{20}$ and extends $\xi_{19}$
+with two children. The leaf has no children. Even the next
+printed binding of $s$ uses $y_4$, inconsistent with that
+printed argument. At position 28 the same calculation applies
+with indices increased by eight. The argument at 29 is printed
+correctly but both table references need correction.
+
+\block{Other entries.}
+In the notation $(l,\xi_j,j)$ for a saved left term,
+the changes required by rule A include
+\[
+ \theta_8(u)=(b,\xi_7,7),\qquad
+ \theta_{14}(u)=(b,\xi_{13},13),\qquad
+ \theta_{26}(y)=(y_4,\xi_{17},25).
+\]
+In particular address (8) in Figure 1 is $x$, under $\lambda u$.
+A3 at position 13 writes the binding for $u$ but reads $x$
+from $\theta_{10}$. Thus the left term at position 14 is still
+$y_4$, and C4 still goes to address (11). At position 8 the
+older binding of $x$ instead gives $b$.
+For $p=21,29$ extend $\theta_{p-3}$ at $p+1$ by
+$s\mapsto(y_4,\xi_p,p)$. C4 then restores $\theta_{p-3}$
+at $p+2$, retained at $p+3$. Overwriting $s$ in a table
+already extended at $s$ can give the same map. The restoration
+indices specify which table the rules actually use.
+
+\block{Effect.}
+Both corrected plays win. Figures 5 and 8 retain their address
+sequences of 18 and 34 positions. Even the final term given
+in Example 7.4 can be checked directly. With $H=\lambda x.f\,x$,
+the terms $(\lambda y_1\,y_2.y_1\,y_2)\,H\,a$ and $w\,H\,a$
+reduce to $f\,a$ and $f(f\,a)$. The trace errors alone give
+no counterexample to the transformation rule.
+
+\newsection{One leaf with arbitrarily many live returns}\label{returns}
+
+Can one bound the number of saved return addresses by counting
+the tree node, left term and remaining right term? The following
+family keeps the equation fixed. Work at one atom $o$. Put
+\[
+   L=\lambda d^{o\to o}\,g^{(o\to o)\to o}.g(\lambda u^o.d\,u),
+   \qquad X\,L\eqb a,\qquad a:o .
+\]
+Here $L$ has order four and $X$ order five. For any $n\ge1$
+take the long candidate
+\[
+  t_n=\lambda z.z\,(\lambda s.s)\,(\lambda h.h^n a)
+\]
+where $h^0 a=a$ and $h^{j+1}a=h(h^j a)$. Substitution sends
+$h$ to $\lambda u.(\lambda s.s)\,u$, so $t_n L$ reduces to $a$.
+
+\block{The saved address is used.}
+At $z$, rule C4 saves the two children for $d,g$ and jumps to
+the second child with argument $\lambda u.d\,u$. At the first
+$h$, and then at each subsequent $h$, the same argument is read
+back. Rule C saves the dummy lambda above the remaining ground
+argument of this occurrence of $h$ as the address for $u$.
+Rule C4 looks up $d$ and enters the same first child of $z$
+with argument $u$. Rule A3 at $\lambda s$ therefore visits
+\[
+          \text{the unique leaf }s,\qquad q[u,a].
+\]
+The very next C4 uses $\xi(u)$ and restores the environment
+of that occurrence of $h$. The dummy lambda leads either to
+the next $h$ or to the final $a$. Induction on the remaining
+number of applications gives exactly $n$ visits with $n$
+different next addresses. Removing unused table entries leaves
+all these distinctions intact.
+
+\block{Scope.}
+The equation also has the short solution $\lambda z.a$.
+The example concerns replay of a given candidate. It does not
+rule out compressing solutions, renaming addresses with a proof
+of compatibility or bounding the visits in a smallest solution.
+
+Run \texttt{python3 -B research/move\_check.py} for the
+two replays of Section~\ref{moves} and $1\le n\le32$ here.
+The program implements the deterministic cases used above,
+with a position limit for each run. These checks are separate
+from the Lean development of Sections~\ref{leanpair}--\ref{leangame}.
+
+
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -1140,7 +1243,8 @@ a replay test for records from ordinary terms.
 Sections~\ref{branches}--\ref{addrbound} cover replay and address counts.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
-We have not isolated a failing play. The finite calculation
+Sections~\ref{moves}--\ref{returns} concern ordinary moves.
+The finite calculation
 in \texttt{research/table\_check.py} tests the construction at
 reduced sizes and checks the numerical comparison at $m=5$.
 It does not generate the large terms.
