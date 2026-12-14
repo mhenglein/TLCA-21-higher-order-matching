@@ -18,6 +18,8 @@ The argument in [§94](../paper/paper.pdf#page=94) uses a finite list of represe
 
 For [§107](../paper/paper.pdf#page=107), Ralph Loader, *The undecidability of lambda definability*, in *Logic, Language, and Computation* (2001), pp. 331–342. See the [bibliographic entry](https://www.cambridge.org/core/books/abs/lambda-calculus-with-types/references/6B0818BDF4C3A88AC62EDB4688F32953) and the statement and account by Sylvain Salvati, Giulio Manzonetto, Mai Gehrke and Henk Barendregt, [Loader and Urzyczyn are Logically Related](https://www.cs.ru.nl/~henk/BGMS.pdf). The undecidability warning concerns arbitrary elements of finite full models. The search in §§105–113 only needs one tuple giving the target. These sources were consulted online. They are not build inputs.
 
+For [§§114–115](../paper/paper.pdf#page=114), Achim Jung and Jerzy Tiuryn, [A New Characterization of Lambda Definability](https://dblp.uni-trier.de/rec/conf/tlca/JungT93.html), TLCA 1993. See the [author’s text](https://achimjungbham.github.io/pub/papers/habil.pdf#page=14), §1.1, in particular the definition of Kripke logical relations of varying arity and Theorems 1.1.3 and 1.1.5. Our theorem gives an equivalence for relaxed derivations with a fixed common arity bound. Their theorem on ordinary definability quantifies over general systems. Intersecting our tests still does not supply that general quantifier.
+
 ## Related restrictions on occurrences
 
 * Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.

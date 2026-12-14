@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c3d225b04d15f0bad28234e26fe195a67b358a41/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -58,9 +58,10 @@ to earlier arguments. In a trimmed answer we bound the number of
 ground subterms using only the original parameters, excluding spare
 leaves. We test replacement through order five and show why repeated
 calls can need growing lists of tests with a fixed target.
-Our finite rejection test applies at every order. A negative input
-that evades it at every stage would force one binder to return
-infinitely often. General termination remains open here.
+Lean verifies rejection at every order for a bounded row rule
+and proves that passing values compose. A negative input
+evading the checks with path restrictions would force one binder
+to return infinitely often. General termination remains open here.
 \end{abstract}
 
 \section{What is decided}
@@ -6221,6 +6222,415 @@ inputs. The new binders need not all stay live together.
 These tests and this obstruction are paper arguments.
 
 
+\newsection{What one row limit can detect}\label{rowmaps}
+
+Fix $b\ge1$ in Section~\ref{upperproof}, without the two path
+restrictions. Use the typed input constants and the ground spare
+at each atom. If a function and an argument pass separately,
+can we apply them and still pass? Their proofs may have used
+different terms on overlapping groups of rows. We answer this
+question using Achim Jung and Jerzy Tiuryn's
+\href{https://achimjungbham.github.io/pub/papers/habil.pdf\#page=14}{Kripke
+logical relations of varying arity} (\emph{A new characterization
+of lambda definability}, TLCA 1993). They characterize definability
+using general systems of relations. We put a common bound $b$ on
+the number of positions at every world and characterize the
+\emph{relaxed} test at that bound.
+
+\block{A rule with row maps.}
+A world $W$ has $n\le b$ positions and a set of available typed
+columns, one per distinct variable column. A column of type $A$
+gives a value in the full model carrier $V_A$ at each position. For a function column
+$f:B\to C$ ask for the body on every choice
+\[
+       m\le b,\qquad r:[m]\longrightarrow[n],\qquad u\in V_B^m,
+       \qquad [n]=\{0,\ldots,n-1\}.
+\]
+Pull each old column $x$ back to $x\circ r$, add $u$, and require
+the output $i\mapsto f(r(i))(u(i))$. The $u(i)$ can all differ.
+At a ground goal keep the previous head rule, choosing each
+argument column for the whole list. Write $D_W$ for long goals
+derived by these rules. Allow a separate neutral judgment for a
+head with a prefix of long arguments, as in Section 2.
+
+\begin{lemma}\label{mapbridge}
+These rules and Section~\ref{upperproof} accept the same states.
+\end{lemma}
+\begin{proof}
+In the list version, derivations transfer along arbitrary selections
+of at most $b$ rows, even with repetitions. Induct on height.
+At a head pull back the chosen argument columns. At a lambda,
+each required child list selects pairs of an old position and an
+argument. Its image has at most $b$ positions in the old expanded
+child. Take the whole old child if it fits, otherwise extend that
+image to a $b$-element subset. Use induction on this old premise
+to permute, repeat or drop rows. Keep variables named and merge
+synonyms as in Section~\ref{upperproof}. This also covers the empty
+selection. Thus the list rule supplies every map premise at smaller
+height, so induction converts the proof. Conversely every original
+premise is itself one of the maps. A neutral derivation just
+records the head choice one argument at a time.
+\end{proof}
+
+\newsection{One relation system for all the unknowns}\label{rowcanonical}
+
+In a system $R$, a world $t$ has $n_t\le b$ positions. A step
+from $t$ to $s$ specifies a map $r:[n_s]\to[n_t]$. Include
+identities and close under composition. Give each atom at each
+world a relation on columns, closed under pullback along steps.
+Lift to function types by
+\[
+ f\in R_t^{B\to C}\quad\Longleftrightarrow\quad
+ \forall(t\xrightarrow{r}s)\ \forall x\in R_s^B,\quad
+             (f\circ r)\,x\in R_s^C ,
+\]
+using pointwise application. Require every allowed constant as a
+constant column at every world. Every lifted relation still admits
+pullback, by composition.
+
+\begin{theorem}\label{rowcomplete}
+A column $v$ belongs to $D_W$ exactly if, in every such system
+and world $t$, every row map into $W$ pulling all available
+columns into $R_t$ also pulls $v$ into $R_t$.
+\end{theorem}
+\begin{proof}
+Induct on the derivation. Heads start related and the identity
+step gives application. At a lambda take a further step and a
+related argument. Compose the maps and use that argument as the
+new column. The old columns remain related by pullback. Apply
+induction to this very premise using the identity map.
+
+For the converse take all column worlds $W$, allowing a step when
+all available columns pull back to available ones. At atoms take
+$D_W$ itself. A derivation pulls back along such a step by induction,
+composing maps at lambdas and keeping the new argument. At each
+type prove together that neutral derivations give related columns
+and related columns give long derivations. At atoms this is the
+ground rule and the definition. For a neutral function, pull it
+back, turn the related argument into a long derivation, apply,
+then use the neutral assertion at the result. For a related
+function go to each required extended world. The new column is a
+variable, hence neutral and related. Apply and use the long
+assertion at the result. Thus constants and available columns
+are related. Take the identity at $W$.
+\end{proof}
+
+For a closed one-row goal this says that its value belongs as a
+constant column at every world. The same constructed system thus
+tests all components of all tuples. In the finite model we can
+keep just worlds with columns in the subtype palette. Reflection and
+reification on that palette need only subtypes, and spares at other
+atoms are already derivable. This gives finitely many worlds.
+See \src{RowKripke}{characterize}, \src{RowKripke}{invariant}
+and \src{RowKripke}{separator} for the proof without this last
+finite restriction.
+
+\newsection{Testing on arguments that pass}\label{roworder}
+
+Theorem~\ref{rowcomplete} gives more than closure under application.
+A row map may send each available column to any separately derived
+long column in the destination. Apply the forward direction with
+the constructed system, then turn related columns into long ones.
+Every ordinary term over the alphabet also takes derivable inputs
+to a derivable output, by induction in this system, using pullback
+under a lambda. These are \src{RowKripke}{substitute},
+\src{RowKripke}{application} and \src{RowKripke}{evaluate}.
+
+\block{Probes.}
+Fix $b\ge 2$. For comparison only, take a singleton world with
+all reflected variables of all levels available. Call its derived
+values $S_b(A)$. The actual unknown still starts with no variables.
+Every passing closed value lies in $S_b$. For finiteness here the probes need their own palette.
+Include the original types and all application domains recorded
+in the target pool, closed under subtypes. For each atom $i$
+there and each list $A_1,\ldots,A_s$ of domains read along
+the left spine of a pool code in application order, add
+$A_1\to\cdots\to A_s\to i$ and its subtypes. This adds no atoms.
+Induct on derivations at palette types, retaining exactly the
+same output column, with extra bound variables in the palette.
+Lambdas and heads of palette type need only palette premises.
+At an atom $i$ a head whose \emph{type} lies outside must be a
+probe. Input constants already have palette types and a spare
+ending at $i$ has type $i$. For that probe, success at any slot
+would put the whole applied code with its domain list in the
+pool, forcing its type into the palette. Replace this whole
+ground application by a probe at $i$ with a level absent from
+the pool. Both ground tables fail at every slot, so no parent
+column changes. Finally all absent levels have the same reflection
+at each type. Apply to any full argument list down to an atom.
+Success would retain the missing variable as a part of a pool
+code. Function equality now follows by extensionality.
+
+For $x,y\in S_b(A)$ write $x\preceq_b y$ at an atom if every
+successful slot of $x$ succeeds with the same code in $y$. At
+$B\to C$ require $x(u)\preceq_b y(v)$ for all
+$u\preceq_b v$ in $S_b(B)$. Related values preserve successful
+readback. Conversely reflections in $S_b$ of pointwise ordered
+partial codes are related. Prove both by induction on type.
+Quote with the same reflected variable on both sides. For
+reflection, applications remain in $S_b$ by closure, and a
+successful application code needs both successful parts.
+At atoms clipping preserves each earlier success.
+
+\begin{prop}\label{rowmono}
+Every derivation respects $\preceq_b$ between any two positions
+whose available columns are pairwise related in that direction.
+\end{prop}
+\begin{proof}
+First, each chosen row separately gives a result in $S_b$ by
+substitution into the probe world. Induct on the derivation.
+Constants are related by reflection and heads use application.
+For a lambda take the two selected rows, even twice the same
+row, and extend them by the proposed pair of related arguments.
+This is one map premise since $b\ge2$. Apply induction there.
+\end{proof}
+
+All probes are self-related, hence so is every member of $S_b$.
+Transitivity follows by type induction, using the second argument
+twice in the second comparison. Thus to compare two members at an
+arrow it suffices to test the \emph{same} argument in $S_b$ on both
+sides. Use transitivity and monotonicity of the second function.
+See \src{RowOrder}{compare_rows} and \src{RowOrder}{diagonal}.
+
+\newsection{Replacing a passing tuple}\label{rowreplace}
+
+\begin{theorem}\label{rowimprove}
+Suppose a tuple $e$ for the unknowns gives the target on readback.
+If a closed substitution $\sigma$ satisfies
+$e_x\preceq_b[\![\sigma_x]\!]$ for every unknown,
+then $\sigma$ solves the input.
+\end{theorem}
+\begin{proof}
+To compare the left term on these two assignments, form a
+two-position world with every related pair as an available column.
+The variables are available. By evaluation the pair of results is
+derivable. Proposition~\ref{rowmono} relates the results, so
+successful readback transfers. The right result of this comparison
+is the interpretation of a real substituted term. Use the exactness
+of readback on terms from Section 2.
+\end{proof}
+
+In particular $e$ need not consist of denotations of terms.
+One direction of comparison suffices. At a known pair of values
+in $S_b$ the diagonal test can be iterated to the final atom.
+Failure then has a concrete witness, a common list of arguments
+from the appropriate $S_b$'s and a slot at which one code is lost
+or changed. In Section~\ref{upperlimit}, for instance, the two
+constants $a,b$ of type $i$ themselves belong to the test set.
+A constant output agreeing on $a$ cannot preserve the distinct
+code required on $b$.
+
+\block{Lean scope.}
+The two-position proof and the substitution theorem are
+\src{RowOrder}{term_below} and \src{RowOrder}{realize}.
+For the rules with row maps, \src{RowKripke}{simultaneous} obtains
+one tuple at all bounds from a solution. It even has equality in
+the model, which implies the required readback. Rejection using
+either test is sound by \src{RowKripke}{reject} and
+\src{RowKripke}{reject_read}. The bound comparison is
+\src{RowKripke}{decrease}. Lean does not implement finite
+saturation here. Lemma~\ref{mapbridge}, the finite restrictions of
+the system and of the probe palette, and the limiting arguments
+below are on paper. We link the supporting Lean lemmas.
+
+\block{The limit.}
+Put $S(A)=\bigcap_{b\ge2} S_b(A)$. Membership decreases by
+\src{RowOrder}{inside_decrease}. View a system at the smaller
+bound as a system at the larger one. All lifted relations stay
+the same by type induction. The singleton probes are identical,
+so Theorem~\ref{rowcomplete} applies across the two bounds.
+Here $S_b(A)$ always consists of single values, even as the
+allowed arities inside the proof grow. Each type has finitely many
+values. Hence on any finite subtype
+palette there is a common stage after which all these sets are
+unchanged. This gives no algorithm to recognize that stage.
+Write $\preceq$ for the preorder defined recursively using $S$.
+On the palette this preorder agrees with $\preceq_b$ at all
+sufficiently large bounds, by induction on type.
+
+\newsection{Compressing a context by terms}\label{rowcompress}
+
+Every full survivor $v$ on $\Gamma$ gives an output in $S$ on
+every assignment in $S(\Gamma)$, the product of the indicated
+sets. It also preserves $\preceq$. Take a sufficiently large
+bound for the full state and its subtypes, then use substitution
+at one position and Proposition~\ref{rowmono} at two. Likewise
+ordinary terms using the alphabet map $S$ into $S$ and preserve
+the preorder, by evaluation and the two-position proof.
+
+Call $v$ deficient if there is no ordinary term $t$ in this
+context over the alphabet satisfying
+\[
+                  v(z)\preceq[\![ t]\!](z)
+                  \qquad(z\in S(\Gamma)).
+\]
+Allow the term to have redexes. A negative input passing every
+unrestricted relaxed test has a deficient closed component in a
+single surviving tuple, by finiteness and Theorem~\ref{rowimprove}.
+Otherwise take a representative for each component and use a
+common sufficiently large bound.
+
+\block{A change of context.}
+Take contexts with types in the original finite palette of Section 6. Suppose tuples
+of ordinary terms over the alphabet give assignment maps
+$E:\Gamma\to\Delta$ and $D:\Delta\to\Gamma$. Use all assignments
+to evaluate the maps. Require only
+\[
+                v(z)\preceq v(D(E(z)))\quad(z\in S(\Gamma)).
+                \tag{*}
+\]
+Then $v\circ D$ is a full survivor on $\Delta$, deficient if
+$v$ is. Indeed a representative on $\Delta$ could be composed
+with $E$ and transitivity would give one for $v$. For survival,
+at a bound fitting both full states select the old rows using $D$.
+Their input columns are derivable by evaluation at the new
+variables. Apply substitution. Smaller admissible bounds follow
+by monotonicity.
+
+\block{An example.}
+For $v(f,x)=f(x)$ with $f:i\to i$ and $x:i$, let
+$E(f,x)=f(x)$ and $D(y)=(\lambda u.y,d_i)$. Then $v(D(E(f,x)))$
+equals $v(f,x)$ exactly. If the frame distinguishes two allowed
+ground constants, the corresponding constant functions show that
+simply dropping $f$ and keeping $x$ cannot reproduce both answers.
+Here $v$ itself has a term. This example illustrates the reduction
+and makes no assumption about a deficient component.
+
+\block{Why ordinary proof height needs care.}
+The terms in $D$ may be large. Substitution just proved acceptance,
+with no comparison of heights. For the height argument, allow
+a head of type $B_1\to\cdots\to B_s\to i$ in the fixed palette
+at a goal with result atom $i$. Its column must come from one
+ordinary term over the available variables and alphabet,
+evaluated on all rows. Require a derivation of each argument
+column at $B_j$ on the same rows, and check that pointwise
+application yields the required column. A derivation with these heads implies
+ordinary acceptance by evaluation and closure under application,
+followed at lambdas by the original rule. Conversely the previous
+heads are still allowed. At any fixed state only the head type and
+its column matter. These determine the allowed argument lists,
+and no head syntax passes to a child. There are finitely many
+rules up to these data. Effectively listing the realizable head
+columns is unnecessary here.
+
+\newsection{Height and ground support after a change}\label{rowheight}
+
+Measure height by counting one per rule with the heads of
+Section~\ref{rowcompress}. The size of a head term adds no cost.
+
+\begin{lemma}\label{rowheightlemma}
+Suppose $r$ maps new rows to old rows. For each old variable
+$x$ let one term $d_x$ over the new context give its pulled-back
+column on all new rows. Pulling back the goal column along $r$
+does not increase minimum height.
+\end{lemma}
+\begin{proof}
+Induct on a derivation at the old state. At a head $t$ take the
+simultaneous capture-free substitution $t[d_x/x]$. Its column is
+the old head column pulled back by $r$, by the evaluation law for
+substitution. Pull back every argument column. Induction gives
+each required premise without increasing height.
+
+At a lambda consider any new premise with selection $s$ and
+argument column $u$. Take the old premise with selection $r\circ s$
+and the same $u$. Between these two premises use the identity
+on positions. Weaken every $d_x$ under the new binder and use
+the fresh variable for the old binder. These terms give precisely
+the required columns, even if two have become identical.
+Apply induction and then the lambda rule. Using different terms
+for $x$ on different selected rows would not justify this proof.
+\end{proof}
+
+\begin{lemma}\label{rowtame}
+In a full survivor $v$ at type $A$ with function variables $\Phi$,
+at most $N(\Phi)C(A)$ ground variables are needed under $(*)$.
+\end{lemma}
+\begin{proof}
+Let $p$ count the ground variables. Take a one-world system
+with $|G^p|$ positions and only the identity step. Its ground
+relations are the finite tape conditions of Section~\ref{finitepreserve}.
+The lifted relations are exactly $T_p$. Constants and probes
+satisfy them by reflection. At $b\ge\max(2,|G^p|)$,
+\src{RowOrder}{at_system} therefore puts the constant family
+of each member of $S$ in $T_p$.
+
+Fix the functions in $S(\Phi)$. Select rows of $v$ using these
+functions and all $p$ ground projections, increasing $b$ to fit
+the full state. Lemma~\ref{preserveupper} puts the output in $T_p$.
+Supply any common list of $S$-arguments down to an atom.
+The resulting family is tame, so every slot that succeeds anywhere
+has a bounded support on all tapes. Take the union over slots,
+lists and function assignments as in Proposition~\ref{survground}.
+This gives the stated bound. Project away the other ground
+variables and restore them by typed spares. On $S$-assignments
+both outputs belong to $S$, and every tested slot is unchanged.
+The diagonal test gives $(*)$.
+\end{proof}
+
+\newsection{What any smaller context must lose}\label{rowloss}
+
+\begin{theorem}\label{rowlossbound}
+If a negative input passes the unannotated relaxed test at
+every bound, there is an infinite path of deficient full
+survivors with function counts tending to infinity. At each
+state, every pair $E,D$ through a context in the fixed palette
+with fewer functions,
+even with any number of ground variables, loses a successful
+slot on some $S$-assignment after a common list of $S$-arguments.
+\end{theorem}
+\begin{proof}
+Start with the deficient closed goal of Section~\ref{rowcompress}.
+For each state choose maps satisfying $(*)$ minimizing first
+the function count of $\Delta$, then its ground count. The
+identity is available. Reduce to $v\circ D$. No further decrease
+is possible, since two successful changes compose by transitivity
+and $E$ sends $S$ into $S$. Thus the slot assertion follows by
+the diagonal test.
+
+By Lemma~\ref{rowtame} bounded function count would bound the
+ground count after reduction. By Lemma~\ref{rowheightlemma},
+at any budget fitting both full states, reduction does not
+increase proof height. Use the row map taking $y$ to $D(y)$
+and the components of $D$ for the variable columns.
+
+Now repeat the finite graph argument of Theorem~\ref{escapeupper}
+with the enlarged heads. Take all unsplit rules with surviving
+children, drawing edges to the reductions of their deficient
+children. Once the bound fits the full lambda child, the identity
+selection gives that very premise. Every such rule at a deficient
+state must have a deficient child.
+Otherwise compose the representatives using monotonicity of the
+head term, or abstract using the diagonal test. In a finite
+reachable graph a single large bound excludes all nonsurviving
+immediate children and fits all premises and reductions.
+A shortest proof would then give a shorter one at a reduced
+child. Hence there is an infinite simple path, and bounded
+function count leaves only finitely many states up to renaming.
+\end{proof}
+
+\block{How many assignments would witness all losses?}
+Call a list of assignments sufficient here if every change
+through fewer functions loses some observation on the list.
+Arguments and slots may still depend on the change. Such a list
+exists at each reduced state, by taking all of $S(\Gamma)$.
+If it has length $r$, the number of function variables is at most
+\[
+                  \sum_{B\text{ an arrow in the palette}} |S(B)|^r .
+\]
+Indeed two variables of the same type with the same column on
+the list would allow projection away from one and restoration
+by copying the other. This preserves every listed assignment
+exactly. Hence even these minimum list lengths must tend to
+infinity along the path. A uniform bound on them along a
+putative path would suffice. No such bound is known here.
+
+Different changes may lose different slots on different inputs.
+Passing the restricted tests also implies passing the unannotated
+ones by erasing roles and budgets. Both paths would then exist,
+but this one uses term heads and need not track the binder of
+Theorem~\ref{oneescape}. Neither path has been excluded.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -6252,7 +6662,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1534 across 208 modules), runs examples and invokes
+theorems individually (1570 across 210 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -6263,8 +6673,8 @@ the mathematics and the code. There has been no external peer review.
 \block{Remaining step.}
 Bound width at one target site as in Theorem~\ref{focussuffices},
 or prove eventual rejection in Theorem~\ref{upperreject} by excluding
-the path of Theorem~\ref{oneescape} on negative inputs. The companion
-audit treats the game separately.
+the path of Theorem~\ref{oneescape} or Theorem~\ref{rowlossbound}
+on negative inputs. The companion audit treats the game separately.
 
 \begingroup
 \small

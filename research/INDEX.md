@@ -109,6 +109,9 @@
 | C068. Feasibility at a given width and finite local rules | Paper proof, conditional stopping test for lists supplied through order six | [§§101–104](../paper/paper.pdf#page=101) |
 | C069. Two finite tests per row limit at every order | Paper proof. The two conclusive answers are sound. Termination on negative inputs remains open | [Theorem 70](../paper/paper.pdf#page=106) |
 | C070. An infinite path required for failure of eventual rejection | Paper argument via finite relations, support of ground inputs and two grammar restrictions | [§§108–113](../paper/paper.pdf#page=108) |
+| C071. Characterize relaxed proofs by logical relations at a fixed row limit | Lean checks the map rules, closure under application and evaluation, and sound rejection. The list equivalence and finite computation are on paper | [§§114–115](../paper/paper.pdf#page=114), [RowKripke](../formal/RowKripke.lean) |
+| C072. Test a real replacement only on passing arguments with probes | Lean checks the positive preorder, common-argument test and sufficient condition for a solution at every budget of at least two | [§§116–117](../paper/paper.pdf#page=116), [RowOrder](../formal/RowOrder.lean) |
+| C073. A missed negative instance would resist changes to smaller contexts | Paper proof using arbitrary term heads. It does not identify the path with that of Theorem 76 | [Theorem 83](../paper/paper.pdf#page=120) |
 | Q003. Does every negative instance eventually fail the relaxed test? | Open. A persistent binder must repeatedly introduce functions at the same result atom if rejection fails forever | [Theorem 76](../paper/paper.pdf#page=113) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
