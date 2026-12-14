@@ -8061,29 +8061,35 @@ $x$. All other occurrences of $h$ act by $x$. The three tests
 give $UxV\,d_0,UxV\,d_1,UxVV\,d_0$, respectively.
 
 If $U$ or $V$ is a reset the answer is constant across these
-tests and the original input, since $h(K_c)=x(c)$. If $x$ is
-a reset then $h$ itself is constant. Indeed a word mentioning
-$f$ starts with a prefix before the first $f$, which induces
-a prefix action or has already overflowed. Otherwise $U,x,V$
-are prefixes. A failure of the first test then means their
-combined length exceeds $L$, forcing failure also at $h$.
-Thus if the first two results agree, return their common value.
+tests and the original input, since $h(K_c)=x(c)$. Fix once
+and for all a word for each $h$. If it omits $f$, $h$ is
+constant. If it contains $f$, write it $u f t$. Then
+$x(c)=h(K_c)=L_u(c)$ for every $c$. Up to length $L$ this
+distinguishes the two terminals. Beyond $L$ every evaluation
+of $h$ fails. Hence a reset $x$ also gives a constant $h$.
 
-When they differ, the first gives the string $UxV$. A word
-representing $h$ begins with $x$ followed by $f$. If there is
-another $f$, failure of the third test forces overflow, and
-success gives $V$ by cancelling $UxV$. Hence we can print the
-remainder of the word for $h$ after its first $f$, replacing
-further $f$'s by $V$, and append its terminal, subject to
-failure. With just one $f$ no $V$ is needed.
+Otherwise $U,x,V$ are prefixes. The first two tests either
+both fail by overflow, forcing failure also at $h$, or give
+the same string on distinct terminals. Thus on equal first
+results return that common value. On unequal results read the
+string $S$ from the first success. It is the concatenation
+$UxV$. Use the fixed word $u f t$ for $h$. If $t$ contains
+$f$, a failed third test forces overflow. On success its
+string is $SV$. Remove $S$ to obtain $V$. Return
+\[
+                  S\,t[V/f]\,d',
+\]
+with the usual overflow and spare rules. If $t$ contains no
+$f$, simply use $S\,t\,d'$. This rule needs only $h$ and the
+three answers, never the unknown factorization of $S$.
 \end{proof}
 
-Consequently for agreement on at least four rows at a time,
-matching these three restrictions by \emph{one} term suffices.
-Apply the lemma on the three tests and the actual row together.
-Each restriction separately has a unary representation at the
-bound in Theorem~\ref{wordpositive}. A simultaneous representation
-remains to be proved.
+Suppose an operation agrees locally on four rows and one term
+matches its three restrictions. At any row take a local term
+on that row and its three tests. The rule gives the same answer
+for both terms there. Each restriction separately has a unary
+representation at the bound in Theorem~\ref{wordpositive}.
+Finding a common term remains open.
 
 \newsection{Searching for a single finite relation}\label{seed}
 
