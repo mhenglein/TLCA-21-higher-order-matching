@@ -38,7 +38,7 @@ N agree on all cellular bit observations, even if p is an arbitrary
 realizable argument. Apply the same reconstruction to `f (f x)` to
 get `f x`. This proves the same fact about two and one. The argument
 covers arbitrary contexts, including repeated occurrences under binders.
-See [Trim.leaves and Trim.table](AdvTrim.lean).
+See [Trim.leaves and Trim.table](AdvProduct.lean#L78).
 
 This strengthens the example with the mixed supplies (F,I) and (I,F)
 in [first visits](../trace-cuts.md#three-limits). It is consistent with
@@ -68,13 +68,13 @@ exactly on success, otherwise two. Opening the result on F and a yields
 `F a` or `F (F a)`. No lookup bound on n enters the types of the two
 inputs or the target. The compiled tree can be exponential.
 
-[Hidden.leaves](AdvHidden.lean) proves contextual agreement for any
+[Hidden.leaves](AdvHidden.lean#L63) proves contextual agreement for any
 number of inputs. The same file proves the selector law, compilation
 and both target statements in `pick`, `computes`, `pure` and `realizes`.
 
 ## Parity defeats three possible simplifications
 
-Apply the compiler to even parity. [AdvParity](AdvParity.lean)
+Apply the compiler to even parity. [Parity](AdvHidden.lean#L431)
 checks all three consequences for these particular success sets.
 
 * **Proper subsets of coordinates.** A necessary condition that ignores

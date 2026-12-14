@@ -1,7 +1,7 @@
 # A numerical interface for arbitrary data terms
 
-[Probe.term_view](AdvProbeView.lean) and
-[Probe.view_good](AdvProbeGuard.lean) check the numerical step of
+[Probe.term_view](AdvProbeView.lean#L603) and
+[Probe.view_good](AdvProbeView.lean#L447) check the numerical step of
 the [unrestricted proposal](candidate.md). The [typed operations](engine.md)
 and [game tests](gates.md) use this result.
 
@@ -26,7 +26,7 @@ and all such inputs, provided there is at least one row.
 3. The output acts like a positive numeral. A single circuit computes
    its value capped at 3.
 
-The [circuit grammar](AdvCircuit.lean) uses input wires, positive levels
+The [circuit grammar](AdvProbeIterator.lean#L262) uses input wires, positive levels
 1, 2 and 3, capped addition and multiplication, and an arbitrary specified
 set G of unary row-dependent gates. The grammar is part of the theorem.
 No argument from testing arbitrary functions for monotonicity is needed.
@@ -34,9 +34,9 @@ No argument from testing arbitrary functions for monotonicity is needed.
 ## What assumptions do the boxes need?
 
 Each supplied value must have a closed term in each row. It must also
-preserve a [logical relation](AdvProbeWorld.lean) when applied to
+preserve a [logical relation](AdvProbeView.lean#L5) when applied to
 definable arguments satisfying that relation. These are the two fields
-of [Basis](AdvProbeData.lean). For the second field it suffices to
+of [Basis](AdvProbeView.lean#L496). For the second field it suffices to
 take **any** raw box with the three behaviours above and protect it
 with the following interface.
 
@@ -58,15 +58,15 @@ circuit. A fixed zero does **not** satisfy this condition when the tape
 is arbitrary. So a proof that supplied zero directly to test an open
 term would have a gap.
 
-1. Apply p to identity and a fresh coordinate. By [unary](AdvProbeWorld.lean)
+1. Apply p to identity and a fresh coordinate. By [unary](AdvProbeView.lean#L82)
    it ignores its endpoint up to the cap, shifts it by a uniformly
    positive cost, or preserves it. In the first case the outer test
    itself determines the result. In the second the three shifts
    saturate. Both conclusions hold for an arbitrary inner expression.
 2. In the last case p at a fixed row and tape is definable with
-   successor and zero. The [substitution proof](AdvProbeData.lean)
+   successor and zero. The [substitution proof](AdvProbeView.lean#L483)
    supplies this fact even inside nested abstractions. The
-   [word argument](AdvProbeIterator.lean) now applies p to an arbitrary
+   [word argument](AdvProbeIterator.lean#L101) now applies p to an arbitrary
    unary function g and endpoint x. Identity at 0 and 1 rules out an
    endpoint independent of x. Identity at 0 rules out every successor.
    Thus p acts like a fixed number of iterations on **every** g.
@@ -75,15 +75,15 @@ term would have a gap.
    set the fresh one to failure first. Every iterate of successor
    preserves failure, so the old result must be saturated, even when
    we later set the fresh coordinate to zero. Otherwise we read the
-   uniform cost directly. This is [read_cost](AdvProbeRead.lean).
+   uniform cost directly. This is [read_cost](AdvProbeView.lean#L178).
 4. Only positive numerical arguments reach a raw box in the case where
-   the proof uses its specification. [Composition](AdvProbeGuard.lean)
+   the proof uses its specification. [Composition](AdvProbeView.lean#L409)
    substitutes their circuits into its circuit. A failed result becomes
-   constant failure through clean. [Powers](AdvProbePower.lean) handles
+   constant failure through clean. [Powers](AdvProbeView.lean#L93) handles
    every definable unary argument of the resulting numeral.
 
 Finally, the terminal C value on closed numerical inputs has no
-successor or fixed zero available. [closed_shape](AdvProbeIterator.lean)
+successor or fixed zero available. [closed_shape](AdvProbeIterator.lean#L138)
 forces it to be a numeral or to fail on identity. Testing at a fresh
 endpoint and then reading at zero distinguishes these cases uniformly,
 even when the numeral is large.

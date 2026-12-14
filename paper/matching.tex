@@ -1,0 +1,289 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154D69}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Why higher-order matching is undecidable},
+ pdfauthor={TLCA 21 research project}]{hyperref}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d3b218044a77b2bb2bd61ec8e87e8e285d7b48dc/#1}{#2}}
+\newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\title{Why higher-order matching is undecidable}
+\author{TLCA 21 research project}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One equation and one unknown suffice. Takeshi Tsukada proved
+undecidability at order five over a single base type. We explain the
+transfer of his result to the matching problem studied here and an
+independent proof by binary queues. The queue proof uses one atom, no
+constants and the same target, Church two, on every input. The unknown
+has order seven. With one atom, a different fixed target and order
+nine, even a single occurrence suffices. This guide identifies
+the checked statements and explains why the earlier audit of a proposed
+decision procedure answers a different question.
+\end{abstract}
+
+\section{What must an algorithm decide?}
+Given simply typed terms $v,u$ of the same type, with $u$ closed, is
+there a simultaneous, capture-avoiding substitution $\sigma$ for the
+unknowns of $v$ such that $v\sigma\eqb u$? Each unknown gets one
+well-typed term, shared by all its occurrences. Types have rigid atoms
+and arrows. We set $\ord(o)=1$ for each atom and
+$\ord(A\to B)=\max(1+\ord(A),\ord(B))$. We count the order of
+the unknown separately from that of the equation's result.
+
+\href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{Pawe\l{}
+Urzyczyn's question} allows arbitrarily many atoms. A procedure for
+all such inputs would decide the one-atom subproblem. The first row
+below already precludes this. Each row describes a family of single
+equations. The type of the unknown may vary within the family.
+
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Construction & Order & Input signature & Target \\
+\midrule
+Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
+Direct queue & 7 & One atom, no constants & Church two \\
+Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The signature column restricts the equation. In the repository's
+\prooflink{research/problem.md}{general convention}, a closed witness
+may use extra atoms and typed constants. With spare constants we may
+close free parameters as well. All queue families admit a
+constant-free witness whenever they admit any witness.
+
+\paragraph{How to read the bounds.}
+The direct queue target is
+$\lambda f^{o\to o}\,x^o.\,f(f\,x)$, of order three.
+In the last two rows the full target is $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps $o$
+to $o$ or to a second atom. Only the last row restricts the number of
+calls. None of these bounds fixes the size of the unknown's type.
+
+\newpage
+\section{The fifth-order boundary}
+\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
+Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
+matching. A nonempty sequence of tiles must spell the same word
+along its two edges. Each compiled row applies the same fifth-order
+unknown to closed arguments and asks for $a:o$ or $c\,a$, where
+$c:o\to o$. Corollary 1.7(iii) gives a single ground equation with
+an additional binary symbol $p:o\to o\to o$. Together with
+\href{https://doi.org/10.1017/S0960129500003108}{Padovani's
+fourth-order decision result}~\cite{padovani}, this locates the boundary.
+
+Here is why packing rows works. For a row $L=R$, compare
+$p\,L\,R$ with $p\,R\,R$. Nest these pairs using $p$, ending in
+$a$. Equality of long normal forms at a rigid head forces equality
+of corresponding children. We recover each row with the same
+substitution, even if the witness itself uses $p$.
+
+There is one further obligation. Could extra constants give an answer
+when Tsukada's original problem has none? After separating the rows,
+the \prooflink{research/scans/ScanRows.lean}{transfer proof} collapses
+types to a single atom, keeps $c$ and sends other constants to functions
+returning $a$. A logical relation preserves the required ground
+observations. Ground completeness in the source signature gives a
+single solution of the original rows. The
+\prooflink{research/scans/ScanMachine.lean}{machine theorem} also
+checks that a finite program can print the equation. It uses
+\href{https://github.com/agent-tsukada/hom-lean}{Tsukada's Lean development}.
+
+A \prooflink{research/fixed_target/README.md}{further construction}
+using this reduction removes input constants and fixes the target
+to $\lambda f.f$ with $f:o\to o$, still at order five. It permits
+repeated uses of the unknown.
+
+\section{An independent proof by queues}
+A binary queue reads bits in the order in which they were written.
+For example, after writing $0$ and then $1$, the first read must return
+$0$. A substitution may refer to any earlier write. Simply exhibiting
+a term that implements each legal run would prove only one direction.
+
+A \queuefile{graph.md}{plan} records the commands and the earlier
+registers used at each command. Two games must accept the same plan.
+One checks the finite control and data. The other checks the order
+of the references. It can mark a cut in the sequence of writes and
+test a proposed read against that cut. A read at a wrong position
+cannot pass every cut. The plan may be arbitrarily long.
+
+\paragraph{The earlier order-eight construction.}
+Its \queuefile{control.md}{converse} must handle a callback that exits
+through an older continuation. Each step first probes the callback
+with two copies of a distinguished register. An older exit already
+determines the answer on that call. In the local case a logical
+relation gives a uniform return across all register pairs. This permits
+the \queuefile{AdvReduction.lean}{extraction of a legal computation}
+from an arbitrary successful replacement. An earlier
+\queuefile{experiments.md}{experiment} requiring witnesses to follow a
+script did not have this property.
+
+The \queuefile{packed.md}{fixed-target version} combines all tests into
+one Church numeral. Starting at $2$, it folds the tests from the right.
+The key observation for positive integers is
+\[
+   a^2 b=2\quad\Longleftrightarrow\quad a=1\ \text{and}\ b=2.
+\]
+A wrong factor of two cannot mask a wrong remainder of one. For rows
+that also transform the remainder, the proof uses a separate shape
+lemma for the three levels $1$, $2$ and $\geq3$. It handles zero and
+failed probes separately. Reading out the numeral through an observer gives the target
+\[
+  U=\lambda f^{o\to o}\,x^o\,g^{o\to r}.\ g\,(f\,(f\,x)),
+  \qquad o\ne r .
+\]
+The \queuefile{AdvPackTarget.lean}{equivalence} is exact. A successful
+queue run yields a witness, and a witness forces acceptance.
+
+\newpage
+\section{A direct return at order seven}
+A callback can remember an earlier argument. Imagine asking for the
+value of the identity at 2. A callback that always returns an older
+2 passes this test. Ask also for its value at 1 and compute
+$F(1)^2 F(2)$. The identity gives 2 and the other callback gives 8.
+
+Let $C=(o\to o)\to o\to o$, $A=C\to C$ and
+$T=C^d\to C$, where $C^d$ denotes $d$ curried arguments.
+A register has type $T$. The old construction returned an answer
+through $(A\to r)\to r$. Return $A$ directly and supply both
+initial registers as arguments. The resulting types are
+\[
+\begin{aligned}
+ H &= T \to A,\\
+ S &= T \to T \to (T\to T\to A)\to A,\\
+ Y &= T\to T\to H\to S\to S\to S\to A .
+\end{aligned}
+\]
+For $d\ge1$, their orders are $5,6,7$. The three commands write 1,
+write 0 and read. A single unknown of type $Y$ is used at many rows.
+The register arity $d$ grows with the controller. The
+\queuefile{AdvDirectFragment.lean\#L253}{syntax certificate} checks
+every subterm of both inputs and the constructed witnesses, including
+redexes. All use one atom, no constants and order at most seven.
+
+\paragraph{Why the second evaluation works.}
+Let $z$ collect all captured positive numbers and $y$ denote the local
+argument. An operation whose raw output is $F$ returns
+\[
+                        F(z,1)^2 F(z,y).
+\]
+Cap positive values at three. In each test row a polynomial $P$ in
+positive arithmetic predicts the raw value whenever it is below
+three. If the product is 1 or 2, then $F(z,1)=P(z,1)=1$ and the
+other prediction is also exact. A positive polynomial taking value
+one cannot contain an addition. Every factor of any product must
+also be one. In particular each captured coordinate used in $P$
+already equals one. Thus $P(z,y)=P(\mathbf{1},y)$ for all $y$.
+The \queuefile{AdvDirectPolynomial.lean\#L123}{formal argument} applies
+even when the prediction says nothing about large actual values.
+
+\paragraph{Why the same plan works across rows.}
+A separate polynomial for each row would let the solution choose a
+different register at each test. The
+\queuefile{AdvDirectWorld.lean\#L168}{logical relation} also tracks a
+single circuit across all rows. It treats an arbitrary typed term
+under its binders. Fresh endpoints distinguish genuine counts from
+arguments which discard an endpoint or add a fixed offset to it.
+After a positive sample, the \queuefile{AdvDirectRegister.lean\#L187}{child
+lemma} gives a circuit uniform in both newly supplied registers.
+Setting captured parameters to one therefore yields the same
+\queuefile{gates.md}{register tests} as in the earlier proof.
+
+A total of two forces a \queuefile{AdvDirectConverse.lean\#L91}{winning
+plan}. Conversely, the wire of an honest plan sends one to one on
+the relevant rows, so its extra factors disappear. The
+\queuefile{AdvDirectWitness.lean\#L266}{two directions} give an equation
+with right side $\lambda f\,x.\,f(f\,x)$.
+
+\paragraph{Why a decider is impossible.}
+Given a proposed machine $M$, build a controller that takes the code
+of a controller $d$, prints the equation for $d$ on its own code,
+and accepts if $M$ says no on those bits. Run the new controller on
+its own code. Calling the resulting equation $P$, we get
+\[
+  M\text{ says no on the code of }P
+  \quad\Longleftrightarrow\quad P\text{ has a solution}.
+\]
+This contradicts correctness on valid inputs alone. The
+\queuefile{AdvDirectMachine.lean\#L262}{checked diagonal argument}
+includes the printer and simulation. It imports no undecidability
+theorem from the fifth-order proof.
+
+\newpage
+\section{One occurrence, even after normalization}
+Use the order-seven type $Y$ from section 4. With $f,x$ in
+scope, let $q\,y$ be the left side applied to $f,x$ and let $w=f(f\,x)$.
+Bind a fresh $g:o\to o$ and ask for $Z:(Y\to o)\to o$ of order nine satisfying
+\[
+  \lambda f\,x\,g.\ Z\,(\lambda y.\ g\,(q\,y))
+  \quad\eqb\quad \lambda f\,x\,g.\ g\,w .
+\]
+Given a witness $t$, take $Z=\lambda k.k\,t$. Conversely, a solution
+has long form $\lambda k.k\,u$ where $u$ can call $k$ again. A rigid
+constant cannot be the head. Interpret all constants as returning the
+empty value and $g$ as returning a nonempty value.
+
+\textbf{Cancel first, erase second.}
+The two sides now have the same free head $g$, so their arguments
+have equal normal forms. Only now set $g$ to a constant function.
+Every copy of $k$ inside $u$ becomes a closed constant function.
+This gives a closed witness independent of $f,x$. The
+\queuefile{AdvMarker.lean\#L159}{lemma} works at arbitrary types.
+The \queuefile{AdvMarkerMachine.lean\#L133}{machine theorem}
+\queuefile{AdvMarkerFragment.lean\#L267}{counts one call}
+before and after normalization. Its argument can use $f,x,g$.
+The \queuefile{AdvMarkerMachine.lean\#L140}{repeated-call version}
+keeps order seven and can use the exact two-atom target from section 3.
+
+\section{What the earlier papers establish}
+The \prooflink{paper/paper.pdf}{earlier paper on bounds} gives a
+decision procedure through order four and sufficient tests at higher
+orders. Its question about general termination is superseded.
+A computable sufficient width on all solvable instances, combined
+with the \prooflink{formal/Whole.lean}{bounded test}, would give
+the impossible decision procedure.
+
+The \prooflink{paper/audit.pdf}{separate audit} gives counterexamples
+to the solution-size estimate in Theorem 9.11 of
+\href{https://lmcs.episciences.org/757/pdf}{Stirling's 2009 article}~\cite{stirling}.
+Failure of one estimate alone cannot establish undecidability.
+Neither reduction above uses that estimate. The general negative answer
+also leaves special instances, such as the retraction question, to be
+studied separately.
+
+\paragraph{Verification and sources.}
+The linked files refer to
+\prooflink{README.md}{revision \texttt{d3b2180}}.
+Run the following commands from its root. The first uses Lean 4.34.1.
+The remaining commands use Lean 4.33.1. They check the direct proof,
+the single-call proof and the full queue archive respectively.
+\begin{verbatim}
+python3.12 -B research/scans/check.py
+python3 -B research/undecidability/check.py --direct
+python3 -B research/undecidability/check.py --once
+python3 -B research/undecidability/check.py
+\end{verbatim}
+The \prooflink{research/scans/common/README.md}{joint check} compares
+the two encodings using the earlier queue construction with a variable
+target. Each proof verifies its own printer. This guide summarizes
+the proofs and their limits. Codex produced the project text and local
+development. There has been no external peer review of this guide.
+\begingroup
+\small
+\begin{thebibliography}{3}
+\bibitem{tsukada} T. Tsukada. \emph{Undecidability of Fifth-Order
+$\beta\eta$-Matching}. Hexagon 2612.02069v1, 2026, p.~4.
+\bibitem{padovani} V. Padovani. Decidability of fourth-order matching.
+\emph{Mathematical Structures in Computer Science} 10 (2000), 361--372.
+\bibitem{stirling} C. Stirling. Decidability of higher-order matching.
+\emph{Logical Methods in Computer Science} 5(3:2), 2009.
+\end{thebibliography}
+\endgroup
+\end{document}

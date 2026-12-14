@@ -1,6 +1,6 @@
 # Can the script restriction be removed?
 
-**Historical proposal.** See [the checked reduction](AdvReduction.lean)
+**Historical proposal.** See [the checked reduction](AdvReduction.lean#L322)
 and [proof map](README.md) for the current argument. In particular use
 [the numerical proof](guard.md) and [the callback proof](control.md)
 in place of the sketches below. The checked version uses the same input
@@ -80,7 +80,7 @@ unary answer cannot inspect variables bound inside the user's term.
 If it is called at all, its effective input is a number.
 
 Here is a proof strategy. Interpret o by natural counts with a separate
-failure ∞, as in [the counter](AdvCounter.lean). Constants go to
+failure ∞, as in [the counter](AdvCounter.lean#L41). Constants go to
 failure at the end of their arguments. Identify all counts at least
 3 and ∞ for comparisons. Vary the positive numerical inputs as part
 of the trial index. Keep a tape of independent ground endpoints. A

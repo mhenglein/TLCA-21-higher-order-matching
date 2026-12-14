@@ -1,21 +1,11 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/21481c5ac5ef26bc8a09f1051b6a1d88c2637799) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/2b2369f371832d4853561ad61ee7121da6a6d232)
+14 December 2026 · [Main](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/94ed88a0848f2d716f2b53a624001c5db8730db3) · [Issue 4](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/4) · [Previous draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/580be2d93fcb338dc30d0d880e93b3ef660db532)
 
-Main includes the verified work through `fb21feb6fa436e2133d861a66179005921d61e13` and supersedes prior drafts for those results. This snapshot uses research revision `fb21feb6fa436e2133d861a66179005921d61e13`. Any further sources below are provisional.
+Main supersedes the previously published parts of this draft. Older snapshots remain in the history. Do not merge these resumption notes onto main.
 
-## Where to resume
+The published queue reductions and current guide on main supersede this earlier checkpoint. The one-call result is at order nine. Order seven permits repeated calls.
 
-The two routes are complete. Main includes the joint encoding comparison and the separate fixed-target refinement. No automatic continuation. For independent review, reproduce research/scans/compare.py, then review the printer and extraction proof for the fixed-target construction.
+## Next check
 
-## Verification
-
-Check current ownership and read the issue before resuming. The integration check covered file integrity for provisional sources. Recheck any new claims and reconcile the inventories before publication. Keep this note off main.
-
-```sh
-python3 -B scripts/check.py
-```
-
-## Differences from the baseline
-
-Only this resumption note differs from main. Earlier drafts are retained in the history.
+No automatic continuation. Check the separate external review status before drawing conclusions about the Stirling audit.

@@ -25,7 +25,7 @@ These statements concern agreement for a fixed observation. They do not settle a
 
 Apply the numeral to a constant step returning y, starting at x. Zero gives x. Every strictly positive numeral gives y. Thus a pure test distinguishing zero in one direction provides an open term t with two projection requirements. Substituting F for its argument must give x. Substituting G must give y.
 
-[FixedZeroRows](FixedZeroRows.lean) decides those two requirements using the repository's [leaf solver](../undecidability/AdvRows.lean) and [cellularization](../../formal/CellDecision.lean). The converse needs an extra argument. The solver can use auxiliary types and constants. Interpret x as zero and y as one. [FixedPurify](FixedPurify.lean) collapses the other types and symbols, then abstracts the successor and base point. This produces a pure tester returning the right counts on the two pure inputs. Test both directions to decide agreement.
+[FixedZeroRows](FixedZeroRows.lean) decides those two requirements using the repository's [leaf solver](../undecidability/AdvRows.lean#L130) and [cellularization](../../formal/CellDecision.lean). The converse needs an extra argument. The solver can use auxiliary types and constants. Interpret x as zero and y as one. [FixedPurify](FixedPurify.lean) collapses the other types and symbols, then abstracts the successor and base point. This produces a pure tester returning the right counts on the two pure inputs. Test both directions to decide agreement.
 
 ## The reduction for positive n
 

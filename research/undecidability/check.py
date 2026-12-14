@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Clean, targeted replay of the adversarial results and their Lean dependencies."""
+"""Check the independent queue results and their Lean dependencies."""
 
+import argparse
 from collections import Counter
 import hashlib
 import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 FORMAL = HERE.parents[1] / "formal"
+sys.path.insert(1, str(FORMAL.parent / "scripts"))
+import lean_build
+
 REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 FORBIDDEN = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|"
@@ -22,7 +27,31 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def sources():
+def declarations(code, module):
+    namespace = None
+    for line in code.splitlines():
+        if line.startswith("namespace "):
+            name = line.split()[1]
+            require(not namespace and (name == "Matching.Adversary" or
+                                       name.startswith("Matching.Adversary.")), module)
+            namespace = name
+        elif line.startswith("end "):
+            require(namespace == line.split()[1], "Namespace mismatch in " + module)
+            namespace = None
+        elif line.startswith("theorem "):
+            require(namespace, "Theorem outside namespace in " + module)
+            yield namespace + "." + line.split()[1]
+    require(not namespace, "Unclosed namespace in " + module)
+
+
+TARGETS = {
+    "direct": ("AdvDirectMachine", "Seven.undecidable", "One atom at order seven"),
+    "once": ("AdvMarkerMachine", "Marked.one_atom_once", "One head call at order nine"),
+    "proof": ("AdvPackMachine", "Packed.undecidable", "Continuation proof at order eight"),
+}
+
+
+def sources(target=None):
     paths, names, visiting = {}, [], set()
 
     def add(module):
@@ -36,23 +65,34 @@ def sources():
         path = files[0]
         code = re.sub(r"/-.*?-/", "", path.read_text(), flags=re.S)
         require(not FORBIDDEN.search(code), "Unaudited declaration or tactic in " + module)
-        for dep in re.findall(r"^import (\w+)$", code, re.M):
+        for dep in lean_build.imports(code):
             add(dep)
         if path.parent == HERE:
-            namespace, = re.findall(r"^namespace ([\w.]+)$", code, re.M)
-            require(namespace.startswith("Matching.Adversary"), "Unexpected namespace " + namespace)
-            names.extend(namespace + "." + name for name in re.findall(r"^theorem (\S+)", code, re.M))
+            names.extend(declarations(code, module))
         visiting.remove(module)
         paths[module] = path
 
-    for source in sorted(HERE.glob("*.lean")):
-        add(source.stem)
+    if target:
+        module, theorem, _ = TARGETS[target]
+        add(module)
+        require("Matching.Adversary.Run." + theorem in names, "Missing " + theorem)
+    else:
+        for source in sorted(HERE.glob("*.lean")):
+            add(source.stem)
     require(names and len(names) == len(set(names)), "Empty or duplicate theorem list")
     return paths, names
 
 
 def main():
-    paths, names = sources()
+    parser = argparse.ArgumentParser(description=__doc__)
+    group = parser.add_mutually_exclusive_group()
+    for name, (_, _, description) in TARGETS.items():
+        group.add_argument("--" + name, dest="target", action="store_const", const=name,
+                           help=description + " and its imports")
+    lean_build.options(parser)
+    args = parser.parse_args()
+    paths, names = sources(args.target)
+    print(TARGETS[args.target][2] if args.target else "All queue results and experiments", flush=True)
 
     def digest():
         return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}
@@ -74,12 +114,8 @@ def main():
         version = run(binary / "lean", "--version")
         require("version 4.33.1," in version and REVISION in version, version)
         print(version, flush=True)
-        for module, path in paths.items():
-            result = run(*lean, "-o", folder / (module + ".olean"), path.name, cwd=path.parent)
-            require(not result, result)
-            if path.parent == HERE:
-                print("checked", module, flush=True)
-        print("compiled", len(paths), "modules including dependencies", flush=True)
+        lean_build.compile_all(paths, folder, binary / "lean", version,
+                               lambda cmd, cwd: run(*cmd, cwd=cwd), args)
 
         replay = folder / "Replay.lean"
         replay.write_text("".join(f"import {module}\n" for module in paths))
@@ -99,11 +135,12 @@ def main():
         for used, count in sorted(Counter(found.values()).items()):
             print(count, "theorems", used, flush=True)
         print("audited", len(names), "new theorems", flush=True)
-        log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
-        require(log == "replaying Replay with --fresh", log)
-        print(log, flush=True)
-        require(before == digest() and sources() == (paths, names), "Sources changed during replay")
-    print("PASS")
+        if not args.edit:
+            log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
+            require(log == "replaying Replay with --fresh", log)
+            print(log, flush=True)
+        require(before == digest() and sources(args.target) == (paths, names), "Sources changed during replay")
+    print("Edit check passed. Fresh replay skipped." if args.edit else "PASS")
 
 
 if __name__ == "__main__":

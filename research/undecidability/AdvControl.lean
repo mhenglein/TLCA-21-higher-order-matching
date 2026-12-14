@@ -1,5 +1,7 @@
 import AdvProtocol
 
+/-! # Extracting a common plan from any typed substitution -/
+
 /-! A first semantic layer for the arena interface.  This file is deliberately
     independent of the queue reduction.  The relation below records data
     expressions at atom `0` and one observer exit at atom `1`. -/
@@ -243,5 +245,305 @@ theorem fundamental {n : Nat} {Γ Θ : Ctx} {a : Ty}
         rw [he]
       rw [heq]
       exact hb
+
+end Matching.Adversary.Arena
+
+/-! At any type made solely from the data atom, the logical relation
+is exactly realization by an expression independent of the observers.
+A fresh data variable tests the arrow in the forward direction. -/
+namespace Matching.Adversary.Arena
+
+open Powers (Model Counts)
+variable {D : Type} {L : Language D}
+
+theorem pure_iff {n : Nat} {Γ : Ctx} {a : Ty} (ha : Pure a) {f : Family D n Γ a} :
+    Good (L := L) a f ↔ ∃ v : Value D n Γ a, Data L a v ∧ ∀ w z k, f w z k = v w z := by
+  induction a generalizing Γ n with
+  | atom i =>
+    change i = 0 at ha
+    subst i
+    rfl
+  | arr a b p q =>
+    constructor
+    · intro h
+      let x : Family D n (a :: Γ) a := fun _ z _ => z .vz
+      have g : Good (L := L) a x := (p ha.1).mpr ⟨_,.var .vz,fun _ _ _ => rfl⟩
+      have r := h (idIndex n) shift id x g
+      obtain ⟨v,s,k⟩ := (q ha.2).mp r
+      refine ⟨_,.lam s,?_⟩
+      intro w z l
+      funext y
+      have m := k w (extend (a := a) y z) l
+      simp only [rebase,pull_id] at m
+      exact m
+    · rintro ⟨v,s,k⟩
+      intro m Δ ρ σ τ x h
+      obtain ⟨y,u,l⟩ := (p ha.1).mp h
+      apply (q ha.2).mpr
+      refine ⟨_,.app (data_rebase s ρ σ) u,?_⟩
+      intro w z c
+      exact congr (k _ _ _) (l _ _ _)
+
+end Matching.Adversary.Arena
+
+/-! The child interface. At the pair of ghost inputs one permitted
+exit skips the continuation. The other exit has one data expression
+covering every possible input pair. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
+  {L : Language D} {e : Engine D T}
+
+def ChildCases (L : Language D) (e : Engine D T) (h : Family D n [] (Child T)) :=
+  (∃ y : Family D n [] Ans, Good (L := L) Ans y ∧ ∀ w z k (c : Model Obs),
+    h w z k (e.token w.mode (w.slots none)) (e.token w.mode (w.slots none)) c = y w z k) ∨
+  (∃ u : Row D (n+2) → Model A, Term L A u ∧ ∀ w z k (i : D × D) (c : Model Obs),
+    h w z k (e.token w.mode i.1) (e.token w.mode i.2) c = c (u (more w i)))
+
+theorem empty_env (z : Assignment Counts []) : @Eq (Assignment Counts []) z nil := by
+  funext _ i
+  cases i
+
+theorem as_term (p : Pure a) {v : Family D n [] a} (h : Good (L := L) a v) :
+    ∃ s : Row D n → Model a, Term L a s ∧ ∀ w z k, v w z k = s w := by
+  obtain ⟨s,u,l⟩ := (pure_iff p).mp h
+  have r : (fun w (_ : Assignment Counts []) => s w nil) = s := by
+    funext w z
+    exact congrArg (fun t : Assignment Counts [] => s w t) (empty_env z).symm
+  refine ⟨fun w => s w nil,?_,?_⟩
+  · unfold Term
+    rw [r]
+    exact u
+  · intro w z k
+    rw [l,empty_env z]
+
+theorem good_primitive (p : Pure a) {s : Row D n → Model a} (h : L.atom a s) :
+    Good (L := L) (Γ := Γ) a (fun w _ _ => s w) :=
+  (pure_iff p).mpr ⟨_,.atom h,fun _ _ _ => rfl⟩
+
+theorem pure_answer : Pure A := by
+  have c : Pure C := ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
+  exact ⟨c,c⟩
+
+theorem good_token (p : Valid L e) (j : Name n) :
+    Good (L := L) (Γ := Γ) T (fun w _ _ => e.token w.mode (w.slots j)) :=
+  good_primitive p.pure (p.token _)
+
+theorem good_observer (i : Nat) :
+    Good (L := L) (n := n) (Γ := Γ) Obs (fun _ _ k => k i) := by
+  intro m Δ ρ σ τ v h
+  cases Δ with
+  | cons => exact True.intro
+  | nil =>
+    obtain ⟨s,u,l⟩ := as_term pure_answer h
+    exact Or.inr ⟨τ i,s,u,fun w z k => congrArg (k (τ i)) (l w z k)⟩
+
+end Matching.Adversary.Arena
+
+/-! Supply two new registers and a new observer, then read the single
+uniform exit. Returning through the fresh observer gives a data term
+for every pair. Any older exit can be specialized at the ghost pair. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
+  {L : Language D} {e : Engine D T}
+
+
+def ghostIndex (n : Nat) : Index (n+2) n :=
+  Queue.extendBy none (Queue.extendBy none some)
+
+def pushObs (c : Model Obs) (k : Kappa) : Kappa
+  | 0 => c
+  | i+1 => k i
+
+theorem forget_pair (w : Row D n) (i : D × D) :
+    pull (olderIndex n) (more w i) = w := by
+  have f : (more w i).slots ∘ point (olderIndex n) = w.slots := by
+    funext j
+    cases j <;> rfl
+  rw [pull,f]
+  rfl
+
+theorem ghost_pair (w : Row D n) :
+    pull (ghostIndex n) w = more w (w.slots none,w.slots none) := by
+  unfold pull more
+  congr 1
+  funext j
+  rcases j with _|j
+  · rfl
+  cases j using Fin.cases with
+  | zero => rfl
+  | succ i => cases i using Fin.cases <;> rfl
+
+theorem ghost_term {u : Row D (n+2) → Model A} (q : Term L A u) :
+    Term L A (fun w => u (more w (w.slots none,w.slots none))) := by
+  have p := data_rebase q (ghostIndex n) (fun i => i)
+  simp only [ghost_pair] at p
+  exact p
+
+def probeChild (e : Engine D T) (h : Family D n [] (Child T)) : Family D (n+2) [] Ans :=
+  fun w z k => h (pull (olderIndex n) w) z (fun i => k (i+1))
+    (e.token w.mode (w.slots (some 0))) (e.token w.mode (w.slots (some 1))) (k 0)
+
+theorem probe_good (p : Valid L e) {h : Family D n [] (Child T)}
+    (q : Good (L := L) (Child T) h) :
+    Good (L := L) Ans (probeChild e h) := by
+  exact good_app (good_app (good_app
+    (good_rebase (a := Child T) (f := h) (L := L) q (olderIndex n)
+      (Δ := []) (fun i => i) Nat.succ)
+    (good_token p (some 0))) (good_token p (some 1))) (good_observer 0)
+
+theorem probe_eval (h : Family D n [] (Child T)) (w : Row D n) (z) (k) (i : D × D)
+    (c : Model Obs) :
+    probeChild e h (more w i) z (pushObs c k) =
+      h w z k (e.token w.mode i.1) (e.token w.mode i.2) c := by
+  rw [probeChild,forget_pair]
+  rfl
+
+theorem child_cases (p : Valid L e) {h : Family D n [] (Child T)}
+    (q : Good (L := L) (Child T) h) : ChildCases L e h := by
+  rcases probe_good p q with b|⟨j,u,c,b⟩
+  · refine Or.inl ⟨fun _ _ _ => none,Or.inl (fun _ _ _ => rfl),?_⟩
+    intro w z k f
+    exact (probe_eval (e := e) h w z k (w.slots none,w.slots none) f).symm.trans (b _ _ _)
+  · cases j with
+    | zero =>
+      refine Or.inr ⟨u,c,?_⟩
+      intro w z k i f
+      exact (probe_eval (e := e) h w z k i f).symm.trans (b _ _ _)
+    | succ j =>
+      refine Or.inl ⟨fun w _ k => k j (u (more w (w.slots none,w.slots none))),
+        Or.inr ⟨j,_,ghost_term (u := u) c,fun _ _ _ => rfl⟩,?_⟩
+      intro w z k f
+      exact (probe_eval (e := e) h w z k (w.slots none,w.slots none) f).symm.trans (b _ _ _)
+
+end Matching.Adversary.Arena
+
+/-! At the final answer atom the data context is empty. Each actual
+argument is now a closed expression, so the board's two closure rules
+can be applied. An escape instead preserves the earlier answer. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
+  {L : Language D} {e : Engine D T}
+
+def ChildLaw (L : Language D) (e : Engine D T) :=
+  ∀ {n} {h : Family D n [] (Child T)}, Good (L := L) (Child T) h → ChildCases L e h
+
+theorem done_application (p : Valid L e)
+    {s : Family D n [] T} {k : Family D n [] Obs}
+    (hs : Good (L := L) T s) (hk : Good (L := L) Obs k) :
+    Good (L := L) Ans (fun w z l =>
+      k w z l (e.done w.mode (w.slots none) (s w z l))) := by
+  obtain ⟨x,a,b⟩ := as_term p.pure hs
+  simp only [b]
+  exact good_app hk (good_primitive (Γ := []) pure_answer (p.done a))
+
+theorem join_application (p : Valid L e) (a : Act)
+    {s t : Family D n [] T} {k : Family D n [] Obs} {u : Row D (n+2) → Model A}
+    (hs : Good (L := L) T s) (ht : Good (L := L) T t) (hk : Good (L := L) Obs k)
+    (hu : Term L A u) :
+    Good (L := L) Ans (fun w z l => k w z l
+      (e.join w.mode (w.slots none) a (s w z l) (t w z l) (fun i => u (more w i)))) := by
+  obtain ⟨x,b,c⟩ := as_term p.pure hs
+  obtain ⟨y,d,f⟩ := as_term p.pure ht
+  simp only [c,f]
+  exact good_app hk (good_primitive (Γ := []) pure_answer (p.join b d hu a))
+
+theorem action_application (p : Valid L e) (a : Act)
+    {s t : Family D n [] T} {h : Family D n [] (Child T)} {k : Family D n [] Obs}
+    (hs : Good (L := L) T s) (ht : Good (L := L) T t) (hh : ChildCases L e h)
+    (hk : Good (L := L) Obs k) :
+    Good (L := L) Ans (fun w z l => e.action w.mode (w.slots none) a
+      (s w z l) (t w z l) (h w z l) (k w z l)) := by
+  rcases hh with ⟨y,g,q⟩|⟨u,r,q⟩
+  · have m : (fun w z l => e.action w.mode (w.slots none) a
+        (s w z l) (t w z l) (h w z l) (k w z l)) = y :=
+      funext fun w => funext fun z => funext fun l => e.escapes _ _ _ _ _ _ _ _ (q w z l)
+    rw [m]
+    exact g
+  · have m : (fun w z l => e.action w.mode (w.slots none) a
+        (s w z l) (t w z l) (h w z l) (k w z l)) =
+        (fun w z l => k w z l (e.join w.mode (w.slots none) a
+          (s w z l) (t w z l) (fun i => u (more w i)))) :=
+      funext fun w => funext fun z => funext fun l => e.returns _ _ _ _ _ _ _ _ (q w z l)
+    rw [m]
+    exact join_application p a hs ht hk r
+
+end Matching.Adversary.Arena
+
+/-! Control application commutes with all three extensions. A renaming
+of registers preserves the distinguished slot used for the first call. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
+  {L : Language D} {e : Engine D T}
+
+theorem good_stop (p : Valid L e) :
+    Good (L := L) (n := n) (Γ := Γ) (Halt T)
+      (fun w _ _ s k => k (e.done w.mode (w.slots none) s)) := by
+  intro m Δ ρ σ τ s h j Θ f g l k q
+  cases Θ with
+  | cons => exact True.intro
+  | nil => exact done_application p (good_rebase h f g l) q
+
+theorem good_step (p : Valid L e) (c : ChildLaw L e) (a : Act) :
+    Good (L := L) (n := n) (Γ := Γ) (Step T)
+      (fun w _ _ => e.action w.mode (w.slots none) a) := by
+  intro m Δ ρ σ τ s hs
+  intro j Θ r u v t ht
+  intro l Ξ f g x h hh
+  intro i Φ b d y k hk
+  cases Φ with
+  | cons => exact True.intro
+  | nil =>
+    exact action_application p a
+      (good_rebase (good_rebase (good_rebase hs r u v) f g x) b d y)
+      (good_rebase (good_rebase ht f g x) b d y)
+      (c (h := rebase h b d y) (good_rebase (a := Child T) (f := h) (L := L) hh b d y)) hk
+
+theorem good_witness (x : Tm [] (Goal T)) :
+    Good (L := L) (n := n) (Γ := Γ) (Goal T) (fun _ _ _ => eval dark nil x) :=
+  fundamental (L := L) (n := n) (Γ := Γ) x
+    (fun i _ _ _ => nil i) (fun i => nomatch i)
+
+theorem good_execution (p : Valid L e) (c : ChildLaw L e) (x : Tm [] (Goal T)) :
+    Good (L := L) (Γ := []) Ans
+      (fun w _ k => execute e (eval dark nil x) w (k 0)) := by
+  have a : Good (L := L) (n := 1) (Γ := []) (Goal T) (fun _ _ _ => eval dark nil x) :=
+    good_witness x
+  exact good_app (good_app (good_app (good_app (good_app (good_app a
+    (good_token p (some 0))) (good_stop p)) (good_step p c (.put true)))
+    (good_step p c (.put false))) (good_step p c .get)) (good_observer 0)
+
+theorem extracts (p : Valid L e) (c : ChildLaw L e) (x : Tm [] (Goal T)) :
+    Extracts L e x := by
+  rcases good_execution p c x with k|⟨i,v,h,k⟩
+  · exact Or.inl (fun w f => k w nil (fun _ => f))
+  · exact Or.inr ⟨v,h,fun w f => k w nil (fun _ => f)⟩
+
+end Matching.Adversary.Arena
+
+/-! The control theorem is uniform in the data language and the
+implementation of the four commands. It applies to all witness terms. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
+  {L : Language D} {e : Engine D T}
+
+
+theorem extract_control (p : Valid L e) (x : Tm [] (Goal T)) :
+    Extracts L e x :=
+  extracts p (fun h => child_cases p h) x
 
 end Matching.Adversary.Arena

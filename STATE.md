@@ -1,21 +1,25 @@
 # Research status on 14 December 2026
 
-[Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
+[Current guide](paper/matching.pdf) · [Editable source](paper/matching.tex) · [Earlier bounds](paper/paper.pdf) · [Stirling audit](paper/audit.pdf) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
 ## Decision status
 
 **Undecidable.** [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative result at order five. The repository now has two proofs.
 
-* The [independent proof](research/undecidability/diagonal.md) builds a finite queue controller and makes it simulate a proposed machine on a matching problem about its own code. [Lean rules out a decider and recognition of negative instances](research/undecidability/AdvPackMachine.lean) for one constant-free equation over two atoms with one order-eight unknown and [the same right side of order three](research/undecidability/packed.md) in every instance. No witness restrictions or external undecidability premises are needed.
+* The [independent queue proof](research/undecidability/direct.md) uses one atom, no constants, one order-seven unknown and the same target `λf x. f (f x)` on every input. [Lean rules out a decider and a recognizer for negative instances](research/undecidability/AdvDirectMachine.lean#L266). The argument covers arbitrary well-typed substitutions. Each positive instance constructed by the reduction also has a pure witness. All subterms of both inputs and this witness have order at most seven.
+* With the [fixed target `λf x g. g (f (f x))`](research/undecidability/marker.md), [one head occurrence](research/undecidability/AdvMarkerMachine.lean#L133) suffices at order nine. The count is one both before and after normalization. The argument can use the three target binders. Repeated calls suffice at order seven. Both results work with one atom and also with [the exact earlier two-atom target](research/undecidability/AdvMarkerMachine.lean#L140).
+* The earlier [continuation proof](research/undecidability/packed.md) and [origin argument](research/undecidability/origin.md) remain checked at orders eight and ten.
 * The [transfer of Tsukada's proof](research/scans/README.md) reaches one ground equation at order five with one atom. [Further results using that proof](research/fixed_target/README.md) include the fixed pure identity target, a [ground-target classification](research/fixed_target/ground.md) and [pure contextual equivalence at a fixed numeral](research/fixed_target/observation.md).
 
 [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
 
-See [reproduction instructions](README.md#reproduce). The papers above and the research plan below predate the negative results. In particular, a uniform computable sufficient width for all solvable inputs would decide matching by the existing [bounded test](formal/Whole.lean). The undecidability proofs preclude such a bound.
+[Check the independent proof](research/undecidability/README.md#reproduce-the-checks) in 47 modules with `python3 -B research/undecidability/check.py --direct`. The order-nine proof adds four modules with `--once`. The earlier order-eight proof takes 40 modules with `--proof`. Omit the selection flags for the full archive and [experiments](research/undecidability/experiments.md).
+
+See [reproduction instructions](README.md#reproduce). The two earlier papers and the research plan below predate the negative results. In particular, a uniform computable sufficient width for all solvable inputs would decide matching by the existing [bounded test](formal/Whole.lean). The undecidability proofs preclude such a bound.
 
 ## Earlier research plan
 
-* **75% for the independent decision proof.** [Main PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex). Seek a computable sufficient width or another stopping proof for unrestricted positive simply typed βη matching with arbitrarily many base types. Use the verified foundation. Do not depend on disputed steps in Stirling. Test special cases only when they address a specific general step. Finish the Lean proof of termination, soundness and completeness, then repeat the axiom audit, clean kernel replay and independent review.
+* **75% for the independent decision proof.** [Earlier PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex). Seek a computable sufficient width or another stopping proof for unrestricted positive simply typed βη matching with arbitrarily many base types. Use the verified foundation. Do not depend on disputed steps in Stirling. Test special cases only when they address a specific general step. Finish the Lean proof of termination, soundness and completeness, then repeat the axiom audit, clean kernel replay and independent review.
 * **25% for the proof audit.** [Audit PDF](paper/audit.pdf) · [LaTeX](paper/audit.tex). Check both counts, their assumptions and possible repairs, unfolding and extraction. Distinguish false intermediate statements, unsupported inferences and open verification questions. Keep the attribution and exact source references. A problem in one proof does not refute decidability.
 
 Publish only independently established results and public sources. Record which arguments have Lean proofs. Preserve the stable main paper paths and build both PDFs from their editable sources. Keep all project changes here.

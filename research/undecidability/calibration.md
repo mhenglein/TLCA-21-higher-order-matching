@@ -22,7 +22,7 @@ Its only free variables are its inputs at C.
    return failure. Give a closed C term the successor function, which
    preserves failure, and the starting value 0. A result n is equivalent
    to the original term being exactly the numeral n.
-   [AdvCounter.recognize](AdvCounter.lean) compares the count with
+   [recognize](AdvCounter.lean#L121) compares the count with
    evaluation in the repository's tree model.
 
 2. On positive inputs either every test of a body fails to give a
@@ -33,21 +33,21 @@ Its only free variables are its inputs at C.
    Apply a unary function to a fresh coordinate. It must either ignore
    that coordinate or shift it by a polynomial. Repeating it a positive
    number of times keeps the constant case fixed and multiplies the
-   shift in the other case. [AdvWorld](AdvWorld.lean) checks the
+   shift in the other case. [World](AdvProduct.lean#L165) checks the
    argument for all types using an infinite supply of coordinates.
 
 3. At all ones, the value of a polynomial is the sum of its
    coefficients. A value of 1 leaves just one product of variables.
    A value of 2 at all twos forces that product to have length one.
-   [AdvPolynomial](AdvPolynomial.lean) and
-   [AdvCalibration.calibrated](AdvCalibration.lean) prove this
+   [Polynomial](AdvProduct.lean#L89) and
+   [calibrated](AdvProduct.lean#L358) prove this
    for every finite arity, including the impossible zero-input case.
 
 4. Consider two consecutive functions S and E at C → C. Suppose
    E(S 1) = 1 and E(S 2) = 2. If S always gives non-numerals on
    positive inputs, both results would survive replacing S's output
    by the same numeral 1. That would give two answers to E 1.
-   [AdvErasure.erase](AdvErasure.lean) proves the replacement fact.
+   [erase](AdvProduct.lean#L511) proves the replacement fact.
    In the counter model, recovering a count from a failed subterm
    requires a function that ignores its argument in the tree model.
 
@@ -55,13 +55,13 @@ Its only free variables are its inputs at C.
    too, again impossible. Write a = S 1 and b = S 2, both positive.
    E's polynomial takes 1 at a and 2 at b. It must be a nonconstant
    monomial with coefficient one. Hence a = 1 and b = 2.
-   [AdvFactor.factors_fix](AdvFactor.lean) proves the equivalence
+   [factors_fix](AdvProduct.lean#L631) proves the equivalence
    for any two closed functions. Induction and step 3 give
-   [AdvChain.single_equation](AdvChain.lean) with a fixed packed target.
+   [single_equation](AdvProduct.lean#L717) with a fixed packed target.
 
 A separate way to combine demands is Church multiplication
 M s t = λf. s (t f). For arbitrary closed s and t, M s t = 1 if and
-only if s = 1 and t = 1. [AdvProduct.join_one](AdvProduct.lean) includes
+only if s = 1 and t = 1. [join_one](AdvProduct.lean#L443) includes
 the case where one term contains a constant that the other could erase.
 
 The polynomial part is related to Schwichtenberg's characterization

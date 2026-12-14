@@ -35,10 +35,10 @@ X = λy. y (λq₁. y (λq₂. … y (λqₙ. U) … ))
 ```
 
 The only free variables of U are among the qᵢ. Constants are allowed.
-By [the exact multiplication test](AdvProduct.lean), a call to Y
+By [the exact multiplication test](AdvProduct.lean#L368), a call to Y
 returns 1 exactly when *both* subcalls return 1. This holds even when
 the subcalls do not return numerals. Thus this prefix wins precisely
-when U gives 1 on every T/F string. [AdvBranchHost.fixed_iff](AdvBranchHost.lean)
+when U gives 1 on every T/F string. [fixed_iff](AdvBranchPort.lean#L412)
 proves this for one fixed instance of the repository's `Problem`.
 
 ## What the tester can ask
@@ -48,7 +48,7 @@ the qᵢ and asks whether the result equals 1. It can use any rigid
 constants. A negative answer is available as well. Grant the tester
 the entire class of U under mutual [cellular tracking](../../formal/Terminal.lean).
 In particular it can use any number of leaf observations for free.
-[AdvBranchRow.leaves](AdvBranchRow.lean) also covers substituting open
+[leaves](AdvBranchPort.lean#L297) also covers substituting open
 terms and using the substituted body repeatedly in a context.
 
 We require that every body in this class giving the same answers as a
@@ -62,7 +62,7 @@ context before sampling it.
 
 ## One sample can reject at most one alternative
 
-Use the identity I and the [control N](AdvTrim.lean) that turns a
+Use the identity I and the [control N](AdvProduct.lean#L5) that turns a
 positive Church numeral into 1. At each q form two functions at C → C.
 
 ```text
@@ -78,7 +78,7 @@ Even for an arbitrary closed q passing the check, both functions
 preserve 1. By the [polynomial result](calibration.md), each function
 on positive inputs must be a power m ↦ mᵏ, possibly with k = 0.
 The second check forces at least one exponent to be zero. So at least
-one side sends every positive input to 1. [AdvBranchPort](AdvBranchPort.lean)
+one side sends every positive input to 1. [BranchPort](AdvBranchPort.lean#L5)
 proves precisely the two consequences needed here.
 
 Use M to combine the checks for all positions with the result of
@@ -100,9 +100,9 @@ own row and 1 on every other row. Each alternative therefore loses
 the original matching problem. Every one of them needs a different
 sample to rule it out.
 
-[AdvBranchBody](AdvBranchBody.lean) builds the typed terms.
-[AdvBranchRow.at_most_one](AdvBranchRow.lean) proves the arbitrary
-sample bound. [AdvBranchCount](AdvBranchCount.lean) proves the lower
+[BranchBody](AdvBranchPort.lean#L135) builds the typed terms.
+[at_most_one](AdvBranchPort.lean#L268) proves the arbitrary
+sample bound. [BranchCount](AdvBranchPort.lean#L436) proves the lower
 bound in `necessary` and the matching upper bound in `sufficient` and
 `exact_count`. See the [replay instructions](README.md#reproduce-the-checks).
 

@@ -1,4 +1,102 @@
-import AdvProbeClass
+import AdvTraceWord
+import AdvProtocol
+
+/-! # Recognizing iteration and counting up to three -/
+
+/-! Pointwise data in the numerical proof must be definable. Outside
+the closed world we allow one unary successor and one zero endpoint.
+There is no quantification over arbitrary set-theoretic numerals. -/
+namespace Matching.Adversary.Probe
+
+open Trim
+open Powers (Model dark nil Counts up power count)
+open Trace (Bits Word Base Ops emit insert)
+variable {a b : Ty} {Γ : Ctx} {J : Type}
+
+def realizes (e : Assignment Counts Γ) (v : Model a) :=
+  ∃ t : Tm Γ a, eval dark e t = v
+
+def actual : Assignment Counts [o,U] :=
+  extend (D := Counts) (a := o) (some 0) (extend (D := Counts) (a := U) up nil)
+
+def regular (a : Ty) (v : Model a) := realizes actual v
+def closed (a : Ty) (v : Model a) := realizes nil v
+
+theorem realizes.app {e : Assignment Counts Γ} {f : Model (a ⇒ b)} {x : Model a}
+    (h : realizes e f) (p : realizes e x) : realizes e (f x) := by
+  obtain ⟨t,rfl⟩ := h
+  obtain ⟨u,rfl⟩ := p
+  exact ⟨.app t u,rfl⟩
+
+theorem closed_regular {v : Model a} (h : closed a v) : regular a v := by
+  obtain ⟨t,rfl⟩ := h
+  refine ⟨sub empty t,?_⟩
+  rw [eval_sub]
+  congr 1
+  funext _ i
+  cases i
+
+theorem regular_ground (v : Base) : regular o v := by
+  cases v with
+  | none => exact ⟨.con 0,rfl⟩
+  | some n =>
+    induction n with
+    | zero => exact ⟨.var .vz,rfl⟩
+    | succ n ih =>
+      obtain ⟨t,h⟩ := ih
+      exact ⟨.app (.var (.vs .vz)) t,congrArg up h⟩
+
+theorem count_closed (n : Nat) : closed C (count n) :=
+  ⟨Powers.numeral n,funext fun f => funext (Powers.eval_numeral dark nil n f)⟩
+
+def symbols (f : Base → Base) : Ops := insert f (fun _ => up)
+
+theorem zero_before (s : Bits J) (w : Word J) (v : Base)
+    (h : emit s (symbols id) w v = some 0) : v = some 0 := by
+  induction w generalizing v with
+  | empty => exact h
+  | letter i =>
+    cases i with
+    | zero => exact h
+    | succ i =>
+      change up v = some 0 at h
+      cases v <;> cases h
+  | seq _ _ p q => exact q _ (p _ h)
+  | gate i w k =>
+    rw [emit] at h
+    split at h
+    · exact k _ h
+    · exact h
+
+theorem power_sum (f : Base → Base) (n m : Nat) (v : Base) :
+    power f n (power f m v) = power f (n+m) v := by
+  induction n with
+  | zero => rw [Nat.zero_add]; rfl
+  | succ n ih => rw [power,ih,Nat.succ_add,power]
+
+theorem free_iterator (s : Bits J) (w : Word J)
+    (h : emit s (symbols id) w (some 0) = some 0) :
+    ∃ n, ∀ f x, emit s (symbols f) w x = power f n x := by
+  induction w with
+  | empty => exact ⟨0,fun _ _ => rfl⟩
+  | letter i =>
+    cases i with
+    | zero => exact ⟨1,fun _ _ => rfl⟩
+    | succ i => cases h
+  | seq a b p q =>
+    have k := zero_before s a _ h
+    obtain ⟨m,u⟩ := q k
+    rw [emit,k] at h
+    obtain ⟨n,v⟩ := p h
+    exact ⟨n+m,fun f x => by rw [emit,u,v,power_sum]⟩
+  | gate i w k =>
+    cases e : s i
+    · exact ⟨0,fun f x => by rw [emit,e]; rfl⟩
+    · rw [emit,e,if_pos rfl] at h
+      obtain ⟨n,p⟩ := k h
+      exact ⟨n,fun f x => by rw [emit,e,if_pos rfl,p]⟩
+
+end Matching.Adversary.Probe
 
 /-! The identity probe recovers a genuine iterator in the entire
 function-space model, including on arguments that are not shifts. -/
@@ -64,5 +162,180 @@ theorem read_count (n : Nat) : count n Powers.up (some 0) = some n := by
   induction n with
   | zero => rfl
   | succ n ih => exact congrArg Powers.up ih
+
+end Matching.Adversary.Probe
+
+/-! Three positive levels. Numerical circuits need only distinguish
+one, two and larger answers. The separate level zero is used for
+offsets, never for a circuit input. -/
+namespace Matching.Adversary.Probe
+
+open Trace (Base)
+open Powers (offset power)
+
+inductive Level
+  | one | two | big
+  deriving DecidableEq, Repr
+
+def Level.num : Level → Nat
+  | .one => 1
+  | .two => 2
+  | .big => 3
+
+def Level.of (n : Nat) : Level :=
+  if n ≤ 1 then .one else if n = 2 then .two else .big
+
+def Level.add (x y : Level) : Level := .of (x.num + y.num)
+def Level.mul (x y : Level) : Level := .of (x.num * y.num)
+
+theorem Level.positive (x : Level) : 0 < x.num := by cases x <;> decide
+theorem Level.bound (x : Level) : x.num ≤ 3 := by cases x <;> decide
+theorem Level.onto (x : Level) : Level.of x.num = x := by cases x <;> rfl
+
+theorem Level.truncate {n : Nat} (h : 0 < n) :
+    (Level.of n).num = min n 3 := by
+  unfold Level.of
+  split
+  · change 1 = _; omega
+  · split
+    · change 2 = _; omega
+    · change 3 = _; omega
+
+theorem Level.add_num (x y : Level) : (x.add y).num = min (x.num + y.num) 3 := by
+  cases x <;> cases y <;> rfl
+
+theorem Level.mul_num (x y : Level) : (x.mul y).num = min (x.num * y.num) 3 := by
+  cases x <;> cases y <;> rfl
+
+def cap : Base → Nat
+  | none => 3
+  | some n => min n 3
+
+theorem cap_bound (x : Base) : cap x ≤ 3 := by
+  cases x with
+  | none => exact Nat.le_refl _
+  | some n => exact Nat.min_le_right n 3
+
+theorem cap_small {x : Base} {n : Nat} (h : cap x = n) (b : n < 3) : x = some n := by
+  cases x <;> simp only [cap] at h
+  · omega
+  · congr 1; omega
+
+theorem cap_offset (n : Nat) (x : Base) :
+    cap (offset n x) = min (n + cap x) 3 := by
+  cases x with
+  | none => exact (Nat.min_eq_right (show 3 ≤ n + 3 by omega)).symm
+  | some i =>
+    change min (n+i) 3 = min (n + min i 3) 3
+    omega
+
+theorem cap_shift {u v : Base} (h : cap u = cap v) {n m : Nat}
+    (k : min n 3 = min m 3) : cap (offset n u) = cap (offset m v) := by
+  rw [cap_offset,cap_offset,h]
+  omega
+
+theorem min_mul {n m i j : Nat} (h : min n 3 = min m 3) (k : min i 3 = min j 3) :
+    min (n*i) 3 = min (m*j) 3 := by
+  by_cases l : n = 0
+  · simp [l,show m = 0 by omega]
+  by_cases r : i = 0
+  · simp [r,show j = 0 by omega]
+  by_cases a : n = m ∧ i = j
+  · rw [a.1,a.2]
+  have f := Nat.le_mul_of_pos_right n (show 0 < i by omega)
+  have g := Nat.le_mul_of_pos_left i (show 0 < n by omega)
+  have b := Nat.le_mul_of_pos_right m (show 0 < j by omega)
+  have c := Nat.le_mul_of_pos_left j (show 0 < m by omega)
+  omega
+
+theorem cap_iterate (f : Base → Base) (d : Nat)
+    (h : ∀ x, cap (f x) = cap (offset d x)) (n : Nat) (x : Base) :
+    cap (power f n x) = cap (offset (n*d) x) := by
+  induction n with
+  | zero => rw [power,Nat.zero_mul,Powers.offset_zero]
+  | succ n ih =>
+    rw [power,h,Nat.succ_mul,Nat.add_comm (n*d),← Powers.offset_add]
+    exact cap_shift ih rfl
+
+end Matching.Adversary.Probe
+
+/-! A circuit is uniform in all rows. The only row-dependent operations
+are the specified unary gates. Each input is a positive integer. -/
+namespace Matching.Adversary.Probe
+
+abbrev Gates (R : Type) := (R → Level → Level) → Prop
+abbrev Formula (R I : Type) := R → (I → Level) → Level
+
+inductive Circuit {R I : Type} (G : Gates R) : Formula R I → Prop where
+  | fixed (v : Level) : Circuit G (fun _ _ => v)
+  | input (i : I) : Circuit G (fun _ x => x i)
+  | add {v w : Formula R I} : Circuit G v → Circuit G w →
+      Circuit G (fun r x => (v r x).add (w r x))
+  | mul {v w : Formula R I} : Circuit G v → Circuit G w →
+      Circuit G (fun r x => (v r x).mul (w r x))
+  | apply {f : R → Level → Level} {v : Formula R I} : G f → Circuit G v →
+      Circuit G (fun r x => f r (v r x))
+
+variable {R I J : Type} {G : Gates R}
+
+theorem Circuit.plug {v : Formula R I} (h : Circuit G v) (w : I → Formula R J)
+    (p : ∀ i, Circuit G (w i)) : Circuit G (fun r x => v r (fun i => w i r x)) := by
+  induction h with
+  | fixed k => exact .fixed k
+  | input i => exact p i
+  | add _ _ a b => exact .add a b
+  | mul _ _ a b => exact .mul a b
+  | apply f _ a => exact .apply f a
+
+abbrev Pos := { n : Nat // 0 < n }
+abbrev Point (R I : Type) := R × (I → Pos)
+
+def grade (n : Pos) := Level.of n.val
+def grades (x : I → Pos) := fun i => grade (x i)
+def number (x : Level) : Pos := ⟨x.num,x.positive⟩
+
+theorem grade_num (n : Pos) : (grade n).num = min n.val 3 := Level.truncate n.property
+theorem grade_number (x : Level) : grade (number x) = x := x.onto
+
+def Real (G : Gates R) (f : Point R I → Level) :=
+  ∃ v : Formula R I, Circuit G v ∧ ∀ z, f z = v z.1 (grades z.2)
+
+def Cost (G : Gates R) (c : Point R I → Nat) :=
+  (∀ z, c z = 0) ∨ ∃ f, Real G f ∧ ∀ z, min (c z) 3 = (f z).num
+
+variable {u v : Point R I → Nat}
+
+theorem Real.fixed (x : Level) : Real G (I := I) (fun _ => x) :=
+  ⟨_,.fixed x,fun _ => rfl⟩
+
+theorem Cost.fixed (n : Nat) : Cost G (I := I) (fun _ => n) := by
+  by_cases h : n = 0
+  · exact Or.inl (fun _ => h)
+  · exact Or.inr ⟨_,Real.fixed (Level.of n),fun _ => (Level.truncate (n := n) (by omega)).symm⟩
+
+theorem Cost.add (a : Cost G u) (b : Cost G v) : Cost G (fun s => u s + v s) := by
+  rcases a with p|⟨x,⟨k,h,e⟩,p⟩
+  · simpa only [p,Nat.zero_add] using b
+  rcases b with q|⟨y,⟨l,r,f⟩,q⟩
+  · simp only [q,Nat.add_zero]
+    exact Or.inr ⟨x,⟨k,h,e⟩,p⟩
+  right
+  refine ⟨fun z => (x z).add (y z),⟨_,.add h r,fun z => by simp only [e,f]⟩,?_⟩
+  intro z
+  dsimp only
+  rw [Level.add_num,← p,← q]
+  omega
+
+theorem Cost.mul (a : Cost G u) (b : Cost G v) : Cost G (fun s => u s * v s) := by
+  rcases a with p|⟨x,⟨k,h,e⟩,p⟩
+  · exact Or.inl (fun s => by simp only [p,Nat.zero_mul])
+  rcases b with q|⟨y,⟨l,r,f⟩,q⟩
+  · exact Or.inl (fun s => by simp only [q,Nat.mul_zero])
+  right
+  refine ⟨fun z => (x z).mul (y z),⟨_,.mul h r,fun z => by simp only [e,f]⟩,?_⟩
+  intro z
+  rw [Level.mul_num]
+  exact min_mul ((p z).trans (Nat.min_eq_left (x z).bound).symm)
+    ((q z).trans (Nat.min_eq_left (y z).bound).symm)
 
 end Matching.Adversary.Probe

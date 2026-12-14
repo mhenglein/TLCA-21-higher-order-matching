@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build standalone Lean sources, check the exact axiom inventory and replay the kernel."""
+import argparse
 import hashlib
 import json
 import os
@@ -8,6 +9,8 @@ import re
 import shutil
 import subprocess
 import tempfile
+
+import lean_build
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "formal"
@@ -234,6 +237,9 @@ def digest():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    lean_build.options(parser)
+    args = parser.parse_args()
     lean = shutil.which("lean")
     require(lean, "Lean 4.33.1 required")
     require((SRC / "lean-toolchain").read_text().strip() == PIN, "toolchain pin mismatch")
@@ -250,11 +256,9 @@ def main():
         require("version 4.33.1," in version and REV in version, "wrong Lean: " + version)
         checker = Path(run([lean, "--print-prefix"], env, SRC)) / "bin" / "leanchecker"
         print(version, flush=True)
-        for m in MODULES:
-            out = run([lean, "-DwarningAsError=true", "-o", folder / (m + ".olean"),
-                       m + ".lean"], env, SRC)
-            require(not out, "unexpected output from " + m + ": " + out)
-            print("checked", m, flush=True)
+        paths = {m: SRC / (m + ".lean") for m in MODULES}
+        lean_build.compile_all(paths, folder, checker.parent / "lean", version,
+                               lambda cmd, cwd: run(cmd, env, cwd), args)
         actual = inspect(lean, env, folder)
         require(actual == expected, "axiom drift: " + str([n for n in names
                                                         if actual[n] != expected[n]]))
@@ -264,6 +268,10 @@ def main():
         require(observed == (ROOT / "scripts" / "smoke.expected").read_text().strip(),
                 "smoke mismatch: " + observed)
         print("executable examples", observed, sep="\n", flush=True)
+        if args.edit:
+            require(initial == digest(), "source changed during build")
+            print("Edit check passed. Fresh replay and report skipped.")
+            return
         imports = folder / "Replay.lean"
         imports.write_text("".join("import " + m + "\n" for m in MODULES))
         run([lean, "-o", "Replay.olean", imports.name], env, folder)

@@ -4,7 +4,7 @@
 
 ## What this adds
 
-Takeshi Tsukada gives the negative answer to TLCA 21 and the fifth-order reduction in [Undecidability of Fifth-Order βη-Matching, Theorem 1.6](https://hexagonmath.org/pdf/2612.02069v1#page=4). This extension uses his binary Post correspondence problem (PCP) reduction and the repository's [scan transfer](../scans/README.md). Its contribution is to remove the rigid signature and make the entire target constant across instances. The method uses the [multiplication lemma](../undecidability/AdvProduct.lean) from the [independent queue construction](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2).
+Takeshi Tsukada gives the negative answer to TLCA 21 and the fifth-order reduction in [Undecidability of Fifth-Order βη-Matching, Theorem 1.6](https://hexagonmath.org/pdf/2612.02069v1#page=4). This extension uses his binary Post correspondence problem (PCP) reduction and the repository's [scan transfer](../scans/README.md). Its contribution is to remove the rigid signature and make the entire target constant across instances. The method uses the [multiplication lemma](../undecidability/AdvProduct.lean#L368) from the [independent queue construction](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2).
 
 * [FixedIdentity](FixedIdentity.lean) proves `Matching.Fixed.stated` directly from the nonempty tile sequence definition. `open_reduction` also permits open solutions in an arbitrary context.
 * [FixedPure](FixedPure.lean) verifies all type and symbol restrictions, including the types inside the terms. A solution exists exactly when one exists in the pure one-base language, even if arbitrary additional atoms and constants are permitted.

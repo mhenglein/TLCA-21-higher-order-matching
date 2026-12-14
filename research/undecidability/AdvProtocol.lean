@@ -1,4 +1,7 @@
-import AdvArena
+import AdvGraph
+import AdvCounter
+
+/-! # The interface between control and data -/
 
 /-! Worlds for two-sorted control. All modes share the same set of
 slot names. One distinguished name denotes the first, expendable supply.

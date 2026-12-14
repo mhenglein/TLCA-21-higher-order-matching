@@ -1,5 +1,6 @@
-import AdvRun
 import AdvRegular
+
+/-! # Running several queues on a single queue -/
 
 /-! A single queue can carry several FIFO queues.  A segment is a framed
     queue: each bit is stored as `true,b`, followed by a `false` separator.

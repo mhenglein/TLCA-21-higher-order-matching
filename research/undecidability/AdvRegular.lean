@@ -1,4 +1,6 @@
-import AdvSourceLanguage
+import AdvRun
+
+/-! # A finite controller for regular expressions -/
 
 /-! A finite deterministic controller for every regular expression over the
     four queue actions.  The controller filters a fixed finite list of

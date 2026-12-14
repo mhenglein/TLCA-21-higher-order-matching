@@ -1,12 +1,12 @@
 # Binary queue runs as matching with a script restriction
 
 **One positive βη equation has a script solution exactly when a
-given binary queue machine accepts.** [Lean checks the equivalence](AdvQueueReduction.lean).
+given binary queue machine accepts.** [Lean checks the equivalence](AdvQueueReduction.lean#L297).
 The state table changes with the machine. The number of interpretations,
 the result type of the equation and its target stay fixed.
 
 This proves a result about *restricted* witnesses. It does **not** prove
-undecidability of TLCA 21. [Lean also checks](AdvQueueEscape.lean)
+undecidability of TLCA 21. [Lean also checks](AdvQueueReduction.lean#L338)
 that dropping the restriction gives a solution on **every** machine.
 A [later equation](control.md) overcomes this problem.
 
@@ -16,7 +16,7 @@ Write 0 and then 1. The history is now [1,0], newest first. To empty
 the queue, read position 1 and then position 0. The reads do not erase
 the history. They advance the front of the queue. If a third write occurs
 between the reads, the next correct read moves to position 1.
-[AdvQueueExample](AdvQueueExample.lean) checks a controller for
+[QueueExample](AdvQueueReduction.lean#L380) checks a controller for
 the four actions and rejects the reverse reading.
 
 We use the following grammar for the body of the one unknown.
@@ -34,11 +34,11 @@ Each write binds a new variable v. In each read, t is **any** simply
 typed term of type P over the earlier v's. Constants are allowed. The
 restriction excludes using the four operations or state variables inside
 t. It also excludes changing the outer control structure, including
-passing a different state to a continuation. See [Script and program](AdvQueueScript.lean).
+passing a different state to a continuation. See [Script and program](AdvQueueScript.lean#L5).
 
 ## Why this is an undecidable source
 
-A [machine](AdvQueueMachine.lean) is a deterministic finite automaton over
+A [machine](AdvQueueMachine.lean#L331) is a deterministic finite automaton over
 four actions, put 0, put 1, get 0 and get 1. A run can choose its next
 action. It starts and ends with an empty queue. A get removes the oldest
 pending bit, which must match the action. The last state must be final.
@@ -77,7 +77,7 @@ below starts with the finite binary machine.
 The [seven colour trials](colours.md) force every read to select a fixed
 write on all singleton assignments, on every triple of positive Church
 numerals. A **plan** records the writes and these read positions.
-[AdvQueuePlan.extract](AdvQueuePlan.lean) extracts one plan shared by all
+[extract](AdvQueueScript.lean#L351) extracts one plan shared by all
 interpretations. Literal variables suffice to realize any plan.
 
 The two remaining interpretations carry finite state. Both supply only
@@ -103,21 +103,21 @@ at every cut only if k = 0. A write extends the family of cuts precisely
 to 0 through n+1 and increments k. The same plan must pass *all* cuts.
 This gives FIFO order, including under interleaved writes.
 
-* [AdvQueueCut](AdvQueueCut.lean) and [AdvQueueOrder](AdvQueueOrder.lean)
-  prove the three transitions. [AdvQueueRun.commonPlan](AdvQueueRun.lean)
+* [QueueCut](AdvQueueMachine.lean#L163) and [QueueOrder](AdvQueueMachine.lean#L256)
+  prove the three transitions. [commonPlan](AdvQueueMachine.lean#L446)
   proves exact correspondence with machine runs, in both directions.
-* [AdvQueueSelector](AdvQueueSelector.lean) represents a finite state
+* [QueueSelector](AdvQueueReduction.lean#L6) represents a finite state
   as a projection on C arguments. Both games use the same type S with
   m+5 slots for a machine with m states. C is the Church numeral type
   (o → o) → o → o, and P is C → C → C → C.
-* [AdvQueueOps](AdvQueueOps.lean) defines each operation. At stop
+* [QueueOps](AdvQueueReduction.lean#L137) defines each operation. At stop
   return 1 for success and 2 otherwise. At a write multiply the two
   successor results. At a read give the term t the three successor results
   as arguments. The result type of a script is S → C → C. In these two
   games the extra C input is passed along and ignored at stop.
-* [AdvQueuePlay](AdvQueuePlay.lean) checks positivity of every successor,
+* [QueuePlay](AdvQueueReduction.lean#L215) checks positivity of every successor,
   so the projection law applies. The result equals 1 precisely on a win.
-  [AdvQueuePack](AdvQueuePack.lean) combines all nine tests into one
+  [QueuePack](AdvQueueScript.lean#L233) combines all nine tests into one
   positive equation using composition and a pair of numeral tests.
 
 ## The unrestricted counterexample
@@ -130,7 +130,7 @@ with no final state.
 ```
 
 The seven trials each see identity. The two game tests start with x = 1
-and get 1 back. The theorem [mismatch](AdvQueueEscape.lean) checks
+and get 1 back. The theorem [mismatch](AdvQueueReduction.lean#L375) checks
 a negative source and a positive unrestricted problem. The open step
 is to obtain a common plan from *every* solution of an improved equation.
 Excluding just this particular term would not suffice.
