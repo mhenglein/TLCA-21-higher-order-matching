@@ -62,7 +62,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "OrderWordWidth OrderWordDouble OrderWordReset OrderWordSingle OrderWordFamily "
            "OrderWordDrop OrderWordPack "
            "Group GroupExpr GroupBind GroupTest GroupLift GroupLocal GroupMany "
-           "GroupExtend GroupApply GroupTerms GroupCover GroupLeaf").split()
+           "GroupExtend GroupApply GroupTerms GroupCover GroupLeaf GroupAll "
+           "GroupSolve GroupResidual GroupRepeat GroupReject").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

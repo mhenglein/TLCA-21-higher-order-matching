@@ -313,7 +313,12 @@
     "GroupApply",
     "GroupTerms",
     "GroupCover",
-    "GroupLeaf"
+    "GroupLeaf",
+    "GroupAll",
+    "GroupSolve",
+    "GroupResidual",
+    "GroupRepeat",
+    "GroupReject"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -428,6 +433,7 @@
     "GroundDecision.lean": "04ac761f82087ab0b369872622e68301a6acbc654796514232f7e69e95587035",
     "GroundSite.lean": "50f446422dcdb0052f560a02c84b88c548a1c86307f0d60f3e3fb2938160becb",
     "Group.lean": "7731045a7f34dd5e5589ccf0cefe8198c20e7c2f8decaeaa6f84f0506344ac61",
+    "GroupAll.lean": "3e74b567fac9724b7bfb7d2acc66d64af811f9a96fee0d2993d723717b79ad06",
     "GroupApply.lean": "dc8c0b3c282100aad6de47531ab4d4ac59fd3bcc539c7167f800b0c497a0b324",
     "GroupBind.lean": "413bab45c4d8d3c4765e4e5f1d28c8e7dd762f035207acad3b0193c3a0bd90cd",
     "GroupCover.lean": "9d495e2cabc66183f8d30b2e8fab8532c5f171defee7c019641e54f63128e3c6",
@@ -437,6 +443,10 @@
     "GroupLift.lean": "ec491f5c3b031a7ba7c1b9014829670a65569ed503d5c92aac9ab2c7780dfbaa",
     "GroupLocal.lean": "dff84692e050415777f4e5ce8923dfe2c2c0c0d54f4b91e70addbe5cd350cd80",
     "GroupMany.lean": "5fdd5dbcdd077505562d1b96c4e0ce24b7408b0f3e0e4b37c16808f9b0e7e5a6",
+    "GroupReject.lean": "01ee7acdb466ea63be2c238c40ce192975a384a5b3aae4bb60695bff1fa1ce21",
+    "GroupRepeat.lean": "706589c6d5ccb2f76677d27376b614824086e31d492f43a08dcecad34bed0415",
+    "GroupResidual.lean": "dca6a440e2bfbc7e1c09ec8ac905b723426fe4e3313b45a9a1ca83a9a4ce0ec4",
+    "GroupSolve.lean": "a38c3f75270dda7d21fe408b083710e82abc22ed3be95cbd101a98c73ce207a7",
     "GroupTerms.lean": "61cb7cec423babf477a9d8adf40067ea3b3198121ba0026258295ebcf4414a56",
     "GroupTest.lean": "16a2f294dc66207077f5b5c3286a982887b65350fe5c20bba874a08c59a5d380",
     "HeadLabels.lean": "8e1e391f5888e6193ac6d82ea8f7453658d1eec7d84fcbd1a52a433c54dca2ba",
@@ -630,7 +640,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 2205,
+  "exact_theorem_checks": 2233,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

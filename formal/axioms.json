@@ -8505,5 +8505,127 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Group.in_pool": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.all_tests": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.closed_tests": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.fits": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.one": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.collect": [
+    "propext"
+  ],
+  "Matching.Group.simultaneous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.realized": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.yes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.stable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.exact_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.stops": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.onward": [
+    "propext"
+  ],
+  "Matching.Group.residual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.here": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.once_more": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.square": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.pass_ap": [
+    "propext"
+  ],
+  "Matching.Group.replace_pass": [
+    "propext"
+  ],
+  "Matching.Group.replace_same": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.witness": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.dark": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.only_constants": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.loses": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.spoiled": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.unstable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Group.not_enough": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

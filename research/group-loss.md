@@ -149,3 +149,67 @@ one predicate does not supply one term meeting both. In particular
 a failure having a nonleaf member gives no descent until we know
 how to retain the other calls while handling the proper part.
 That simultaneous step is open.
+
+## One fixed gap with all leaves in agreement
+
+[GroupAll](../formal/GroupAll.lean) lists every row, every
+query in the finite frame and every code in the pool. Filter to
+valid queries and leaf codes. The length before filtering is an
+explicit sufficient budget for the list, provided it is also at
+least d and holds the original grid.
+
+At a closed unknown A use one row. Take the maximum of 3 and the
+unfiltered lengths for all unknowns. Write k for this number.
+[Group.simultaneous](../formal/GroupSolve.lean) replaces every
+tuple retained at k by one tuple of ordinary closed terms of the
+allowed alphabet agreeing at **all** leaf tests at d = 3. The
+same terms work for every d ≥ 3 because validity decreases.
+
+Call a tuple stable if every tuple retained at k with these leaf
+answers reads the target. If some tuple retained at k reads the
+target, it suffices that some retained tuple is stable. This is
+the hypothesis of [Group.exact_budget](../formal/GroupSolve.lean)
+and of the conditional decision using the search of §152.
+For example a retained tuple reading the target is stable if every
+one of its successful calls selected by [RootBit.Down](../formal/RootBit.lean)
+at d = 3 returns a leaf. This gives a logical sufficient condition.
+The code does not compute the stability hypothesis.
+
+More generally, suppose [the stopping condition](../formal/LimitTest.lean)
+fails. [Group.residual](../formal/GroupResidual.lean) fixes an
+unnamed component v, **one closed term** with the same leaves as
+v, a valid call and a tester. The latter two work at every d ≥ 2.
+The tester turns the call's success into the original target test.
+The call succeeds on v and loses on the term. Its code must have
+a proper part. The choice of call can depend on the term. The
+tester is semantic and need not have a term.
+
+## Why stability alone cannot suffice in general
+
+Let o be a ground type, a a rigid constant at o of serial 1,
+I the identity at any type A, and X the only unknown, of type
+(A → A) → (o → o) → o. Consider
+
+    λf. X I f  =  λf. f a
+
+The answer λx f. f a works. At **every** k ≥ 3, each retained
+function v has a retained partner
+
+    w = λx f. v x (λy. f (f y)).
+
+The partners agree on every leaf at d = 3. An inside unary
+function acts monotonically on each such bit, so its second
+iterate gives the same bit as its first. This argument includes
+variable leaves. See [GroupRepeat](../formal/GroupRepeat.lean).
+
+Yet w always fails the displayed equation. At its test the argument
+f is the reflected variable. Two applications give the blank on
+every input, because no double application occurs in the target's
+pool. This blank function also has the closed term λy. spare.
+So v applied to I and that function is a retained closed ground
+value. The alphabet has only ground constants. Its derivation
+can only return such a constant, which cannot print f a. See
+[Group.spoiled and Group.not_enough](../formal/GroupReject.lean).
+The extra parameter only changes the order. This example defeats
+stability even on a solvable problem. It leaves open the choice
+of a better term among the ones with the right leaves.
