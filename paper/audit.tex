@@ -7,7 +7,7 @@
 pdftitle={An audit of Stirling's higher-order matching arguments},
 pdfauthor={TLCA 21 research project},
 pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e04416c8bfe4faab24818fe69673e610b134f001/formal/#1.lean}{\texttt{\detokenize{#2}}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98/formal/#1.lean}{\texttt{\detokenize{#2}}}}
 \newtheorem{theorem}{Theorem}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
@@ -35,11 +35,11 @@ pdfsubject={Working paper on counting, unfolding and extraction}]{hyperref}
 We give a counterexample to the numerical bound in Theorem 9.11
 of Colin Stirling's 2009 LMCS article on higher-order matching.
 Two ordinary positive equations at one atom have a solution of
-order seven, but every solution exceeds the printed bound.
+order seven. Every long solution exceeds the printed bound.
 An order-nine pair has positive right size and also rules out
-repair by adding the stated allowances. The argument uses finite
-tables and a count of short terms,
-independent of the game. The same family rules out a polynomial
+repair by adding the stated allowances. We count short terms
+using finite tables. Lean checks both lower bounds, the arithmetic
+and a bound on plays for the two goal shapes. The same family rules out a polynomial
 dependence on arity for the canonical depth estimate in a longer
 manuscript. We also examine its binder count and prove termination
 of a single fixed-node unfolding run. The counterexample concerns
@@ -71,7 +71,7 @@ We check its original-path count separately from the LMCS estimate.
 Sections 4--5 discuss restrictions and repairs. Section 6 proves
 termination of a single unfolding run. Sections 7--8 examine
 restarts and two ways to extract a term. Sections 9--13 give
-the independent counterexample and its scope. Our
+the examples. Sections 14--15 describe their Lean proofs. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -618,8 +618,8 @@ Theorem~\ref{large}.
 Use $m=5$ in Section~\ref{diagonal}. Both right terms are
 constants, with no bound variables, so $\delta=0$ and there are
 no forbidden names. There are two plays, one for each equation.
-There is no branch choice once a ground right constant is fixed
-(Section 5 of~\cite{lmcs}). Arity is seven by Definition 3.6.
+Only the upper bound of two is needed (Section~\ref{leangame}).
+Arity is seven by Definition 3.6.
 Taking $n=3$ in Theorem 9.11 gives
 \[
  g(3)=8^8=2^{24},\qquad
@@ -737,6 +737,131 @@ cannot yield all the asserted estimates together.
 \end{proof}
 
 
+\newsection{The two typed lower bounds in Lean}\label{leanpair}
+
+Lean checks the cases $m=5$ of Sections 9--13, before any
+packing. The statements \src{StirlingBoundLower}{seven_lower}
+and \src{StirlingBoundLower}{nine_lower} have the form
+\[
+  \exists H.\ \text{the inputs and goals are long},\quad
+  S_H(w_H),\quad \forall t.\ S_H(t)\Rightarrow D<\mathrm{tiles}(t).
+\]
+Here $S_H$ is \src{StirlingBoundWitness}{Solution}. It requires a
+closed long term and both conversions in the project's typed
+$\beta\eta$ relation. We measure the long term itself,
+as required by~\cite[pp.~3--4]{lmcs}. We make no claim about
+the size of a shorter expression before normalization.
+The thresholds are $2^{28}$ and $2^{N-4}$, with $N=2^{2^{32}}$.
+
+\block{Witnesses.}
+The \src{StirlingBoundTerms}{q_lookup} through
+\src{StirlingBoundTerms}{v_lookup} lemmas interpret the long
+table terms by their entries. The formal construction needs an
+enumeration without repetitions. Its particular order does not
+matter. The same $w_H$ works on both inputs.
+\src{StirlingBoundWitness}{witness_conv} uses normalization
+to prove conversion. In addition,
+\src{StirlingBoundBeta}{beta_pair} proves forward beta reductions
+in closed applications. Thus even the beta requirement of
+Definition 2.3 is met.
+
+\block{All candidates.}
+In \src{StirlingBoundSyntax}{tiles}, lambdas add nothing, a bare
+head has cost zero and application $f\,u$ costs
+$\max\{\mathrm{tiles}(f),1+\mathrm{tiles}(u)\}$.
+The lemmas \src{StirlingBoundSyntax}{path_le} and
+\src{StirlingBoundSyntax}{longest_path} justify this maximum.
+On the tree of saturated heads, \src{StirlingBoundGame}{arena_size}
+proves that taking the longest path of argument edges gives the
+same count. Section 10 links these edges to Definition 7.9.
+The translation in \src{StirlingBoundLower}{translate} follows the
+allowed binder types from the outer parameter, with
+\src{StirlingBoundEnvironments}{Valid} tracking their values.
+The model allows extra rigid symbols of arbitrary types. In both
+cases it interprets one unary symbol as identity, even when that
+symbol is absent from the tests. Erasing such a head retains its argument. That path is one
+step shorter than in the original candidate.
+
+\block{Counting.}
+\src{StirlingBoundCount}{capture_correct} stores supplied values in
+a code. The formal count permits both kinds of table labels at
+both orders and records a bit even for a constant operation,
+using its value at $(0,1)$. This can exclude more strings.
+The bounds \src{StirlingBoundSizes}{avoid_seven} and
+\src{StirlingBoundSizes}{avoid_nine} still leave a choice of $H$.
+The proof of \src{StirlingBoundCalls}{nested} handles every
+environment, including a return to the supplied tree inside
+another query. No enumeration of the full inputs was run.
+
+
+\newsection{From the typed bounds to the numerical claim}\label{leangame}
+
+\block{Source parameters.}
+The lemmas \src{StirlingBoundParameters}{single_test} and
+\src{StirlingBoundParameters}{single_witness} verify that the
+two experiments can use just one atom. For $\alpha$, Definition
+3.6 takes the subtypes of the unknown's type and of subterms
+of the goals. For $\delta$, count a nonempty spine once at its
+last application to ground type. There are no goal binders and
+hence no forbidden names. The computations
+\src{StirlingBoundParameters}{dimensions_seven} and
+\src{StirlingBoundParameters}{dimensions_nine} give
+$(7,7,0)$ and $(9,7,2)$ for order, arity and total right size.
+
+\block{An upper bound on plays suffices.}
+In Definition 4.3 a play starts by choosing an equation and
+ends in a final state. After the initial choice, the moves in
+Figure 3A have no choices. Lookups in A3 and C4 use one saved
+entry. In B1 and C3, a successful match at an applied right
+head can only be at $F$ with its single ground child. C2 needs a bare function constant. No forbidden names occur
+and Definition 3.5 includes $F\,a$ or $F\,b$ with its argument,
+never bare $F$, in the left subterms.
+All other comparisons either end play or have a unique result.
+In particular, repeated access to a subtree does not supply a
+new choice. Two finite complete plays starting at the same
+equation must agree at every step and stop together.
+
+\src{StirlingBoundGame}{direction_count} counts the children of
+the actual right term. \src{StirlingBoundGame}{moves_bound} and
+\src{StirlingBoundGame}{unique} prove this for a specialization
+of the moves to the two shapes of goal. The code uses binder indices and retains
+separate states for a binder block and the head at the same address. The lemmas
+\src{StirlingBoundGame}{plays_iff} and
+\src{StirlingBoundGame}{plays_once} describe the finite
+complete traces without duplicates. \src{StirlingBoundGame}{play_bound} gives
+$p\le 2$ without assuming termination. The comparison to
+Figure 3 is on paper. Separately, \src{StirlingBoundTermination}{finite_play}
+proves existence by induction on long terms using a predicate
+on closures defined by type. After C3 a ground left value adds
+no bindings, even at a node with children.
+\src{StirlingBoundTermination}{play_count} therefore gives
+$p=2$ for every closed long candidate in this game.
+
+\block{The contradiction.}
+For the first example, \src{StirlingBoundArithmetic}{printed_seven}
+computes the printed number at $p=2$. For every $p\le2$ the
+inequality \src{StirlingBoundArithmetic}{seven_small} puts it
+below $2^{28}$. For the second example,
+\src{StirlingBoundArithmetic}{nine_small} puts both expressions
+below $2^{N-4}$. Using an upper bound on $p$ is justified by
+monotonicity, including the factor $p$ in $N(n)$.
+
+
+For any natural-valued measure of solutions,
+\src{StirlingBound}{minimum} gives a minimizer among closed
+one-atom long beta solutions. By
+\src{StirlingBound}{source_included} every such solution is
+covered by Section~\ref{leanpair}. The final theorems
+\src{StirlingBound}{printed_fails} and
+\src{StirlingBound}{positive_fails} refute the corresponding
+inequalities even on these minimizers.
+
+Alternatively, use \src{StirlingBound}{seven_any_count} and
+\src{StirlingBound}{nine_any_count} on the tree of saturated heads.
+They allow \emph{any} count $p\le 2$. Thus one can use the direct
+argument from Figure 3 above without translating its plays.
+
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -765,9 +890,10 @@ the list of different binder identifiers in that example.
 for the leaf. \src{Tight}{tight_minima} attains depth plus one
 for all least canonical answers in a family at every depth.
 \end{itemize}
-The comparison with the sources and the table argument of
-Sections 9--13 are on paper. No Lean file here implements general
-unfolding or proves either new lower bound.
+The comparison with the sources, the width of the witness and
+the growing family for Theorem 37 remain on paper. Lean checks
+the two fixed pairs as in Sections~\ref{leanpair}--\ref{leangame}.
+General unfolding and extraction remain unverified.
 
 The \href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{repository}
 provides the exact axiom inventory and the Lean 4.33.1 checks.

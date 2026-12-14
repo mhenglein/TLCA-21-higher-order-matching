@@ -2,7 +2,7 @@
 
 [Read the audit (PDF)](../paper/audit.pdf) · [Edit the LaTeX](../paper/audit.tex)
 
-See the [source register](sources.md) for editions. This is a partial proof audit. The Lean development checks the syntax, exercises a size-bound boundary case, and proves a different finite search theorem under an explicit condition. It has no formal theorem for Stirling's unrestricted unfolding.
+See the [source register](sources.md) for editions. This is a partial proof audit. Lean checks two numerical counterexamples, a size-bound boundary case and a separate finite search theorem under an explicit condition. It has no formal theorem for Stirling’s unrestricted unfolding.
 
 ## The size bound itself
 
@@ -13,6 +13,16 @@ For five input bits the maximum subtype arity is seven. Theorem 9.11 allows 2^24
 The number 3 × 2^24 is also too small for this example. [Page 48 of the article](https://lmcs.episciences.org/757/pdf#page=48) uses a separate restriction. It assumes that no nonconstant tile is x-special. The two plays for the first pair follow the same choices up to the differing input leaf. They cannot terminate at one common rigid head of the answer, since the goals differ. In moves A3 and C4 the lookups agree up to that leaf, where C1 ends play on a variable tile. By Definitions 8.13(4) and 9.1(2) the final stage then makes a nonconstant tile x-special. Footnote 3 discusses unfoldability even in the presence of such tiles. The comparison with the restricted estimate is numerical. The unrestricted Theorem 9.11 on page 49 is the claim tested here.
 
 [A second family member](../paper/audit.pdf#page=13) has order nine at the same arity. Wrap every outer leaf and goal with a unary rigid symbol interpreted as the identity in the separating test. With p = δ = 2 the arithmetic in the two estimates agrees. The common number still fails, so one needs a different structural estimate.
+
+## The formal counterexamples
+
+[The final statements](../formal/StirlingBound.lean) use the source’s interpolation convention in Definition 2.3. There are two equations, one common unknown, closed long arguments and closed long goals. `SourceSolution` requires a closed long one-atom answer and β equality for both equations. The [forward reductions](../formal/StirlingBoundBeta.lean) prove existence in this sense. The [lower bounds](../formal/StirlingBoundLower.lean) cover the larger class using βη conversion and even permit additional typed rigid heads. Size is measured after taking long form. The proof gives no lower bound on a compressed or unnormalized expression.
+
+[Definitions 3.6–3.8](https://lmcs.episciences.org/757/pdf#page=5) use the subtypes of the unknown and of goal subterms for arity. Right size counts each applied head once. There are no binders in the goals. The [parameter checks](../formal/StirlingBoundParameters.lean) give orders seven and nine, arity seven and right sizes zero and two. [The path measure](../formal/StirlingBoundSyntax.lean) counts one per descent into an argument. [Theorem `arena_size`](../formal/StirlingBoundGame.lean) proves that this agrees with the longest path of argument edges on the tree of saturated heads. In long form this is exactly the count of simple tiles with at least one atomic leaf in Definition 7.9, including dummy lambdas above ground arguments.
+
+The [specialized game](../formal/StirlingBoundGame.lean) treats a finite play as a trace from either initial equation to a final state, in the sense of [Definition 4.3 and Figure 3](https://lmcs.episciences.org/757/pdf#page=9). It proves there are at most two such plays. [Termination for these two shapes](../formal/StirlingBoundTermination.lean) gives exactly two for every closed long candidate. A ground value supplied by C3 adds no new binding, even if the candidate variable has arguments. For the comparison with the article it is enough to read the rules directly. After choosing an equation, all moves are forced because every right subterm has at most one child, no forbidden constants occur and each lookup is single-valued. Thus the same upper bound holds regardless of termination. The [numerical proof](../formal/StirlingBoundArithmetic.lean) uses monotonicity for every play count at most two. At zero, natural subtraction can only enlarge an expression with a negative last factor. The final theorems `seven_any_count` and `nine_any_count` apply to every such count on the tree itself. Neither lower bound needs an exact play count.
+
+The [audit](../paper/audit.pdf#page=14) explains the comparison with the paper and the extra labels allowed in the formal count. The source comparison is a mathematical argument. The formal proof does not establish a general game semantics, the witness width or the growing canonical family used for Theorem 37.
 
 ## Equations and witnesses
 
