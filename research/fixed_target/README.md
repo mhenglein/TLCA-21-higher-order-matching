@@ -53,6 +53,10 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 If each left side must have the form `Z F` for one closed argument F, [two rows still suffice at order seven](interpolation.md). The proof handles all nested uses of the argument inside Z. The order-five results above allow more general left sides.
 
+## Ground decision procedure
+
+[The subtree test](ground.md) gives an executable procedure at every order for unary chains ending at a or at `p a a`, even when the left side can use all of a, c and p.
+
 ## Machine statements
 
 [FixedMachine](FixedMachine.lean) proves that no tape machine can halt with the correct answer on all inputs in each of the four classes. The results require no behavior on malformed inputs, or even on well-formed inputs outside the promised class. The proof separately treats the languages of bit strings. For the identity target it includes the problem restricted to pure solutions. For each class it also rules out a finite tree program that halts exactly on negative instances. That last argument applies the printer to a program's own description and uses Tsukada's `Diagonal.self_iff`.
