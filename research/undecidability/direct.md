@@ -1,11 +1,14 @@
-# Can the queue proof return its result directly?
+# Direct answers at order seven
 
 [Issue #4](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/4)
 asks whether the independent proof can use an unknown of order seven.
-This is a partial result. The [order-eight proof](README.md) remains
-the complete argument.
+Lean checks [both directions of the reduction](AdvDirectWitness.lean#L266)
+from queue-machine acceptance to a single equation with [one order-seven
+unknown](AdvDirectWitness.lean#L287) and the fixed target Church two.
+The [order-eight proof](README.md) already has a machine-level printer
+and diagonal argument. Those final steps for this version are pending.
 
-## The change under test
+## Why the extra test matters
 
 Suppose a callback gets a fresh number `y` and can also see an older
 number `z`. It can return `z` while ignoring `y`. At `z = y = 2` this
@@ -15,7 +18,7 @@ The identity still gives 2. The captured 2 now gives 8.
 
 The existing construction passes an answer of type `A = C → C`
 through a continuation `(A → r) → r`. Here `C = (o → o) → o → o`
-is the Church type. With a register `T = C → … → C → C`, try
+is the Church type. With a register `T = C → … → C → C`, take
 
 ```text
 H = T → A
@@ -66,11 +69,16 @@ cannot assume these terms respect the intended input boundaries.
   circuit. The [gate argument](AdvDirectConverse.lean#L81) yields a
   winning plan. This implication has no restriction on the form of a
   closed replacement.
+* [Forward direction](AdvDirectWitness.lean#L251). Compile a winning
+  plan to six lambdas. On each relevant row its wire takes 1 to 1,
+  so the extra square changes nothing. A SAME row for colour c needs
+  this fact only on the constant assignment c. The operation calls the
+  child only at the pair (c,c) there. [The proof](AdvDirectWitness.lean#L30)
+  avoids a stronger and unnecessary claim about arbitrary SAME rows.
 
 ## What remains
 
-Build the witness for a winning plan, check the precise input fragment
-and print the whole equation from a machine code. The converse alone
-does not establish undecidability. Run
-`python3 -B research/undecidability/check.py` to check the current
-results together with the earlier proof.
+Check the exact one-atom input and witness fragment, then implement
+the machine that prints this version of the equation. Run
+`python3 -B research/undecidability/check.py` to check these results
+together with the earlier proof.
