@@ -49,6 +49,14 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 [FixedTests](FixedTests.lean) proves the test equivalences. [FixedBounds](FixedBounds.lean) composes the reductions and proves the open and pure versions. [FixedRestrictions](FixedRestrictions.lean) checks the literal targets and allowed syntax.
 
+## Machine statements
+
+[FixedMachine](FixedMachine.lean) proves that no tape machine can halt with the correct answer on all inputs in each of the four classes. The results require no behavior on malformed inputs, or even on well-formed inputs outside the promised class. The proof separately treats the languages of bit strings. For the identity target it includes the problem restricted to pure solutions. For each class it also rules out a finite tree program that halts exactly on negative instances. That last argument applies the printer to a program's own description and uses Tsukada's `Diagonal.self_iff`.
+
+The four tape-machine theorems in namespace `Matching.Fixed` are `identity_undecidable`, `unary_undecidable`, `two_undecidable` and `binary_undecidable`. The three single equations use [the same printed syntax as the scan transfer](../scans/ScanSyntax.lean). [FixedPairBits](FixedPairBits.lean) encodes a shared unknown type and two pairs of ordinary terms and proves that parsing recovers the input.
+
+[FixedRender](FixedRender.lean) tracks the two new indices through all source binders. [FixedFormat](FixedFormat.lean) proves the exact output formula for the product. [FixedTemplates](FixedTemplates.lean) and [FixedPrinter](FixedPrinter.lean) adapt the pattern of Tsukada's `Computability.Printing`, `Computability.Templates` and `Computability.PCPPrinter`. Only the input label tests vary inside a closed argument template. Finite tables give the correct code under the new binders for every combination of these tests. [FixedOutput](FixedOutput.lean) proves that the programs print the literal bits of each resulting matching problem. The proof uses Tsukada's machine simulator and diagonal argument without changes.
+
 ## Reproduction and scope
 
 From the repository root use Python 3.12 and Lean 4.34.1.
@@ -59,4 +67,4 @@ python3 -B research/fixed_target/check.py
 
 An offline copy of the [pinned archive](https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0) can be supplied with `--archive PATH`. The checker verifies the upstream Lean sources, compiles all dependencies in isolation, audits local theorems for dependencies outside Lean's three standard axioms, and runs fresh kernel replay. The [upstream formalization by Takeshi Tsukada](https://github.com/agent-tsukada/hom-lean) is used unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-This stage verifies an explicit total translation and its correctness. The inference of undecidability uses binary PCP undecidability and the computability of these finite syntax operations. A machine checking the translation on encoded inputs is a separate step. No priority claim is made for the new bounds. See [issue 3](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/3) for updates.
+No priority claim is made for the new bounds. See [issue 3](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/3) for updates.
