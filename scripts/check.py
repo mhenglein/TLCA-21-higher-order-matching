@@ -96,7 +96,17 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "CompleteHeadLeast CompleteHeadPoint CompleteHeadSafe CompleteHeadRole "
            "CompleteHeadHoles CompleteHeadImage CompleteHeadProject "
            "CompleteHeadCheck CompleteHeadScan CompleteHeadInfer CompleteHeadWeight "
-           "CompleteHeadBound CompleteHeadDecision CompleteHeadExamples").split()
+           "CompleteHeadBound CompleteHeadDecision CompleteHeadExamples "
+           "CallbackTree CallbackScore CallbackFit CallbackTie CallbackPoint "
+           "CallbackNatural CallbackSupply CallbackReal CallbackValue "
+           "CallbackSubstitute CallbackProbe CallbackProper CallbackChanges "
+           "CallbackFamily CallbackLift CallbackReset CallbackApply CallbackDetect "
+           "CallbackCold CallbackStatic CallbackUnary CallbackWash CallbackChain "
+           "CallbackLive CallbackSum CallbackCompress CallbackCopies CallbackPivot "
+           "CallbackPattern CallbackPrefix CallbackSupplies CallbackInspect "
+           "CallbackFinite CallbackVisit CallbackGate CallbackGreedy CallbackBalance "
+           "CallbackSpend CallbackSwitch CallbackSyntax CallbackSpine CallbackClass "
+           "CallbackSplice").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
