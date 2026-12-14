@@ -1,25 +1,42 @@
-# Can positive βη matching enforce an unbounded rewrite?
+# A queue reduction to higher-order βη matching
 
-**The direct transfer of the β-only reduction accepts every input.** One
-closed term solves all five tests without reading a rewrite rule. Adding
-arbitrary tests for single leaves to the fresh first-order guard still
-gives a decidable class. A small example shows why the proof breaks when
-one argument can pass a value to another.
+**[Lean proves](AdvReduction.lean) that a finite binary queue machine
+has an accepting run exactly when its [one equation](equation.md) has
+a solution.** This covers arbitrary well-typed replacements. The
+[order-eight unknown](AdvScope.lean) uses two ground atoms. Its register
+arity grows with the machine. The construction also works with open
+solutions.
 
-These results leave the general decision question open in this
-investigation. They do not dispute the published β-only theorem.
+The [source argument](queue.md#why-this-is-an-undecidable-source) reduces directed word
+reachability to queue acceptance. This gives an undecidability argument
+for [TLCA 21](../problem.md). The external source theorem and the
+computability inference are separate from the checked equivalence.
+The conclusion conflicts with [Stirling's claim](https://lmcs.episciences.org/757/pdf#page=3).
 [Issue #2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2)
-tracks this independent direction. See the [problem conventions](../problem.md)
-and [Stirling's claim for many atoms](https://lmcs.episciences.org/757/pdf#page=3).
+tracks independent review.
+
+The [Tsukada preprint](https://hexagonmath.org/pdf/2612.02069v1#page=1)
+reported in [issue #1](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1#issuecomment-7711355101)
+claims a stronger order bound using one atom and a different reduction.
+This queue construction was developed independently. It does not
+import that proof. No priority claim is intended.
 
 ## Research route
 
-The [unrestricted proposal](candidate.md) builds on the
-[queue reduction with restricted witnesses](queue.md) and the
-[proof for reused states](graph.md). The [numerical interface](guard.md),
-[mode comparisons](gates.md), [typed operations](engine.md) and
-[single equation](equation.md) have been checked. The control premise
-is still open.
+Start with [the equation](equation.md) and [control extraction](control.md).
+The remaining links are the [numerical interface](guard.md),
+[mode comparisons](gates.md), [typed operations](engine.md),
+[proof for reused states](graph.md) and [queue machine](queue.md).
+The [initial proposal](candidate.md) gives intuition. Its verified
+successors take precedence.
+
+## Earlier results
+
+One closed term solves all five tests in the direct βη transfer of
+a published β-only reduction. This leaves the original β-only theorem
+intact. The fresh first-order guard with arbitrary tests for single
+leaves also gives a decidable class. An example shows why that proof
+breaks when one argument can pass a value to another.
 
 Earlier steps cover [hidden bits](hidden.md), [sequential tests](sequential.md),
 [numerical calibration](calibration.md), [branching](branching.md),

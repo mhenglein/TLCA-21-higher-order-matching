@@ -2,9 +2,8 @@
 
 [Code.instanceOf](AdvProblem.lean) takes the finite queue machine
 directly to the repository's [Problem](../../formal/Search.lean).
-The left side uses one shared unknown. The target is closed. A
-[control premise](AdvReduction.lean) remains in the reduction theorem at
-this checkpoint. It concerns **all** typed terms of the unknown's type.
+The left side uses one shared unknown. The target is closed. [Control
+extraction](control.md) covers all typed terms of the unknown's type.
 
 ## The types
 
@@ -56,11 +55,6 @@ There are 1 + 2(4 + d²) + d(1 + d²) trials. They include a single
 KILL check, two probes in each positive row and one in each negative
 row. Nothing here asserts that expanding these finite terms is cheap.
 
-## What remains at this checkpoint
-
-[Code.reduction](AdvReduction.lean) takes a premise called Controls.
-An arbitrary candidate must either fail for every observer, or call
-the observer with a single [data expression](AdvProtocol.lean) valid
-across all rows. The [general logical relation](AdvControl.lean) and
-[reflection at pure types](AdvReflect.lean) are steps toward that claim.
-Passing numerical tests alone does not establish the premise.
+[Code.reduction](AdvReduction.lean) composes this characterization with
+the [control proof](AdvControlResult.lean), the numerical argument and
+the board theorem. It takes just the machine as input.
