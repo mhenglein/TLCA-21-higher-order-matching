@@ -357,7 +357,7 @@
     "Routing.lean": "7420933a318c881059c4b2ba67756a5a3fa4599a30c0c9a07f3d48b8026fb338",
     "RowKripke.lean": "eac8d15de72ec2f305d905b74c094191c126e3a45e3ac80f5b3fba0b2a5eea7b",
     "RowMerge.lean": "d9e3c8a767d087821a599e27dc6067281c985ea26f8ed09438e1bd7c1bafdd68",
-    "RowOrder.lean": "2083eee17e9a55dd8470addce8ef46c4287d3d26ed0f228554d4ad326efd8a16",
+    "RowOrder.lean": "0a78bcefc983788f6aa25b988d0ff5ea38f426bd261cb085717a8d2b177cd67e",
     "Saturation.lean": "80ac6729931f9a30e79b98aecd94c450d15c49f76719e66a1043d216c35ea256",
     "Saving.lean": "060e58d4201c2e5b4b878669c6b51f3be9f89e05582e6129fd0f992b0612b9fc",
     "Search.lean": "bacedd79b485d4313d6e5031453c3c46167a8a625b878f4bc8fc2bb367336631",
@@ -424,7 +424,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1568,
+  "exact_theorem_checks": 1570,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

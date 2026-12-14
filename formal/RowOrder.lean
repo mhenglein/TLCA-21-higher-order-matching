@@ -183,4 +183,30 @@ theorem realize {P : Problem} {e : Assignment (frame P.rhs).Base P.unknowns}
     exact good
   exact conv_iff.mpr (((F.accurate_nf _).1 _ q).symm)
 
+/-- Constant replication to any compatible world. In particular a one-world
+system of the required finite arity can test a repeated singleton. -/
+theorem at_system {x : F.Value a} (d : Inside F K h a x)
+    (R : System F.Base k) (hc : Respects R K F.interp)
+    (hp : ∀ b n t, Lift R b t (fun _ => (F.view b).up (fun _ => some (.var n))))
+    (t : R.Obj) : Lift R a t (fun _ => x) := by
+  apply preserve hc d t (fun _ => (0 : Fin 1))
+  intro b y g
+  obtain ⟨n,rfl⟩ := g
+  exact hp b n t
+
+/-- The probes are identical at the two singleton worlds. Only the
+maximum arity permitted in their derivations changes. -/
+theorem inside_decrease {l : Nat} {hl : 2 ≤ l} {x : F.Value a}
+    (e : k ≤ l) (d : Inside F K hl a x) : Inside F K h a x := by
+  apply characterize.mpr
+  intro R hc t r hg
+  apply (same e R a t _).mp
+  apply characterize.mp d (enlarge R e) _ t (fun _ => (0 : Fin 1))
+  · intro b y hy
+    apply (same e R b t _).mpr
+    obtain ⟨n,rfl⟩ := hy
+    exact hg (x := fun _ => (F.view b).up (fun _ => some (.var n))) ⟨n,rfl⟩
+  · intro b i hi z
+    exact (same e R b z _).mpr (hc hi z)
+
 end Matching.Rows
