@@ -7034,5 +7034,57 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.CallCode.path": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.app": [
+    "propext"
+  ],
+  "Matching.CallCode.entries": [
+    "propext"
+  ],
+  "Matching.CallCode.view": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.along": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.self": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.trans": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.observations": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.compare": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.domain": [],
+  "Matching.CallCode.valid_inputs": [
+    "propext"
+  ],
+  "Matching.CallCode.locality": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.transmit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.CallCode.outside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

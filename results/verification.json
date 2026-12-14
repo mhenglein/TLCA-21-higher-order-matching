@@ -247,7 +247,9 @@
     "BlockCount",
     "BlockCore",
     "BlockSlice",
-    "BlockGrowth"
+    "BlockGrowth",
+    "CallCode",
+    "CallTransmit"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -280,6 +282,7 @@
     "CallBound.lean": "fc54f247b88c85a042d15a83c8cc66057664d782fab46e7240f5ece0500d6684",
     "CallChecks.lean": "ac3bdd1003495428fd1625c5886f90413d5e2a790b55935fe58d7e4d01456b3a",
     "CallChild.lean": "7b67e01b863f7b440ef4d6d99f3ee7377ee595831dc5debd69b49967fd560801",
+    "CallCode.lean": "a50bebcbae40df2126ccc2e1e645767500f298536cb7d9c77bfc3c814b1c62b1",
     "CallCount.lean": "c008a43d2c03e71011b7d1dc1c8496638876dab947ce20038181fde858a9c5d9",
     "CallDemand.lean": "202ea5cd5161ad33478d4f25b42b8214822561fa9b0c31655683b998ae251d89",
     "CallEscape.lean": "90bb016cb693616d6306318d35858624613916f4621ba7930f8103a8bbe6a399",
@@ -294,6 +297,7 @@
     "CallSource.lean": "f0207fc882fa8ec8f8220ec80e561ccf23a658764cf48231ef60ea49a6532efc",
     "CallSupport.lean": "f4aadd831d9c1b56e9b3de52d5cfee27eaee4fb373d7659ce9662500be5fcce8",
     "CallTags.lean": "89af46a0bbc911468464330e8298dd8b97bb8bd44aed8f836fbda21efefe1710",
+    "CallTransmit.lean": "f1117c031f66af8b76766b503b51ff885666dcaf28dfdb6f34f4ba24ad355c5b",
     "CallUniform.lean": "117a393bd88ef8f47851fd5536c1291f3c9a79023ee6557a84af5c6cf4d0a371",
     "Carried.lean": "bb94c70baac65f4796de01cd1e793a6a09b55e8afc69f193a9fb1c43f3038609",
     "Ceiling.lean": "d0cc9cde1da191e8463c13cab1afbd6a171c46ea3750728647978c16e797db98",
@@ -498,7 +502,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1826,
+  "exact_theorem_checks": 1840,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",
