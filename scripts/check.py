@@ -65,7 +65,12 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "GroupExtend GroupApply GroupTerms GroupCover GroupLeaf GroupAll "
            "GroupSolve GroupResidual GroupRepeat GroupReject "
            "RouteSpine RouteBoard RouteSignal RouteHead RouteShared RouteGap "
-           "RouteStable RouteResidual").split()
+           "RouteStable RouteResidual "
+           "MaskWord MaskWordCount MaskWordCheck MaskWordRows "
+           "MaskWordCut MaskWordPad MaskWordOpen MaskWordLower "
+           "MaskWordSpine MaskWordStrip MaskWordBody MaskWordBlocks "
+           "MaskWordTrace MaskWordGuard MaskWordLists MaskWordReject "
+           "MaskWordName MaskWordSupply MaskWordGrid").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
