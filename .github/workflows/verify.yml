@@ -37,5 +37,11 @@ jobs:
           tar --zstd --extract --file "$archive" --directory "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$VERSION-linux/bin" >> "$GITHUB_PATH"
 
-      - name: Build, audit axioms, and replay in a fresh kernel
+      - name: Test the local build cache and dependency checks
+        run: python3 -B scripts/test_lean_build.py
+
+      - name: Replay the independent queue proof and experiments
+        run: python3 -B research/undecidability/check.py
+
+      - name: Replay the earlier library and check all examples
         run: python3 scripts/check.py

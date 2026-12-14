@@ -25,7 +25,7 @@ This is the standard parallel conjunction test. A sequential program
 cannot start with either input. One of the first two calls would get
 stuck. Without consulting either input it cannot change its answer.
 
-[AdvSequential](AdvSequential.lean) gives the typed argument. At the
+[Sequential](AdvHidden.lean#L139) gives the typed argument. At the
 ground type relate a triple (x,y,z) if x is undefined, y is undefined,
 or all three agree. At a function type apply related functions to related
 input triples. Both Boolean values, divergence, strict if at every type
@@ -72,7 +72,7 @@ m. Now take the single closed term
 H b c p q f = (L b (L c p)) (R b q f).
 ```
 
-[Parallel.all_counts](AdvParallel.lean) proves all three demands as exact
+[Parallel.all_counts](AdvHidden.lean#L301) proves all three demands as exact
 βη equations at B. The two occurrences of ⊥ can even use different
 repeat counts. The proof establishes the three responses only. They
 already exclude sequential evaluation.
@@ -95,7 +95,7 @@ Decode a reply b by applying it to Church two and one. The two Boolean
 replies decode to different numerals. The first test would force the
 second and third replies to decode to the *same* numeral.
 
-The stronger [Silent.independent](AdvSilent.lean) explains why. Let
+The stronger [Silent.independent](AdvHidden.lean#L375) explains why. Let
 t take a hidden bit and a second argument of **any** type, returning C.
 Run it with a dark second argument. Apply the result to identity and
 the true marker in the bit model. If that marker survives, it also

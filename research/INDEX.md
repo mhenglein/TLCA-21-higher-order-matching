@@ -1,6 +1,6 @@
 # Research records
 
-[Independent proof by queues](undecidability/README.md) · [Direct machine theorem](undecidability/AdvUndecidable.lean) · [Fixed-target results](fixed_target/README.md)
+[Independent proof by queues](undecidability/README.md) · [Direct machine theorem](undecidability/AdvUndecidable.lean#L76) · [Fixed-target results](fixed_target/README.md)
 
 [Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
@@ -248,14 +248,14 @@ The [order-five machine theorem](scans/README.md) supersedes the earlier search 
 | C192. A single negative fifth-order equation passes all stages. One fixed winning assignment is universal and is denoted by no candidate | Lean 4.34.1. A self-application table with an existentially specified program. No printed tile list | [Guide](scans/limit.md), [fixed assignment](scans/ScanLimitDivergeTuple.lean), [diagonal](scans/ScanLimitDivergeProgram.lean), [theorem](scans/ScanLimitFailure.lean) |
 | C193. Every PCP table maps effectively to one with the same solvability status that passes all the finite model tests | Lean 4.34.1. One reduction works uniformly for all inputs. The argument applies to any fixed uniformly effective sequence of sound necessary tests | [Self-application](scans/ScanLimitParameter.lean), [reduction](scans/ScanLimitPromise.lean) |
 | C194. Even with this promise, simultaneous realization and solvability of the packed equation remain undecidable. There is no total computable sufficient live width | Lean 4.34.1. No witness to the promise is provided. Totality includes promised negative inputs | [Decision](scans/ScanLimitDecision.lean), [width](scans/ScanLimitEstimate.lean), [argument](scans/limit.md#undecidable-even-with-the-promise) |
-| C195. Queue acceptance is equivalent to unrestricted solvability of one constant-free equation | Lean proof with a single order-eight unknown and two atoms | [Control](undecidability/control.md), [equation](undecidability/equation.md), [proof](undecidability/AdvReduction.lean) |
-| C196. No decision machine or recognizer for negative instances exists on this restricted class | Independent Lean diagonal with a verified printer | [Construction](undecidability/diagonal.md), [machine theorem](undecidability/AdvUndecidable.lean) |
+| C195. Queue acceptance is equivalent to unrestricted solvability of one constant-free equation | Lean proof with a single order-eight unknown and two atoms | [Control](undecidability/control.md), [equation](undecidability/equation.md), [proof](undecidability/AdvReduction.lean#L322) |
+| C196. No decision machine or recognizer for negative instances exists on this restricted class | Independent Lean diagonal with a verified printer | [Construction](undecidability/diagonal.md), [machine theorem](undecidability/AdvUndecidable.lean#L76) |
 | C197. One fixed pure identity target at order five or two closed interpolation rows at order seven suffice | Lean extensions using C185 | [Identity](fixed_target/README.md), [interpolation](fixed_target/interpolation.md) |
 | C198. Every fixed list over one leaf, unary and binary constructor with one shared unknown | Lean classification. Hard cases use C197 | [Ground targets](fixed_target/ground.md) |
 | C199. Pure contextual equivalence at a fixed Church numeral is decidable exactly at zero | Lean classification. Hard cases use C197 | [Observations](fixed_target/observation.md) |
-| C200. Queue acceptance reduces to the same pure target of order three on every input | Lean proof of substitution-by-substitution equivalence and a direct machine diagonal | [Argument](undecidability/packed.md), [fixed target](undecidability/AdvPackBare.lean), [theorem](undecidability/AdvPackMachine.lean) |
+| C200. Queue acceptance reduces to the same pure target of order three on every input | Lean proof of substitution-by-substitution equivalence and a direct machine diagonal | [Argument](undecidability/packed.md), [fixed target](undecidability/AdvPackTarget.lean#L359), [theorem](undecidability/AdvPackMachine.lean#L134) |
 | C201. Both translations preserve the full decoding result and positive language membership on all bit strings | Lean 4.34.1. Only valid strings must survive round trips unchanged | [Comparison](scans/common/README.md), [proof](scans/common/SameProblem.lean), [joint check](scans/compare.py) |
-| C202. One occurrence of one unknown before and after long normalization, with the same fixed pure target as C200 | Lean proof at order ten. The argument may use the enclosing binders | [Argument](undecidability/origin.md), [syntax](undecidability/AdvOriginHead.lean), [theorem](undecidability/AdvOriginMachine.lean) |
+| C202. One occurrence of one unknown before and after long normalization, with the same fixed pure target as C200 | Lean proof at order ten. The argument may use the enclosing binders | [Argument](undecidability/origin.md), [syntax](undecidability/AdvOriginQueue.lean#L139), [theorem](undecidability/AdvOriginMachine.lean#L71) |
 
 The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C196.
 

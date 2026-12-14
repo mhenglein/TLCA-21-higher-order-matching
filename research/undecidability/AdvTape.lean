@@ -1,4 +1,6 @@
-import AdvDiagonalInput
+import AdvBinary
+
+/-! # Simulating deterministic tape machines -/
 
 /-! An ordinary deterministic one-tape machine. State and alphabet
 are arbitrary finite sets with distinguished input and halting symbols.
@@ -108,5 +110,149 @@ theorem rejects_iff {w : Source.Bits} {P : Prop} (h : DecidesAt M w P) :
     cases b
     · exact k
     · exact False.elim (r (a.mp rfl))
+
+end Matching.Adversary.Run.Tape
+
+/-! Finite lookup and movement of the two stacks next to the head. -/
+namespace Matching.Adversary.Run.Tape
+
+open Source
+open Run.Tree
+variable {I X Y : Type} {s : I → Tree}
+
+theorem table {m n : Nat} {x : I → Fin m} {y : I → Fin n}
+    (p : Num s (fun i => (x i).val)) (q : Num s (fun i => (y i).val))
+    (f : Fin m → Fin n → Tree) : Builds s (fun i => f (x i) (y i)) := by
+  have r : Series s (fun _ j => cells (f j) (List.finRange n))
+      (fun _ => List.finRange m) := Builds.const _ _
+  have v : Series s (fun i => f (x i)) (fun _ => List.finRange n) := r.select x p
+  exact v.select y q
+
+theorem head {l : I → List X} {e : X → Tree} (a : Series s (fun _ => e) l) (x : X) :
+    Builds s (fun i => e ((l i).headD x)) := by
+  apply Builds.cases a.nonempty
+  · let t := {i // nonempty (cells e (l i)) = true}
+    have k : Series (fun j : t => s j.val) (fun _ => e) (fun j => l j.val) :=
+      a.restrict Subtype.val
+    have y : Builds (fun j : t => s j.val)
+        (fun j => node (e ((l j.val).headD x)) (cells e (l j.val).tail)) := by
+      refine k.congr ?_
+      rintro ⟨j,h⟩
+      dsimp only
+      cases w : l j
+      · simp [w,cells,nonempty] at h
+      · rfl
+    exact y.left
+  · refine (Builds.const _ (e x)).congr ?_
+    rintro ⟨j,h⟩
+    dsimp only
+    cases w : l j
+    · rfl
+    · simp [w,cells,nonempty] at h
+
+def code {n : Nat} (j : Fin n) := num j.val
+
+variable {M : Machine}
+
+def config (q : Config M) :=
+  node (code q.state) (node (cells code q.left) (node (code q.scan) (cells code q.right)))
+
+theorem start_program (M : Machine) :
+    Builds (cells truth) (fun w => config (initial M w)) := by
+  have src : Words (cells truth) id := Builds.input _
+  have inp : Series (cells truth) (fun _ => code) (fun w => w.map (input M)) := by
+    apply src.map
+    let e := mapInput (cells truth) (fun _ => truth)
+    have b : Bit e (fun i => i.2) := (Builds.input e).right
+    exact (b.cond (Builds.const _ (code M.one)) (Builds.const _ (code M.zero))).congr
+      (fun i => by cases i with | mk _ a => cases a <;> rfl)
+  exact (Builds.const _ (code M.start)).node ((Builds.const _ nil).node
+    ((head inp M.blank).node inp.tail))
+
+theorem move_program (r : Config M → State M) (a : Config M → Letter M)
+    (p : Builds config (fun q => code (r q))) (v : Builds config (fun q => code (a q)))
+    (d : Move) :
+    Builds config (fun q => config (shift q (r q) (a q) d)) := by
+  have src := Builds.input (config (M := M))
+  have l : Series (config (M := M)) (fun _ => code) (fun q => q.left) := src.right.left
+  have u : Series (config (M := M)) (fun _ => code) (fun q => q.right) := src.right.right.right
+  cases d
+  · exact p.node (l.tail.node ((head l M.blank).node (v.node u)))
+  · exact p.node ((v.node l).node ((head u M.blank).node u.tail))
+  · exact p.node (l.node (v.node u))
+
+end Matching.Adversary.Run.Tape
+
+/-! Simulate exactly as many tape steps as the tree program chooses.
+The last state has to be the requested halting state. -/
+namespace Matching.Adversary.Run.Tape
+
+open Source
+open Run.Tree
+variable {I X Y : Type} {s : I → Tree}
+variable {M : Machine}
+
+theorem event (M : Machine) (f : State M → Letter M → Tree) :
+    Builds (config (M := M)) (fun q => f q.state q.scan) := by
+  have h := Builds.input (config (M := M))
+  exact table (x := Config.state) (y := Config.scan) h.left h.right.right.left f
+
+theorem reached (M : Machine) (j : State M) :
+    Bit (config (M := M)) (fun q => decide (q.state = j)) :=
+  event M (fun a _ => truth (decide (a = j)))
+
+theorem step_program (M : Machine) :
+    Builds (config (M := M)) (fun q => config (advance q)) := by
+  have stop : Bit (config (M := M)) halted := (reached M M.yes).or (reached M M.no)
+  let r := fun q : Config M => M.next q.state q.scan
+  let a := fun q : Config M => M.write q.state q.scan
+  have byMove := move_program r a
+    (event M (fun u v => code (M.next u v))) (event M (fun u v => code (M.write u v)))
+  have check := fun d => event M (fun u v => truth (decide (M.move u v = d)))
+  have l : Bit (config (M := M)) (fun q => decide (M.move q.state q.scan = .left)) := check .left
+  have m : Bit (config (M := M)) (fun q => decide (M.move q.state q.scan = .right)) := check .right
+  have go := l.cond (byMove .left) (m.cond (byMove .right) (byMove .stay))
+  refine (stop.cond (Builds.input _) go).congr ?_
+  intro q
+  cases h : M.move q.state q.scan <;>
+    by_cases e : halted q = true <;> simp [advance,e,h,r,a]
+
+theorem orbit {e : X → Tree} {step : X → X} {p : Prog}
+    (h : ∀ x, Maps p (e x) (e (step x))) (x : X) (u : Tree) :
+    Path (Eval p) (e x) u ↔
+      ∃ y, Path (fun a b => b = step a) x y ∧ u = e y := by
+  constructor
+  · intro k
+    generalize v : e x = w at k
+    induction k generalizing x with
+    | stop => exact ⟨x,.stop,v.symm⟩
+    | next a _ ih =>
+      subst_vars
+      have l := (h x).eq a
+      obtain ⟨y,j,b⟩ := ih (step x) l.symm
+      exact ⟨y,.next rfl j,b⟩
+  · rintro ⟨y,k,rfl⟩
+    induction k with
+    | stop => exact .stop
+    | @next x _ _ a _ ih =>
+      exact .next (((h x) _).mpr (congrArg e a)) ih
+
+theorem simulate (M : Machine) (b : Bool) :
+    ∃ p : Prog, ∀ w, Accepts p (cells truth w) ↔ Stops M w b := by
+  obtain ⟨init,ini⟩ := start_program M
+  obtain ⟨step,mov⟩ := step_program M
+  obtain ⟨probe,endTest⟩ := reached M (final M b)
+  refine ⟨.seq init (.seq (.star step) (test probe true)),?_⟩
+  intro w
+  constructor
+  · rintro ⟨u,t,r,x,path,check⟩
+    have v := (ini w).eq r
+    subst t
+    obtain ⟨y,j,rfl⟩ := (orbit (e := config) (step := advance) mov _ _).mp path
+    exact ⟨y,j,of_decide_eq_true ((test_iff (endTest y)).mp check).1⟩
+  · rintro ⟨y,k,e⟩
+    refine ⟨config y,_,(ini w).out,config y,?_,?_⟩
+    · exact (orbit (e := config) (step := advance) mov _ _).mpr ⟨y,k,rfl⟩
+    · exact (test_iff (endTest y)).mpr ⟨decide_eq_true e,rfl⟩
 
 end Matching.Adversary.Run.Tape

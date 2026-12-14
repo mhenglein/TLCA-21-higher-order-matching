@@ -1,4 +1,42 @@
-import AdvPolynomial
+import Search
+
+/-! # Church numerals and exact recognition in a counter model -/
+
+/-! Ground types, semantic equality and pairing of tests. -/
+namespace Matching.Adversary
+
+variable {Γ : Ctx} {a : Ty} {i : Nat}
+
+abbrev O (i : Nat) := Ty.atom i
+
+def K (i : Nat) : Nat → Ty
+  | 0 => O i
+  | n+1 => O i ⇒ K i n
+
+theorem by_eval {s t : Tm Γ a} (h : ∀ e, eval rigid e s = eval rigid e t) : Conv s t :=
+  conv_iff.mpr (by rw [nf,nf,h])
+
+def consTest (t : Tm Γ a) (u : Tm Γ (O i)) : Tm Γ (O i) :=
+  .app (.app (.con 1) t) u
+
+theorem cons_code (t : Tm Γ a) (u : Tm Γ (O i)) :
+    nf (consTest t u) = .app (O i) (.app a (.con 1) (nf t)) (nf u) := rfl
+
+theorem cons_eq {t t' : Tm Γ a} {u u' : Tm Γ (O i)} :
+    Conv (consTest t u) (consTest t' u') ↔ Conv t t' ∧ Conv u u' := by
+  simp [conv_iff,cons_code]
+
+end Matching.Adversary
+
+/-! Numerals and unary functions on numerals. -/
+namespace Matching.Adversary.Trim
+
+abbrev o := O 0
+abbrev U := K 0 1
+abbrev C := U ⇒ U
+abbrev A := C ⇒ C
+
+end Matching.Adversary.Trim
 
 /-! A counter that recognizes Church numerals exactly even in the
 presence of arbitrary rigid constants. -/
@@ -105,5 +143,36 @@ theorem recognize {t : Tm [] C} {n : Nat} :
     unfold observe
     rw [h.semantic dark]
     exact numeral_read _
+
+end Matching.Adversary.Powers
+
+/-! Operations shared by the queue proof and the numerical experiments. -/
+namespace Matching.Adversary.Powers
+
+open Trim
+variable {Γ : Ctx}
+
+abbrev Tape := Nat → Option Nat
+
+def offset (n : Nat) : Option Nat → Option Nat := Option.map (fun k => n + k)
+
+theorem offset_zero (v) : offset 0 v = v := by cases v <;> simp [offset]
+
+theorem offset_add (m n : Nat) (v) :
+    offset m (offset n v) = offset (m + n) v := by
+  cases v <;> simp [offset,Nat.add_assoc]
+
+def front (u : Option Nat) (e : Tape) : Tape
+  | 0 => u
+  | j+1 => e j
+
+def mult : Tm Γ (C ⇒ C ⇒ C) :=
+  .lam (.lam (.lam (.app (.var (.vs (.vs .vz))) (.app (.var (.vs .vz)) (.var .vz)))))
+
+def join (s t : Tm Γ C) : Tm Γ C := .app (.app mult s) t
+
+theorem closed_sub {Γ : Ctx} {a : Ty} (t : Tm [] a) (σ : Sub Γ []) :
+    sub σ (sub empty t) = t := by
+  rw [sub_sub,empty_unique (fun i => sub σ (empty i)) vars,sub_id]
 
 end Matching.Adversary.Powers

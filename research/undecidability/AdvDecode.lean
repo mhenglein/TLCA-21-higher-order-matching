@@ -1,5 +1,7 @@
 import AdvQuote
 
+/-! # Reading a typed problem from its code -/
+
 /-! Executable decoding for the explicit matching-problem serialization. -/
 namespace Matching.Adversary.Run.Print
 

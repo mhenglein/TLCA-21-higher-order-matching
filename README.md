@@ -4,13 +4,21 @@
 
 ## Independent proof by queues
 
+To check the independent proof with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
+
+```sh
+python3 -B research/undecidability/check.py --proof
+```
+
+This checks the [order-eight theorem](research/undecidability/AdvPackMachine.lean#L165) in 40 modules. For repeated local edits, add `--edit` to rebuild only affected files and audit axioms. Omit `--edit` for the fresh kernel replay. The [proof guide](research/undecidability/README.md#the-proof-in-six-steps) starts with two writes and one read.
+
 [Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The fixed-target refinement below keeps the queue encoding.
 
-**The [right side](research/undecidability/packed.md) is always `λf x g. g (f (f x))`.** For each proposed machine, [Lean constructs an equation](research/undecidability/AdvPackMachine.lean) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
+**The [right side](research/undecidability/packed.md) is always `λf x g. g (f (f x))`.** For each proposed machine, [Lean constructs an equation](research/undecidability/AdvPackMachine.lean#L134) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
 
-**[One occurrence of the unknown](research/undecidability/origin.md) also suffices.** At order ten the left side is `λ f x g. Z (λ y. Q y (λ h. g (h f x)))`. The fixed right side is unchanged. The body has one head call to Z even after normalization. Its argument can use the three bound variables. A [general lemma](research/undecidability/AdvOriginOnce.lean) extracts a successful argument even when a solution nests calls to the query.
+**[One occurrence of the unknown](research/undecidability/origin.md) also suffices.** At order ten the left side is `λ f x g. Z (λ y. Q y (λ h. g (h f x)))`. The fixed right side is unchanged. The body has one head call to Z even after normalization. Its argument can use the three bound variables. A [general lemma](research/undecidability/AdvOriginOnce.lean#L447) extracts a successful argument even when a solution nests calls to the query.
 
-The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two copies of one distinguished input detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPrintFixed.lean) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
+The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two copies of one distinguished input detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPackMachine.lean#L85) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
 
 [Proof guide](research/undecidability/README.md) · [The equation](research/undecidability/equation.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
 
@@ -34,7 +42,7 @@ The two papers predate these undecidability results. Their proof audits and rest
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
-[A test of the direct βη transfer](research/undecidability/README.md#one-negative-source-one-positive-equation) of an earlier β-only reduction found one witness that works for every rule count. The queue proof uses a different encoding.
+[A test of the direct βη transfer](research/undecidability/experiments.md#one-negative-source-one-positive-equation) of an earlier β-only reduction found one witness that works for every rule count. The queue proof uses a different encoding.
 
 [A fixed equation can require 2ⁿ tests](research/undecidability/branching.md) to check a body below a prescribed depth-n prefix. The equation itself admits a constant solution. [Three calls](supplements/proof.md) to the same unknown can have a width-one answer for every pair, yet require width two together.
 
@@ -168,14 +176,15 @@ Run each proof in its own environment from the repository root. The order-eight 
 
 | Result | Lean | Command |
 | --- | --- | --- |
-| [Independent queue proof](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
+| [Independent fixed-target proof](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
+| [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
 | [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
 | [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
 
 ### Earlier formal library and papers
 
-Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
+Use Python 3.9+, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
 
 ```sh
 python3 -B scripts/check.py
@@ -193,6 +202,8 @@ python3 -B research/neutral_check.py
 ```
 
 The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+
+For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. Both checkers default to clean builds and accept `--jobs 1` to limit memory.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

@@ -8,7 +8,7 @@ The entire right side is now the same for every machine.
 
 The two ground types o and r are distinct. The result has order three.
 There is one order-eight unknown. Its type still depends on the size of
-the machine. Both sides contain no constants. [The scope theorem](AdvPackBare.lean)
+the machine. Both sides contain no constants. [The scope theorem](AdvPackTarget.lean#L359)
 also checks every subterm type.
 
 ## A single number carries all the tests
@@ -34,25 +34,25 @@ a = 1 and b = 2. This explains the square. With a single factor,
 a wrong 2 could combine with a wrong 1 to pass.
 
 In the last row, why does h(z) = 2 imply z = 2? We already know
-h(1) = 1. On levels 1, 2 and 3 or more, [the shape lemma](AdvWire.lean)
+h(1) = 1. On levels 1, 2 and 3 or more, [the shape lemma](AdvGate.lean#L5)
 then allows three behaviours. A constant one never gives 2. A raised
 value jumps from 1 to at least 3. Only the identity on levels can
-give 2, and it requires input 2. [detect](AdvPackLevels.lean) proves
+give 2, and it requires input 2. [detect](AdvPackTarget.lean#L52) proves
 these implications in both directions. Induction recovers every
 original test, including the requirement that all rows use the same
 substitution.
 
-The [actual arithmetic](AdvPackValues.lean) first checks the factor
-with [pass](AdvProbeTest.lean). It preserves the result for a positive
+The [actual arithmetic](AdvPackTarget.lean#L91) first checks the factor
+with [pass](AdvProbeView.lean#L331). It preserves the result for a positive
 numeral. It gives zero or failure in the other two uniform cases.
 KILL is outermost, so such cases cannot reach 2. This detail lets
 the proof cover arbitrary constants and higher-order terms.
 
 ## From the number to matching
 
-[The fold](AdvPackSyntax.lean) binds each returned function once.
+[The fold](AdvPackTarget.lean#L193) binds each returned function once.
 A continuation passes z to the current row. At the end a small
-[readout](AdvPackTarget.lean) applies the result to f and x, then
+[readout](AdvPackTarget.lean#L298) applies the result to f and x, then
 applies g. If the number is 2, exact numeral recognition gives βη
 equality to the displayed term. Conversely, evaluate f as successor,
 x as zero and g as the identity on the counter. Equality forces 2.
@@ -66,13 +66,13 @@ one scalar test can check an unrestricted list of equations.
 
 ## A machine cannot solve this fixed target
 
-[The row printer](AdvPrintPack.lean) emits one partially applied step
-per row. [A right fold](AdvPrintFixed.lean) joins them into the actual
+[The row printer](AdvPackMachine.lean#L6) emits one partially applied step
+per row. [A right fold](AdvPackMachine.lean#L85) joins them into the actual
 term, including all the de Bruijn levels under binders. The right-hand
 term and the result type are constant parts of that printer.
 
-[The compiler theorem](AdvCompile.lean) isolates the part of the
+[The compiler theorem](AdvUndecidable.lean#L150) isolates the part of the
 [direct diagonal](diagonal.md) that works for any exact encoding of
-queue acceptance. [Packed.undecidable](AdvPackMachine.lean) instantiates
+queue acceptance. [Packed.undecidable](AdvPackMachine.lean#L165) instantiates
 it for the displayed target. It also covers pure and open solutions,
 and rules out recognition of the negative instances alone.

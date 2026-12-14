@@ -32,8 +32,8 @@ a times c.
 
 Concretely use E in the positions in the set, and N in the remaining
 positions. Apply each to its argument, then multiply the three results.
-E passes a positive numeral through. N gives 1. [AdvColourCode](AdvColourCode.lean)
-checks the terms. [AdvColourOrder](AdvColourOrder.lean) uses the switch
+E passes a positive numeral through. N gives 1. [ColourCode](AdvColourChoice.lean#L99)
+checks the terms. [ColourOrder](AdvColourChoice.lean#L206) uses the switch
 invariant to establish the following comparison. If a test gives 2 on
 one assignment, adding colours to any registers cannot drop the same
 answer to 1. This holds even for an arbitrary body at P.
@@ -65,7 +65,7 @@ In the last two rows, run one trial per colour i.
    preserve 1, so each is a power on positive inputs. Their composite
    can give 1 at 2 only if at least one of them gives 1 at 2.
 
-[AdvColours.position](AdvColours.lean) gives the finite argument that
+[position](AdvQueueMachine.lean#L104) gives the finite argument that
 these properties force a single register. Call the positions carrying
 the winning colour the support of an assignment. Two supports must
 meet. If their colours differ and they are disjoint, give each its
@@ -78,8 +78,8 @@ Any two supports contain a third support in their intersection. Colour
 the intersection, the part of the first outside the second, and the
 complement of the first with three distinct colours. Only the first
 piece meets both supports. As there are finitely many positions, one
-position belongs to every support. [AdvColourChoice.choose_input](AdvColourChoice.lean)
-extracts this position. [The converse for a literal register](AdvColourChoice.lean)
+position belongs to every support. [choose_input](AdvColourChoice.lean#L365)
+extracts this position. [The converse for a literal register](AdvColourChoice.lean#L300)
 shows every choice is available. We infer the projection law only on
 the single-colour assignments.
 
@@ -91,17 +91,17 @@ supply. At a read, compose the current test with the continuation.
 Use identity at stop. A demand t = 1 can be checked by the map
 x ↦ t times x. This map fixes 1 and 2 exactly when t = 1.
 
-By [factorization](AdvFactor.lean), the whole composition fixes 1 and
+By [factorization](AdvProduct.lean#L534), the whole composition fixes 1 and
 2 if and only if each component does. This checks every read on
 every allowed assignment, even when more writes follow the read.
 Finally compose the seven trials themselves.
 
-* [AdvColourFold](AdvColourFold.lean) builds the seven interpretations.
-* [AdvQueueScript](AdvQueueScript.lean) defines the grammar and renders
+* [ColourFold](AdvColourChoice.lean#L405) builds the seven interpretations.
+* [QueueScript](AdvQueueScript.lean#L5) defines the grammar and renders
   its terms at a fixed simple type. A state argument S is available
   for extra tests. The seven interpretations use a fixed value z at S.
-* [AdvQueueTrial](AdvQueueTrial.lean) handles every interleaving.
-* [AdvQueuePack.fixed_iff](AdvQueuePack.lean) checks the single positive
+* [QueueTrial](AdvQueueScript.lean#L114) handles every interleaving.
+* [fixed_iff](AdvQueueScript.lean#L302) checks the single positive
   matching equation, with one shared unknown and a closed target.
   The theorem `verify` allows further observations of the same program.
 

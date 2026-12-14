@@ -1,4 +1,6 @@
-import AdvComputeRange
+import AdvCompute
+
+/-! # Loading a bit string into a controller -/
 
 /-! Preload a finite controller with a fixed binary queue word.  The fresh
     state enqueues one prescribed bit, while the dead state absorbs every

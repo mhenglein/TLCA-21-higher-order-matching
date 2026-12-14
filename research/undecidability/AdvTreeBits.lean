@@ -1,5 +1,7 @@
 import AdvTreeState
 
+/-! # Compiling programs on trees to bit operations -/
+
 /-! Prove both directions of the simulation, including arbitrary choice and iteration. -/
 namespace Matching.Adversary.Run
 
