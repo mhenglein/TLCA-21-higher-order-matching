@@ -71,7 +71,8 @@ We check its original-path count separately from the LMCS estimate.
 Sections 4--5 discuss restrictions and repairs. Section 6 proves
 termination of a single unfolding run. Sections 7--8 examine
 restarts and two ways to extract a term. Sections 9--13 give
-the examples. Sections 14--15 describe their Lean proofs. Our
+the examples. Sections 14--15 describe their Lean proofs.
+Section~\ref{splitdepth} gives a conditional graph construction. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -862,12 +863,72 @@ They allow \emph{any} count $p\le 2$. Thus one can use the direct
 argument from Figure 3 above without translating its plays.
 
 
+\newsection{Separating visits by path length}\label{splitdepth}
+
+We can supply the depth condition of Section 8 for a modified
+graph. Use the stages of a play on pp.~43--46 of~\cite{lmcs}.
+A slot is a node of the shared tree of stage histories, before
+the identifications of Definition 9.9. Repeated visits to one
+simple tile at different stages use distinct slots. The edge into stage $j$
+of a given play points back to a particular atomic leaf at some
+earlier stage $k$. Draw the edge from the parent at $k$ to the
+child at $j$. This need not be an edge between consecutive stages.
+
+\block{Hypotheses.}
+Take $p$ finite records with a shared first slot. Use one slot
+per stage of each record, with a fixed stage for each shared
+slot. For each noninitial stage of each record require one
+specified earlier parent and leaf in that record. Keep the slot
+labels fixed, including the numbering of their atomic leaves.
+Assume the original graph admits an equivalence $E$ satisfying
+the two conditions of Definition 9.9.
+
+\block{A construction after the last redirection.}
+Give the first stage depth zero. In each record give stage $j$
+the depth of its specified parent plus one. This counts edges on
+the path of Definition 8.15. Replace each slot $v$ by the pairs
+$(v,d)$ actually used. Keep the edges and leaf numbers of each
+record between its own pairs. There are at most $p$ copies per
+slot since a record uses a given stage only once.
+
+On these pairs use the relation
+\[
+             (v,d)\sim(w,e)\quad\Longleftrightarrow\quad
+                          v\,E\,w\ \text{ and }\ d=e .
+\]
+It respects labels. Children at the same numbered leaf of
+related parents project to $E$-related children, and their
+depths agree by construction. Hence the least equivalence on
+the pairs satisfying Definition 9.9 exists, by intersection,
+and is contained in $\sim$. Each resulting class has one depth.
+Every class edge increases it by one. Thus the class graph is
+acyclic, and no path in it is longer than the longest recorded
+parent path, in edges. This holds even for paths assembled
+from several records.
+
+In the three-node graph of Section 8 call the nodes $r,u,v$.
+Use $r$ as the parent of $u$ in both records. Give $v$ parent
+$r$ in one and $u$ in the other. The copies of $v$ now have
+depths one and two. Identifying the first with $u$ no longer
+creates a loop.
+
+\block{Limit of the repair.}
+This proves an assertion about a graph of copies. It does not
+prove that the unmodified extraction in Fact 9.10 works. Nor
+does it obtain $E$, show that copied binders transport correctly,
+or prove that completing the graph realizes the required plays.
+A bound on copies per slot is not a bound on the recorded path
+length, on the size of composite tiles or on separators after
+deletion.
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
 Sections 2--5 test the arithmetic, freshness and binder
 assumptions. Sections 6--8 separate termination of one run
 from the remaining cases for play, restarts and extraction.
+Section~\ref{splitdepth} supplies an acyclic graph under explicit
+assumptions on the final records.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
 We have not isolated a failing play. The finite calculation

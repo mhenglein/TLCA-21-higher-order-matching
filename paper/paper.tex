@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a626c0c19da504c083599da8a4b39ed875cc4f5f/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/67b759194f996bfa1310dfdd0c70ed08bade4c98/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -57,9 +57,10 @@ Lean verifies a sufficient condition for a finite row budget at
 any order. It also checks a search for finite relations excluding
 all solutions. The search stops exactly when every assignment
 passing all the relations and printing the target implies existence
-of a solution. Lean checks how to reuse variable positions at repeated
-binders. On paper we prove interpolation at one atom of a word
-model and disprove it at another. General termination remains open.
+of a solution. Lean checks sufficient tests on the calls to an unknown.
+For a target without binders we derive a necessary condition for
+a missed negative input using two distinct successful replies.
+General termination remains open.
 \end{abstract}
 
 \section{What is decided}
@@ -9086,6 +9087,291 @@ Theorem~\ref{hpositive} and its failure at $j$ concern
 different types of observations in the same enlarged model.
 Neither settles the implication of Theorem~\ref{limitrun}.
 
+\newsection{Which calls must a replacement preserve?}\label{callquery}
+
+A tuple from Theorem~\ref{limitrun} supplies finite values for
+the unknowns. We now ask what would suffice to replace some of
+them by terms, possibly one at a time. We can allow arguments to
+change when their inputs change. There is no requirement to fix
+the arguments of later calls in advance as closed terms.
+
+Fix $d\ge2$ and the original frame. A query at an atom $i$ is a
+slot number $n$. At $A\to B$ it is a pair $(x,q)$ where $x$ is
+a value at $A$ and $q$ is a query at $B$. A query is valid if its
+slot is in range and each argument is in $S_d$ at its type. Write
+\[
+   v[n]=\operatorname{read}(v,n),\qquad
+   f[(x,q)]=(f\,x)[q].
+\]
+The answer is a code or failure. Write $v\le_q w$ if every
+success of $v[q]$ is the same success at $w[q]$.
+
+\begin{lemma}\label{queryorder}
+For $v,w\in S_d(A)$, $v\preceq_d w$ holds exactly when
+$v\le_q w$ for every valid $q$ at $A$.
+\end{lemma}
+\begin{proof}
+At an atom an out-of-range slot always fails. At an arrow apply
+the diagonal test in Section~\ref{roworder} and induct on the
+result type. See \src{CallDemand}{keep} and \src{CallDemand}{all}.
+\end{proof}
+
+\block{Starting at the target.}
+Start the query at the type of the equation and level zero. At
+each arrow supply the reflected variable at the current level,
+advance one level and continue. At an atom use that level as
+the slot. Successful readback makes the query valid by the
+probe lemma and the slot check at its end. Preserving its answer
+preserves the entire readback. Indeed the arrow clauses of
+readback only put the leading lambdas back around that answer.
+See \src{CallDemand}{initial}.
+
+\block{Finiteness.}
+There are only finitely many valid queries at any one type.
+Even the larger set obtained by using every element of each
+full argument table is finite. This fact puts no limit on the
+size of a term that answers a list of queries.
+
+\newsection{Following a successful query}\label{callplan}
+
+Use an old assignment $e$ with entries in $S_d$. Write $[t]_e$
+for evaluation. A plan gives each unknown $X$ a set $D_X$ of
+queries and justifies the starting query by the following rules.
+One may stop at any failed query. At a variable require the
+query in its set. Bound variables permit every query. At a
+constant there is nothing to check. At a lambda with query
+$(x,q)$ use the body on $q$, extending the assignment by $x$.
+
+\block{At an application $t\,s$ queried on $q$.}
+Write $f=[t]_e$ and $a=[s]_e$. A rule always available is
+to query $t$ on $(a,q)$ and $s$ on all valid queries. In
+particular we may skip any failures of $s$. A function variable
+at the head is asked about the original argument.
+
+More generally choose a set $R$ of tests for $s$ and a set $U$
+of arguments for $t$. If $y$ in $S_d$ preserves the answers of
+$a$ at all valid tests in $R$, require some $x\in U$ satisfying
+\[
+                 x\preceq_d y,\qquad f(a)\le_q f(x).
+\]
+Follow $s$ at the valid tests in $R$ and $t$ on $(x,q)$ for all
+$x\in U$ in $S_d$. The first rule takes $U=\{a\}$ by
+Lemma~\ref{queryorder}. See \src{CallDemand}{original}.
+
+\begin{theorem}\label{callsound}
+Suppose $e$ gives successful readback. Any new assignment $g$
+in $S_d$ preserving the successes of each $e_X$ on all valid
+queries in $D_X$ gives the same readback. In particular a
+simultaneous substitution of closed alphabet terms meeting
+these demands solves the equation.
+\end{theorem}
+\begin{proof}
+Induct on the trace, using the same bound inputs in both
+evaluations. At an application put $y=[s]_g$. By induction
+$y$ passes the tests in $R$. Choose $x$ as above. With
+$f'=[t]_g$ we obtain
+\[
+           f(a)\le_q f(x)\le_q f'(x)\le_q f'(y).
+\]
+The middle step uses the trace of $t$. The last uses
+monotonicity of $f'$ in $S_d$. This is why dropping failures
+is safe even for higher-order arguments. The starting query
+now gives readback, which is exact for terms.
+See \src{CallDemand}{transfer}, \src{CallDemand}{read} and
+\src{CallDemand}{solve}.
+\end{proof}
+
+\newsection{A single change at a time}\label{callmax}
+
+Call an assignment good if it passes every finite proposal
+in Theorem~\ref{limitrun} and reads back the target. Call a
+component named if its entire value in the full model is the
+denotation of a closed alphabet term. This is literal equality,
+even on arguments outside the comparison classes.
+
+\begin{theorem}\label{callobstruction}
+If the search in Section~\ref{seed} misses a negative instance,
+there is a good assignment $e$ with at least one unnamed
+component and with the following property. For every $d\ge2$,
+every plan for $e$, and \emph{each} unnamed component $X$,
+no closed alphabet term preserves the successes of $e_X$
+on the valid queries of $D_X$.
+\end{theorem}
+\begin{proof}
+Take a good assignment by Theorem~\ref{limitrun}. Among good
+assignments maximize the set of named indices under inclusion.
+This is possible since there are finitely many indices. If all
+were named, their terms would give a solution by readback.
+Every component belongs to $S_d$ for every $d\ge2$ by row
+transfer to the probe world.
+
+Suppose a term met the stated requirements at $X$. Replace
+only that component by its denotation. Every proposal still
+accepts the tuple since membership is componentwise and
+alphabet terms pass at all budgets. Theorem~\ref{callsound}
+preserves readback. Thus the new tuple is good and the set
+of named components has strictly increased, a contradiction.
+\end{proof}
+
+The formal steps are \src{CallObstruction}{choose_fixed},
+\src{CallObstruction}{some_missing},
+\src{CallObstruction}{passes_named}, \src{CallObstruction}{locked}
+and \src{CallObstruction}{obstruction}. There is always at least
+the plan testing all valid queries by \src{CallDemand}{full}.
+
+\block{A sufficient step.}
+It would suffice, for every good assignment with an unnamed
+component, to find one plan and one such component for which
+a term does work. See \src{CallObstruction}{sufficient}. This
+condition may be stronger than required on positive inputs.
+We do not have to reconstruct the old value or change the whole
+tuple. But fixing the other values does not turn them into
+alphabet constants. The resulting demands can still refer to
+higher functions with no closed representative.
+
+\newsection{When one reply is enough}\label{callplain}
+
+Use a frame with one slot, no variable or lambda codes in the
+pool and both subcodes of each application in the pool. Call
+such a frame plain. For a closed target whose long form contains
+neither a lambda nor a variable, these conditions follow from
+the construction of the frame. See \src{CallReplies}{plain_target}.
+There is no restriction on the order of the unknowns.
+
+\begin{lemma}\label{callconstant}
+For any $v\in S_d(A)$ in a plain frame and any valid query at
+which $v$ succeeds with code $c$, there is a closed alphabet
+term of type $A$ answering $c$ at \emph{all} valid queries.
+\end{lemma}
+\begin{proof}
+First take an atom. Induct on the derivation in the probe world.
+At a neutral prefix of type $B$ the row value is the reflection
+of a partial code $s$. Prove the following stronger assertion.
+If $s(0)$ is a code in the pool, some closed term of type $B$
+has value the reflection of a partial code with that same entry.
+At a long goal we ask instead that if readback at zero is a
+code in the pool, some closed term has that readback.
+
+Probes cannot start a successful prefix since their codes are
+variables. Constants give their own terms. At application the
+prefix code is built from the old prefix code and the argument
+readback at zero. If it belongs to the pool both parts do.
+Apply the closed terms from the two premises. This proves the
+neutral assertion without guessing a head type from a serial
+number. At an atom, clipping gives the long assertion from the
+neutral one. At a lambda a successful readback starts with a
+lambda, so the long assertion is vacuous. Every successful
+ground readback lies in the pool and the only valid slot is zero.
+This proves the atomic case.
+
+At an arrow apply $v$ to the first argument of the successful
+query. The resulting value is inside at the smaller type.
+Abstract an unused input over the term obtained by induction.
+See \src{CallReplies}{apply_short}, \src{CallReplies}{prints}
+and \src{CallReplies}{repeat_reply}.
+\end{proof}
+
+The restriction on the pool matters here. For instance, the
+identity on an atom in the frame of its own long form reads
+back a variable on the reflected input. No constant function
+can reproduce that observation on every input by returning
+a closed term of the atom.
+
+\newsection{Two distinct replies are necessary}\label{calltwo}
+
+\begin{theorem}\label{tworeply}
+In a plain frame, every unnamed component of the maximal
+assignment in Theorem~\ref{callobstruction} must be asked for
+at least two distinct successful codes in every plan.
+\end{theorem}
+\begin{proof}
+No successes would allow the spare, with unused arguments
+abstracted. If all successes gave one code, use
+Lemma~\ref{callconstant} on any one of them. Both alternatives
+contradict Theorem~\ref{callobstruction}.
+See \src{CallReplies}{two_replies}.
+\end{proof}
+
+\block{An executable upper bound on the list of replies.}
+Mark any subset of the unknowns. Use the original-argument rule
+of Section~\ref{callplan}. For the argument of an application
+use the list of all remaining argument tuples from the full
+tables and all in-range slots. At each marked variable collect
+the successful code, if any. Never mark a bound variable.
+This list can include results from inadmissible arguments.
+It need not describe a single execution of a solution.
+
+Write $N(A)$ for the length of this full query list at $A$.
+For a mark on just $X$ the following weight bounds the length
+of the collected list. Define it by recursion on the input.
+\[
+\begin{array}{rl}
+ w(X)=1,& w(y)=0\ \text{at other variables and constants},\\
+ w(\lambda y.t)=w(t),&
+ w(t\,s)=w(t)+N(A)\,w(s)\quad(s:A).
+\end{array}
+\]
+Indeed at each application the function is tested once and
+the argument at most $N(A)$ times. Induction also gives a
+valid plan asking marked variables only for codes on the
+collected list. Follow the function with the computed original
+argument and restrict the argument tests to valid queries.
+Stop at any marked variable with a failed query. Argument
+sublists of weight zero can be omitted. See
+\src{CallCount}{listed}, \src{CallCount}{log_bound} and
+\src{CallCount}{from_log}.
+
+Thus for an unnamed $X$ the list must contain at least two
+different codes and $w$ must be at least two. See
+\src{CallCount}{required} and \src{CallCount}{count}. This is
+an effective necessary test on a proposed obstruction. The
+weight measures demands on the input, not binder width inside
+an answer.
+
+\newsection{A worked comparison of two calls}\label{callworked}
+
+Take three distinct atoms $i,j,k$ and rigid symbols
+\[
+  a:i\to i,\quad d_1,d_2:j,\qquad C:j\to j\to k .
+\]
+Let $A=i\to i$, $G=(A\to j)\to j$. Use the same target
+$C\,d_1\,d_2$ twice. In the first equation the order-five
+unknown $Y:G\to j$ occurs once,
+\[
+             C\,\bigl(Y\,(\lambda z:A\to j.z\,a)\bigr)\,d_2
+                \ \eqb\ C\,d_1\,d_2 .
+\]
+Both $d_1$ and $d_2$ succeed at $j$, so the common upper bound
+in Section~\ref{charttop} does not exist. Nevertheless a mark
+on $Y$ gives weight one. It lies in an argument of ground type
+and on the function side of the application to the lambda.
+The lookup at that lambda never needs a list of all possible
+functions, since its body has no mark. At the solution
+$Y=\lambda g:G.d_1$ the collected list is just $[d_1]$.
+
+Now use a unary unknown $Z:j\to j$ and take
+\[
+                   C\,(Z\,d_1)\,(Z\,d_2)
+                    \ \eqb\ C\,d_1\,d_2 .
+\]
+The weight is two. At the identity the list is $[d_1,d_2]$.
+So even two different replies do not imply that a component
+is unnamed. These calculations are part of the
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/scripts/Smoke.lean}{executable checks}.
+They use genuine solutions. Neither illustrates a negative
+input passing every proposal.
+
+\block{Where the argument stops.}
+The two-reply test applies at one atom as well. In particular
+it cannot separate two calls that genuinely need different
+outputs. An unrestricted proof still has to construct a common
+term in the presence of interacting calls, or find a separating
+relation without that reconstruction. The finite weight does
+not provide this stopping proof. Both the comparison of
+Section~\ref{callplan} and the single-change obstruction of
+Section~\ref{callmax} apply also to targets with binders. Only
+the last step using a closed constant reply assumes a plain frame.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -9117,7 +9403,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1666 across 220 modules), runs examples and invokes
+theorems individually (1703 across 224 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -9127,7 +9413,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-using the different tests of Section~\ref{dirtests}.
+by finding the single change in Section~\ref{callmax}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 
