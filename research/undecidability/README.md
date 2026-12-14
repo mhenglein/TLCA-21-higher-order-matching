@@ -7,6 +7,10 @@ each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
 undecidability theorem.
 
+[One occurrence of the unknown](origin.md) suffices with this same
+target if its order is raised to ten. The proof handles nested calls
+by recording which observer supplied the answer.
+
 The key [equivalence](AdvReduction.lean) turns acceptance by a finite
 binary queue machine into solvability of [one equation](equation.md).
 The [one unknown](AdvScope.lean) has order eight. Its register arity

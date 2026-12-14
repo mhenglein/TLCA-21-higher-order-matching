@@ -8,6 +8,8 @@
 
 **The [right side](research/undecidability/packed.md) is always `λf x g. g (f (f x))`.** For each proposed machine, [Lean constructs an equation](research/undecidability/AdvPackMachine.lean) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
 
+**[One occurrence of the unknown](research/undecidability/origin.md) also suffices.** At order ten the left side is `λ f x g. Z (λ y. Q y (λ h. g (h f x)))`. The fixed right side is unchanged. The body has one head call to Z even after normalization. Its argument can use the three bound variables. A [general lemma](research/undecidability/AdvOriginOnce.lean) extracts a successful argument even when a solution nests calls to the query.
+
 The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two copies of one distinguished input detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPrintFixed.lean) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
 
 [Proof guide](research/undecidability/README.md) · [The equation](research/undecidability/equation.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)

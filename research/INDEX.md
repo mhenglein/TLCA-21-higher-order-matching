@@ -255,6 +255,7 @@ The [order-five machine theorem](scans/README.md) supersedes the earlier search 
 | C199. Pure contextual equivalence at a fixed Church numeral is decidable exactly at zero | Lean classification. Hard cases use C197 | [Observations](fixed_target/observation.md) |
 | C200. Queue acceptance reduces to the same pure target of order three on every input | Lean proof of substitution-by-substitution equivalence and a direct machine diagonal | [Argument](undecidability/packed.md), [fixed target](undecidability/AdvPackBare.lean), [theorem](undecidability/AdvPackMachine.lean) |
 | C201. Both translations preserve the full decoding result and positive language membership on all bit strings | Lean 4.34.1. Only valid strings must survive round trips unchanged | [Comparison](scans/common/README.md), [proof](scans/common/SameProblem.lean), [joint check](scans/compare.py) |
+| C202. One occurrence of one unknown before and after long normalization, with the same fixed pure target as C200 | Lean proof at order ten. The argument may use the enclosing binders | [Argument](undecidability/origin.md), [syntax](undecidability/AdvOriginHead.lean), [theorem](undecidability/AdvOriginMachine.lean) |
 
 The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C196.
 
