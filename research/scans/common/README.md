@@ -14,6 +14,8 @@ Both reductions use exactly [Matching.Problem and Matching.Solvable](../../../fo
 
 Orders count atoms as one. The type of the unknown can vary within each family. The queue proof comes from [issue 2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2). Its imports contain neither the scan proof nor Tsukada's modules. Its unrestricted converse uses [board_equation](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ad4242ea9c71656c25efb9353bbbca4f6e6cd0c1/research/undecidability/AdvReduction.lean) for arbitrary substitutions. The earlier restricted theorem about scripts would be insufficient.
 
+The pinned comparison uses the original queue construction. The [later fixed-target proof](../../undecidability/packed.md) keeps the order-eight unknown and uses one fixed right side of order three.
+
 ## What the check establishes
 
 * Both parsers accept exactly the canonical code of each problem. Translating an arbitrary string to the other format preserves its full decoding result. We send malformed strings to the empty string, which both parsers reject. A valid string survives a round trip unchanged. Positive language membership agrees in both directions.
