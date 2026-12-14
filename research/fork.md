@@ -134,3 +134,39 @@ not imply failure of simultaneous realization. The projection result
 uses the fact that no common term works. It leaves open how to deal
 with a combining expression whose diagonal already fails on some
 requirements.
+
+## A sufficient check on the given values
+
+[NeutralChoice](../formal/NeutralChoice.lean) gives one way to verify
+the mixed-world assumptions. Fix a code c. At ground type, compare
+three values at each slot. The success bit for c in the first row
+must equal the bit in the second or third. For every proper part of c
+it must equal both. At arrows require this relation on the outputs
+whenever the inputs satisfy it. All arguments in the full carrier
+are tested. This is a finite condition.
+
+In an application assembled from a rigid head the two pieces of a
+successful code are proper parts, so all three success bits agree.
+Quoting an abstraction uses the same argument on all rows and tests
+a proper part of the enclosing lambda. These two facts give closure
+under all derivations with a budget of at least three. In particular
+every constant inside column satisfies the relation.
+
+For two rows i,j of the given world, call them related in that order
+if the triple (i,j,i) satisfies the condition on every given column.
+[NeutralLink.shared](../formal/NeutralLink.lean) proves the common loss
+above when r is related to s and every retained row is related to s
+in **both** orders. One can exchange the last two positions of a
+triple. This supplies exactly the two maps in each of the three tests.
+Use the [ground formulation](../formal/RootStable.lean) first.
+For a lambda code the proper body already forces equal quotation
+outcomes in this argument.
+
+The restriction is substantial. With c the code of `F a`, the
+triple of Church numerals (one, two, one) fails the condition, by
+[`one_two`](../formal/NeutralLink.lean). The numerals agree on every
+[fixed leaf predicate on inside inputs](../formal/StarUnary.lean).
+Agreement there alone cannot justify the step. In contrast, a change
+at a single **ground** position that preserves and reflects all
+proper successes meets the triple condition at once. This is used
+in the [fixed-prefix count](branches.md).

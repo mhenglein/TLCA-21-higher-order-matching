@@ -1,6 +1,6 @@
 # Research records
 
-[Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-13.md)
+[Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
 
 | Record | Status | Evidence |
 | --- | --- | --- |
@@ -179,6 +179,10 @@
 | C131. Under uniformity on proper tests and a ground restriction on arguments ending at the observed atom, a nonconstant bit must already come from one given on one common call | Paper proof. In C120 no family of derived readings of order at most two that each miss a switch can recover all the switches | [Theorem 152](../paper/paper.pdf#page=230) |
 | A013. Figure 8 departs from the stated moves. Correcting the tables and a call retains both winning paths | Source comparison and deterministic finite replay | [Audit §21](../paper/audit.pdf#page=21), [program](move_check.py) |
 | A014. One leaf with the same left and right terms can require arbitrarily many live return addresses | Paper family for a fixed solvable equation. No bound on smallest solutions follows | [Audit §22](../paper/audit.pdf#page=22) |
+| C132. Combining two ground answers and tracing a common loss to one given | Lean proofs under distinct hypotheses. The conclusion about shortest lists concerns individual calls | [Projection](../formal/ForkEscape.lean), [lift](../formal/ForkLoss.lean), [limits](fork.md) |
+| C133. A computable width bound for unary variables passed back to the answer | Paper proof at order five, with two kinds of substitution checked in Lean | [Argument](neutral.md), [lemmas](../formal/NeutralDelete.lean), [small checks](neutral_check.py) |
+| C134. A three-row comparison sufficient for the mixed tests | Lean proof. The first two numerals fail the condition | [Relation](../formal/NeutralChoice.lean), [common loss](../formal/NeutralLink.lean) |
+| C135. Exact exponential minimum for tests below a fixed prefix | Lean proof for one inner body at every depth. Improved bodies treated on paper | [Equation and proof](branches.md), [count](../formal/NeutralUpper.lean) |
 | Q011. Can the decrease in the type of a tested argument be extended to the types of its varying inputs while retaining simultaneous failure? | Open for shortest failures. C131 excludes doing this for arbitrary product witnesses using only local readings | [§228](../paper/paper.pdf#page=228), [§231](../paper/paper.pdf#page=231) |
 | Q010. Can a change between limiting classes be used to meet the simultaneous tests by one term? | Open. We can fix the original output bit. Word columns need not be represented by terms | [§218](../paper/paper.pdf#page=218), [§226](../paper/paper.pdf#page=226) |
 | Q009. Can every change of component be detected by preserving an arbitrary ground parameter on one side alone? | No for inside unary experiments, even at one atom | [C120](../paper/paper.pdf#page=213) |
