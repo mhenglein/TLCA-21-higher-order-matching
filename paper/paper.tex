@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/67b759194f996bfa1310dfdd0c70ed08bade4c98/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b12ea0e94f0864e8bdd8d56b2824e4d679db86a/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -58,8 +58,8 @@ any order. It also checks a search for finite relations excluding
 all solutions. The search stops exactly when every assignment
 passing all the relations and printing the target implies existence
 of a solution. Lean checks sufficient tests on the calls to an unknown.
-For a target without binders we derive a necessary condition for
-a missed negative input using two distinct successful replies.
+Any missed negative input forces arbitrarily large minimal lists
+of successful calls that no one term can meet at a lower type.
 General termination remains open.
 \end{abstract}
 
@@ -9357,7 +9357,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/67b759194f996bfa1310dfdd0c70ed08bade4c98/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b12ea0e94f0864e8bdd8d56b2824e4d679db86a/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -9371,6 +9371,332 @@ not provide this stopping proof. Both the comparison of
 Section~\ref{callplan} and the single-change obstruction of
 Section~\ref{callmax} apply also to targets with binders. Only
 the last step using a closed constant reply assumes a plain frame.
+
+\newsection{What would force the search to run forever?}\label{escapemain}
+
+We now allow binders in the target. Fix the frame $F$ of the
+target, the alphabet $K$ of the problem and an integer $d\ge2$.
+Write $N(T)$ for the length of the query list in
+Section~\ref{calltwo}, counting all input values before
+checking validity. At a ground type this is the number of slots.
+
+A grid consists of $n$ assignments to one context $\Gamma$,
+using values in $S_d$. The variables give the initial columns of
+the row rules. A value column $y$ at type $T$ is \emph{permanent}
+if it has a long derivation on this grid at every budget $k\ge n$.
+A demand specifies a row $i$, a valid query $q$ and a successful
+reply of $y_i$ to $q$. A list fails if no single alphabet term
+of type $T$ in $\Gamma$ gives all the specified replies in their rows.
+A row may occur more than once.
+
+From a type $A_1\to\cdots\to A_s\to j$ draw an edge to each
+$A_i$. Starting at $A$, call types reached in an odd number of
+edges active and those reached in a positive even number critical.
+A type can have several paths. The palette consists of the
+subtypes of the unknowns and the alphabet symbols.
+
+\begin{theorem}\label{escapethm}
+If the search in Section~\ref{seed} misses a negative input,
+one unknown type $A$ has the following property for every
+$d\ge2$ and every $M\ge N(A)$. Some grid with $n\le M$ rows
+has a permanent column at a critical type $T$ with a shortest
+failing list of length $j$ satisfying
+\[
+                    M<j\le n\,N(T).
+\]
+The variable types belong to the palette. Each variable has active
+type or its entries are reflections of partial codes. In particular
+$\ord(T)+2\le\ord(A)$.
+\end{theorem}
+
+This is \src{CallEscape}{unbounded} with
+\src{CallRecover}{critical_lower}. The point is the strict
+inequality on the left. Although there are at most $M$ rows, a
+single term works on every $M$ demands. The right inequality comes
+from enumeration. The grid and column may depend on $M$.
+Sections~\ref{escapegrid}--\ref{escapeproof} prove the result.
+We first trace what can go wrong at a call.
+
+\newsection{Tracing a failed list to an input}\label{escapepath}
+
+Take an unnamed component $X:A$ in
+Theorem~\ref{callobstruction} and any of its plans. List the
+successful valid calls on that component requested by the plan.
+Use one row per call. The list has length at most $N(A)$ and
+cannot be empty, since a term ignoring its inputs and returning
+a spare meets the empty list. No closed term meets this list.
+Open each function argument of $X$ as a variable. Its column
+is the corresponding argument across the calls. Retain the
+chosen observation slot of each row.
+
+\begin{prop}\label{escapesource}
+There is one path through all the reply codes that ends at ground
+subcodes no common term can produce in the resulting context.
+Those subcodes are the readbacks of one input column applied to
+a sequence of permanent columns on this grid, extended by the
+probes on the path.
+\end{prop}
+
+\block{Path rules.}
+Start at the result atom. At a common application with the same
+recorded domain go to the function prefix or the argument. The
+prefix has the arrow type determined by the domain and the current
+type. At a common lambda of arrow type extend the context by
+reflecting the current level in each row, increment the levels
+and enter the body. Stop only at ground type. The path may be
+empty. In particular, two distinct nullary replies have no
+application to descend through.
+
+\block{Proof at budget $k$ at least the list length.}
+Copy the closed derivation to all rows and take the lambda
+premises at the specified inputs. A term for the ground replies
+would abstract to a term for the list. Induct on the remaining
+derivation, keeping the rows together. A neutral prefix either
+starts with an input, applied to derivable columns, or reflects
+partial codes. In the latter case require that each simultaneous
+successful prefix has a representing term or a path to a failure.
+Constants and readback variables represent their own prefixes.
+
+At a reflected application a successful prefix supplies successes
+on both sides. Combine the two terms, or take the path into the
+failing side. At a lambda use the one premise with the required
+probes and abstract the result. At a ground input application
+without a term, stop. See \src{CallSource}{follow} and
+\src{CallInputs}{peel}.
+
+\newsection{One choice for all budgets}\label{escapestable}
+
+\block{Finishing Proposition~\ref{escapesource}.}
+On a fixed grid and at a fixed type there are finitely many
+value columns. Derivability decreases with the budget by
+\src{RowTransfer}{transfer}. Indeed a given variable column can
+be reified in the smaller world. For each column which fails at
+some budget choose one such budget. Above the maximum, every
+remaining column is permanent. Take a further maximum for the
+subtypes of the context, covering all arguments of an input head.
+
+One fixed row bounds all the possible paths. Its application
+codes record the domain, and at a lambda the current arrow type
+fixes the new variable type. The path thus determines the new
+grid. Taking the maximum over these finitely many cases, choose
+one sufficiently large budget and use its path and argument
+columns. They work at all budgets. See
+\src{CallLimit}{paths}, \src{CallLimit}{common} and
+\src{CallInputs}{forced}. This gives no algorithm for recognizing
+the last failure.
+
+\block{An argument without a common term.}
+Say a column $y:T$ has support when there is a term $t:T$ in
+$\Gamma$ such that $y_i\preceq_d[t]_i$ on every row.
+At the stopping point the input itself has support by its
+variable. If every argument had support, their terms applied in
+order to that variable would give support for the result by
+the arrow comparison. Successful ground readbacks would then be
+preserved. This contradicts the stopping condition.
+
+Consequently some argument of the chosen input is permanent
+without support. Its type is a direct argument of the input
+type. The probes added up to this point number at most the
+lambda depth of the first reply. See
+\src{CallChild}{bad_argument} and \src{CallChild}{next_child}.
+
+The argument type has lower order than the input, but the input
+is still in scope. A subsequent use of the very same input need
+not decrease the order again. The proof below instead uses
+induction on a single bounded derivation. This prevents an
+infinite sequence of appeals to that input inside this proof.
+
+\newsection{A uniform cutoff for small grids}\label{escapegrid}
+
+A permanent column on a grid has entries in $S_d$. For each
+row, take a derivation at budget $\max(n,d)$ and send that row
+to the probe world at $d$. The initial values there are available
+by the grid hypothesis. See \src{CallExpand}{in_model}.
+
+For such a column, having support is equivalent to meeting
+all its demands by one term. Indeed term values are in $S_d$ by
+\src{CallDemand}{model_eval}. Apply the query characterization in
+Section~\ref{callquery} on each row. Thus a column without support
+has a shortest failing list. To see the upper bound, enumerate
+all pairs of a row and a listed query. Keep the valid successes.
+Any common term would give support. Minimize over failing lengths.
+See \src{CallExpand}{missing} and \src{CallExpand}{shortest}.
+
+\begin{lemma}\label{escapeuniform}
+For any $M$ one can choose a single $k\ge M$ such that on all
+grids with $n\le M$ rows and variable types in the palette,
+every column at a palette type derivable at $k$ is permanent.
+\end{lemma}
+\begin{proof}
+At fixed $n$ list all typed value columns for the palette.
+Give the context a bit vector indicating which columns occur
+as variables. Contexts of unbounded length are allowed. When
+two bit vectors agree, each given column on one grid is given
+on the other. The identity on row numbers therefore moves
+derivations in either direction at every common budget. This
+uses no equality of variable names or counts.
+
+Choose a representative grid for each realized bit vector.
+Apply the finite stabilization argument of
+Section~\ref{escapestable} on each representative, this time
+for the whole palette. Take the maximum over the vectors and
+over $0\le n\le M$, increasing it to at least $M$.
+See \src{CallUniform}{mask_map}, \src{CallUniform}{fixed_rows}
+and \src{CallUniform}{uniform}.
+\end{proof}
+
+The proof only concerns existence. Observing two consecutive
+equal tables would not justify stopping. The number of atoms in
+the language plays no role. The finite palette comes from one
+input and the semantic value tables from its target.
+
+
+\newsection{Recovery inside one derivation}\label{escapeproof}
+
+\begin{proof}[Proof of Theorem~\ref{escapethm}]
+Fix one unnamed component at $A$ as in
+Theorem~\ref{callobstruction}, then fix $d$ and $M$. Suppose
+no stated example exists. Choose $k$ by
+Lemma~\ref{escapeuniform}. On every permitted grid with at most
+$M$ rows, a derivable column at critical type without support
+then has a failing list of at most $M$ demands. Otherwise its
+permanence and a shortest list would give the example.
+
+Induct on a derivation at this one $k$. Allow any map from the
+current grid of at most $M$ rows to the rows of the judgement,
+taking given columns back to variables. We prove two conclusions
+for long columns in the palette.
+\begin{enumerate}
+\item Successful readbacks, one per row at arbitrary slots, are
+realized by one term.
+\item If every direct argument type is active, then for each choice
+of one valid successful demand per row there is a single term
+meeting that choice on all rows.
+\end{enumerate}
+At a lambda, take the premise for the mapped rows. In case 1
+extend by the column of readback probes. In case 2 extend by
+the first inputs, which have active type. Both extensions are
+permitted, and we can abstract the resulting term.
+
+For neutral prefixes, start with the result atom in the palette.
+A variable type is in the palette by hypothesis. A constant type
+is there by the alphabet or the ground spare rule. At an application
+the function prefix gives both subtypes by closure of the palette.
+
+Keep either a reflected prefix as in
+Section~\ref{escapepath} or support with each remaining
+argument type critical. The first case starts at a constant or
+a reflected variable, the second at an active variable.
+Application in the first case uses conclusion 1 on the argument.
+In the second case the argument must have support. Otherwise
+take the short failing list just obtained. Reindex the rows
+by this list, repeating them as needed. This is a permitted grid.
+The argument is critical, so its direct argument types are
+active. Conclusion 2 for its proper subderivation contradicts
+failure. Combine supports by application. At ground type either
+prefix case now gives both conclusions.
+
+Start on the list of calls of Section~\ref{escapepath} with empty
+context. Its length is at most $M$. Conclusion 2 contradicts
+Theorem~\ref{callobstruction}. See \src{CallRecover}{extend_neutral},
+\src{CallInduction}{recover} and \src{CallEscape}{escape}.
+\end{proof}
+
+\newsection{Two calls on the same row}\label{escapepair}
+
+Fix a shortest list from Theorem~\ref{escapethm}. More than $M$
+demands on at most $M$ rows include two on the same row. An
+especially strong restriction holds for this pair.
+
+\begin{prop}\label{escapejoin}
+Delete any two distinct positions. Insert any single valid
+successful demand on the same grid. There is a term meeting the
+revised list but missing at least one of the deleted positions.
+For a pair on the same row, there is no valid successful query
+on that row below both of their queries.
+\end{prop}
+\begin{proof}
+The revised list is shorter. If a term meeting it also met the
+two deleted demands, the original list would not fail. See
+\src{CallPair}{replace_two}.
+
+Compare queries by equality of the final slot and $\preceq_d$
+on corresponding inputs. A successful answer to a lower query
+persists with the same code at an upper valid query. Apply the
+arrow comparison successively to the given value compared with
+itself, using the lower and upper arguments, then compare at the
+common slot. This works for the permanent entry and for the term,
+as both belong to $S_d$. A common lower successful query could
+therefore replace both deleted demands. See
+\src{CallPair}{propagate}, \src{CallPair}{split_pair} and
+\src{CallPair}{repeated}.
+\end{proof}
+
+\block{Example at one slot.}
+Take the frame of $C\,d_1\,d_2$ in Section~\ref{callworked}.
+On one row let the tested value at $j\to j$ be the identity.
+The inputs $d_1,d_2$ give distinct successes. A common lower
+successful query would have to give both codes at slot zero.
+Yet $\lambda x:j.x$ meets the pair. Thus the local condition
+cannot by itself produce a failing list.
+
+\block{What remains.}
+With one slot the critical type must be an arrow
+(\src{CallEscape}{arrow_at_one}). At any number of slots it
+would suffice to rule out the grids of Theorem~\ref{escapethm}
+at one sufficiently large cap per unknown, for some $d$.
+We have no general way to do so. Short samples must be combined
+on a permanent column even when the same higher input can be
+used repeatedly.
+
+\newsection{Which columns would have to grow?}\label{escapehigh}
+
+Here are two further consequences on paper. For the same grid
+as in Theorem~\ref{escapethm}, order its rows by pointwise
+$\preceq_d$ on the variables. Order demands by the product of this
+order and the query comparison of Section~\ref{escapepair}.
+
+\block{Distinct positions of a shortest list have no common successful lower demand.}
+Indeed comparable rows give comparable entries of the permanent
+column. Take a derivation at budget $\max(n,d)$, select the
+two rows and transfer to budget $d$ on that pair with its given
+variables. Apply \src{RowOrder}{compare_rows}. Term values have
+the same monotonicity by \src{RowOrder}{term_below}. Thus a
+success at a common lower demand forces both replies, even on
+different rows. This contradicts \src{CallPair}{replace_two}.
+
+Let $r$ count distinct typed variable columns, and let $B\ge2$
+bound the carrier sizes for the palette. There are at most
+$B^r$ distinct assignments on these columns. Equal assignments
+with the same query cannot both occur in a shortest list, by
+the preceding argument. Hence
+\[
+              M<j\le B^r\max_{T\text{ in the palette}}N(T).
+\]
+In particular $r$ must grow without bound, even after deleting
+duplicate columns.
+
+\block{One slot.}
+Here we can require the context to be a sublist of the direct
+arguments of $A$, plus any variables at odd depth at least
+three, in any order. Repeat Section~\ref{escapeproof} on this
+class of contexts. Require conclusion 2 only if adjoining all
+the remaining direct arguments keeps the context in the class.
+This holds at the root. At a lambda, adjoining the first argument
+preserves the condition for the rest since the class is closed
+under deletion. At a critical argument all its direct arguments
+have paths of odd length at least three. Thus conclusion 2 is
+available precisely where the short failing list is used.
+Row selection changes no variable types.
+
+No readback probe is needed in this induction. A successful arrow
+readback would require success at a slot at least one, impossible.
+On zero rows use a spare term. The cutoff of
+Lemma~\ref{escapeuniform} still applies. The count above now
+forces unboundedly many distinct columns at some one type reached
+at odd depth at least three, of order at most $\ord(A)-3$.
+These are semantic columns. They need not be free function
+variables of an actual solution.
 
 \newsection{Retractions, verification and remaining work}
 
@@ -9403,7 +9729,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1703 across 224 modules), runs examples and invokes
+theorems individually (1759 across 234 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -9413,7 +9739,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by finding the single change in Section~\ref{callmax}.
+by excluding the grids of Theorem~\ref{escapethm}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 

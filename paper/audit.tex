@@ -72,7 +72,8 @@ Sections 4--5 discuss restrictions and repairs. Section 6 proves
 termination of a single unfolding run. Sections 7--8 examine
 restarts and two ways to extract a term. Sections 9--13 give
 the examples. Sections 14--15 describe their Lean proofs.
-Section~\ref{splitdepth} gives a conditional graph construction. Our
+Sections~\ref{splitdepth}--\ref{replaytest} give conditional tests
+for the graph and for replay. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
 there use neither disputed count.
@@ -921,6 +922,58 @@ A bound on copies per slot is not a bound on the recorded path
 length, on the size of composite tiles or on separators after
 deletion.
 
+\newsection{When separate records can be replayed}\label{replaytest}
+
+There is a sufficient test that uses the actual moves of Figure 3
+of~\cite{lmcs}. It concerns the game on ordinary term trees, before
+one tries to lift it to unfolded records. We take the idea of
+ignoring unvisited subtrees from Stirling's T1 on p.~29.
+
+Fix a problem and a finite set of records. Use common forbidden names.
+For each complete record supply an ordinary typed long candidate
+of the right type, avoiding those constants. Different records may
+use different candidates. Check each play from the initial position
+on its own candidate, recording the initial equation choice and
+every subsequent choice at B1, C2 or C3. Use the same convention
+for naming binders by lexical address across the candidates.
+
+\block{Two further checks.}
+Keep the addresses of all candidate nodes visited or inspected
+by the moves, including the child lambda blocks put in a lookup
+table. Keep their prefixes with the labels of Section 8. Require
+agreement at every shared address. Also require all initial choices
+to be present. At each subsequent choice in each record, every legal
+alternative must occur in a record with that same preceding choice
+history. Use the actual branch numbers, including when two branches
+have identical labels.
+
+\block{Claim.}
+Every legal completion of this union has exactly the recorded
+complete plays, up to repeated listings and replacement of stored
+candidate subtrees by their copies at the same addresses.
+
+\block{Proof.}
+Fix one record and replay its choices. Relate current positions by
+candidate address and equal state. Relate stored entries recursively
+by equal input expressions, corresponding candidate addresses and
+related saved tables with the same position indices. This recursion
+is well founded on earlier saved positions (pp.~9--11). Initially
+the tables are empty. Rule A extends the substitution at the same
+binder block. A3 retrieves the same expression and related table.
+B1 sees the same choices. Rule C stores the same child addresses
+with related saved substitutions. C1--C3 compare the same input
+and right expressions. C4 retrieves the same address and restores
+the related substitution. Thus even a later return agrees. Terminal
+states agree as well.
+
+Conversely every new play follows a listed initial choice. Between
+choices the moves are forced. At a choice the second check supplies
+a record continuing the chosen history. The finite tree of listed
+histories therefore exhausts the plays. This test allows different
+saved tables on different visits. Definition 9.9 alone supplies
+no such replay data. We have not derived these records or their
+coverage from Proposition 9.7.
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -928,7 +981,8 @@ Sections 2--5 test the arithmetic, freshness and binder
 assumptions. Sections 6--8 separate termination of one run
 from the remaining cases for play, restarts and extraction.
 Section~\ref{splitdepth} supplies an acyclic graph under explicit
-assumptions on the final records.
+assumptions on the final records. Section~\ref{replaytest} gives
+a replay test for records from ordinary terms.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
 We have not isolated a failing play. The finite calculation
