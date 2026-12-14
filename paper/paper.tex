@@ -5016,7 +5016,7 @@ Fix a nonempty group of tests at $t_l$ with the same vector of
 function values in the site model. Use the function terms from
 one test. For each ground parameter keep its common long term if
 all tests agree there. Otherwise use a fresh constant at its atom,
-absent from the target. A body passes this one test if and only
+absent from the target. Only atom-typed inputs vary in this step. A body passes this one test if and only
 if it passes every test of the group.
 \end{prop}
 
@@ -5034,8 +5034,10 @@ At its address in $t_l$, all the corresponding long inputs must
 give the same subtree. Weakening is injective, so those inputs
 agree. The combined test keeps them. Conversely, if the combined
 test succeeds, no name with a varying input can occur in $v$.
-Otherwise its fresh constant would occur in $t_l$. All original
-tests therefore give the same result.
+Otherwise its fresh constant would occur in $t_l$. Restoring
+each row's ground terms therefore gives $t_l$. Switching back
+to that row's function terms preserves success by the model
+of Section~\ref{mergesite}.
 \end{proof}
 
 \block{An example.}
@@ -5051,8 +5053,9 @@ any ground subtree of the site under weakening.
 \block{Scope.}
 \src{RowMerge}{one_test} proves the equivalence in open contexts.
 It permits arbitrary nonempty indexed groups and uses classical
-choice. The auxiliary names used for ground parameters are chosen
-above all serials in the body and the selected function terms. For a given finite list agreement of long inputs is
+choice. Choose the auxiliary names of the symbolic row above
+all serials in the body and the selected function terms, distinct
+from the fresh constant used to block varying inputs. For a given finite list agreement of long inputs is
 decidable. The last observation about subtrees and the use in
 Theorem~\ref{focussuffices} are on paper. After reducing the
 ground parameters as in Section~\ref{focusprofiles}, use one
@@ -5060,6 +5063,62 @@ combined test per group, then restore success for the completed
 body. The number of tests per site now depends only on the
 function vectors. The argument gives no bound on how many
 functions a marked subterm needs.
+
+
+\newsection{Which functions can a test supply?}\label{testfunctions}
+
+There is a further reduction of the hypothesis on $g$. In a
+single test at $t$ consider one parameter with type
+$B=i_1\to\cdots\to i_m\to i$ where all $i_r,i$ are atoms.
+This includes $m=0$. Keep all other arguments fixed. They may
+have arbitrary order. Work in the enclosing context $\Omega$ of
+$t$ and use canonical long forms.
+
+\block{A finite list from the target.}
+For each ground subtree of $t$ at atom $i$, including $t$ if
+applicable, replace any disjoint collection of ground subtrees by
+parameters $z_r:i_r$ of matching type. Repetitions are allowed.
+Keep only results expressible over $\Omega,\vec z$. In particular,
+discard any result still using a binder between the root of
+$t$ and the selected subtree. Adjust the remaining indices and
+abstract $\vec z$. Include $\lambda\vec z.c_i$ for a fixed fresh
+constant absent from $t$. This is a computable finite list.
+
+\begin{prop}\label{firstinputs}
+Replacing a supplied value outside this list by $\lambda\vec z.c_i$
+preserves the set of bodies passing the test.
+\end{prop}
+\begin{proof}
+For a given body, apply the other arguments and normalize with
+a fresh variable $p:B$ for the selected parameter. If $p$ is
+absent, any two fillings agree. Otherwise take an outermost
+$p\,\vec u$. Rigid heads and binders on its path fix its position
+and context for either filling. The fresh constant fails there.
+
+Write the original value as $\lambda\vec z.v$. Normalize its
+copies inside $\vec u$ after filling, yielding ground terms
+$\vec a$. At the selected position the result is the weakening
+of $v$ filled with $\vec a$. Since the parameters are ground,
+this is literal replacement of leaves under binders.
+If the original test succeeds, mark the inserted subtrees at
+these disjoint leaves in $t$. Replacing each by its corresponding
+$z_r$ recovers $v$ up to weakening. The original value was on
+the list, a contradiction.
+\end{proof}
+
+\block{Scope.}
+Apply the proposition successively to the combined tests of
+Section~\ref{onevector}. As before, transfer success only for
+the completed body. We obtain finite lists of possible inputs
+for every parameter of order at most two. This paper argument
+places no bound on the number of these parameters inside an answer.
+
+Already at order three take $t=d:o$ and supply
+$h_n=\lambda f:o\to o.f^n\,d$. The test body
+$h\,(\lambda x.x)$ gives $d$ for every $n$. Replacing $h_n$ by
+$\lambda f.c_o$ fails. Arbitrarily large bodies can disappear
+by beta reduction here. This rules out the same direct size
+test, without ruling out other finite replacements.
 
 
 \newsection{Retractions, verification and remaining work}
