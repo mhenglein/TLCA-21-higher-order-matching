@@ -33,7 +33,7 @@ Use `I = λ x : o. x`. Write `p` for a binary rigid symbol. Each row of the tabl
 | `a : o`, `c : o → o` | `Q I a`, `Q I (Q c a)` | `a`, `c a` |
 | `a : o`, `p : o → o → o` | `p (Q I a) (Q I (Q (p a) a))` | `p a (p a a)` |
 
-The first row uses a λ-bound abbreviation for Q so the rigid symbol occurs just once on each side. The two ground tests in the middle row **share one substitution**. [Tsukada's Proposition 1.8(i)](https://hexagonmath.org/pdf/2612.02069v1#page=46) gives decidability for a single ground equation over that same signature. Together these give a sharp count of two for ordinary ground equations. This statement allows repeated unknowns on the left. It leaves open whether two equations of the special form `X u₁ ... uₙ = v` with closed arguments suffice.
+The first row uses a λ-bound abbreviation for Q so the rigid symbol occurs just once on each side. The two ground tests in the middle row **share one substitution**. [Tsukada's Proposition 1.8(i)](https://hexagonmath.org/pdf/2612.02069v1#page=46) gives decidability for a single ground equation over that same signature. Together these give a sharp count of two for ordinary ground equations. This statement allows repeated unknowns on the left. It leaves open whether at order five two equations of the special form `X u₁ ... uₙ = v` with closed arguments suffice.
 
 Here is why the tests work even for arbitrary replacements. Interpret a as zero, c as successor, and `p u v` as `v + 1`. Every other rigid head returns zero. Give Q the step adding d and the input n. [FixedView](FixedView.lean) proves its value is always
 
@@ -48,6 +48,10 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 * Injectivity of the rigid head p gives the two ground tests with `p a` as the successor.
 
 [FixedTests](FixedTests.lean) proves the test equivalences. [FixedBounds](FixedBounds.lean) composes the reductions and proves the open and pure versions. [FixedRestrictions](FixedRestrictions.lean) checks the literal targets and allowed syntax.
+
+## Two interpolation rows
+
+If each left side must have the form `Z F` for one closed argument F, [two rows still suffice at order seven](interpolation.md). The proof handles all nested uses of the argument inside Z. The order-five results above allow more general left sides.
 
 ## Machine statements
 
