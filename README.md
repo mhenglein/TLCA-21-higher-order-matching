@@ -4,6 +4,8 @@
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
+[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses. General decidability remains disputed.
+
 **[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md)** to check the body below a prescribed depth-n prefix. The equation itself admits a constant solution. The example leaves the minimum size of solutions in general unsettled.
 
 **Testing undecidability.** [One witness works for every rule count](research/undecidability/README.md) in the direct βη version of the five-test construction. The β-only reduction therefore needs a different encoding here. Neither direction is settled in general.
