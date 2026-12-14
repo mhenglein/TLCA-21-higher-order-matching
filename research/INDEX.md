@@ -1,5 +1,7 @@
 # Research records
 
+[Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
+
 [Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
 
 | Record | Status | Evidence |

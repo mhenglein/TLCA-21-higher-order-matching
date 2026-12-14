@@ -2,9 +2,11 @@
 
 [Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
-## Active research plan
+## Decision status
 
-Use this split for subsequent work and handoffs. Keep both papers readable on their own.
+[Tsukada’s reduction and its transfer](research/scans/README.md) give a negative answer in the repository formulation. One ground equation with a single fifth-order unknown suffices. The separate scripts for unrestricted hardness and the decidable fragments use different Lean versions. The papers linked above predate the new result.
+
+## Earlier research plan
 
 * **75% for the independent decision proof.** [Main PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex). Seek a computable sufficient width or another stopping proof for unrestricted positive simply typed βη matching with arbitrarily many base types. Use the verified foundation. Do not depend on disputed steps in Stirling. Test special cases only when they address a specific general step. Finish the Lean proof of termination, soundness and completeness, then repeat the axiom audit, clean kernel replay and independent review.
 * **25% for the proof audit.** [Audit PDF](paper/audit.pdf) · [LaTeX](paper/audit.tex). Check both counts, their assumptions and possible repairs, unfolding and extraction. Distinguish false intermediate statements, unsupported inferences and open verification questions. Keep the attribution and exact source references. A problem in one proof does not refute decidability.
@@ -223,7 +225,7 @@ The [verification record](results/verification.json) covers 796 modules, 4,337 n
 
 [The audit, §6](paper/audit.pdf#page=6) gives a decreasing integer for each run of typed compositions with fixed nodes. The initial sum depends on a solution. It gives no bound on restarts and does not verify preservation of plays or extraction.
 
-## Open in this verification
+## Earlier open questions, before the fifth-order reduction
 
 It now suffices to find an effective function `k : Problem → Nat` and prove
 

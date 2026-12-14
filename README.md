@@ -1,22 +1,24 @@
 # TLCA 21. Higher-order matching with many atoms
 
+**Undecidable, already with one fifth-order unknown.** [Takeshi Tsukada’s preprint](https://hexagonmath.org/pdf/2612.02069v1) gives the reduction. We [checked the transfer](research/scans/README.md) to one ground equation in this repository, with unrestricted typed solutions. The hard inputs use a single base type, so they also rule out an algorithm for arbitrarily many base types. [Lean theorem](research/scans/ScanMachine.lean) · [Reproduce](research/scans/README.md#reproduce)
+
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
 [A restricted decision procedure](research/loft.md) allows several operations in one callback. Separately, the [single-equation queue construction](research/undecidability/equation.md) depends on an unproved control premise.
 
-[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses. General decidability remains disputed.
+[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses.
 
 **[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md)** to check the body below a prescribed depth-n prefix. The equation itself admits a constant solution. The example leaves the minimum size of solutions in general unsettled.
 
 **Testing undecidability.** [One witness works for every rule count](research/undecidability/README.md) in the direct βη version of the five-test construction. The β-only reduction therefore needs a different encoding here. Neither direction is settled in general.
 
-**Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. The counterexample leaves the general stopping problem open.
+**Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. This example concerns the three-call test alone.
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
-**Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
+**Decidable fragments.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
 **Unary callbacks at arbitrary target height.** [Lean computes a sufficient width](research/relay.md) when each direct parameter of an unknown has order at most three or type `((o → o) → … → (o → o) → o) → o` at any atom o. [The decision](formal/RelayDecision.lean) allows sharing and repeated calls. It covers the [growing-width and reentry examples](formal/RelayExamples.lean).
 
@@ -32,7 +34,7 @@
 
 **Several operations in one callback.** [Lean decides another fragment](research/loft.md) through order six. Each high variable takes one callback. The callback receives ground inputs and operations, each acting on a function of ground inputs. The sorts and arities can differ. [Both verdicts](formal/LoftPair.lean) occur beyond six earlier checks.
 
-**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. **These results do not refute decidability.**
+**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. The separate reduction above establishes undecidability.
 
 **Combining tests under binders.** [Lean gives strictly cheaper tests](research/choices.md) when a ground template combines children and one child alone fails. [An order-five pair](formal/ChoiceGates.lean) forces a choice that needs more than independent selections.
 
