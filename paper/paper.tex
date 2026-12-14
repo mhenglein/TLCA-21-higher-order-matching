@@ -4902,6 +4902,56 @@ Theorem~\ref{live}.
 \end{proof}
 
 
+\newsection{Which tests must survive a replacement?}\label{focusinvariant}
+
+Here are details of the induction in Section~\ref{focusproof}.
+The rank is $N+1-j$. A recursive call returns a \emph{complete}
+body passing its whole list. It never changes the ancestor body
+in place. The list for $w$ includes representatives of the
+following sets, for \emph{every} $l>j$ of the right atom:
+\[
+ \mathcal U_{w,l}=
+ \{\,\vec u\text{ in }\Omega_l :
+        \nf(b_w\,\vec u)=t_l\,\}.
+\]
+These are all correctly typed tuples, with any rigid symbols,
+including spares. The model uses the reflected assignment of
+$\Omega_l$. Take one actual tuple per full vector of values in
+that model, separately at each address. For any replacement
+$b'_w$ passing these tests, compositionality gives the same
+value as $t_l$ on every tuple in $\mathcal U_{w,l}$, so separation
+gives exactly $t_l$. This requirement can be stronger than
+preserving just the calls seen in the original trials.
+
+\block{Why all holes can be opened together.}
+Take one test at $j$. Normalize with all the $p_w$ free.
+A ground long normal form has a variable or constant head with
+a complete spine. If its head is $p_v$, fill it by
+$\lambda\Theta_v.c$ for a fresh ground constant $c$ and all
+others by their original closed bodies. The spine contracts to
+$c$ regardless of its arguments. Before normalization this
+filling cuts precisely $v$, contradicting that $v$ is unmarked.
+Otherwise the head is a constant or a variable in $\Omega_j$.
+Substituting for any of the $p_w$ then changes only arguments
+under this head. They normalize in their own binder contexts.
+This proves stability under any order of the closed fillings.
+
+\block{Why the list covers calls created later.}
+At the start of each replacement all original tests still pass.
+Fill the other holes by their current closed bodies. Normalize
+with just $p_w$ free. Expand an outermost call as in Section 67.
+Its rigid path fixes a site $l$. For a test at $j$ it is a proper
+descendant by head stability. For a later test it may be that
+later site itself. Either way $l>j$. In the selected arguments
+fill any nested $p_w$ by $b_w$. Since filling all pending calls by
+$b_w$ still passes this test, the resulting tuple belongs to
+$\mathcal U_{w,l}$. Thus expanding just the selected head by $b'_w$
+preserves that invariant. The same argument covers new copies
+until the expansion terminates by Section 67. This proves the
+next replacement can start. No hole variable survives in a tuple
+or occurs in $\Theta_w$, which was taken from the original child.
+
+
 \newsection{How many tests need the one-site bound?}\label{focusprofiles}
 
 The number of rows and even the number of ground parameters in
@@ -4923,7 +4973,7 @@ At the beginning of each induction step start with any solution.
 At each site group the tests by the values of just the function
 arguments. Choose one actual vector of function terms per group,
 at most $D^q$ per site. Keep the ground parameters as distinct
-names fresh for the list and solution. The symbolic output of
+names fresh for the list, solution and spares. The symbolic output of
 each chosen row has at most $\hdc(t)$ heads, since restoring its
 ground inputs gives $t$ by Section~\ref{pieces}.
 
