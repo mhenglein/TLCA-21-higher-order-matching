@@ -15297,5 +15297,363 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.SelectorUse.all_on": [],
+  "Matching.SelectorUse.length_ren": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.weaken": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.weaken": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.drop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.fixed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.both": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.read": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.safe": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.drop": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.pay": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.change": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.safe_var": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.safe_con": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.term": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.lead": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Lead.renamed": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Static.lift": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Static.enter": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Pays.lam": [
+    "propext"
+  ],
+  "Matching.SelectorUse.scale": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.low": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.surplus": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.switch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.sub_hold": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.sub_term": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.sub_value": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.ren_value": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.atom_size": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.leaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.hold_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.here_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.there_app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Ready.under": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.marked": [
+    "propext"
+  ],
+  "Matching.SelectorUse.unchanged": [
+    "propext"
+  ],
+  "Matching.SelectorUse.solid": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.other": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.freeze_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Ready.frozen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Ready.matched": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Flow.base": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Flow.more": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.start": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Checked.base": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Fits.lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.raise_small": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Cost.use": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Cost.base": [
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.base": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.asForm": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.cut": [
+    "propext"
+  ],
+  "Matching.SelectorUse.again": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.unchanged_head": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.name": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.constant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Has.lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Has.app": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.tree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.simplify": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.safe": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Safe.support": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.combine": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.build": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.shrink": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.whole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.exists_bounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.Plan.many": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.replace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.different": [
+    "propext"
+  ],
+  "Matching.SelectorUse.projections": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.unary": [
+    "propext"
+  ],
+  "Matching.SelectorUse.reentry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.signal": [
+    "propext"
+  ],
+  "Matching.SelectorUse.stop": [
+    "propext"
+  ],
+  "Matching.SelectorUse.base_word": [
+    "propext"
+  ],
+  "Matching.SelectorUse.decode": [
+    "propext"
+  ],
+  "Matching.SelectorUse.replay_only": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.collect_only": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.unique": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.read_once": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.lift_clear": [
+    "Quot.sound"
+  ],
+  "Matching.SelectorUse.collect_once": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.SelectorUse.growing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

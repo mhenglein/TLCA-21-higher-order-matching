@@ -151,7 +151,14 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "RepeatHeadTwinStrict RepeatHeadTwinWipe RepeatHeadTwinChoice "
            "RepeatHeadTwinLambda RepeatHeadTwinPulse RepeatHeadTwinProof "
            "RepeatHeadTwinGaps RepeatHeadTwinBlock RepeatHeadTwinPath RepeatHeadTwin "
-           "RepeatHeadExamples RepeatHeadChecks").split()
+           "RepeatHeadExamples RepeatHeadChecks "
+           "SelectorUseSupport SelectorUseRead SelectorUseSafe SelectorUseMore "
+           "SelectorUseFull SelectorUseGround SelectorUsePick SelectorUseLeaf "
+           "SelectorUseSeen SelectorUseSet SelectorUseLedger SelectorUseCase "
+           "SelectorUseMove SelectorUseRoot SelectorUseApply SelectorUseCounter "
+           "SelectorUsePlan SelectorUseCut SelectorUseVariable SelectorUseCompose "
+           "SelectorUseTree SelectorUseBundle SelectorUseWhole SelectorUseTests "
+           "SelectorUseExamples SelectorUseWord SelectorUseRecall SelectorUseDepth").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
