@@ -254,7 +254,11 @@
     "CallHead",
     "CallRoute",
     "CallSwitch",
-    "CallRepeat"
+    "CallRepeat",
+    "Star",
+    "StarDrive",
+    "StarUnary",
+    "StarTest"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -465,6 +469,10 @@
     "SortCut.lean": "46fdc52a2bb03f17be6dfec7a8e591cf99841d6f9e2fce6b2a19cc7eafcb7625",
     "Spines.lean": "9795039020332e563da4553fc8df06b40836e69660cd3925bb88b1ab9dcee7ef",
     "Stalled.lean": "50b4a346e3b48521e79d97e8137c189c687a6a9499645b3aa406bd25ed91437b",
+    "Star.lean": "9dc162648174a5bb0fa9e459d38b8f132a7069d0928db4a6e8ae5840cc8b0933",
+    "StarDrive.lean": "5e87d01249d2b179b6d4df338ac4728dca793527ce7e00678544bcd7aec3a459",
+    "StarTest.lean": "895caca091384c7d545a153fc2346c36ffb269fc4185aaf521c80344b8b66c56",
+    "StarUnary.lean": "54ce9094c3f73ea59b039bed788bb4c4ca8b014d1c99bbf54479a4bf7bc2a587",
     "StirlingBound.lean": "3eb6b6ec25cf73f2f01e0f90808c175f595feb2aa23e7b63b5710429b636d9a2",
     "StirlingBoundArithmetic.lean": "0530dd2696ef18bb191a5c5ba081abf2897085bc4a5cbca31c6e9fcb77cecfd1",
     "StirlingBoundBeta.lean": "1a428770fc757bf20dec2e688e714934928b4cb8727eab8018c88c7dbd656997",
@@ -512,7 +520,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1885,
+  "exact_theorem_checks": 1902,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

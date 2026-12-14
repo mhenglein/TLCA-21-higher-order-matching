@@ -7247,5 +7247,76 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Star.supply": [
+    "propext"
+  ],
+  "Matching.Star.restrict": [
+    "propext"
+  ],
+  "Matching.Star.decrease": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.permanent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.test": [
+    "propext"
+  ],
+  "Matching.Star.drive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.repeated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.one_in": [
+    "propext"
+  ],
+  "Matching.Star.two_in": [
+    "propext"
+  ],
+  "Matching.Star.at_leaf": [
+    "propext"
+  ],
+  "Matching.Star.twice_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.same_leaf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.by_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.no_separator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.inputs": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.sample_identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.sample_sensitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
