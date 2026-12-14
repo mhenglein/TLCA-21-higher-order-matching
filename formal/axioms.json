@@ -7318,5 +7318,19 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Star.lift_change": [
+    "Quot.sound"
+  ],
+  "Matching.Star.copy_axis": [
+    "propext"
+  ],
+  "Matching.Star.pull_power": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Star.image": [
+    "Quot.sound",
+    "propext"
   ]
 }
