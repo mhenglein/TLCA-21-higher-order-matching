@@ -11,7 +11,8 @@ reachability. The checked game theorem [Queue.graphs](AdvGraphRun.lean)
 allows fixed references to earlier states. This note concerns the
 missing reduction from those games to unrestricted matching.
 
-The [numerical step](guard.md) has since been checked. The Lean
+The [numerical step](guard.md) and [mode comparisons](gates.md) have
+since been checked. The Lean
 version uses the same input and binding counts for all steps.
 
 ## The two sorts
@@ -148,7 +149,7 @@ write s t h k = h p₁ t₁ (λa₁. h p₂ t₂ (λa₂. k (B(combine s t a₁ 
 Use the same nesting for longer lists. Stop has no callback and sends
 B(combine s) to k. Each combine is a function at A defined on positive
 inputs below. Before returning its value at x, check s on all ones,
-the second input on all ones if present, and each aᵢ at 1. For
+the second input on all ones if present, and one child aᵢ at 1. For
 these preliminary checks only use
 
 ```text
@@ -156,8 +157,7 @@ pass(t,v) f y = t id (t (λ_. v f y) y)
 ```
 
 nested in fixed order. A failed t gives failure, zero gives zero,
-and a positive numeral passes v. This makes the three classes in the
-circuit lemma uniform, including on unused branches. For operations with a callback,
+and a positive numeral passes v. The child has one class across all supplies, so a single check suffices. For operations with a callback,
 include all required supplies in the nonempty list, even when some
 are used only in these preliminary checks.
 
@@ -202,142 +202,45 @@ Its form is a circuit as above whenever it is positive.
 
 Use the following probes, all with shared X. In positive modes require
 both 1 ↦ 1 and 2 ↦ 2. In KILL require 2 ↦ 1. In negative modes require
-1 ↦ 1. At every binding use the full Cartesian power of the allowed
-supplies, in an order with the specified g first. Include all choices
-for initial and g independently. Operations have the preliminary
-checks above even when the display below ignores an argument.
+1 ↦ 1. At each binding offer (g,g) first, then all colour pairs.
+Use all choices for the initial register and g independently in MIX
+and GROUP. In HIGH, LOW and KILL both start at the ghost colour.
+In SAME(c) both start at c. Operations have the preliminary checks
+above even when the display below ignores an argument.
 
-* HIGH and LOW are positive. Supply respectively the full mask Ω
-  everywhere or the empty mask everywhere. Stop returns identity.
-  Writes and reads return the unique child answer unchanged on
-  positive arguments.
+* HIGH and LOW are positive. Supply the full mask Ω everywhere or
+  the empty mask everywhere, respectively. Stop returns identity.
+  Steps pass the child at the pair of ghost colours.
 * KILL is like HIGH except stop returns constant 1.
-* MIX is positive. Use all singletons. Compose every child answer,
-  and the function x ↦ s(x,...,x) for each direct register argument
-  of the operation. The empty composition is identity.
+* MIX is positive. Use all singletons. Compose the child answers
+  for all pairs, and the function x ↦ s(x,...,x) for each direct
+  register argument of the operation.
 * For each colour c, SAME(c) is negative. Use only singleton c.
-  Multiply every child answer at x and each local test s(v), where
-  v has 1 at c and 2 everywhere else.
+  Multiply **x**, the child at (c,c) on x if present, and each
+  local test s(v), where v has 1 at c and 2 everywhere else.
 * For each c, GROUP(c) is negative. Use singleton c and its
-  complement. Multiply every child answer at x and each local test
-  s_c(s_rest(2)), where s_I(y) gives y to positions in I and
-  1 elsewhere. For a literal register the local factor is 1.
+  complement. Multiply **x**, every child answer at x and each
+  local test s_c(s_rest(2)), where s_I(y) gives y to positions in I
+  and 1 elsewhere. For a literal register the local factor is 1.
 * Each GAME is positive. All supplied masks are singleton. Initial
-  has the start-state colour. First supply and g are \*. Include
-  all singleton tuples. The actual computation uses the following
-  entries only. Stop s at x returns s applied to a vector with x at
-  accepting states and 1 elsewhere. A write from s returns s applied
-  to the vector whose entry at each state q composes at x the two child
-  answers with the prescribed (label, successor) pairs for q. A read
-  from s with label t similarly uses a vector of t applications,
-  one per state. Each such application receives at each allowed label
-  the child answer at x for the corresponding successor state.
-  Unused positions in either vector receive 1.
+  has the start-state colour. The first supply and g use the ghost
+  colour. Stop s at x returns s applied to a vector with x at accepting
+  states and 1 elsewhere. In a step apply s to a vector of applications
+  of t, one per state. Each such application receives at each label
+  the composition of the two prescribed child answers at x, or 1 for
+  an undefined entry. In a write the game ignores the label. In a read
+  both successors coincide and their first register is a dummy.
 
-All these combinations are simply typed using the Church product and
-ordinary composition. A straight plan gives a literal candidate.
-Every recursive answer is positive, including on unselected supplies.
-The mode obligations hold by direct induction for a common winning plan.
+The product factor x in negative modes corrects an error in
+[the original proposal](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2#issuecomment-7710638634).
+See [the checked comparison and selection proofs](gates.md).
 
-## Soundness strategy
+A winning plan gives a literal candidate. The additional name g can be
+obtained from a dummy outer step. Use a callback that ignores its local
+continuation and runs the plan with the first supplied register as g
+and the original continuation. This is precisely the escape behaviour
+allowed in the control argument.
 
-For a positive unary function, call 1 cold and larger values hot.
-Say a gate is open if it maps 2 to a hot result. It can be hot already
-at 1. A positive numeral circuit is monotone. A unary node or pure
-expression with cold value at 1 is either constantly 1 or, on positive
-numbers, a positive power. This follows from
-[the polynomial theorem](calibration.md) on closed C → C terms.
-A multivariate expression with unit value at the all-ones input is
-a monomial there and on all positive inputs. We use this only with
-other values closed.
-
-A pure circuit's hot result can come from a hot input along an open
-path, or from a source independent of that input. A product takes
-either path. A sum is hot unconditionally. A mask checks one bit.
-A unary node can propagate a hot input exactly when open, or be hot
-unconditionally. An expression giving 1 on ones and 2 on twos has
-exactly one open input path, counting occurrences. Two paths would
-give at least 4 before capping. The argument for the first common
-product on the way to the output uses that each open unary gate
-on this path fixes 1 and has positive degree.
-
-### Comparisons to check by induction
-
-* Openness in LOW implies openness on every negative trial. In HIGH
-  and LOW stop is identity and other nodes pass the child. A negative
-  node multiplies all children and more factors. LOW masks are empty.
-* A change from cold to hot in MIX or GAME implies openness in HIGH.
-  All gates on a path transmitting a change have the same property.
-  For a node transmitting a change some child must transmit one,
-  unless it is stop. HIGH allows all mask bits and passes one copy
-  of that same child expression. The same comparison holds for LOW.
-* A change on a positive trial at a fixed singleton profile implies
-  openness on a GROUP trial covering those colours. For each child
-  used on the transmitting path the negative trial includes a child
-  with covering masks. The negative aggregation is a product at the
-  same x, so one hot child suffices. The analogous comparison to
-  SAME(c) applies to MIX at a homogeneous c profile. MIX composes
-  **all** children, so the child with all new colours c must itself
-  transmit a change.
-
-The last two comparisons for a pure circuit use the open path from
-the changed input. They do not require biases at positive tests to
-transfer. In the reverse direction an already hot negative value
-detects a violation regardless of the other factors.
-
-### Selecting an action
-
-Start with an expression at A passing all the stated tests at its
-scope. The game tests may use any specified family of concrete
-singleton profiles. The other modes still range over every permitted
-assignment in scope, with g one additional common register.
-
-In HIGH find the unique input path. Every LOW, MIX and required GAME
-run must use exactly that path, by comparison. LOW rules out mask
-gates on the path and ensures every unary node there is open on every
-negative trial. Hence every such node gets 1 at 1 in all negative
-trials, since a violation propagates to the root. Every unary node
-on the path must itself pass every positive trial under consideration.
-If they were all open on KILL then 2 would propagate there too.
-Choose one that is closed on KILL. In particular the path must
-contain an operation.
-
-### Selecting the earlier registers
-
-At the chosen node, MIX requires each state and label expression s
-to give 1 on ones and 2 on twos for every singleton profile. This
-follows by [factorization](AdvFactor.lean) of the composition.
-There is exactly one active coordinate at each profile.
-
-SAME(c) forces the chosen coordinate to be c on a constant c profile.
-Otherwise that activity reaches its local negative test by the third
-comparison. GROUP(c) forces the decision for c to depend only on the
-positions coloured c. If two profiles with identical c positions
-disagreed, the same covering assignment would make both sides of
-the local composed test open, so its value at 2 would be hot.
-[The finite choice argument](AdvColours.lean) therefore gives one
-register, for a palette of at least three colours. The existing Lean
-proof specializes to three, and the same partition argument uses
-any three distinct colours in a larger palette.
-
-In GAME, any coordinate transmitting a change must agree with this
-same choice. Otherwise the actual and MIX observations at the same
-profile again give two open sides in GROUP. Thus a selected state
-or label cannot be the extra g or a slot of the wrong kind. Those
-positions have no live outgoing entry in the game table.
-
-### Recursing into the child
-
-In HIGH, LOW and KILL the node passes the child for the unique supply.
-For the negative modes the product forces every child to be cold at 1.
-For MIX each child fixes 1 and 2 by factorization. All extensions of
-the old profiles occur. In GAME the output 1 at 1 and 2 at 2 forces
-a live table entry for the selected state and, in a read, the selected
-label. The corresponding child composition must fix 1 and 2. Thus
-the child expression has precisely the tests needed to continue,
-with both successors in a write. Stop forces acceptance. Recursing
-over the finite expression gives a single graph with fixed references.
-[Queue.graphs](AdvGraphRun.lean) would then supply an accepting run.
-
-This is a candidate argument. The control extraction and path comparisons
-are particular targets for independent checks.
+The remaining objective is a uniform equation with a proof in both
+directions. In particular the construction must realize these operations
+with actual typed syntax and account for every unrestricted control term.

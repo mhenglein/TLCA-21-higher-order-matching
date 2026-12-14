@@ -17,7 +17,8 @@ and [Stirling's claim for many atoms](https://lmcs.episciences.org/757/pdf#page=
 The [unrestricted proposal](candidate.md) builds on the
 [queue reduction with restricted witnesses](queue.md) and the
 [proof for reused states](graph.md). The [numerical interface](guard.md)
-is the first checked part of the unrestricted argument.
+and [mode comparisons](gates.md) are checked parts of the unrestricted
+argument.
 
 Earlier steps cover [hidden bits](hidden.md), [sequential tests](sequential.md),
 [numerical calibration](calibration.md), [branching](branching.md),
