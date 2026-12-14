@@ -2,6 +2,8 @@
 
 [Lean theorem](../formal/ProfileSolve.lean) · [Examples](../formal/ProfileExamples.lean) · [Problem conventions](problem.md)
 
+[The later proof](relay.md) removes the height condition by retaining more calls.
+
 ## Decision
 
 Let o be any atom. Write

@@ -74,7 +74,13 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "ProfileBasis ProfilePair ProfileOrder ProfileCopies ProfileSingle "
            "ProfileSupport ProfileMask ProfileRelay ProfileCode ProfileModes "
            "ProfileSelect ProfileCompress ProfilePrune ProfileHead ProfileCost "
-           "ProfileBound ProfileSolve ProfileExamples").split()
+           "ProfileBound ProfileSolve ProfileExamples "
+           "RelayInk RelayDraw RelayReal RelayBridge RelayMonotone RelayRepaint "
+           "RelayRoot RelayGrowth RelayStep RelayOpen RelayBounds RelayTree "
+           "RelayApply RelayCount RelaySeparate RelayExpand RelayLink RelayStrategy "
+           "RelayBudget RelayMasks RelaySafe RelaySplit RelaySwitch RelayFull "
+           "RelayProtect RelayChange RelayPositive RelayMeasure RelayTerms RelayCost "
+           "RelayDecision RelayExamples").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
