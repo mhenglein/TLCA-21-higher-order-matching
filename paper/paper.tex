@@ -10832,11 +10832,9 @@ between two constant functions, testing a leaf.
 
 \newsection{How many rows does the edge test need?}\label{routeedgecap}
 
-The usual
-preservation proof for a derivation of an inside value at budget
-$d$ applies on at most $d$ rows. The product of $m$ edges need
-not fit. Here is a way to remove the issue for the assertion
-that no edge leaves $E$.
+The preservation proof at budget $d$ needs at most $d$ rows.
+For the assertion that no edge leaves $E$, only a small part
+of the product is needed.
 
 For a fixed palette and frame, set
 $L_*=\max(\{L(c):c\text{ in the pool}\}\cup\{1\})$.
@@ -10852,14 +10850,26 @@ the all-$f$ row and a row with the opposite answer. The
 support proof on this subset uses only that each variable
 reads its edge via a single coordinate. It needs no closure
 of the rows under changes of coordinates.
-At each switch a fresh variable has the indicated edge column. In the expression for the step, the
-selected argument is the preceding expression under the full
-block of lambdas of $b$ with unused binders, and all remaining
-arguments are free variables fixed at their probes. Take one
-more ground variable for the seed. No closed syntax for an
-arbitrary member of $S_d$ is needed. The same argument applies
-to a restriction to one edge per coordinate in any grid of at
-most $d$ rows.
+
+\block{Preservation through every switch.}
+Use the term-preservation argument of Section~\ref{blozero}
+on these rows. The relation $R_t$ there is defined at \emph{all}
+types. At an arrow it requires inside entries and
+$F X\in R_v$ for every $X\in R_u$ when $F\in R_{u\to v}$.
+This applies at every suffix of the type of $H$ in
+Section~\ref{routeedges}.
+
+Start with a related constant seed column. If the preceding
+ground expression is related, putting it under the unused
+binders of $b$ gives a related column at $b$. Each abstraction
+is inside by weakening and returns the preceding related column
+on every related input. At this switch take a fresh variable
+with the edge column of Section~\ref{routeedges}. Apply it to
+that abstraction at $k$ and to fixed related probes elsewhere.
+Successive arrow clauses give a related ground column again.
+This proves the induction for the open expression. The final
+ground clause gives the single bound $L(c)$ independently
+of the number of steps. No closed representative is required.
 
 \block{A second distinction.}
 Agreement on just the head position need not put two functions
