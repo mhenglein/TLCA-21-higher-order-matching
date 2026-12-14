@@ -2,6 +2,8 @@
 
 [Paweł Urzyczyn's question](https://tlca.di.unito.it/opltlca/opltlcasu28.html), submitted in 2007, asks whether there is a uniform decision algorithm. The list's status is a historical statement. Colin Stirling expressly claims generality in [LMCS 5(3:2), 2009, p. 3](https://lmcs.episciences.org/757/pdf#page=3) and discusses the extension in [An introduction to decidability of higher-order matching, §6.5](https://citeseerx.ist.psu.edu/document?doi=2b815ce02774409b8acb5f09e136ad0e6d0902ab&repid=rep1&type=pdf#page=53). The latter reference is to the longer manuscript. Credit these results separately from this verification.
 
+**The answer is negative.** See the [independent proof by queues](undecidability/diagonal.md) and the [transfer of Takeshi Tsukada's order-five proof](scans/README.md). The latter also reaches just one ground equation with one base type.
+
 ## Decision problem
 
 A type is an atom (natural number, rigid) or an arrow. An input is finite. There is no global bound on the number of atoms, the order, or the arity. Order starts at 1 for atoms. Use Church-style simple types, no type substitution. A finite context Δ of unknowns types a left term v : A and the target u : A is closed. Rigid constants have unique types. A solution supplies one term of its declared type per unknown, used simultaneously and without capture, making v equal to u modulo alpha, beta and eta. Repeated occurrences share one term. The closed target may contain bound variables and constants. Function types are legal result types.
@@ -14,7 +16,9 @@ Separate these conventions.
 
 Stirling Definition 2.2 specifies simultaneous terms. Definition 2.3 requires closed long solutions for interpolation. Atomic **output terms** in Padovani's sense are different from a restriction to one base type. Matching with beta alone, unification with unknowns on both sides, and polymorphic instantiation are separate problems.
 
-## Route and success criteria
+## Earlier route and success criteria
+
+This was the plan for a positive proof before the negative results. Its general stopping step cannot hold.
 
 1. Define typed syntax, renaming, substitution and the inductive beta-eta theory. Compute long normal codes by evaluation. Prove exactly that code equality decides this theory.
 2. Lift to simultaneous candidates. Give a finite enumeration with soundness, an explicit coverage theorem, and a proof that every positive instance appears at some finite stage. Verify a many-sort example, including what goes wrong if labels are erased.

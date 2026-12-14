@@ -4,7 +4,12 @@
 
 ## Decision status
 
-[Tsukada’s reduction and its transfer](research/scans/README.md) give a negative answer in the repository formulation. One ground equation with a single fifth-order unknown suffices. The separate scripts for unrestricted hardness and the decidable fragments use different Lean versions. The papers linked above predate the new result.
+**Undecidable.** [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative result at order five. The repository now has two proofs.
+
+* The [independent proof](research/undecidability/diagonal.md) builds a finite queue controller and makes it simulate a proposed machine on a matching problem about its own code. [Lean rules out a decider and recognition of negative instances](research/undecidability/AdvUndecidable.lean) for one constant-free equation over two atoms with one order-eight unknown. No witness restrictions or external undecidability premises are needed.
+* The [transfer of Tsukada's proof](research/scans/README.md) reaches one ground equation at order five with one atom. [Further results using that proof](research/fixed_target/README.md) include the fixed pure identity target, a [ground-target classification](research/fixed_target/ground.md) and [pure contextual equivalence at a fixed numeral](research/fixed_target/observation.md).
+
+See [reproduction instructions](README.md#reproduce). The papers above and the research plan below predate the negative results. In particular, a uniform computable sufficient width for all solvable inputs would decide matching by the existing [bounded test](formal/Whole.lean). The undecidability proofs preclude such a bound.
 
 ## Earlier research plan
 

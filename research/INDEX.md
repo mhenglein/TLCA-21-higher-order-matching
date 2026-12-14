@@ -1,5 +1,7 @@
 # Research records
 
+[Independent proof by queues](undecidability/README.md) · [Direct machine theorem](undecidability/AdvUndecidable.lean) · [Fixed-target results](fixed_target/README.md)
+
 [Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
 [Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
@@ -232,6 +234,17 @@
 | C180. The growing-width family has a unique long solution with zero nested repeats of first-order variable heads | Lean proof even with extra constants. This rules out a bound on width from the repeat count alone | [Levels](../formal/SelectorUseWord.lean), [uniqueness](../formal/SelectorUseRecall.lean), [width](../formal/SelectorUseDepth.lean) |
 | C181. On a path one can keep at most the sum of 3h−1 layers of selected calls y W over trials with h output heads | Lean proof for fixed heads taking one callback with any number of ground slots and unary operations on operands with ground inputs | [Guide](loft.md), [round trip](../formal/LoftRoundTrip.lean), [support](../formal/LoftSupport.lean), [savings](../formal/LoftCap.lean) |
 | C182. A type check for these calls gives a computable width, one replacement for all qualifying probes and both verdicts | Lean proof at arbitrary target height. The check bounds unknown order by six. One order-seven call breaks the conversion | [Schedule](../formal/LoftRankBound.lean), [decision](../formal/LoftDecision.lean), [probes](../formal/LoftSuite.lean), [pair](../formal/LoftPair.lean), [limit](../formal/LoftLimit.lean) |
+| C183. Queue acceptance is equivalent to unrestricted solvability of one constant-free equation | Lean proof with a single order-eight unknown and two atoms | [Control](undecidability/control.md), [equation](undecidability/equation.md), [proof](undecidability/AdvReduction.lean) |
+| C184. No decision machine or recognizer for negative instances exists on this restricted class | Independent Lean diagonal with a verified printer | [Construction](undecidability/diagonal.md), [machine theorem](undecidability/AdvUndecidable.lean) |
+| C185. One ground equation at order five suffices | Lean transfer of Takeshi Tsukada's proof | [Attribution](scans/README.md), [machine theorem](scans/ScanMachine.lean) |
+| C186. One fixed pure identity target at order five or two closed interpolation rows at order seven suffice | Lean extensions using C185 | [Identity](fixed_target/README.md), [interpolation](fixed_target/interpolation.md) |
+| C187. Every fixed list over one leaf, unary and binary constructor with one shared unknown | Lean classification. Hard cases use C186 | [Ground targets](fixed_target/ground.md) |
+| C188. Pure contextual equivalence at a fixed Church numeral is decidable exactly at zero | Lean classification. Hard cases use C186 | [Observations](fixed_target/observation.md) |
+
+The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C184.
+
+| Record | Earlier status | Evidence |
+| --- | --- | --- |
 | Q011. Can the decrease in the type of a tested argument be extended to the types of its varying inputs while retaining simultaneous failure? | Open for shortest failures. C131 excludes doing this for arbitrary product witnesses using only local readings | [§228](../paper/paper.pdf#page=228), [§231](../paper/paper.pdf#page=231) |
 | Q010. Can a change between limiting classes be used to meet the simultaneous tests by one term? | Open. We can fix the original output bit. Word columns need not be represented by terms | [§218](../paper/paper.pdf#page=218), [§226](../paper/paper.pdf#page=226) |
 | Q009. Can every change of component be detected by preserving an arbitrary ground parameter on one side alone? | No for inside unary experiments, even at one atom | [C120](../paper/paper.pdf#page=213) |

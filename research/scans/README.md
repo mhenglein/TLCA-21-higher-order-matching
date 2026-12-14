@@ -4,7 +4,7 @@
 
 **No algorithm decides all these instances.** Even one ground equation with one order-five unknown suffices. The input uses one base type and just three rigid constants of arity zero, one and two. Solutions range over all typed terms in the [repository signature](../../formal/Search.lean). An algorithm for arbitrarily many atoms would decide this subfamily too.
 
-The reduction from binary Post correspondence and the machine impossibility argument are due to **Takeshi Tsukada**. See [Undecidability of Fifth-Order βη-Matching](https://hexagonmath.org/pdf/2612.02069v1) and the accompanying [Lean development](https://github.com/agent-tsukada/hom-lean). The contribution here is a checked transfer into this repository's existing syntax, witness convention and encoding of individual equations. It depends on Tsukada's formalization. It is separate from the audit of Stirling's size bound and the conditional queue construction in [issue 2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2).
+The reduction from binary Post correspondence and the machine impossibility argument are due to **Takeshi Tsukada**. See [Undecidability of Fifth-Order βη-Matching](https://hexagonmath.org/pdf/2612.02069v1) and the accompanying [Lean development](https://github.com/agent-tsukada/hom-lean). The contribution here is a checked transfer into this repository's existing syntax, witness convention and encoding of individual equations. It depends on Tsukada's formalization. It is separate from the audit of Stirling's size bound and the [independent queue proof](../undecidability/diagonal.md).
 
 ## What was checked
 
