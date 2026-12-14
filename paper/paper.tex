@@ -5648,7 +5648,8 @@ Consider a variable of order at most five. For each $r$ form a
 list $L_r$ of single applications testing a term of type $B_r$
 at sites of $t$, just as in Section~\ref{domtests}, allowing the
 term to be open in the context of $t$. At a descendant it is
-weakened. This uses only argument types of order at most three.
+weakened. Each direct argument $u_r:B_r$ of $x$ has order at most
+four. The inputs used to test $u_r$ itself have order at most three.
 
 Call subsets $E_r\subseteq L_r$ sufficient together if for every
 tuple $\vec u$ of actual arguments in the context of $t$,
@@ -5818,7 +5819,9 @@ a value chosen at an application.
 \newsection{Relaxing the demand for one witness}\label{upperproof}
 
 Fix $b\ge1$. Keep states with at most $b$ rows and collapse
-identical columns by type. In each rule, replace any child with
+identical columns by type. Rows are indexed by their list positions,
+so two equal entries may be selected separately. In each rule,
+replace any child with
 more than $b$ rows by \emph{all} its sublists of $b$ rows, as
 separate premises. Select argument values for the entire rule
 before this split. Different sublists may now use different terms.
@@ -5983,7 +5986,10 @@ of finiteness asserts no algorithm to find these $p$'s.
 
 In the whole derivation at $b$, any row whose inputs are fixed
 has fixed output by Lemma~\ref{preserveupper}, repeating that
-row at each chosen arity. Now induct on the same derivation with
+row at each chosen arity. Otherwise its output would fail one
+of those very tests. This supplies the fixedness part of $E$
+at arrows, since $E$-related inputs are individually fixed.
+We do not infer the binary comparison from fixedness alone. Now induct on the same derivation with
 a pair of rows. The head rule uses related heads and the
 induction hypotheses for the arguments as before. For an arrow,
 fixedness of both output values has just been proved. Supply
@@ -6047,8 +6053,15 @@ the output up to $E$ on every self-related assignment. Restrict
 to their diagonal for the same height argument. Repeat such
 identifications until none remains, then reduce the ground
 columns. Ground reduction cannot create a new valid function
-identification, by lifting the comparison back through the
-support bound on both sides.
+identification. Indeed let $g'$ be the ground assignment obtained
+by copying the retained coordinates of $g$. For a proposed copy
+$f\mapsto f'$ on self-related function assignments we have
+\[
+ v(f,g)\ E\ v(f,g')\ E\ v(f',g')\ E\ v(f',g).
+\]
+The middle comparison is the proposed one on the reduced state.
+The outer two use the same support, since we took a union over
+all self-related function assignments.
 
 
 \newsection{An obstruction would need more and more functions}\label{upperescape}
@@ -6078,14 +6091,18 @@ this step. Any rule having a nonsurviving child is excluded
 eventually, by monotonicity. Thus some rule has all children
 surviving. At a bad state each such rule has a bad child.
 Otherwise build a representative from the children's terms.
-At a head use self-relatedness on self-related inputs. At a
-lambda use Lemma~\ref{survrel} for the output function's fixedness
-and apply the body comparison on related arguments. Reduction
-keeps a bad child bad.
+At a head the variable value or reflected constant is self-related,
+so applying it to the related child values gives related results.
+At a lambda let $f$ be the required function at a self-related
+assignment and $g$ the closure built from the child. Both are
+self-related by Lemma~\ref{survrel} and term preservation,
+respectively. For $x\,E\,y$ use $f(x)\,E\,f(y)\,E\,g(y)$,
+the last step from the child. Reduction keeps a bad child bad.
 
 Draw edges to every such reduced bad child. If only finitely
-many states were reachable, choose one $b$ large enough for all
-the preceding exclusions and unsplit steps at those states.
+many states were reachable, choose one $b$ above their acceptance
+thresholds, the sizes of all immediate premises and the exclusion
+thresholds of all immediate nonsurvivors.
 Choose a reachable state with shortest derivation height at $b$.
 Its first rule gives a reachable bad child with strictly smaller
 height even after reduction, a contradiction. Thus the finitely
