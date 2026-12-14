@@ -249,7 +249,12 @@
     "BlockSlice",
     "BlockGrowth",
     "CallCode",
-    "CallTransmit"
+    "CallTransmit",
+    "CallFocus",
+    "CallHead",
+    "CallRoute",
+    "CallSwitch",
+    "CallRepeat"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -287,15 +292,20 @@
     "CallDemand.lean": "202ea5cd5161ad33478d4f25b42b8214822561fa9b0c31655683b998ae251d89",
     "CallEscape.lean": "90bb016cb693616d6306318d35858624613916f4621ba7930f8103a8bbe6a399",
     "CallExpand.lean": "1f9a42889cfe62b334cec1ef90dc96c75637d7d54b825d1b5f5a1a081bcdbb09",
+    "CallFocus.lean": "883c71288c335420bc14b5aa2feebad943b0d39067d2d7349f1e011414184b79",
+    "CallHead.lean": "c3655304e0a22f4b02d58187e4a1fad4a2e196236f29de759736c1bad87b056c",
     "CallInduction.lean": "a6ad92c06181b264640485f849207e6e8061728063cf569692111094240ea21f",
     "CallInputs.lean": "cc3f19f28920a2a92162bb6d24d9fd6dbdaab2a14ee31a410d8bcf537b10828c",
     "CallLimit.lean": "8f5ac7891ec97594d22724a278990eb03236d4e138c0d0dbf867b4c8992f7387",
     "CallObstruction.lean": "2e5ef6b7a9a078ea1e9ffaa156c7148d40ba6d671ca0ab172c122987a03b4c59",
     "CallPair.lean": "41a450144db3f4d0f595da5588d55f0a6c4c0525145fe70094ffd5c0b78ddfff",
     "CallRecover.lean": "f30b5cf18afd9886bfe46dd07fefe704ab41ce65bbd620f77e843740777a470c",
+    "CallRepeat.lean": "a3d1e3b6ffa2d587d5817823ce9bcd36a8f6a68a70eb0700ba8a6bb3e28784cf",
     "CallReplies.lean": "e813c231a1ee49fa30c893cc0347cdf853be08c8d290e6fe938664959839b7e1",
+    "CallRoute.lean": "5f0c6eb83c2c46cf1ec0b8d5565becb552bf196361b4a421b19ec46f91891f0a",
     "CallSource.lean": "f0207fc882fa8ec8f8220ec80e561ccf23a658764cf48231ef60ea49a6532efc",
     "CallSupport.lean": "f4aadd831d9c1b56e9b3de52d5cfee27eaee4fb373d7659ce9662500be5fcce8",
+    "CallSwitch.lean": "56127e8dabcee204399193b31fe12f6528237806111862be332f8c2d4007aaa9",
     "CallTags.lean": "89af46a0bbc911468464330e8298dd8b97bb8bd44aed8f836fbda21efefe1710",
     "CallTransmit.lean": "f1117c031f66af8b76766b503b51ff885666dcaf28dfdb6f34f4ba24ad355c5b",
     "CallUniform.lean": "117a393bd88ef8f47851fd5536c1291f3c9a79023ee6557a84af5c6cf4d0a371",
@@ -502,7 +512,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1840,
+  "exact_theorem_checks": 1885,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

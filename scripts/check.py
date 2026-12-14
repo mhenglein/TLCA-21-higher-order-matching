@@ -51,7 +51,7 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "CallInduction CallUniform CallEscape CallPair "
            "BlockSpace BlockRelation BlockBound BlockContext BlockTests BlockBind "
            "BlockRecover BlockEscape BlockPacket BlockCount BlockCore BlockSlice BlockGrowth "
-           "CallCode CallTransmit").split()
+           "CallCode CallTransmit CallFocus CallHead CallRoute CallSwitch CallRepeat").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
