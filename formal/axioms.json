@@ -10470,5 +10470,385 @@
   "Matching.Choice.from_test": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.TraceCut.Trial.normal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.fixed": [
+    "propext"
+  ],
+  "Matching.TraceCut.track": [
+    "propext"
+  ],
+  "Matching.TraceCut.linked": [
+    "propext"
+  ],
+  "Matching.TraceCut.word": [
+    "propext"
+  ],
+  "Matching.TraceCut.win": [
+    "propext"
+  ],
+  "Matching.TraceCut.miss": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.fires": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.earlier_filter": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.initial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.sends_zero": [],
+  "Matching.TraceCut.send": [],
+  "Matching.TraceCut.choose": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.quiet_zero": [],
+  "Matching.TraceCut.scan": [],
+  "Matching.TraceCut.scan_key": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.takes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.room": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.bounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.ground_var": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.Insert.under": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.old": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.added": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.shape": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.fits_root": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.combine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.separate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.shorter": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.reduce": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.sublists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.unanimous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.common": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.earliest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.ordered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.singleton": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.of_ordered": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.characterize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.joint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.realize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.opened": [],
+  "Matching.TraceCut.count": [],
+  "Matching.TraceCut.wrapped": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.through": [],
+  "Matching.TraceCut.applied": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.tested": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.enough": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.sampled": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.sufficient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.decision": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.separately": [
+    "propext"
+  ],
+  "Matching.TraceCut.forward": [
+    "propext"
+  ],
+  "Matching.TraceCut.reverse_side": [
+    "propext"
+  ],
+  "Matching.TraceCut.reentry": [
+    "propext"
+  ],
+  "Matching.TraceCut.clash": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.exclusive": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.at_point": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.single": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.paint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.coordinate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.at_cell": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.generated": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.mixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.fed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.zip_left": [],
+  "Matching.TraceCut.zip_right": [],
+  "Matching.TraceCut.either_side": [],
+  "Matching.TraceCut.crossed": [],
+  "Matching.TraceCut.same_side": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.diagonal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.factor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.independent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.key_value": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.at_tag": [],
+  "Matching.TraceCut.key_mix": [],
+  "Matching.TraceCut.first_mixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.robust": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.transfer": [
+    "Quot.sound"
+  ],
+  "Matching.TraceCut.below": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.diagonal_order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.diagonal_yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.from_both": [
+    "propext"
+  ],
+  "Matching.TraceCut.mixed_no": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.fixed_side": [],
+  "Matching.TraceCut.swapped": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.branch": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.decide_branch": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.equivalence": [],
+  "Matching.TraceCut.distinguish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.partition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.isolate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.member": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.inside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.grouped": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.TraceCut.groups": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
