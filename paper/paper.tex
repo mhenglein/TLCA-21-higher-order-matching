@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c3d225b04d15f0bad28234e26fe195a67b358a41/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a6cd80e530ba2ddd94ffe6c0db887f1ed717d7f4/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -58,10 +58,10 @@ to earlier arguments. In a trimmed answer we bound the number of
 ground subterms using only the original parameters, excluding spare
 leaves. We test replacement through order five and show why repeated
 calls can need growing lists of tests with a fixed target.
-Lean verifies rejection at every order for a bounded row rule
-and proves that passing values compose. A negative input
-evading the checks with path restrictions would force one binder
-to return infinitely often. General termination remains open here.
+Lean verifies a sufficient condition for a finite row budget at
+any order. On paper we reduce the search for such a budget to
+a local interpolation question. Loader's theorem rules out
+one stronger approach. General termination remains open here.
 \end{abstract}
 
 \section{What is decided}
@@ -6642,6 +6642,636 @@ but this one uses term heads and need not track the binder of
 Theorem~\ref{oneescape}. Neither path has been excluded.
 
 
+\newsection{A finite check on one context}\label{columns}
+
+Fix the full target frame of Section 4, its carriers $V_A$ and the
+finite type palette of Section 6. Use the input alphabet and one
+ground spare per atom. For a test context $U$, a column at $B$ is a
+function $V_U\to V_B$ on all assignments to $U$. A family $L$
+accepts some columns at each type. Require the projections in the
+palette, the allowed constant columns and closure under pointwise
+application there. For each arrow $A\to B$ in the palette require
+\[
+ \left(\forall\rho,x\quad
+  [e\mapsto f(e\circ\rho)(e(x))]\in L_B\right)
+   \ \Longrightarrow\ f\in L_{A\to B}.
+ \tag{1}
+\]
+Here $\rho$ maps variables of $U$ to variables of the same type
+in $U$, allowing repetitions. The variable $x:A$ also belongs to
+$U$. If there is no such $x$, the premise is vacuous.
+These are finite checks, implemented by \src{ColumnTest}{valid}.
+
+\begin{theorem}\label{stage}
+If the checks hold, every closed long term over the alphabet at
+a palette type gives an accepted constant column. If no accepted
+tuple at the unknown types gives the target value, there is no
+solution.
+\end{theorem}
+\begin{proof}
+For a term open in $\Gamma$ include every renaming $\Gamma\to U$.
+Induct on long forms and their neutral prefixes. At an application
+use the rule on the two term columns. At a lambda compose the
+current renaming with $\rho$ and send the new variable to $x$.
+The body gives every premise of (1). The palette argument is the
+same as for Section 6. Use the alphabet reduction and full-model
+test for the last assertion. See \src{ColumnTest}{fundamental}
+and \src{ColumnTest}{reject}.
+\end{proof}
+
+\block{An executable stage.}
+Let $L$ consist of columns given by long terms over $U$ to
+depth $h$ from \src{Generate}{gen}. First test for a compatible
+tuple of constant columns. If found, close the terms by typed
+spares at the variables of $U$. Constancy guarantees the same
+values, so answer yes even before checking closure. Otherwise
+answer no if the checks hold, and return no verdict if they fail.
+See \src{ColumnTest}{sample_iff}, \src{ColumnTest}{close},
+\src{ColumnTest}{verdict} and \src{ColumnTest}{total_at}.
+The universal quantifier in (1) makes the test expensive. It ranges
+over function tables even when few of them come from terms.
+
+\newsection{Why the third variable matters}\label{columnex}
+
+Take $X:i$, $p:i\to i$ rigid with serial 4 and the equation
+$p\,X\eqb d_i$. In this target frame $V_i$ has two elements.
+Write $1$ for the code of $d_i$ and $0$ for failure.
+The interpretation of $p$ is constantly $0$. The test for a
+compatible tuple fails for every choice of columns.
+
+Take $m$ variables of type $i$ in $U$ and depth three. At ground
+type the generated operations are the two constants and the
+projections. At $i\to i$ uncurry by adding a last input $z$.
+Again we get just constants and projections, since $p$ ignores
+its argument. All these operations occur. For example,
+$\lambda z.p\,d_i$ gives constant $0$. Application preserves
+the lists. Does (1) hold?
+
+\block{Two variables.}
+Consider majority of $x_1,x_2,z$. No projection or constant
+agrees with it. But mapping three inputs to two variable names
+always repeats a name, so the result is the repeated projection.
+This violates (1). With one variable take conjunction, and with
+none take negation. These stages are inconclusive.
+
+\block{Three variables.}
+Suppose a four-input Boolean function passes the premise of (1).
+Every restriction identifying two inputs is a projection or a
+constant. Indeed, if the pair includes $z$ use the identity for
+$\rho$. For two old variables redirect one to the other and use
+the freed variable for $z$.
+
+If the two diagonal values agree, every restriction is the
+same constant. Otherwise the diagonal is the identity. Every
+restriction is then a projection. Write $e_j$ for the tuple with
+its only $1$ at $j$. If all four $e_j$ give $0$, each restriction
+must project to its identified pair. On $(0,0,1,1)$ the two
+equal pairs give opposite answers. Thus some $e_j$ gives $1$.
+Every identification outside $j$ must project to $j$.
+On any input two of the three bits outside $j$ agree.
+The function therefore projects to $j$, as required.
+
+This proves closure and rejection. The implemented stage returns
+no verdict at $m=0,1,2$ and no at $m=3$. The argument about
+majority and projections is on paper. The routine examples use
+$m=2$ here and a smaller negative instance for speed.
+
+As a separate check, \decl{python3 -B research/column_check.py}
+enumerates all $2^{2^{m+1}}$ candidate Boolean functions at
+each $m$. The counts passing (1)'s premise but missing from
+the term list are $1,8,5,0$ respectively. Majority is one of the
+five at $m=2$.
+
+\newsection{What exact closure would decide}\label{rawlimit}
+
+\begin{theorem}\label{noglobal}
+Even with two atoms and a fixed target, some negative input
+has no $U,h$ for which the generated family of
+Section~\ref{columns} passes the closure checks.
+\end{theorem}
+\begin{proof}
+We reduce Ralph Loader's undecidable problem of definability over
+a seven-element ground set $D$. Given a simple type $A$ over one
+atom $i$ and a full table $v$ at that type, is $v$ denoted by a
+closed pure term? See the account by Salvati, Manzonetto, Gehrke
+and Barendregt in
+\href{https://www.cs.ru.nl/~henk/BGMS.pdf}{\emph{Loader and
+Urzyczyn are logically related}}, Theorem 1(2), also crediting
+Joly for smaller sets.
+
+Choose $j\ne i$. Use a single unknown $X:A$ with
+\[
+       g\,X\eqb H^5 c,\qquad
+       g:A\to j,\quad H:j\to j,\quad c:j .
+\]
+Use distinct positive serials. Only the right side is fixed.
+The type of $g$ varies with $A$. The heads disagree. The frame
+has one slot. Its distinct subcodes are $H$ and $H^t c$ for
+$0\le t\le5$. The full ground carrier $G$ at $i$ thus has
+eight elements, including failure $\bot$ for the spare $d_i$.
+The frame uses the same set at each atom.
+
+Suppose a successful closure check existed for each $A$.
+Enumerate all finite $U,h$ until one succeeds. We would now have
+\emph{exactly} the set of closed denotations at $A$ over this
+alphabet. Test each table as a constant column. Necessity follows
+by normalization and Theorem~\ref{stage}. Sufficiency follows by
+closing the generated term with spares, as in
+\src{ColumnTest}{sample_iff} and \src{ColumnTest}{close}.
+
+Take the long normal form \emph{after} closing. In a context
+and goal over $i$ alone all its subterms have types over $i$.
+Indeed the leading lambdas bind only such types. A variable
+head therefore asks only for arguments over $i$, to which
+induction applies. A rigid head returning $i$ can only be
+$d_i$, which takes no arguments. The symbols $g,H,c$ return
+$j$, and every other ground spare also has the wrong result.
+This accounts even for terms using auxiliary types in $U$.
+
+Identify $D$ with $G\setminus\{\bot\}$. Lift inclusion to a
+relation $R_B$ from the full $D$-model to the full $G$-model,
+relating functions that send related arguments to related
+results. It is a finite test. We claim that $v$ is definable in
+the pure calculus exactly when some table on our list is related
+to $v$. The next page finishes this paper proof on types over $i$ only.
+\end{proof}
+
+\newsection{Detecting even one spare}\label{probeproof}
+
+\block{The claim in Theorem~\ref{noglobal}.}
+Every pure term preserves the lifted relation by induction on terms.
+Also, every $D$-value has a related extension and each related
+$G$-value has a unique antecedent. Prove both by type induction.
+To extend a function, on inputs with an antecedent use its unique
+antecedent and extend the result. Complete the other entries
+arbitrarily. To prove uniqueness, test on extensions of all
+$D$-inputs and use uniqueness at the result type.
+
+Why could a term using the spare not supply a false positive?
+Fix $a\in D$. At $B=B_1\to\cdots\to B_s\to i$ let $q_B$
+in the smaller model return $a$ on every full input list.
+Define $p_B$ in the larger model by
+\[
+ p_B(u_1,\ldots,u_s)=
+ \begin{cases}
+  a & \text{if each }u_j\text{ returns an element of }D
+       \text{ on its list of probes},\\
+  \bot & \text{otherwise}.
+ \end{cases}
+\]
+For $u_j:C_1\to\cdots\to C_t\to i$ its probes are
+$p_{C_1},\ldots,p_{C_t}$. An atomic value is tested directly.
+The definition decreases type, with $p_i=a$. Type induction gives
+$q_B\,R_B\,p_B$. Each related argument must return a value in
+$D$ on the related probes of its domains.
+
+Take any long term over $i$ using only the spare as a rigid
+symbol. Give its free variables their probes and apply the
+result to probes down to $i$. The final value lies in $D$ if
+and only if the syntax contains no spare. Strip the leading
+lambdas, thereby assigning probes to their variables too. A spare
+head fails. A variable head tests every argument by exactly the
+induction test for that argument. This proves the assertion
+even for an occurrence deep under a lambda.
+
+Thus a closed long witness related to $v$ has no spare, since
+applying it to the related probes must succeed. Its pure
+interpretation in the smaller model equals $v$ by uniqueness.
+This completes the claim.
+
+\block{Scope.}
+The argument rules out eventual \emph{exact} closure of generated
+columns. A family allowed to accept extra columns can reject
+these equations at once. They already fail the head test.
+No undecidability conclusion about matching follows.
+
+\newsection{A sufficient budget using positive observations}\label{colrow}
+
+Return to the row rule without path restrictions.
+Fix a comparison budget $d\ge2$. At $n\ge1$ positions let
+$L_A$ be sets of columns valued in $S_d(A)$ at palette types.
+Use empty sets at all other types.
+Call $s:[n]\to[n]$ stable if $v\circ s$ is accepted whenever
+$v$ is accepted, at every type. Use the following conditions.
+\begin{enumerate}
+\item Include the constant columns of allowed symbols and
+close under pointwise application within the palette.
+\item At a palette arrow $A\to B$, for every $f$ valued in
+$S_d(A\to B)$ require
+\[
+ \left(\forall s\text{ stable},\ \forall x\in L_A\quad
+  [i\mapsto f(s(i))(x(i))]\in L_B\right)
+      \Longrightarrow f\in L_{A\to B}.
+ \tag{2}
+\]
+\item At each unknown type, every accepted constant column $v$
+has a closed term $t$ with $v\preceq_d[\![t]\!]$.
+\end{enumerate}
+The first two conditions and the carrier restriction form
+\src{RowTransfer}{ClosedAt}. For the last condition
+(\src{RowTransfer}{Recovery}) one can supply a finite witness list.
+
+\begin{theorem}\label{colbudget}
+Under these conditions $k=\max(d,n)$ suffices. There is a match
+exactly when some tuple passes at budget $k$ and reads back
+the target.
+\end{theorem}
+\begin{proof}
+For any derivation at $k$, select $n$ positions with repetitions.
+Suppose the given columns on those positions belong to $L$ at
+palette types. At a palette goal the selected output belongs to
+$L$. Induct on the derivation. For neutral prefixes require just
+the final atom to be in the palette, obtaining membership of
+the current type as well. Heads and applications use condition 1.
+
+For a lambda each selected value belongs to $S_d$. Select its
+single position at the probe world of budget $d$. The given values
+are derivable there. Use Section~\ref{rowcanonical} at that world,
+viewing its system as one at budget $k$, with the same lifted
+relations. This gives \src{RowTransfer}{transfer} and
+\src{RowTransfer}{inside_at}. For each premise of (2) select the
+same $n$ rows via $s$ and extend by $x$. The old columns remain
+accepted, so induction supplies the premise. Apply (2).
+At the root repeat the only position $n$ times. Use condition 3
+and Theorem~\ref{rowimprove}. The converse uses the actual terms.
+See \src{RowTransfer}{covered} and \src{RowTransfer}{sufficient}.
+\end{proof}
+
+\newsection{When local agreement suffices}\label{interpolatecols}
+
+Let $Q_A$ be $S_d(A)$ modulo mutual $\preceq_d$. These finite
+sets contain at least the classes of the probes. Application
+preserves equivalence by applying the arrow clause in both
+directions. The common-argument test in Section~\ref{roworder}
+makes equality of arrow classes exactly pointwise equality on
+argument classes. For any term choose representatives for the
+input classes. The output is inside $S_d$ and its class is
+independent of these choices by \src{RowOrder}{term_below}
+in both directions. We call the resulting operations on finite
+products of palette sorts \emph{term operations}. Projections
+and substitution give a many-sorted clone, that is, a collection
+closed under composition and containing all projections.
+Include also closed terms. Probe variables are not extra symbols.
+
+\block{The hypothesis.}
+For some $r\ge1$, whenever an operation $Q_\Gamma\to Q_B$
+agrees with a term on each list of at most $r$ assignments, it is
+a term operation. The term may depend on the list.
+The bound is uniform over all context lengths and palette types
+for this input and $d$.
+
+This is the finite relational basis condition in this setting.
+A relation of arity $l$ gives one subset of $Q_A^l$ at each
+sort. An operation preserves it if it sends columns in the
+input subsets to a column in the result subset, acting row by row.
+A finite defining family gives the hypothesis by taking at least
+its maximum arity. Conversely for any list of length $l\le r$,
+take as subsets all columns given by terms over its variables.
+These relations contain the variable columns and are preserved
+by every term operation by substitution. An operation preserving
+all such relations agrees locally with terms, so the hypothesis
+applies. There are only finitely many distinct relations of
+these arities. This includes nullary operations.
+
+For background on identifying variables in the one-sorted case,
+see Davey, Jackson, Pitkethly and Szabó, \emph{Finite degree:
+algebras in general and semigroups in particular}, Theorem 2.9,
+as stated by Igor Dolinka in
+\href{https://arxiv.org/pdf/1509.04509\#page=3}{\emph{Finite
+bands are finitely related}}, Theorem 2.2. We give the needed
+argument directly for typed terms.
+
+\begin{theorem}\label{qbudget}
+Under the hypothesis at any one $d\ge2$, take $U$ with
+$|Q_A|^r$ variables of each distinct palette type $A$. Then
+$\max(d,|Q_U|)$ suffices in Theorem~\ref{colbudget}.
+\end{theorem}
+No computable estimate of $d$ or $r$ is needed if one proves
+existence for every input. One can increase row budgets while
+also searching for a solution as in Theorem~\ref{upperreject}.
+
+\newsection{Identifying one pair of arguments}\label{colpair}
+
+\begin{proof}[Proof of Theorem~\ref{qbudget}]
+Enumerate $Q_U$ without repetition, one position for each
+assignment $e$. Accept a column
+with values in $S_d(B)$ precisely when its classes are given by
+one term over $U$. Take empty relations off the palette.
+Application and constants satisfy condition 1. To meet condition 3,
+substitute typed spares for the variables of $U$. A constant
+column retains its class under this substitution.
+
+For (2) let $f$ pass its premise at $A\to B$. On $U$ with a
+fresh variable $z:A$ consider
+\[
+             w(e,u)=[f(e)](u),\qquad u\in Q_A .
+\]
+Every renaming $\rho$ of $U$ gives a stable map
+$e\mapsto e\circ\rho$ by renaming terms. The projection to any
+$x:A$ has an accepted column, choosing one representative per
+class. Hence $w(e\circ\rho,e(x))$ is a term operation on $U$.
+
+Take any list of at most $r$ assignments to $U,z$. Some two
+of the $|Q_A|^r+1$ variables of type $A$ agree throughout the list.
+If $z$ agrees with $x$, take $\rho$ to be the identity and
+weaken the term to $U,z$. Otherwise redirect one of the two old
+variables, say $x$, to the other. Use $x$ as the final argument
+in the preceding test. In the representing term replace $x$
+by $z$. The resulting operation agrees with $w$ on the list.
+All substitutions here avoid capture.
+
+By hypothesis a single term gives $w$. Abstract $z$.
+Equality on all $Q_A$-arguments gives equality of the arrow
+classes. This proves (2), so Theorem~\ref{colbudget} applies.
+\end{proof}
+
+\block{A necessary failure.}
+If a negative input passes at every budget, then for every
+$d\ge2$ and $r\ge1$ some palette arrow admits an $f$ passing
+the entire premise of (2) but failing its conclusion for these
+sets. Its $w$ cannot be a term operation, although identifying
+\emph{any} two of the indicated $A$-variables gives one.
+It even passes every substitution test in (2) coming from
+tuples of terms over $U$ and any argument term there.
+
+Using full carriers instead of the classes gives the same
+local argument for (1). Finitely many representable columns at
+$U$ have a common finite depth bound by normalization. Thus
+Theorem~\ref{noglobal} rules out that full-carrier hypothesis
+in general. It leaves the question for the classes open.
+
+\newsection{A limit of one-sided agreement}\label{colfail}
+
+Can we weaken the local test to asking only that the representing
+term be \emph{above} the specified output? Here is a fixed input
+where that version fails for every $r$, even on columns of the
+form in Section~\ref{colpair}. Take $A=i\to i$, $i\ne j$ and
+\[
+  g\,X\eqb c\,(\lambda x:i.x),\qquad
+  X:A\to i,\quad g:(A\to i)\to j,\quad c:A\to j .
+\]
+Use distinct positive serials. For every $d\ge2$ let $y\in Q_i$
+be the class of the probe at level zero. It has a successful
+slot since the target contains that variable code. The spare has
+class $\bot$ with no success. Write $Y,Z\in Q_A$ for the
+constant maps to $y,\bot$. Both exist by abstraction, using the
+probe in the first case.
+
+\begin{prop}\label{minorlimit}
+For arbitrarily many variables $x_1,\ldots,x_m:A$, an operation
+can have a term above it on any $m-1$ rows and after every
+identification of two of the $m+1$ arguments of type $A$, yet
+have no term above it everywhere.
+\end{prop}
+\begin{proof}
+Take $m\ge2$. Call an assignment $e$ active if the $x_l$ are
+all $Y$ except for at most one $Z$. Set
+\[
+ w(e,u)=
+ \begin{cases}u(y)&\text{on active assignments},\\
+               \bot&\text{otherwise},\end{cases}
+ \qquad u\in Q_A .
+\]
+Each section in $u$ belongs to $Q_{A\to i}$ by abstraction in
+the probe world. On $m-1$ rows choose $l$ never exceptional at
+an active row. Then $u(x_l\,d_i)$ suffices. When two old inputs
+agree, take either of those indices. When $u=x_l$, the term
+$x_l\,d_i$ suffices since $x_l$ is constant on active rows.
+
+For a global term substitute the identity for $u$ and spares for
+any other variables besides the $x_l$. Only then take the long
+normal form. It is either $d_i$ or $x_l\,t$, since $g$ and $c$
+end at $j$ and no other variables are free. The spare fails
+on the all-$Y$ assignment. A head $x_l$ fails when that position
+alone is $Z$. The required result in both cases is $y$.
+\end{proof}
+The identity argument itself exposes the failure. It is an
+allowed test in (2). This example defeats the one-sided local
+inference, leaving both the exact hypothesis and the full
+test (2) unresolved in general.
+
+
+\newsection{Distinguishing a variable head}\label{colheads}
+
+Return to \emph{exact} agreement on $Q$ at fixed $d\ge2$.
+A term at an atom in long form has a single head followed by
+all its arguments. Can two such terms define the same operation
+if one starts with a variable? The presence of some successful
+slot at the result atom is essential.
+
+\begin{lemma}\label{uniquehead}
+Suppose some member of $S_d(i)$ succeeds at some slot. If one
+long term at $i$ starts with a variable $x$, every long term
+giving the same operation on $Q$ starts with $x$.
+\end{lemma}
+\begin{proof}
+At each atom let bottom be the probe at a level absent from
+the pool. It fails everywhere. A variable of any type ending
+at that atom can be assigned the constant function returning
+bottom, by weakening and abstracting in the probe world.
+
+Choose $y\in S_d(i)$ with a success. Among its successful slots
+choose one with a smallest code $c$, counting one per syntax
+node. Put $l=|c|$. In the first assignment give $x$ the constant
+function returning $y$ and every other variable its constant
+bottom. In the second use constant bottom throughout. Ground
+variables take the values directly. The given term returns $c$
+in the selected slot on the first assignment and fails there
+on the second. Such constant functions belong to $S_d$ by
+abstracting the ground value in the probe world. A different
+variable head fails already on the first. This also proves that
+every variable-headed term at $i$ succeeds somewhere, even after
+identifying variables.
+
+To exclude a rigid head, relate full ground tables when every
+successful code of size strictly below $l$ on the left persists
+at the same slot on the right. Lift this relation through arrows
+by mapping related inputs to related outputs. The assignments
+are related, since $y$ has no success below the cutoff.
+
+For related values every quotation of size below $l$ persists.
+Also reflection of two partial codes preserving such successes
+gives related values. These facts follow together by induction
+on type. At ground type use reading and clipping. Quoting a
+function uses a common reflected variable and a strictly smaller
+body code. Applying a reflection builds an application, whose
+two parts are smaller. Thus every rigid constant is self-related
+and term evaluation preserves the relation by structural induction.
+
+Now a rigid head returning $c$ uses only argument quotations
+strictly smaller than $c$. All persist, so the same application
+code passes the same clipping check in the second assignment.
+A nullary rigid head also persists. This contradicts failure.
+\end{proof}
+
+\newsection{One common head across all pairs}\label{colcommon}
+
+\begin{theorem}\label{commonhead}
+Take an operation on $Q$ with ground result $i$ and a designated
+set of $m$ variables of one type $A$, where $m\ge4$ and
+$m>|Q_A|^2$. Other variables are allowed. Suppose it is not a
+term operation but its restriction to each equality of two
+designated variables is a term operation. All these restrictions
+can be represented by long terms starting with one common head,
+renamed by the identification. That head takes at least one
+argument.
+\end{theorem}
+\begin{proof}
+Choose one long term on each pair diagonal, treating the two
+variables as one. Some output succeeds somewhere. Otherwise
+we could weaken any one of these terms to get the all-failure
+operation. Every two diagonals intersect on the context obtained
+by making both identifications. Renaming the two terms to that
+context preserves their long forms and they agree there.
+
+If one head is a variable it still has a successful assignment
+on every intersection, by Lemma~\ref{uniquehead}. That lemma
+forces all heads to be variables. Their classes agree after any two
+identifications. For two disjoint pairs the two heads cannot
+both be the respective doubled classes. Hence some pair has a
+singleton head $x$. Every pair avoiding $x$ must then have
+head $x$, by comparing with that pair. For a pair containing
+$x$ compare with a pair avoiding both its members, possible
+since $m\ge4$. Its head must be the image of $x$ too.
+
+Otherwise every head is rigid. Take one successful assignment
+from each of two successful diagonals. Two marked variables
+agree on both rows by $m>|Q_A|^2$. The term on that common
+diagonal has one rigid head. Each success records its serial
+and all application domains, determining its type together with
+$i$. Thus both original heads equal this symbol.
+
+If some diagonal has no success, give every variable a typed
+spare. This assignment lies on every diagonal, so the term on
+any successful diagonal fails throughout at this assignment.
+Close that term with those spares and normalize. The rigid head
+stays. Weaken this closed term to each everywhere-failing diagonal.
+
+Every assignment lies on a diagonal. A common nullary head
+would therefore represent the operation everywhere.
+\end{proof}
+
+\block{Consequence for Section~\ref{colpair}.}
+Use $r\ge3$. Apply $w$ to fresh arguments until it returns
+an atom. It still has no representing term, by abstraction and
+extensionality on $Q$. All the indicated pair restrictions
+still have terms. If $|Q_A|=1$, a single identification already
+suffices globally. Otherwise $m=|Q_A|^r+1$ meets both bounds.
+Thus any missed negative requires a conflict in assembling the
+arguments of one applied head. The proof gives no common terms
+for those arguments.
+
+For three names the choice of the doubled class on every pair
+is coherent but has no common name. The script in
+Section~\ref{columnex} checks all choices for three through seven
+names. It finds five exceptions at three and none thereafter
+in that range.
+
+
+\newsection{The remaining simultaneous equations}\label{colsystem}
+
+Fix the input and $d$. Take any context of palette types, an
+applied head $H:D_1\to\cdots\to D_s\to i$ with $s>0$, and one
+desired value $v_e\in Q_i$ for each assignment $e$. The head
+is either a variable of the context or an allowed rigid symbol.
+The same tuple of alphabet terms $t_1,\ldots,t_s$ must satisfy
+\[
+      H_e\bigl(t_1(e),\ldots,t_s(e)\bigr)=v_e
+             \quad\text{for every }e .
+\]
+Here $H_e$ is the assigned or interpreted value. Mark $m$ variables
+of one type. Suppose no tuple works, but after equating any two
+marked variables a tuple works on all remaining assignments.
+The tuple can depend on the pair. Equating variables includes
+renaming the head if needed.
+
+\begin{prop}\label{colsystemiff}
+The hypothesis of Theorem~\ref{qbudget} holds if and only if
+$m$ is bounded in all such failures, uniformly over contexts.
+\end{prop}
+\begin{proof}
+Assume the hypothesis with $r$. Let $M$ be the maximum of one
+and the cardinalities of the palette carriers. For $m>M^r$,
+every list of $r$ assignments lies on one pair diagonal.
+Thus $e\mapsto v_e$ is a term operation. Take a long term for it.
+If $H$ is a variable and some output succeeds, restriction to
+every pair forces its head to be the image of $H$ by
+Lemma~\ref{uniquehead}. If it were a different variable,
+choose a pair not identifying them. If $H$ is rigid and some
+output succeeds, the same restriction excludes a variable head,
+and that success determines the rigid symbol. If no output
+succeeds, take a pair avoiding $H$ if it is a variable.
+Use the diagonal solution unchanged on the larger context,
+ignoring one member of the pair. It fails everywhere and retains
+$H$. In each case, for $m\ge4$ the arguments of the resulting
+term solve the system.
+
+Conversely let $N\ge4$ bound $m$ and exceed $M^2$. Put
+$r=M^{N p}$ for $p$ distinct palette types. If local agreement
+fails to imply a term, there is a counterexample at a ground
+result. Apply fresh variables down to an atom. Local agreement
+persists by application and a global term would give one before
+application by abstraction. Now take a ground counterexample of
+least palette context length. Its length exceeds $Np$, since otherwise
+all assignments fit in $r$ rows. Every typed pair identification
+preserves local agreement by renaming, so gives a term by minimality.
+Mark more than $N$ variables of the same type.
+Theorem~\ref{commonhead} supplies $H$ and all pair solutions,
+contradicting the bound.
+\end{proof}
+This equivalence is on paper. It leaves open whether such a
+bound exists, even without asking for a formula.
+
+
+\newsection{Substitution into a smaller context}\label{colsmall}
+
+We can demand more in the failure of Section~\ref{colsystem}.
+Write $\Gamma$ for the context of a shortest ground counterexample
+there and $v$ for its operation. Suppose the context is long
+enough for Theorem~\ref{commonhead} to apply.
+
+\begin{prop}\label{shortestground}
+For every strictly shorter palette context $\Delta$ and tuple
+of terms over $\Delta$ giving a map $E:Q_\Delta\to Q_\Gamma$,
+the composite $v\circ E$ has a term. In particular every variable
+is essential, and one cannot have $v=v\circ E\circ D$ for any
+term map $D$ in the reverse direction.
+\end{prop}
+\begin{proof}
+Map any list of at most $r$ assignments through $E$.
+Take a local term on the image and substitute the components of
+$E$. This proves local agreement in $\Delta$. Minimality gives
+a term for the composite. Substitution of $D$ would then give
+a term for $v$. An inessential variable would permit dropping it
+and restoring a typed spare.
+\end{proof}
+
+\block{One class of common heads excluded.}
+Suppose the common head is a variable $h:D_1\to\cdots\to D_s\to i$.
+Suppose each possible value of $h$ either returns a fixed result
+or projects to a ground argument $j$ with $D_j=i$. Then for
+each such $j$ replace $h$ by the closed projection
+$\lambda z_1\ldots z_s.z_j$. Proposition~\ref{shortestground}
+gives a term $t_j$ in the remaining variables for the resulting
+operation. Use typed spares in other positions.
+
+Now $h\,t_1\ldots t_s$ gives $v$ everywhere. At a projection this
+is the definition of $t_j$. At a constant value use any pair of
+marked variables equal on the current assignment. Such a pair
+exists by the size bound. The term for this diagonal has head
+the image of $h$, so $v$ has that very constant value.
+This contradiction excludes the proposed head.
+
+\block{What remains.}
+The argument for projections uses their closed representatives
+and the fact that they select separate positions. With other
+values of $h$ several requirements can constrain the same
+argument. A rigid head can also constrain several arguments
+together. The common head gives no independent choice of
+those terms. Neither the bound of Proposition~\ref{colsystemiff}
+nor existence of the families of Theorem~\ref{colbudget} has
+been proved in general.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -6673,7 +7303,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1570 across 210 modules), runs examples and invokes
+theorems individually (1592 across 212 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -6682,10 +7312,10 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-Bound width at one target site as in Theorem~\ref{focussuffices},
-or prove eventual rejection in Theorem~\ref{upperreject} by excluding
-the path of Theorem~\ref{oneescape} or Theorem~\ref{rowlossbound}
-on negative inputs. The companion audit treats the game separately.
+Seek the finite families of Theorem~\ref{colbudget} or exclude
+the path of Theorem~\ref{oneescape} on negative inputs.
+A sufficient width at one site as in Theorem~\ref{focussuffices}
+would also suffice. The companion audit treats the game separately.
 
 \begingroup
 \small

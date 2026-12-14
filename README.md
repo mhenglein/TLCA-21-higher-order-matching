@@ -8,13 +8,17 @@
 
 **Partial verification.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
+**New stopping condition.** [Lean proves](formal/RowTransfer.lean) when a finite set of tests suffices at any order. The number of test rows can stay fixed as binders are added. [Theorem 87](paper/paper.pdf#page=126) gives one way to meet the condition if agreement on small samples implies agreement everywhere. **That implication is open for the proposed model.** A [stronger test](formal/ColumnTest.lean) that demands exact tables in the full model [must sometimes fail](paper/paper.pdf#page=123), by Loader’s theorem. [Worked example](paper/paper.pdf#page=122).
+
+[Proposition 91](paper/paper.pdf#page=131) restates the open condition using equations that start with one common symbol. Suppose identifying any two marked variables gives a solution, but the original equations have none. It would suffice to bound the number of marked variables. [One kind of leading variable is excluded](paper/paper.pdf#page=132) in a shortest counterexample. This part is on paper.
+
 **The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. **These results do not refute decidability.**
 
 **What Lean verifies.** [Both pairs](formal/StirlingBound.lean) have closed long witnesses by β reduction. The lower bounds cover all closed long βη solutions, for any play count up to two. Lean checks the parameters, the [arithmetic](formal/StirlingBoundArithmetic.lean) and exactly two complete plays for each closed long candidate under the [specialized rules](formal/StirlingBoundTermination.lean). [Sections 14–15 of the audit](paper/audit.pdf#page=14) explain how these definitions correspond to the article. The proof works symbolically. The [small checks](research/table_check.py) use reduced tables.
 
 **Where the proof stops.** [Theorem 70](paper/paper.pdf#page=106) gives a finite check at any order. One version asks for a single term meeting every requirement and can prove a match. A relaxed version lets different groups use different terms. Even with that freedom, failure proves there is no match. A positive instance eventually passes the first test. **We have not proved that every negative instance eventually fails the second.**
 
-**New Lean results at every order.** Using [Jung and Tiuryn’s logical relations](https://achimjungbham.github.io/pub/papers/habil.pdf#page=14), we [characterize the relaxed rule with row maps](formal/RowKripke.lean). Lean proves that passing values can be applied to one another and that failure rules out a solution. A [replacement theorem](formal/RowOrder.lean) tests only arguments that pass with extra probes. [The bridge to the finite algorithm](paper/paper.pdf#page=114) is on paper.
+**How the tests work.** Using [Jung and Tiuryn’s logical relations](https://achimjungbham.github.io/pub/papers/habil.pdf#page=14), we [characterize the relaxed rule with row maps](formal/RowKripke.lean). Lean proves that passing values can be applied to one another and that failure rules out a solution. A [replacement theorem](formal/RowOrder.lean) tests only arguments that pass with extra probes. [The bridge to the finite algorithm](paper/paper.pdf#page=114) is on paper.
 
 [Theorem 83](paper/paper.pdf#page=120) gives a further necessary condition for a missed negative instance. Along one infinite path, every encoding and decoding by terms using fewer function variables in the fixed type list must lose a successful observation. The witness can differ for each attempt.
 
@@ -69,11 +73,12 @@ python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 python3 -B research/table_check.py
 python3 -B research/row_check.py
+python3 -B research/column_check.py
 ```
 
-The first command compiles 210 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,570 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/c3d225b04d15f0bad28234e26fe195a67b358a41) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The first command compiles 212 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,592 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/a6cd80e530ba2ddd94ffe6c0db887f1ed717d7f4) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
-The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders.
+The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py).
 
 To check just the two numerical counterexamples with their dependencies, run [the smaller check](scripts/check_stirling_bound.py) with `python3 -B scripts/check_stirling_bound.py`. It builds 18 modules, checks the 190 new theorem declarations against the three allowed axioms and replays the imports. The full check above compares exact dependencies theorem by theorem.
 

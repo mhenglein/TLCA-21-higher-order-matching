@@ -20,6 +20,10 @@ For [§107](../paper/paper.pdf#page=107), Ralph Loader, *The undecidability of l
 
 For [§§114–115](../paper/paper.pdf#page=114), Achim Jung and Jerzy Tiuryn, [A New Characterization of Lambda Definability](https://dblp.uni-trier.de/rec/conf/tlca/JungT93.html), TLCA 1993. See the [author’s text](https://achimjungbham.github.io/pub/papers/habil.pdf#page=14), §1.1, in particular the definition of Kripke logical relations of varying arity and Theorems 1.1.3 and 1.1.5. Our theorem gives an equivalence for relaxed derivations with a fixed common arity bound. Their theorem on ordinary definability quantifies over general systems. Intersecting our tests still does not supply that general quantifier.
 
+For [§§123–124](../paper/paper.pdf#page=123), we use the fixed seven-element case of Loader’s theorem as stated in Salvati, Manzonetto, Gehrke and Barendregt, [Theorem 1(2)](https://www.cs.ru.nl/~henk/BGMS.pdf#page=2). See also [Theorem 4.1.19 and the discussion after Proposition 4.1.20](https://ftp.science.ru.nl/CSI/CompMath.Found/I.pdf#page=161). The pure terms there have no spare. The reduction here includes a separate argument for removing it.
+
+For [§§126–127](../paper/paper.pdf#page=126), B. A. Davey, M. G. Jackson, J. G. Pitkethly and Cs. Szabó, *Finite degree: algebras in general and semigroups in particular*, Semigroup Forum 83 (2011), 89–110, Theorem 2.9, via Igor Dolinka, [Finite bands are finitely related](https://arxiv.org/pdf/1509.04509#page=3), Theorem 2.2. The cited characterization concerns ordinary finite algebras. We give the needed typed implication directly. We do not assume that a theorem about bands applies to the model of matching.
+
 ## Related restrictions on occurrences
 
 * Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.
