@@ -143,7 +143,15 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "SideSlot SideClass SidePath SideRankSplit SideRank SideWalk SideCharge "
            "SideLeast SideLocal SidePhase SideGround SidePass SideRoute SideBound "
            "SideBudget SideDecision SideExamples SidePair SideUniform SideScale "
-           "SideWhole SideSuite").split()
+           "SideWhole SideSuite "
+           "RepeatHeadSwitch RepeatHeadRead RepeatHeadBuilt RepeatHeadGuard "
+           "RepeatHeadCount RepeatHeadTable RepeatHeadPatch RepeatHeadUnder "
+           "RepeatHeadAgain RepeatHeadTree RepeatHead RepeatHeadTuple "
+           "RepeatHeadProblem RepeatHeadTwinSite RepeatHeadTwinNames "
+           "RepeatHeadTwinStrict RepeatHeadTwinWipe RepeatHeadTwinChoice "
+           "RepeatHeadTwinLambda RepeatHeadTwinPulse RepeatHeadTwinProof "
+           "RepeatHeadTwinGaps RepeatHeadTwinBlock RepeatHeadTwinPath RepeatHeadTwin "
+           "RepeatHeadExamples RepeatHeadChecks").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
