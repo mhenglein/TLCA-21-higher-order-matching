@@ -7631,7 +7631,9 @@ Test (2) on this column. For every stable map $s$, the $k$
 unary columns pulled back by $s$ are accepted, since each
 original column is a term operation. Add any accepted argument
 column at $A$. All $n$ columns have term upper bounds over $U$.
-An active row persists at these upper bounds by maximality.
+The extra upper-bound hypothesis is essential here. Active
+rows persist since $1,L_a,L_b$ are maximal by
+Lemma~\ref{prefixform}.
 Lemma~\ref{wordsub} gives a missed edge. Its cut word on these
 accepted columns gives the output, accepted by condition 1.
 Equality of ground classes here is actual equality since there
@@ -7662,7 +7664,9 @@ Section~\ref{wordcycle} and vary its first variable $h:A$.
 Freeze the others. The resulting function of $h$ has the form
 $h\mapsto h(b(h))$ with $b\in Q_{A\to i}$. Indeed choose a cut
 that is never active with those other positions fixed, as in
-Section~\ref{wordscope}. Remove the leading $h$ from its word
+Section~\ref{wordscope}. Two fixed nonidentity positions
+determine the endpoints. With one such position only an edge
+to $h$ can be active. Remove the leading $h$ from its word
 and abstract $h$ in the rest.
 
 Every proposed substitution of lower order for $h$, with the
@@ -7870,8 +7874,9 @@ at least one cycle neighbor $z$ is rigid or a copy of a different
 variable. Otherwise the two neighbors are copies of
 the same variable and form a chord. Hence their weights satisfy
 $w(v)+w(y)\le w(z)+w(y)\le L-\ell_t$ by (3) or by
-nonsaturation if $z$ is rigid. Thus $v$ is adjacent to every
-position, giving a chord.
+nonsaturation if $z$ is rigid. In that case $w(v)=0$ as well
+by minimality. Thus $v$ is adjacent to every position, giving
+a chord.
 
 If $p$ is unsaturated, its first occurrence has no incoming
 edge. Each required comparison involving it can be read in a
@@ -7919,8 +7924,8 @@ An invisible group is absent or has more than $L$ rigid letters
 before its first occurrence. In the latter case even a reset
 returning the empty string on a terminal would come too late.
 Other prefix actions can only lengthen the string. This proves
-the first assertion. For the second we can therefore assume
-there is no reset in the word. The all-identity failure then
+the first assertion. For the second, any reset that occurs
+comes after overflow. If none occurs, the all-identity failure
 comes from the spare or too many rigid letters. Adding prefixes
 cannot remove either cause. For the third assertion, a group
 occurring before $t$ wins their test because the number of
@@ -7960,6 +7965,8 @@ In the remaining case all other groups given nonempty prefixes
 occur only after the cut or are absent, by the group test.
 By Lemma~\ref{stopgroup} the words use the same rigid letters, the same value
 at the cut and the same set of active earlier variables.
+At a variable cut the common value is the actual reset value
+$c$, which may itself carry a nonempty string.
 If the cut value is failure, or a contributing variable is
 saturated, both answers fail. Otherwise the counts agree
 exactly. We can therefore check the length including the word
@@ -8025,6 +8032,58 @@ With none, Theorem~\ref{wordpositive} applies at its stated
 bound. With one, a head can use a genuinely nonconstant
 argument. This case remains open here. The proposition supplies
 no leaf bound in arbitrary contexts.
+
+\newsection{Three tests for a single higher input}\label{mark}
+
+Stay in the enlarged pool, now with $d\ge s=|Q_A|$. Every
+$h\in Q_H$ has a closed representative $\lambda f.w\,d'$,
+where $w$ is a word on $a,b,f$ and $d'$ is a terminal or the
+spare. Use one premise on all $s$ classes, as in
+Section~\ref{wordscope}. Put $x=\pi(h)$. Use three tests of
+type $H$, all having projection $x$,
+\[
+ h_e=\lambda f.x(f\,d_e)\quad(e=0,1),\qquad
+ h_*=\lambda f.x(f(f\,d_0)).
+\]
+
+\begin{lemma}\label{threetests}
+For a term at $i$ with one input $h:H$ and other inputs at
+$A,i$, its values with $h$ replaced by $h_0,h_1,h_*$ determine
+its value at $h$, given $h$ itself and the same other inputs.
+The rule is independent of the term.
+\end{lemma}
+\begin{proof}
+The long form has one path. If no occurrence of $h$ uses its
+argument binder the answer depends only on $x$. Otherwise
+the single leaf is that binder, so the value has the form
+$U(h(V))$ for words $U,V$ on unary inputs, rigid letters and
+$x$. All other occurrences of $h$ act by $x$. The three tests
+give $UxV\,d_0,UxV\,d_1,UxVV\,d_0$, respectively.
+
+If $U$ or $V$ is a reset the answer is constant across these
+tests and the original input, since $h(K_c)=x(c)$. If $x$ is
+a reset then $h$ itself is constant. Indeed a word mentioning
+$f$ starts with a prefix before the first $f$, which induces
+a prefix action or has already overflowed. Otherwise $U,x,V$
+are prefixes. A failure of the first test then means their
+combined length exceeds $L$, forcing failure also at $h$.
+Thus if the first two results agree, return their common value.
+
+When they differ, the first gives the string $UxV$. A word
+representing $h$ begins with $x$ followed by $f$. If there is
+another $f$, failure of the third test forces overflow, and
+success gives $V$ by cancelling $UxV$. Hence we can print the
+remainder of the word for $h$ after its first $f$, replacing
+further $f$'s by $V$, and append its terminal, subject to
+failure. With just one $f$ no $V$ is needed.
+\end{proof}
+
+Consequently for agreement on at least four rows at a time,
+matching these three restrictions by \emph{one} term suffices.
+Apply the lemma on the three tests and the actual row together.
+Each restriction separately has a unary representation at the
+bound in Theorem~\ref{wordpositive}. A simultaneous representation
+remains to be proved.
 
 \newsection{Searching for a single finite relation}\label{seed}
 

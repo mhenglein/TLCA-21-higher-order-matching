@@ -123,6 +123,37 @@ def enlarged_check():
     print("all words through length six, cuts at 1, 2 and 3", answers)
 
 
+def higher_check(limit):
+    """Smaller complete pools. Close h(f) under a, b and f at each argument."""
+    values, resets, prefixes = model(["".join(w) for w in product(LETTERS, repeat=limit)])
+    actions = resets + list(prefixes.values())
+    first, last = values.index("0"), values.index("1")
+    todo = [tuple([end] * len(actions)) for end in (0, first, last)]
+    higher = set(todo)
+    while todo:
+        h = todo.pop()
+        for letter in "abf":
+            new = tuple((v if letter == "f" else prefixes[letter])[h[j]]
+                        for j, v in enumerate(actions))
+            if new not in higher:
+                higher.add(new)
+                todo.append(new)
+
+    for h in higher:
+        x = h[:len(resets)]
+        assert x in actions
+        observed = {}
+        for j, v in enumerate(actions):
+            for u in actions:
+                triple = u[x[v[first]]], u[x[v[last]]], u[x[v[v[first]]]]
+                answer = u[h[j]]
+                assert observed.setdefault(triple, answer) == answer
+                if triple[0] == triple[1]:
+                    assert answer == triple[0]
+    print("complete pool through length", limit, "higher tables", len(higher),
+          "tests", len(higher) * len(actions) ** 2)
+
+
 if __name__ == "__main__":
     ground, const, unary = model(WORDS)
     assert (len(ground), len(const), len(unary)) == (27, 27, 20)
@@ -132,3 +163,5 @@ if __name__ == "__main__":
     for size in [4, 6]:
         check_cuts(ground, const, unary, size)
     enlarged_check()
+    for limit in [2, 3]:
+        higher_check(limit)
