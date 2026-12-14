@@ -269,7 +269,7 @@ new values elsewhere.
   the omitted position to the constant to see the loss.
 
 In the second example composition can combine all the unary inputs.
-The next question is whether such a substitution can preserve all
-required outputs **at once**, including labels where the very same
-variables receive functions with different effects. The general
-question of realizing all groups simultaneously remains open.
+[A single word](word-blocks.md) admits such a compression even on all
+inside inputs at height two. Two readings of those variables can
+already defeat a common substitution. The general question of
+realizing all groups simultaneously remains open.

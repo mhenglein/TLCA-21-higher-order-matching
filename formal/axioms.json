@@ -8006,5 +8006,229 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.OrderWord.reset_trace": [
+    "propext"
+  ],
+  "Matching.OrderWord.trace": [
+    "propext"
+  ],
+  "Matching.OrderWord.word_of_change": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.unchanged": [],
+  "Matching.OrderWord.each_changes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.blocks": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.append": [
+    "propext"
+  ],
+  "Matching.OrderWord.read_block": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.flatten": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.count": [
+    "propext"
+  ],
+  "Matching.OrderWord.single_test": [
+    "propext"
+  ],
+  "Matching.OrderWord.override": [
+    "propext"
+  ],
+  "Matching.OrderWord.recover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.identify": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.small": [
+    "propext"
+  ],
+  "Matching.OrderWord.lengths": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.size": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.unchanged_blocks": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.opposite": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.exact_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.forced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.base": [],
+  "Matching.OrderWord.low": [],
+  "Matching.OrderWord.grow": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.many": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.member": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.count_envs": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.covers": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.retract": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.upper": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.twice_cons": [],
+  "Matching.OrderWord.twice_all": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.repeat_count": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.twice_count": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.counted": [
+    "propext"
+  ],
+  "Matching.OrderWord.once_in_blocks": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.legal": [],
+  "Matching.OrderWord.no_mark": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.first": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.before_reset": [
+    "propext"
+  ],
+  "Matching.OrderWord.missed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.separate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.recover_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.single_width": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.family": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.unary_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.subheight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.identity": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.lower_change": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.play_in": [
+    "propext"
+  ],
+  "Matching.OrderWord.sensitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.count_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.unchanged_end": [],
+  "Matching.OrderWord.repeat_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.packed": [
+    "propext"
+  ],
+  "Matching.OrderWord.one_letter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OrderWord.shallow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
