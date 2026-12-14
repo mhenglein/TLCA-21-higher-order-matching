@@ -2,9 +2,8 @@
 
 [Code.instanceOf](AdvProblem.lean) takes the finite queue machine
 directly to the repository's [Problem](../../formal/Search.lean).
-The left side uses one shared unknown. The target is closed. A
-[control premise](AdvReduction.lean) remains in the reduction theorem at
-this checkpoint. It concerns **all** typed terms of the unknown's type.
+The left side uses one shared unknown. The target is closed. [Control
+extraction](control.md) covers all typed terms of the unknown's type.
 
 ## The types
 
@@ -24,6 +23,22 @@ X    : T → (T → Out) → Step → Step → Step → Out
 The [orders](AdvScope.lean) start at one for atoms. The unknown has
 order eight. The equation result has order seven. The register arity
 grows with the machine.
+
+## Constants and atoms
+
+[PureInput](AdvBareProblem.lean) checks both sides syntactically. Their
+combined list of rigid symbols is empty. Every subterm has a type built
+from atoms 0 and 1. The proof follows the construction, including each
+[arithmetic operation](AdvBareBox.lean) and [nested callback](AdvBareOps.lean).
+A [structural lemma](AdvBare.lean) propagates the binder checks to all
+subterms.
+
+[all_conventions](AdvBareWitness.lean) shows that whenever any solution
+exists, there is a closed one with no rigid symbols and only those
+two atoms. It builds the term from a winning plan. Even a solution
+using extra names, constants or atoms gives such a plan. This result
+is for the generated family. In general a closed witness can need
+a rigid symbol or a free parameter.
 
 ## A single trial
 
@@ -56,11 +71,6 @@ There are 1 + 2(4 + d²) + d(1 + d²) trials. They include a single
 KILL check, two probes in each positive row and one in each negative
 row. Nothing here asserts that expanding these finite terms is cheap.
 
-## What remains at this checkpoint
-
-[Code.reduction](AdvReduction.lean) takes a premise called Controls.
-An arbitrary candidate must either fail for every observer, or call
-the observer with a single [data expression](AdvProtocol.lean) valid
-across all rows. The [general logical relation](AdvControl.lean) and
-[reflection at pure types](AdvReflect.lean) are steps toward that claim.
-Passing numerical tests alone does not establish the premise.
+[Code.reduction](AdvReduction.lean) composes this characterization with
+the [control proof](AdvControlResult.lean), the numerical argument and
+the board theorem. It takes just the machine as input.

@@ -1,20 +1,38 @@
 # TLCA 21. Higher-order matching with many atoms
 
-**Undecidable, already with one fifth-order unknown.** [Takeshi Tsukada’s preprint](https://hexagonmath.org/pdf/2612.02069v1) gives the reduction. We [checked the transfer](research/scans/README.md) to one ground equation in this repository, with unrestricted typed solutions. The hard inputs use a single base type, so they also rule out an algorithm for arbitrarily many base types. [Lean theorem](research/scans/ScanMachine.lean) · [Reproduce](research/scans/README.md#reproduce)
+**Higher-order βη matching is undecidable.** A single equation and one unknown suffice. [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative answer and the sharp fifth-order bound. Atoms count as order one. The two proofs below reach the same answer by different routes.
+
+## Independent proof by queues
+
+For each proposed machine, [Lean constructs an equation](research/undecidability/AdvUndecidable.lean) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
+
+The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two distinguished inputs detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPrinter.lean) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
+
+[Proof guide](research/undecidability/README.md) · [The equation](research/undecidability/equation.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
+
+## Tsukada's reduction and extensions
+
+The [checked transfer of Tsukada's proof](research/scans/README.md) gives one ground equation with one fifth-order unknown over one base type. It starts from binary Post correspondence. The following extensions use that proof.
+
+* [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
+* [A fixed identity target](research/fixed_target/README.md) suffices at order five. The equation has no constants and the target is always `λ f. f` for `f : o → o`.
+* [A classification of ground targets](research/fixed_target/ground.md) covers all fixed lists over a leaf a, unary c and binary p with one shared unknown. For example, `c (p a a)` is decidable at every order, while `p a (c a)` is undecidable at order five.
+* [Two interpolation equations](research/fixed_target/interpolation.md) with closed arguments and targets `a` and `c a` suffice at order seven. Each left side uses the unknown once.
+* [In pure contexts](research/fixed_target/observation.md), agreement on whether the result is Church zero is decidable. For any fixed positive numeral, the same question is undecidable already for two terms of order six.
+
+[Transfer theorem](research/scans/ScanMachine.lean) · [Check the transfer](research/scans/README.md#reproduce) · [Check the extensions](research/fixed_target/README.md#reproduction-and-scope)
+
+## Earlier results on bounds and decidable fragments
+
+The two papers predate these undecidability results. Their proof audits and restricted algorithms are separate from both negative proofs.
 
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
-[A restricted decision procedure](research/loft.md) allows several operations in one callback. Separately, the [single-equation queue construction](research/undecidability/equation.md) depends on an unproved control premise.
+[A test of the direct βη transfer](research/undecidability/README.md#one-negative-source-one-positive-equation) of an earlier β-only reduction found one witness that works for every rule count. The queue proof uses a different encoding.
 
-[A decision procedure at unbounded order](research/sides.md) applies under a restriction on which arguments share the result atom. A separate [bound on repeated unary heads](research/repeat-head.md) applies across a whole solution. The [queue reduction](research/undecidability/queue.md) needs a restriction on witnesses.
-
-**[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md)** to check the body below a prescribed depth-n prefix. The equation itself admits a constant solution. The example leaves the minimum size of solutions in general unsettled.
-
-**Testing undecidability.** [One witness works for every rule count](research/undecidability/README.md) in the direct βη version of the five-test construction. The β-only reduction therefore needs a different encoding here. Neither direction is settled in general.
-
-**Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. This example concerns the three-call test alone.
+[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md) to check a body below a prescribed depth-n prefix. The equation itself admits a constant solution. [Three calls](supplements/proof.md) to the same unknown can have a width-one answer for every pair, yet require width two together.
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
@@ -98,7 +116,7 @@
 
 [Theorem 76](paper/paper.pdf#page=113) treats a separate path. If a negative instance passes every relaxed check with our two path restrictions, one function must keep returning through the same argument position at the same result atom. The number of function variables that resist identification grows without bound. Other atoms may still occur inside their types. [The two-atom example](paper/paper.pdf#page=107) needs two requirements together to rule out a match.
 
-**Testing a given replacement.** We can [compare two given terms through order five](paper/paper.pdf#page=94) in all contexts asking for one target. Finding a suitable term is still open here. [One fixed input](paper/paper.pdf#page=95) requires growing lists of tests for certain inner bodies even though the whole problem has a constant solution. [Small exhaustive checks](research/row_check.py) reproduce the two counts. These are mathematical arguments and finite checks outside the Lean replay.
+**Testing a given replacement.** We can [compare two given terms through order five](paper/paper.pdf#page=94) in all contexts asking for one target. This comparison only tests supplied terms. [One fixed input](paper/paper.pdf#page=95) requires growing lists of tests for certain inner bodies even though the whole problem has a constant solution. [Small exhaustive checks](research/row_check.py) reproduce the two counts. These are mathematical arguments and finite checks outside the Lean replay.
 
 **Independent bounds.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
 
@@ -142,6 +160,17 @@ The [single-use argument](paper/paper.pdf#page=67) and the [width estimate betwe
 
 ## Reproduce
 
+Run each proof in its own environment from the repository root. The order-eight proof needs no external Lean project.
+
+| Result | Lean | Command |
+| --- | --- | --- |
+| [Independent queue proof](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
+| [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |
+| [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
+| [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
+
+### Earlier formal library and papers
+
 Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
 
 ```sh
@@ -159,7 +188,7 @@ python3 -B research/move_check.py
 python3 -B research/neutral_check.py
 ```
 
-The first command compiles 796 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,337 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

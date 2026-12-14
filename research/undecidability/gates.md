@@ -8,8 +8,8 @@ identifies success on the specific queue board with
 [acceptance of the source machine](queue.md).
 
 This part concerns finite circuits. The [numerical proof](guard.md)
-explains how such circuits arise. A full matching proof also needs a
-typed implementation and a proof covering arbitrary control terms.
+explains how such circuits arise. The [typed implementation](engine.md)
+and [control proof](control.md) connect this argument to arbitrary solutions.
 
 ## A necessary correction
 
