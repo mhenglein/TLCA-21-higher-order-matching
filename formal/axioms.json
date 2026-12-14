@@ -6756,5 +6756,283 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Block.passive_probe": [
+    "propext"
+  ],
+  "Matching.Block.passive_atom": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.var_exists": [
+    "propext"
+  ],
+  "Matching.Block.read_set": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.read_other": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.exists_space": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.limited_const": [
+    "propext"
+  ],
+  "Matching.Block.limited_app": [
+    "propext"
+  ],
+  "Matching.Block.limited_clip": [
+    "propext"
+  ],
+  "Matching.Block.limited_lam": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.reflect": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.respects": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.constant": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.congr": [
+    "propext"
+  ],
+  "Matching.Block.encoded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.coordinate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.sum_bound": [
+    "propext"
+  ],
+  "Matching.Block.gather": [
+    "propext"
+  ],
+  "Matching.Block.trace": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.block_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.available": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.deep_active": [],
+  "Matching.Block.deep_order": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.local_model": [
+    "propext"
+  ],
+  "Matching.Block.passive_extend": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.active_extend": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.selected": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Block.reselect": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.respect_vars": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.spare_position": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.passive_test": [
+    "propext"
+  ],
+  "Matching.Block.quote_all": [
+    "propext"
+  ],
+  "Matching.Block.head_variable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.head_apply": [
+    "propext"
+  ],
+  "Matching.Block.base_answer": [
+    "propext"
+  ],
+  "Matching.Block.redirect_one": [
+    "propext"
+  ],
+  "Matching.Block.redirect": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Block.rebind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.lambda_case": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.weaken": [
+    "propext"
+  ],
+  "Matching.Block.recover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.pick_more": [
+    "propext"
+  ],
+  "Matching.Block.cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.list_all": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.no_cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.force": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.unbounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.canonical": [
+    "propext"
+  ],
+  "Matching.Block.packet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.copy": [
+    "propext"
+  ],
+  "Matching.Block.see_copy": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.restore": [
+    "Classical.choice",
+    "propext"
+  ],
+  "Matching.Block.small_lists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.inside_column": [
+    "propext"
+  ],
+  "Matching.Block.rows_needed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.nonpassive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.core_exists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.essential": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.different": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.distinguish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.pick_slice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.pick_value": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.fixed_roots": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.same_signature": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.chain_of_many": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.grow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Block.arbitrary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
