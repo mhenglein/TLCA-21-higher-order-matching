@@ -7475,5 +7475,120 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Fork.point": [
+    "propext"
+  ],
+  "Matching.Fork.fixed": [
+    "propext"
+  ],
+  "Matching.Fork.corner": [
+    "propext"
+  ],
+  "Matching.Fork.diagonal": [
+    "propext"
+  ],
+  "Matching.Fork.constant": [
+    "propext"
+  ],
+  "Matching.Fork.symbol": [
+    "propext"
+  ],
+  "Matching.Fork.quote": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.ground": [
+    "propext"
+  ],
+  "Matching.Fork.reflected_app": [
+    "propext"
+  ],
+  "Matching.Fork.active_app": [
+    "propext"
+  ],
+  "Matching.Fork.bind": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.along": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.open_fn": [
+    "propext"
+  ],
+  "Matching.Fork.through": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.loss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.smaller_input": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.two_choices": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.read_ext": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.projection": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.combine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.uniform_projection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.abstract_calls": [
+    "propext"
+  ],
+  "Matching.Fork.open_calls": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.minimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.shortest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.strengthen": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Fork.unbounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

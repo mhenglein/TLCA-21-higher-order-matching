@@ -53,7 +53,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "BlockRecover BlockEscape BlockPacket BlockCount BlockCore BlockSlice BlockGrowth "
            "CallCode CallTransmit CallFocus CallHead CallRoute CallSwitch CallRepeat "
            "Star StarDrive StarUnary StarTest StarImage "
-           "RootBit RootOrder RootContext RootLoss RootPower RootStable RootPart").split()
+           "RootBit RootOrder RootContext RootLoss RootPower RootStable RootPart "
+           "Fork ForkTransport ForkLoss ForkProjection ForkCombine ForkEscape").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
