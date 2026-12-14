@@ -35,6 +35,33 @@ def arena : {Γ : Ctx} → {a : Ty} → Tm Γ a → Node
     let .mk n h c := arena f
     .mk n h (c ++ [arena u])
 
+/- Read Definition 7.9 directly on the tree of saturated heads.
+    Each outgoing edge passes an atomic leaf, even at ground type. -/
+mutual
+  def branchSize : Node → Nat
+    | .mk _ _ cs => childSizes cs
+  def childSizes : List Node → Nat
+    | [] => 0
+    | c :: cs => max (branchSize c + 1) (childSizes cs)
+end
+
+theorem child_append (cs : List Node) (c : Node) :
+    childSizes (cs ++ [c]) = max (childSizes cs) (branchSize c + 1) := by
+  induction cs with
+  | nil => simp [childSizes]
+  | cons d ds ih => rw [List.cons_append,childSizes,ih,childSizes,Nat.max_assoc]
+
+theorem arena_size {Γ : Ctx} {a : Ty} (t : Tm Γ a) : branchSize (arena t) = tiles t := by
+  induction t with
+  | var | con => rfl
+  | lam t h =>
+    rw [arena,tiles,← h]
+    cases arena t; rfl
+  | app f u h k =>
+    rw [arena,tiles,← h,← k]
+    cases arena f
+    exact child_append _ _
+
 structure Site where
   path : List Nat
   node : Node
@@ -106,14 +133,19 @@ def moveA (m : Nat) (t : Site) (ls : List Site) (r : Demand) (θ ξ : Stack) :
 /-- For B1 or C3 there is one successor per child of the matched
     right head. It is F, so the only possible direction is 1 and the
     resulting demand is ground. No forbidden constants permit C2. -/
-def descend (s : Site) (k : Site → Position) : List Position :=
-  match (children s).head? with
-  | none => []
-  | some child => [k child]
+def directions (r : Demand) := children (root (arena r.term))
+
+theorem direction_count (r : Demand) : (directions r).length = r.wrapped.toNat := by
+  rw [directions,goal_shape]
+  cases r with
+  | mk w b => cases w <;> rfl
+
+def descend (r : Demand) (s : Site) (k : Site → Position) : List Position :=
+  List.zipWith (fun _ child => k child) (directions r) (children s)
 
 def moveB (m : Nat) (t : Site) (r : Demand) (θ ξ : Stack) : List Position :=
   if r.wrapped then
-    descend t (fun child => ⟨m+1,child,.args [] ⟨false,r.bit⟩,θ,ξ⟩)
+    descend r t (fun child => ⟨m+1,child,.args [] ⟨false,r.bit⟩,θ,ξ⟩)
   else []
 
 /-- Figure 3C. In C3 the left subterm changes while t stays put.
@@ -125,7 +157,7 @@ def moveC (m : Nat) (t l : Site) (r : Demand) (θ ξ : Stack) : List Position :=
     if a = o then
       [⟨m+1,t,.final (!r.wrapped && decide (i = r.bit.toNat)),θ,ξ'⟩]
     else if r.wrapped && decide (a = (o ⇒ o)) && decide (i = 2) then
-      descend l (fun child => ⟨m+1,t,.val child ⟨false,r.bit⟩,θ,ξ'⟩)
+      descend r l (fun child => ⟨m+1,t,.val child ⟨false,r.bit⟩,θ,ξ'⟩)
     else [⟨m+1,t,.final false,θ,ξ'⟩]
   | .var j =>
     match ξ'[j]? with
@@ -139,9 +171,11 @@ def moves (p : Position) : List Position :=
   | .val l r => moveC p.m p.t l r p.theta p.xi
   | .final _ => []
 
-theorem descend_bound (s : Site) (k : Site → Position) : (descend s k).length ≤ 1 := by
-  unfold descend
-  split <;> simp
+theorem descend_bound (r : Demand) (s : Site) (k : Site → Position) :
+    (descend r s k).length ≤ 1 := by
+  rw [descend,List.length_zipWith,direction_count]
+  apply Nat.le_trans (Nat.min_le_left _ _)
+  cases r.wrapped <;> decide
 
 theorem moves_bound (p : Position) : (moves p).length ≤ 1 := by
   unfold moves
@@ -153,14 +187,14 @@ theorem moves_bound (p : Position) : (moves p).length ≤ 1 := by
       · decide
       · exact Nat.le_refl _
   · unfold moveB; split
-    · exact descend_bound _ _
+    · exact descend_bound _ _ _
     · decide
   · unfold moveC; dsimp only
     split
     · split
       · exact Nat.le_refl _
       · split
-        · exact descend_bound _ _
+        · exact descend_bound _ _ _
         · exact Nat.le_refl _
     · split
       · decide

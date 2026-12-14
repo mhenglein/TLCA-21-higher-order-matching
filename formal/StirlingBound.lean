@@ -135,5 +135,28 @@ theorem positive_fails (weight : Tm [] (X U) → Nat) :
   obtain ⟨t,m,h⟩ := k.smallest weight
   exact ⟨H,t,m,h,adjust t (source_included m.1)⟩
 
+/-- These versions only use the bound on p. They also read the size on
+    the saturated tree itself, independently of how the game was coded. -/
+theorem seven_any_count :
+    ∃ H, SourceSolution orderSeven H (witness orderSeven H) ∧
+      ∀ t, Solution orderSeven H t → ∀ k ≤ 2,
+        printed (alpha orderSeven) 3 k (delta orderSeven) < Game.branchSize (Game.arena t) := by
+  obtain ⟨H,c⟩ := order_seven_counterexample
+  refine ⟨H,c.witnessOk,?_⟩
+  intro t s k h
+  rw [Game.arena_size,c.arity,c.right]
+  exact Nat.lt_trans (seven_small h) (c.every t s)
+
+theorem nine_any_count :
+    ∃ H, SourceSolution orderNine H (witness orderNine H) ∧
+      ∀ t, Solution orderNine H t → ∀ k ≤ 2,
+        max (printed (alpha orderNine) 4 k (delta orderNine))
+          (larger (alpha orderNine) 4 k (delta orderNine)) < Game.branchSize (Game.arena t) := by
+  obtain ⟨H,c,_⟩ := positive_counterexample
+  refine ⟨H,c.witnessOk,?_⟩
+  intro t s k h
+  rw [Game.arena_size,c.arity,c.right]
+  exact Nat.lt_trans (Nat.max_lt.mpr (nine_small h)) (c.every t s)
+
 end
 end Matching.StirlingBound
