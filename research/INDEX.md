@@ -103,6 +103,13 @@
 | C062. Bound the number of ground parameters and tests in C061 | Paper proof. The finite maximum for width is not known to be computable here | [Proposition 57](../paper/paper.pdf#page=89) |
 | C063. Merge every nonempty group of tests with the same function vector at a site | Lean checks equivalence with one combined test for open targets. The resulting count and the extra simplification by matching subtrees are on paper | [Proposition 58](../paper/paper.pdf#page=90), [one_test](../formal/RowMerge.lean) |
 | C064. Restrict supplied values of order at most two to a finite list from the target | Paper proof for individual tests with all other arguments fixed, even at higher orders. The same size test fails at order three | [Proposition 59](../paper/paper.pdf#page=91) |
+| C065. A uniform fresh cut and exact lists for supplied terms | Paper proof through order four and the types in §13. Test any given replacement through order five | [§§92–94](../paper/paper.pdf#page=92) |
+| C066. Minimum lengths of forcing lists at a fixed target | Paper proof for single-application tests. A different solution can ignore the prefix | [Theorem 64](../paper/paper.pdf#page=96), [small checks](row_check.py) |
+| C067. Count intervals by the rank of Boolean tests | Paper proof for a path in a smallest solution when no binder escapes | [Theorem 65](../paper/paper.pdf#page=98) |
+| C068. Feasibility at a given width and finite local rules | Paper proof, conditional stopping test for lists supplied through order six | [§§101–104](../paper/paper.pdf#page=101) |
+| C069. Two finite tests per row limit at every order | Paper proof. The two conclusive answers are sound. Termination on negative inputs remains open | [Theorem 70](../paper/paper.pdf#page=106) |
+| C070. An infinite path required for failure of eventual rejection | Paper argument via finite relations, support of ground inputs and two grammar restrictions | [§§108–113](../paper/paper.pdf#page=108) |
+| Q003. Does every negative instance eventually fail the relaxed test? | Open. A persistent binder must repeatedly introduce functions at the same result atom if rejection fails forever | [Theorem 76](../paper/paper.pdf#page=113) |
 | Q002. Effective sufficient width without type conditions | Unresolved in this verification. Equivalent to a sufficient [bound between changes of successful trials](../formal/ProbeWidth.lean) | [Full width](../formal/Whole.lean), [local width](../formal/Windows.lean) |
 
 [Working paper](../paper/paper.pdf) · [LaTeX](../paper/paper.tex)

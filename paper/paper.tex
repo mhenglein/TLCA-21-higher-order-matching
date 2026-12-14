@@ -56,8 +56,11 @@ permission to use rigid input syntax. Their number is bounded by
 the product of two input counts. Repeated calls can still return
 to earlier arguments. In a trimmed answer we bound the number of
 ground subterms using only the original parameters, excluding spare
-leaves. One combined test suffices per vector of function values
-at each target position. A general stopping bound remains open here.
+leaves. We test replacement through order five and show why repeated
+calls can need growing lists of tests with a fixed target.
+Our finite rejection test applies at every order. A negative input
+that evades it at every stage would force one binder to return
+infinitely often. General termination remains open here.
 \end{abstract}
 
 \section{What is decided}
@@ -5077,7 +5080,7 @@ $t$ and use canonical long forms.
 \block{A finite list from the target.}
 For each ground subtree of $t$ at atom $i$, including $t$ if
 applicable, replace any disjoint collection of ground subtrees by
-parameters $z_r:i_r$ of matching type. Repetitions are allowed.
+parameters $z_r:i_r$ of matching type. A parameter may be reused.
 Keep only results expressible over $\Omega,\vec z$. In particular,
 discard any result still using a binder between the root of
 $t$ and the selected subtree. Adjust the remaining indices and
@@ -5091,7 +5094,7 @@ preserves the set of bodies passing the test.
 \begin{proof}
 For a given body, apply the other arguments and normalize with
 a fresh variable $p:B$ for the selected parameter. If $p$ is
-absent, any two fillings agree. Otherwise take an outermost
+absent, any two fillings agree. Otherwise take an outermost full spine
 $p\,\vec u$. Rigid heads and binders on its path fix its position
 and context for either filling. The fresh constant fails there.
 
@@ -5119,6 +5122,1086 @@ $h\,(\lambda x.x)$ gives $d$ for every $n$. Replacing $h_n$ by
 $\lambda f.c_o$ fails. Arbitrarily large bodies can disappear
 by beta reduction here. This rules out the same direct size
 test, without ruling out other finite replacements.
+
+
+\newsection{One cut for all tests, including failures}\label{refinecut}
+
+Take a ground target $t$ in context $\Omega$ and terms $b,b':B$
+in that context. Write $b\preceq_t b'$ when every term $J$
+in $\Omega,p:B$ giving $t$ on filling $p$ by $b$ also gives $t$
+on $b'$. Use capture-free filling and compare long normal forms.
+Write $b\sim_t b'$ for both directions. Trials may use arbitrary
+typed constants. These arguments and the next sections are on paper.
+
+\block{Refining a cut.}
+Choose a constant $\bot_i$ at each required atom $i$, absent from $t$.
+Prune a term by replacing disjoint ground subterms by these constants.
+For function type prune inside the long form. A pruned term is
+below the original for $\preceq_t$.
+
+\begin{proof}
+Abstract each removed body over the local binders at its position
+and put a distinct fresh variable applied to those binders there.
+Leave $\Omega$ free. Normalize the trial with this modified term
+inserted, keeping the new variables free. If one occurs, take an
+outermost full spine with such a head. On filling all new variables
+by constant functions returning the respective $\bot_i$, that spine
+gives $\bot_i$ at a fixed position. All heads above it survive.
+This excludes $t$. So if the pruned term passes, none occurs.
+Restoring the original abstractions gives the same result.
+This covers duplication, erasure and uses inside functional arguments.
+The trial itself need not omit the $\bot_i$.
+\end{proof}
+
+\begin{prop}\label{commoncut}
+With these constants, the rigid cut of Section 3 at
+$H=\hdc(t)$ preserves $\sim_t$ for every $b$, counting the variables
+of $\Omega$ as rigid symbols.
+\end{prop}
+\begin{proof}
+Represent the variables of $\Omega$ by distinct reserved constants,
+chosen outside the target, the candidate and the cut constants.
+Rename any collision in a trial first. This preserves and reflects
+open conversion by replacing the constants back. For each successful
+trial, Lemma~\ref{cut} gives some $k\le H$ that works. Its proof
+allows any replacement at the changed ground index. The cut at
+$k$ is a pruning of the cut at $H$, also when $k=H$. Refinement
+therefore gives success at $H$ for this trial. The reverse follows
+by refining back to $b$. The chosen $H$ is independent of the trial.
+\end{proof}
+
+\block{Applying the closed lemmas.}
+More explicitly let a bar denote this replacement of $\Omega$.
+For \emph{each} $J$ the closed matching input is
+$\overline J[p]\eqb\overline t$ with sole unknown $p:B$ and
+solution $\overline b$. If a lemma needs the reduced alphabet,
+add a dummy occurrence $(\lambda y:B.\overline J[p])\,\overline b$
+as the left side, with $y$ fresh. This includes all candidate
+symbols without changing the test on any replacement.
+Section 3 gives a possibly different index per input before
+refinement. Section 11 already gives the same syntactic cut for
+every such input, since its budget uses only $\overline t$ and
+$B$. In either proof the new ground constants are inert symbols.
+The argument works on the given solution, before any change of
+alphabet.
+
+
+\newsection{A finite list through order four and beyond}\label{exactmenu}
+
+\begin{theorem}\label{listcover}
+If $B$ passes the goal check of Section 13, one can compute a
+finite list of long terms of type $B$ in $\Omega$ meeting every
+$\sim_t$ class. This includes every $B$ of order at most four.
+There is no order condition on $\Omega$, the rigid symbols or
+the other arguments of a trial.
+\end{theorem}
+\begin{proof}
+Keep $\Omega$ as rigid constants. Replace all other constants absent
+from $t$ by functions returning $\bot_i$ at their result atom, inside
+the candidate only. On long forms this prunes full applications.
+For the forward direction normalize the trial with the affected
+symbols of the candidate renamed to distinct new symbols. Restoring
+the names only relabels heads. None can survive in a successful
+normal form, since its old name is absent from $t$. Thus the
+replacement preserves success. Refinement gives the reverse.
+
+Write $i$ for the atom of $t$, and take $F=1+c_i(t)$ using
+the change count of Section 11. Apply its cut to the candidate with initial budget
+$F-\delta(i,\en B)$, returning the fresh constants at zero.
+The proof of Theorem~\ref{atoms} gives success on every previously
+successful trial, with the same cut. Its relation at zero accepts
+any replacement. This is again pruning. Now apply
+Proposition~\ref{commoncut}. The rigid cut adds no change of atom.
+
+Form the finite palette of Section 6 from $B$, the retained symbols
+and their subtypes, including ground defaults. Each counted ordinary
+descent changes atom by Section 13. Thus the proof of
+Proposition~\ref{reuse} with $K=F$ bounds expense by $(H+1)C$.
+It uses just the path counts and the rigid cut. Repeating $f$ in
+$\lambda f.f^n d$ costs one function binder regardless of $n$.
+
+Enumerate long terms through the depth of Lemma~\ref{pump} for this
+palette, expense and the frame of $t$. The proof there supplies a
+related representative of the candidate. In the model of the
+grounded target this comparison holds before choosing a trial.
+For any grounded $J$, assign the two related candidates to $p$.
+Induction on $J$ gives related outputs. Constants reflect to
+self-related values at every type, application uses the arrow
+condition, and abstraction uses the fixedness of closures as in
+Section 5. This induction permits symbols and types of $J$ outside
+the enumeration palette. Readback is equal and recognizes the
+target exactly, so both answers are preserved. Restore $\Omega$
+in the list. No choice of successful trial enters its computation.
+\end{proof}
+
+
+\newsection{Testing replacement one order higher}\label{domtests}
+
+Take $A=B_1\to\cdots\to B_m\to i$ and a closed long target $T$.
+Assume each $B_r$ passes the goal check, as happens for every
+$A$ of order at most five. For each ground site $t:i$ in $T$,
+form all tuples from the lists of Theorem~\ref{listcover} in its
+binder context. For a closed $a:A$ let $S(a)$ consist of the
+pairs $(t,\vec u)$ on this finite list with $a\,\vec u\eqb t$.
+Distinguish addresses.
+
+\begin{prop}\label{oneup}
+Replacing $a$ by $a'$ preserves success in all trials for $T$
+if and only if $S(a)\subseteq S(a')$. In particular this question
+about two given terms is decidable under the stated type hypothesis.
+\end{prop}
+\begin{proof}
+Each listed test is a trial by installing the application at
+the site. Conversely take any site test passed by $a$. Replace
+its arguments one at a time by representatives in their classes.
+The other arguments stay fixed at each step. This preserves the
+answer for both $a$ and $a'$. Inclusion thus gives success on the
+original tuple for $a'$. Proposition~\ref{sitepass} handles the
+whole trial, including arguments built using further copies of $a$.
+\end{proof}
+
+\block{What still needs to be computed.}
+For each unknown it suffices to produce a witness for each
+inclusion-maximal \emph{realized} set $S$. Replace one solution
+component at a time, then check all combinations. Equivalently,
+decide for each subset of the list whether some one term passes
+at least those tests. From the maximal feasible subsets, search
+for witnesses by enumeration. Conversely the witnesses decide
+feasibility by containment. This is positive interpolation with
+one common unknown. We have no stopping rule here for all such
+lists at order five. For an argument used as a test, meeting just
+more requirements could make a false instance pass.
+
+\block{Prior work.}
+Padovani~\cite{pad} already treats fourth-order equations and
+disequations. See also Barendregt, Dekkers and Statman,
+\href{https://ftp.science.ru.nl/CSI/CompMath.Found/I.pdf\#page=176}{Section 4.3,
+Propositions 4.3.13--14} on enumeration via dual interpolation.
+Here we use fresh cuts and the target model, and ask only for
+inclusion at the last step.
+
+
+\newsection{A fixed target with growing test lists}\label{manytests}
+
+Here is a limit on propagating positive tests into an answer.
+Use the input of Section 17 with target $t=F\,d$ instead of $d$.
+There is one atom $o$, with $d:o$ and $F:D=o\to o$ rigid.
+Write $I$ for the identity and $K_v=\lambda z:o.v$ with $z$ fresh.
+Use the same argument $h$ at every step:
+\[
+ h=\lambda k:D\to o.\, k\,K_{k\,I},\qquad
+ H_n(s)=h\,(\lambda q_1.\,\cdots h\,(\lambda q_n.s)\cdots).
+\]
+Here $s:o$ has only the $q_i:D$ free and $H_0(s)=s$.
+In $U\,h\eqb t$, these are bodies obtained by calling the parameter
+of $U$ repeatedly before using $s$. We fix that prefix and allow
+any replacement of $s$.
+
+\begin{lemma}\label{allbutone}
+$H_n(s)\eqb t$ exactly when $s$ returns $t$ on the all-$I$ tuple
+and on each tuple changing just one entry to $K_t$.
+\end{lemma}
+\begin{proof}
+For closed $k$, first check
+\[
+ h\,k\eqb t\quad\Longleftrightarrow\quad
+ k\,I\eqb t\ \text{ and }\ k\,K_t\eqb t.
+\]
+The reverse follows by substitution. Write $k=\lambda q.v$ in
+long form. If $q$ is absent, both calls agree. If $q$ heads $v$,
+the outer call returns $k\,I$. Otherwise an outermost $q$ lies
+below a rigid root. Substituting $I$ just removes unary $q$ nodes,
+leaving at least the root and a head below it. Substituting
+$K_{k\,I}$ therefore gives at least three heads, impossible for $t$.
+
+Iteration first gives all tuples from $\{I,K_t\}^n$.
+At all identities, getting $t$ forces the long body to be a word
+of $q$'s, then $F$, then a word of $q$'s ending in $d$.
+The singleton tests say that each letter used after $F$ also
+occurs before it. Thus if any used letter receives $K_t$, the
+first such call returns $t$ above $F$. This gives every tuple.
+\end{proof}
+
+Already with two letters, $q_1(F(q_2\,d))$ fails just the
+second singleton among the three tests. The all-$K_t$ tuple
+misses the failure because $q_1$ hides it.
+
+
+\newsection{How many tests are necessary?}\label{rowminimum}
+
+A row now tests $s$ on \emph{any} closed tuple of unary functions
+and asks for either site of $t$, namely $t$ or $d$. The tuple is fixed independently of $s$. A list forces
+the prefix test if every $s$ passing it gives $H_n(s)\eqb t$.
+Put
+\[
+ r=q_1^2\cdots q_n^2(F\,d),\qquad b=q_1\cdots q_n(F\,d),
+\]
+using composition in the displayed order, outermost first.
+
+\begin{theorem}\label{forcedlists}
+Let $n>0$. The least size of a forcing list passed by $r$ is $n+1$.
+If we can choose any $u$ passing every row passed by $r$, the least
+size of a forcing list passed by $u$ is $2+\lfloor n/2\rfloor$.
+The latter minimum is attained by $b$.
+\end{theorem}
+
+\begin{proof}
+The first upper bound follows from Lemma~\ref{allbutone}.
+In a row passed by $r$ either all inputs are $I$, or the first
+nonidentity is constant at the requested output. Indeed a
+nonconstant nonidentity in long form surrounds its ground input
+by at least one applied head. Two copies in succession give at
+least three heads. Thus $b$ also passes all these rows.
+
+Test $b$ at all identities, asking for $t$. Test $q_n=K_d$
+alone, asking for $d$. The word form must use $q_n$ before $F$.
+Pair consecutive indices among $1,\ldots,n-1$. For each pair
+$i,j$ ask for $t$ with
+\[
+           q_i=F,\qquad q_j=K_d,\qquad q_n=K_c ,
+\]
+where $c\ne d$ is fresh. Unspecified entries are $I$.
+Read a word from the outside. The first $q_n$ above $F$ would
+return $c$, so some $q_j$ must precede it to erase $c$. Exactly
+one $q_i$ precedes the first such $q_j$, since two would give
+two applications of $F$. These extra pair tests need only pass
+on $b$. For a leftover
+index use the same individual test as for $n$. All these tests
+pass on $b$ and force every letter above $F$. This gives the
+second upper bound.
+
+For the first lower bound change the final $F\,d$ of $r$ to $d$.
+This fails the prefix test but passes every row of $r$ except
+the all-identity row. For each $i$, instead omit both outer
+$q_i$'s and replace $F\,d$ by $F(q_i\,d)$. This fails singleton
+$i$ but can be detected on a row of $r$ only if $i$ is the
+first nonidentity. Each row can therefore exclude at most one
+of these $n+1$ failures.\renewcommand{\qedsymbol}{}\end{proof}
+\noindent The second lower bound follows on the next page.
+
+
+\newsection{Even allowing a better body}\label{betterbody}
+
+\begin{proof}[Second lower bound for Theorem~\ref{forcedlists}]
+Let $u$ pass every row passed by $r$. It has the word form of
+Lemma~\ref{allbutone}. Every $q_i$ occurs at least once before $F$, since $r$
+returns $d$ at the tuple with just $q_i=K_d$ and all others $I$.
+Here we use the test at the proper descendant $d$.
+
+In any row passed by $u$, follow its word before $F$. If no
+constant function stops evaluation there, no input is constant.
+In that case every input must be $I$, since any other input adds at least one head around the two
+or more heads already supplied by $F$ and its argument. Otherwise,
+up to and including the first constant, at most two distinct inputs
+act as nonidentities. At most one can add an applied head before
+the constant, since the requested tree has at most two heads.
+
+Replacing $F$ and its argument in $u$ by $d$ therefore forces
+the all-identity test to be present in any forcing list accepted
+by $u$. Indeed all other accepted rows stop before $F$. For each
+$i$, erase every $q_i$ before $F$ in $u$ and insert one $q_i$
+immediately below $F$. This fails singleton $i$ and still passes
+at all identities. It passes any other accepted row unless $i$
+is among the at most two nonidentity inputs up to the stop.
+The other rows must exclude $n$ failures, at most two per row.
+This suffices for odd $n$.
+
+For even $n$, equality at $n/2$ other rows would partition the
+indices into pairs, one nonconstant nonidentity and one stop per
+row. Choose the letter $q_l$ with latest first occurrence in $u$.
+It must be the stop in its pair, since the stop follows the other
+letter $q_p$ at its first use. Every letter has now occurred.
+Thus this row has only $q_p=F$ and $q_l=K_d$ different from $I$.
+Indeed a single nonconstant wrapper giving $F\,d$ on a constant
+input must be $F$ applied to its parameter, with input $d$.
+Drop both letters throughout the word before $F$ and replace the
+ending by $F(q_l\,d)$. This passes that row and the identity row.
+All other rows still stop as before, since the deleted letters
+were identities up to those stops. But singleton $l$ fails.
+\end{proof}
+
+\block{Scope.}
+An equivalent list for all bodies must accept $r$, so needs
+$n+1$ rows. Even keeping all its successes while allowing more
+does not give a constant bound. Yet $U=\lambda x.F\,d$ solves
+the fixed equation. It need not preserve the inner body's tests
+at $d$. Theorem~\ref{focussuffices} asks for one suitable solution.
+
+\newsection{A path bound from tests with one bit}\label{pathrank}
+
+We return to arbitrary order. Choose a long solution of minimum
+total head count. Fix a path in one component and select successive
+intervals of ground bodies
+\[
+       v_1>w_1\ \ge v_2>w_2\ \ge\cdots\ge v_m>w_m ,
+\]
+where $>$ means strict ancestry. Gaps can be arbitrary. For each
+$i$, require $v_i,w_i$ to have the same atom and $w_i$ to use
+no variable bound between the two roots. Write $v_i=C_i[w_i]$,
+leaving one ground hole. Replacing $v_i$ by $w_i$ is well typed
+and strictly saves heads. We do not impose the binder condition
+across the gaps.
+
+\block{One Boolean function per interval.}
+Use the full two-element ground models of Section 24. Give all
+constants and free ground variables zero, extended constantly at
+function type for constants. A point $a$ assigns a full table to
+each free function variable of any $C_i$, indexed by its original
+binder. Shared binders get the same value. Evaluate $C_i$ at
+$a$ with its hole set to one. Put $f_i(a)=1$ if the result is
+zero, and $f_i(a)=0$ otherwise. The use of all tables makes these
+functions computable. Only points from actual terms will serve
+as witnesses.
+
+\begin{theorem}\label{rankinequality}
+Let $D$ be the maximum number of heads on a branch of the long
+target $T$, including its leaf. Then
+\[
+       m\ \le\ D\cdot
+       \dim_{\mathbb F_2}\operatorname{span}\{f_1,\ldots,f_m\}.
+\]
+In particular if all $f_i$ depend only on a fixed set $S$ of
+function binders, the right side can be replaced by
+$D\prod_{x:B\ \mathrm{in}\ S}|V_2(B)|$, with $V_2$ the full
+two-element interpretation.
+\end{theorem}
+
+The functions need not be distinct. The same binder can occur
+in many intervals interleaved with calls to other binders. This
+estimate does not charge a gap for the variables it introduces.
+Unlike Section~\ref{outercount}, the hidden part can use binders
+from an earlier gap that were unavailable at the start of the path.
+
+
+\newsection{Following one failed deletion}\label{rankproof}
+
+\begin{proof}[Proof of Theorem~\ref{rankinequality}]
+Delete interval $i$. By minimality the original trial succeeds
+and the altered one fails. Keep the other solution components
+fixed. Proposition~\ref{sitepass} gives a site where the component
+applied to a single tuple succeeds and the altered component on
+the same tuple fails. This gives actual values for the leading
+binders and a comparison of ground bodies at that site.
+
+\emph{Crossing a gap.}
+From such a comparison descend to the next selected root on the
+way to $v_i$. Keep all values so far fixed. Abstract the body at
+the next root over the binders introduced on this gap, in the
+order of their introduction. Plug a fresh variable applied to
+those binders at that position. We have a trial for this
+abstraction and its modified version. Apply the contrapositive
+of Proposition~\ref{sitepass} inside the current site, treating
+its enclosing variables as rigid. It gives actual arguments for
+the new binders at the same site or a descendant. Both bodies
+there use exactly the old values weakened to that context.
+The argument includes the initial gap and permits an empty gap.
+An argument can contain a filled copy of the original body.
+It is held fixed on both sides of this comparison.
+
+\emph{Crossing an earlier interval.}
+At $v_j$ for $j<i$, normalize $C_j[z]$ with the actual values
+and $z$ fresh. Because the hole crosses no binder used by $w_j$,
+both sides are obtained by literal ground substitution into this
+normal form. Deletion further down introduces no new free
+variable, so this applies to both fillings. Their results differ, so $z$ occurs.
+Pick an occurrence at which the results differ. The original
+filling gives the required subtree there and the modified one
+fails. This continues the comparison at $w_j$ with the old
+values weakened. If the normal form is not $z$ itself we have
+moved to a proper descendant.
+
+At $v_i$ the same normalization cannot give $z$ alone. Otherwise
+the original and the deletion agree. At each comparison we have
+one address in $T$, success and failure at that very address,
+and actual terms for all needed binders. Each next address extends
+the current one, possibly by the empty path for a gap. For a
+duplicated marker we follow just the chosen occurrence. A later
+comparison cannot move back or into a sibling.
+\end{proof}
+
+
+\newsection{Counting the failed deletions}\label{rankcount}
+
+\begin{proof}[Conclusion of the proof]
+Interpret each actual argument with every constant and every
+variable of the site sent to zero, meaning the constantly zero
+function at every arrow. Record the function arguments' values in
+$a_i$. Earlier entries persist by weakening. Supplied ground
+arguments evaluate to zero since their normal heads are constants
+or site variables. Use constant zero on unassigned coordinates.
+
+At each $j\le i$, by substitution and conversion, evaluating
+$C_j[1]$ at this point gives exactly the bit of the normalized
+$C_j[z]$ from the comparison, with $z$ set to one. No original
+free variable of $C_j$ remains after supplying the actual terms.
+The root is $z$ or is a constant or site variable. Thus
+$f_j(a_i)=1$ exactly when the root is not $z$. At $j<i$ this
+puts our chosen occurrence strictly below the root. At $i$ this
+holds by the failure of deletion. We never assert that zeroing
+preserves a difference between two arbitrary terms.
+For deletion $i$ the resulting point $a_i$ satisfies
+\[
+       f_i(a_i)=1,\qquad
+       \#\{j<i:f_j(a_i)=1\}\le D-1.
+\]
+Every earlier one used a strict move down a single branch. In
+increasing order colour the indices, using $D$ colours. For $i$
+avoid the colours of the earlier indices $j$ with $f_j(a_i)=1$. Within each colour the matrix with rows
+$a_i$ and columns $f_j$ in increasing order is triangular with
+diagonal ones. Its columns are independent over $\mathbb F_2$.
+Summing the bounds proves the inequality. Functions of the values
+on $S$ alone lie in a space of dimension the number of those
+assignments. This gives the stated product.
+\end{proof}
+
+\block{A repeated unary variable.}
+If the selected intervals are all $y\,w>w$ for a single binder
+$y:o\to o$, then every $f_i$ is the same function, testing whether
+$y(1)=0$. It is nonzero. Hence there are at most $D$ such calls
+on the path, even with intervening calls of arbitrary orders.
+The same reasoning applies to any fixed context $C$ repeated
+with the same free binders. For example
+$x\,(\lambda y.w)>w$ with $y$ unused works at arbitrary order
+for $x:(B\to o)\to o$.
+
+\block{Why the restriction matters.}
+In the example of Section~\ref{manytests}, the continuation
+under each $\lambda q_i$ uses $q_i$ in $r$. It cannot simply
+be moved out. Also, the intervals for distinct $q_i$ inside $r$
+give independent tests on different coordinates. There is no
+general bound here on that rank from the input. A stopping proof
+must still control the functions retained across binders, or
+construct a different solution where fewer are needed. The
+rank bound handles repeated tests with small span even when
+the gaps themselves have large width.
+
+
+
+\newsection{The last increase in width search}\label{lastincrease}
+
+Let $R$ be any finite list of actual tests for one closed unknown
+$X:A$. Each test asks for $X\,\vec u\eqb t$ in the binder context
+of a ground site. Let $\mathcal D_w(R)$ contain each subset of
+tests passed together by some long answer of width at most $w$.
+There is no condition on the other tests. Write
+$\mathcal D_\infty(R)=\bigcup_w\mathcal D_w(R)$.
+
+\begin{prop}\label{profilewidth}
+Each finite stage is computable at every order. For $R$ the full
+list from Section~\ref{domtests}, the first $w$ with
+$\mathcal D_w(R)=\mathcal D_\infty(R)$ is the least width at
+which every closed term of type $A$ can be replaced, preserving
+all its successes for $T$ at once.
+\end{prop}
+\begin{proof}
+For each subset abstract the site binders on both sides of each
+test. Put the resulting equations under one fresh rigid head with
+an argument for each equation, in the same order on both sides.
+Equality is exactly simultaneous equality by long forms. There
+is still just one unknown, with unchanged answer width. Theorem~\ref{live} decides this equation at $w$. The empty list admits
+a constant function of width zero.
+
+For the full list, apply stage equality to the set $S(a)$ for
+each $a$. A witness at width $w$ passes all these tests, so
+Proposition~\ref{oneup} gives replacement. Conversely a uniform
+width for replacement preserves every feasible subset. For one
+given long $a$ we can even compute the least replacement width
+by stopping at its own width.
+\end{proof}
+
+\block{Why a run of equal stages is insufficient.}
+Take just the two tests of Section 14. Every proper subset is
+feasible at zero by ignoring the parameter and returning the
+chosen closed target. The pair first becomes feasible at $n+1$.
+Thus $\mathcal D_0,\ldots,\mathcal D_n$ agree for arbitrarily
+large $n$ with only two tests. This example is for a sublist.
+It makes no assertion about intermediate changes on the full list.
+Finiteness bounds the number of strict increases. We still need
+to bound the index of the last one, or decide feasibility directly.
+
+
+
+\newsection{Finite choices at each call}\label{localrules}
+
+Here is an exact search for the positive subsets in
+Section~\ref{lastincrease}. It removes the need to guess higher-order
+terms in the \emph{tests} generated at a call. It still allows
+unboundedly many rows and variables. Start with a finite list of
+tests for $X$ of order at most six, using actual supplied terms.
+This includes every list computed in Section~\ref{domtests} for
+an unknown of order at most five. At order six the initial list
+must be given.
+
+Peel the leading lambdas of $X$. A row asks for a ground body
+over a common context to give a site $t$ under an assignment $e$
+of its variables in the context of $t$. Subsequent rows use the
+same convention. Initially the variables have order at most five.
+Restrict constants of the body to the target symbols and spares,
+by the renaming argument in Section~\ref{exactmenu}. The possible
+types belong to a finite subtype palette.
+
+\block{A head and a row.}
+Choose a syntactic head of the required result atom, the same
+for all rows. For a variable use its assigned value $x$ on this
+row. Write the head type as $B_1\to\cdots\to B_m\to i$.
+Consider a variable of order at most five. For each $r$ form a
+list $L_r$ of single applications testing a term of type $B_r$
+at sites of $t$, just as in Section~\ref{domtests}, allowing the
+term to be open in the context of $t$. At a descendant it is
+weakened. This uses only argument types of order at most three.
+
+Call subsets $E_r\subseteq L_r$ sufficient together if for every
+tuple $\vec u$ of actual arguments in the context of $t$,
+\[
+     (\forall r,\ u_r\text{ passes }E_r)
+             \quad\Longrightarrow\quad x\,\vec u\eqb t .
+\]
+\begin{lemma}\label{sufftests}
+Sufficiency of given subsets is decidable. Every tuple giving $t$ passes some
+jointly sufficient choice of the $E_r$.
+\end{lemma}
+\begin{proof}
+Check all tuples from Theorem~\ref{listcover} for the $B_r$.
+Their representatives preserve the conclusion and each premise,
+since each premise embeds at its position in $t$. For existence,
+take all the listed tests passed by each $u_r$.
+Proposition~\ref{oneup}, with the site binders treated as rigid,
+permits replacement one argument at a time in $x\,\vec u$.
+\end{proof}
+
+
+\newsection{Passing rows down the syntax tree}\label{passrules}
+
+Use the following search rules. An empty list can stop with a
+ground spare. Otherwise try each available head. At a variable of
+order at most five use Section~\ref{localrules} independently on
+each row and choose one jointly sufficient family. In child $r$,
+peel the argument's leading lambdas. For each test in $E_r$ add
+one row at its specified site, keeping all old values weakened
+and appending the test tuple for the new binders. Collect these rows
+from all parent rows for that child.
+
+\block{Rigid heads.}
+At a constant, or a variable of higher order, require that the
+head on each row be exactly the head of its requested site.
+For each argument use the corresponding child site and assign
+its new binders the enclosing variables introduced there.
+This rule is exact by long forms. Every variable of order above
+five has this rigid origin. Indeed a head of order at most five
+introduces binders of order at most three. Rigid steps can
+introduce arbitrary types but assign only site variables. A
+nullary head has no children and must still pass every row.
+
+\begin{prop}\label{treerules}
+A list is solvable exactly when it has a finite derivation under
+these rules. For each type the possible entries of a column of
+assignments belong to a computable finite list, independent of
+the depth of the derivation.
+\end{prop}
+\begin{proof}
+Given a solution, take its head. On each row apply the existence
+part of Lemma~\ref{sufftests} to its arguments after the assignment,
+or read off the rigid children. A child body satisfies every
+row sent to it, since applying a lambda block to the test tuple
+is just the extended assignment. Induct on the syntax. Conversely
+combine the derived children under the chosen head, restoring
+their lambdas. Sufficiency on every row gives the result.
+
+A column entry is an initial value, an argument from a fixed
+finite list for a site and type, or a site variable. It can be
+weakened only along the finite site tree. Use the same lists
+each time. In particular the new tests introduce no arbitrary
+choice of a term from an infinite set.
+\end{proof}
+
+This gives a finite set of choices per row. The number of
+columns and the number of simultaneous rows can both grow.
+
+
+\newsection{A sufficient stopping test on the rules}\label{rulebound}
+
+Use the finite lists of values in Proposition~\ref{treerules}.
+For every variable entry $x$ of order at most five at its site
+$t$, check the following on all representative tuples giving
+$t$. Require a jointly sufficient family passed by the tuple,
+with this condition \emph{separately for each child}:
+\[
+ E_r\text{ consists only of proper descendant tests, or }
+ E_r\text{ is a single test at }t .
+\]
+The empty set is allowed. The check is finite and transfers to
+all tuples by Lemma~\ref{sufftests} and its proof. It is enough
+to consider entries at sites with the required result atom.
+The rigid rule always goes to proper descendants.
+
+\begin{prop}\label{rulestop}
+If the check succeeds, solvability of the given list is decidable.
+\end{prop}
+\begin{proof}
+Use these choices in the forward proof of
+Proposition~\ref{treerules}. Let $M\ge1$ bound all list sizes
+$|L_r|$ and $D$ bound the number of heads on a target path.
+Give a row at a site with $d$ remaining heads on its longest
+path weight $M^{d-1}$. Its contribution to any one child has
+at most that weight. With $p$ initial rows there are thus at
+most $pM^{D-1}$ rows at any node.
+
+Identify variables of the same type with identical columns.
+This preserves solvability in both directions by substitution
+or ignoring an extra variable. It does not increase the height
+of a witness, since it only renames variables. Thus the
+induction on a witness still works after each identification.
+The row bound and finite entry lists give a finite bound on
+the number of distinct columns. Keep one variable per column
+and type, order the rows and rename the variables canonically.
+There are finitely many states. Start with the rules having
+no premises and repeatedly add a state with a rule whose
+children have all been added. This computes exactly the states
+with finite derivations.
+\end{proof}
+
+For $x=h$ and $t=F\,d$ from Section~\ref{manytests}, the check
+fails already for the argument $\lambda q.q(q(F\,d))$.
+Theorem~\ref{forcedlists} requires two tests. Descendant tests
+alone cannot work either, since this argument passes them only
+at $K_d$, where $\lambda q.q\,d$ also passes but fails the
+prefix. The missing general step is to handle such repeated
+demands without imposing a row bound on every witness.
+
+
+
+\newsection{A finite test for a negative answer at any order}\label{upperrows}
+
+We now drop the order limit, using the full model of Section 2
+instead of the site lists. The price is a different open
+completeness question. The following finite test can reject an
+input. Passing at any one stage is inconclusive.
+
+\block{Exact requirements.}
+Enumerate all tuples of full tables for the unknowns whose
+evaluation on the left reads back as the long target $T$.
+Every solution supplies such a tuple. Conversely if all entries
+of one tuple have closed representatives in the alphabet of
+Section 2, these representatives give a solution by exact
+readback. The chosen tables may take unrealizable arguments.
+
+For a single table of type $A$, seek one long term denoting it.
+Use only the finite subtype palette of Section 6.
+A state gives a common variable context, a result type and a finite
+list of rows $(e,v)$, requiring the term on assignment $e$ to
+have full value $v$. Initially there is one row with the empty
+assignment and the chosen table. Two rules describe long forms.
+
+\begin{itemize}
+\item At $B\to C$, extend the context by a variable of type $B$.
+For each row and \emph{every} value $a$ at $B$, require the
+body to give $v(a)$ on $(e,a)$. Use one child for all these rows.
+\item At an atom, choose one available variable or constant
+ending at that atom. For each row choose values for the arguments
+taking its head value to $v$. For each argument position form
+one child with the same assignments and the chosen values for
+that position.
+\end{itemize}
+
+A head without arguments must already give the required values.
+All choices are finite. A finite derivation is equivalent to an
+exact term, by induction on the derivation in one direction and
+on the long form in the other. Arrow equality here really is
+equality on all inputs. Identical columns of the same type can
+again be identified without increasing witness height. Keep one
+representative per type and column, ordering them canonically.
+The rules still produce unbounded lists. They use neither
+Proposition~\ref{oneup} nor an assumption of realizability for
+a value chosen at an application.
+
+
+\newsection{Relaxing the demand for one witness}\label{upperproof}
+
+Fix $b\ge1$. Keep states with at most $b$ rows and collapse
+identical columns by type. In each rule, replace any child with
+more than $b$ rows by \emph{all} its sublists of $b$ rows, as
+separate premises. Select argument values for the entire rule
+before this split. Different sublists may now use different terms.
+There are finitely many states, since values, types and hence
+columns come from finite lists. Compute the least set closed
+under the resulting rules as in Section~\ref{rulebound}.
+Keep a successful tuple of Section~\ref{upperrows} if each of its
+component states belongs to that set.
+
+\begin{theorem}\label{upperreject}
+At every order, absence of a retained tuple at any stage $b$
+proves nonexistence of a solution. Increasing $b$ can only remove
+tuples. If instead we prohibit every rule that would split a
+child, retention proves existence. Every positive input eventually
+passes this latter test.
+\end{theorem}
+\begin{proof}
+An exact term works also on each sublist. Induction on its
+height therefore gives a finite derivation after relaxing.
+In the other direction an unsplit derivation gives an exact term.
+Every finite exact derivation fits some bound, and there are
+finitely many components. These arguments also handle an empty
+tuple.
+
+For monotonicity, take a derivation at a larger bound. Restrict
+its conclusion to any sublist of at most $b$ rows. Use the same
+head and restrict the chosen values. Each required smaller premise
+is contained in an old premise, since every small sublist extends
+to a larger one when a split is needed. Apply induction on the
+old derivation height. To justify changes of column representatives,
+first keep the old variable names. Duplicating a column adds only
+a choice of synonyms for a head. Merging replaces each such
+choice by its representative. In a child, old equal columns
+remain equal under extension and restriction of rows. Hence these
+renamings transfer derivations at the same height, including after
+a split. Apply the result at the initial one-row states.
+\end{proof}
+
+Thus each bound gives a finite check with three possible outcomes.
+An effective bound on the number of rows of a negative certificate
+has not been proved. Even eventual rejection on all negative
+matching inputs would suffice by searching both ways.
+
+
+\newsection{Which negative certificates are still missing?}\label{upperlimit}
+
+\block{An example.}
+For distinct atoms $i,j$ take $a,b:i$, $d,e:j$,
+$P:j\to j\to j$ and $R:i\to i\to j\to j$ with distinct positive
+serials. The unknown is $X:i\to j$. Ask for
+\[
+          R\,a\,b\,(P\,(X\,a)\,(X\,b))\eqb R\,a\,b\,(P\,d\,e).
+\]
+The outer $R$ puts $a,b$ in the target pool. Their interpretations
+are distinct by readback at slot zero. A full table can map them
+to the interpretations of $d,e$ respectively and map all remaining
+inputs to the interpretation of $d$. This tuple reads back as the
+target. At bound one its body requirements can be met separately
+by those constants.
+
+At bound two any successful table must pass the two rows at
+the interpretations of $a,b$ together. Their ground outputs
+must read back as $d,e$ at slot zero, since the reflected $P$
+and $R$ build application codes there. The only variable available
+in the body has type $i$. A ground constant cannot give both
+answers. The only applicable rigid functions in the reduced
+alphabet are $P$ and $R$. Even with arbitrary tables as arguments,
+their complete readback either fails or has an application at the
+root. Hence the relaxed test rejects.
+
+\block{The open implication.}
+For a negative input it would suffice that every successful full
+tuple have a component excluded at some finite stage. Finiteness
+would then give one stage excluding them all. The difficult
+case is a tuple that passes the relaxed test at every bound
+with incompatible witnesses on overlapping sublists. It would
+even suffice to turn the existence of such a surviving tuple
+into a match using \emph{different} tables.
+
+One cannot infer a general definability theorem this way.
+In the pure calculus an algorithm deciding representability of
+an arbitrary element of an arbitrary finite full model would
+contradict Loader's undecidability result. See Salvati, Manzonetto,
+Gehrke and Barendregt,
+\href{https://www.cs.ru.nl/~henk/BGMS.pdf}{\emph{Loader and
+Urzyczyn are Logically Related}}, Section 1. Here the frame comes
+from the target, the alphabet includes spares and the winning
+condition is positive readback. The unrestricted definability
+problem does not establish failure of the proposed implication
+for matching.
+
+
+
+\newsection{What survives every finite check?}\label{finitepreserve}
+
+Here are necessary conditions for a failure of eventual rejection.
+Use only the upper, relaxed test of Section~\ref{upperproof}.
+A \emph{survivor} is a fixed state accepted for every sufficiently
+large $b$. Equivalently, use every $b$ at least the larger of one
+and the number of rows, by monotonicity. We first recover
+relations on the full tables even when different premises were
+proved using different terms.
+
+\block{Finite families.}
+For a finite set $J$, assign a relation on $J$-tuples to each
+ground type. Lift it to arrows by requiring related arguments to
+give related results, with the functions applied coordinatewise.
+Assume every allowed constant as a constant tuple belongs to
+its relation.
+
+\begin{lemma}\label{preserveupper}
+If a state is accepted at $b\ge |J|$, take any $J$-indexed
+selection of its rows, with repetitions allowed. If each input
+column is related, the selected output column is related too.
+\end{lemma}
+\begin{proof}
+Induct on the finite derivation. At an atomic rule, the head column
+is related by assumption. For each argument all selected rows
+are available together in one premise, since they have at most
+$b$ distinct positions. Induction relates the chosen argument
+values. Apply the head relation successively. For a lambda,
+supply any related tuple of arguments. Select the extended row
+at each of these arguments. Again one premise contains them all.
+Induction gives related outputs, as required. Column merging
+preserves the input condition. No term is shared across split
+premises in this argument.
+\end{proof}
+
+In particular this applies to the support calculation of Section 4
+on \emph{finite} tapes. Let $G$ be the common ground carrier and
+use $J_p=G^p$ for every $p\ge0$. At each atom require exactly the
+tameness condition there with positions $1,\ldots,p$. A successful
+slot with code $c$ must depend on at most $\hdc(c)$ positions
+on the whole of $J_p$. Write $T_p$ for this relation lifted
+to all types. Constants satisfy it by the quotation and reflection
+proof of Section 4, which only joins finite supports. Projections
+require just their own position.
+
+
+\newsection{Comparing tables on related inputs}\label{finiteagree}
+
+Call a value \emph{fixed here} if its constant family belongs
+to $T_p$ for every finite $p$. Use the relation $E$ of Section 5
+with this definition of fixedness. At atoms require equality and
+at arrows require both values fixed and related arguments to
+give related results. The proofs of symmetry, transitivity and
+equal readback are unchanged. In particular reflected heads are
+self-related. They are fixed by reflection separately at every
+$p$. Terms respect $E$ by induction, using preservation of each
+$T_p$ on constant families for fixedness of closures.
+
+\begin{lemma}\label{survrel}
+For every survivor, two rows with pointwise $E$-related inputs
+have $E$-related outputs.
+\end{lemma}
+\begin{proof}
+Over the finite palette, for each value which is not fixed here
+choose one failing $p$. These finitely many choices suffice to
+check fixedness. Choose $b$ large enough for the state, for two
+rows and for all the cardinalities $|J_p|$ so chosen. This use
+of finiteness asserts no algorithm to find these $p$'s.
+
+In the whole derivation at $b$, any row whose inputs are fixed
+has fixed output by Lemma~\ref{preserveupper}, repeating that
+row at each chosen arity. Now induct on the same derivation with
+a pair of rows. The head rule uses related heads and the
+induction hypotheses for the arguments as before. For an arrow,
+fixedness of both output values has just been proved. Supply
+two related inputs. Their extended rows occur together in a
+premise and induction relates the results. This proves the
+stronger arrow condition.
+\end{proof}
+
+\block{Full states.}
+Give a context $\Gamma$, a result type $A$ and an output
+function $v$ on \emph{all} assignments to $\Gamma$, one row for
+each assignment. The initial state for any component is full.
+Before splitting, every child of a full state is full. At a
+head we choose all argument values once per assignment. At a
+lambda we take the product with the full domain. A full survivor
+has a representative up to $E$ if there is one long term over
+the allowed alphabet giving results $E$-related to $v$ on all
+self-related assignments. By the lemma this also suffices across
+related assignments.
+
+
+\newsection{Reducing the ground columns of a survivor}\label{reduceupper}
+
+\begin{prop}\label{survground}
+In a full survivor, let $\Phi$ list the variables of function type.
+Up to $E$ on self-related assignments, the result depends on
+at most $N(\Phi)C(A)$ of its ground columns, in the notation
+of Sections 5 and~\ref{returns}.
+\end{prop}
+\begin{proof}
+For $p$ ground variables, supply the $p$ projections on $G^p$.
+Hold any self-related assignment to $\Phi$ constant. The output
+family belongs to $T_p$ by Lemma~\ref{preserveupper} at a large
+enough bound. Its entries are self-related by Lemma~\ref{survrel}.
+At ground type take a support for each slot which ever succeeds,
+and the empty list for all other slots. At an arrow apply the
+family to each constant self-related argument. This preserves
+both properties. Concatenate the supports for the resulting
+families by induction on type. Agreement on the same argument
+suffices by self-relatedness and transitivity, as in Section 5.
+The resulting bound is $C(A)$. Take the union across assignments
+of the function variables.
+\end{proof}
+
+Keep the indicated ground variables and, where needed, one
+additional variable per ground type present. Identify each
+omitted variable with a retained one of its type. Restrict to
+the rows with these equalities, then merge duplicate columns.
+This gives another full survivor. Indeed restricting the conclusion
+of a relaxed derivation and identifying equal columns cannot raise
+its height by Section~\ref{upperproof}, also with the same $b$.
+For larger bounds this comparison applies directly to the full
+old state. Monotonicity handles the other admissible bounds.
+
+If the reduced state has a representative up to $E$, weakening
+it gives one for the original. On a self-related assignment
+the identification changes only ground variables outside
+the support. We can also identify two function variables of the
+same type whenever copying the first into the second preserves
+the output up to $E$ on every self-related assignment. Restrict
+to their diagonal for the same height argument. Repeat such
+identifications until none remains, then reduce the ground
+columns. Ground reduction cannot create a new valid function
+identification, by lifting the comparison back through the
+support bound on both sides.
+
+
+\newsection{An obstruction would need more and more functions}\label{upperescape}
+
+Call a full survivor \emph{bad} if it has no representative up to
+$E$. Fix one choice of the reductions in Section~\ref{reduceupper}
+for each state. Order and rename the retained columns canonically.
+This is a mathematical construction. The search of
+Section~\ref{upperproof} needs none of these choices.
+
+\begin{theorem}\label{escapeupper}
+If a negative matching input survives at every bound, there is an
+infinite path of distinct reduced bad states, starting with an
+unknown of that input. Each step takes one child of an unsplit
+rule whose children all survive, then reduces it. The number of
+function variables tends to infinity along this path.
+\end{theorem}
+\begin{proof}
+Some successful tuple survives at every bound by finiteness and
+monotonicity. If all its components had representatives up to $E$,
+substitution into the left term would preserve readback by
+Section~\ref{finiteagree}, giving a match. Start at a bad component.
+
+At a full survivor there are finitely many unsplit rules. For
+large enough $b$ all their children fit without splitting at
+this step. Any rule having a nonsurviving child is excluded
+eventually, by monotonicity. Thus some rule has all children
+surviving. At a bad state each such rule has a bad child.
+Otherwise build a representative from the children's terms.
+At a head use self-relatedness on self-related inputs. At a
+lambda use Lemma~\ref{survrel} for the output function's fixedness
+and apply the body comparison on related arguments. Reduction
+keeps a bad child bad.
+
+Draw edges to every such reduced bad child. If only finitely
+many states were reachable, choose one $b$ large enough for all
+the preceding exclusions and unsplit steps at those states.
+Choose a reachable state with shortest derivation height at $b$.
+Its first rule gives a reachable bad child with strictly smaller
+height even after reduction, a contradiction. Thus the finitely
+branching graph has arbitrarily long simple paths from the root.
+Repeatedly choose an extension admitting arbitrarily long simple
+continuations. This gives the infinite path. For each fixed
+function count bound, Proposition~\ref{survground} bounds ground
+columns, leaving finitely many reduced states.
+\end{proof}
+
+The converse is not claimed. Ruling out this obstruction for
+negative matching inputs would suffice for a stopping proof.
+
+
+\newsection{Forcing the obstruction to stay at one atom}\label{escapeatom}
+
+Strengthen both finite checks by imposing two restrictions on the
+grammar. Along each path allow at most $H=\hdc(T)$ applied rigid
+heads. Allow at most $F$ changes of result atom, with $F$ as
+in Section 11. Some solution obeys both whenever a solution exists.
+First apply Theorem~\ref{atoms} and then Lemma~\ref{cut}. Replacing
+an entire ground application by a spare changes no surviving atom
+and adds no new change at the boundary.
+
+\block{State information.}
+Record a role, ordinary or rigid, for each variable. Record also
+the role for the current leading lambdas and the two remaining
+budgets. Start each component with ordinary lambdas. A lambda
+introduces a variable with the current role and passes that role
+on. At a head, a constant counts as rigid. Give each child the
+role of that head for its leading lambdas. Charge one rigid unit
+in each child of an applied rigid head, and one change on an edge
+from a head to an argument with a different result atom. Forbid
+overruns. No unit is required for a rigid leaf.
+
+\begin{prop}\label{rolecarry}
+Theorems~\ref{upperreject} and~\ref{escapeupper} still hold with
+these restrictions, taking representatives and derivations in
+the restricted grammar at their indicated states.
+\end{prop}
+\begin{proof}
+All rules acquire finite annotations. Compare and identify
+variables only within a type and role, including when reducing a
+full state. Renaming within a role preserves all head charges and
+all binder roles. Thus the height comparisons and both directions
+of the exact derivation argument still hold. The simultaneous
+solution bound above supplies completeness for positive inputs.
+The relations on tables require no change. A representative made
+from children's representatives respects the grammar because
+the chosen rule passed precisely their budgets and roles.
+
+For ground reduction retain one extra column where necessary for
+each atom and role. The support argument ignores the roles. With
+boundedly many function variables there are still only finitely
+many reduced states. This gives the same shortest-height
+contradiction and path construction.
+\end{proof}
+
+
+\newsection{One binder would have to keep returning}\label{escapehead}
+
+\begin{theorem}\label{oneescape}
+Suppose a negative input passes the restricted relaxed test at
+every bound. On the path of Proposition~\ref{rolecarry} some
+ordinary binder of order at least four persists from a finite
+stage onwards. Infinitely often its head takes the path into
+the same argument position of order at least three and of the
+same result atom. That argument introduces a function variable
+retained in a reduced state on each of those visits.
+\end{theorem}
+\begin{proof}
+Track surviving variable identities through canonical renaming.
+For an identification keep the identity of the retained variable.
+A head rule carries the context unchanged, while a lambda adds
+just one fresh identity. A reduction only drops identities.
+Thus an identity occurring twice on this path is present at
+every intervening state, even if its column of values changes.
+
+There are only finitely many rigid steps with children and
+only finitely many changes. After them all heads on the path
+are ordinary and the result atom stays fixed. Lambda steps cannot
+continue forever without a head, since they shorten the result
+type. Discard a finite prefix ending just before an ordinary head
+in this tail. The finitely many function variables at this
+point are the roots. Each later edge at a head selects an argument,
+followed by exactly its leading lambda block before the next head.
+Reduction does not change the result type. There is no restart
+at a component root.
+
+Record each later function binder retained after its introduction
+as a child of the variable whose head supplied that argument.
+The parent must be a function variable. The type of the new
+binder is a proper subtype of the parent's type, so this forest
+has bounded height. There are infinitely many recorded binders
+by Theorem~\ref{escapeupper}. With finitely many roots, some
+parent must have infinitely many children. A single visit
+introduces only finitely many variables, so this parent must
+persist by the identity invariant. Choose an argument position
+introducing infinitely many of its children. Binding a function forces argument order
+at least three, hence head order at least four.
+\end{proof}
+
+\block{What remains.}
+For Section 13 inputs the initial goal passes its type check.
+Along the path every ordinary goal passes the goal check and
+every ordinary variable passes the head check. Indeed ordinary
+lambdas inherit both checks by the arrow rule, and ordinary
+heads pass the goal check to each argument. Rigid heads introduce
+only rigid blocks, and reduction preserves types and roles.
+This forbids the repeated descent above and gives termination
+in that case.
+
+In general the tail has one result atom but other atoms can
+occur in types. We still need to exclude this return on negative
+inputs. The new binders need not all stay live together.
+These tests and this obstruction are paper arguments.
 
 
 \newsection{Retractions, verification and remaining work}
@@ -5161,11 +6244,10 @@ Codex produced this development and text. Separate AI agents reviewed
 the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
-A computable width bound within the exceptional pieces of
-Section~\ref{piecewidth} would suffice. Other possible routes are
-Sections~\ref{testbound}, \ref{siterows}, \ref{permlimit} and \ref{rowsplitresult}.
-Theorem~\ref{focussuffices} reduces the question to the initial part
-needed at one target site. The companion audit treats the game separately.
+Bound width at one target site as in Theorem~\ref{focussuffices},
+or prove eventual rejection in Theorem~\ref{upperreject} by excluding
+the path of Theorem~\ref{oneescape} on negative inputs. The companion
+audit treats the game separately.
 
 \begingroup
 \small

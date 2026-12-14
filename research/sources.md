@@ -14,6 +14,10 @@ Checked 13–14 December 2026. The PDFs kept locally for research are indexed in
 
 8. Tomasz Wierzbicki, [Complexity of the higher order matching](https://citeseerx.ist.psu.edu/document?doi=5593c02080624c64808d4170e8978cac0832d50f&repid=rep1&type=pdf). See the standard representation of truth values as the two projections at a binary type. The audit uses this representation to describe lookup trees. The estimate in the audit is about answer depth for fixed parameters, separate from decision time as a function of input length.
 
+The argument in [§94](../paper/paper.pdf#page=94) uses a finite list of representatives to test preservation of success. Compare Henk Barendregt, Wil Dekkers and Richard Statman, [Typed Lambda Calculus, Volume I, 2006 text, §4.3](https://ftp.science.ru.nl/CSI/CompMath.Found/I.pdf#page=176), especially Propositions 4.3.13 and 4.3.14. They give the enumeration and matching arguments using dual interpolation and credit Padovani for the fourth-order result. We do not assume their enumeration hypothesis for general orders.
+
+For [§107](../paper/paper.pdf#page=107), Ralph Loader, *The undecidability of lambda definability*, in *Logic, Language, and Computation* (2001), pp. 331–342. See the [bibliographic entry](https://www.cambridge.org/core/books/abs/lambda-calculus-with-types/references/6B0818BDF4C3A88AC62EDB4688F32953) and the statement and account by Sylvain Salvati, Giulio Manzonetto, Mai Gehrke and Henk Barendregt, [Loader and Urzyczyn are Logically Related](https://www.cs.ru.nl/~henk/BGMS.pdf). The undecidability warning concerns arbitrary elements of finite full models. The search in §§105–113 only needs one tuple giving the target. These sources were consulted online. They are not build inputs.
+
 ## Related restrictions on occurrences
 
 * Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.

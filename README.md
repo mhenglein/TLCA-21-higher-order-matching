@@ -12,11 +12,15 @@
 
 **What Lean verifies.** [Both pairs](formal/StirlingBound.lean) have closed long witnesses by β reduction. The lower bounds cover all closed long βη solutions, for any play count up to two. Lean checks the parameters, the [arithmetic](formal/StirlingBoundArithmetic.lean) and exactly two complete plays for each closed long candidate under the [specialized rules](formal/StirlingBoundTermination.lean). [Sections 14–15 of the audit](paper/audit.pdf#page=14) explain how these definitions correspond to the article. The proof works symbolically. The [small checks](research/table_check.py) use reduced tables.
 
-**New reduction on paper.** [Theorem 56](paper/paper.pdf#page=86) shows that a width bound at one target position at a time would suffice. Mark a subterm when replacing it by a fresh constant makes that constant the entire output of a test at the chosen position. All other tests must still pass. We can [bound the ground parameters](paper/paper.pdf#page=89) and [combine every group of tests with the same function values](paper/paper.pdf#page=90) at that position. [Proposition 59](paper/paper.pdf#page=91) gives a finite list of possible test inputs through order two, even in a test with other arguments of higher order. We still need a computable bound on the number of distinct free functions in a marked subterm of a suitable solution.
+**New stopping test on paper.** [Theorem 70](paper/paper.pdf#page=106) gives a finite check at any order. One version asks for a single term meeting every requirement and can prove a match. A relaxed version lets different groups use different terms. Even with that freedom, failure proves there is no match. A positive instance eventually passes the first test. **We have not proved that every negative instance eventually fails the second.**
+
+[Theorem 76](paper/paper.pdf#page=113) narrows the missing step. If a negative instance passes every relaxed check with our two path restrictions, one function must keep returning through the same argument position at the same result atom. The number of function variables that resist identification grows without bound. Other atoms may still occur inside their types. [The two-atom example](paper/paper.pdf#page=107) needs two requirements together to rule out a match.
+
+**Testing a given replacement.** We can [compare two given terms through order five](paper/paper.pdf#page=94) in all contexts asking for one target. Finding a suitable term is still open here. [One fixed input](paper/paper.pdf#page=95) requires growing lists of tests for certain inner bodies even though the whole problem has a constant solution. [Small exhaustive checks](research/row_check.py) reproduce the two counts. These are mathematical arguments and finite checks outside the Lean replay.
 
 **Independent bounds.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
 
-**New in Lean.** [One test](formal/RowMerge.lean) replaces any nonempty group at the same target with the same function values. Keep the ground inputs that agree across the group. Where they differ, use a fresh constant. A body passes the new test exactly when it passes every original test, even under binders. The general stopping argument is still on paper and conditional.
+**Combining tests in Lean.** [One test](formal/RowMerge.lean) replaces any nonempty group at the same target with the same function values. Keep the ground inputs that agree across the group. Where they differ, use a fresh constant. A body passes the new test exactly when it passes every original test, even under binders. The general stopping argument is still on paper and conditional.
 
 [Proposition 52](paper/paper.pdf#page=80) narrows the remaining difficulty. When two cuts have the same output, an earlier local function can block deletion. In [one example](paper/paper.pdf#page=81) both cuts return the marker, yet deleting the intervening calls changes `F c` to `F(F c)`.
 
@@ -27,6 +31,11 @@ The [canonical depth bound](paper/audit.pdf#page=12) in the longer manuscript al
 **Remaining gap.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. To stop in general we still need a computable sufficient width or another stopping rule. [Sections 70–71](paper/paper.pdf#page=70) reduce this to bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
 
 The [single-use argument](paper/paper.pdf#page=67) and the [width estimate between permitted heads](paper/paper.pdf#page=75) are on paper. In a [smallest failure of a proposed limit](paper/paper.pdf#page=83), every proper application returning a ground value must use a binder introduced on the way to it. [An example](paper/paper.pdf#page=85) needs a growing number of free functions as the target grows.
+
+## Other bounds on paper
+
+* [One target position at a time](paper/paper.pdf#page=86) suffices for a width bound in one solution. [Tests through order four](paper/paper.pdf#page=93) have a computable finite list of possible arguments, up to agreement on every trial. [Finite choices at each call](paper/paper.pdf#page=102) give a conditional decision for a supplied list of tests.
+* [Theorem 65](paper/paper.pdf#page=98) bounds the length of certain sequences of deletions in a smallest solution. In particular the same unary variable can be called at most once per level of the target along a path. [Section 101](paper/paper.pdf#page=101) shows why several successive equal width checks on a sublist cannot prove that search has finished.
 
 ## More checked results
 
@@ -55,11 +64,12 @@ Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. 
 python3 -B scripts/check.py
 python3 -B scripts/paper.py --verify
 python3 -B research/table_check.py
+python3 -B research/row_check.py
 ```
 
 The first command compiles 208 modules from scratch, checks the [exact axioms](formal/axioms.json) of 1,534 named theorems, runs [examples](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [Lean links in both papers](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) use the checked revision. The full search bounds can be impractically large.
 
-The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit.
+The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders.
 
 To check just the two numerical counterexamples with their dependencies, run [the smaller check](scripts/check_stirling_bound.py) with `python3 -B scripts/check_stirling_bound.py`. It builds 18 modules, checks the 190 new theorem declarations against the three allowed axioms and replays the imports. The full check above compares exact dependencies theorem by theorem.
 
