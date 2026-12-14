@@ -129,7 +129,12 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "StretchThin StretchMasks StretchSetup StretchSupply StretchPanel "
            "StretchReplace StretchAdd StretchTypes StretchAvailable StretchCompress "
            "StretchProbe StretchBudget StretchWidthBound StretchDecide "
-           "StretchExamples").split()
+           "StretchExamples "
+           "VisitHeads VisitPlug VisitSite VisitPath VisitBoard VisitReduce "
+           "VisitSpine VisitPad VisitPacket VisitDepth VisitMinimum VisitSlots "
+           "VisitActual VisitBest VisitKeep VisitLocal VisitValid VisitChild "
+           "VisitRoute VisitCeiling VisitRestart VisitOrdered VisitBudget VisitWidth "
+           "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
