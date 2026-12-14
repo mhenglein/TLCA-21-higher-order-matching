@@ -1,12 +1,12 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/2f0ee5acd63cbd57cb8bab60495d73e8b64cd91e) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/ad52e9a6801e83ec391541c46fe16cb84316d510)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/a161ffb1bd866d4a03ce292303bc4c97e50e7945) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/c0ae991827923da9d593b10e06743f959c876889)
 
-Main includes the verified work through `8aa8ce338de09b1aa3c0531181230268e784b4c5` and supersedes the earlier draft for those results. This snapshot uses research revision `8aa8ce338de09b1aa3c0531181230268e784b4c5`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `986412741f02e1431412eaf3a7ea2aa57fa00636` and supersedes the earlier draft for those results. This snapshot uses research revision `986412741f02e1431412eaf3a7ea2aa57fa00636`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Main contains the restricted decision, the two-input obstruction, and the separately verified five-test bypass. Review the proposed bound between designated calls and the exact hypotheses on trials. Regenerate the receipts and replay every affected import. Neither unrestricted termination nor undecidability follows.
+The minimum branching bound leaves uncontrolled restarts. Test how much a sibling using a recent binder forces the selected child to communicate. General decidability remains disputed.
 
 ## Verification
 
@@ -20,32 +20,20 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `STATE.md`
-- `formal/StretchBare.lean`
-- `formal/StretchCheaper.lean`
-- `formal/StretchCompatible.lean`
-- `formal/StretchControl.lean`
-- `formal/StretchCost.lean`
-- `formal/StretchCover.lean`
-- `formal/StretchDiscount.lean`
-- `formal/StretchEdit.lean`
-- `formal/StretchFormal.lean`
-- `formal/StretchLocal.lean`
-- `formal/StretchMinimum.lean`
-- `formal/StretchObserve.lean`
-- `formal/StretchPath.lean`
-- `formal/StretchPlan.lean`
-- `formal/StretchRates.lean`
-- `formal/StretchRegular.lean`
-- `formal/StretchSample.lean`
-- `formal/StretchSegments.lean`
-- `formal/StretchShorten.lean`
-- `formal/StretchSpan.lean`
-- `formal/StretchSplit.lean`
-- `formal/StretchTop.lean`
-- `formal/StretchTrial.lean`
-- `formal/StretchWalk.lean`
-- `formal/axioms.json`
-- `research/INDEX.md`
-- `research/stretch.md`
-- `scripts/check.py`
+- `formal/TwinAccess.lean`
+- `formal/TwinCapture.lean`
+- `formal/TwinClean.lean`
+- `formal/TwinEarly.lean`
+- `formal/TwinFactor.lean`
+- `formal/TwinInstances.lean`
+- `formal/TwinLane.lean`
+- `formal/TwinLocate.lean`
+- `formal/TwinNeed.lean`
+- `formal/TwinPair.lean`
+- `formal/TwinPost.lean`
+- `formal/TwinProbe.lean`
+- `formal/TwinRead.lean`
+- `formal/TwinThreshold.lean`
+- `formal/TwinTrack.lean`
+- `formal/TwinTriple.lean`
+- `formal/TwinWindow.lean`
