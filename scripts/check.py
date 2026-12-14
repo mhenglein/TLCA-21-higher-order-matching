@@ -134,7 +134,10 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "VisitSpine VisitPad VisitPacket VisitDepth VisitMinimum VisitSlots "
            "VisitActual VisitBest VisitKeep VisitLocal VisitValid VisitChild "
            "VisitRoute VisitCeiling VisitRestart VisitOrdered VisitBudget VisitWidth "
-           "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork").split()
+           "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork "
+           "TwinLane TwinPair TwinTrack TwinTriple TwinRead TwinProbe TwinAccess "
+           "TwinPost TwinThreshold TwinClean TwinWindow TwinEarly TwinFactor "
+           "TwinCapture TwinLocate TwinNeed TwinInstances").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

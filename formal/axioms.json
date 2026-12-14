@@ -14239,5 +14239,182 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Twin.GroundProbe.lane_head": [],
+  "Matching.Twin.GroundProbe.no_left": [],
+  "Matching.Twin.GroundProbe.outside": [],
+  "Matching.Twin.GroundProbe.start": [],
+  "Matching.Twin.GroundProbe.length": [],
+  "Matching.Twin.GroundProbe.even": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.dim_pair": [],
+  "Matching.Twin.GroundProbe.sibling": [],
+  "Matching.Twin.GroundProbe.hosts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.muted_three": [],
+  "Matching.Twin.GroundProbe.transfer": [],
+  "Matching.Twin.GroundProbe.left_three": [],
+  "Matching.Twin.GroundProbe.right_three": [],
+  "Matching.Twin.GroundProbe.host_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.column": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.stable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.cancel": [],
+  "Matching.Twin.GroundProbe.doubled": [],
+  "Matching.Twin.GroundProbe.sampled": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.safe": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.probe_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.access": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.blocked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.cannot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.at_site": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.required": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.no_budget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.relabel": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.forced": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.separation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.dim_clean": [],
+  "Matching.Twin.GroundProbe.clean": [],
+  "Matching.Twin.GroundProbe.low_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.clean_supply": [],
+  "Matching.Twin.GroundProbe.initial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.Window.enter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.restricted": [
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.Thin.stable": [
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.Thin.factor": [
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.Factors.stable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.live": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.outcome": [
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.raw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.locate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.need": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.every": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.long_form": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.opposite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.GroundProbe.possible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
