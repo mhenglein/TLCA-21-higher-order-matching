@@ -137,7 +137,13 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork "
            "TwinLane TwinPair TwinTrack TwinTriple TwinRead TwinProbe TwinAccess "
            "TwinPost TwinThreshold TwinClean TwinWindow TwinEarly TwinFactor "
-           "TwinCapture TwinLocate TwinNeed TwinInstances").split()
+           "TwinCapture TwinLocate TwinNeed TwinInstances "
+           "SideCompare SidePure SideTypes SideNames SideSpare SideShrink SideBatch "
+           "SideTrace SideShape SideAlter SideSelect SideCarry SideRoot SideLift "
+           "SideSlot SideClass SidePath SideRankSplit SideRank SideWalk SideCharge "
+           "SideLeast SideLocal SidePhase SideGround SidePass SideRoute SideBound "
+           "SideBudget SideDecision SideExamples SidePair SideUniform SideScale "
+           "SideWhole SideSuite").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
