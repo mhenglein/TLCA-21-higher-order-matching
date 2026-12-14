@@ -2,6 +2,82 @@ import AdvReduction
 
 /-! # Orders, ground sorts and constant-free witnesses -/
 
+/-! The three input restrictions use the same syntax traversal.
+Binders checks just the annotations in a constant-free term. All
+checks the type of every subterm, including redexes. -/
+namespace Matching.Adversary.Fragment
+
+variable {Γ Δ : Ctx} {a b : Ty} {P Q : Ty → Prop}
+
+def Binders (P : Ty → Prop) : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
+  | _, _, .var _ => True
+  | _, _, .con _ => False
+  | _, _, .app f t => Binders P f ∧ Binders P t
+  | _, _, @Tm.lam a _ _ t => P a ∧ Binders P t
+
+def All (P : Ty → Prop) : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
+  | _, a, .var _ => P a
+  | _, _, .con _ => False
+  | _, b, .app f t => P b ∧ All P f ∧ All P t
+  | _, _, @Tm.lam a _ b t => P (a ⇒ b) ∧ All P t
+
+theorem result {t : Tm Γ a} (h : All P t) : P a := by
+  cases t with
+  | var => exact h
+  | con => exact False.elim h
+  | app | lam => exact h.1
+
+theorem inspect {t : Tm Γ a} (h : Binders P t) (g : ∀ {b}, Var Γ b → Q b)
+    (wide : ∀ {b}, P b → Q b) (app : ∀ {b c}, Q (b ⇒ c) → Q c)
+    (lam : ∀ {b c}, P b → Q c → Q (b ⇒ c)) : All Q t := by
+  induction t with
+  | var i => exact g i
+  | con => exact False.elim h
+  | app f x ih k =>
+    have l := ih h.1 g
+    exact ⟨app (result l),l,k h.2 g⟩
+  | lam _ ih =>
+    have l := ih h.2 (by
+      intro b i
+      cases i with
+      | vz => exact wide h.1
+      | vs j => exact g j)
+    exact ⟨lam h.1 (result l),l⟩
+
+theorem no_symbol {t : Tm Γ a} (h : Binders P t) : symbols t = [] := by
+  induction t with
+  | var => rfl
+  | con => exact False.elim h
+  | app _ _ l r => rw [symbols,l h.1,r h.2]; rfl
+  | lam _ l => exact l h.2
+
+theorem rename {t : Tm Γ a} (h : Binders P t) (ρ : Ren Γ Δ) : Binders P (ren ρ t) := by
+  induction t generalizing Δ with
+  | var => trivial
+  | con => exact False.elim h
+  | app _ _ l r => exact ⟨l h.1 ρ,r h.2 ρ⟩
+  | lam _ l => exact ⟨h.1,l h.2 (rlift ρ)⟩
+
+theorem map {t : Tm Γ a} (h : All P t) (f : ∀ {b}, P b → Q b) (ρ : Ren Γ Δ) :
+    All Q (ren ρ t) := by
+  induction t generalizing Δ with
+  | var => exact f h
+  | con => exact False.elim h
+  | app _ _ l r => exact ⟨f h.1,l h.2.1 ρ,r h.2.2 ρ⟩
+  | lam _ l => exact ⟨f h.1,l h.2 (rlift ρ)⟩
+
+theorem weaken {t : Tm Γ a} (h : All P t) (f : ∀ {b}, P b → Q b) : All Q t := by
+  simpa only [ren_id] using (map h f (fun i => i))
+
+theorem symbols_nil {t : Tm Γ a} (h : All P t) : symbols t = [] := by
+  induction t with
+  | var => rfl
+  | con => exact False.elim h
+  | app _ _ l r => rw [symbols,l h.2.1,r h.2.2]; rfl
+  | lam _ l => exact l h.2
+
+end Matching.Adversary.Fragment
+
 /-! A syntax-only certificate for a constant-free term using atoms 0
 and 1. In a two-atom context it suffices to check the binder types.
 The stronger statement checks the type of every subterm as well. -/
@@ -20,54 +96,20 @@ def Two : Ty → Prop
   | .atom i => i ≤ 1
   | .arr a b => Two a ∧ Two b
 
-def Bare : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, _, .var _ => True
-  | _, _, .con _ => False
-  | _, _, .app f t => Bare f ∧ Bare t
-  | _, _, @Tm.lam a _ _ t => Two a ∧ Bare t
-
-def AllTwo : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, a, .var _ => Two a
-  | _, _, .con _ => False
-  | _, b, .app f t => Two b ∧ AllTwo f ∧ AllTwo t
-  | _, _, @Tm.lam a _ b t => Two (a ⇒ b) ∧ AllTwo t
+def Bare (t : Tm Γ a) := Fragment.Binders Two t
+def AllTwo (t : Tm Γ a) := Fragment.All Two t
 
 def ContextTwo (Γ : Ctx) := ∀ {a : Ty}, Var Γ a → Two a
 
-theorem two_type {t : Tm Γ a} (h : AllTwo t) : Two a := by
-  cases t with
-  | var => exact h
-  | con => exact False.elim h
-  | app | lam => exact h.1
+theorem two_type {t : Tm Γ a} (h : AllTwo t) : Two a := Fragment.result h
 
-theorem all_two {t : Tm Γ a} (h : Bare t) (g : ContextTwo Γ) : AllTwo t := by
-  induction t with
-  | var i => exact g i
-  | con => exact False.elim h
-  | app f x ih k =>
-    have l := ih h.1 g
-    exact ⟨(two_type l).2,l,k h.2 g⟩
-  | lam _ ih =>
-    have l := ih h.2 (by
-      intro b i
-      cases i with
-      | vz => exact h.1
-      | vs j => exact g j)
-    exact ⟨⟨h.1,two_type l⟩,l⟩
+theorem all_two {t : Tm Γ a} (h : Bare t) (g : ContextTwo Γ) : AllTwo t :=
+  Fragment.inspect h g (fun p => p) (fun p => p.2) (fun p q => ⟨p,q⟩)
 
-theorem no_symbol {t : Tm Γ a} (h : Bare t) : symbols t = [] := by
-  induction t with
-  | var => rfl
-  | con => exact False.elim h
-  | app _ _ l r => rw [symbols,l h.1,r h.2]; rfl
-  | lam _ l => exact l h.2
+theorem no_symbol {t : Tm Γ a} (h : Bare t) : symbols t = [] := Fragment.no_symbol h
 
-theorem bare_ren {t : Tm Γ a} (h : Bare t) (ρ : Ren Γ Δ) : Bare (ren ρ t) := by
-  induction t generalizing Δ with
-  | var => trivial
-  | con => exact False.elim h
-  | app _ _ l r => exact ⟨l h.1 ρ,r h.2 ρ⟩
-  | lam _ l => exact ⟨h.1,l h.2 (rlift ρ)⟩
+theorem bare_ren {t : Tm Γ a} (h : Bare t) (ρ : Ren Γ Δ) : Bare (ren ρ t) :=
+  Fragment.rename h ρ
 
 theorem bare_sub {t : Tm Γ a} (h : Bare t) {σ : Sub Γ Δ}
     (g : ∀ {b} (i : Var Γ b), Bare (σ i)) : Bare (sub σ t) := by

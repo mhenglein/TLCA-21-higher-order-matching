@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/132a9c700d06632d20e0d132c3bc935ce5a611f9/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d3b218044a77b2bb2bd61ec8e87e8e285d7b48dc/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -20,8 +20,8 @@ undecidability at order five over a single base type. We explain the
 transfer of his result to the matching problem studied here and an
 independent proof by binary queues. The queue proof uses one atom, no
 constants and the same target, Church two, on every input. The unknown
-has order seven. With two atoms, a different fixed target and order
-ten, even a single occurrence suffices. This guide identifies
+has order seven. With one atom, a different fixed target and order
+nine, even a single occurrence suffices. This guide identifies
 the checked statements and explains why the earlier audit of a proposed
 decision procedure answers a different question.
 \end{abstract}
@@ -48,8 +48,8 @@ Construction & Order & Input signature & Target \\
 \midrule
 Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 Direct queue & 7 & One atom, no constants & Church two \\
-Continuation & 8 & Two atoms, no constants & Fixed, order 3 \\
-One head call & 10 & Two atoms, no constants & Same fixed term \\
+Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -61,12 +61,11 @@ close free parameters as well. All queue families admit a
 constant-free witness whenever they admit any witness.
 
 \paragraph{How to read the bounds.}
-In the direct queue row the right side is
+The direct queue target is
 $\lambda f^{o\to o}\,x^o.\,f(f\,x)$, of order three.
-The left side can call its order-seven unknown many times. The last
-row instead restricts the number of calls. Its target is the same
-as in the continuation row. None of these order bounds gives a
-fixed bound on the size of the unknown's type.
+In the last two rows the full target is $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps $o$
+to $o$ or to a second atom. Only the last row restricts the number of
+calls. None of these bounds fixes the size of the unknown's type.
 
 \newpage
 \section{The fifth-order boundary}
@@ -165,7 +164,7 @@ initial registers as arguments. The resulting types are
 For $d\ge1$, their orders are $5,6,7$. The three commands write 1,
 write 0 and read. A single unknown of type $Y$ is used at many rows.
 The register arity $d$ grows with the controller. The
-\queuefile{AdvDirectFragment.lean\#L287}{syntax certificate} checks
+\queuefile{AdvDirectFragment.lean\#L253}{syntax certificate} checks
 every subterm of both inputs and the constructed witnesses, including
 redexes. All use one atom, no constants and order at most seven.
 
@@ -219,27 +218,29 @@ theorem from the fifth-order proof.
 
 \newpage
 \section{One occurrence, even after normalization}
-Return to the two-atom construction. Write $T$ for the type of its
-order-eight unknown. Package the tests in a closed term
-$Q:T\to(C\to r)\to r$. For $Z:(T\to r)\to r$, ask whether
+Use the order-seven type $Y$ from section 4. With $f,x$ in
+scope, let $q\,y$ be the left side applied to $f,x$ and let $w=f(f\,x)$.
+Bind a fresh $g:o\to o$ and ask for $Z:(Y\to o)\to o$ of order nine satisfying
 \[
- \lambda f\,x\,g.\ Z\,(\lambda y.\ Q\,y\,(\lambda h.\ g\,(h\,f\,x)))
- \quad\eqb\quad U .
+  \lambda f\,x\,g.\ Z\,(\lambda y.\ g\,(q\,y))
+  \quad\eqb\quad \lambda f\,x\,g.\ g\,w .
 \]
-The unknown $Z$ has order ten. Its only occurrence heads the body,
-even in long normal form. Its argument can use $f,x,g$, so this is
-not a closed interpolation row. Bound occurrences of $y$ do not count
-as occurrences of $Z$.
+Given a witness $t$, take $Z=\lambda k.k\,t$. Conversely, a solution
+has long form $\lambda k.k\,u$ where $u$ can call $k$ again. A rigid
+constant cannot be the head. Interpret all constants as returning the
+empty value and $g$ as returning a nonempty value.
 
-Given a successful $t:T$, choose $Z=\lambda k.k\,t$. Conversely,
-a solution could call $k$ repeatedly, even inside arguments to $k$.
-The \queuefile{origin.md}{origin argument} labels successful observations
-with fresh marks. If the whole term returns a mark, a closed argument
-passes the numerical test. The
-\queuefile{AdvOriginQueue.lean\#L129}{extraction lemma} and
-\queuefile{AdvOriginMachine.lean\#L102}{machine theorem}
-give the reverse implication and undecidability. This proof leaves
-open how low the order can be with this target and occurrence restriction.
+\textbf{Cancel first, erase second.}
+The two sides now have the same free head $g$, so their arguments
+have equal normal forms. Only now set $g$ to a constant function.
+Every copy of $k$ inside $u$ becomes a closed constant function.
+This gives a closed witness independent of $f,x$. The
+\queuefile{AdvMarker.lean\#L159}{lemma} works at arbitrary types.
+The \queuefile{AdvMarkerMachine.lean\#L133}{machine theorem}
+\queuefile{AdvMarkerFragment.lean\#L267}{counts one call}
+before and after normalization. Its argument can use $f,x,g$.
+The \queuefile{AdvMarkerMachine.lean\#L140}{repeated-call version}
+keeps order seven and can use the exact two-atom target from section 3.
 
 \section{What the earlier papers establish}
 The \prooflink{paper/paper.pdf}{earlier paper on bounds} gives a
@@ -259,15 +260,14 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{132a9c7}}.
+\prooflink{README.md}{revision \texttt{d3b2180}}.
 Run the following commands from its root. The first uses Lean 4.34.1.
-The remaining commands use Lean 4.33.1. They check the order-seven
-proof, the order-eight proof and the full queue archive respectively.
-The last includes the single-occurrence refinement.
+The remaining commands use Lean 4.33.1. They check the direct proof,
+the single-call proof and the full queue archive respectively.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
 python3 -B research/undecidability/check.py --direct
-python3 -B research/undecidability/check.py --proof
+python3 -B research/undecidability/check.py --once
 python3 -B research/undecidability/check.py
 \end{verbatim}
 The \prooflink{research/scans/common/README.md}{joint check} compares

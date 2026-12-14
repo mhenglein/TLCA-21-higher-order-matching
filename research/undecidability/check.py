@@ -44,7 +44,14 @@ def declarations(code, module):
     require(not namespace, "Unclosed namespace in " + module)
 
 
-def sources(proof=False, direct=False):
+TARGETS = {
+    "direct": ("AdvDirectMachine", "Seven.undecidable", "One atom at order seven"),
+    "once": ("AdvMarkerMachine", "Marked.one_atom_once", "One head call at order nine"),
+    "proof": ("AdvPackMachine", "Packed.undecidable", "Continuation proof at order eight"),
+}
+
+
+def sources(target=None):
     paths, names, visiting = {}, [], set()
 
     def add(module):
@@ -65,12 +72,10 @@ def sources(proof=False, direct=False):
         visiting.remove(module)
         paths[module] = path
 
-    if direct:
-        add("AdvDirectMachine")
-        require("Matching.Adversary.Run.Seven.undecidable" in names, "Missing direct theorem")
-    elif proof:
-        add("AdvPackMachine")
-        require("Matching.Adversary.Run.Packed.undecidable" in names, "Missing queue theorem")
+    if target:
+        module, theorem, _ = TARGETS[target]
+        add(module)
+        require("Matching.Adversary.Run." + theorem in names, "Missing " + theorem)
     else:
         for source in sorted(HERE.glob("*.lean")):
             add(source.stem)
@@ -81,15 +86,13 @@ def sources(proof=False, direct=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--proof", action="store_true",
-                       help="the order-eight theorem and its imports")
-    group.add_argument("--direct", action="store_true",
-                       help="the one-atom order-seven theorem and its imports")
+    for name, (_, _, description) in TARGETS.items():
+        group.add_argument("--" + name, dest="target", action="store_const", const=name,
+                           help=description + " and its imports")
     lean_build.options(parser)
     args = parser.parse_args()
-    paths, names = sources(args.proof, args.direct)
-    selection = "Direct order-seven proof" if args.direct else "Order-eight proof"
-    print(selection if args.proof or args.direct else "All queue results and experiments", flush=True)
+    paths, names = sources(args.target)
+    print(TARGETS[args.target][2] if args.target else "All queue results and experiments", flush=True)
 
     def digest():
         return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}
@@ -136,7 +139,7 @@ def main():
             log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
             require(log == "replaying Replay with --fresh", log)
             print(log, flush=True)
-        require(before == digest() and sources(args.proof, args.direct) == (paths, names), "Sources changed during replay")
+        require(before == digest() and sources(args.target) == (paths, names), "Sources changed during replay")
     print("Edit check passed. Fresh replay skipped." if args.edit else "PASS")
 
 

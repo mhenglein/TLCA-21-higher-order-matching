@@ -8,7 +8,7 @@ The guide compares the restrictions on the equations and explains how a queue co
 
 ## Independent proof by queues
 
-**[One atom, one order-seven unknown and the same target in every instance](research/undecidability/direct.md).** The target is Church two, `λf x. f (f x)`. Each equation contains no constants. Every solvable instance in the reduction has a pure witness. Every subterm of the equation and that witness has [order at most seven](research/undecidability/AdvDirectFragment.lean#L287). The converse covers arbitrary well-typed substitutions.
+**[One atom, one order-seven unknown and the same target in every instance](research/undecidability/direct.md).** The target is Church two, `λf x. f (f x)`. Each equation contains no constants. Every solvable instance in the reduction has a pure witness. Every subterm of the equation and that witness has [order at most seven](research/undecidability/AdvDirectFragment.lean#L253). The converse covers arbitrary well-typed substitutions.
 
 To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L266) with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
 
@@ -20,7 +20,9 @@ This builds 47 modules and runs a fresh kernel replay. For local edits, add `--e
 
 **Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
-**Two related results keep a second atom.** The [order-eight version](research/undecidability/packed.md) uses continuations and the fixed target `λf x g. g (f (f x))`. It accounts for [returns to older continuations](research/undecidability/control.md). A [single head occurrence](research/undecidability/origin.md) of the unknown suffices at order ten, even after normalization. Its argument can use the target binders. The [origin lemma](research/undecidability/AdvOriginOnce.lean#L447) handles nested calls.
+**[One written call of the unknown](research/undecidability/marker.md) also suffices.** At order nine, [Lean counts exactly one call](research/undecidability/AdvMarkerMachine.lean#L133) before and after normalization. The target is always `λf x g. g (f (f x))`. A solution can still make nested calls. The [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). Both results allow a single atom.
+
+The [earlier order-eight proof](research/undecidability/packed.md) uses two atoms and accounts for [returns to older continuations](research/undecidability/control.md). Its [order-ten refinement](research/undecidability/origin.md) identifies the source of an observed value.
 
 [Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The queue proofs use only Lean's core and local modules.
 
@@ -181,6 +183,7 @@ Run each proof in its own environment from the repository root. The independent 
 | Result | Lean | Command |
 | --- | --- | --- |
 | [One atom, order seven](research/undecidability/direct.md) | 4.33.1 | `python3 -B research/undecidability/check.py --direct` |
+| [One call, order nine](research/undecidability/marker.md) | 4.33.1 | `python3 -B research/undecidability/check.py --once` |
 | [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
 | [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
 | [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |

@@ -20,20 +20,20 @@ Step = T → T → (T → T → Out) → Out
 X    : T → (T → Out) → Step → Step → Step → Out
 ```
 
-The [orders](AdvBareWitness.lean#L345) start at one for atoms. The unknown has
+The [orders](AdvBareWitness.lean#L387) start at one for atoms. The unknown has
 order eight. The equation result has order seven. The register arity
 grows with the machine.
 
 ## Constants and atoms
 
-[PureInput](AdvBareWitness.lean#L320) checks both sides syntactically. Their
+[PureInput](AdvBareWitness.lean#L362) checks both sides syntactically. Their
 combined list of rigid symbols is empty. Every subterm has a type built
 from atoms 0 and 1. The proof follows the construction, including each
-[arithmetic operation](AdvBareWitness.lean#L110) and [nested callback](AdvBareWitness.lean#L190).
-A [structural lemma](AdvBareWitness.lean#L5) propagates the binder checks to all
+[arithmetic operation](AdvBareWitness.lean#L152) and [nested callback](AdvBareWitness.lean#L232).
+A [structural lemma](AdvBareWitness.lean#L30) propagates the binder checks to all
 subterms.
 
-[all_conventions](AdvBareWitness.lean#L451) shows that whenever any solution
+[all_conventions](AdvBareWitness.lean#L493) shows that whenever any solution
 exists, there is a closed one with no rigid symbols and only those
 two atoms. It builds the term from a winning plan. Even a solution
 using extra names, constants or atoms gives such a plan. This result
