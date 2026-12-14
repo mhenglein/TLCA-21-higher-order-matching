@@ -1,18 +1,38 @@
 # TLCA 21. Higher-order matching with many atoms
 
-**[Undecidable already at order five](research/scans/README.md).** [Lean rules out a Turing decider](research/scans/ScanMachine.lean) for one positive ground βη equation with a single order-five unknown, one input atom and three allowed input symbols. Solutions may use additional typed symbols and atoms. This uses [Takeshi Tsukada’s newly released reduction](https://hexagonmath.org/pdf/2612.02069v1#page=1) and [formalization](https://github.com/agent-tsukada/hom-lean). We verified the transfer to our own problem, including the program that prints its bits. [Replay instructions](research/scans/README.md#reproduce) · [Record](research/scans/verified.json). The PDFs and earlier research notes predate this result.
+**Higher-order βη matching is undecidable.** A single equation and one unknown suffice. [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative answer and the sharp fifth-order bound. Atoms count as order one. The two proofs below reach the same answer by different routes.
 
-**[Independent proof by queues](research/undecidability/diagonal.md).** The [Lean theorem](research/undecidability/AdvUndecidable.lean) constructs a counterexample for any proposed decider using one order-eight unknown, two ground atoms and no constants. The proof does not use Tsukada’s reduction.
+## Independent proof by queues
 
-**[One fixed target](research/fixed_target/README.md).** Extending Tsukada’s result, one order-five unknown suffices with one base type, no input constants and the same identity target throughout. [Observing a Church numeral](research/fixed_target/observation.md) in pure contexts gives a further distinction. Testing zero is decidable at every order. Testing any fixed positive numeral is undecidable already at order six.
+For each proposed machine, [Lean constructs an equation](research/undecidability/AdvUndecidable.lean) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
 
-**No computable width suffices.** [Lean proves](research/scans/ScanShort.lean) that any width-n solution of the compiled equation yields a nonempty PCP match of at most n tiles. [Every total estimator](research/scans/ScanNoWidth.lean) in the tree-WHILE model underestimates some solvable equation. [Proof](research/scans/README.md#why-no-computable-width-works).
+The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two distinguished inputs detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPrinter.lean) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
 
-**The two-sided search can run forever.** For [one unsolvable order-five equation](research/scans/limit.md), Lean proves that all [stages](formal/OneWorld.lean) return no verdict. One assignment wins in its finite target frame and passes every valid seed. [No candidate denotes it](research/scans/ScanLimitFailure.lean). Even with the promise that every finite model test in [this family](research/scans/limit.md#undecidable-even-with-the-promise) passes, matching remains undecidable and no total program computes a sufficient width.
+[Proof guide](research/undecidability/README.md) · [The equation](research/undecidability/equation.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
+
+## Tsukada's reduction and extensions
+
+The [checked transfer of Tsukada's proof](research/scans/README.md) gives one ground equation with one fifth-order unknown over one base type. It starts from binary Post correspondence. The following extensions use that proof.
+
+* [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
+* [A fixed identity target](research/fixed_target/README.md) suffices at order five. The equation has no constants and the target is always `λ f. f` for `f : o → o`.
+* [A classification of ground targets](research/fixed_target/ground.md) covers all fixed lists over a leaf a, unary c and binary p with one shared unknown. For example, `c (p a a)` is decidable at every order, while `p a (c a)` is undecidable at order five.
+* [Two interpolation equations](research/fixed_target/interpolation.md) with closed arguments and targets `a` and `c a` suffice at order seven. Each left side uses the unknown once.
+* [In pure contexts](research/fixed_target/observation.md), agreement on whether the result is Church zero is decidable. For any fixed positive numeral, the same question is undecidable already for two terms of order six.
+
+[Transfer theorem](research/scans/ScanMachine.lean) · [Check the transfer](research/scans/README.md#reproduce) · [Check the extensions](research/fixed_target/README.md#reproduction-and-scope)
+
+## Earlier results on bounds and decidable fragments
+
+The two papers predate these undecidability results. Their proof audits and restricted algorithms are separate from both negative proofs.
 
 **[Matching bounds and partial verification (PDF)](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [Lean proofs](formal) · [Verification report](results/verification.json)
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
+
+[A test of the direct βη transfer](research/undecidability/README.md#one-negative-source-one-positive-equation) of an earlier β-only reduction found one witness that works for every rule count. The queue proof uses a different encoding.
+
+[A fixed equation can require 2ⁿ tests](research/undecidability/branching.md) to check a body below a prescribed depth-n prefix. The equation itself admits a constant solution. [Three calls](supplements/proof.md) to the same unknown can have a width-one answer for every pair, yet require width two together.
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
 
@@ -20,7 +40,7 @@
 
 **Unary callbacks at arbitrary target height.** [Lean computes a sufficient width](research/relay.md) when each direct parameter of an unknown has order at most three or type `((o → o) → … → (o → o) → o) → o` at any atom o. [The decision](formal/RelayDecision.lean) allows sharing and repeated calls. It covers the [growing-width and reentry examples](formal/RelayExamples.lean).
 
-**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. [One group is already undecidable](research/scans/README.md#one-ordered-group-is-enough). A single fixed trial has a prefix of every other visit sequence, even with repetitions. The first trial and the remaining list separately fit at width zero.
+**First visits.** [Lean partitions static trials](research/trace-cuts.md) into groups. Above a threshold computed from the types, one term per group at width n gives one term for all trials at width n. Each group has a common order of first visits. A sufficient width inside a group remains open.
 
 **Compatible calls through order six.** [Lean decides matching](formal/CompleteHeadDecision.lean) when the calls to each high-order parameter slot fit a common pattern after cutting at rigid heads. [The proof](research/completions.md) bounds the total uses of those parameters by the number of heads in the normal target. [Examples](formal/CompleteHeadExamples.lean) include nested calls and a solvable order-five input outside the check.
 
@@ -32,7 +52,7 @@
 
 **Several operations in one callback.** [Lean decides another fragment](research/loft.md) through order six. Each high variable takes one callback. The callback receives ground inputs and operations, each acting on a function of ground inputs. The sorts and arities can differ. [Both verdicts](formal/LoftPair.lean) occur beyond six earlier checks.
 
-**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. **These results do not refute decidability.**
+**The printed size bound fails.** [Stirling’s Theorem 9.11](https://lmcs.episciences.org/757/pdf#page=49) allows at most 16,777,216 applied heads along a branch for an [order-seven pair of interpolation equations](paper/audit.pdf#page=9) over one atom. Both equations use the same unknown. Every long solution needs more than 268,435,456 on some branch. Our witness uses at most five free functions at any one subterm. An [order-nine pair](paper/audit.pdf#page=13) also rules out simply adding the proof’s allowances. The separate reduction above establishes undecidability.
 
 **Combining tests under binders.** [Lean gives strictly cheaper tests](research/choices.md) when a ground template combines children and one child alone fails. [An order-five pair](formal/ChoiceGates.lean) forces a choice that needs more than independent selections.
 
@@ -42,7 +62,7 @@
 
 **At the first structured target.** At `F a`, [six fixed observations](research/six-rows.md) can pass the relaxed rules at any prescribed budget yet admit no common term. The types have order at most four and their arity grows. This concerns grids of inputs.
 
-**Mixing assignments.** If mixing two successful assignments always succeeds, [Lean lets us merge positions](formal/MeetRestore.lean) even when every input matters. [The rule covers all positive Church numerals](research/meet.md) for a rigid application to a leaf.
+**Mixing assignments.** If mixing two successful assignments always succeeds, [Lean lets us merge positions](formal/MeetRestore.lean) even when every input matters. [The rule covers all positive Church numerals](research/meet.md) for a rigid application to a leaf. **General termination remains open.**
 
 **New audit result.** [Figure 8](https://lmcs.episciences.org/757/pdf#page=31) uses the wrong saved data at position 21. [Both corrected runs](paper/audit.pdf#page=21) still win. A [separate example](paper/audit.pdf#page=22) shows why a replay needs the saved return address.
 
@@ -58,7 +78,7 @@
 
 **Compressing a word of unary variables.** At target `F a` [one function suffices](formal/OrderWordPack.lean) to store any one word and feed it back through the original expression. [Two opposite readings](research/word-blocks.md) can defeat this change of context. At `F (F a)` [one reading can already require n functions](formal/OrderWordFamily.lean). These examples have terms.
 
-**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups.
+**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups. **General termination remains open.**
 
 **Testing the original target.** [Lean proves](formal/RootStable.lean) that one test for the original target works at every search budget. If a negative input escapes every finite test, one unknown resists every closed replacement. A call exposing the loss can depend on the replacement and stay fixed across budgets. [On paper](paper/paper.pdf#page=223), this narrows the stopping problem to finding one term that works across the groups.
 
@@ -66,15 +86,15 @@
 
 **A test that fails at one atom.** In [the equation X h a = h a](paper/paper.pdf#page=213), consider applying a function once or twice. [Lean checks](formal/StarTest.lean) that both choices pass the same tests for preserving a ground input once the query table fits. Yet one fixed output can depend on arbitrarily many such choices. This rules out using those identity tests alone to group functions.
 
-**A stronger grouping test.** [The paper](paper/paper.pdf#page=214) varies one input at a time on a full product. The resulting groups [respect application](paper/paper.pdf#page=219). Lean checks the [key step for images](formal/StarImage.lean). The [limiting partition](paper/paper.pdf#page=217) and [what two different classes force](paper/paper.pdf#page=218) are paper results. The paper does not recover one term across the groups.
+**A stronger grouping test.** [The paper](paper/paper.pdf#page=214) varies one input at a time on a full product. The resulting groups [respect application](paper/paper.pdf#page=219). Lean checks the [key step for images](formal/StarImage.lean). The [limiting partition](paper/paper.pdf#page=217) and [what two different classes force](paper/paper.pdf#page=218) are paper results. We still need to recover one term across the groups.
 
 **Finding the argument with three rows.** [Lean identifies a fixed head position](formal/RouteHead.lean) when smaller codes cannot explain a loss. Two rows locate it and the remaining rows allow arbitrary inputs. [How far leaf agreement gets us](research/routes.md).
 
-**One argument for all calls.** If smaller pieces cannot determine a function’s output tests, [Lean proves](formal/CallRoute.lean) that one argument position supplies the head for every valid call, provided the finite table fits. The [argument type has lower order](paper/paper.pdf#page=205). Its value can change between calls.
+**One argument for all calls.** If smaller pieces cannot determine a function’s output tests, [Lean proves](formal/CallRoute.lean) that one argument position supplies the head for every valid call, provided the finite table fits. The [argument type has lower order](paper/paper.pdf#page=205). Its value can change between calls. This leaves general termination unresolved.
 
-**Which functions can vary together?** Mixing such a function with one determined by smaller pieces can make [one output depend on arbitrarily many choices](formal/CallRepeat.lean). A [paper proof](paper/paper.pdf#page=208) shows how to group other functions connected through a common expression. [Both grouping rules are computable at a fixed budget](paper/paper.pdf#page=212). The paper leaves [failures across the groups](paper/paper.pdf#page=211) unresolved.
+**Which functions can vary together?** Mixing such a function with one determined by smaller pieces can make [one output depend on arbitrarily many choices](formal/CallRepeat.lean). A [paper proof](paper/paper.pdf#page=208) shows how to group other functions connected through a common expression. [Both grouping rules are computable at a fixed budget](paper/paper.pdf#page=212). We still need to rule out [failures across the groups](paper/paper.pdf#page=211).
 
-**Stopping condition.** [Theorem 126](paper/paper.pdf#page=186) narrows what could make the search run forever. A missed negative input would force arbitrarily long sequences of function variables that valid calls can tell apart. The leading parameters stay fixed. [Lean checks this implication](formal/BlockGrowth.lean) for targets with or without binders. [On paper](paper/paper.pdf#page=193), many failures share one concrete call and the same ground inputs. [The permanent failure](research/scans/limit.md) shows why they cannot be ruled out in general.
+**Stopping condition.** [Theorem 126](paper/paper.pdf#page=186) narrows what could make the search run forever. A missed negative input would force arbitrarily long sequences of function variables that valid calls can tell apart. The leading parameters stay fixed. [Lean checks this implication](formal/BlockGrowth.lean) for targets with or without binders. [On paper](paper/paper.pdf#page=193), many failures share one concrete call and the same ground inputs. We still need to rule out these failures or find another stopping argument.
 
 **Where a lost result comes from.** Compare two calls to the same function. Suppose the inputs agree on every test for a proper subtree of an output code. If that code is lost, [Lean proves](formal/CallTransmit.lean) that an input must lose the **same code at the same slot and result atom**. [The paper](paper/paper.pdf#page=201) uses this to narrow the remaining case to functions that can pass on a whole code. Allowing the identity and a constant to vary freely together breaks one proposed bound [already at one atom](paper/paper.pdf#page=203).
 
@@ -88,7 +108,7 @@
 
 **A limit of this approach.** [Two six-letter words](paper/paper.pdf#page=135) defeat interpolation. Keeping all short words restores it [at one atom](paper/paper.pdf#page=160) even for inputs taking a unary function. It [still fails at another atom](paper/paper.pdf#page=166), including on a recurring binder. These paper arguments adapt ideas of Glasson and Steindl. [Finite checks](research/word_check.py) test the constructions.
 
-**Earlier two-sided search.** [Theorem 70](paper/paper.pdf#page=106) gives a finite check at any order. One version asks for a single term meeting every requirement and can prove a match. A relaxed version lets different groups use different terms. Even with that freedom, failure proves there is no match. A positive instance eventually passes the first test. Some negative instance must pass every relaxed check, since otherwise we would have a decider. [Lean verifies a permanent failure](research/scans/ScanLimitFailure.lean) for the OneWorld stages.
+**Where the proof stops.** [Theorem 70](paper/paper.pdf#page=106) gives a finite check at any order. One version asks for a single term meeting every requirement and can prove a match. A relaxed version lets different groups use different terms. Even with that freedom, failure proves there is no match. A positive instance eventually passes the first test. **We have not proved that every negative instance eventually fails the second.**
 
 **How the tests work.** Using [Jung and Tiuryn’s logical relations](https://achimjungbham.github.io/pub/papers/habil.pdf#page=14), we [characterize the relaxed rule with row maps](formal/RowKripke.lean). Lean proves that passing values can be applied to one another and that failure rules out a solution. A [replacement theorem](formal/RowOrder.lean) tests only arguments that pass with extra probes. [The bridge to the finite algorithm](paper/paper.pdf#page=114) is on paper.
 
@@ -96,7 +116,7 @@
 
 [Theorem 76](paper/paper.pdf#page=113) treats a separate path. If a negative instance passes every relaxed check with our two path restrictions, one function must keep returning through the same argument position at the same result atom. The number of function variables that resist identification grows without bound. Other atoms may still occur inside their types. [The two-atom example](paper/paper.pdf#page=107) needs two requirements together to rule out a match.
 
-**Testing a given replacement.** We can [compare two given terms through order five](paper/paper.pdf#page=94) in all contexts asking for one target. Finding a suitable term is still open here. [One fixed input](paper/paper.pdf#page=95) requires growing lists of tests for certain inner bodies even though the whole problem has a constant solution. [Small exhaustive checks](research/row_check.py) reproduce the two counts. These are mathematical arguments and finite checks outside the Lean replay.
+**Testing a given replacement.** We can [compare two given terms through order five](paper/paper.pdf#page=94) in all contexts asking for one target. This comparison only tests supplied terms. [One fixed input](paper/paper.pdf#page=95) requires growing lists of tests for certain inner bodies even though the whole problem has a constant solution. [Small exhaustive checks](research/row_check.py) reproduce the two counts. These are mathematical arguments and finite checks outside the Lean replay.
 
 **Independent bounds.** [Theorem 50](paper/paper.pdf#page=76) bounds the number of ground subterms that use only a component’s original parameters in a smallest answer with ties broken in favour of spare constants. The count excludes spare leaves. [Proposition 53](paper/paper.pdf#page=82) lets us omit functions confined to certain ground subterms from the estimate. We can [control the width](paper/paper.pdf#page=78) of every piece that returns only leaves in the chosen tests. We also bound [how often a path returns to any given width](paper/paper.pdf#page=79).
 
@@ -108,7 +128,7 @@
 
 The [canonical depth bound](paper/audit.pdf#page=12) in the longer manuscript also fails for the packed family. The [arithmetic discrepancy](research/stirling.md#adding-the-tile-counts) and [binder example](paper/audit.pdf#page=4) are separate from the counterexample. [One fixed-node unfolding run terminates](paper/audit.pdf#page=6). A [modified graph of copies](paper/audit.pdf#page=16) prevents cycles under explicit assumptions. A [replay test](paper/audit.pdf#page=17) works for compatible records from ordinary terms. For positive equations we can [check coverage by counting branches](paper/audit.pdf#page=18) after checking each record. [A partial tree and move counts](paper/audit.pdf#page=19) suffice to check the ordinary plays. We still need to justify restarts and obtain these records from unfolding.
 
-**Limit of the width method.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. The [direct lower bound](research/scans/ScanShort.lean) rules out computing a sufficient width in general. [Sections 70–71](paper/paper.pdf#page=70) give a sufficient criterion by bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
+**Remaining gap.** We can decide matching at any specified [width](formal/Whole.lean). Width counts the distinct free functions in a subterm. To stop in general we still need a computable sufficient width or another stopping rule. [Sections 70–71](paper/paper.pdf#page=70) reduce this to bounding a sequence of failed identifications at one target position. [The search](formal/Search.lean) eventually finds every positive instance.
 
 The [single-use argument](paper/paper.pdf#page=67) and the [width estimate between permitted heads](paper/paper.pdf#page=75) are on paper. In a [smallest failure of a proposed limit](paper/paper.pdf#page=83), every proper application returning a ground value must use a binder introduced on the way to it. [An example](paper/paper.pdf#page=85) needs a growing number of free functions as the target grows.
 
@@ -140,6 +160,17 @@ The [single-use argument](paper/paper.pdf#page=67) and the [width estimate betwe
 
 ## Reproduce
 
+Run each proof in its own environment from the repository root. The order-eight proof needs no external Lean project.
+
+| Result | Lean | Command |
+| --- | --- | --- |
+| [Independent queue proof](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
+| [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |
+| [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
+| [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
+
+### Earlier formal library and papers
+
 Use Python 3, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
 
 ```sh
@@ -156,8 +187,6 @@ python3 -B research/star_check.py
 python3 -B research/move_check.py
 python3 -B research/neutral_check.py
 ```
-
-The order-five negative result has its [own check](research/scans/README.md#reproduce) using Lean 4.34.1.
 
 The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 

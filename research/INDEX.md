@@ -1,5 +1,7 @@
 # Research records
 
+[Independent proof by queues](undecidability/README.md) · [Direct machine theorem](undecidability/AdvUndecidable.lean) · [Fixed-target results](fixed_target/README.md)
+
 [Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
 [Primary PDF](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
@@ -246,6 +248,17 @@ The [order-five machine theorem](scans/README.md) supersedes the earlier search 
 | C192. A single negative fifth-order equation passes all stages. One fixed winning assignment is universal and is denoted by no candidate | Lean 4.34.1. A self-application table with an existentially specified program. No printed tile list | [Guide](scans/limit.md), [fixed assignment](scans/ScanLimitDivergeTuple.lean), [diagonal](scans/ScanLimitDivergeProgram.lean), [theorem](scans/ScanLimitFailure.lean) |
 | C193. Every PCP table maps effectively to one with the same solvability status that passes all the finite model tests | Lean 4.34.1. One reduction works uniformly for all inputs. The argument applies to any fixed uniformly effective sequence of sound necessary tests | [Self-application](scans/ScanLimitParameter.lean), [reduction](scans/ScanLimitPromise.lean) |
 | C194. Even with this promise, simultaneous realization and solvability of the packed equation remain undecidable. There is no total computable sufficient live width | Lean 4.34.1. No witness to the promise is provided. Totality includes promised negative inputs | [Decision](scans/ScanLimitDecision.lean), [width](scans/ScanLimitEstimate.lean), [argument](scans/limit.md#undecidable-even-with-the-promise) |
+| Main C183. Queue acceptance is equivalent to unrestricted solvability of one constant-free equation | Lean proof with a single order-eight unknown and two atoms | [Control](undecidability/control.md), [equation](undecidability/equation.md), [proof](undecidability/AdvReduction.lean) |
+| Main C184. No decision machine or recognizer for negative instances exists on this restricted class | Independent Lean diagonal with a verified printer | [Construction](undecidability/diagonal.md), [machine theorem](undecidability/AdvUndecidable.lean) |
+| Main C185. One ground equation at order five suffices | Lean transfer of Takeshi Tsukada's proof | [Attribution](scans/README.md), [machine theorem](scans/ScanMachine.lean) |
+| Main C186. One fixed pure identity target at order five or two closed interpolation rows at order seven suffice | Lean extensions using C185 | [Identity](fixed_target/README.md), [interpolation](fixed_target/interpolation.md) |
+| Main C187. Every fixed list over one leaf, unary and binary constructor with one shared unknown | Lean classification. Hard cases use C186 | [Ground targets](fixed_target/ground.md) |
+| Main C188. Pure contextual equivalence at a fixed Church numeral is decidable exactly at zero | Lean classification. Hard cases use C186 | [Observations](fixed_target/observation.md) |
+
+The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C184.
+
+| Record | Earlier status | Evidence |
+| --- | --- | --- |
 | Q011. Can the decrease in the type of a tested argument be extended to the types of its varying inputs while retaining simultaneous failure? | Open for shortest failures. C131 excludes doing this for arbitrary product witnesses using only local readings | [§228](../paper/paper.pdf#page=228), [§231](../paper/paper.pdf#page=231) |
 | Q010. Can a change between limiting classes be used to meet the simultaneous tests by one term? | Open. We can fix the original output bit. Word columns need not be represented by terms | [§218](../paper/paper.pdf#page=218), [§226](../paper/paper.pdf#page=226) |
 | Q009. Can every change of component be detected by preserving an arbitrary ground parameter on one side alone? | No for inside unary experiments, even at one atom | [C120](../paper/paper.pdf#page=213) |

@@ -6,7 +6,7 @@
 * Only one base type o occurs. The allowed input constants are a ground symbol a, a unary symbol c and a binary symbol p.
 * The solution may use all the extra constants and atoms of [our syntax](../../formal/Syntax.lean). [Closing spare variables](../../formal/Search.lean) also covers open answers.
 
-This gives a negative answer to [TLCA 21](https://tlca.di.unito.it/opltlca/opltlcasu28.html) under the [stated conventions](../problem.md). Atoms have order one. [Fourth-order decidability](../../formal/Fourth.lean) and the positive results under additional conditions remain valid. The [two numerical counterexamples](../../paper/audit.pdf) are independent of this proof.
+This gives a negative answer to [TLCA 21](https://tlca.di.unito.it/opltlca/opltlcasu28.html) under the [stated conventions](../problem.md). Atoms have order one. [Fourth-order decidability](../../formal/Fourth.lean) and the positive results under additional conditions remain valid. The [two numerical counterexamples](../../paper/audit.pdf) are independent of this proof. The [queue argument](../undecidability/diagonal.md) proves undecidability without using the reduction below.
 
 ## What is imported
 
