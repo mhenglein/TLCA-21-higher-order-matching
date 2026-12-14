@@ -259,7 +259,14 @@
     "StarDrive",
     "StarUnary",
     "StarTest",
-    "StarImage"
+    "StarImage",
+    "RootBit",
+    "RootOrder",
+    "RootContext",
+    "RootLoss",
+    "RootPower",
+    "RootStable",
+    "RootPart"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -443,6 +450,13 @@
     "Retraction.lean": "56afbdb3300b63ff781e549e5cf698658fca5e4a73a4638e4ca2e2d53339caa6",
     "Reuse.lean": "434cd36e859736eecbe701a412285330819e524ed550728edb5073aef71d093e",
     "Rigid.lean": "534fc7d7fd649ddeda6bef02301bebde5714c07e096c28aea6e15927dd121da5",
+    "RootBit.lean": "4172186f199c5f59c1cdb27ade38ff551e6f1a3150f68fc78695319fc7aba111",
+    "RootContext.lean": "59cfb4592a2ab42d54cf496b5a91435e9bb282bcbcbe2db80d7202d200398498",
+    "RootLoss.lean": "dcc818e3a39078bdb4e7ad15cb195c7f3ccda5b9caf18f075c782fdefc044f94",
+    "RootOrder.lean": "145b50926a8d09a02447d30f153214c3086937d0e4dbb5a01e6bab9c3c7b7686",
+    "RootPart.lean": "ab299abb7084c56046d592b6b9f3f7c33e0f57c0b1a99a4c4a870082f8a835d9",
+    "RootPower.lean": "725f0a16686ccd12251fbac6c65183b5cc8b05f403aa86547ec0ff1742b427da",
+    "RootStable.lean": "09d2f53da134a38da99e309c4137557d24f5d0d91594626a16fa6cf9e1f77aaa",
     "Routing.lean": "7420933a318c881059c4b2ba67756a5a3fa4599a30c0c9a07f3d48b8026fb338",
     "RowKripke.lean": "eac8d15de72ec2f305d905b74c094191c126e3a45e3ac80f5b3fba0b2a5eea7b",
     "RowMerge.lean": "d9e3c8a767d087821a599e27dc6067281c985ea26f8ed09438e1bd7c1bafdd68",
@@ -522,7 +536,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1906,
+  "exact_theorem_checks": 1945,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

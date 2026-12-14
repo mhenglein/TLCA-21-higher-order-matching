@@ -7332,5 +7332,148 @@
   "Matching.Star.image": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.RootBit.root": [
+    "propext"
+  ],
+  "Matching.RootBit.fix_right": [
+    "propext"
+  ],
+  "Matching.RootBit.fix_left": [
+    "propext"
+  ],
+  "Matching.RootBit.body": [
+    "propext"
+  ],
+  "Matching.RootBit.base": [
+    "propext"
+  ],
+  "Matching.RootBit.left": [
+    "propext"
+  ],
+  "Matching.RootBit.right": [
+    "propext"
+  ],
+  "Matching.RootBit.sides": [
+    "propext"
+  ],
+  "Matching.RootBit.append": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.both": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.transport": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.same": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.chain": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.preserve": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.query": [
+    "propext"
+  ],
+  "Matching.RootBit.calls": [
+    "propext"
+  ],
+  "Matching.RootBit.compare": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.exact_test": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.term": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.read": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.loss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.locked": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.opening": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.one_bit": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.fixed": [
+    "propext"
+  ],
+  "Matching.RootBit.to_goal": [
+    "propext"
+  ],
+  "Matching.RootBit.at_call": [
+    "propext"
+  ],
+  "Matching.RootBit.from_goal": [
+    "propext"
+  ],
+  "Matching.RootBit.reduction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.instance_test": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.uniform": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.valid_down": [
+    "propext"
+  ],
+  "Matching.RootBit.steady_loss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.fixed_obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.descend": [],
+  "Matching.RootBit.nest": [
+    "propext"
+  ],
+  "Matching.RootBit.local_call": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.RootBit.transmit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

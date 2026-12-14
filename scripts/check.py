@@ -52,7 +52,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "BlockSpace BlockRelation BlockBound BlockContext BlockTests BlockBind "
            "BlockRecover BlockEscape BlockPacket BlockCount BlockCore BlockSlice BlockGrowth "
            "CallCode CallTransmit CallFocus CallHead CallRoute CallSwitch CallRepeat "
-           "Star StarDrive StarUnary StarTest StarImage").split()
+           "Star StarDrive StarUnary StarTest StarImage "
+           "RootBit RootOrder RootContext RootLoss RootPower RootStable RootPart").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
