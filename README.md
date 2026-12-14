@@ -4,6 +4,8 @@
 
 **[Audit of Stirling’s proof (PDF)](paper/audit.pdf)** · [LaTeX](paper/audit.tex) · [Source notes](research/stirling.md)
 
+**Testing undecidability.** [One witness works for every rule count](research/undecidability/README.md) in the direct βη version of the five-test construction. The β-only reduction therefore needs a different encoding here. Neither direction is settled in general.
+
 **Interim results · 14 December 2026.** [Three calls](supplements/proof.md) to the same unknown have a width-one answer for every pair, yet the triple requires width two. The counterexample leaves the general stopping problem open.
 
 [Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
