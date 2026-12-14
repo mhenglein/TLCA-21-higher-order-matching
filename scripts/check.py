@@ -84,7 +84,19 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "ChoiceRows ChoiceParts ChoiceFocus ChoiceMaps ChoiceSplit ChoiceExpose "
            "ChoiceStatic ChoiceTemplate ChoiceHoles ChoiceReduce ChoiceList "
            "ChoiceBuild ChoiceAssemble ChoiceApply ChoiceFamily ChoiceSignals "
-           "ChoiceMarkers ChoicePair ChoiceForce ChoiceSingle ChoiceGates ChoiceLimit").split()
+           "ChoiceMarkers ChoicePair ChoiceForce ChoiceSingle ChoiceGates ChoiceLimit "
+           "TraceCutBase TraceCutWord TraceCutFirst TraceCutSites TraceCutGate "
+           "TraceCutPick TraceCutWidth TraceCutPaste TraceCutCore TraceCutOrder "
+           "TraceCutBound TraceCutProbe TraceCutSuite TraceCutDecision "
+           "TraceCutReentry TraceCutSingle TraceCutCell TraceCutMix TraceCutConverse "
+           "TraceCutFactor TraceCutColours TraceCutChange TraceCutDiagonal "
+           "TraceCutCompose TraceCutIsolate TraceCutGroup "
+           "CompleteHeadCost CompleteHeadReady CompleteHeadStep "
+           "CompleteHeadNormalize CompleteHeadPlan CompleteHeadEdit CompleteHeadRate "
+           "CompleteHeadLeast CompleteHeadPoint CompleteHeadSafe CompleteHeadRole "
+           "CompleteHeadHoles CompleteHeadImage CompleteHeadProject "
+           "CompleteHeadCheck CompleteHeadScan CompleteHeadInfer CompleteHeadWeight "
+           "CompleteHeadBound CompleteHeadDecision CompleteHeadExamples").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

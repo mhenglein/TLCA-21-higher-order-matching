@@ -1,44 +1,29 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/04d4024627e0fd8b65890f9e920ae1a91498cd34) · [Coordination issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/eb4d7ffc650a8c1a8e18d99b357a507d483e3c9f)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/d121d7dca22c864b7839295509bbfebf3758143c) · [Coordination issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/6a3c35a4becaa57cf8c4183fe5b2ce140bf47b60)
 
-Main is at `04d4024627e0fd8b65890f9e920ae1a91498cd34`. The research checkout was at `8ec26fad7f5070c44d6e45fd98505dc79197b89c` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `50d5b3ca344be172ab87bdce924b5a72fee9ebd4` and supersedes the earlier snapshot for that work. This draft uses source revision `50d5b3ca344be172ab87bdce924b5a72fee9ebd4` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-Start with research/choices.md and the TraceCut files. Check the common first visit at a cut when callbacks can reenter. Verify each added file and its imports before using a decision theorem. No general termination bound follows from a fixed width.
+Check the Callback modules against the compatible order-six decision in research/completions.md. Try an incompatible input and verify whether cheaper simultaneous tests suffice. The current proof does not establish general termination.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-- `formal/TraceCutBase.lean`
-- `formal/TraceCutBound.lean`
-- `formal/TraceCutCell.lean`
-- `formal/TraceCutChange.lean`
-- `formal/TraceCutColours.lean`
-- `formal/TraceCutConverse.lean`
-- `formal/TraceCutCore.lean`
-- `formal/TraceCutDecision.lean`
-- `formal/TraceCutFactor.lean`
-- `formal/TraceCutFirst.lean`
-- `formal/TraceCutGate.lean`
-- `formal/TraceCutMix.lean`
-- `formal/TraceCutOrder.lean`
-- `formal/TraceCutPaste.lean`
-- `formal/TraceCutPick.lean`
-- `formal/TraceCutProbe.lean`
-- `formal/TraceCutReentry.lean`
-- `formal/TraceCutSingle.lean`
-- `formal/TraceCutSites.lean`
-- `formal/TraceCutSuite.lean`
-- `formal/TraceCutWidth.lean`
-- `formal/TraceCutWord.lean`
+- `formal/CallbackFit.lean`
+- `formal/CallbackNatural.lean`
+- `formal/CallbackPoint.lean`
+- `formal/CallbackScore.lean`
+- `formal/CallbackSupply.lean`
+- `formal/CallbackTie.lean`
+- `formal/CallbackTree.lean`
