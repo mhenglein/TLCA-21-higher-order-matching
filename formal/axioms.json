@@ -5164,5 +5164,750 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Pieces.unshift": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.detect": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.no_marker": [
+    "propext"
+  ],
+  "Matching.Pieces.same_long": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.common_test": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.combine_long": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.recover_combine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Pieces.one_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.string_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.outside": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.string_once": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.string_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.bits_length": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.missing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.run_map": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.run_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.constant_level": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.frame_length": [
+    "propext"
+  ],
+  "Matching.StirlingBound.simple_const": [],
+  "Matching.StirlingBound.simple_apply": [],
+  "Matching.StirlingBound.simple_run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.fixed_env": [
+    "propext"
+  ],
+  "Matching.StirlingBound.simple_frame": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.simple_body": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.simple_answer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.invisible": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.nested": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.labels_length": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.supplied": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.fix_mem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.fix_fetch": [
+    "propext"
+  ],
+  "Matching.StirlingBound.capture_correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.capture_record": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.pair_length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.pair_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.capture_mem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.slots_lt": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.code_count": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.missing_call": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.sixteen": [
+    "propext"
+  ],
+  "Matching.StirlingBound.margin": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.few_codes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.enough_labels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.avoid_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.twice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.size_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.size_nine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.grows": [],
+  "Matching.StirlingBound.avoid_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.avoid_nine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.long_tree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.eval_tree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.select_long": [],
+  "Matching.StirlingBound.select_eval": [],
+  "Matching.StirlingBound.projection_long": [],
+  "Matching.StirlingBound.projection_eval": [
+    "Quot.sound"
+  ],
+  "Matching.StirlingBound.q_sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.q_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.tuple_head": [
+    "propext"
+  ],
+  "Matching.StirlingBound.tuple_eval": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.zLib_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.z_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.step_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.g_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.u_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.v_lookup": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.goal_long": [],
+  "Matching.StirlingBound.goal_eval": [],
+  "Matching.StirlingBound.test_long": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.test_eval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.witness_long": [],
+  "Matching.StirlingBound.witness_eval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.witness_conv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.solved": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.path_le": [
+    "propext"
+  ],
+  "Matching.StirlingBound.longest_path": [
+    "propext"
+  ],
+  "Matching.StirlingBound.origin": [],
+  "Matching.StirlingBound.finish": [],
+  "Matching.StirlingBound.more": [],
+  "Matching.StirlingBound.open_lam": [],
+  "Matching.StirlingBound.legal_cons": [],
+  "Matching.StirlingBound.legal_three": [],
+  "Matching.StirlingBound.legal_seven": [],
+  "Matching.StirlingBound.zero_spine": [],
+  "Matching.StirlingBound.rigid_cases": [
+    "propext"
+  ],
+  "Matching.StirlingBound.model_goal": [],
+  "Matching.StirlingBound.model_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.seven_ready": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.nine_ready": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.old_fetch": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.valid_three": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.valid_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.agree_val": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.agree_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.agree_ask": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.agree_low": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.step_apply": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.agree_high": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.three_body": [],
+  "Matching.StirlingBound.seven_body": [],
+  "Matching.StirlingBound.ground_args": [],
+  "Matching.StirlingBound.translate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.initial_valid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.small_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.exceeds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.seven_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.nine_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.printed_mono": [],
+  "Matching.StirlingBound.larger_mono": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.g_three": [],
+  "Matching.StirlingBound.next_seven": [
+    "propext"
+  ],
+  "Matching.StirlingBound.g_four": [
+    "propext"
+  ],
+  "Matching.StirlingBound.printed_zero": [
+    "propext"
+  ],
+  "Matching.StirlingBound.printed_seven": [
+    "propext"
+  ],
+  "Matching.StirlingBound.seven_small": [
+    "propext"
+  ],
+  "Matching.StirlingBound.no_exclusion_small": [],
+  "Matching.StirlingBound.geom_lt": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.geom_pos": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.positive_factor": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.log_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.room": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.positive_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.room_eight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.nine_small": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Reduces.conv": [],
+  "Matching.StirlingBound.reduces_sub": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.before": [],
+  "Matching.StirlingBound.unknown_ok": [],
+  "Matching.StirlingBound.symbol_ok": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.reduction_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.closed_reaches": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.output_result": [],
+  "Matching.StirlingBound.witness_beta": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.beta_pair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_run": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_select": [],
+  "Matching.StirlingBound.single_projection": [],
+  "Matching.StirlingBound.single_qs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_tuple": [
+    "propext"
+  ],
+  "Matching.StirlingBound.single_zs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.one_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.one_nine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_goal": [],
+  "Matching.StirlingBound.single_test": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.single_witness": [
+    "propext"
+  ],
+  "Matching.StirlingBound.no_forbidden": [],
+  "Matching.StirlingBound.dimensions_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.dimensions_nine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.child_append": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.arena_size": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.goal_shape": [],
+  "Matching.StirlingBound.Game.direction_count": [],
+  "Matching.StirlingBound.Game.descend_bound": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.moves_bound": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.deterministic": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.stopped": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.unique": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.complete_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.complete_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.plays_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.plays_once": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.play_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.advance": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.end_final": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.single_arg": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.next_child": [],
+  "Matching.StirlingBound.Game.gameB": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.gameA": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.gameC": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.prepared_good": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.add_entry": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.base_ready": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.syntax_width": [],
+  "Matching.StirlingBound.Game.lambda_ready": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.app_sites": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.spine_app": [
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.typed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.closed_good": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.finite_play": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.complete_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.Game.play_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.BetaEq.conv": [],
+  "Matching.StirlingBound.Reduces.betaEq": [],
+  "Matching.StirlingBound.source_included": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.source_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.minimum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.failure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.estimate_seven": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.estimate_nine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.order_seven_counterexample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.positive_counterexample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.printed_fails": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.positive_fails": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.seven_any_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.StirlingBound.nine_any_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

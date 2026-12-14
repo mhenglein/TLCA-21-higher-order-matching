@@ -39,7 +39,11 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "PartialTarget Separation AllContexts ProbeWidth InnerTest "
            "GroundSite GroundBranch GroundDecision DelayedDecision DelayedZero "
            "RepeatedFeed FeedCheck FeedCases "
-           "Permissions CallSupport CallBound CallTags CallChecks PieceTests").split()
+           "Permissions CallSupport CallBound CallTags CallChecks PieceTests "
+           "RowMerge StirlingBoundTables StirlingBoundCalls StirlingBoundCount StirlingBoundSizes "
+           "StirlingBoundTerms StirlingBoundWitness StirlingBoundSyntax StirlingBoundEnvironments "
+           "StirlingBoundLower StirlingBoundArithmetic StirlingBoundBeta StirlingBoundParameters "
+           "StirlingBoundGame StirlingBoundTermination StirlingBound").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
