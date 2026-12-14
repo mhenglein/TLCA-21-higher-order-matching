@@ -4783,6 +4783,176 @@ leaves $C_i$ at the root on row $i$. The prefix consists of one
 node, while the target grows. A bound depending on the target remains possible.
 
 
+\newsection{One target position at a time}\label{onefocus}
+
+We now give a different sufficient condition. It asks for a width
+bound on just the initial part of a body needed by \emph{one}
+target position. Other tests must still pass. There is no
+minimality assumption.
+
+\block{Order the sites.}
+Fix the input $P$ and long target $T$. List its ground sites
+$t_1,\ldots,t_N$ in preorder, so proper descendants always come
+later. Equal subterms at different addresses have different
+indices. Keep the original enclosing context $\Omega_j$ at each
+site $t_j$. Take as alphabet the input constants with ground
+spares, and as type set the subtypes of the types of the unknowns and
+input constants and of all types in the long input, including $T$.
+We need spares only for these atoms. Let $A$ be the maximum
+outer arity in this finite set.
+
+\block{Lists at stage $j$.}
+Take a context $\Gamma$ of these types, with at most $q$
+function variables and any finite number of ground variables.
+A test consists of an index $l\ge j$ and a substitution $e$ for
+$\Gamma$ by terms in $\Omega_l$. Ask for a single long ground
+body $s$ over $\Gamma$ and the alphabet with
+$\nf(s[e])=t_l$ on every test. All requested sites must have
+the result atom of $s$. The list is finite. The substitutions
+can use arbitrary terms of the right types. The body uses no
+free variables outside $\Gamma$. Unlike Section 83
+we keep the actual targets and test ground arguments directly.
+
+\block{The proposed bound.}
+On a test with $l=j$, cut a ground occurrence $w$ of $s$ to a
+fresh marker of its type before applying $e$. Mark $w$ if on
+at least one such test the output is precisely the marker.
+A marker strictly below a head does not qualify. Measure the
+number of distinct free function variables at the root of each
+marked body, including those from $\Gamma$.
+
+\begin{theorem}\label{focussuffices}
+Suppose a computable $g(P,j,q)$ suffices for this measure in
+\emph{one} solution of each solvable list at stage $j$. Then
+unrestricted matching is decidable. A sufficient bound on full
+width at stage $j$ is
+\[
+ \begin{aligned}
+ W(N+1,q)&=q,\\
+ k&=\max\{q,g(P,j,q)\},\\
+ W(j,q)&=\max\{k, W(j+1,k+A)\}.
+ \end{aligned}
+\]
+\end{theorem}
+We have no computable $g$. It must be uniform over
+the lists, including new assignments to functions bound inside
+the answer. Bounding one chosen assignment at the site would
+not give the hypothesis.
+
+\block{A test at one address.}
+Use $W_{1,0}=x(\lambda y.y\,(x\,(\lambda z.d)))$ from Section 14.
+Test $x=x_i$ at $A_i(1)$ for $i=1,2$, processing $A_1(1)$ first.
+Cutting the body under $\lambda y$ gives $C_1\,p\,p$ on the first
+test, with marker $p$. Only the root is marked. The child must
+still produce both $F(C_1\,d\,d)$ and $G(C_1\,d\,d)$, for different
+arguments $y$. These are later sites. The other row concerns
+a sibling, also later in preorder.
+
+\newsection{Why removal of a site is safe}\label{focusproof}
+
+\begin{proof}[Proof of Theorem~\ref{focussuffices}]
+Induct backwards on $j$. Empty lists admit the spare. If no test
+uses site $j$, use the next stage with allowance $k+A\ge q$.
+Otherwise choose $s$ by the hypothesis. The marked bodies include
+the root and are closed under ancestors by the marker argument
+of Section 84. Take all first unmarked ground children of marked
+bodies. They are disjoint. Each child $w$ has at most $k+A$
+free functions. Besides those free in the parent there is only
+the child's leading block of argument binders.
+
+For each such $w$ list its free variables as $\Theta_w$.
+Replace it by $p_w\,\Theta_w$ with a distinct fresh variable,
+using long arguments. Filling $p_w$ with $b_w=\lambda\Theta_w.w$
+restores that child. On each test normalize after applying $e$
+but with all $p_w$ free. At site $j$ the head cannot be any
+$p_w$. Otherwise filling just that variable by the constant
+marker function and restoring the rest would give the whole
+marker. This contradicts the choice of $w$. Hence the head is
+fixed even after arbitrary replacements of the other children.
+
+For $b_w$ retain all successful argument tuples at all later
+sites of the right atom. As in Section~\ref{mergesite}, keep
+one actual tuple per vector of values in each site's finite
+model, including the ground coordinates. The resulting finite
+list over $\Theta_w$ at stage $j+1$ has witness $w$. Induction
+gives a body of width at most $W(j+1,k+A)$. By separation at
+each site it still passes every retained and omitted successful
+tuple. This argument never needs to compute the list.
+
+Reinsert these bodies one at a time. On each test use the
+proof of Proposition~\ref{sitepass} in the site's context.
+For $l>j$ every exposed call is at $t_l$ or below it.
+For $l=j$ the fixed head persists throughout expansion, so
+all exposed calls are strictly below $t_j$. Thus all calls
+need only the later sites, even after earlier replacements.
+Equivalently, place the test in $T$ at its own address and
+perform the expansions there. The variables $p_w$ occur only
+inside that test. No new free variable is added to the parent.
+Partial head applications use a subset of the full spine's
+variables, and surrounding lambdas can only remove variables.
+This proves the width bound throughout.
+
+Finally take a long solution over the alphabet by Section 2.
+For each component abstracted over its leading parameters,
+use all successful site tuples as above, reduced to finitely many.
+Apply stage one with $q$ the number of its function parameters.
+Proposition~\ref{sitepass} permits each replacement in turn.
+Take the maximum over components, or zero for none, and use
+Theorem~\ref{live}.
+\end{proof}
+
+
+\newsection{How many tests need the one-site bound?}\label{focusprofiles}
+
+The number of rows and even the number of ground parameters in
+Section~\ref{onefocus} can be bounded before asking for $g$.
+Let $D$ be the maximum of one and the sizes $|F_t(B)|$ for all
+ground sites and parameter types in the finite set.
+Put
+\[
+             L(q)=D^q\sum_t\hdc(t),\qquad R(q)=D^{q+L(q)}.
+\]
+
+\begin{prop}\label{focusfinite}
+It suffices in Theorem~\ref{focussuffices} to assume the bound
+for lists with at most $L(q)$ ground parameters and at most
+$R(q)$ tests at each site.
+\end{prop}
+\begin{proof}
+At the beginning of each induction step start with any solution.
+At each site group the tests by the values of just the function
+arguments. Choose one actual vector of function terms per group,
+at most $D^q$ per site. Keep the ground parameters as distinct
+names fresh for the list and solution. The symbolic output of
+each chosen row has at most $\hdc(t)$ heads, since restoring its
+ground inputs gives $t$ by Section~\ref{pieces}.
+
+Thus at most $L(q)$ different names survive in all these outputs
+together. Replace the other parameters in the body by ground spares.
+This leaves all symbolic outputs unchanged, by substitution for
+the absent names. Restoring ground terms and switching to any
+function terms of the same group still gives the requested site.
+So the list restricted to the remaining parameters has a solution.
+
+Now at each site keep one test per full vector of values, at
+most $R(q)$. Apply the induction step of Section~\ref{focusproof}
+to this shorter list. In particular, compute the marked part
+only for this list. After all its children have been rebuilt, the
+\emph{completed} answer passes the omitted tests by finite-model
+separation. It may ignore the deleted parameters. We need no
+transfer of the marks themselves.
+\end{proof}
+
+\block{A finite existence argument.}
+For fixed $P,j,q$ there are now finitely many type lists and
+sets of such vectors, up to renaming parameters. At each solvable
+set one full witness suffices for all its realizations, since
+success on each tuple depends only on its vector at that site.
+The maximum of these widths exists. This gives no algorithm for
+computing it. Neither the selection of actual tuples nor the test
+for solvability of each set follows just from finiteness.
+
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -4826,7 +4996,8 @@ the mathematics and the code. There has been no external peer review.
 A computable width bound within the exceptional pieces of
 Section~\ref{piecewidth} would suffice. Other possible routes are
 Sections~\ref{testbound}, \ref{siterows}, \ref{permlimit} and \ref{rowsplitresult}.
-The companion audit treats the game proof separately.
+Theorem~\ref{focussuffices} reduces the question to the initial part
+needed at one target site. The companion audit treats the game separately.
 
 \begingroup
 \small
