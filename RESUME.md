@@ -1,12 +1,12 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/d121d7dca22c864b7839295509bbfebf3758143c) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/f48033a0bd40c89160de4d5d6102c693af71d05f)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/83bc27a8231f54317db5b13e93ed065702628f10) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/3e1df69c5a6717b4c6640008d6729950c490edfb)
 
-Main includes the verified work through `50d5b3ca344be172ab87bdce924b5a72fee9ebd4` and supersedes the earlier draft for those results. This snapshot uses research revision `50d5b3ca344be172ab87bdce924b5a72fee9ebd4` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `efdad9d0ed38046a3b5cf7d3170f8fb78b9a9d5f` and supersedes the earlier draft for those results. This snapshot uses research revision `efdad9d0ed38046a3b5cf7d3170f8fb78b9a9d5f` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-Check the Callback modules on incompatible calls. Verify that cheaper simultaneous tests cover the failed replacement without disturbing the other calls. Compatibility through order six on main leaves unrestricted termination open.
+Main bounds individual edits under the specified probe conditions. Review the proposed width proof for several unary callbacks, including reinsertion and the exact parameter types. Regenerate the verification receipt after a clean replay. General termination and the disputed published argument remain unresolved.
 
 ## Verification
 
@@ -20,24 +20,42 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/CallbackApply.lean`
-- `formal/CallbackChanges.lean`
-- `formal/CallbackCold.lean`
-- `formal/CallbackDetect.lean`
-- `formal/CallbackFamily.lean`
-- `formal/CallbackFit.lean`
-- `formal/CallbackLift.lean`
-- `formal/CallbackNatural.lean`
-- `formal/CallbackPoint.lean`
-- `formal/CallbackProbe.lean`
-- `formal/CallbackProper.lean`
-- `formal/CallbackReal.lean`
-- `formal/CallbackReset.lean`
-- `formal/CallbackScore.lean`
-- `formal/CallbackStatic.lean`
-- `formal/CallbackSubstitute.lean`
-- `formal/CallbackSupply.lean`
-- `formal/CallbackTie.lean`
-- `formal/CallbackTree.lean`
-- `formal/CallbackUnary.lean`
-- `formal/CallbackValue.lean`
+- `STATE.md`
+- `formal/CallbackBind.lean`
+- `formal/CallbackBound.lean`
+- `formal/CallbackBranch.lean`
+- `formal/CallbackBudget.lean`
+- `formal/CallbackChoice.lean`
+- `formal/CallbackCode.lean`
+- `formal/CallbackCurry.lean`
+- `formal/CallbackCut.lean`
+- `formal/CallbackDecide.lean`
+- `formal/CallbackDraw.lean`
+- `formal/CallbackEntries.lean`
+- `formal/CallbackExamples.lean`
+- `formal/CallbackFixed.lean`
+- `formal/CallbackFold.lean`
+- `formal/CallbackInk.lean`
+- `formal/CallbackPaid.lean`
+- `formal/CallbackPart.lean`
+- `formal/CallbackPath.lean`
+- `formal/CallbackPrice.lean`
+- `formal/CallbackProgram.lean`
+- `formal/CallbackRates.lean`
+- `formal/CallbackRigid.lean`
+- `formal/CallbackRowTerm.lean`
+- `formal/CallbackSafe.lean`
+- `formal/CallbackSequence.lean`
+- `formal/CallbackShrink.lean`
+- `formal/CallbackSlots.lean`
+- `formal/CallbackSmall.lean`
+- `formal/CallbackSumRate.lean`
+- `formal/CallbackSums.lean`
+- `formal/CallbackTerm.lean`
+- `formal/CallbackVector.lean`
+- `formal/CallbackWidth.lean`
+- `formal/axioms.json`
+- `research/INDEX.md`
+- `research/callback-width.md`
+- `research/callbacks.md`
+- `scripts/check.py`

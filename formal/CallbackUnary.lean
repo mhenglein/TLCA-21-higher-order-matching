@@ -25,13 +25,13 @@ theorem feed_ground {f : Family (O i ⇒ b)} {v : Measure}
     (h : Static E (O i ⇒ b) d f) (p : Strong E (O i) d v) : Static E b d (use f v) := by
   induction b generalizing d with
   | atom j =>
-    have g := h.2 _ (Nat.le_succ d) _ (real_dot i (Nat.lt_succ_self _))
+    have g := h.2 _ (Nat.le_succ d) _ (real_dot i (Nat.lt_succ_self _)) (cold_dot _ _)
     have r : ∀ j, Real (D 0) d (f j) := h.real
     exact ⟨fun _ => (h.real _).apply (p.real _),transport r (Strong.safe g) p.safe⟩
   | arr b c _ ih =>
     refine ⟨fun j => (h.real j).apply (p.real j),?_⟩
-    intro n l z g
-    exact ih (static_cross (h.more l) g) (p.more l)
+    intro n l z g e
+    exact ih (static_cross (h.more l) g e) (p.more l)
 
 theorem Static.low (h : Static E a d x) (l : a.order ≤ 2) : Strong E a d x := by
   induction a generalizing d with
