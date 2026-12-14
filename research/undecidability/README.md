@@ -18,8 +18,8 @@ by recording which observer supplied the answer.
 
 The key [equivalence](AdvReduction.lean#L357) turns acceptance by a finite
 binary queue machine into solvability of [one equation](equation.md).
-The [one unknown](AdvBareWitness.lean#L345) has order eight. Its register arity
-grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean#L404)
+The [one unknown](AdvBareWitness.lean#L387) has order eight. Its register arity
+grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean#L446)
 use just two ground atoms and no constants. The converse covers
 arbitrary well-typed replacements. Open solutions give the same answer.
 
@@ -41,7 +41,7 @@ From the repository root, for the one-atom theorem with target Church two, run
 python3 -B research/undecidability/check.py --direct
 ```
 
-This builds 47 modules and audits 1,157 local theorems. For the
+This builds 47 modules and audits 1,164 local theorems. For the
 order-eight theorem with the continuation target, run
 
 ```sh
@@ -51,7 +51,7 @@ python3 -B research/undecidability/check.py --proof
 This checks the independent fixed-target theorem end to end. Its
 40 modules include six [foundations](../../formal) and 34 queue
 modules. The check starts in an empty directory, treats warnings as
-errors, audits all 984 local theorems against the three permitted
+errors, audits all 991 local theorems against the three permitted
 core axioms and runs `leanchecker --fresh` on the entire import tree.
 There is no external download in this command.
 
@@ -63,7 +63,7 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit both selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,679 local theorems across 57 queue files and builds 85
+  It audits 1,720 local theorems across 59 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
@@ -104,11 +104,13 @@ unbounded length.
 
 ## Other results and proof history
 
-* The [observer argument](AdvMarker.lean#L158) replaces `q t = r` by
+* The [observer argument](AdvMarker.lean#L159) replaces `q t = r` by
   `z (λy. g (q y)) = g r`. It works with arbitrary parameters and
   answer types. The observer `g` is a fresh variable of a possibly
   familiar type. First cancel its outer call. Then set `g` to a constant
-  function to remove any dependence on the parameters inside `t`.
+  function to remove any dependence on the parameters inside `t`. The [queue specialization](AdvMarkerQueue.lean#L175)
+  takes the order to nine. Its [type and occurrence checks](AdvMarkerFragment.lean#L112)
+  also cover the earlier two-atom target.
 * [Single occurrence](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
   works independently of queue machines.

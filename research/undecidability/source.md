@@ -84,7 +84,7 @@ and reading the full target give [reach_iff](AdvThue.lean#L255).
    including ordinary renaming, application and abstraction.
 3. [Assemble the equation](AdvReduction.lean#L253) from the two lists of
    test terms. The [control theorem](control.md) handles any solution.
-   The [syntax check](AdvBareWitness.lean#L404) includes the types of
+   The [syntax check](AdvBareWitness.lean#L446) includes the types of
    subterms and a complete set of pure witnesses. The translated
    problem has a single order-eight unknown and order-seven result.
 

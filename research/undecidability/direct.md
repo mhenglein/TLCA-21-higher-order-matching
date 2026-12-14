@@ -88,12 +88,12 @@ cannot assume these terms respect the intended input boundaries.
   this fact only on the constant assignment c. The operation calls the
   child only at the pair (c,c) there. [The proof](AdvDirectWitness.lean#L30)
   avoids a stronger and unnecessary claim about arbitrary SAME rows.
-* [Syntax certificate](AdvDirectFragment.lean#L287). All types in both
+* [Syntax certificate](AdvDirectFragment.lean#L253). All types in both
   sides use just atom zero. Every subterm has order at most seven.
   This includes any intermediate redexes. The same bounds hold for the
-  [witness family](AdvDirectFragment.lean#L310). Neither side nor these
+  [witness family](AdvDirectFragment.lean#L276). Neither side nor these
   witnesses contain constants. Arbitrary solutions and pure witnesses
-  give [the same solvability answer](AdvDirectFragment.lean#L326).
+  give [the same solvability answer](AdvDirectFragment.lean#L292).
 * [Printer](AdvDirectMachine.lean#L225). A finite program prints the
   unknown type, the full left side and the numeral. Each row binds
   the result of one call to the unknown. The three uses of an operation

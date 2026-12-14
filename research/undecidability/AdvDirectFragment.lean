@@ -63,54 +63,20 @@ theorem fits_goal (d) : Fits (Goal d) :=
     (lam_type (small_visit _) (lam_type (small_visit _) (lam_type (small_visit _)
       (wide small_A))))))
 
-def Simple : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, _, .var _ => True
-  | _, _, .con _ => False
-  | _, _, .app f t => Simple f ∧ Simple t
-  | _, _, @Tm.lam a _ _ t => Small a ∧ Simple t
-
-def Every : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, a, .var _ => Fits a
-  | _, _, .con _ => False
-  | _, b, .app f t => Fits b ∧ Every f ∧ Every t
-  | _, _, @Tm.lam a _ b t => Fits (a ⇒ b) ∧ Every t
+def Simple (t : Tm Γ a) := Fragment.Binders Small t
+def Every (t : Tm Γ a) := Fragment.All Fits t
 
 def ContextFits (Γ : Ctx) := ∀ {a : Ty}, Var Γ a → Fits a
 
-theorem fits_type {t : Tm Γ a} (h : Every t) : Fits a := by
-  cases t with
-  | var => exact h
-  | con => exact False.elim h
-  | app | lam => exact h.1
+theorem fits_type {t : Tm Γ a} (h : Every t) : Fits a := Fragment.result h
 
-theorem every {t : Tm Γ a} (h : Simple t) (g : ContextFits Γ) : Every t := by
-  induction t with
-  | var i => exact g i
-  | con => exact False.elim h
-  | app f x ih k =>
-    have l := ih h.1 g
-    exact ⟨codomain (fits_type l),l,k h.2 g⟩
-  | lam _ ih =>
-    have l := ih h.2 (by
-      intro b i
-      cases i with
-      | vz => exact wide h.1
-      | vs j => exact g j)
-    exact ⟨lam_type h.1 (fits_type l),l⟩
+theorem every {t : Tm Γ a} (h : Simple t) (g : ContextFits Γ) : Every t :=
+  Fragment.inspect h g wide codomain lam_type
 
-theorem no_symbol {t : Tm Γ a} (h : Simple t) : symbols t = [] := by
-  induction t with
-  | var => rfl
-  | con => exact False.elim h
-  | app _ _ l r => rw [symbols,l h.1,r h.2]; rfl
-  | lam _ l => exact l h.2
+theorem no_symbol {t : Tm Γ a} (h : Simple t) : symbols t = [] := Fragment.no_symbol h
 
-theorem simple_ren {t : Tm Γ a} (h : Simple t) (ρ : Ren Γ Δ) : Simple (ren ρ t) := by
-  induction t generalizing Δ with
-  | var => trivial
-  | con => exact False.elim h
-  | app _ _ l r => exact ⟨l h.1 ρ,r h.2 ρ⟩
-  | lam _ l => exact ⟨h.1,l h.2 (rlift ρ)⟩
+theorem simple_ren {t : Tm Γ a} (h : Simple t) (ρ : Ren Γ Δ) : Simple (ren ρ t) :=
+  Fragment.rename h ρ
 
 theorem simple_word {f : Tm Γ U} {x : Tm Γ o} (h : Simple f) (k : Simple x) (n) :
     Simple (Powers.word f x n) := by
