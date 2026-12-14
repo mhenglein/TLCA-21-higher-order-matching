@@ -117,7 +117,12 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "CallbackExamples "
            "TwinWord TwinRel TwinMatch TwinPower TwinMix TwinTest TwinProduct "
            "TwinForce TwinInput TwinTyped TwinTrials TwinLong TwinGroup TwinScan "
-           "TwinObstruction TwinRebuild TwinTwo").split()
+           "TwinObstruction TwinRebuild TwinTwo "
+           "StretchTrial StretchSpan StretchRegular StretchPath StretchFormal "
+           "StretchCost StretchSample StretchCover StretchObserve StretchLocal "
+           "StretchRates StretchTop StretchWalk StretchSegments StretchPlan "
+           "StretchEdit StretchDiscount StretchSplit StretchCheaper StretchBare "
+           "StretchCompatible StretchControl StretchMinimum StretchShorten").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
