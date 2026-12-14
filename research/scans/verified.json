@@ -3,10 +3,13 @@
   "upstream": "https://github.com/agent-tsukada/hom-lean",
   "revision": "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0",
   "upstream_lean_sha256": "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635",
-  "imported_sources_sha256": "4bea76fad93993ae0fbd3bc99a44fcd2437f082a484cfafe16c90325860ae56e",
+  "imported_sources_sha256": "025cd3408c9ca7a6b93d8aa02b0ba8d3d3aa86b074f6064df28600ece2b22c1a",
   "modules": {
     "external": [
       "AsciiNotation",
+      "Computability.Programs",
+      "Computability.Lists",
+      "Computability.Numbers",
       "GroundConversion",
       "TypedSpines",
       "PaperSyntax",
@@ -15,6 +18,12 @@
       "Chain",
       "ChainSemantics",
       "Surface",
+      "PCP",
+      "PostInterface",
+      "BinaryCards",
+      "RowHistory",
+      "PointedRows",
+      "TapeMachine",
       "TwoValued",
       "Deduplication",
       "Body",
@@ -44,7 +53,6 @@
       "ExtractedWord",
       "FirstCalibration",
       "QueryFragment",
-      "PCP",
       "OrderQueries",
       "DoubleScan",
       "GapQueries",
@@ -60,26 +68,33 @@
       "TripleVisit",
       "Encoding",
       "Reduction",
-      "Computability.Programs",
-      "Computability.Lists",
-      "Computability.Numbers",
-      "PostInterface",
-      "BinaryCards",
-      "RowHistory",
-      "PointedRows",
-      "TapeMachine",
       "HaltingReduction",
       "MachineDiagonal",
       "MachineEncoding",
       "BinarySyntax",
       "Computability.Printing",
+      "Computability.Regular",
+      "Computability.Control",
+      "Computability.Pointed",
+      "Computability.Tape",
+      "Computability.Bank",
+      "Computability.StackLanguage",
+      "Computability.TreeBits",
+      "Computability.Registers",
+      "Computability.TreeRead",
+      "Computability.StackPacking",
       "Computability.Alphabet",
       "Computability.Templates",
       "Computability.PCPPrinter",
+      "Computability.Histories",
+      "Computability.ProgramCards",
+      "Computability.Evaluator",
+      "Computability.Universal",
+      "Computability.Diagonal",
+      "NormalForms",
       "SymbolicTelescope",
       "WitnessRoundtrip",
       "PhysicalIndices",
-      "NormalForms",
       "Visit.Spines",
       "Visit.Terms",
       "Visit.Semantics",
@@ -93,21 +108,6 @@
       "MatchingSyntax",
       "PaperAlphabet",
       "PaperInstance",
-      "Computability.Regular",
-      "Computability.Control",
-      "Computability.Pointed",
-      "Computability.Tape",
-      "Computability.Bank",
-      "Computability.StackLanguage",
-      "Computability.TreeBits",
-      "Computability.Registers",
-      "Computability.TreeRead",
-      "Computability.StackPacking",
-      "Computability.Histories",
-      "Computability.ProgramCards",
-      "Computability.Evaluator",
-      "Computability.Universal",
-      "Computability.Diagonal",
       "Computability.MachineSimulation"
     ],
     "formal": [
@@ -118,12 +118,19 @@
       "Support",
       "Search",
       "FiniteModel",
+      "RowKripke",
       "Tables",
+      "Positive",
+      "RowOrder",
       "Saturation",
       "Decide",
       "Rank",
       "Interpolation",
       "Binders",
+      "RowTransfer",
+      "OneWorld",
+      "Packing",
+      "LimitTest",
       "Visibility",
       "Dependence",
       "Observe",
@@ -219,7 +226,6 @@
       "TraceCutCore",
       "TraceCutOrder",
       "TraceCutBound",
-      "Positive",
       "Probes",
       "TraceCutProbe",
       "TraceCutSuite",
@@ -234,27 +240,59 @@
       "TraceCutGroup"
     ],
     "bridge": [
+      "ScanLimitTable",
+      "ScanBoundedSearch",
+      "ScanBoundedWords",
+      "ScanLimitTree",
+      "ScanLimitData",
+      "ScanLimitMapTab",
+      "ScanLimitMapRows",
+      "ScanLimitOps",
       "ScanJoin",
       "ScanEmbed",
       "ScanCollapse",
       "ScanValues",
       "ScanRows",
       "ScanPost",
+      "ScanLimitSeed",
+      "ScanLimitMap",
+      "ScanLimitType",
+      "ScanLimitAccess",
+      "ScanLimitLegal",
+      "ScanLimitArrow",
+      "ScanLimitBuild",
+      "ScanLimitFamily",
       "ScanSyntax",
       "ScanParse",
       "ScanBits",
       "ScanWrite",
       "ScanPrintRows",
+      "ScanLimitPrintBase",
+      "ScanLimitPrintRows",
+      "ScanLimitPrint",
+      "ScanLimitEval",
+      "ScanLimitLine",
+      "ScanLimitRows",
+      "ScanLimitFit",
+      "ScanLimitSize",
+      "ScanLimitFinite",
+      "ScanLimitProgram",
+      "ScanLimitModelPure",
       "ScanEffective",
       "ScanSignature",
+      "ScanLimitModelSeed",
+      "ScanLimitModel",
       "ScanMachine",
+      "ScanLimitDivergeSquare",
+      "ScanLimitDivergeLoop",
+      "ScanLimitDivergeProgram",
+      "ScanLimitDivergeTuple",
+      "ScanLimitDiverge",
       "ScanCharge",
       "ScanChargeHeads",
       "ScanChargeRoles",
       "ScanChargeTerms",
       "ScanChargeRead",
-      "ScanBoundedSearch",
-      "ScanBoundedWords",
       "ScanBounded",
       "ScanShort",
       "ScanNoWidth",
@@ -269,7 +307,8 @@
       "ScanVisitDemand",
       "ScanVisitDiagonal",
       "ScanVisitChallenge",
-      "ScanVisitMachine"
+      "ScanVisitMachine",
+      "ScanLimitFailure"
     ]
   },
   "axioms": {
@@ -309,6 +348,481 @@
       "propext"
     ],
     "Matching.Scan.Bounded.test_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.adjust_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.adjust_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.entry_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.enumerate_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.layer_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.pack": [],
+    "Matching.Scan.Limit.MapRows.seed_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.MapRows.seed_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.CanPrint.move": [],
+    "Matching.Scan.Limit.Printer.base": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.finalRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.first": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.gap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.internal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.line_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.nextRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.orderRow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.pick": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.reindex": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.system": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Printer.tail": [],
+    "Matching.Scan.Limit.Tab.complete": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.Tab.hit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.TermData.run_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.TermData.run_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.accepts_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.action_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.advance_eval": [],
+    "Matching.Scan.Limit.after_eval": [],
+    "Matching.Scan.Limit.all_values": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.arrow_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.bag_items": [],
+    "Matching.Scan.Limit.build_fn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.build_tag": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.call_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.captures": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.checks_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.count_forever": [],
+    "Matching.Scan.Limit.count_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.diverges": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_accepts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_action": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_all_below": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_arrow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_bag": [],
+    "Matching.Scan.Limit.eff_bit": [],
+    "Matching.Scan.Limit.eff_build": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_call": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_checks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_every": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_examine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_family": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_fits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_flatten": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_found": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_get": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_items": [],
+    "Matching.Scan.Limit.eff_iter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_legal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_lift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_new": [],
+    "Matching.Scan.Limit.eff_old": [],
+    "Matching.Scan.Limit.eff_passes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_pull": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_realizable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_sizeTag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_square": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_stable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_typeTag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.eff_yes": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.every_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.examine_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.family_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.feed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.fits_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.found_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.get_app": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.get_fn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.impl": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.items_bag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.items_list": [],
+    "Matching.Scan.Limit.iter_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.legal_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.lift_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.maps_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.maps_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.matches_win": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_diagonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_escapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_fixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_holds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_join": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_ok": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_pull": [],
+    "Matching.Scan.Limit.model_pure": [],
+    "Matching.Scan.Limit.model_retained": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_row": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_semidecide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_survives": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.model_tab": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.never_stops": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.ordered_failure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.pass_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.permanent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.point_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.pull_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.read_graph": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.render_eff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.shut": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.sized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.square_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.stable_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.target": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.ty_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.unambiguous": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.value_eff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.value_tag": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Matching.Scan.Limit.visit": [
+      "propext"
+    ],
+    "Matching.Scan.Limit.yes_fn": [
       "Quot.sound",
       "propext"
     ],
@@ -832,6 +1346,6 @@
     ]
   },
   "fresh_replay": [
-    "ScanVisitMachine"
+    "ScanLimitFailure"
   ]
 }

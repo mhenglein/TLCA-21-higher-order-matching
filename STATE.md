@@ -1,14 +1,16 @@
 # Research status on 14 December 2026
 
-[Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
+[Read the paper](paper/paper.pdf) · [Edit the source](paper/paper.tex) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-14.md)
 
 ## Decision status
 
 **Undecidable.** The [checked single-equation reduction](research/scans/README.md) from binary PCP uses [Tsukada’s formalization](https://github.com/agent-tsukada/hom-lean). It rules out a general Turing decider already at order five over one atom. The earlier PDFs and notes record the search for a positive proof and the separate numerical audit. Dates and open questions there should be read historically. [No computable width suffices](research/scans/ScanNoWidth.lean) even on the reduction image. Earlier decidable fragments remain valid.
 
-**Next question.** Seek an explicit unsolvable input surviving every stage of [the relaxed search](formal/LimitTest.lean). The machine theorem alone does not name such an input. External review of the audit remains welcome.
+**Next question.** Does undecidability persist under the promise of passing all [finite model tests](research/scans/limit.md)? External review of the audit remains welcome.
 
 ## Established
+
+* [A permanent failure](research/scans/limit.md). The checked diagonal specifies a single unsolvable fifth-order instance with every OneWorld stage equal to none. Even before readback, one fixed assignment wins in its finite target frame and passes every valid seed. No candidate realizes it. The construction supplies the program existentially.
 
 * [One ordered group](research/scans/README.md#one-ordered-group-is-enough). In the original rows one fixed trial supplies a prefix of every visit word, repetitions included. Satisfying the first trial and satisfying all others each cost width zero. Their simultaneous realization is undecidable. [An estimator-dependent table](research/scans/ScanVisitChallenge.lean) defeats any proposed total width program.
 
