@@ -148,10 +148,18 @@ def moveB (m : Nat) (t : Site) (r : Demand) (θ ξ : Stack) : List Position :=
     descend r t (fun child => ⟨m+1,child,.args [] ⟨false,r.bit⟩,θ,ξ⟩)
   else []
 
+def blockWidth (s : Site) :=
+  let .mk n _ _ := s.node
+  n
+
+/-- After C3, a ground left subterm can still face a higher-type
+    variable node. It binds nothing, even if that node has children. -/
+def actuals (l t : Site) : List Site := if blockWidth l = 0 then [] else children t
+
 /-- Figure 3C. In C3 the left subterm changes while t stays put.
     In C4 the saved subtree supplies the next lambda block and theta. -/
 def moveC (m : Nat) (t l : Site) (r : Demand) (θ ξ : Stack) : List Position :=
-  let ξ' := bind ξ (children t) θ m
+  let ξ' := bind ξ (actuals l t) θ m
   match label l with
   | .con a i =>
     if a = o then

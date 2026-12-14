@@ -1,6 +1,6 @@
 import StirlingBoundArithmetic
 import StirlingBoundBeta
-import StirlingBoundGame
+import StirlingBoundTermination
 
 /-!
 Theorem 9.11, restricted to two positive equations at one atom.
@@ -88,6 +88,7 @@ structure Failure (p : Experiment I A) (n δ D : Nat) (H : I → Bool) : Prop wh
   lhs₀ : Single (test p star) ∧ Long (test p star)
   lhs₁ : Single (test p (changed H)) ∧ Long (test p (changed H))
   rhs : ∀ b, Single (goal (Γ := []) p.wrap b) ∧ Long (goal (Γ := []) p.wrap b)
+  plays : ∀ t, Long t → (Game.plays p H t).length = 2
   witnessOk : SourceSolution p H (witness p H)
   every : ∀ t, Solution p H t → D < tiles t
   numerical : ∀ t, estimate p n H t < D
@@ -102,10 +103,21 @@ theorem failure (one : OneAtom p) {n δ D : Nat}
     exact num (Game.play_bound _ _ _)
   refine ⟨dims.1,dims.2.1,dims.2.2,no_forbidden _,⟨single_test one _,test_long _ _⟩,
     ⟨single_test one _,test_long _ _⟩,fun _ => ⟨single_goal _ _,goal_long _ _⟩,
-    source_witness one H,lo,arith,?_⟩
+    Game.play_count p H,source_witness one H,lo,arith,?_⟩
   intro w
   obtain ⟨t,h⟩ := minimum one H w
   exact ⟨t,h,Nat.lt_trans (arith t) (lo t (source_included h.1))⟩
+
+theorem estimate_seven (H : HRow) (t : Tm [] (X Z)) (l : Long t) :
+    estimate orderSeven 3 H t = 2^24 := by
+  rw [estimate,dimensions_seven.2.1,dimensions_seven.2.2,Game.play_count _ _ _ l]
+  exact printed_seven
+
+theorem estimate_nine (H : URow → Bool) (t : Tm [] (X U)) (l : Long t) :
+    estimate orderNine 4 H t = printed 7 4 2 2 ∧
+    adjusted orderNine 4 H t = larger 7 4 2 2 := by
+  rw [estimate,adjusted,dimensions_nine.2.1,dimensions_nine.2.2,Game.play_count _ _ _ l]
+  exact ⟨rfl,rfl⟩
 
 theorem order_seven_counterexample : ∃ H, Failure orderSeven 3 0 (2^28) H := by
   obtain ⟨H,_,_,_,_,_,lo⟩ := seven_lower
