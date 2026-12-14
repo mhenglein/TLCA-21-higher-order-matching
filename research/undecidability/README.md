@@ -1,27 +1,26 @@
-# A queue reduction to higher-order βη matching
+# An independent proof of undecidability by queues
 
-**[Lean proves](AdvReduction.lean) that a finite binary queue machine
-has an accepting run exactly when its [one equation](equation.md) has
-a solution.** This covers arbitrary well-typed replacements. The
-[order-eight unknown](AdvScope.lean) uses two ground atoms. Its register
-arity grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean)
-use only these atoms and no constants. Open solutions give the same
-answer.
+**[No deterministic tape machine decides higher-order βη matching](AdvUndecidable.lean).**
+The [diagonal argument](diagonal.md) constructs a counterexample for
+each proposed machine. Lean checks the simulation, the printer for
+the entire matching problem and the contradiction. It uses no external
+undecidability theorem.
 
-[Source.reduction](AdvThue.lean) proves both directions from finite
-directed word reachability to matching. This gives an undecidability argument
-for [TLCA 21](../problem.md). The external source theorem and the
-[effectiveness argument](source.md) are separate from the checked
-equivalence.
-The conclusion conflicts with [Stirling's claim](https://lmcs.episciences.org/757/pdf#page=3).
+The key [equivalence](AdvReduction.lean) turns acceptance by a finite
+binary queue machine into solvability of [one equation](equation.md).
+The [one unknown](AdvScope.lean) has order eight. Its register arity
+grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean)
+use just two ground atoms and no constants. The converse covers
+arbitrary well-typed replacements. Open solutions give the same answer.
+
+Takeshi Tsukada's [earlier preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4)
+gives a stronger bound of order five with one atom. The queue reduction
+was developed independently. Its proof imports only the repository's
+Lean foundations and the files here. The [order-five transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/scans)
+and [fixed-target extensions](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/fixed_target) use Tsukada's work.
+The negative answer contradicts [Stirling's decidability claim](https://lmcs.episciences.org/757/pdf#page=3).
 [Issue #2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2)
-tracks independent review.
-
-The [Tsukada preprint](https://hexagonmath.org/pdf/2612.02069v1#page=1)
-reported in [issue #1](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1#issuecomment-7711355101)
-claims a stronger order bound using one atom and a different reduction.
-This queue construction was developed independently. It does not
-import that proof. No priority claim is intended.
+tracks this route and its checks.
 
 ## Research route
 
@@ -32,15 +31,11 @@ The remaining links are the [numerical interface](guard.md),
 The [initial proposal](candidate.md) gives intuition. Its verified
 successors take precedence.
 
-## Machine-level extension in progress
-
-A [finite tree program](AdvRun.lean) can use tests, composition, pairing,
-choice and iteration. [Exact computation](AdvCompute.lean) requires one
-program to give exactly one prescribed output on every input in a family.
-The [loop rule](AdvComputeLoop.lean), [natural number operations](AdvComputeNat.lean),
-[arithmetic](AdvComputeOps.lean) and [list fold](AdvComputeFold.lean)
-allow a translation to be checked in this model. The final goal is to
-diagonalize against a putative matching algorithm using queues directly.
+The [machine proof](diagonal.md) uses the queue equivalence directly.
+As a separate application, [Source.reduction](AdvThue.lean) translates
+[finite directed word reachability](source.md) into matching. That
+application also gives a shorter argument if one takes the classical
+undecidability of word reachability as given.
 
 ## Earlier results
 
