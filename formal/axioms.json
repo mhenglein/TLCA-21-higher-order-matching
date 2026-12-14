@@ -6356,5 +6356,32 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Samples.Chart.close": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ceiling.denoted": [
+    "propext"
+  ],
+  "Matching.Ceiling.slots": [
+    "propext"
+  ],
+  "Matching.Ceiling.result": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ceiling.components": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ceiling.exact_budget": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Ceiling.condition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

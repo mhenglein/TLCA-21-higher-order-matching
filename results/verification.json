@@ -219,7 +219,8 @@
     "Directed",
     "Samples",
     "SampleMaps",
-    "SampleFold"
+    "SampleFold",
+    "Ceiling"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -241,6 +242,7 @@
     "CallSupport.lean": "f4aadd831d9c1b56e9b3de52d5cfee27eaee4fb373d7659ce9662500be5fcce8",
     "CallTags.lean": "89af46a0bbc911468464330e8298dd8b97bb8bd44aed8f836fbda21efefe1710",
     "Carried.lean": "bb94c70baac65f4796de01cd1e793a6a09b55e8afc69f193a9fb1c43f3038609",
+    "Ceiling.lean": "d0cc9cde1da191e8463c13cab1afbd6a171c46ea3750728647978c16e797db98",
     "CellDecision.lean": "b3c5435081554eb7f41edb3744e98563febefaaf2b8aa8e107088db4192856ab",
     "CellExamples.lean": "1df1039fe88f83496dc10a111fc944fbf70487d24415bd84bdd89c300a642eb5",
     "CellTests.lean": "61ccb239e8d71bb9aa68427186cc2198473a5a272c48046536969cc8be30b442",
@@ -375,7 +377,7 @@
     "RowTransfer.lean": "65480ae26ae144b3311af3cf834caf18c9ca628972e3cc06c23ca03eaae4de86",
     "SampleFold.lean": "aaeff17d2b64753a80a99a1a3807468b3711281ed4de84b168f4a72747d17107",
     "SampleMaps.lean": "87a7e50f960a90b7d89cb3ccd10d53e65baf348de2f57f9d09f9cc59f16515f2",
-    "Samples.lean": "ea9f95de0ba0ab494241c1c126cf9970419d84ff608dd7a68a0244544cc81aa7",
+    "Samples.lean": "78d482e4c44ef4bd88160ea0d01155181f2d8c0b51a5c18ef28926ad5ddb52be",
     "Saturation.lean": "80ac6729931f9a30e79b98aecd94c450d15c49f76719e66a1043d216c35ea256",
     "Saving.lean": "060e58d4201c2e5b4b878669c6b51f3be9f89e05582e6129fd0f992b0612b9fc",
     "Search.lean": "bacedd79b485d4313d6e5031453c3c46167a8a625b878f4bc8fc2bb367336631",
@@ -442,7 +444,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1659,
+  "exact_theorem_checks": 1666,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",

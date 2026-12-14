@@ -159,11 +159,10 @@ theorem closed (cl : G.Rules K h) : (G.TableOf K h).Closed K h := by
 def Roots (P : Problem) (G : Chart (frame P.rhs) b) :=
   ∀ a ∈ P.unknowns, ∃ t, G.need t a ∧ G.ctx t = [] ∧ 0 < G.n t
 
-theorem recovers {G : Chart (frame P.rhs) b} (roots : Roots P G) :
-    Directed.Recovers P (G.TableOf P.alphabet h) h := by
-  intro a ha v p
-  obtain ⟨t,m,e,g⟩ := roots a ha
-  obtain ⟨u,_,w⟩ := p t m
+theorem close {t : G.State} {v : F.Value a} (e : G.ctx t = []) (g : 0 < G.n t)
+    (r : G.Rep K h t a (fun _ => v)) :
+    ∃ u : Tm [] a, Below F K h a v (F.denote u) := by
+  obtain ⟨u,_,w⟩ := r
   let i : Fin (G.n t) := ⟨0,g⟩
   let ρ : Ren (G.ctx t) [] := fun {_} x => False.elim (by
     have hx := x.mem
@@ -172,7 +171,7 @@ theorem recovers {G : Chart (frame P.rhs) b} (roots : Roots P G) :
   refine ⟨ren ρ u,?_⟩
   unfold Frame.denote
   rw [eval_ren]
-  have q : @G.row t i = fun _ x => (frame P.rhs).env (ρ x) := by
+  have q : @G.row t i = fun _ x => F.env (ρ x) := by
     funext _ x
     have hx := x.mem
     rw [e] at hx
@@ -180,6 +179,12 @@ theorem recovers {G : Chart (frame P.rhs) b} (roots : Roots P G) :
   have z := (w i).1
   rw [q] at z
   exact z
+
+theorem recovers {G : Chart (frame P.rhs) b} (roots : Roots P G) :
+    Directed.Recovers P (G.TableOf P.alphabet h) h := by
+  intro a ha v p
+  obtain ⟨t,m,e,g⟩ := roots a ha
+  exact close e g (p t m)
 
 theorem condition {G : Chart (frame P.rhs) b} (roots : Roots P G)
     (cl : G.Rules P.alphabet h) : LimitTest.Suffices P :=

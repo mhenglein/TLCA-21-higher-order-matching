@@ -45,7 +45,7 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "StirlingBoundLower StirlingBoundArithmetic StirlingBoundBeta StirlingBoundParameters "
            "StirlingBoundGame StirlingBoundTermination StirlingBound "
            "RowKripke RowOrder ColumnTest RowTransfer OneWorld Packing LimitTest "
-           "Directed Samples SampleMaps SampleFold").split()
+           "Directed Samples SampleMaps SampleFold Ceiling").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
