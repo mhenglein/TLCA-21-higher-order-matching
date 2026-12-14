@@ -1,3 +1,4 @@
+import LimitTest
 import ColumnTest
 import PieceTests
 import CallTags
@@ -244,3 +245,16 @@ open Matching.Pieces in
   let good : Problem := ⟨[A ⇒ A],A,.app (.var .vz) (.con 0),.con 0⟩
   let bad : Problem := ⟨[A],A,.app (.con (a := A ⇒ A) 4) (.var .vz),.con 0⟩
   [ColumnTest.stage good [A] 2, ColumnTest.stage bad [A, A] 3, ColumnTest.stage other [] 1]
+
+#eval
+  let good : Problem := ⟨[A],A,.var .vz,.con 0⟩
+  let bad : Problem := ⟨[A],A ⇒ A,.lam (.var (.vs .vz)),.lam (.var .vz)⟩
+  (OneWorld.stage good 0, OneWorld.stage bad 0, OneWorld.refutes good 0)
+
+
+private def laterMatch : Problem :=
+  let i := Ty.atom 0
+  ⟨[i],i,.var .vz,.app (.con (a := i ⇒ i) 1) (.con 2)⟩
+
+#eval (OneWorld.stage laterMatch 0, OneWorld.stage laterMatch 1,
+  LimitTest.solve laterMatch (fun _ _ _ => search_sound (n := 2) (by decide)))

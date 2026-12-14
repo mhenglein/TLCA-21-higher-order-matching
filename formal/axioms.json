@@ -6078,5 +6078,170 @@
   "Matching.Rows.sufficient": [
     "Quot.sound",
     "propext"
+  ],
+  "Matching.OneWorld.all": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.imp": [
+    "propext"
+  ],
+  "Matching.OneWorld.rules": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.base": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.lift_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.respects": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.assign_cover": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.seeds_cover": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.admits_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.retained_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.refutes_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.excludes_budget": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.refutes_sound": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.yes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.no": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.verdict": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.OneWorld.stops_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.code_inj": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.layout": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.patch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.identity": [
+    "propext"
+  ],
+  "Matching.Packing.compose": [
+    "propext"
+  ],
+  "Matching.Packing.realize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.act": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.accepted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.stable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.default_column": [
+    "propext"
+  ],
+  "Matching.Packing.lifted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.valid_seed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.pack_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.rejection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Packing.stop_at_some_stage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.universal_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.one_tuple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.exact_condition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.advance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.LimitTest.correct": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }

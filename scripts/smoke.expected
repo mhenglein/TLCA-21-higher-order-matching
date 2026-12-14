@@ -73,3 +73,5 @@ false
 (true, true, false)
 (Matching.Code.con 7, Matching.Code.var 0, Matching.Code.var 0, Matching.Code.lam (Matching.Code.var 0))
 [some true, none, some false]
+(some true, some false, false)
+(none, some true, true)

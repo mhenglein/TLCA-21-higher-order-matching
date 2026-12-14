@@ -212,7 +212,10 @@
     "RowKripke",
     "RowOrder",
     "ColumnTest",
-    "RowTransfer"
+    "RowTransfer",
+    "OneWorld",
+    "Packing",
+    "LimitTest"
   ],
   "source_sha256": {
     "Absorb.lean": "ffeec7632b710688450b119d47b4d59b2fd4c50611cbc7af9bf5ea816201d108",
@@ -296,6 +299,7 @@
     "Leaf.lean": "aa7d051b7375116e3a10655e83fe5fe111bb8bac3ded83272076293a62738b9a",
     "LeafTies.lean": "258e18e070513fff998a5b0e65c6401861d8ae6d524655a68102314929e56cae",
     "Levels.lean": "79c3ea60f1336a3f77da2774b27f82edb1e42d96e061ad19a5bed4c7f5aa71f5",
+    "LimitTest.lean": "9929adce272b6cf866cda2d469c3b8f9c357302978b7039219417f2fabe0fe26",
     "Literal.lean": "884cc5f4ca2ad78620f777145a9e2d526cd13fcd98fdb91e3f6e14d6dcbf028b",
     "Live.lean": "eb837251c936943491bc52bd69ac2039c0c796eb24aea558dfdc76c6f4015214",
     "LiveDecision.lean": "7bdc1807dd0fb40ab286fab49f9934bce741299ffffc88d7b50bf1ceedf5f79f",
@@ -312,9 +316,11 @@
     "Observe.lean": "9fc3e1d39e704dd6ed7fb071f286f80522a31febc23d57814b14ffcb0aa648b7",
     "Obstruction.lean": "4c30669d31f8747fb36c3624f7f62a423356cad5a7edbecb9e170bcbfd0d97d8",
     "OneTarget.lean": "2bf1b4ebd6f13cfedb3dbbd293f9f09dde12275deeea89b5a8ce2313009fa6ae",
+    "OneWorld.lean": "73167376436bfaf5bd2a958e0dad7e54dccca0ab1c643012cad63f3973531235",
     "OpenFactor.lean": "ea41e351584953130e9b5cfcbb0d04d881eb876151fd30449f76cf193e770de0",
     "OutputCut.lean": "c8c8b10cb72a5bcf55ae593ce2202c884732f7d3ad3113a21b764650ae8d8713",
     "Outputs.lean": "2acd80f38aba9fd330ab4719095430a2fa99357a1102504e47588d2289107cc6",
+    "Packing.lean": "649aee8dede791e8bf6a94cef4bd7e533a52299921267139605ead7b61383893",
     "Parameter.lean": "59cd34dcd77f2d1ad6ecd30cd6ce292d4320210cd42c511f4f4558a7f2115497",
     "PartialTarget.lean": "66b6aee8164dbf2147cc6fc8f2809345978af4a13c329f818bf8acbbe76046c4",
     "PathCases.lean": "6845020635d18fe937c306b35dd0e8fae14c7e8de11477406fde6f9abdffc587",
@@ -428,7 +434,7 @@
     "Width.lean": "424034b27d5d053a5d01d4292a010a60f2ae80512c4c0fe721e4d37c706d6d49",
     "Windows.lean": "dbe224a5a8a599ba08aaa234936c5208e0f24381ddc30b734397a31dc85da861"
   },
-  "exact_theorem_checks": 1592,
+  "exact_theorem_checks": 1630,
   "kernel": "replaying Replay with --fresh",
   "smoke": [
     "true",
@@ -505,7 +511,9 @@
     "[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]",
     "(true, true, false)",
     "(Matching.Code.con 7, Matching.Code.var 0, Matching.Code.var 0, Matching.Code.lam (Matching.Code.var 0))",
-    "[some true, none, some false]"
+    "[some true, none, some false]",
+    "(some true, some false, false)",
+    "(none, some true, true)"
   ],
   "checks": "PASS",
   "scope": "Only the declarations in the listed modules"
