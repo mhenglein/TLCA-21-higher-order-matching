@@ -11963,16 +11963,27 @@ For a given ending at $i$ with every entry in $E_a$, the same
 replacement preserves the $c$-bit by definition of $E_a$.
 It therefore gives a member of $\mathcal B$. Otherwise one
 entry routes through a direct ground input $k$ by
-Theorem~\ref{routethm}. Its output is that input at every slot.
-Give $k$ the value witnessing $b$ or a blank. Fix all other
-inputs, choosing blanks at the other ground positions.
-Every entry must distinguish these two calls at $b$, by
-uniformity. The two inputs at $k$ agree on every proper test
-for $b$, by the equal-size property of \src{CallSwitch}{uniform}.
-Thus no entry belongs to $E_a$. No different head position
-can distinguish the calls since that position would also be
-ground and fixed. All entries return input $k$. Its related
-column supplies the required bit. This proves the theorem.
+Theorem~\ref{routethm}. Here the call map of Theorem~\ref{routethm} ends at a
+\emph{ground} type. Its only datum is the slot, which is
+unchanged. Thus this entry returns input $k$ on every valid call.
+
+Write $f_s$ for the given at row $s$. Form two \emph{fixed}
+calls $q^+,q^-$ at the slot witnessing $b$. Give $k$ the
+witness or a blank, respectively. Fix all other inputs,
+using blanks at the other ground positions. The routed entry
+passes the first test and fails the second. Apply uniformity
+separately to $q^+$ and $q^-$, since $b$ is proper in $c$.
+Consequently at \emph{every} row $s$,
+\[
+                 f_s[q^+]=b,\qquad f_s[q^-]\ne b .
+\]
+The two inputs at $k$ agree on all proper tests for $b$, by
+\src{CallSwitch}{uniform}. Hence $f_s\notin E_a$. Any other
+head position would also be ground and fixed, contradicting
+the displayed pair. So every row projects $k$. On the original
+varying tuple it is the \emph{argument column} at $k$ whose
+relation already supplies a member of $\mathcal B$. Its source
+can be a different given. This proves the theorem.
 \end{proof}
 
 \block{The two numerals again.}
