@@ -1,19 +1,10 @@
 # Can the script restriction be removed?
 
-**Working argument for adversarial review, not a verified claim.**
-Here is a possible reduction from acceptance by a finite controller with
-a binary FIFO queue. It uses two atoms. It would conflict with the
-general claim on [Stirling p. 3](https://lmcs.episciences.org/757/pdf#page=3),
-so the soundness direction needs especially careful scrutiny.
-
-[The source problem](queue.md) is undecidable by directed word
-reachability. The checked game theorem [Queue.graphs](AdvGraphRun.lean)
-allows fixed references to earlier states. This note concerns the
-missing reduction from those games to unrestricted matching.
-
-The [numerical step](guard.md) and [mode comparisons](gates.md) have
-since been checked. The Lean
-version uses the same input and binding counts for all steps.
+**Historical proposal.** See [the checked reduction](AdvReduction.lean)
+and [proof map](README.md) for the current argument. In particular use
+[the numerical proof](guard.md) and [the callback proof](control.md)
+in place of the sketches below. The checked version uses the same input
+and binding counts for all steps.
 
 ## The two sorts
 
@@ -241,6 +232,4 @@ continuation and runs the plan with the first supplied register as g
 and the original continuation. This is precisely the escape behaviour
 allowed in the control argument.
 
-The remaining objective is a uniform equation with a proof in both
-directions. In particular the construction must realize these operations
-with actual typed syntax and account for every unrestricted control term.
+See [the implementation](engine.md) and [the full equation](equation.md).

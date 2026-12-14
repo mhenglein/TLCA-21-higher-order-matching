@@ -2,8 +2,8 @@
 
 [Probe.term_view](AdvProbeView.lean) and
 [Probe.view_good](AdvProbeGuard.lean) check the numerical step of
-the [unrestricted proposal](candidate.md). The next steps must still
-build the operations and verify the game tests.
+the [unrestricted proposal](candidate.md). The [typed operations](engine.md)
+and [game tests](gates.md) use this result.
 
 ## What is uniform?
 
