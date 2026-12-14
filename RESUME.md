@@ -1,12 +1,12 @@
 # TLCA 21 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/a161ffb1bd866d4a03ce292303bc4c97e50e7945) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/c0ae991827923da9d593b10e06743f959c876889)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/52094bde8e3a6dd4fff7b779d2b7d58de5791fb3) · [Research issue](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/1) · [Previous snapshot](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/b5efe5a6be3d85ef6b0e66f9da7232dab9b3699d)
 
-Main includes the verified work through `986412741f02e1431412eaf3a7ea2aa57fa00636` and supersedes the earlier draft for those results. This snapshot uses research revision `986412741f02e1431412eaf3a7ea2aa57fa00636`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `5d348caba1194f95462d135367a750c5cd9b8db0` and supersedes the earlier draft for those results. This snapshot uses research revision `5d348caba1194f95462d135367a750c5cd9b8db0`. This draft now matches the published research. Earlier work is preserved in the branch history.
 
 ## Where to resume
 
-The minimum branching bound leaves uncontrolled restarts. Test how much a sibling using a recent binder forces the selected child to communicate. General decidability remains disputed.
+The bound counts repeated first-order calls across a minimum solution. Test whether first uses can be bounded without restricting the result types. General decidability remains disputed.
 
 ## Verification
 
@@ -20,20 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/TwinAccess.lean`
-- `formal/TwinCapture.lean`
-- `formal/TwinClean.lean`
-- `formal/TwinEarly.lean`
-- `formal/TwinFactor.lean`
-- `formal/TwinInstances.lean`
-- `formal/TwinLane.lean`
-- `formal/TwinLocate.lean`
-- `formal/TwinNeed.lean`
-- `formal/TwinPair.lean`
-- `formal/TwinPost.lean`
-- `formal/TwinProbe.lean`
-- `formal/TwinRead.lean`
-- `formal/TwinThreshold.lean`
-- `formal/TwinTrack.lean`
-- `formal/TwinTriple.lean`
-- `formal/TwinWindow.lean`
+The previous draft is superseded by main. Only this resumption note differs.

@@ -134,7 +134,31 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "VisitSpine VisitPad VisitPacket VisitDepth VisitMinimum VisitSlots "
            "VisitActual VisitBest VisitKeep VisitLocal VisitValid VisitChild "
            "VisitRoute VisitCeiling VisitRestart VisitOrdered VisitBudget VisitWidth "
-           "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork").split()
+           "VisitSimple VisitBasic VisitRecall VisitLinear VisitTwins VisitFork "
+           "TwinLane TwinPair TwinTrack TwinTriple TwinRead TwinProbe TwinAccess "
+           "TwinPost TwinThreshold TwinClean TwinWindow TwinEarly TwinFactor "
+           "TwinCapture TwinLocate TwinNeed TwinInstances "
+           "SideCompare SidePure SideTypes SideNames SideSpare SideShrink SideBatch "
+           "SideTrace SideShape SideAlter SideSelect SideCarry SideRoot SideLift "
+           "SideSlot SideClass SidePath SideRankSplit SideRank SideWalk SideCharge "
+           "SideLeast SideLocal SidePhase SideGround SidePass SideRoute SideBound "
+           "SideBudget SideDecision SideExamples SidePair SideUniform SideScale "
+           "SideWhole SideSuite "
+           "RepeatHeadSwitch RepeatHeadRead RepeatHeadBuilt RepeatHeadGuard "
+           "RepeatHeadCount RepeatHeadTable RepeatHeadPatch RepeatHeadUnder "
+           "RepeatHeadAgain RepeatHeadTree RepeatHead RepeatHeadTuple "
+           "RepeatHeadProblem RepeatHeadTwinSite RepeatHeadTwinNames "
+           "RepeatHeadTwinStrict RepeatHeadTwinWipe RepeatHeadTwinChoice "
+           "RepeatHeadTwinLambda RepeatHeadTwinPulse RepeatHeadTwinProof "
+           "RepeatHeadTwinGaps RepeatHeadTwinBlock RepeatHeadTwinPath RepeatHeadTwin "
+           "RepeatHeadExamples RepeatHeadChecks "
+           "SelectorUseSupport SelectorUseRead SelectorUseSafe SelectorUseMore "
+           "SelectorUseFull SelectorUseGround SelectorUsePick SelectorUseLeaf "
+           "SelectorUseSeen SelectorUseSet SelectorUseLedger SelectorUseCase "
+           "SelectorUseMove SelectorUseRoot SelectorUseApply SelectorUseCounter "
+           "SelectorUsePlan SelectorUseCut SelectorUseVariable SelectorUseCompose "
+           "SelectorUseTree SelectorUseBundle SelectorUseWhole SelectorUseTests "
+           "SelectorUseExamples SelectorUseWord SelectorUseRecall SelectorUseDepth").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
