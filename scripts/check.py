@@ -158,7 +158,15 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "SelectorUseMove SelectorUseRoot SelectorUseApply SelectorUseCounter "
            "SelectorUsePlan SelectorUseCut SelectorUseVariable SelectorUseCompose "
            "SelectorUseTree SelectorUseBundle SelectorUseWhole SelectorUseTests "
-           "SelectorUseExamples SelectorUseWord SelectorUseRecall SelectorUseDepth").split()
+           "SelectorUseExamples SelectorUseWord SelectorUseRecall SelectorUseDepth "
+           "LoftSlots LoftSmallSub LoftSmall LoftEraseProtected LoftErase LoftPath "
+           "LoftRankTypes LoftRankScope LoftRankLane LoftRankSplit LoftRankLocal "
+           "LoftRankSchedule LoftRankBound LoftRankGuard LoftRankWhole "
+           "LoftRankDecision LoftClear LoftShade LoftBelow LoftTerm LoftVoid "
+           "LoftAligned LoftFirst LoftTested LoftSub LoftRounds LoftRoundTrip "
+           "LoftRetract LoftProxy LoftPlug LoftChain LoftPasses LoftProtect "
+           "LoftRelate LoftFinish LoftName LoftBoard LoftSupport LoftPlan LoftAlong "
+           "LoftCap LoftDecision LoftSuite LoftExamples LoftPair LoftLimit LoftRange").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
