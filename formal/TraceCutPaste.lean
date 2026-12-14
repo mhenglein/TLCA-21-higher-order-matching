@@ -18,7 +18,7 @@ theorem shape (t : Tm Γ a) (h : Insert σ φ d n) :
     | arr =>
       obtain ⟨j,e,_⟩ := h.moves x
       dsimp only at e
-      exact ⟨by intro l; cases l,fun _ _ _ _ => by rw [sub,e]; exact .var _⟩
+      exact ⟨(by intro l; cases l),fun _ _ _ _ => by rw [sub,e]; exact .var _⟩
   | con => exact ⟨by intro l; cases l; exact .base (.con _),fun _ _ _ _ => .con _⟩
   | lam _ ih =>
     refine ⟨?_,by intro u; cases u⟩
@@ -32,12 +32,16 @@ theorem shape (t : Tm Γ a) (h : Insert σ φ d n) :
       | app v w => exact .app ((l h).2 v _ _ rfl) ((r h).1 w)
     exact ⟨by intro m; cases m with | base v => exact .base (t v),fun v _ _ _ => t v⟩
 
+theorem fits_root (t : Tm Γ a) (h : Insert σ φ d n) (w : narrow k t = true) (u : k + d ≤ n) :
+    decide (width (sub σ t) ≤ n) = true :=
+  decide_eq_true (Nat.le_trans (added t h)
+    (Nat.le_trans (Nat.add_le_add (Live.root w) (Nat.le_refl d)) u))
+
 theorem cost (t : Tm Γ a) (h : Insert σ φ d n) (w : narrow k t = true) (u : k + d ≤ n) :
     narrow n (sub σ t) = true := by
-  have z := decide_eq_true (Nat.le_trans (added t h)
-    (Nat.le_trans (Nat.add_le_add_left (m := d) (Live.root w)) u))
   induction t generalizing Δ φ with
   | @var _ a x =>
+    have z := fits_root _ h w u
     cases a with
     | atom => exact (h.ground x).2.1
     | arr =>
@@ -47,19 +51,21 @@ theorem cost (t : Tm Γ a) (h : Insert σ φ d n) (w : narrow k t = true) (u : k
       exact z
   | con => rfl
   | lam _ ih =>
+    have z := fits_root _ h w u
     simp only [sub,narrow,Bool.and_eq_true] at w ⊢
     exact ⟨z,ih h.under w.2⟩
-  | app f u l r =>
+  | app _ _ l r =>
+    have z := fits_root _ h w u
     simp only [sub,narrow,Bool.and_eq_true] at w ⊢
     exact ⟨z,l h w.2.1,r h w.2.2⟩
 
-def Spare (n : Nat) (t : Tm Γ a) := Long t ∧ narrow n t = true
+def Fits (n : Nat) (t : Tm Γ a) := Long t ∧ narrow n t = true
 
 def limit (Γ : Ctx) (i : Nat) := allowance (Pair Γ i) + Γ.length
 
 theorem combine {g : Gate Γ i} {x y : Tm Γ (.atom i)}
-    (r : Spare (allowance (Pair Γ i)) g) (l : limit Γ i ≤ n)
-    (p : Spare n x) (q : Spare n y) : Spare n (paste g x y) := by
+    (r : Fits (allowance (Pair Γ i)) g) (l : limit Γ i ≤ n)
+    (p : Fits n x) (q : Fits n y) : Fits n (paste g x y) := by
   have h : Insert (push x (push y vars)) id Γ.length n := by
     constructor
     · intro _ _ j
