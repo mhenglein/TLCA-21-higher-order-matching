@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/92b8677399fe4375ab1279335aceac47f7821747/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a626c0c19da504c083599da8a4b39ed875cc4f5f/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -57,9 +57,9 @@ Lean verifies a sufficient condition for a finite row budget at
 any order. It also checks a search for finite relations excluding
 all solutions. The search stops exactly when every assignment
 passing all the relations and printing the target implies existence
-of a solution. On paper two words defeat one proposed proof by
-local interpolation. A larger pool restores interpolation for
-unary variables in this model. General termination remains open.
+of a solution. Lean checks how to reuse variable positions at repeated
+binders. On paper we prove interpolation at one atom of a word
+model and disprove it at another. General termination remains open.
 \end{abstract}
 
 \section{What is decided}
@@ -8030,7 +8030,7 @@ types $i,A,H$, every long form follows one path and has one
 leaf. So for $r\ge4$ it remains to handle at most one $H$.
 With none, Theorem~\ref{wordpositive} applies at its stated
 bound. With one, a head can use a genuinely nonconstant
-argument. This case remains open here. The proposition supplies
+argument. See Theorem~\ref{hpositive}. The proposition supplies
 no leaf bound in arbitrary contexts.
 
 \newsection{Three tests for a single higher input}\label{mark}
@@ -8089,7 +8089,7 @@ matches its three restrictions. At any row take a local term
 on that row and its three tests. The rule gives the same answer
 for both terms there. Each restriction separately has a unary
 representation at the bound in Theorem~\ref{wordpositive}.
-Finding a common term remains open.
+Section~\ref{markprove} takes up the common term problem.
 
 \newsection{Searching for a single finite relation}\label{seed}
 
@@ -8244,6 +8244,848 @@ These finite tables can be very large even at low order.
 The implication remains open in general. It asks for some
 solution, which need not represent the given tuple.
 
+\newsection{Different tests at different binders}\label{dirtests}
+
+The question in Theorem~\ref{limitrun} concerns all orders.
+We now reduce it to tests that may change as a term grows.
+For example, a symbol appearing in the target may have a result
+atom that no abstraction in a solution ever returns. Failure of
+interpolation at that atom need not matter.
+
+Work in the original full model with a comparison budget $d\ge2$.
+Take states $t$ with $n_t\le b$ positions. Only the number of
+positions per state needs a uniform bound. Give three predicates
+on typed columns at each state,
+\[
+       I_t\quad\text{for available variables},\qquad
+       H_t\quad\text{for neutral prefixes},\qquad
+       L_t\quad\text{for long forms}.
+\]
+Say $s:[n_u]\to[n_t]$ preserves variables if $v\circ s\in I_u$
+for every $v\in I_t$, at its own type. Say $t$ is clean if all
+entries of all $I_t$ columns belong to the corresponding $S_d$.
+Require the following rules, formalized by
+\src{Directed}{Tests.Closed}.
+\begin{enumerate}
+\item Include $I_t$ and all allowed constant columns in $H_t$.
+\item Applying $H_t$ to $L_t$ pointwise gives $H_t$. At an atom
+$H_t$ implies $L_t$.
+\item At $A\to B$, put $f$ in $L_t$ if both tests below pass.
+\begin{itemize}
+\item If $t$ is clean, $f$ is valued in $S_d(A\to B)$.
+\item For every $u$, every $s$ preserving variables and every
+$x\in I_u$ at $A$, the column $(f\circ s)\,x$ belongs to $L_u$
+at $B$.
+\end{itemize}
+\end{enumerate}
+A tuple passes if each component belongs as a constant column
+to $L_t$ at every state. The tests separate if no passing tuple
+reads back the target.
+
+Unlike the one-world search we do not propose enumerating all
+such systems. They are a way to prove that the search will
+succeed. At states where a given long goal need never arise
+we will make its predicate automatic.
+
+\newsection{What the tests establish in Lean}\label{dircover}
+
+\begin{theorem}\label{dirproof}
+At any budget $k\ge\max(b,d)$, every tuple passing the row rule
+passes the tests of Section~\ref{dirtests}. Separation by such
+tests at some $b$ is equivalent to eventual rejection by
+Section~\ref{seed}. Alternatively, suppose each value at an
+unknown type passing all the long tests as a constant has a
+closed term above it under $\preceq_d$. Then $k$ suffices
+for the row test with readback.
+\end{theorem}
+\begin{proof}
+In any row derivation at budget $k$ select $n_t$ positions
+with repetitions. Suppose the given columns on those positions
+belong to $I_t$. The selected result belongs to $H_t$ for a
+neutral goal and $L_t$ for a long goal. Induct on the derivation.
+The only step requiring explanation is abstraction. If $t$ is
+clean, the given columns at each selected row are derivable at
+the probe world of budget $d$. Transfer to this world as in
+Section~\ref{colrow}. Thus each selected function belongs
+to $S_d$. For a body test compose the selection with $s$,
+then add $x$. This is a premise of the lambda rule as $n_u\le k$.
+The old columns still pass as variables and so does $x$.
+Induction gives the required long test at $u$.
+See \src{Directed}{Tests.cover} and
+\src{Directed}{passes_of_retains}.
+
+A separation therefore gives row rejection at $k$. Apply
+Proposition~\ref{pack}. Conversely take any separating
+one-world system and use its lifted relations in all three
+roles. Its original maps preserve variables, so the premise
+of rule 3 includes every test needed for membership in the lift.
+See \src{Directed}{uniform_closed} and \src{Directed}{rejection}.
+
+For the final assertion take the closed terms above a tuple that
+passes at $k$ and reads back the target. Apply
+Theorem~\ref{rowimprove}. Actual solutions supply passing tuples
+at every budget. See \src{Directed}{exact_budget},
+\src{Directed}{termination_condition} and \src{Directed}{correct}.
+\end{proof}
+
+The bound on positions need not be known to the search.
+A proof that such tests separate every negative instance
+would suffice. The exact-representation method below is one
+way to seek them.
+
+\newsection{Only requested long goals need terms}\label{chart}
+
+Give each state $t$ a context $\Gamma_t$ and $n_t$ assignments
+$e^t_i$ of values in $S_d$ to its variables. Declare which types
+are requested as long goals in that state. For each unknown type
+require some state requesting it with empty context and at least
+one row. An available prefix type is the type of a variable or
+allowed symbol with zero or more arguments removed from the left.
+Use two conditions.
+\begin{enumerate}
+\item If $A\to B$ is an available prefix type and the result
+atom of $B$ is requested, request $A$ in this state.
+\item At each requested arrow $A\to B$ check the local condition
+below, with a fresh $z:A$.
+\end{enumerate}
+For a column $f$ in $S_d(A\to B)$, consider any set of pairs
+$(i,y)$ with $y\in S_d(A)$. A body represents this sample if it
+is one alphabet term in $\Gamma_t,z$ whose value at $(e_i^t,y)$
+has the class of $f(i)(y)$ for each pair.
+
+\block{When a sample fits.}
+Choose a state $u$ requesting $B$, a renaming $\rho$ from the
+old variables into $\Gamma_u$, an input $x:A$ there, and a map
+$s:[n_u]\to[n_t]$. On every row $j$ the values of the old
+variables at $s(j)$ must be exactly those of their images at $j$.
+Choose also a reverse renaming $\tau$ from $\Gamma_u$ to
+$\Gamma_t,z$. For every pair in the sample require a $j$ with
+\[
+ s(j)=i,\qquad e_j^u(x)=y,\qquad
+ e_j^u(v)=(e_i^t,y)(\tau(v))\quad(v\in\Gamma_u).
+\]
+These are equalities of values. The renamings may identify
+variables. The reverse renaming has to work only on the sample.
+
+\block{Local condition.}
+For every $f$ as above, if each fitting sample has a representing
+body, one body must represent the whole set of pairs.
+\src{Samples}{Chart.Local} also tests fitting samples with
+arbitrary argument values. Every fit already requires $y$
+to occur as an input entry and hence to be in $S_d$.
+
+\newsection{Proof of the reduction to samples}\label{chartproof}
+
+\begin{theorem}\label{chartthm}
+The conditions in Section~\ref{chart} imply the termination
+condition of Theorem~\ref{limitrun} for this input.
+\end{theorem}
+\begin{proof}
+Use variable columns as $I_t$. At a requested long type require
+representation on all the state's rows by one alphabet term,
+up to equality of classes. At every other long type accept
+all columns. For $H_t$ always require an available prefix type.
+Require representation there only if its result atom is requested.
+
+All states are clean. Variables and symbols represent themselves.
+For an application needing a representative, the function needs
+one and its argument is requested by condition 1. Apply their
+terms. Application respects equality of classes. The rule passing
+from neutral to long at atoms follows directly.
+
+Consider a requested arrow and $f$ satisfying the two tests in
+rule 3 of Section~\ref{dirtests}. For any fitting sample, its
+map $s$ preserves variables by the renaming $\rho$. Use the
+second test with the column of $x$. Since $B$ is requested at
+$u$, a term over $\Gamma_u$ represents those results. Rename
+this term by $\tau$. At the row $j$ supplied for $(i,y)$ the
+renamed term gives precisely the required class. Thus each
+fitting sample has a body. Use condition 2 for one body working
+everywhere. Abstract $z$. On each row both functions lie in
+$S_d$, the term by evaluation, and they agree on classes on all
+common arguments in $S_d$. The diagonal test gives equality of
+their classes. This proves rule 3.
+
+At each unknown type take the specified empty context and one
+of its rows. Its term is closed. Equality of classes implies the
+required comparison, so Theorem~\ref{dirproof} applies.
+\end{proof}
+
+In Lean the hypotheses are \src{Samples}{Chart.Roots} and
+\src{Samples}{Chart.Rules}. The proof uses
+\src{Samples}{Chart.sample}, \src{Samples}{Chart.lambda},
+\src{Samples}{Chart.closed}, \src{Samples}{Chart.recovers}
+and \src{Samples}{Chart.condition}. Neither all term operations
+at every palette type nor term recovery for every state is
+required.
+
+\newsection{Fresh and reused positions}\label{chartfold}
+
+Use full states, listing every assignment in $S_d(\Gamma_t)$
+once. If a state requests $A\to B$ and another requests $B$
+in the extended context $\Gamma_t,z:A$, the whole table fits.
+No interpolation hypothesis is needed for this step.
+
+More generally send $\Gamma_t,z$ to $\Gamma_u$ by a renaming
+and back by another, with $B$ requested at $u$. If the composite
+fixes each assignment on the sample, the sample fits. Indeed
+restrict the forward renaming to the old variables. For every
+row at $u$ use the unique corresponding old row. Conversely the
+reverse renaming sends each sampled assignment to one at $u$
+with the required values. See \src{SampleMaps}{fits_of_retract}
+and \src{SampleMaps}{fresh}.
+
+\begin{prop}\label{chartrecycle}
+Suppose $B$ is requested in a state with the same context as
+$t$. It suffices that the following conditions hold.
+\begin{enumerate}
+\item At type $A$ there are at least $|V_A|^r$ variables in
+$\Gamma_t$.
+\item For the particular $f$-tables of Section~\ref{chart},
+representation on every list of at most $r$ pairs implies
+representation everywhere.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+On such a list two variables of type $A$ in $\Gamma_t,z$ agree,
+by counting columns. If one is $z$, map it to the other and
+keep all old names. Otherwise redirect one old name to the other
+and use the freed name for $z$. Map that name back to $z$ and
+keep the others. The composite preserves the entire list. Apply
+the previous paragraph and condition 2.
+See \src{SampleFold}{fold_pair}, \src{SampleFold}{collide},
+\src{SampleFold}{Chart.fold} and \src{SampleFold}{Chart.recycle}.
+\end{proof}
+
+Lean counts rows of the full function table from $r$ indices
+into $V_A$. For the one-slot two-value example in the checks,
+the counts for inputs $i$ and $i\to i$ are $2^r$ and $4^r$.
+One may use $|S_d(A)|^r$ by counting only the entries used.
+The next reduction uses the full count to avoid needing
+effective access to $S_d$.
+
+
+\newsection{Which binders can cause trouble?}\label{chartgraph}
+
+Use the following finite graph on pairs $(V,T)$ of a set of
+variable types and a requested type. Start at
+$(\varnothing,T)$ for each unknown type $T$.
+\begin{itemize}
+\item From $(V,A\to B)$ go to $(V\cup\{A\},B)$.
+Call this a binder edge.
+\item From $(V,i)$ go to $(V,D)$ for each argument type $D$
+of any head ending at $i$ among the alphabet and $V$.
+Ground spares add no arguments.
+\end{itemize}
+All types used are in the palette. An edge is cyclic if a path
+leads from its destination back to its source.
+
+\begin{theorem}\label{chartcycle}
+Fix $d\ge2$. Suppose condition 2 of
+Proposition~\ref{chartrecycle} holds with a common $r$ at the
+cyclic binder edges, in contexts whose set of types is the
+source $V$, regardless of multiplicities. No such condition
+is needed elsewhere. Then the termination condition of
+Theorem~\ref{limitrun} holds. If $e$ counts noncyclic binder
+edges, one may use at most $|V_A|^r+e$ variables of each type
+$A$ in any state.
+\end{theorem}
+\begin{proof}
+Follow paths from the roots. Retain the whole context, with
+multiplicities, starting empty. On a binder edge introduce a
+fresh variable unless the edge is cyclic and there are already
+at least $|V_A|^r$ variables of type $A$. In this last case keep
+the context unchanged. Its set of types is still correct. A
+noncyclic edge occurs at most once per path, proving the bound.
+
+Use one full state per resulting context up to type-preserving
+renaming, keeping the type order of the context list. Request
+all types reached there. The ground edges give condition 1
+of Section~\ref{chart}, including after any number of arguments
+of a prefix. The fresh rule and Proposition~\ref{chartrecycle}
+give condition 2. Use Theorem~\ref{chartthm}.
+\end{proof}
+
+This graph construction is on paper. A row bound is the maximum
+of $1$ and the products of the full carrier sizes in the indicated
+contexts. With $d$ also included it suffices for the original
+row test. This can substantially overestimate the space needed.
+
+\newsection{How to apply the graph test}\label{chartground}
+
+\block{Ground outputs suffice.}
+At a cyclic binder edge into $B=B_1\to\cdots\to B_l\to i$,
+it suffices to prove ordinary local interpolation at $i$ on
+the variables of the source context, the new variable and
+one further variable of each indicated argument type, retaining
+repetitions. The threshold can depend on the edge.
+
+Indeed take a function column meeting the local hypothesis
+in Proposition~\ref{chartrecycle}. Use $r\ge2$. On a pair
+of rows with equal input classes a common representing body
+proves that the output classes are equal. The induced operation
+on classes is thus well defined. Apply the output to all
+$l$ further variables. On a list of length at most $r$ use
+the common body on the projected list, then apply it to these
+variables. By interpolation one term works everywhere at $i$.
+Abstract the last $l$ variables. The diagonal test at every
+argument shows that this is a common body at $B$.
+There are finitely many edges so the maximum threshold suffices.
+
+\block{An example.}
+In the original equation of Section~\ref{wordframe} the only
+unknown has type $H=(i\to i)\to i$. There is one binder edge.
+After the first lambda the only argument type available at $i$
+is $i$ itself. Thus there is no cyclic binder edge.
+Theorem~\ref{wordnegative} blocks interpolation on arbitrary
+numbers of unary variables, but that problem does not need it.
+In particular the interpolation hypothesis in
+Theorem~\ref{qbudget} is strictly stronger here.
+
+Can one repair interpolation on an edge by enlarging the model?
+We first settle the higher input left in Section~\ref{mark}.
+Then we give a different obstruction, on a cyclic edge of a
+negative problem. These results distinguish interpolation on
+selected types, the exact term tests of Section~\ref{chart} and
+the more general tests of Section~\ref{dirtests}.
+
+\newsection{Locating a common occurrence}\label{markprove}
+
+In the enlarged pool, three separate unary representations
+need not give an obvious common term. We use local witnesses
+to place a single distinguished occurrence. We do not need an
+operation on terms that cancels an arbitrary prefix.
+
+\begin{theorem}\label{hpositive}
+In Theorem~\ref{wordpositive} allow any number of additional
+inputs of type $H=(i\to i)\to i$, still with output $i$.
+For $d\ge s=|Q_A|$ a sufficient sample size is
+\[
+       R=3s^{s+L+5}+100(L+2)^2 .
+\]
+\end{theorem}
+\begin{proof}[Reduction to a marked word]
+Use Proposition~\ref{projectfew} and replace ground inputs as in
+Section~\ref{wordfull}. All long terms still have one leaf.
+If no essential higher input remains, Theorem~\ref{wordpositive}
+suffices. Otherwise keep a pair of assignments witnessing
+essentiality of the remaining $h$. Fixing the other higher inputs
+to their sections preserves the witness because they were
+inessential. A ground input can be supplied via the constant
+unary map. Include the pair in every local test below.
+
+The long form of every witnessing term must now use the
+argument binder of some occurrence of $h$, hence of just one.
+By Section~\ref{mark} its three tests are described by a word
+$W=UxV$ with that occurrence of $x$ marked. The two ordinary
+tests give $W$ on $d_0,d_1$. The doubled test gives
+$D=WV$ on $d_0$. Here $x$ ranges independently over $Q_A$,
+using the three sections of $\pi$ displayed there.
+For a list of unary assignments we can ask for all three
+outputs together at cost three per assignment.
+
+The rigid length $\ell$ of $W$ is at most $L$. At the witness
+pair some answer succeeds. Neither $U$ nor $V$ nor $x$ can
+be a reset there, since that would make both answers equal.
+Success therefore requires the prefix $UxV$ to fit.
+Consequently both ordinary tests succeed at all identities,
+on their respective terminals. Their common string fixes
+the rigid letters of every local word including that row.
+\end{proof}
+
+\newsection{The positions a mark can occupy}\label{markpositions}
+
+Use Sections~\ref{wordfirst}--\ref{wordverify} for the first
+ordinary test, retaining the order constraints before taking
+linear extensions. In every restriction the representing word
+can be chosen with the marked form by including the witness
+pair. The proof therefore applies also to the other terminal
+with the very same word. With the end visible all occurring
+variables are visible. In particular $x$ occurs, by the
+two terminal resets at $x$.
+
+Make the following finite directed graph of occurrences.
+\begin{itemize}
+\item Retain the initial rigid letters and all segments in
+order. Put an edge from every retained position in an earlier
+part to every retained position in a later part.
+\item Retain the first occurrence starting each segment,
+even if its variable saturates there. Order it before all other
+positions of that segment.
+\item Inside the segment from $p$ to $t$ retain the rigid
+letters and the new copies of variables unsaturated at $t$,
+with the comparisons of Section~\ref{wordorder}. Include the
+first occurrence only once. Except for segment starts, leave
+out copies introduced on or after saturation.
+\end{itemize}
+Any linear extension still gives the two ordinary tests, after
+putting back the omitted required copies at the ends of their
+segments. The omitted copies have no remaining comparison there.
+The graph is acyclic by Section~\ref{wordorder}.
+
+\begin{lemma}\label{shortmark}
+Every strict precedence in this graph has a path of at most
+two edges.
+\end{lemma}
+\begin{proof}
+Take a shortest directed path. It has no chord, since a backward
+edge would form a cycle. A path of three or more edges must
+therefore lie within one segment and avoid its start and all
+rigid positions, which compare with everything there. In its
+first four positions consecutive copies of one variable would
+give a chord, since they have the same neighbors outside the
+pair. Thus writing $b_j$ for the four weights, the first and
+last edges give $b_1+b_2,b_3+b_4\le L-\ell_t$. The two
+missing distance-two chords give $b_1+b_3,b_2+b_4>L-\ell_t$.
+The sums of the two pairs are equal, a contradiction.
+\end{proof}
+
+\newsection{Constraints from the doubled test}\label{markcounts}
+
+We want to put a divider immediately after the marked $x$.
+Write $q$ for the number of rigid letters on its left. If the
+doubled test at all identities fails, require
+\[
+                         q\le 2\ell-L-1 .
+\]
+Indeed $D$ has $2\ell-q$ rigid letters. Every evaluation with
+only prefixes then fails for $D$. No further length constraint
+is needed in this case.
+
+Otherwise let $\ell'$ be the rigid length read from that test.
+Require $q=2\ell-\ell'$. For each variable $y$ unsaturated
+at the end of $W$, write $m_y$ for its known total count and
+$q_y$ for the number of its copies on the left. Give $y$
+a single letter and the others identity. If the doubled test
+succeeds with length $\ell'+m'_y$, require
+\[
+             q_y=2m_y-m'_y .
+\]
+On failure require $q_y\le 2m_y-(L-\ell'+1)$. These follow
+by counting copies in $WV$. Each numerical condition is
+individually possible, since a local marked word meets the tests
+defining it. Variables absent from $W$ have count zero. There
+is no condition on variables saturated at its end. Making
+one of those variables print a letter already prevents ordinary
+success on a row with no resets.
+
+\block{Two sets of positions.}
+Each affected sequence, of rigid letters or copies of one
+variable, is totally ordered in the graph. An exact count
+requires its initial part on the left and the rest on the
+right. An upper bound requires only the excess positions on
+the right. Call the required sets $P_0$ on the left and $P_1$
+on the right. Their positions are all retained.
+
+For an ordinary success with no resets, knowing the length
+of the printed $V$ suffices. It is a suffix of the known
+string printed by $W$. This is the reason the new constraints
+refer only to counts. On rows with a reset in $W$, appending
+$V$ cannot change the result.
+
+\newsection{Choosing the marked copy}\label{markchoose}
+
+There are at most $L+1$ cases.
+\begin{itemize}
+\item Try each copy of $x$ occurring in a segment whose right
+cut still has $x$ unsaturated. There are at most $L$ such
+copies in all. Call the chosen position $M$.
+\item If $x$ ever saturates, also try a new copy anywhere
+after the start $p$ of its first saturation segment. In this
+case $x$ has occurred by that start, possibly as $p$ itself.
+\end{itemize}
+In the last case inserting $x$ does not change an earlier
+cut. By the next cut it is already saturated, so the extra
+copy is harmless there and later. If a local word marks the
+start $p=x$ itself, its divider is already after that start.
+We may duplicate this $x$ and mark the second copy. No count
+condition applies to $x$ in this case.
+
+Write $\le$ for reachability including equality. For a fixed
+$M$ the necessary and sufficient conditions are
+\[
+ \begin{array}{ll}
+ v\not\le u & (v\in P_1,\ u\in P_0\cup\{M\}),\\
+ M\not\le u & (u\in P_0,\ u\ne M).
+ \end{array}
+\]
+Indeed take the downward closure of $P_0\cup\{M\}$ on the
+left. It contains no required right position and has $M$
+maximal, so it can be ordered with $M$ last. For a new copy
+use only the first condition with $p$ replacing $M$, and
+insert the new copy after the downward closure. On either
+side take a linear extension.
+
+Restore the omitted copies as in Section~\ref{markpositions}.
+If the divider falls at a segment end, put the omitted copies
+after the mark and before the next segment. If a new mark
+falls there, these copies can likewise follow it. They have
+no position requirements across the divider. This procedure
+meets all the counts. The new copy is free of later $x$-count
+constraints, but the rigid constraints still apply. For
+$L=6$ take $W=x^7 y x a x b$. At all identities, marking the
+$x$ just after $y$ doubles to $abab$, whereas marking the one
+after $a$ gives $abb$. The required $q$ distinguishes them.
+
+\newsection{A bounded witness for every failed choice}\label{markwitness}
+
+Suppose every case fails. By Lemma~\ref{shortmark} choose
+just one offending path per failed choice of mark, with at most
+three positions, allowing equality as a single position. We show directly
+that a small sample forces all these obstructions together.
+
+For each position on each path keep its variable, if any,
+and the two boundary cuts of its segment. Initial rigid
+positions need only the first cut. Keep also $x$ and, if
+applicable, the two boundary cuts of its first saturation
+segment. Take the union $J$ of these names, omitting the end
+symbol. Thus $|J|\le9(L+1)+3$. For an unsaturated $x$, a
+path mentioning the chosen copy fixes its rank by the counts
+at its two boundaries. A path from $P_1$ to $P_0$ alone
+excludes every case, independently of rank.
+
+Ask for all three tests on all assignments to $J$, setting
+other variables to identity. This fits since
+$9(L+1)+3\le s+L+5$ for $L\ge6$ (there are already
+$2^{L+1}-1$ prefix actions). Include the witness pair.
+Erase untested variables in the resulting local word. It
+retains the mark.
+
+The cut tests of Sections~\ref{wordfirst}--\ref{wordcounts}
+now force the order of the retained boundaries, the rigid
+prefix at each and the exact ranks of each selected unsaturated
+copy. In particular the difference of counts at the two
+boundaries locates each such copy in that segment. A selected
+segment start is forced by its first occurrence, even if
+saturated. All selected edges are forced, by segment order,
+the start rule or the one- and two-variable projections
+at the right boundary. The identity and single-letter tests
+force the selected side requirements by
+Section~\ref{markcounts}.
+
+If $x$ saturates, its exact count before $p$ is fixed and
+the mark is either one of those earlier copies or at or
+after $p$. Otherwise its total count is fixed. Hence the
+divider in this local word falls under a case just excluded
+by its path. This contradiction proves feasibility.
+
+\newsection{Checking the marked word}\label{markcheck}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{hpositive}]
+Use $W=U x V$ obtained above. Replace the distinguished call
+by $h$ applied to $\lambda z.Vz$, with outer prefix $U$.
+Use $\pi(h)$ for every unmarked $x$ in both parts. The
+ordinary tests already agree. We check the doubled one.
+
+For any assignment a local word on the three tests has the
+same two ordinary results as our word. If they agree then
+in both words either a reset settles the result or both
+ordinary evaluations overflow. The doubled answer is that
+same value. Otherwise both ordinary results succeed and differ.
+Neither word encounters a reset. They print the same string $S$
+before the terminal. When the doubled test at all identities
+fails, include it in this comparison. Both doubled evaluations
+then overflow.
+
+In the remaining case, in our word mark all variables with
+nonempty assigned prefixes that actually occur. There are
+at most $L$, all unsaturated at the end. Take a common local
+word on the assignment, the identities and their separate
+single-letter tests, asking for all three results each time
+and including the witness pair. This costs at most $3(L+2)+2$
+rows. In the local word the rigid length and each of those
+ordinary counts are forced. They already account for all
+$|S|$ letters. No additional variable contributes a letter.
+
+If one of the selected single-letter doubled tests fails,
+both doubled evaluations overflow, since all variable
+contributions are nonnegative. Otherwise the doubled counts
+of all contributing variables agree by
+Section~\ref{markcounts}, as does the doubled rigid length.
+Thus both evaluations overflow or both fit. When they fit
+the part appended to $S$ has the same length and is a suffix
+of $S$ in both words. This proves equality on the doubled test.
+
+Finally apply Lemma~\ref{threetests} to this term and to a
+local witness on the actual input and its three tests. They
+give the same answer. Undo the substitutions of
+Section~\ref{markprove}.
+\end{proof}
+
+This is a paper proof of local interpolation at $i$ for the
+indicated input types. It does not assert interpolation at
+every result atom, as the next example shows.
+
+\newsection{A result atom that hides the differences}\label{maskcycle}
+
+Continue with the enlarged pool, retaining all short words at
+$i$ but only the original target
+\[
+ T=C\,(P\,d_0)\,(R\,d_0)\,(P\,d_1)\,(R\,d_1)
+\]
+at $j$. Recall $P=ababab$ and $R=abbaba$.
+No other applied head at $j$ can succeed. The spare fails
+and there are no variable codes. Thus $Q_j$ has only failure
+and the code of $T$. In particular an application of $C$
+succeeds only if \emph{all four} arguments print the indicated
+codes. This is an equality test built into the model.
+
+\begin{theorem}\label{masked}
+For every $d\ge2$ and $n\ge3$, an operation $Q_A^n\to Q_j$
+is represented by a term on every list of fewer than $n$
+rows, but by no term globally.
+\end{theorem}
+\begin{proof}[Construction]
+Use the same directed cycle as in Section~\ref{wordcuts}.
+After cutting edge $c$ list the vertices from its successor
+onwards at indices $k=0,\ldots,n-1$. Make a word $W_c$ by
+putting the three copies of the variable at index $k$ at keys
+\[
+                         5k,\quad5k+6,\quad5k+12
+\]
+and reading in increasing order. There are no ties. For example
+three vertices $u,v,w$ give $u v u w v u w v w$.
+Take the term
+\[
+ C\,(W_c\,d_0)\,(R\,d_0)\,(W_c\,d_1)\,(R\,d_1).
+\]
+Any reset makes the two occurrences of $W_c$ return the same
+value and rules out success at $j$. Without resets the sum
+of the assigned lengths must be two for success. One prefix
+of length two contributes its cube independently of the cut.
+
+For two letters, successive vertices in the list alternate
+three times starting with the earlier one. At distance two
+the projection is $u u v u v v$, and at larger distance it
+is $u u u v v v$. Thus success requires a directed edge
+$p\to q$ with $x_p=L_a,x_q=L_b$ and all other inputs identity,
+and this edge must be uncut. This time the wrap edge assigns
+$a$ to $x_n$ and $b$ to $x_1$.
+\end{proof}
+
+\newsection{Why no word works at every row}\label{maskcontradiction}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{masked}]
+Define $F$ to return $T$ if some cut succeeds and failure
+otherwise. Thus it returns $T$ on one $L_{ab}$ with all other
+inputs identity, and also on each directed edge row. Each row
+excludes at most one cut. On fewer than $n$ rows choose a cut
+never excluded.
+
+A long term at $j$ in these variables that succeeds on even
+one row must start with $C$. Its four arguments are words on
+the variables and rigid letters applied to ground terminals
+or a spare. They must print their prescribed strings on every
+directed edge row. If any word uses a variable, let $x_p$ be
+its first variable. On the outgoing and incoming edge rows
+of $p$, the fixed rigid prefix is followed by $a$ and by $b$,
+respectively. Neither row may fail. This contradicts the
+fixed required string in that argument. Thus no variable occurs.
+But the required output succeeds on the edge rows and fails
+at all identities.
+\end{proof}
+
+\block{Scope.}
+The constant term $T$ does lie above this operation. The example
+concerns exact equality of classes. Its use of two terminals
+to rule out resets and of one result atom to hide other strings
+differs from the earlier cycle at $i$. The ordering of the
+three copies was chosen to force alternation precisely on
+neighbors in a path. As in Section~\ref{wordframe}, the
+underlying cycle method is indebted to Glasson and Steindl.
+
+\block{Two useful features.}
+On any diagonal identifying two variables, cut an edge incident
+to one of them. That edge can never be active there. This
+gives a single term on the whole diagonal.
+Also freeze the first $n-1$ variables and vary the last one.
+At most one edge can be active as it varies. Two fixed nonidentity
+positions determine the endpoints. With just one, the other
+endpoint must be the last variable. Hence some cut is never
+active. Abstract the last variable in the term for that cut,
+then assign the others their frozen values. This gives a member
+of $S_d(A\to j)$ for each such section. No uniform choice
+of the cut over the frozen values is being asserted.
+
+\newsection{Putting the obstruction on a cyclic edge}\label{maskbind}
+
+One could hope that failure at $j$ never matters because the
+original equation does not request that type. Here is a negative
+input in which an actual binder edge can return to $j$.
+Add a fresh atom $k$, a rigid $D:j\to j\to k$ with a fresh
+positive serial and an unknown $Y:G\to j$, where
+\[
+              G=(A\to j)\to j,\qquad A=i\to i .
+\]
+With the old $X:H$ take
+\[
+ D\,\bigl(Y\,(\lambda z:A\to j.z\,a)\bigr)\,
+       \bigl(C\,(X\,a)\,(X\,b)\,(X\,a)\,(X\,b)\bigr)
+       \ \eqb\ D\,T\,T .
+\]
+The first child can be solved by a constant. The second child
+is impossible by its first and third arguments. This is an
+order-five control. Its purpose is to test a proof method, not
+the difficulty of deciding this equation.
+
+The target introduces no binder. The new head ends at $k$.
+At $j$ only $T$ succeeds, and the analysis of $i$ is unchanged,
+using either the original pool or the stated enlargement.
+In the graph of Section~\ref{chartgraph}, after the binder
+$g:G$ we request $j$. The head $g$ requests $A\to j$, adding
+one variable of type $A$ and returning to $j$. Thereafter the
+binder edge lies on a cycle. Theorem~\ref{masked} still applies
+with $g$ and other extra variables ignored. If a term represented
+the operation, substitute closed typed spares for all extra
+variables to recover a forbidden representation.
+
+\begin{prop}\label{nofull}
+For this example, full states of Section~\ref{chartfold} with
+uniformly bounded numbers of rows cannot meet the rules of
+Section~\ref{chart} if any state requests $j$ with a variable
+of type $G$ in its context.
+\end{prop}
+This qualification includes the construction that introduces a
+fresh variable at the first binder of $Y$. A system avoiding
+that extension, or using different predicates, is not excluded.
+
+\newsection{Testing every fitting sample}\label{maskfit}
+
+\begin{proof}[Proof of Proposition~\ref{nofull}]
+Among states requesting $j$ with a variable of type $G$ take
+one with the largest number $m$ of variables of type $A$.
+This exists since full tables have at least $2^m$ rows, using
+identity and the constant spare. Every other type has a value.
+The argument rule for $G$ requests $A\to j$ at this state.
+
+Consider a fitting sample for that abstraction. The destination
+requests $j$ and has a variable of type $G$ by the forward
+renaming. Thus at most $m$ positions of type $A$ are available
+there. The images of the $m$ old variables and the new one
+therefore identify two of them on the whole sample.
+
+For $m\ge2$ use the operation of Theorem~\ref{masked} with
+$n=m+1$, ignoring other variables. Section~\ref{maskcontradiction}
+supplies function values for all rows and a body on every such
+sample. A common body would represent this operation after
+closing unused variables. This is impossible.
+
+For $m=1$ write $v$ for the old unary input. When $v$ has the
+class of the constant failure map, use the section in the new input $z$
+given by
+\[
+           C\,(z\,(P\,d_0))\,(R\,d_0)\,(P\,d_1)\,(R\,d_1).
+\]
+At all other $v$ use the constant spare at $j$. On the diagonal
+$v=z$ the answer always fails, so the spare represents it.
+For $z$ identity, changing $v$ from constant failure to identity
+loses a success. This increases $v$ in the positive order, since failure
+preserves no successful slot. No term does this, by
+Section~\ref{roworder}.
+
+For $m=0$ there is no possible destination, even for the empty
+sample. Use the section constant at $T$ when a chosen $G$ input
+has the class of the constant failure function, and constant failure otherwise.
+Increasing this input to the constant function returning $T$
+again loses a success. These sections all belong to $S_d$.
+Thus in every case the local implication fails.
+\end{proof}
+
+The obstruction concerns full tables and exact term representation
+at every requested long goal. It does not give a tuple surviving
+all finite tests on the negative input. In particular, no
+conclusion against Theorem~\ref{limitrun}'s open implication follows.
+
+\newsection{Omitting an unknown at the root}\label{charttop}
+
+Here is a way around the last obstruction which works at any
+order when its hypothesis holds. Suppose a closed alphabet term
+$t:i$ preserves every successful slot of every value in $S_d(i)$.
+Call its denotation a top at $i$. This is a sufficient condition
+on this one atom. It is not assumed for all atoms.
+
+\begin{theorem}\label{ceiling}
+In Theorem~\ref{chartthm} omit the root request for any unknown
+whose result atom has a top as above. With this change the same
+budget $k\ge\max(b,d)$ still suffices.
+\end{theorem}
+\begin{proof}
+For any type $A$ ending at $i$, abstract enough unused arguments
+over $t$ to obtain a closed term of type $A$. It lies above every
+value in $S_d(A)$. At $i$ this is the hypothesis. At an arrow,
+apply a given value to an arbitrary argument in $S_d$. The
+result is inside at the result type. The inductive assertion
+and the diagonal test give the comparison. The term itself
+is inside by evaluation. See \src{Ceiling}{slots} and
+\src{Ceiling}{result}.
+
+Each component of a passing tuple at budget $k$ enters $S_d$ by
+decrease of budget and weakening to the probe world. Use this
+constant answer for the omitted unknowns and the original root
+test for the others. All comparisons go in the same direction,
+so Theorem~\ref{rowimprove} works for the whole tuple, including
+repeated occurrences. See \src{Ceiling}{components},
+\src{Ceiling}{exact_budget} and \src{Ceiling}{condition}.
+\end{proof}
+
+For Section~\ref{maskbind} the term $T$ is a top at $j$ in
+the original model. The only input symbol returning $j$
+is $C$, and only that complete application can succeed. Hence
+we may omit the root for $Y$. For the remaining $X$ the graph
+has no cyclic binder edge. The head $D$ ends at $k$ and
+introduces no new possibility at $i$.
+
+\block{Limit.}
+If a second distinct successful code occurs at that slot, no
+value can preserve both successes. The next example makes
+this limitation explicit.
+
+\newsection{Two distinct successes at the same atom}\label{charttwo}
+
+Replace the outer symbol by a fresh $D':j\to j\to j\to k$
+and add a fresh positive-serial $e:j$. Use
+\[
+ D'\,\bigl(Y\,(\lambda z:A\to j.z\,a)\bigr)\,
+       \bigl(C\,(X\,a)\,(X\,b)\,(X\,a)\,(X\,b)\bigr)\,e
+       \ \eqb\ D'\,T\,T\,e .
+\]
+The new target adds no binder. Both $T$ and $e$ now give
+distinct successful codes at $j$, so Theorem~\ref{ceiling}
+does not remove $Y$.
+
+Nevertheless the proof of Proposition~\ref{nofull} still
+applies. The inputs at $i$ and the words in them are unchanged.
+An application of $C$ can still succeed only at $T$. A term
+at $j$ agreeing on all the edge rows, after specializing the
+extra variables to spares, must have head $C$ since $e$ does
+not give $T$. The two monotonicity failures for small contexts
+are unchanged.
+
+\block{What this separates.}
+The new obstruction still assumes that we introduce the
+argument of $Y$ as a fresh variable and require exact term
+tables in all the resulting full states. It does not rule out
+the other tests in Section~\ref{dirtests}, or even every use
+of Theorem~\ref{chartthm}. A root that is easy to solve at
+the one argument in the input need not be easy to represent
+on every argument of the model.
+
+For example here we may directly substitute $\lambda g:G.T$
+for $Y$. Any solution remains a solution after this substitution.
+Indeed the outer rigid head forces the second and third children
+separately and those children do not mention $Y$. The same
+argument works for an assignment giving the target by readback,
+by the application rule for the reflected $D'$. Thus one can
+test just the remaining unknown. The example does not involve
+a hard decision about this particular equation.
+
+A general proof would need to control which simultaneous calls
+can matter when the other unknowns also influence those calls.
+In particular the successful unary interpolation of
+Theorem~\ref{hpositive} and its failure at $j$ concern
+different types of observations in the same enlarged model.
+Neither settles the implication of Theorem~\ref{limitrun}.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -8275,7 +9117,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1630 across 215 modules), runs examples and invokes
+theorems individually (1666 across 220 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -8285,7 +9127,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by finding the finite families of Theorem~\ref{colbudget}.
+using the different tests of Section~\ref{dirtests}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 

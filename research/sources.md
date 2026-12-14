@@ -28,6 +28,8 @@ For [§§135–141](../paper/paper.pdf#page=135), see Daniel Glasson, [Finitely 
 
 For [§§142–147](../paper/paper.pdf#page=142), see Markus Steindl, [Not all nilpotent monoids are finitely related](https://arxiv.org/pdf/2201.02375#page=6), Theorems 2.4 and 2.5. We use the positive ordering idea in the proof of Theorem 2.4 separately between first occurrences. The reset operations and two terminal symbols need additional tests.
 
+[§§160–165](../paper/paper.pdf#page=160) extend the ordering argument to locate a marked occurrence using a second copy of the suffix. [§§166–169](../paper/paper.pdf#page=166) adapt the cycle argument to two terminal tests at a different atom. The conclusions about these typed models are arguments in this paper. Neither of the cited word results assumes these matching frames.
+
 ## Related restrictions on occurrences
 
 * Carsten Schürmann and Frank Pfenning, [A Coverage Checking Algorithm for LF](https://www.cs.cmu.edu/~fp/papers/tphols03.pdf#page=6), §3.2, Definition 3. One strict occurrence per unknown suffices for their patterns. They require a rigid position and application to distinct parameters, following Miller's pattern condition.

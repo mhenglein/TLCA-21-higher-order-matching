@@ -154,6 +154,53 @@ def higher_check(limit):
           "tests", len(higher) * len(actions) ** 2)
 
 
+def triple(n, cut):
+    keys = sorted((5 * k + 6 * copy, (k + cut + 1) % n)
+                  for k in range(n) for copy in range(3))
+    assert len({a for a, _ in keys}) == 3 * n
+    return [j for _, j in keys]
+
+
+def masked_check(values, actions, prefixes, n):
+    """Test both terminals against P, including the directed wrap edge."""
+    a, b = prefixes["a"], prefixes["b"]
+    words = [triple(n, cut) for cut in range(n)]
+    tests = [(values.index(e), values.index(WORDS[0] + e)) for e in "01"]
+    split = [0] * n
+    total = 0
+    for row in product(actions, repeat=n):
+        total += 1
+        active = [i for i, x in enumerate(row) if x != prefixes[""]]
+        expected = [False] * n
+        if len(active) == 1 and row[active[0]] == prefixes["ab"]:
+            expected = [True] * n
+        if len(active) == 2:
+            for i in active:
+                if row[i] == a and row[(i + 1) % n] == b:
+                    expected = [True] * n
+                    expected[i] = False
+                    split[i] += 1
+        actual = [all(apply_word(word, row, end) == want for end, want in tests)
+                  for word in words]
+        assert actual == expected
+    assert split == [1] * n
+    print("two terminals", n, "variables,", len(actions), "actions,", total, "rows")
+
+
+def marked_check():
+    """The divider still has to respect rigid positions after saturation."""
+    word = "xxxxxxxyxaxb"
+    doubled = [(word + word[k + 1:]).replace("x", "").replace("y", "") for k in (8, 10)]
+    assert doubled == ["abab", "abb"]
+    count = 0
+    for budget in range(1, 13):
+        for p, q, r, s in product(range(1, budget + 1), repeat=4):
+            if max(p + q, q + r, r + s) <= budget:
+                assert min(p + r, q + s) <= budget
+                count += 1
+    print("rigid cuts", doubled, "four-position weight tests", count)
+
+
 if __name__ == "__main__":
     ground, const, unary = model(WORDS)
     assert (len(ground), len(const), len(unary)) == (27, 27, 20)
@@ -165,3 +212,10 @@ if __name__ == "__main__":
     enlarged_check()
     for limit in [2, 3]:
         higher_check(limit)
+    marked_check()
+    masked_check(ground, const + list(unary.values()), unary, 3)
+    larger, resets, words = model(["".join(w) for w in product(LETTERS, repeat=6)])
+    sample = [resets[larger.index(t)] for t in (None, "0", "1")]
+    sample.extend(words[t] for t in ("", "a", "b", "aa", "ab", "ba", "bb", "aaa"))
+    for size in [3, 4]:
+        masked_check(larger, sample, words, size)
