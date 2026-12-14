@@ -4,27 +4,27 @@
 
 [Read the current guide (PDF)](paper/matching.pdf) · [Standalone LaTeX](paper/matching.tex) · [Earlier papers](#earlier-results-on-bounds-and-decidable-fragments)
 
-The guide compares the restrictions on the three equations and explains how a queue computation can be recovered from a solution. It supersedes the open termination question in the earlier paper on bounds.
+The guide compares the restrictions on the equations and explains how a queue computation can be recovered from a solution. It supersedes the open termination question in the earlier paper on bounds.
 
 ## Independent proof by queues
 
-To check the independent proof with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
+**[One atom, one order-seven unknown and the same target in every instance](research/undecidability/direct.md).** The target is Church two, `λf x. f (f x)`. Each equation contains no constants. Every solvable instance in the reduction has a pure witness. Every subterm of the equation and that witness has [order at most seven](research/undecidability/AdvDirectFragment.lean#L287). The converse covers arbitrary well-typed substitutions.
+
+To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L266) with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
 
 ```sh
-python3 -B research/undecidability/check.py --proof
+python3 -B research/undecidability/check.py --direct
 ```
 
-This checks the [order-eight theorem](research/undecidability/AdvPackMachine.lean#L165) in 40 modules. For repeated local edits, add `--edit` to rebuild only affected files and audit axioms. Omit `--edit` for the fresh kernel replay. The [proof guide](research/undecidability/README.md#the-proof-in-six-steps) starts with two writes and one read.
+This builds 47 modules and runs a fresh kernel replay. For local edits, add `--edit` to rebuild only affected files and audit axioms. This faster mode skips the replay.
 
-[Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The fixed-target refinement below keeps the queue encoding.
+**Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
-**The [right side](research/undecidability/packed.md) is always `λf x g. g (f (f x))`.** For each proposed machine, [Lean constructs an equation](research/undecidability/AdvPackMachine.lean#L161) on which the machine says **no** exactly when a solution exists. The [proof](research/undecidability/diagonal.md) uses a binary queue, one order-eight unknown, two base types and no rigid constants in the equation. It covers arbitrary well-typed substitutions. Every solvable instance in the reduction also has a pure solution.
+**Two related results keep a second atom.** The [order-eight version](research/undecidability/packed.md) uses continuations and the fixed target `λf x g. g (f (f x))`. It accounts for [returns to older continuations](research/undecidability/control.md). A [single head occurrence](research/undecidability/origin.md) of the unknown suffices at order ten, even after normalization. Its argument can use the target binders. The [origin lemma](research/undecidability/AdvOriginOnce.lean#L447) handles nested calls.
 
-**[One occurrence of the unknown](research/undecidability/origin.md) also suffices.** At order ten the left side is `λ f x g. Z (λ y. Q y (λ h. g (h f x)))`. The fixed right side is unchanged. The body has one head call to Z even after normalization. Its argument can use the three bound variables. A [general lemma](research/undecidability/AdvOriginOnce.lean#L447) extracts a successful argument even when a solution nests calls to the query.
+[Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The queue proofs use only Lean's core and local modules.
 
-The key step is [extracting a queue computation from an arbitrary solution](research/undecidability/control.md). A callback may return to an older continuation. A preliminary call on two copies of one distinguished input detects that case. The proof handles both ways to return. A [finite printer](research/undecidability/AdvPackMachine.lean#L85) then lets a controller run on its own code. This route uses only Lean's core and local modules. It assumes no undecidability theorem.
-
-[Proof guide](research/undecidability/README.md) · [The equation](research/undecidability/equation.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
+[Proof guide](research/undecidability/README.md) · [The direct equation](research/undecidability/direct.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
 
 ## Tsukada's reduction and extensions
 
@@ -176,11 +176,12 @@ The [single-use argument](paper/paper.pdf#page=67) and the [width estimate betwe
 
 ## Reproduce
 
-Run each proof in its own environment from the repository root. The order-eight proof needs no external Lean project.
+Run each proof in its own environment from the repository root. The independent queue proofs need no external Lean project.
 
 | Result | Lean | Command |
 | --- | --- | --- |
-| [Independent fixed-target proof](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
+| [One atom, order seven](research/undecidability/direct.md) | 4.33.1 | `python3 -B research/undecidability/check.py --direct` |
+| [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
 | [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
 | [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |

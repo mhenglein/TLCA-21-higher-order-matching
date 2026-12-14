@@ -1,11 +1,11 @@
 \documentclass[a4paper,11pt]{article}
-\usepackage[margin=29mm]{geometry}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=25mm]{geometry}
 \usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
 \definecolor{ink}{HTML}{154D69}
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d1e86db5da11ebb376ab31dd58fa1efdb9a4ad24/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/132a9c700d06632d20e0d132c3bc935ce5a611f9/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -18,9 +18,10 @@
 One equation and one unknown suffice. Takeshi Tsukada proved
 undecidability at order five over a single base type. We explain the
 transfer of his result to the matching problem studied here and an
-independent proof by binary queues. In the latter construction the target
-is fixed, the input has no constants and the unknown has order eight.
-At order ten even a single occurrence suffices. This guide identifies
+independent proof by binary queues. The queue proof uses one atom, no
+constants and the same target, Church two, on every input. The unknown
+has order seven. With two atoms, a different fixed target and order
+ten, even a single occurrence suffices. This guide identifies
 the checked statements and explains why the earlier audit of a proposed
 decision procedure answers a different question.
 \end{abstract}
@@ -46,7 +47,8 @@ equations. The type of the unknown may vary within the family.
 Construction & Order & Input signature & Target \\
 \midrule
 Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
-Queue & 8 & Two atoms, no constants & Fixed, order 3 \\
+Direct queue & 7 & One atom, no constants & Church two \\
+Continuation & 8 & Two atoms, no constants & Fixed, order 3 \\
 One head call & 10 & Two atoms, no constants & Same fixed term \\
 \bottomrule
 \end{tabular}
@@ -55,9 +57,18 @@ One head call & 10 & Two atoms, no constants & Same fixed term \\
 The signature column restricts the equation. In the repository's
 \prooflink{research/problem.md}{general convention}, a closed witness
 may use extra atoms and typed constants. With spare constants we may
-close free parameters as well. The two queue families even admit a
+close free parameters as well. All queue families admit a
 constant-free witness whenever they admit any witness.
 
+\paragraph{How to read the bounds.}
+In the direct queue row the right side is
+$\lambda f^{o\to o}\,x^o.\,f(f\,x)$, of order three.
+The left side can call its order-seven unknown many times. The last
+row instead restricts the number of calls. Its target is the same
+as in the continuation row. None of these order bounds gives a
+fixed bound on the size of the unknown's type.
+
+\newpage
 \section{The fifth-order boundary}
 \href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
 Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
@@ -97,7 +108,15 @@ For example, after writing $0$ and then $1$, the first read must return
 $0$. A substitution may refer to any earlier write. Simply exhibiting
 a term that implements each legal run would prove only one direction.
 
-The \queuefile{control.md}{converse} must handle a callback that exits
+A \queuefile{graph.md}{plan} records the commands and the earlier
+registers used at each command. Two games must accept the same plan.
+One checks the finite control and data. The other checks the order
+of the references. It can mark a cut in the sequence of writes and
+test a proposed read against that cut. A read at a wrong position
+cannot pass every cut. The plan may be arbitrarily long.
+
+\paragraph{The earlier order-eight construction.}
+Its \queuefile{control.md}{converse} must handle a callback that exits
 through an older continuation. Each step first probes the callback
 with two copies of a distinguished register. An older exit already
 determines the answer on that call. In the local case a logical
@@ -116,13 +135,73 @@ The key observation for positive integers is
 A wrong factor of two cannot mask a wrong remainder of one. For rows
 that also transform the remainder, the proof uses a separate shape
 lemma for the three levels $1$, $2$ and $\geq3$. It handles zero and
-failed probes separately. Reading out the numeral gives the target
+failed probes separately. Reading out the numeral through an observer gives the target
 \[
   U=\lambda f^{o\to o}\,x^o\,g^{o\to r}.\ g\,(f\,(f\,x)),
   \qquad o\ne r .
 \]
 The \queuefile{AdvPackTarget.lean}{equivalence} is exact. A successful
 queue run yields a witness, and a witness forces acceptance.
+
+\newpage
+\section{A direct return at order seven}
+A callback can remember an earlier argument. Imagine asking for the
+value of the identity at 2. A callback that always returns an older
+2 passes this test. Ask also for its value at 1 and compute
+$F(1)^2 F(2)$. The identity gives 2 and the other callback gives 8.
+
+Let $C=(o\to o)\to o\to o$, $A=C\to C$ and
+$T=C^d\to C$, where $C^d$ denotes $d$ curried arguments.
+A register has type $T$. The old construction returned an answer
+through $(A\to r)\to r$. Return $A$ directly and supply both
+initial registers as arguments. The resulting types are
+\[
+\begin{aligned}
+ H &= T \to A,\\
+ S &= T \to T \to (T\to T\to A)\to A,\\
+ Y &= T\to T\to H\to S\to S\to S\to A .
+\end{aligned}
+\]
+For $d\ge1$, their orders are $5,6,7$. The three commands write 1,
+write 0 and read. A single unknown of type $Y$ is used at many rows.
+The register arity $d$ grows with the controller. The
+\queuefile{AdvDirectFragment.lean\#L287}{syntax certificate} checks
+every subterm of both inputs and the constructed witnesses, including
+redexes. All use one atom, no constants and order at most seven.
+
+\paragraph{Why the second evaluation works.}
+Let $z$ collect all captured positive numbers and $y$ denote the local
+argument. An operation whose raw output is $F$ returns
+\[
+                        F(z,1)^2 F(z,y).
+\]
+Cap positive values at three. In each test row a polynomial $P$ in
+positive arithmetic predicts the raw value whenever it is below
+three. If the product is 1 or 2, then $F(z,1)=P(z,1)=1$ and the
+other prediction is also exact. A positive polynomial taking value
+one cannot contain an addition. Every factor of any product must
+also be one. In particular each captured coordinate used in $P$
+already equals one. Thus $P(z,y)=P(\mathbf{1},y)$ for all $y$.
+The \queuefile{AdvDirectPolynomial.lean\#L123}{formal argument} applies
+even when the prediction says nothing about large actual values.
+
+\paragraph{Why the same plan works across rows.}
+A separate polynomial for each row would let the solution choose a
+different register at each test. The
+\queuefile{AdvDirectWorld.lean\#L168}{logical relation} also tracks a
+single circuit across all rows. It treats an arbitrary typed term
+under its binders. Fresh endpoints distinguish genuine counts from
+arguments which discard an endpoint or add a fixed offset to it.
+After a positive sample, the \queuefile{AdvDirectRegister.lean\#L187}{child
+lemma} gives a circuit uniform in both newly supplied registers.
+Setting captured parameters to one therefore yields the same
+\queuefile{gates.md}{register tests} as in the earlier proof.
+
+A total of two forces a \queuefile{AdvDirectConverse.lean\#L91}{winning
+plan}. Conversely, the wire of an honest plan sends one to one on
+the relevant rows, so its extra factors disappear. The
+\queuefile{AdvDirectWitness.lean\#L266}{two directions} give an equation
+with right side $\lambda f\,x.\,f(f\,x)$.
 
 \paragraph{Why a decider is impossible.}
 Given a proposed machine $M$, build a controller that takes the code
@@ -134,12 +213,13 @@ its own code. Calling the resulting equation $P$, we get
   \quad\Longleftrightarrow\quad P\text{ has a solution}.
 \]
 This contradicts correctness on valid inputs alone. The
-\queuefile{AdvPackMachine.lean\#L161}{checked diagonal argument}
+\queuefile{AdvDirectMachine.lean\#L262}{checked diagonal argument}
 includes the printer and simulation. It imports no undecidability
 theorem from the fifth-order proof.
 
+\newpage
 \section{One occurrence, even after normalization}
-Write $C=(o\to o)\to o\to o$ and let $T$ be the type of the
+Return to the two-atom construction. Write $T$ for the type of its
 order-eight unknown. Package the tests in a closed term
 $Q:T\to(C\to r)\to r$. For $Z:(T\to r)\to r$, ask whether
 \[
@@ -179,12 +259,14 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{d1e86db}}.
+\prooflink{README.md}{revision \texttt{132a9c7}}.
 Run the following commands from its root. The first uses Lean 4.34.1.
-The second and third use Lean 4.33.1. Only the third of these commands
-includes the single-occurrence refinement.
+The remaining commands use Lean 4.33.1. They check the order-seven
+proof, the order-eight proof and the full queue archive respectively.
+The last includes the single-occurrence refinement.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
+python3 -B research/undecidability/check.py --direct
 python3 -B research/undecidability/check.py --proof
 python3 -B research/undecidability/check.py
 \end{verbatim}

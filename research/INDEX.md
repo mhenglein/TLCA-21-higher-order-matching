@@ -1,6 +1,6 @@
 # Research records
 
-[Independent proof by queues](undecidability/README.md) · [Direct machine theorem](undecidability/AdvUndecidable.lean#L76) · [Fixed-target results](fixed_target/README.md)
+[Independent proof by queues](undecidability/README.md) · [Order-seven machine theorem](undecidability/AdvDirectMachine.lean#L266) · [Fixed-target results](fixed_target/README.md)
 
 [Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
@@ -256,6 +256,7 @@ The [order-five machine theorem](scans/README.md) supersedes the earlier search 
 | C200. Queue acceptance reduces to the same pure target of order three on every input | Lean proof of substitution-by-substitution equivalence and a direct machine diagonal | [Argument](undecidability/packed.md), [fixed target](undecidability/AdvPackTarget.lean#L359), [theorem](undecidability/AdvPackMachine.lean#L134) |
 | C201. Both translations preserve the full decoding result and positive language membership on all bit strings | Lean 4.34.1. Only valid strings must survive round trips unchanged | [Comparison](scans/common/README.md), [proof](scans/common/SameProblem.lean), [joint check](scans/compare.py) |
 | C202. One occurrence of one unknown before and after long normalization, with the same fixed pure target as C200 | Lean proof at order ten. The argument may use the enclosing binders | [Argument](undecidability/origin.md), [syntax](undecidability/AdvOriginQueue.lean#L139), [theorem](undecidability/AdvOriginMachine.lean#L71) |
+| C203. Order seven, one ground atom, one unknown and fixed target Church two, with no constants | Independent queue proof in Lean. Every input and constructed witness subterm has order at most seven | [Guide](undecidability/direct.md), [two directions](undecidability/AdvDirectWitness.lean#L266), [fragment](undecidability/AdvDirectFragment.lean#L287), [machine theorem](undecidability/AdvDirectMachine.lean#L266) |
 
 The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C196.
 
