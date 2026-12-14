@@ -519,7 +519,10 @@ applied head with its block of argument
 lambdas is a simple tile with atomic leaves. Ground arguments
 have dummy lambdas. A nullary head has no such leaves
 (Definitions 6.1 and 7.9 of~\cite{lmcs}). Write \emph{applied depth}
-for the maximum number of applied heads on a path.
+for the maximum number of applied heads on a path. Thus an
+erased candidate has applied depth at most the original $|t|$.
+Each argument body of an applied head has strictly smaller
+applied depth than the whole application.
 
 After the initial $\lambda y$ the remaining possible heads and
 the variables bound in their arguments are precisely as follows.
@@ -541,7 +544,9 @@ Take any long argument of type $G$ of applied depth at most
 $D=K/16$ in this grammar. Supply its free variables by the
 following closed terms. Give $y$ the term $y_*$, each free
 $Z$ one of the $z_S$, each free $B$ a bit projection and each
-ground variable $a$ or $b$. Call the result $g_0$.
+ground variable $a$ or $b$. Take all combinations of these
+assignments, independently for each argument. Call each
+result $g_0$.
 The initial $\lambda z\,u\,v$ of the argument keeps its bound
 variables. If $g_0\,z_S$ acts as a projection on the two-element carrier
 for every $S$, record the string of its choices. Otherwise
@@ -564,9 +569,7 @@ inside nested calls. The labels of free occurrences give the values directly,
 so no external variable name is needed for decoding.
 No bound on the expanded size of $z_S$ or $y_*$ is used.
 
-Since $K^2+16<2^K$, the count is valid even with distinct labels
-for the two projections and both ground constants.
-There are fewer than $2^N$ codes because
+Indeed $K^2+16<2^K$. There are fewer than $2^N$ codes since
 \[
  \log_2(\#\text{codes})\le 3^{D+1}(K+1)<2^K=N.
 \]
@@ -576,27 +579,29 @@ Each code gives at most one string, since the two projections
 differ on $0,1$.
 
 \block{Nested calls.}
-For every ground body of applied depth at most $D$ in this
-grammar, compare its value at $y_*$ with its value at $y_H$,
-keeping all other free assignments as on the preceding page.
-They agree. Induct on the body, allowing every such assignment.
-Ground leaves agree. A $B$ head selects the same child.
-A $Z$ head is assigned a fixed $z_S$. Its $Q$ argument is used
-only on bit projections and two ground continuations. All those
-values agree by induction on the argument body. Evaluation of
-the fixed tree from the leaves up gives agreement at the $Z$ head.
-In particular, the two ground children of this head agree by
-induction too.
+By induction on applied depth through $D$, every ground body
+in the grammar has equal values at $y_*$ and $y_H$ for every
+common assignment of the other variables as in Section 10.
+Ground leaves agree. Each $B$ variable selects the same child.
+At a $Z$ head, both ground arguments agree by induction. The
+fixed $z_S$ calls the $Q$ argument only on projection tuples.
+For each tuple and \emph{every} pair of ground values, induction
+on the argument body gives equal results. The leaves of the
+$z_S$ tree therefore agree, and each node preserves agreement
+between corresponding children. This
+bottom-up argument allows the child values to depend on $y$.
 
 At a $Y$ head the argument $g$ may itself contain $y$. By induction
 on its body, the two interpretations of $g$ agree on every $z_S$
 and pair of ground values. Both outer trees therefore use the
 same binary operation at each level, namely that of $g_0\,z_S$.
-This operation is a projection or a constant. Indeed all supplied
-values are denoted by closed terms. Apply $g_0\,z_S$ to two fresh
-ground variables and normalize. The only possible heads are these
-variables and $a,b$. This step would fail for arbitrary function
-tables.
+It is a projection or a constant. To see this, apply
+$g_0\,z_S$ to two fresh ground variables and normalize. The
+supplied terms are closed and contain no constants except
+$a,b$. The only possible heads are those two constants and
+the fresh variables. All four have ground type, so the result
+is just that head. This classification need not hold for
+arbitrary semantic assignments.
 
 If some level has a constant operation it erases every difference
 below it. Otherwise the common projections select one recorded
@@ -700,12 +705,20 @@ The outer trees then act just like those with unwrapped leaves.
 Repeat Section 11 at $D'=K'/16=2^{N-4}$. The initial variable
 has type $Y'$ and binds $Z',o,o$ in its argument. The only
 extra kind of head is $Z'$. It binds $Z,o,o$ in its first
-argument of type $G$, which it calls only on the old $z_S$
-and two ground values. Induction therefore applies with both
-$Z'$ and $Z$ assigned their respective tables. The branching
-factor is still three and the label count is at most
-$N'+N+7(D'+1)+16<2^{K'+1}$. As before choose a missing string.
-Every solution exceeds $D'$.
+argument of type $G$. The branching factor is still three.
+Allow all assignments of $Z',Z$ to their respective tables.
+There are at most $N'+N+7(D'+1)+16<2^{K'+1}$ labels, so
+$3^{D'+1}(K'+1)<2^{K'}=N'$ bounds the logarithm of the code
+count from above. Again choose a missing string.
+
+For the induction, a $Z'$ head uses its $G$ argument only
+on the old $z_S$ and pairs of ground values. Its results agree
+on all these inputs by induction on the smaller argument body.
+The same holds at $Z$ with projections in place of $z_S$.
+Both table trees thus preserve agreement from leaves to root.
+At $Y'$ the two arguments agree on every $Z'$ table and pair
+of ground values. With $F$ erased each operation
+is again a projection or a constant, so both trees agree. Thus every solution exceeds $D'$.
 
 The goals give two plays and two applied heads in total. Put
 $g=g(4)=8^{2^{24}}=2^{3\cdot 2^{24}}$ and write
