@@ -63,7 +63,7 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit both selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,669 local theorems across 56 queue files and builds 85
+  It audits 1,679 local theorems across 57 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
@@ -104,6 +104,11 @@ unbounded length.
 
 ## Other results and proof history
 
+* The [observer argument](AdvMarker.lean#L158) replaces `q t = r` by
+  `z (λy. g (q y)) = g r`. It works with arbitrary parameters and
+  answer types. The observer `g` is a fresh variable of a possibly
+  familiar type. First cancel its outer call. Then set `g` to a constant
+  function to remove any dependence on the parameters inside `t`.
 * [Single occurrence](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
   works independently of queue machines.
