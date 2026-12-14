@@ -80,7 +80,11 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "RelayApply RelayCount RelaySeparate RelayExpand RelayLink RelayStrategy "
            "RelayBudget RelayMasks RelaySafe RelaySplit RelaySwitch RelayFull "
            "RelayProtect RelayChange RelayPositive RelayMeasure RelayTerms RelayCost "
-           "RelayDecision RelayExamples").split()
+           "RelayDecision RelayExamples "
+           "ChoiceRows ChoiceParts ChoiceFocus ChoiceMaps ChoiceSplit ChoiceExpose "
+           "ChoiceStatic ChoiceTemplate ChoiceHoles ChoiceReduce ChoiceList "
+           "ChoiceBuild ChoiceAssemble ChoiceApply ChoiceFamily ChoiceSignals "
+           "ChoiceMarkers ChoicePair ChoiceForce ChoiceSingle ChoiceGates ChoiceLimit").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 
