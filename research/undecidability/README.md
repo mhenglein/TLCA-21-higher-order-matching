@@ -4,8 +4,9 @@
 has an accepting run exactly when its [one equation](equation.md) has
 a solution.** This covers arbitrary well-typed replacements. The
 [order-eight unknown](AdvScope.lean) uses two ground atoms. Its register
-arity grows with the machine. The construction also works with open
-solutions.
+arity grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean)
+use only these atoms and no constants. Open solutions give the same
+answer.
 
 The [source argument](queue.md#why-this-is-an-undecidable-source) reduces directed word
 reachability to queue acceptance. This gives an undecidability argument

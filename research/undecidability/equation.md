@@ -24,6 +24,22 @@ The [orders](AdvScope.lean) start at one for atoms. The unknown has
 order eight. The equation result has order seven. The register arity
 grows with the machine.
 
+## Constants and atoms
+
+[PureInput](AdvBareProblem.lean) checks both sides syntactically. Their
+combined list of rigid symbols is empty. Every subterm has a type built
+from atoms 0 and 1. The proof follows the construction, including each
+[arithmetic operation](AdvBareBox.lean) and [nested callback](AdvBareOps.lean).
+A [structural lemma](AdvBare.lean) propagates the binder checks to all
+subterms.
+
+[all_conventions](AdvBareWitness.lean) shows that whenever any solution
+exists, there is a closed one with no rigid symbols and only those
+two atoms. It builds the term from a winning plan. Even a solution
+using extra names, constants or atoms gives such a plan. This result
+is for the generated family. In general a closed witness can need
+a rigid symbol or a free parameter.
+
 ## A single trial
 
 Use the row's [typed operations](engine.md) as the five arguments
