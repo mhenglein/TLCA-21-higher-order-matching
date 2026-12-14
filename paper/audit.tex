@@ -72,7 +72,7 @@ Sections 4--5 discuss restrictions and repairs. Section 6 proves
 termination of a single unfolding run. Sections 7--8 examine
 restarts and two ways to extract a term. Sections 9--13 give
 the examples. Sections 14--15 describe their Lean proofs.
-Sections~\ref{splitdepth}--\ref{replaytest} give conditional tests
+Sections~\ref{splitdepth}--\ref{branches} give conditional tests
 for the graph and for replay. Our
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/main/paper/paper.pdf}{separate paper}
 develops independent matching bounds. The decision procedures
@@ -981,6 +981,56 @@ can still have different tables.
 Definition 9.9 alone supplies no such replay data. We have not
 derived the records or their coverage from Proposition 9.7.
 
+\newsection{Counting branches to check coverage}\label{branches}
+
+For positive interpolation equations there is another way to
+perform the coverage check in Section~\ref{replaytest}. Keep the
+full legality and address checks, including the terminal states,
+tables and common typed forbidden names. Require a typed completion.
+Change only the test for whether all choices have been covered.
+
+\block{A criterion.}
+For each equation separately form its ordered right tree.
+A ground head with no arguments gives one leaf. For a head
+with arguments, open each argument's leading lambdas with its
+assigned forbidden constants and recurse on the resulting body.
+A record's word lists the chosen child numbers at B1, C2 and C3,
+including forced unary steps. Require records ending in $q[\exists]$
+with as many distinct words as there are leaves.
+
+\block{Proof.}
+Stirling bounds the number of plays by right branches
+(\cite[\S5]{lmcs}). For the criterion we can check the addresses
+directly. By Figure 3, each choice descends to exactly that
+opened child. The other nonterminal moves retain the right term.
+Only A1 and C1 can end in $q[\exists]$, requiring a matching
+ground leaf. Each successful word therefore gives a leaf address.
+The count covers all such addresses.
+
+Replay the records in the common completion by the first part of
+Section~\ref{replaytest}. Any partial choice history in the game
+is a prefix of a leaf address. The matching record forces exactly
+the same moves, including C4 returns, up to the next choice or
+termination. Thus an early mismatch or an infinite delay between
+choices is impossible. All plays are covered. A word alone would
+give no check on a candidate's tables.
+
+\block{Which choices can be recovered?}
+Delete consecutive repetitions of the right term in the nonfinal
+states. Each choice strictly reduces its syntax size, since
+opening replaces variables by constants and drops the outer
+head. Thus no choice is lost on a right-invariant interval,
+including the contractions discussed on p.~47 after Definition 9.6.
+With pairwise distinct opened siblings, the typed residual sequence
+determines the word. Otherwise retain child indices at ambiguous
+steps. For $X\,a=f\,a\,a$ with candidate $\lambda z.f\,a\,a$,
+both B1 choices give the same sequence $f\,a\,a,a$.
+
+Definition 8.3 allows different right terms. The proof of
+Proposition 6.23 also allows different choices on noninvariant
+prefixes. We have not derived legal ordinary records with the
+required coverage from Proposition 9.7.
+
 \newsection{Evidence and scope}
 
 \block{What is established on paper.}
@@ -990,6 +1040,7 @@ from the remaining cases for play, restarts and extraction.
 Section~\ref{splitdepth} supplies an acyclic graph under explicit
 assumptions on the final records. Section~\ref{replaytest} gives
 a replay test for records from ordinary terms.
+Section~\ref{branches} checks coverage for positive equations.
 Theorem~\ref{large} concerns two positive equations under
 Definition 2.3 itself. It uses no extra freshness condition.
 We have not isolated a failing play. The finite calculation

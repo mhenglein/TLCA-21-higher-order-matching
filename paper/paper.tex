@@ -18,7 +18,7 @@ pdfsubject={Working paper on verified bounds for positive beta-eta matching}]{hy
 \newcommand{\hdc}{\operatorname{heads}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \newcommand{\decl}[1]{{\normalfont\ttfamily\small\detokenize{#1}}}
-\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b12ea0e94f0864e8bdd8d56b2824e4d679db86a/formal/#1.lean}{\decl{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d5b4bbd74ee3f48c99b8be2a7527bad43fd91457/formal/#1.lean}{\decl{#2}}}
 \newcommand{\repo}{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching}{project repository}}
 \newcommand{\block}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\newsection}[1]{\clearpage\section{#1}}
@@ -58,8 +58,8 @@ any order. It also checks a search for finite relations excluding
 all solutions. The search stops exactly when every assignment
 passing all the relations and printing the target implies existence
 of a solution. Lean checks sufficient tests on the calls to an unknown.
-Any missed negative input forces arbitrarily large minimal lists
-of successful calls that no one term can meet at a lower type.
+A missed negative forces arbitrarily long sequences of function
+variables distinguished by calls within a minimal failing list.
 General termination remains open.
 \end{abstract}
 
@@ -9357,7 +9357,7 @@ Now use a unary unknown $Z:j\to j$ and take
 The weight is two. At the identity the list is $[d_1,d_2]$.
 So even two different replies do not imply that a component
 is unnamed. These calculations are part of the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b12ea0e94f0864e8bdd8d56b2824e4d679db86a/scripts/Smoke.lean}{executable checks}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d5b4bbd74ee3f48c99b8be2a7527bad43fd91457/scripts/Smoke.lean}{executable checks}.
 They use genuine solutions. Neither illustrates a negative
 input passing every proposal.
 
@@ -9715,6 +9715,430 @@ $\ord(A)-3$.
 These are semantic columns. They need not be free function
 variables of an actual solution.
 
+\newsection{Varying all the ground inputs at once}\label{blockintro}
+
+We now strengthen the test in Theorem~\ref{escapethm}. We allow
+any number of slots. The new argument forces repeated use of
+\emph{function} variables at odd argument depth at least three,
+even with the leading parameters fixed. We change the grids and
+the order in which we choose the budgets.
+
+Keep $F,K,N$ and the palette $U$ of Section~\ref{escapemain}.
+At type $t$, call $x$ \emph{passive} if $x\in S_d(t)$ and
+$x=\uparrow_t s$ for a partial code $s$ (a possibly missing
+code at each slot). Every ground member is passive. Read its
+slots and clip back to the frame to recover the original value.
+Reflected probes at all types are passive
+(\src{BlockSpace}{passive_atom}, \src{BlockSpace}{passive_probe}).
+
+Use $M$ blocks. Within each block put $p$ positions. At each
+position there is a separate coordinate of every type in $U$.
+Include rows for all independent assignments of passive values
+to these coordinates. We need two operations on rows.
+\begin{itemize}
+\item Change the block label, preserving all coordinates.
+\item Within one block, change just one typed coordinate to any
+passive value of that type.
+\end{itemize}
+Repetitions do no harm. To fix the number $n$ of physical rows
+\emph{before} choosing $d$, enumerate pairs consisting of a label
+and $p$ full assignments to $U$. Read the first occurrence of each
+type and replace every nonpassive entry by a level-zero probe.
+This realizes both operations (\src{BlockSpace}{exists_space}).
+Take $d\ge\max(2,n)$.
+
+\block{Allowed contexts.}
+Each variable reads one fixed typed coordinate or has function
+type and reads a vector of $S_d$ values indexed by block label
+alone. Such a vector has active type, as defined in
+Section~\ref{escapemain}. A list $R$ of at most $\ar(A)$ typed
+vectors accounts for the leading arguments of the unknown $A$.
+Every vector outside $R$ must have a type reachable from $A$
+by an odd number of argument edges at least three. We call
+such a type deep. A vector may itself contain passive values.
+No bound on the number of variables is assumed
+(\src{BlockContext}{Context}).
+
+\newsection{A sequence forced by a missed negative}\label{blockmain}
+
+For an unknown type $A$, let $\ar(A)$ count its direct arguments.
+Let $W$ be the sum of the head counts of all codes in the frame
+pool. Let $B$ be one plus the sum of the lengths of the full
+value tables over $U$. Count repetitions in these lists. Put
+\[
+       V=\sum_{t\in U}N(t),\qquad
+       M\ge\max\{N(A),V B^{\ar(A)+q}\},\qquad p\ge 1+MVW .
+\]
+Here $q\ge0$ is the desired length of a sequence.
+A \emph{group} at $T$ fixes one block label and the values of all
+function arguments of a query. It includes every valid query
+with these data, on every row of the block, at every slot and
+with arbitrary ground arguments. To meet a group a single term
+must preserve every successful reply in it.
+
+\begin{theorem}\label{blockthm}
+If the search of Section~\ref{seed} misses a negative input, one
+unknown type $A$ works for every $q,M,p,d$ as above. There is
+an allowed context with a permanent column at a critical type
+$T$ and a shortest failing list of $j$ groups, where
+\[
+                         M<j\le M N(T).
+\]
+Some function argument of $T$ admits a nonpassive value in $S_d$.
+In the list one can choose $q+1$ distinct labels
+$g_1,\ldots,g_{q+1}$ with the same function arguments and the
+same values of all designated vectors in $R$ of palette type.
+For each $i\le q$ there is a function variable of deep type
+reading a vector $f_i$ and a valid call $u_i$ such that
+\[
+ f_i(g_{i+1})=\cdots=f_i(g_{q+1})=x_i,\qquad
+ f_i(g_i)[u_i]\ne x_i[u_i].
+\]
+\end{theorem}
+
+An absent reply can be one side of the inequality.
+\src{BlockGrowth}{arbitrary} proves the recursive form
+\src{BlockGrowth}{Chain}. Each split chooses a label and restricts
+the rest to one value. The base case supplies the last label.
+Those inequalities force distinct labels and distinct typed
+variable columns. These variables belong to a semantic context.
+The theorem makes no claim that a solution uses them.
+
+\newsection{How many coordinates can one call observe?}\label{blocksparse}
+
+Adapt the tape argument of Lemma~\ref{support} to one block.
+Two rows agree on a set of positions if all
+their typed coordinates there agree. Call a column of partial
+codes limited if, whenever slot $z$ succeeds somewhere in this
+block with code $c$, there is a set of at most $\hdc(c)$ positions
+on which the entire slot function on this block depends.
+Thus any two rows in the block agreeing there have the same
+reply at $z$, including failure. This conclusion concerns the
+whole block, even away from the original success.
+
+\begin{lemma}\label{blockshort}
+Consider a long derivation at budget $k\ge d$, mapped to our
+$n$ rows so each given column pulls back to a context variable.
+For its result at type $t\in U$, there is a position $j$ such
+that changing only coordinates at $j$ within a block preserves
+every success on every fixed valid query.
+\end{lemma}
+
+\block{Proof.}
+Reindex the derivation and lower its budget to $d$.
+Use the logical relation with one world on these $n$ rows and
+only the identity map. At ground types require the column of
+readbacks to be limited. At arrows use the logical lifting,
+testing on all related columns. Quotation of a related column
+is limited, and reflection of a limited column is related.
+Prove both by induction on type. Clipping the slot leaves every
+surviving code intact. Adding a lambda shifts the slot and
+preserves head count. At application a successful code requires
+both subcodes. Take the union of the two sets of positions.
+Their sizes add, just as the head counts do
+(\src{BlockRelation}{reflect}).
+
+Rigid constants and probes start with constant partial codes.
+Each typed coordinate starts with a chosen reflecting code for
+each of its values. One position suffices, since a code has
+at least one head. A fixed $S_d$ value gives a related constant
+column by its probe derivation. Changing entries outside the
+chosen block preserves relatedness, by induction on type.
+This covers every allowed variable
+(\src{BlockRelation}{coordinate}, \src{BlockContext}{respect_vars}).
+The derivation therefore preserves the relation.
+
+\newsection{Reusing a position under a lambda}\label{blockreuse}
+
+Apply the relation of Section~\ref{blocksparse} to the constant
+columns of the inputs of a valid query. The final slot, if ever
+successful, is controlled by at most $W$ positions, since its
+code belongs to the pool. If it always fails, take the empty
+set. Union over the $N(t)$ queries and $M$ labels. Fewer than
+$p$ positions have been used. Any remaining $j$ proves
+Lemma~\ref{blockshort} (\src{BlockBound}{trace},
+\src{BlockBound}{available}, \src{BlockContext}{spare_position}).
+The choice is for one result column. It need not work for a
+different derivation or for invalid queries.\hfill$\square$
+
+\block{Simultaneous tests.}
+At each direct argument either allow every passive value, or
+prescribe a single allowed function vector as in
+Section~\ref{blockintro}. Use all slots. A term answers the test
+if it meets every success of the column for all rows and valid
+queries fitting these choices. Different tests may use different
+terms. Allowing only passive values already demands one term for
+all readbacks, since the probes in quotation are passive
+(\src{BlockTests}{quote_all}).
+
+\block{The binder step.}
+For a column $f$ at $a\to b$ and a prescribed vector, extend the
+context by that vector, answer the remaining test in the body
+and abstract. For a passive argument, choose $j$ by the lemma for
+$f$. Use the coordinate $(a,j)$ as the new variable. Suppose the
+body term $w$ answers the remaining test with this extension.
+
+To handle an arbitrary passive input $x$ at a row $i$, change
+just $(a,j)$ to $x$, obtaining row $l$. Any required success
+of $f_i$ on $(x,u)$ survives for $f_l$ on that same query.
+Thus $w$ succeeds at $l$. In $w$, redirect each older variable
+that reads $(a,j)$ to the new binder. Keep all other variables
+unchanged. Fix one description per variable if there are several.
+Every variable then reads at $i$ with input $x$ exactly what
+it previously read at $l$. This \emph{one} renaming works for
+all $i,x,u$. Abstract the renamed body
+(\src{BlockBind}{redirect}, \src{BlockBind}{rebind}).
+
+\newsection{Forcing a failure on the blocks}\label{blockrecover}
+
+For a column in an allowed context, impose the following
+condition (\src{BlockRecover}{AllSmall}). Choose any map $\rho$
+from the $M$ labels to themselves. At each row $i$ of block $g$
+read the variables and result from a row in $\rho(g)$ with the
+same coordinates. Fix such a row choice once per map. Require an
+answer for every simultaneous test on this new grid using the
+empty list of designated vectors \emph{for the test}. Thus a
+prescribed input has deep type. Old variables remain in scope.
+
+\begin{lemma}\label{blockbad}
+Under the assumption of Theorem~\ref{blockthm}, there is a
+permanent column at a critical type satisfying this condition
+but lacking support. This holds already for $M\ge N(A)$,
+$p\ge 1+MVW$ and $d\ge\max(2,n)$.
+\end{lemma}
+\block{Proof.}
+Choose one unnamed component as in
+Theorem~\ref{callobstruction}. Apply Lemma~\ref{escapeuniform}
+with cap $d$ to get $k\ge d$. If the conclusion fails, any
+critical column derivable at $k$ satisfying the condition has
+support, since it is permanent.
+
+Induct on a derivation at $k$ with the maps of
+Lemma~\ref{blockshort}. Long columns must answer every test
+allowed by their current $R$. Use Section~\ref{blockreuse} at
+lambdas. For a neutral prefix keep either a reflected code with a
+term extending its successes, or support with all remaining
+arguments critical. Constants and coordinates start the first case.
+Vector variables start the second. Palette closure is as in
+Section~\ref{escapeproof}. Applying a reflected prefix uses the
+single term for all argument readbacks. For a supported prefix
+we need support of the critical argument. Its proper subderivation
+supplies the condition above. Indeed compose the row map with
+each reselection, replacing every old vector $f$ by $f\circ\rho$
+in the context and in $R$. The empty-list tests remain allowed.
+Apply the hypothesized support implication and combine the terms.
+At ground type either prefix answers every test.
+See \src{BlockTests}{head_apply}, \src{BlockRecover}{recover}.
+
+\newsection{One term for a list of groups}\label{blockpacket}
+
+At the root map every row to the one row of the unnamed
+component. List all queries using the $M$ labels, padding as
+needed. Prescribe the function arguments by one vector per
+argument position. Replace entries outside $S_d$ by probes,
+which changes no valid query. Ground arguments are passive.
+This uses at most $\ar(A)$ designated vectors, all of active
+type. The resulting one term answers all valid successes,
+because every label occurs. This contradicts
+Theorem~\ref{callobstruction} for the full plan
+(\src{BlockEscape}{cover}, \src{BlockEscape}{force}).\hfill$\square$
+
+\block{From tests to groups.}
+Take the column $v$ given by Lemma~\ref{blockbad}.
+A query signature retains the function inputs and erases the
+ground inputs and slot, using fixed placeholders. The signature
+itself need not be valid. A group is a pair of a block label
+and a signature. Given at most $M$ groups, assign each occurrence
+its own label, padding spare labels arbitrarily. Reselect the
+original label of that group at each new label. Prescribe the
+function inputs and allow all ground inputs and slots. Every
+direct argument of the critical type $T$ is deep. Thus the
+empty-list test suffices, using probes again for invalid entries.
+
+This gives one term on the reselected rows. To check an original
+row $i$, copy its coordinates to the label allocated to its group.
+Reselection sends that copy to the original label with those same
+coordinates, possibly to a different row $j$. All variables agree
+at $i,j$. Hence the term values agree. Also every required reply
+at $i$ holds at $j$, by row comparison on the derivation of $v$
+at $d$. This proves \src{BlockPacket}{small_lists}.
+
+Enumerate all $M N(T)$ pairs using the query list. Meeting them
+all gives support, so a shortest failure has the stated length
+(\src{BlockCore}{core_exists}). If all valid argument values were
+passive, the all-passive test with the identity reselection would
+already give support, by the same copy argument. Hence some
+function argument admits a nonpassive value
+(\src{BlockCount}{nonpassive}).
+
+\newsection{Separating two essential groups}\label{blocksep}
+
+Fix a shortest failing list $L$. For every group in $L$, erasing
+it gives a term meeting all other groups. This term must miss a
+valid success in the erased group. Otherwise it would meet $L$
+(\src{BlockCore}{essential}). In particular $L$ has no duplicates.
+
+\block{A large set of labels.}
+Some signature occurs at more than $B^{\ar(A)+q}$ distinct
+labels. Otherwise take at most that many labels for each of the
+$N(T)$ listed signatures. The resulting list of at most $M$
+groups covers $L$, a contradiction. Keep such a signature.
+For each vector in $R$ of palette type, retain a largest class
+of labels on which that vector is constant. There are fewer than
+$B$ values to choose from each time. This leaves more than
+$B^q$ labels (\src{BlockSlice}{same_signature},
+\src{BlockSlice}{fixed_roots}).
+
+\block{How to separate two labels.}
+Choose any two of these labels $g,j$. Take the term for the
+deletion of the group at $g$. Let $i$ witness its failure in
+that group. Move to a row $l$ in $j$ preserving the coordinates.
+The term meets every success there for the same signature.
+
+Suppose every deep vector variable gives identical replies to
+all valid calls at $g$ and $j$. Its values are then comparable
+in both directions by Lemma~\ref{queryorder}. All other variables
+are equal by construction. Row comparison on $v$ transfers the
+required success from $i$ to $l$. The term succeeds at $l$.
+Monotonicity of term evaluation transfers that success back
+from $l$ to $i$, a contradiction.
+
+Thus some actual variable of deep function type has a valid
+call with different replies at $g,j$
+(\src{BlockCore}{distinguish}, \src{BlockCore}{different}).
+Mere inequality of full functions would be weaker. They could
+differ only on inputs that do not pass the probe test.
+
+\newsection{Iterating the separation}\label{blockchain}
+
+\begin{proof}[Conclusion of Theorem~\ref{blockthm}]
+If $q=0$, choose one remaining label. Otherwise take the variable
+and call from Section~\ref{blocksep}. Retain a largest class with
+one fixed value $x$ of this variable. Its size exceeds $B^{q-1}$.
+At least one of $g,j$ has a reply different from that at $x$.
+Put this label first. Continue on the retained class
+(\src{BlockGrowth}{chain_of_many}). Every variable so selected
+has order at most $\ord(A)-3$ by \src{BlockContext}{deep_order}.
+\end{proof}
+
+\block{One type and one call.}
+Here is a further consequence on paper. Hold the missed input
+fixed. In sequences of unbounded length, colour each split by
+its variable type, its call and the two replies, including possible
+absence. There are finitely many colours from this frame and
+palette, even as $d$ varies. One colour occurs unboundedly often.
+Keep just its splits, in order, and the last label. A later label
+was retained at each earlier split, so all displayed inequalities
+survive. For example three splits of one colour give the following
+table, with $r\ne s$. Stars denote unconstrained entries.
+\[
+\begin{array}{c|cccc}
+ & g_1 & g_2 & g_3 & g_4\\\hline
+ f_1 & r & s & s & s\\
+ f_2 & * & r & s & s\\
+ f_3 & * & * & r & s
+\end{array}
+\]
+Each entry is one call on a variable, not a reply of $v$.
+One may also keep a fixed critical type and group signature
+along an unbounded subsequence.
+
+\block{Role of the atoms.}
+The number of possible colours depends on the palette and
+frame of the input. No global bound on the number of atoms
+enters the proof. A repeated variable type might have the same
+result atom as $T$ throughout. Neither the displayed array nor
+the order drop bounds the number of calls at that atom.
+
+
+\newsection{One concrete call for many deletions}\label{blockcommon}
+
+Here and in the next section we give a further argument on paper.
+Use the same shortest list $L$, with $j$ groups. Let $H$ count
+the codes in the pool. Let $C$ be the product of the full value
+table lengths over the palette. A tape specifies all passive
+coordinates, at every type and position, independently of the
+block label.
+
+\begin{prop}\label{blockmatrix}
+There is a set $I$ of labels, all with the same designated values
+from $R$ at palette types, satisfying
+\[
+       j\le |I|\, C^{2W} B^{\ar(A)} N(T) H (H+1).
+\]
+On a single tape and a single valid query $u$ there are replies
+$r\ne s$, with $r$ successful, and terms $t_g$ for $g\in I$ such
+that for every $g,h\in I$,
+\[
+   v_h[u]=r,\qquad t_g(h)[u]=
+   \begin{cases}
+   s& h=g,\\
+   r& h\ne g.
+   \end{cases}
+\]
+Here $h$ denotes the row at this tape in block $h$, and $t_g$
+meets every group of $L$ except the one at $g$ with this signature.
+\end{prop}
+
+\block{Proof.}
+For each deleted group choose a term and a witness to its failure
+as in Section~\ref{blocksep}. Fix the witness query for now.
+Each of the two replies, from $v$ and from this term, depends on
+at most $W$ positions within that block. For $v$ use permanence
+at $d$ and the proof of Lemma~\ref{blockshort} before taking
+unions. For the term use the same logical relation under evaluation.
+A reply always absent needs no positions.
+
+Choose the tape uniformly from the product of passive choices,
+using the same tape in every block. Each position has at most
+$C$ possibilities. Matching the witness on its at most $2W$
+positions therefore has probability at least $C^{-2W}$. There is
+a tape preserving both replies of at least $j/C^{2W}$ witnesses.
+This uses only the average count. Different witnesses may depend
+on overlapping sets of positions.
+
+\newsection{An antichain on the function variables}\label{blockanti}
+
+Partition the retained witnesses by their query, the two replies
+and the values of the designated vectors of palette type. The
+number of parts is at most $N(T)H(H+1)B^{\ar(A)}$. In a largest
+part, two witnesses with the same label would have the same group,
+which occurs only once. Take the resulting label set $I$.
+On each other label the term must meet the indicated success
+because it meets that other group in full. This proves
+Proposition~\ref{blockmatrix}.\hfill$\square$
+
+\block{Both directions matter.}
+At the selected tape write $e_h$ for the assignment in block $h$.
+For each ordered pair $g\ne h$ in $I$, some variable $w$ free in
+$t_g$ satisfies
+\[
+                       e_h(w)\not\preceq_d e_g(w).
+\]
+Otherwise term monotonicity from $h$ to $g$ would carry $r$
+to the diagonal. For the free-variable restriction, change the
+unused variables at $h$ to their values at $g$. The term keeps
+its value, and the unused inputs now compare by reflexivity.
+The coordinate variables and designated vectors agree, so $w$
+must read a deep function vector. Lemma~\ref{queryorder} gives
+a valid call successful on $e_h(w)$ whose reply is missing or
+different on $e_g(w)$. Interchange $g,h$ to get the other
+direction, possibly at a different variable. Thus the selected
+assignments form an antichain, a set with no two comparable
+members, on just the deep functions.
+
+\block{What still has to be excluded.}
+For a fixed input the factor multiplying $|I|$ is bounded
+independently of $M,p,d$, using $V$ for $N(T)$. Thus the
+antichain would occupy a fixed positive fraction of the blocks.
+The reply matrix by itself is easy to realize. With one variable
+for each label, let it ignore its ground argument and return
+$s$ on that label and $r$ elsewhere, using two observable
+constants. Applying the variable to a fixed constant gives the
+matrix. The constant answer $r$ still works everywhere in this
+example. A stopping proof must use the simultaneous failure
+across groups or another property of the original input.
+
 \newsection{Retractions, verification and remaining work}
 
 \block{Simple retractions.}
@@ -9746,7 +10170,7 @@ not settle that conjecture.
 The \repo\ contains the editable papers, Lean 4.33.1 code, exact axiom
 inventory and verification report. Run \decl{python3 -B scripts/check.py}.
 The build uses only local modules and Lean's \decl{Init}, checks named
-theorems individually (1759 across 234 modules), runs examples and invokes
+theorems individually (1826 across 247 modules), runs examples and invokes
 \decl{leanchecker --fresh} on all modules. The allowed dependencies
 are \decl{propext}, \decl{Quot.sound} and \decl{Classical.choice}.
 The search computes its bounds without choosing semantic
@@ -9756,7 +10180,7 @@ the mathematics and the code. There has been no external peer review.
 
 \block{Remaining step.}
 Prove the implication in Theorem~\ref{limitrun}, for instance
-by excluding the grids of Theorem~\ref{escapethm}.
+by excluding the sequences in Theorem~\ref{blockthm}.
 A sufficient width at one site as in Theorem~\ref{focussuffices}
 would also suffice. The companion audit treats the game separately.
 
