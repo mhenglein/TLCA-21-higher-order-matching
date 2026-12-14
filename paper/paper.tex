@@ -10246,8 +10246,19 @@ member of $J_a$. A variable reading one of these coordinates
 uses its value at star labels and the specified singleton at
 other labels. Keep $p$ further, separate coordinates per type for
 ordinary passive variables, as in Section~\ref{blockintro}.
-A tape independently fills every coordinate. Coordinates here
-are individual typed entries, including their pattern and index.
+Rows are pairs $(g,\tau)$ of a label and a tape. The tape has
+one entry $\tau_u$ per coordinate $u=(a,\theta,j)$, independent
+of the label. The variable reads
+\[
+  X_u(g,\tau)=
+  \begin{cases}
+    \tau_u&\theta(g)=*,\\
+    x&\theta(g)=\{x\}.
+  \end{cases}
+\]
+The raw entry always lies in $J_a$. The second line ignores it.
+Every label uses the same set of tapes. Different coordinates
+vary independently, even for equal patterns.
 
 To choose $n$ before $d$, include coordinates for all potential
 patterns using the full carriers, ignoring inadmissible patterns.
@@ -10269,6 +10280,18 @@ passive inputs at ground arguments. The readback test remains
 available. On each block a variable reading a pattern is either
 constant or covered by Lemma~\ref{mixcell}.
 
+\block{Support under row maps.}
+Map these rows to a derivation at $k\ge d$ so that the givens
+pull back to the described variables. In each block these
+columns are related by the preceding paragraph. Induct on the
+derivation. Constants are related by reflection. Application
+uses the arrow clause. At a lambda take the premise on these
+$n\le k$ rows with the current map and any related input. The
+old givens still pull back to related columns and the added
+input is related by assumption. Use the identity map in the body.
+This proves relatedness of the entire pulled column, so
+Section~\ref{blocode} applies before any merging.
+
 \begin{prop}\label{blomixed}
 Under the missed-negative hypothesis, use the sizes of
 Section~\ref{blockmain} with this new $n$. Some allowed grid
@@ -10286,16 +10309,21 @@ column then has support if every list of at most $M$ class groups
 has a common term. Run the induction of Section~\ref{blockrecover} afresh at $k$,
 with all class members quantified in the long conclusion.
 Ordinary coordinates start the reflected case. Pattern variables
-start the supported case, since their types are active. At a
-lambda choose a coordinate of the requested kind outside the
-controlling set by Section~\ref{blocode} and $p>MVW$. Even if older variables
-read it, redirect all those readers to the new binder. They
-read exactly its value at every label, including singleton labels.
-There we need no change to the tape. At a star we set only that
-coordinate to the requested member. The function keeps its success
-on this very input. The body sees the same value for each renamed
-reader. All other variables keep their values. Thus abstraction
-answers the whole test, as in Section~\ref{blockreuse}.
+start the supported case, since their types are active.
+
+\block{Mixed binder step.}
+Ordinary passive requests use Section~\ref{blockreuse}.
+For a pattern $\theta$ choose $u=(a,\theta,j)$ outside the
+controlling set using $p>MVW$. Extend the context by the mixed reading
+$X_u$. Redirect all older readers of $X_u$ to the new binder.
+For input $x$ at $(g,\tau)$ set $\tau'_u=x$ at a star and
+leave the tape unchanged at a singleton. Keep all other entries.
+In both cases $X_u(g,\tau')=x$. Every other coordinate gives
+the same reading. Hence evaluation of the renamed body at the
+old row with input $x$ equals evaluation of the original body at
+the changed row with its prescribed extension. The required
+success of the function survives the tape change on that very
+input. Abstracting the renamed body answers the entire test.
 
 At a supported application we need the short-list property for
 the critical argument column $v$. Take any such list, allow
@@ -10387,9 +10415,11 @@ Consequently the selected label set satisfies
 The shared query fixes the class tuple, so each selected label
 still represents only one deleted group. The ordered comparison
 in Section~\ref{blockanti} gives a free variable with
-$e_h(w)\not\preceq_d e_g(w)$. When its classes agree, this
-variable reads either the same tape entry or the same singleton
-in both blocks. The two values would be equal. Thus its classes
+$e_h(w)\not\preceq_d e_g(w)$. Compare $(g,\tau)$ and
+$(h,\tau)$ for the \emph{same} tape chosen by averaging. If
+the classes of this variable agree, either both readings equal
+the same $\tau_u$ or both equal the same singleton value.
+No such implication is used for two different tapes. Thus its classes
 differ. Ordinary coordinates and designated patterns cannot do
 this, so the type is deep.
 \end{proof}
