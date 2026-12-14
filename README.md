@@ -12,9 +12,7 @@
 
 **Nested calls at order five.** We give a [width bound on paper](research/neutral.md) for a family covering the growing-width and reentry examples. For a different fixed equation, [Lean proves](formal/NeutralUpper.lean) that testing a body below n nested calls can require exactly 2ⁿ tests. [The equation](research/branches.md) has a constant solution if we can change the prefix.
 
-**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups. **General termination remains open.**
-
-**Testing the original target.** [Lean proves](formal/RootStable.lean) that one test for the original target works at every search budget. If a negative input escapes every finite test, one unknown resists every closed replacement. A call exposing the loss can depend on the replacement and stay fixed across budgets. [On paper](paper/paper.pdf#page=223), this narrows the stopping problem to finding one term that works across the groups.
+**Combining tests.** If mixing two successful assignments always succeeds, [Lean lets us merge positions](formal/MeetRestore.lean) even when every input matters. [The rule covers all positive Church numerals](research/meet.md) for a rigid application to a leaf. **General termination remains open.**
 
 **New audit result.** [Figure 8](https://lmcs.episciences.org/757/pdf#page=31) uses the wrong saved data at position 21. [Both corrected runs](paper/audit.pdf#page=21) still win. A [separate example](paper/audit.pdf#page=22) shows why a replay needs the saved return address.
 
@@ -27,6 +25,10 @@
 
 <details>
 <summary>Research guide and earlier results</summary>
+
+**Combining answers.** [Lean proves](formal/ForkEscape.lean) a constraint on a shortest failing list of calls. A term taking two ground answers that keeps every required result on two copies of it must choose the same input on every call. [The proof and its limits](research/fork.md) also explain what follows for groups. **General termination remains open.**
+
+**Testing the original target.** [Lean proves](formal/RootStable.lean) that one test for the original target works at every search budget. If a negative input escapes every finite test, one unknown resists every closed replacement. A call exposing the loss can depend on the replacement and stay fixed across budgets. [On paper](paper/paper.pdf#page=223), this narrows the stopping problem to finding one term that works across the groups.
 
 **A limit on reducing the order.** [Theorem 152](paper/paper.pdf#page=230) shows why combining local readings of order at most two can fail. In the one-atom example below, one reading must already detect every switch on one call. This paper result leaves open a reduction using extra information from a shortest failure.
 
@@ -121,7 +123,7 @@ python3 -B research/move_check.py
 python3 -B research/neutral_check.py
 ```
 
-The first command compiles 280 modules from scratch, checks the [exact axioms](formal/axioms.json) of 2,040 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
+The first command compiles 289 modules from scratch, checks the [exact axioms](formal/axioms.json) of 2,082 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [main paper](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
 The second command rebuilds both PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write both PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

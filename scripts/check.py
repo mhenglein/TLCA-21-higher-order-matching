@@ -56,7 +56,8 @@ MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples 
            "RootBit RootOrder RootContext RootLoss RootPower RootStable RootPart "
            "Fork ForkTransport ForkLoss ForkProjection ForkCombine ForkEscape "
            "NeutralControl NeutralDelete NeutralChoice NeutralLink "
-           "NeutralTree NeutralProduct NeutralRows NeutralUpper").split()
+           "NeutralTree NeutralProduct NeutralRows NeutralUpper NeutralExact "
+           "Meet MeetNumeral MeetBox MeetGrid MeetBind MeetRestore MeetConjunction MeetLimits").split()
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 
 

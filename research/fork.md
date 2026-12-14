@@ -170,3 +170,12 @@ Agreement there alone cannot justify the step. In contrast, a change
 at a single **ground** position that preserves and reflects all
 proper successes meets the triple condition at once. This is used
 in the [fixed-prefix count](branches.md).
+
+[The exact loss](../formal/NeutralExact.lean) under this condition
+has the original ground code, slot and result atom. Indeed on the
+common call use its same inside arguments in all three rows.
+Applying the relation to the given at r, s and r yields agreement
+between r and s on every proper part. A selected success reachable
+from the root and lost at r after success at s can therefore only
+be the original triple. This sharpening uses the extra condition on
+the given columns.
