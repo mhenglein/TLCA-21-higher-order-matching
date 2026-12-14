@@ -57,6 +57,10 @@ If each left side must have the form `Z F` for one closed argument F, [two rows 
 
 [Every fixed list of constructor trees over a, c and p admits a classification](ground.md). For example, matching `c (p a a)` is decidable at every order. Matching `p a (c a)` is undecidable already at order five. The theorem includes both the general subtree algorithm and the hard case for every remaining list.
 
+## Pure contextual equivalence
+
+[Observing one Church numeral](observation.md) gives a second decision boundary. Test whether two closed pure terms agree in every pure context on the single observation “equals n”. For zero the problem is decidable at every order. For every fixed positive n it is undecidable already on terms of order six.
+
 ## Machine statements
 
 [FixedMachine](FixedMachine.lean) proves that no tape machine can halt with the correct answer on all inputs in each of the four classes. The results require no behavior on malformed inputs, or even on well-formed inputs outside the promised class. The proof separately treats the languages of bit strings. For the identity target it includes the problem restricted to pure solutions. For each class it also rules out a finite tree program that halts exactly on negative instances. That last argument applies the printer to a program's own description and uses Tsukada's `Diagonal.self_iff`.
