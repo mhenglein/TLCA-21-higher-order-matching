@@ -12828,5 +12828,243 @@
     "Classical.choice",
     "Quot.sound",
     "propext"
+  ],
+  "Matching.Twin.left": [],
+  "Matching.Twin.right": [],
+  "Matching.Twin.relate": [],
+  "Matching.Twin.preserves": [],
+  "Matching.Twin.expands": [],
+  "Matching.Twin.ignore": [],
+  "Matching.Twin.showLeft": [],
+  "Matching.Twin.showRight": [],
+  "Matching.Twin.old": [
+    "propext"
+  ],
+  "Matching.Twin.new": [
+    "propext"
+  ],
+  "Matching.Twin.necessary": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.pow_add": [],
+  "Matching.Twin.pow_mul": [],
+  "Matching.Twin.pow_left": [],
+  "Matching.Twin.pow_right": [],
+  "Matching.Twin.reset": [],
+  "Matching.Twin.product": [
+    "Quot.sound"
+  ],
+  "Matching.Twin.id_pow": [],
+  "Matching.Twin.const_pow": [],
+  "Matching.Twin.composition": [],
+  "Matching.Twin.through": [
+    "Quot.sound"
+  ],
+  "Matching.Twin.len": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.counts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.recover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.zero_left": [],
+  "Matching.Twin.read": [
+    "Quot.sound"
+  ],
+  "Matching.Twin.decode": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.total": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.size": [],
+  "Matching.Twin.recover_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.forced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.all_exact": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.evaluate": [],
+  "Matching.Twin.Given.more": [],
+  "Matching.Twin.eval_place": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.select": [],
+  "Matching.Twin.interpret": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.concrete": [],
+  "Matching.Twin.trial_forces": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.tested": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.exclude": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.long_offer": [],
+  "Matching.Twin.long_eta": [],
+  "Matching.Twin.long_left": [],
+  "Matching.Twin.long_step": [],
+  "Matching.Twin.step_price": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.long_chain": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.long_original": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.equivalent": [
+    "Quot.sound"
+  ],
+  "Matching.Twin.same": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.reads": [
+    "Quot.sound"
+  ],
+  "Matching.Twin.actual": [
+    "propext"
+  ],
+  "Matching.Twin.solves": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.brief": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.low": [],
+  "Matching.Twin.least": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.ordered": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.united": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.implements": [
+    "propext"
+  ],
+  "Matching.Twin.children": [
+    "propext"
+  ],
+  "Matching.Twin.scans": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.length_change": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.same_size": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.any_site": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.required": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.no_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.recovery": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.restored": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.restored_blind": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.Recovers.any": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.joint": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.zero_power": [
+    "propext"
+  ],
+  "Matching.Twin.one_power": [
+    "propext"
+  ],
+  "Matching.Twin.detects": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.first_detected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.last_detected": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "Matching.Twin.both_rows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
   ]
 }
