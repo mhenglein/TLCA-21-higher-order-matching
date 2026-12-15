@@ -8,7 +8,10 @@ This is a separate investigation from the earlier calibration count.
 admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)
 can miss a changed label at a callback. Both are ordinary negative
 results about specific constructions. The order-five question for J
-remains open here.
+remains open here. A [separate check of the unary edit](unary.md)
+gives a simpler proof for one special case already covered by Relay,
+includes closed pure witnesses, and shows why adding a binary
+selector blocks that edit.
 
 ## Question and route
 
@@ -101,7 +104,7 @@ python3 -B experiments/closed_children_overnight/j_five/bypass.py
 ## A limit on uniform tests with projection states
 
 **Ordinary proof for review.** Keep the four-word terms and the First
-and Next queries of [Tsukada, Sections 2.1 and 2.3](https://hexagonmath.org/pdf/2612.02069v1#page=22).
+and Next queries of [Tsukada, pp. 22–24](https://hexagonmath.org/pdf/2612.02069v1#page=22).
 Use the [J product](../../../research/fixed_target/child.md) to combine
 tests. The following result rules out a class of replacements for
 the state checks. It concerns a translation of **general 2OLS**. It
