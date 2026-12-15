@@ -11,6 +11,9 @@ Z F = cⁱ a,   Z G = cʲ a    for the same Z.
 ```
 
 Compute **all minimal pairs** (i,j) in this set, with witnesses.
+[A further argument](unbounded.md) computes sufficient limits
+P,Q to find all minimal positive unequal pairs without an
+external bound.
 Here (u,v) ≤ (i,j) means both u ≤ i and v ≤ j. A minimal
 pair has no other attainable *positive unequal* pair below it.
 The computation also decides emptiness. Some consequences are
@@ -357,8 +360,8 @@ wrapper is charged.
 This proves completeness for every minimal pair separately.
 Run the finite search for each candidate in increasing product
 order, skipping pairs above a win. Soundness gives actual pairs.
-Each attainable pair dominates a minimal attainable pair in
-the finite box. Thus a missed nonminimal win cannot hide any
+Each attainable pair has a minimal attainable pair below
+or equal to it in the finite box. Thus a missed nonminimal win cannot hide any
 required answer. The procedure computes exactly the minimal
 set.
 

@@ -43,6 +43,17 @@ decides the exact pair `c a, c² a`. [Controls](positive.py) cover
 smaller distinguishing term at the root. A smaller pair leaves
 membership of a larger prescribed pair unresolved.
 
+**Removing the output limits.** [A finite bound](unbounded.md)
+puts all minimal positive unequal pairs inside a computable
+rectangle. A nested call can give a minimal pair missed by all
+single calls. This also decides exact Church-numeral agreement
+for pure inputs through order four. In contrast,
+[a Diophantine reduction](adjacent.md) rules out deciding
+whether the second output can be exactly one longer, with
+the starting length unspecified. It does not concern a fixed
+right-hand side. [Grid checks](unbounded.py) and
+[typed gap examples](adjacent.py) accompany the arguments.
+
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with
