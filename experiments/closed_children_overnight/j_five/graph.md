@@ -396,6 +396,9 @@ depends on the argument above. No Lean check or independent review
 is claimed.
 
 [With empty G lists there is a stopping rule](flat.md).
+[One common recursive traversal](traversal.md) also admits a
+stopping rule by first visits to the gaps in the lists. Two
+traversals obstruct that particular subsequence proof.
 The next question is whether a finite computation can be forced
 despite the freedom to repeat a vertex or to choose several
 recipients, possibly using additional rows at the same types.

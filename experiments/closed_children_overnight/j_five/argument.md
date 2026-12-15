@@ -70,7 +70,10 @@ lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
 compare first recipients. [One-edge tests are decidable](flat.md)
 using one flag per required letter and port. Longer paths can
-invalidate that simplification.
+invalidate that simplification. [One ordinary traversal](traversal.md)
+still has a terminating graph search with unbounded path depth.
+Two different traversal orders already admit an infinite
+antichain of gap words.
 
 **Limits on two approaches.** [One-marker tests](#a-failed-test-for-a-single-marker)
 admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)
