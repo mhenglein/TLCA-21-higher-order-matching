@@ -18,7 +18,7 @@ the original extraction theorem at its original type.
 Write S for `o → o`. A state in the original reduction takes three
 ground arguments and returns one ground result. In the new unknown X
 it takes three unary arguments of type S. The four word slots are
-unchanged. This gives an [order-six unknown](FixedBranch.lean#L22)
+unchanged. This gives an [order-six unknown](FixedBranch.lean#L24)
 for any nonempty alphabet.
 
 Form [one old candidate Y](FixedBranch.lean#L51) from any X.
@@ -67,10 +67,68 @@ comparison relates the three constant zeros to the three identities
 at the reader. This handles allocation under lambdas without an
 assumption that a proposed solution already has the intended shape.
 
-The two inequalities [force exactly one](FixedBranch.lean#L197).
+The two inequalities [force exactly one](FixedBranch.lean#L198).
 The [positive witness](FixedBranchChain.lean#L125) passes the stronger
 depth test because the unmodified state reaches the three identities.
 
-These are Lean results for the state tests. An end-to-end reduction
-also needs the other rows, the printed matching equation and the
-machine theorem. See [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9).
+## From the state comparison to an equation
+
+For every binary Post correspondence problem (PCP), Lean now
+[constructs a matching equation with target J](FixedBranchMatch.lean#L20).
+The [typed reduction](FixedBranchMatch.lean#L79) proves the two problems
+have the same answer. There is just [one order-six unknown](FixedBranchMatch.lean#L47).
+Both sides are pure over one atom. If there is a solution, there is
+a [pure witness](FixedBranchMatch.lean#L59). The converse permits extra
+atoms and rigid symbols in a proposed solution.
+
+Use the [product for J](child.md) to require each row to return
+`g I` in the temporary variables b and g. In every row, supply the
+unknown with `λ_. g I` and b before using it at the unary state type.
+These extra parameters are the same in all rows. They do not raise
+its order.
+
+First reuse the entire list of original factors from the
+[fixed identity reduction](README.md). Apply each to the projection
+of the same unknown, then to the constant success function and b.
+This loses the number of successors. For a row where c occurs only
+in the literal `c a`, it [loses nothing needed](FixedBranchLink.lean#L31).
+The zero row needs a separate test.
+
+Add thirteen tests. In the following list, a bracketed test applies
+g to the indicated unary function. The ordinary root and allocator
+are as in the named original query, except at the marker.
+
+* **Zero.** In Shape, bracket the entire call with its reader returning
+  the bracket's argument.
+* **Scrub.** The reader brackets the composition of all four words.
+* **Return, three choices.** The reader brackets `λx. k x x x`.
+* **Wrap, three choices.** The reader brackets the O word.
+* **Payment.** The reader uses the bracketed O word inside the
+  first branch. A call that re-enters a site uses the second branch.
+* **Marker and three depth tests.** Use the comparison above.
+
+The [case split over the old rows](FixedBranchTests.lean#L175)
+shows that these tests cover every remaining obligation. All the
+queries for the constraints lie in the literal fragment.
+
+For the converse, interpret b by zero and g by `λf. 1 + f(0)`.
+The shared arguments of the unknown are now the constant one
+function and zero. Interpret any extra rigid symbols by the same
+[collapse](../scans/ScanCollapse.lean) in every test. This gives
+[one recovered term](FixedBranchLink.lean#L97), hence one old
+candidate on all rows. Apply Tsukada's implication from a solution
+of his system to a PCP solution.
+
+For the other direction, use the lifted witness of a satisfying
+two-order structure. Give b value zero. Give g value one on a
+function f if f sends 2 to 2, and zero otherwise. This is precisely
+the [three-color test](FixedBranchLink.lean#L66) for the identity
+child. The [positive calculation](FixedBranchForward.lean#L94)
+uses the fact that the O word in Payment returns its argument on a
+re-entry. Checking only that it returns zero on zero would be too
+weak. Each original factor is Church one, so also passes at the
+constant success function.
+
+This typed equivalence and the effective bit-level reduction are
+separate results. See [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
+for the printer check.

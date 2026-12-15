@@ -123,9 +123,9 @@ order n and gives a second version at n+2 with exactly one occurrence
 are bounds on the unknown. The fixed context is pure and does not
 depend on the PCP input.
 
-These are transformations of matching problems. They do not assume
-or prove a source of undecidability for J. The
+The [unary state reduction](branch.md) supplies the typed source
+for J in a separate proof. It takes the state type from the
 [closed-children draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/8d365e98958b74a19e72a31e0de7ae7885a2bed7)
-proposes a source using Tsukada's work. See
+and uses Tsukada's work. See
 [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
 for its separate review.
