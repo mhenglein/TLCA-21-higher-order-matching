@@ -25,7 +25,9 @@ The computation also decides emptiness. Some consequences are
   answer if there is no attainable positive unequal pair below
   or equal to it. If the pair itself is minimal it gives a
   witness. A strictly smaller pair alone leaves the question
-  about the prescribed pair open.
+  about the prescribed pair open. A separate
+  [guard argument](three.md) decides the fixed pair (1,3)
+  under a restriction on pure input types.
 
 As in the [one empty output theorem](powers.md), o has order
 one and `ord(A → B) = max(1 + ord(A), ord(B))`. Z has order

@@ -54,6 +54,14 @@ the starting length unspecified. It does not concern a fixed
 right-hand side. [Grid checks](unbounded.py) and
 [typed gap examples](adjacent.py) accompany the arguments.
 
+**The exact pair 1 and 3.** [A guard argument](three.md)
+decides this next pair on pure inputs when each callback has
+at most two functional slots. These slots may have arbitrary
+arities. Some wider inputs are covered too. The argument
+uses a common tree of first visits and one extra surviving
+visit. [Checks](three.py) include a nested witness where
+every direct call fails.
+
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with

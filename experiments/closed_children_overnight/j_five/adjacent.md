@@ -32,7 +32,8 @@ these orders. For h = 1 the [fixed pair](positive.md)
 `c a,c² a` is decidable. Here it is essential that the
 first exponent is **not prescribed**. The result gives no
 undecidability claim for any pair of fixed matching targets
-or for the identity child J.
+or for the identity child J. See also [the pair 1 and 3](three.md)
+for a positive decision under a type restriction.
 
 ## 1. Source and plan
 
