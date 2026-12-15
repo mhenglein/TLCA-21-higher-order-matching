@@ -266,18 +266,8 @@ theorem means_use {s t : Port (Fin d)} {w : Children (Fin d)}
     ⟨Means.unit,Means.double,Means.mul,a.map,b.map,fun i => (c i).map⟩
   exact h.use (Means.id x) p
 
-end Matching.Adversary.Arena.Code
-
 /-! A register represents a subset of the palette. Feed in one
 argument per colour and multiply the selected entries. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-
 def fold (mul : X → X → X) (unit : X) (w : D → X) : List D → X
   | [] => unit
   | i :: l => mul (w i) (fold mul unit w l)
@@ -341,22 +331,8 @@ theorem mask_circuit (B : Board (Fin d)) (i : Name n) :
       exact b.mul ih
   exact p _
 
-theorem token_view (B : Board (Fin d)) (i : Name n) :
-    View (Gate B) (fun r => tokenBody r.mode (r.slots i)) :=
-  Or.inr (Or.inr ⟨_,mask_circuit B i,fun _ => body_reads _ _⟩)
-
-end Matching.Adversary.Arena.Code
-
 /-! The literal register passes all local checks. On singleton
 rows it returns the entry named by the slot colour. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-
 theorem fold_one {f : D → Level} {l : List D} (p : ∀ i ∈ l, f i = one) :
     fold Level.mul one f l = one := by
   induction l with
@@ -416,43 +392,14 @@ theorem group_port (c i : Fin d) : paired c (port (.group c) i) = one := by
     · simp [select,bit,h,e]
     · simp [select,bit,h,e,only,off]
 
-end Matching.Adversary.Arena.Code
-
 /-! Before committing to a branch, check the common numerical class
 of each supplied argument. A single sample suffices even for the child,
 whose class is uniform over the enlarged set of rows. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
 variable {B : Board (Fin d)} {P : Palette (Fin d)} {a : Act}
   {s t : State d} {u : Replies d} {v : Port (Fin d)} {w : Children (Fin d)}
 
+/-! A sample uses the value one in each slot. -/
 def sample (s : State d) := offer s (fun _ => count 1)
-def watch (y : Model C) (f : Model A) : Model A := fun x => pass y (f x)
-
-def stopRaw (B : Board (Fin d)) (m : Mode (Fin d)) (s : State d) : Model A :=
-  watch (sample s) (fun x => use (arithmetic s s (fun _ => id)) x (finish B m))
-
-def stepRaw (B : Board (Fin d)) (P : Palette (Fin d)) (a : Act)
-    (m : Mode (Fin d)) (s t : State d) (u : Replies d) : Model A :=
-  watch (sample s) (watch (sample t) (watch (u (B.ghost,B.ghost) (count 1))
-    (fun x => use (arithmetic s t u) x (visit B P a m))))
-
-def answer (f : Model A) : Model A := guardBox (d := 1) f
-
-def done (B : Board (Fin d)) (m : Mode (Fin d)) (_g : Fin d) (s : State d) :=
-  answer (stopRaw B m s)
-
-def join (B : Board (Fin d)) (P : Palette (Fin d)) (m : Mode (Fin d)) (_g : Fin d)
-    (a : Act) (s t : State d) (u : Replies d) := answer (stepRaw B P a m s t u)
-
-theorem watch_ok {y} (h : ∃ i : Pos, y = count i.val) (f) : watch y f = f := by
-  obtain ⟨i,rfl⟩ := h
-  exact funext fun _ => pass_pos _ _
 
 theorem sample_ok (p : Reads v s) : ∃ i : Pos, sample s = count i.val := by
   obtain ⟨i,h,_⟩ := p (fun _ => number one)
@@ -463,133 +410,9 @@ theorem child_ok (p : ∀ i, Acts (w i) (u i)) (i) :
   obtain ⟨j,h,_⟩ := p i (number one)
   exact ⟨j,h⟩
 
-theorem answer_acts {f g} (h : Acts f g) : Acts f (answer g) := by
-  intro i
-  obtain ⟨j,k,l⟩ := h i
-  have t : answer g (count i.val) = clean (g (count i.val)) :=
-    offer_guard (d := 1) g (fun _ => i)
-  rw [t,k,clean_count]
-  exact ⟨j,rfl,l⟩
-
-theorem stop_acts (p : Reads v s) (B : Board (Fin d)) (m : Mode (Fin d)) :
-    Acts (stopAt B m v) (stopRaw B m s) := by
-  unfold stopRaw
-  erw [watch_ok (sample_ok p)]
-  intro i
-  have h := means_use p p (w := fun _ => id) (y := fun _ => id)
-    (fun _ x => Means.id x) i (finish B m)
-  rw [finish_eq] at h
-  exact h
-
-theorem step_acts {z} (p : Reads v s) (q : Reads z t) (h : ∀ i, Acts (w i) (u i))
-    (B : Board (Fin d)) (P : Palette (Fin d)) (a) (m) :
-    Acts (stepAt B P a m v z w) (stepRaw B P a m s t u) := by
-  unfold stepRaw
-  erw [watch_ok (sample_ok p),watch_ok (sample_ok q),watch_ok (child_ok h _)]
-  intro i
-  have k := means_use p q h i (visit B P a m)
-  rw [visit_eq] at k
-  exact k
-
-end Matching.Adversary.Arena.Code
-
-/-! Uniform failure and zero cases do not depend on which child
-is later inspected. In the positive case use the gate proof. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
 abbrev Terms (d n : Nat) := Row (Fin d) n → State d
 abbrev Results (d n : Nat) := Row (Fin d) n → Model A
 
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {a : Act}
-  {s t : Terms d n} {u : Results d (n+2)} {v : Results d n}
-
-def Response (B : Board (Fin d)) (v : Results d n) := View (d := 1) (Gate B) v
-
-theorem response_of_gate {f : Wires (Fin d) n} (p : Gate B f)
-    (h : ∀ r, Acts (f r) (v r)) : Response B v :=
-  Or.inr (Or.inr ⟨_,Circuit.apply p (.input (0 : Fin 1)),fun r x => h r (x 0)⟩)
-
-theorem extract_gate {f : Formula (Row (Fin d) n) (Fin 1)}
-    (p : Circuit (Gate B) f) (h : Positive (d := 1) v f) :
-    ∃ w, Gate B w ∧ ∀ r, Acts (w r) (v r) :=
-  ⟨_,diag_gate p,fun r i => h r (fun _ => i)⟩
-
-theorem watch_fail {x : Row (Fin d) n → Model C} (h : ∀ r y, x r id y = none) :
-    Response B (fun r => watch (x r) (v r)) := by
-  left
-  intro r i y
-  exact h _ _
-
-theorem watch_zero {x : Row (Fin d) n → Model C} (h : ∀ r, x r = count 0) :
-    Response B (fun r => watch (x r) (v r)) := by
-  right; left
-  intro r i
-  dsimp only [ValueAt]
-  rw [h]
-  rfl
-
-theorem watch_success {x : Row (Fin d) n → Model C}
-    (h : ∀ r, ∃ i : Pos, x r = count i.val) (p : Response B v) :
-    Response B (fun r => watch (x r) (v r)) := by
-  have k : (fun r => watch (x r) (v r)) = v := funext fun _ => watch_ok (h _) _
-  rw [k]
-  exact p
-
-theorem watch_state (p : View (Gate B) s)
-    (k : ∀ f, Circuit (Gate B) f → (∀ r, Reads (f r) (s r)) → Response B v) :
-    Response B (fun r => watch (sample (s r)) (v r)) := by
-  rcases p with h|h|⟨f,q,h⟩
-  · exact watch_fail (fun r => h r (fun _ => number one))
-  · exact watch_zero (fun r => h r (fun _ => number one))
-  · exact watch_success (fun r => sample_ok (h r)) (k f q h)
-
-theorem watch_child (p : Response B u)
-    (k : ∀ f, Gate B f → (∀ r, Acts (f r) (u r)) → Response B v) :
-    Response B (fun r => watch (u (more r (B.ghost,B.ghost)) (count 1)) (v r)) := by
-  rcases p with h|h|⟨f,q,h⟩
-  · exact watch_fail (fun r => h (more r (B.ghost,B.ghost)) (fun _ => number one))
-  · exact watch_zero (fun r => h (more r (B.ghost,B.ghost)) (fun _ => number one))
-  · obtain ⟨w,l,e⟩ := extract_gate q h
-    refine watch_success ?_ (k w l e)
-    intro r
-    obtain ⟨i,z,_⟩ := e (more r (B.ghost,B.ghost)) (number one)
-    exact ⟨i,z⟩
-
-theorem stop_view (T : Triple (Fin d)) (p : View (Gate B) s) :
-    Response B (fun r => stopRaw B r.mode (s r)) := by
-  unfold stopRaw
-  apply watch_state p
-  intro f k h
-  apply response_of_gate (stop_gate T k)
-  intro r
-  have l := stop_acts (h r) B r.mode
-  unfold stopRaw at l
-  erw [watch_ok (sample_ok (h r))] at l
-  exact l
-
-theorem step_view (P : Palette (Fin d)) (a) (p : View (Gate B) s)
-    (q : View (Gate B) t) (k : Response B u) :
-    Response B (fun r => stepRaw B P a r.mode (s r) (t r) (fun i => u (more r i))) := by
-  unfold stepRaw
-  apply watch_state p
-  intro f b h
-  apply watch_state q
-  intro g c l
-  apply watch_child k
-  intro w z j
-  apply response_of_gate (step_gate P a b c z)
-  intro r
-  have m := step_acts (h r) (l r) (w := children w r) (u := fun i => u (more r i))
-    (fun i => j (more r i)) B P a r.mode
-  unfold stepRaw at m
-  have e := child_ok (w := children w r) (u := fun i => u (more r i))
-    (fun i => j (more r i)) (B.ghost,B.ghost)
-  erw [watch_ok (sample_ok (h r)),watch_ok (sample_ok (l r)),watch_ok e] at m
-  exact m
+abbrev Both (d : Nat) := Fin d × Fin d
 
 end Matching.Adversary.Arena.Code

@@ -1,5 +1,6 @@
 import AdvDirectFragment
-import AdvUndecidable
+import AdvTable
+import AdvTape
 
 /-! # The direct printer and diagonal argument
 
@@ -17,7 +18,6 @@ open Run.Tree (node nil)
 variable {I J : Type} {s : I → Raw} {d k : Nat} {Γ : Ctx}
 variable {f g t : I → Raw} {k' : I → Nat} {c : I → Controller}
 variable {x y : Channel (width c)} {mode : Modes (width c)} {r : Rows c}
-
 
 def examine (k : Nat) (p q : Raw) := app (app (Print.closed (watchTm 3) k) p) q
 def guardResult (k : Nat) (p q : Raw) := app (app (Print.closed Direct.squareOp k) p) q

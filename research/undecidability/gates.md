@@ -23,7 +23,7 @@ operation to send 2 to at least 2.
 
 ## Which gates can a circuit use?
 
-At one row, a [wire](AdvGate.lean#L5) maps the three levels 1, 2 and 3
+At one row, a [wire](AdvGate.lean#L6) maps the three levels 1, 2 and 3
 to themselves. The last level represents all numbers at least 3.
 Every unary computation has one of the following forms.
 
@@ -35,7 +35,7 @@ Every unary computation has one of the following forms.
 | all above 1 | already above 1 on entry |
 
 Call the middle two forms live. A wire is open when it sends 2 above 1.
-A [gate](AdvGate.lean#L166) assigns a wire to each row. It must have the
+A [gate](AdvGate.lean#L156) assigns a wire to each row. It must have the
 displayed form in every row, preserve the following comparisons, and
 supply one plan whenever the whole test schedule passes. In that last
 condition we may require arbitrary sets of game profiles. Every
@@ -52,7 +52,7 @@ obey all three comparisons and cannot pass LOW alone.
 
 ## Why a single factor works across all rows
 
-[Gate.product and Gate.compose](AdvGate.lean#L244) prove closure by
+[Gate.product and Gate.compose](AdvGate.lean#L228) prove closure by
 induction, with no search for paths through a circuit.
 
 * A sum of positive numbers misses the first probe. A product fixing
@@ -67,12 +67,12 @@ induction, with no search for paths through a circuit.
   Choose a factor shut in KILL.
 
 These arguments give a single plan through the selected factor. They
-apply to an arbitrary positive [circuit](AdvProbeIterator.lean#L262) by induction.
+apply to an arbitrary positive [circuit](AdvProbeIterator.lean#L247) by induction.
 
 ## Why a single register works across all rows
 
 Fix the argument s of an operation. In MIX the diagonal of s must fix
-both probes for every colour assignment. The [input lemma](AdvGate.lean#L305)
+both probes for every colour assignment. The [input lemma](AdvGate.lean#L287)
 finds a coordinate that can push the output above 1, while the all-ones
 input gives 1. It also handles a GAME table of unary functions plugged
 into s. If the result fixes both probes, such a coordinate has a fixing
@@ -85,7 +85,7 @@ disagreed about selecting c, one would open the singleton probe and
 the other the complement probe in the same GROUP(c) row. Their
 composition on 2 would exceed 1.
 
-[Rule.position](AdvGate.lean#L382) restricts to any triple of colours.
+[Rule.position](AdvGate.lean#L355) restricts to any triple of colours.
 The [three-colour theorem](AdvQueueMachine.lean#L5) fixes a register. Binary
 recolourings then extend that choice to the entire palette. A GAME
 selection also agrees with the MIX selection at the same assignment

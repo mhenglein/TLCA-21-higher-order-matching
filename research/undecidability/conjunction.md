@@ -14,8 +14,8 @@ Church 1 with all the switches off and Church 2 with all of them on.
 **There is a nonempty list of positions such that v gives 2 exactly
 when all those switches are on. It gives 1 everywhere else.**
 Every such list works by applying the listed variables successively
-to Church 2. [Trace.single_bank](AdvTraceExact.lean#L221) and
-[Trace.classification](AdvTraceExact.lean#L267) check both directions.
+to Church 2. [Trace.single_bank](AdvTraceExact.lean#L353) and
+[Trace.classification](AdvTraceExact.lean#L399) check both directions.
 In particular even binary OR is impossible.
 
 This is a single bank of switches. The [two-bank encoding](switches.md)
@@ -29,7 +29,7 @@ On *every* setting v fails to be a Church numeral, or on *every*
 setting v gives a numeral. In the latter case the number of iterations
 is a sum of products of the input bits, with nonnegative integer
 coefficients. This holds without either endpoint assumption.
-[Trace.polynomial](AdvTraceExact.lean#L135) represents the sum by a list
+[Trace.polynomial](AdvTraceExact.lean#L267) represents the sum by a list
 of lists. A sublist contributes one when all its bits are set, so the
 empty sublist always contributes one.
 
@@ -50,7 +50,7 @@ concatenations. A switch can add a suffix, provided that every letter
 it adds was already in the preceding word. The suffix may itself
 contain any arrangement of switched subwords. Turning switches off
 cannot remove the first occurrence of a letter. It follows that we can
-[split the word](AdvTraceWord.lean#L98) just before the first occurrence
+[split the word](AdvTraceExact.lean#L6) just before the first occurrence
 of any given letter, independently of the setting. The prefix remains
 admissible.
 
@@ -67,11 +67,11 @@ E    L F V R[g := F V]
 N replaces g by a constant function returning F V at the original x.
 E continues at the current endpoint. Every letter in the extra suffix
 already occurs in F V. If g never occurs, or either function discards
-its endpoint, the two switches agree. [Trace.splice](AdvTraceWord.lean#L191)
-and [Trace.switched](AdvTraceExact.lean#L47) make this step precise.
+its endpoint, the two switches agree. [Trace.splice](AdvTraceExact.lean#L97)
+and [Trace.switched](AdvTraceExact.lean#L186) make this step precise.
 
-The [semantics](AdvTraceWord.lean#L239) retains independent tapes of
-letters and endpoints. This lets us [open both arguments](AdvTraceWord.lean#L324)
+The [semantics](AdvTraceWord.lean#L92) retains independent tapes of
+letters and endpoints. This lets us [open both arguments](AdvTraceWord.lean#L173)
 even inside a larger term. An arbitrary typed term preserves the word
 property. Finally set every letter to the successor function and use
 the [exact numeral counter](AdvCounter.lean#L41). A gated suffix adds the

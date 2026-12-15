@@ -1,6 +1,6 @@
 # Can the script restriction be removed?
 
-**Historical proposal.** See [the checked reduction](AdvReduction.lean#L322)
+**Historical proposal.** See [the checked reduction](AdvReduction.lean#L316)
 and [proof map](README.md) for the current argument. In particular use
 [the numerical proof](guard.md) and [the callback proof](control.md)
 in place of the sketches below. The checked version uses the same input

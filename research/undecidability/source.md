@@ -76,15 +76,15 @@ and reading the full target give [reach_iff](AdvThue.lean#L255).
    empty log. Duplicate entries have no effect. [correct](AdvRegular.lean#L424)
    proves both directions for every log.
 2. [Build the two games](AdvArenaBridge.lean#L5) by finite table lookup.
-   A controller with m states uses d = m + 9 colours. The [root trials](AdvAcceptance.lean#L287)
-   enumerate all required assignments. Each [callback chain](AdvSyntaxWalk.lean#L366)
+   A controller with m states uses d = m + 9 colours. The [root trials](AdvScore.lean#L116)
+   enumerate all required assignments. Each [callback chain](AdvSyntaxWalk.lean#L287)
    traverses a finite list with one initial pair and d² further pairs.
    [Recipes](AdvRecipe.lean#L5) use finite products, table lookups and
    composition. The code constructs typed syntax by structural recursion,
    including ordinary renaming, application and abstraction.
-3. [Assemble the equation](AdvReduction.lean#L253) from the two lists of
+3. [Assemble the equation](AdvReduction.lean#L249) from the two lists of
    test terms. The [control theorem](control.md) handles any solution.
-   The [syntax check](AdvBareWitness.lean#L446) includes the types of
+   The [syntax check](AdvBareWitness.lean#L309) includes the types of
    subterms and a complete set of pure witnesses. The translated
    problem has a single order-eight unknown and order-seven result.
 

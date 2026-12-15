@@ -1,31 +1,46 @@
 import AdvTape
-import AdvTreeBits
-import AdvMulti
+import AdvPrinter
+import AdvDecode
 
-/-! # Self-application and the direct undecidability theorem -/
+/-! # The first queue equation and its binary language -/
 
-/-! A direct diagonal with finite syntax. A program for the negative
-instances would yield a controller accepting its own code precisely
-when it does not accept that code. -/
+/-! Given a controller and a tree, print the matching equation for the
+controller on that tree. The tree can itself be the controller code. -/
 namespace Matching.Adversary.Run
 
 open Source
 open Arena.Code (PureInput PureSolvable instanceOf)
 variable {I : Type} {s : I → Tree} {c : I → Controller} {p : Prog}
 
-theorem to_queue (p : Prog) :
-    ∃ c : Controller, ∀ x, Accepts p x ↔ acceptsInput c x := by
-  obtain ⟨q,h⟩ := tree_machine (.seq p .erase)
-  obtain ⟨c,a⟩ := one_queue q
-  refine ⟨c,fun x => Iff.trans ?_ (a (bits x))⟩
-  rw [h]
-  constructor
-  · rintro ⟨v,b⟩
-    refine ⟨.nil,⟨v,b,rfl⟩,?_⟩
-    funext i
-    simp [single,blank,set,bits]
-  · rintro ⟨_,⟨v,b,_⟩,_⟩
-    exact ⟨v,b⟩
+def instanceAt (c : Controller) (x : Tree) :=
+  instanceOf (preload c (frame (bits x))).machine
+
+def Restricted (P : Problem) : Prop :=
+  PureInput P ∧ (∃ t, P.unknowns = [t] ∧ t.order = 8) ∧
+    P.result = Arena.Code.Bundle Arena.Code.Target ∧ P.result.order = 7
+
+theorem buildsAt {x : I → Tree} (a : Builds s (fun i => controllerCode (c i)))
+    (h : Builds s x) :
+    Builds s (fun i => Print.encode (instanceAt (c i) (x i))) :=
+  Print.bInstance (c := fun i => preload (c i) (frame (bits (x i))))
+    (build_preload s c _ a h.frame_bits)
+
+theorem restrictedAt (c : Controller) (x : Tree) : Restricted (instanceAt c x) := by
+  obtain ⟨a,b,d,e⟩ := Arena.Code.one_unknown (preload c (frame (bits x))).machine
+  exact ⟨Arena.Code.pure_input _,⟨_,a,b⟩,d,e⟩
+
+theorem accepts_iff (c : Controller) (x : Tree) :
+    acceptsInput c x ↔ Solvable (instanceAt c x) :=
+  (preload_iff _ _).symm.trans (Arena.Code.reduction _)
+
+theorem pure_accepts_iff (c : Controller) (x : Tree) :
+    acceptsInput c x ↔ PureSolvable (instanceAt c x) :=
+  (preload_iff _ _).symm.trans (Arena.Code.pure_reduction _)
+
+def selfInstance (c : Controller) := instanceAt c (controllerCode c)
+
+theorem selfPrinter : Builds controllerCode (fun c => Print.encode (selfInstance c)) :=
+  buildsAt (c := id) (Builds.input controllerCode) (Builds.input controllerCode)
 
 theorem universal_matching (p : Prog) :
     ∃ F : Tree → Problem, Words id (fun x => output (F x)) ∧
@@ -52,10 +67,6 @@ theorem diagonal (p : Prog) :
   refine ⟨selfInstance c,restrictedAt _ _,(k _).symm.trans h,?_⟩
   exact (pure_accepts_iff _ _).symm.trans (accepts_iff _ _)
 
-theorem no_negation {Q : Prop} (h : ¬Q ↔ Q) : False :=
-  let a : ¬Q := fun b => h.mpr b b
-  a (h.mp a)
-
 theorem no_reject (p : Prog) :
     ¬ ∀ P, Restricted P → (Accepts p (cells truth (output P)) ↔ ¬ Solvable P) := by
   obtain ⟨P,r,h,_⟩ := diagonal p
@@ -71,16 +82,9 @@ theorem no_open_reject (p : Prog) :
   obtain ⟨P,r,h,_⟩ := diagonal p
   exact fun a => no_negation ((a P r).symm.trans (h.trans (Matching.open_iff _).symm))
 
-end Matching.Adversary.Run
-
 /-! Higher-order βη-matching has no tape decider. In fact every
 machine has a restricted instance where it reaches its no state
 exactly if the problem has a solution. -/
-namespace Matching.Adversary.Run
-
-open Source
-open Arena.Code (PureInput PureSolvable instanceOf)
-variable {I : Type} {s : I → Tree} {c : I → Controller} {p : Prog}
 open Tape (Machine Stops DecidesAt simulate rejects_iff)
 
 theorem machine_reduction (M : Machine) :
@@ -144,58 +148,5 @@ theorem restricted_language_undecidable (M : Machine) :
   apply undecidable M
   intro P k
   simpa [RestrictedLanguage,read_output,k] using h (output P)
-
-end Matching.Adversary.Run
-
-/-! Any exact binary printer from controllers inherits the diagonal.
-    Separate the input promise from the interpretation of the output. -/
-namespace Matching.Adversary.Run
-
-open Source
-open Tape (Machine Stops DecidesAt simulate rejects_iff)
-variable {X : Type} {s : X → Tree} {code : X → Bits} {yes good : X → Prop}
-
-structure Compiler (code : X → Bits) (good yes : X → Prop) where
-  build : Controller → X
-  printer : Words controllerCode (fun c => code (build c))
-  promise : ∀ c, good (build c)
-  correct : ∀ c, Queue.acceptsQueue c.machine ↔ yes (build c)
-
-variable (a : Compiler code good yes)
-include a
-
-theorem Compiler.reduction (M : Machine) :
-    ∃ F : Bits → X, Words (cells truth) (fun x => code (F x)) ∧
-      ∀ x, good (F x) ∧ (Stops M x true ↔ yes (F x)) := by
-  obtain ⟨p,h⟩ := simulate M true
-  obtain ⟨c,q⟩ := to_queue p
-  let input := fun w : Bits => preload c (frame (bits (cells truth w)))
-  have v : Builds (cells truth) (fun w => controllerCode (input w)) :=
-    build_preload _ (fun _ => c) _ (Builds.const _ _) (Builds.input _).frame_bits
-  refine ⟨fun w => a.build (input w),a.printer.along input v,fun w => ⟨a.promise _,?_⟩⟩
-  exact (h w).symm.trans ((q _).trans
-    ((preload_iff c _).symm.trans (a.correct (input w))))
-
-theorem Compiler.self (M : Machine) (b : Bool) :
-    ∃ z, good z ∧ (Stops M (code z) b ↔ yes z) := by
-  obtain ⟨p,h⟩ := simulate M b
-  let loaded := fun c => preload c (frame (bits (controllerCode c)))
-  have v : Builds controllerCode (fun c => controllerCode (loaded c)) :=
-    build_preload _ id _ (Builds.input _) (Builds.input _).frame_bits
-  obtain ⟨q,k⟩ := afterPrinter (a.printer.along loaded v) p
-  obtain ⟨c,u⟩ := to_queue q
-  exact ⟨a.build (loaded c),a.promise _,
-    (h _).symm.trans ((k c).symm.trans ((u _).trans
-      ((preload_iff c _).symm.trans (a.correct _))))⟩
-
-theorem Compiler.undecidable (M : Machine) :
-    ¬ ∀ z, good z → DecidesAt M (code z) (yes z) := by
-  obtain ⟨z,r,h⟩ := a.self M false
-  exact fun v => no_negation ((rejects_iff (v z r)).symm.trans h)
-
-theorem Compiler.negative_unrecognizable (M : Machine) :
-    ¬ ∀ z, good z → (Stops M (code z) true ↔ ¬ yes z) := by
-  obtain ⟨z,r,h⟩ := a.self M true
-  exact fun v => no_negation ((v z r).symm.trans h)
 
 end Matching.Adversary.Run

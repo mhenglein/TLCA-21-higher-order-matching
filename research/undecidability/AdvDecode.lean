@@ -285,3 +285,94 @@ theorem canonicalRead_encode (p : Problem) :
   simp [canonicalRead, read_encode]
 
 end Matching.Adversary.Run.Print
+
+/-! A prefix decoder consumes the entire input exactly on canonical encodings. -/
+
+namespace Matching.Adversary.Run
+
+open Source
+
+def parseTree : Nat → Source.Bits → Option (Tree × Source.Bits)
+  | 0, _ => none
+  | _+1, [] => none
+  | _+1, false :: w => some (.nil,w)
+  | n+1, true :: w => do
+      let (l,v) ← parseTree n w
+      let (r,u) ← parseTree n v
+      return (.node l r,u)
+
+theorem parse_prefix (x : Tree) (w : Source.Bits) (n : Nat)
+    (h : (prefixBits x).length ≤ n) :
+    parseTree n (prefixBits x ++ w) = some (x,w) := by
+  induction x generalizing w n with
+  | nil =>
+    cases n with
+    | zero => simp [prefixBits] at h
+    | succ => rfl
+  | node x y l r =>
+    cases n with
+    | zero => simp [prefixBits] at h
+    | succ n =>
+      simp only [prefixBits,List.length_cons,List.length_append] at h
+      simp [prefixBits,List.append_assoc,parseTree,l _ n (by omega),r _ n (by omega)]
+
+def readProblem (w : Source.Bits) : Option Problem := do
+  let (x,[]) ← parseTree w.length w | none
+  Print.canonicalRead x
+
+theorem read_output (P : Problem) : readProblem (output P) = some P := by
+  have v := parse_prefix (Print.encode P) [] _ (Nat.le_refl _)
+  rw [List.append_nil] at v
+  simp [readProblem,output,v,Print.canonicalRead_encode]
+
+theorem parse_sound {n : Nat} {w z : Source.Bits} {x : Tree}
+    (h : parseTree n w = some (x,z)) : w = prefixBits x ++ z := by
+  induction n generalizing w z x with
+  | zero => simp [parseTree] at h
+  | succ n ih =>
+    rcases w with _|⟨b,w⟩
+    · simp [parseTree] at h
+    cases b
+    · simp only [parseTree,Option.some.injEq,Prod.mk.injEq] at h
+      obtain ⟨rfl,rfl⟩ := h
+      rfl
+    · rw [parseTree] at h
+      cases p : parseTree n w with
+      | none => simp [p] at h
+      | some q =>
+        obtain ⟨l,v⟩ := q
+        cases u : parseTree n v with
+        | none => simp [p,u] at h
+        | some q =>
+          obtain ⟨r,s⟩ := q
+          simp [p,u] at h
+          obtain ⟨rfl,rfl⟩ := h
+          simp [prefixBits,ih p,ih u]
+
+theorem read_iff {P : Problem} {w : Source.Bits} :
+    readProblem w = some P ↔ output P = w := by
+  constructor
+  · intro h
+    unfold readProblem at h
+    cases v : parseTree w.length w with
+    | none => simp [v] at h
+    | some z =>
+      rcases z with ⟨x,_|⟨b,l⟩⟩
+      · have k : Print.canonicalRead x = some P := by simpa [v] using h
+        cases e : Print.read x with
+        | none => simp [Print.canonicalRead,e] at k
+        | some q =>
+          by_cases a : Print.encode q = x
+          · simp [Print.canonicalRead,e,a] at k
+            subst q
+            exact (congrArg prefixBits a).trans (by simpa using (parse_sound v).symm)
+          · simp [Print.canonicalRead,e,a] at k
+      · simp [v] at h
+  · rintro rfl
+    exact read_output _
+
+theorem output_injective : Function.Injective output :=
+  fun {_ _} h => Option.some.inj ((read_output _).symm.trans
+    ((congrArg readProblem h).trans (read_output _)))
+
+end Matching.Adversary.Run

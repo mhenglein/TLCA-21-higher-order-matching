@@ -1,5 +1,5 @@
 import AdvFactor
-import AdvSyntaxWalk
+import AdvCode
 
 /-! # The guarded queue registers resist low-order encoding
 
@@ -101,7 +101,6 @@ theorem result_eq (m : Mode (Fin d)) (i : Fin d) {x : Fin d → Bit C}
   rw [k.2.1,k.2.2 f hf]
   rfl
 
-
 /- Evaluate the actual typed code at the Boolean interpretation. -/
 
 def applyBox : {d : Nat} → Bit (Box d) → (Fin d → Bit C) → Bit C
@@ -174,7 +173,6 @@ theorem apply_token (m : Mode (Fin d)) (i : Fin d) (x : Fin d → Bit C) :
     · erw [if_neg k,if_neg k]
       rfl
 
-
 theorem below_boxes {p q w : Bit (Box d)} (h : Below (Box d) p q)
     (k : ∀ (x : Fin d → Bit C), (∀ j, Below C (x j) (x j)) →
       ∀ f, Below U f f → ∀ z, applyBox q x f z = applyBox w x f z) :
@@ -209,7 +207,6 @@ theorem token_below (m n : Mode (Fin d)) (i j : Fin d) :
 theorem same_token (m n : Mode (Fin d)) (i j : Fin d) :
     Same (tokenTm m i) (tokenTm n j) :=
   ⟨token_below m n i j,token_below n m j i⟩
-
 
 /- Exercise a chosen register input with one and two. All other
 arguments stay at one. -/
@@ -265,7 +262,6 @@ theorem actual_eq (m : Mode (Fin d)) (i j : Fin d) (b : Bool) :
   unfold expected
   cases Paths.bit m i j <;> cases b <;> rfl
 
-
 theorem switches (m : Mode (Fin d)) (i j : Fin d) :
     actual m i j false = actual m i j true ↔ Paths.bit m i j = false := by
   rw [actual_eq,actual_eq]
@@ -293,7 +289,6 @@ theorem no_high_low (i : Fin d)
   apply no_factor .high .low i i i (by exact Bool.noConfusion) e low t
   exact ⟨fun b => (h.1 b).trans (actual_eq .high i i b).symm,
          fun b => (h.2 b).trans (actual_eq .low i i b).symm⟩
-
 
 open Trim (A)
 

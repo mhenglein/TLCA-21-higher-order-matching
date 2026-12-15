@@ -23,7 +23,7 @@ including zero and one, for any type T and any expression
 same. This is a transformation. Hardness at a particular n still needs
 a hard source test at that n.
 
-The test H is the [cleaning operation in the queue proof](AdvSyntaxWalk.lean#L17).
+The test H is the [cleaning operation in the queue proof](AdvCode.lean#L17).
 Using it here was suggested by G in the repository's
 [two-row interpolation proof](../fixed_target/interpolation.md).
 Here f and x are bound outside the call. They are unavailable as
@@ -52,7 +52,7 @@ represented by u makes it return n. Write `v = p[u]`. Then v is safe.
    `v f x` already equals n. Hence `v I n = n`.
 2. The value `v I failure` cannot be n. Thus v cannot discard its
    own last argument.
-3. The [word lemma](AdvTraceWord.lean#L354) now says that v applies
+3. The [word lemma](AdvTraceWord.lean#L199) now says that v applies
    a sequence of steps to that argument. These steps are its own
    step and copies of the captured f. With its own step set to I,
    any captured f would strictly increase n. So there are none.
@@ -94,7 +94,7 @@ From the repository root, run
 python3 -B research/undecidability/check.py --numeral
 ```
 
-This builds 53 modules, audits 1,258 local theorems and runs fresh
+This builds 40 modules, audits 966 local theorems and runs fresh
 kernel replay. The [independent export check](README.md#independent-export-check)
 accepts the same flag.
 

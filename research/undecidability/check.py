@@ -45,6 +45,7 @@ def declarations(code, module):
 
 
 TARGETS = {
+    "diagonal": ("AdvTape", "Run.Compiler.undecidable", "Machine argument for any exact printer"),
     "direct": ("AdvDirectMachine", "Run.Seven.undecidable", "One atom at order seven"),
     "numeral": ("AdvNumeralMachine", "Run.Number.undecidable", "One call with a numeral target"),
     "once": ("AdvMarkerMachine", "Run.Marked.one_atom_once", "One head call at order nine"),

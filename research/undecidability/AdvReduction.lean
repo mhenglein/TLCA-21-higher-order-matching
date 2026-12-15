@@ -84,12 +84,8 @@ open Trim
 open Matching
 open Powers (Model dark nil numeral observe)
 
-abbrev EndObs := Trim.C ⇒ Ans
-
 def expected (n : Nat) : Tm [] (EndObs ⇒ Ans) :=
   .lam (.app (.var .vz) (Powers.numeral n))
-
-def observeEnd : Powers.Model EndObs := fun c => c Powers.up (some 0)
 
 def measuresEnd (f : Spine → Spine) (x : Spine) : (a : Ty) → Model a → Obj a → Prop
   | .atom i, v, t =>
@@ -317,22 +313,8 @@ theorem test_sub (B : Board (Fin d)) (P : Palette (Fin d)) (i)
   rw [leftTest,sub,Powers.closed_sub]
   rfl
 
-end Matching.Adversary.Arena.Code
-
 /-! Reduce the queue problem to ordinary positive matching.
 Both endpoints quantify over all terms permitted by the repository. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
 theorem test_iff (B : Board (Fin d)) (P : Palette (Fin d))
     (σ : Sub [Unknown d] []) (i) :
     Conv (sub σ (leftTest B P i)) (rightTest i) ↔

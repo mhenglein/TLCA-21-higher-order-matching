@@ -1,5 +1,5 @@
 import AdvCompute
-import AdvReduction
+import AdvCode
 
 /-! # Encoding the types and terms of the matching equation -/
 
@@ -74,17 +74,7 @@ theorem raw_closed (t : Tm [] a) (e : Names Γ) (k : Nat) :
   rw [← sub_id (ren ρ t),sub_ren,empty_unique (fun i => vars (ρ i)) empty] at h
   exact h
 
-end Matching.Adversary.Run.Print
-
 /-! Exact encoders for the types and the fixed subterms. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
 variable {f g t : I → Raw} {u v : I → Ty} {k' : I → Nat}
 
 theorem bName (h : Num s k') : Builds s (fun i => name (k' i)) :=
@@ -129,14 +119,6 @@ theorem bBox (h : Num s k') : Builds s (fun i => ty (Box (k' i))) := by
   have v := Builds.input (recEnv s k' (fun _ j => ty (Box j)))
   exact (Builds.const _ (ty C)).node v.right.right
 
-theorem bUnknown (h : Num s k') : Builds s (fun i => ty (Unknown (k' i))) := by
-  have box := bBox h
-  have out : Builds s (fun _ => ty Out) := Builds.const _ _
-  have halt := box.node out
-  have child := box.node halt
-  have step := box.node (box.node (child.node out))
-  exact box.node (halt.node (step.node (step.node (step.node out))))
-
 theorem bBoxRepeat (n : Num s k') (b : Builds s f) :
     Builds s (fun i => Nat.repeat (lam C) (k' i) (f i)) := by
   let v := fun i j => Nat.repeat (lam C) j (f i)
@@ -144,19 +126,8 @@ theorem bBoxRepeat (n : Num s k') (b : Builds s f) :
   have r := Builds.input (recEnv s k' v)
   exact bBind C r.right.right
 
-end Matching.Adversary.Run.Print
-
 /-! Quotation formulas for a variable number of Church binders.
 Both currying and application enumerate the same finite indices. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-
 def feed (v : Raw) (x : Fin d → Raw) : Raw :=
   (List.finRange d).foldl (fun h i => app h (x i)) v
 
@@ -282,20 +253,8 @@ theorem bGuard (n : Num s d') (k : Num s k') (b : Builds s f) :
   have x := bParams d' k
   exact bBoxRepeat n (bMarks n (k.add n) (bApp (bClosed cleanTm (k.add n)) (bFeed n b x)) x)
 
-end Matching.Adversary.Run.Print
-
 /-! Each family of root tests fixes the mode tag but can carry a
 computed coordinate. Such families persist under nested list folds. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-
 abbrev Channel (d : I → Nat) := ∀ i, Fin (d i)
 abbrev Pixel (s : I → Raw) {d : I → Nat} (x : Channel d) :=
   Num s (fun i => (x i).val)
@@ -342,18 +301,7 @@ theorem ModeOK.bit_ok {w : Modes d'} {a b : Channel d'} (h : ModeOK s d' w)
     intro i
     by_cases l : a i = c i <;> by_cases r : b i = c i <;> simp [Arena.Paths.bit,l,r]
 
-end Matching.Adversary.Run.Print
-
 /-! Turn a mode and a colour into the code of a guarded register. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
 variable {w : Modes d'} {x y : Channel d'}
 
 def unitR (k : Nat) := closed (numeral 1) k
@@ -412,18 +360,7 @@ theorem bToken (n : Num s d') (k : Num s k') (h : ModeOK s d' w) (a : Pixel s x)
     Builds s (fun i => tokenR (w i) (x i) (k' i)) :=
   bGuard n k (bBoxRepeat n (bPayload n ((k.add n).add n) h a (bParams d' (k.add n))))
 
-end Matching.Adversary.Run.Print
-
 /-! Interpret the finite recipes directly as output syntax. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-
 def opsR (k : Nat) (l r : Raw) (u : Both d → Raw) : Algebra (Fin d) Raw :=
   ⟨unitR k,closed (numeral 2) k,multR k,feed l,feed r,fun i x => app (u i) x⟩
 
@@ -452,9 +389,6 @@ theorem raw_use (e : Names Γ) (l r : StateTm d Γ) (u : RepliesTm d Γ) (x : Tm
 def bodyR (k : Nat) (l r : Raw) (u : Both d → Raw) (p : Recipe (Fin d)) :=
   lam C (use (opsR (k+1) l r u) (name k) p)
 
-def keepR (k : Nat) (v t : Raw) :=
-  lam C (app (app (closed (watchTm 1) (k+1)) v) (app t (name k)))
-
 def sampleR (d k : Nat) (v : Raw) := feed (d := d) v (fun _ => unitR k)
 
 def identityR (k : Nat) := lam C (name k)
@@ -467,140 +401,14 @@ theorem raw_body (e : Names Γ) (l r : StateTm d Γ) (u : RepliesTm d Γ)
   simp only [raw_shift]
   rfl
 
-theorem raw_keep (e : Names Γ) (v : Tm Γ C) (t : Tm Γ A) :
-    raw (keepTm v t) e k = keepR k (raw v e (k+1)) (raw t e (k+1)) := by
-  rw [keepTm,passTm,raw,raw,raw,raw_shift]
-  simp only [raw,raw_shift]
-  rfl
-
 theorem raw_sample (e : Names Γ) (v : StateTm d Γ) :
     raw (sampleTm v) e k = sampleR d k (raw v e k) := raw_supply _ _ _
 
-def doneR (B : Board (Fin d)) (w : Mode (Fin d)) (k : Nat) (s : Raw) :=
-  guardRaw 1 k (keepR (k+1) (sampleR d (k+2) s)
-    (bodyR (k+2) s s (fun _ => identityR (k+3)) (Arena.Code.finish B w)))
-
-def joinR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
-    (k : Nat) (s t : Raw) (u : Both d → Nat → Raw) :=
-  guardRaw 1 k (keepR (k+1) (sampleR d (k+2) s) (keepR (k+2) (sampleR d (k+3) t)
-    (keepR (k+3) (app (u (B.ghost,B.ghost) (k+4)) (unitR (k+4)))
-      (bodyR (k+4) s t (fun j => u j (k+5)) (visit B P a w)))))
-
-theorem raw_done (B : Board (Fin d)) (w : Mode (Fin d)) (x : Var Γ (Box d)) (e : Names Γ) :
-    raw (doneTm B w (.var x)) e k = doneR B w k (e x) := by
-  erw [doneTm,raw_guard (d := 1),raw_keep,raw_sample,raw_body]
-  rfl
-
-theorem raw_join (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
-    (x y : Var Γ (Box d)) (u : RepliesTm d Γ) (e : Names Γ) :
-    raw (joinTm B P w a (.var x) (.var y) u) e k =
-      joinR B P w a k (e x) (e y) (fun j n => raw (u j) e n) := by
-  erw [joinTm,raw_guard (d := 1),raw_keep,raw_sample,raw_keep,raw_sample,raw_keep,raw_body]
-  rfl
-
-end Matching.Adversary.Run.Print
-
-/-! Quote a list of nested calls. The name of the most recent answer
-at each requested pair is computed by a left fold. The output term is
-then built from the inside out by a right fold over the same list. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-
-abbrev Links (d : Nat) := Both d → Nat → Raw
-
-def saveR (u : Links d) (i : Both d) (k : Nat) : Links d :=
-  fun j n => if j = i then name k else u j n
-
-def savesR (u : Links d) (l : List (Both d × Nat)) : Links d :=
-  fun j n => l.foldl (fun v p => if j = p.1 then name p.2 else v) (u j n)
-
-def wrapR (w : Mode (Fin d)) (h : Raw) (p : Both d × Nat) (v : Raw) :=
-  app (app (app h (tokenR w p.1.1 p.2)) (tokenR w p.1.2 p.2)) (lam A v)
-
-def walkR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
-    (k : Nat) (s t h z : Raw) (l : List (Both d)) (u : Links d) :=
-  (l.zipIdx k).foldr (wrapR w h)
-    (app z (joinR B P w a (k+l.length) s t (savesR u (l.zipIdx k))))
-
-theorem raw_save (u : RepliesTm d Γ) (i : Both d) (e : Names Γ) :
-    (fun j n => raw (save u i j) (add (name k) e) n) =
-      saveR (fun j n => raw (u j) e n) i k := by
-  funext j n
-  unfold save Arena.Code.put saveR
-  split
-  · rfl
-  · exact raw_shift _ _ _ _
-
-theorem walkR_cons (B : Board (Fin d)) (P : Palette (Fin d))
-    (w : Mode (Fin d)) (a : Act) (s t h z : Raw) (i : Both d) (l : List (Both d))
-    (u : Links d) :
-    walkR B P w a k s t h z (i :: l) u =
-      wrapR w h (i,k) (walkR B P w a (k+1) s t h z l (saveR u i k)) := by
-  rw [walkR,walkR,List.zipIdx_cons,List.foldr_cons,List.length_cons,
-    show k + (l.length + 1) = k + 1 + l.length by omega]
-  rfl
-
-theorem raw_walk (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
-    (s t : Var Γ (Box d)) (h : Var Γ (Child (Box d))) (z : Var Γ Obs)
-    (l : List (Both d)) (u : RepliesTm d Γ) (e : Names Γ) :
-    raw (walkTm B P w a (.var s) (.var t) (.var h) (.var z) l u) e k =
-      walkR B P w a k (e s) (e t) (e h) (e z) l (fun j n => raw (u j) e n) := by
-  induction l generalizing Γ k with
-  | nil => exact congrArg (app (e z)) (raw_join B P w a s t u e)
-  | cons i l ih =>
-    have r := ih (k := k+1) (.vs s) (.vs t) (.vs h) (.vs z) (save u i) (add (name k) e)
-    rw [raw_save] at r
-    rw [walkR_cons,walkTm,raw,raw,raw,raw_token,raw_token]
-    exact congrArg (wrapR w (e h) (i,k)) r
-
-def actionR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d))
-    (g : Fin d) (a : Act) (k : Nat) :=
-  lam (Box d) (lam (Box d) (lam (Child (Box d)) (lam Obs
-    (walkR B P w a (k+4) (name k) (name (k+1)) (name (k+2)) (name (k+3))
-      ((g,g) :: P.pairs) (fun _ => identityR)))))
-
-def haltR (B : Board (Fin d)) (w : Mode (Fin d)) (k : Nat) :=
-  lam (Box d) (lam Obs (app (name (k+1)) (doneR B w (k+2) (name k))))
-
-theorem raw_action (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d))
-    (g : Fin d) (a : Act) (e : Names Γ) :
-    raw (actionTm B P w g a) e k = actionR B P w g a k := by
-  rw [actionTm,raw,raw,raw,raw,raw_walk]
-  rfl
-
-theorem raw_halt (B : Board (Fin d)) (w : Mode (Fin d)) (e : Names Γ) :
-    raw (haltTm B w) e k = haltR B w k := by
-  rw [haltTm,raw,raw,raw,raw_done]
-  rfl
-
-end Matching.Adversary.Run.Print
-
-/-! Ordered pairs of colours, with exact left-to-right numbering. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {w : Modes d'} {x y : Channel d'}
-
+/-! Colour pairs and the order in which they occur in each table. -/
 def pairCode (p : Both d) := node (num p.1.val) (num p.2.val)
-def indexCode (p : Both d × Nat) := node (pairCode p.1) (num p.2)
 
 abbrev Pairs (s : I → Raw) (d : I → Nat) (l : ∀ i, List (Both (d i))) :=
   Series s (fun _ => pairCode) l
-
-abbrev Indexed (s : I → Raw) (d : I → Nat) (l : ∀ i, List (Both (d i) × Nat)) :=
-  Series s (fun _ => indexCode) l
 
 theorem bPair (a : Pixel s x) (b : Pixel s y) :
     Builds s (fun i => pairCode (x i,y i)) := a.node b
@@ -615,41 +423,37 @@ theorem bPairs (n : Num s d') :
   have src := Builds.input (lookupEnv r (fun j => d' j.1))
   exact src.left.right.node src.right
 
-theorem bIndexed {l : ∀ i, List (Both (d' i))} (a : Pairs s d' l) (h : Num s k') :
-    Indexed s d' (fun i => (l i).zipIdx (k' i)) := by
-  have b : Series s (fun _ => num) (fun i => List.range' (k' i) (l i).length) := by
-    have q := a.length.range.map (fun _ => num) (fun i x => k' i + x) (by
-      let r := mapInput s (fun _ => num)
-      have src := Builds.input r
-      have idx : Num r (fun j => j.2) := src.right
-      exact (h.pull (fun j : Σ _ : I, Nat => j.1) src.left).add idx)
-    exact q.congr fun i => by simp only [List.range'_eq_map_range]
-  exact (a.zip b (fun i => by simp)).congr fun i => by simp only [List.zipIdx_eq_zip_range']; rfl
-
-theorem pairEq {x y : ∀ i, Both (d' i)}
-    (a : Builds s (fun i => pairCode (x i))) (b : Builds s (fun i => pairCode (y i))) :
-    Bit s (fun i => decide (x i = y i)) := by
-  have l := pixel_eq (a := fun i => (x i).1) (b := fun i => (y i).1) a.left b.left
-  have r := pixel_eq (a := fun i => (x i).2) (b := fun i => (y i).2) a.right b.right
-  exact (l.and r).congr (fun i => by simp [Prod.ext_iff])
-
 abbrev Table (s : I → Raw) (d : I → Nat) (u : ∀ i, Both (d i) → Raw) :=
   ∀ {J : Type} {t : J → Raw} (r : J → I), Builds t (fun j => s (r j)) →
     ∀ (p : ∀ j, Both (d (r j))), Builds t (fun j => pairCode (p j)) →
       Builds t (fun j => u (r j) (p j))
 
-theorem bSaved {l : ∀ i, List (Both (d' i) × Nat)} (a : Indexed s d' l) (h : Num s k') :
-    Table s d' (fun i j => savesR (fun _ => identityR) (l i) j (k' i)) := by
-  intro J t r env p entry
-  let z := foldInput t (fun j (p : Both (d' (r j)) × Nat) => indexCode p) (fun _ => @id Raw)
-  have src := Builds.input z
-  let base := fun v : Σ j, Raw × (Both (d' (r j)) × Nat) => v.1
-  have test := pairEq (x := fun v => p (base v)) (y := fun v => v.2.2.1)
-    (entry.along base src.left) src.right.right.left
-  have level : Num z (fun v => v.2.2.2) := src.right.right.right
-  apply (a.pull r env).foldl (B := fun _ => Raw) (fun _ => id)
-    (fun j => identityR (k' (r j)))
-    (fun j v z => if p j = z.1 then name z.2 else v) (bBind C (bName (h.pull r env)))
-  exact (test.cond (bName level) src.right.left).congr (fun i => by simp [base])
-
 end Matching.Adversary.Run.Print
+
+/-! Conventional prefix notation for the public decision problem.
+A leaf is 0. A binary node is 1 followed by its two subtrees.
+The compiler's escaped queue representation remains internal. -/
+namespace Matching.Adversary.Run
+
+open Source
+variable {I : Type} {s : I → Tree}
+
+def prefixBits : Tree → Source.Bits
+  | .nil => [false]
+  | .node u v => true :: (prefixBits u ++ prefixBits v)
+
+def output (P : Problem) : Source.Bits := prefixBits (Print.encode P)
+
+theorem prefixProgram : Words id prefixBits := by
+  apply Builds.treeRec (fun x => cells truth (prefixBits x))
+  let f := fun j : Tree × Tree =>
+    Tree.node (cells truth (prefixBits j.1)) (cells truth (prefixBits j.2))
+  have l : Words f (fun j => prefixBits j.1) := (Builds.input f).left
+  have r : Words f (fun j => prefixBits j.2) := (Builds.input f).right
+  exact (Bit.fixed f true).node (l.append r)
+
+theorem outputProgram {q : I → Problem} (h : Builds s (fun i => Print.encode (q i))) :
+    Words s (fun i => output (q i)) :=
+  prefixProgram.along (fun i => Print.encode (q i)) h
+
+end Matching.Adversary.Run

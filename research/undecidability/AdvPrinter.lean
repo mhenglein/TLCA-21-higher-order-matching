@@ -1,6 +1,184 @@
 import AdvTable
+import AdvBareWitness
 
-/-! # Printing the entire matching equation -/
+/-! # Printing the equation with continuation arguments -/
+
+/-! Each saved reply may be used again in a later call. -/
+namespace Matching.Adversary.Run.Print
+
+open Source Run
+open Arena Arena.Code Probe Arena.Paths
+open Trim (C U A o)
+open Powers (numeral)
+open Run.Tree (node nil)
+variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
+variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
+variable {c : I → Controller}
+variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
+open Colours (Hue)
+variable {z : I → Raw} {mode : Modes (width c)}
+
+theorem bUnknown (h : Num s k') : Builds s (fun i => ty (Unknown (k' i))) := by
+  have box := bBox h
+  have out : Builds s (fun _ => ty Out) := Builds.const _ _
+  have halt := box.node out
+  have child := box.node halt
+  have step := box.node (box.node (child.node out))
+  exact box.node (halt.node (step.node (step.node (step.node out))))
+
+def keepR (k : Nat) (v t : Raw) :=
+  lam C (app (app (closed (watchTm 1) (k+1)) v) (app t (name k)))
+
+theorem raw_keep (e : Names Γ) (v : Tm Γ C) (t : Tm Γ A) :
+    raw (keepTm v t) e k = keepR k (raw v e (k+1)) (raw t e (k+1)) := by
+  rw [keepTm,passTm,raw,raw,raw,raw_shift]
+  simp only [raw,raw_shift]
+  rfl
+
+def doneR (B : Board (Fin d)) (w : Mode (Fin d)) (k : Nat) (s : Raw) :=
+  guardRaw 1 k (keepR (k+1) (sampleR d (k+2) s)
+    (bodyR (k+2) s s (fun _ => identityR (k+3)) (Arena.Code.finish B w)))
+
+def joinR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
+    (k : Nat) (s t : Raw) (u : Both d → Nat → Raw) :=
+  guardRaw 1 k (keepR (k+1) (sampleR d (k+2) s) (keepR (k+2) (sampleR d (k+3) t)
+    (keepR (k+3) (app (u (B.ghost,B.ghost) (k+4)) (unitR (k+4)))
+      (bodyR (k+4) s t (fun j => u j (k+5)) (visit B P a w)))))
+
+theorem raw_done (B : Board (Fin d)) (w : Mode (Fin d)) (x : Var Γ (Box d)) (e : Names Γ) :
+    raw (doneTm B w (.var x)) e k = doneR B w k (e x) := by
+  erw [doneTm,raw_guard (d := 1),raw_keep,raw_sample,raw_body]
+  rfl
+
+theorem raw_join (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
+    (x y : Var Γ (Box d)) (u : RepliesTm d Γ) (e : Names Γ) :
+    raw (joinTm B P w a (.var x) (.var y) u) e k =
+      joinR B P w a k (e x) (e y) (fun j n => raw (u j) e n) := by
+  erw [joinTm,raw_guard (d := 1),raw_keep,raw_sample,raw_keep,raw_sample,raw_keep,raw_body]
+  rfl
+
+/-! Quote a list of nested calls. The name of the most recent answer
+at each requested pair is computed by a left fold. The output term is
+then built from the inside out by a right fold over the same list. -/
+abbrev Links (d : Nat) := Both d → Nat → Raw
+
+def saveR (u : Links d) (i : Both d) (k : Nat) : Links d :=
+  fun j n => if j = i then name k else u j n
+
+def savesR (u : Links d) (l : List (Both d × Nat)) : Links d :=
+  fun j n => l.foldl (fun v p => if j = p.1 then name p.2 else v) (u j n)
+
+def wrapR (w : Mode (Fin d)) (h : Raw) (p : Both d × Nat) (v : Raw) :=
+  app (app (app h (tokenR w p.1.1 p.2)) (tokenR w p.1.2 p.2)) (lam A v)
+
+def walkR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
+    (k : Nat) (s t h z : Raw) (l : List (Both d)) (u : Links d) :=
+  (l.zipIdx k).foldr (wrapR w h)
+    (app z (joinR B P w a (k+l.length) s t (savesR u (l.zipIdx k))))
+
+theorem raw_save (u : RepliesTm d Γ) (i : Both d) (e : Names Γ) :
+    (fun j n => raw (save u i j) (add (name k) e) n) =
+      saveR (fun j n => raw (u j) e n) i k := by
+  funext j n
+  unfold save Arena.Code.put saveR
+  split
+  · rfl
+  · exact raw_shift _ _ _ _
+
+theorem walkR_cons (B : Board (Fin d)) (P : Palette (Fin d))
+    (w : Mode (Fin d)) (a : Act) (s t h z : Raw) (i : Both d) (l : List (Both d))
+    (u : Links d) :
+    walkR B P w a k s t h z (i :: l) u =
+      wrapR w h (i,k) (walkR B P w a (k+1) s t h z l (saveR u i k)) := by
+  rw [walkR,walkR,List.zipIdx_cons,List.foldr_cons,List.length_cons,
+    show k + (l.length + 1) = k + 1 + l.length by omega]
+  rfl
+
+theorem raw_walk (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d)) (a : Act)
+    (s t : Var Γ (Box d)) (h : Var Γ (Child (Box d))) (z : Var Γ Obs)
+    (l : List (Both d)) (u : RepliesTm d Γ) (e : Names Γ) :
+    raw (walkTm B P w a (.var s) (.var t) (.var h) (.var z) l u) e k =
+      walkR B P w a k (e s) (e t) (e h) (e z) l (fun j n => raw (u j) e n) := by
+  induction l generalizing Γ k with
+  | nil => exact congrArg (app (e z)) (raw_join B P w a s t u e)
+  | cons i l ih =>
+    have r := ih (k := k+1) (.vs s) (.vs t) (.vs h) (.vs z) (save u i) (add (name k) e)
+    rw [raw_save] at r
+    rw [walkR_cons,walkTm,raw,raw,raw,raw_token,raw_token]
+    exact congrArg (wrapR w (e h) (i,k)) r
+
+def actionR (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d))
+    (g : Fin d) (a : Act) (k : Nat) :=
+  lam (Box d) (lam (Box d) (lam (Child (Box d)) (lam Obs
+    (walkR B P w a (k+4) (name k) (name (k+1)) (name (k+2)) (name (k+3))
+      ((g,g) :: P.pairs) (fun _ => identityR)))))
+
+def haltR (B : Board (Fin d)) (w : Mode (Fin d)) (k : Nat) :=
+  lam (Box d) (lam Obs (app (name (k+1)) (doneR B w (k+2) (name k))))
+
+theorem raw_action (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d))
+    (g : Fin d) (a : Act) (e : Names Γ) :
+    raw (actionTm B P w g a) e k = actionR B P w g a k := by
+  rw [actionTm,raw,raw,raw,raw,raw_walk]
+  rfl
+
+theorem raw_halt (B : Board (Fin d)) (w : Mode (Fin d)) (e : Names Γ) :
+    raw (haltTm B w) e k = haltR B w k := by
+  rw [haltTm,raw,raw,raw,raw_done]
+  rfl
+
+end Matching.Adversary.Run.Print
+
+/-! The list of saved replies has explicit left-to-right numbering. -/
+namespace Matching.Adversary.Run.Print
+
+open Source Run
+open Arena Arena.Code Probe Arena.Paths
+open Trim (C U A o)
+open Powers (numeral)
+open Run.Tree (node nil)
+variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
+variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
+variable {w : Modes d'} {x y : Channel d'}
+
+def indexCode (p : Both d × Nat) := node (pairCode p.1) (num p.2)
+
+abbrev Indexed (s : I → Raw) (d : I → Nat) (l : ∀ i, List (Both (d i) × Nat)) :=
+  Series s (fun _ => indexCode) l
+
+theorem bIndexed {l : ∀ i, List (Both (d' i))} (a : Pairs s d' l) (h : Num s k') :
+    Indexed s d' (fun i => (l i).zipIdx (k' i)) := by
+  have b : Series s (fun _ => num) (fun i => List.range' (k' i) (l i).length) := by
+    have q := a.length.range.map (fun _ => num) (fun i x => k' i + x) (by
+      let r := mapInput s (fun _ => num)
+      have src := Builds.input r
+      have idx : Num r (fun j => j.2) := src.right
+      exact (h.pull (fun j : Σ _ : I, Nat => j.1) src.left).add idx)
+    exact q.congr fun i => by simp only [List.range'_eq_map_range]
+  exact (a.zip b (fun i => by simp)).congr fun i => by simp only [List.zipIdx_eq_zip_range']; rfl
+
+theorem pairEq {x y : ∀ i, Both (d' i)}
+    (a : Builds s (fun i => pairCode (x i))) (b : Builds s (fun i => pairCode (y i))) :
+    Bit s (fun i => decide (x i = y i)) := by
+  have l := pixel_eq (a := fun i => (x i).1) (b := fun i => (y i).1) a.left b.left
+  have r := pixel_eq (a := fun i => (x i).2) (b := fun i => (y i).2) a.right b.right
+  exact (l.and r).congr (fun i => by simp [Prod.ext_iff])
+
+theorem bSaved {l : ∀ i, List (Both (d' i) × Nat)} (a : Indexed s d' l) (h : Num s k') :
+    Table s d' (fun i j => savesR (fun _ => identityR) (l i) j (k' i)) := by
+  intro J t r env p entry
+  let z := foldInput t (fun j (p : Both (d' (r j)) × Nat) => indexCode p) (fun _ => @id Raw)
+  have src := Builds.input z
+  let base := fun v : Σ j, Raw × (Both (d' (r j)) × Nat) => v.1
+  have test := pairEq (x := fun v => p (base v)) (y := fun v => v.2.2.1)
+    (entry.along base src.left) src.right.right.left
+  have level : Num z (fun v => v.2.2.2) := src.right.right.right
+  apply (a.pull r env).foldl (B := fun _ => Raw) (fun _ => id)
+    (fun j => identityR (k' (r j)))
+    (fun j v z => if p j = z.1 then name z.2 else v) (bBind C (bName (h.pull r env)))
+  exact (test.cond (bName level) src.right.left).congr (fun i => by simp [base])
+
+end Matching.Adversary.Run.Print
 
 /-! Compute the bodies under the answer binders, including the extra
 ghost call and any repeated pairs. -/
@@ -21,10 +199,6 @@ variable {z : I → Raw} {mode : Modes (width c)}
 theorem bKeep (k : Num s k') (b : Builds s f) (p : Builds s g) :
     Builds s (fun i => keepR (k' i) (f i) (g i)) :=
   bBind C (bApp (bApp (bClosed (watchTm 1) k.succ) b) (bApp p (bName k)))
-
-theorem bSample (n : Num s d') (k : Num s k') (b : Builds s f) :
-    Builds s (fun i => sampleR (d' i) (k' i) (f i)) :=
-  bSupply n b (q := fun i _ => unitR (k' i)) (fun r e _ _ => bUnit (k.pull r e))
 
 theorem bDone (h : Control s c) (k : Num s k') (l : Builds s f)
     (w : ModeOK s (width c) mode) :
@@ -79,23 +253,7 @@ theorem bWalk {marks : ∀ i, List (Both (width c i))} {exit : I → Raw}
   exact bWrap (c := fun u => c (j u)) (p := fun u => u.2.2)
     (h.along j src.left) (w.pull j src.left) (b.along j src.left) src.right.right src.right.left
 
-end Matching.Adversary.Run.Print
-
 /-! A controller and two initial slots determine a complete call. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
-
 theorem bHalt (h : Control s c) (k : Num s k') (w : ModeOK s (width c) mode) :
     Builds s (fun i => haltR (arena (c i)) (mode i) (k' i)) :=
   bLam (bBox (controlWidth h)) (bBind Obs
@@ -133,26 +291,10 @@ theorem bCall (h : Control s c) (k : Num s k') (w : ModeOK s (width c) mode)
   bApp (bApp (bApp (bApp (bApp b (bToken (controlWidth h) k w q)) (bHalt h k w))
     (bAction h k w p (.put true))) (bAction h k w p (.put false))) (bAction h k w p .get)
 
-end Matching.Adversary.Run.Print
-
 /-! Pair the two terms of one test so both sides use the same traversal. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
 open Probe.Level (one two)
-abbrev RowOf (c : Controller) := Arena.Row (Slot c.size) 1
+
 abbrev CaseOf (c : Controller) := Trial (Slot c.size)
-abbrev Rows (c : I → Controller) := ∀ i, RowOf (c i)
 variable {r : Rows c}
 
 def testR (c : Controller) (j : CaseOf c) :=
@@ -173,11 +315,6 @@ theorem testR_eq (c : Controller) (r : RowOf c) (x y : Level) :
   rw [raw,raw,raw,raw,raw_call]
   cases x <;> rfl
 
-structure RowOK (s : I → Raw) (c : I → Controller) (r : Rows c) : Prop where
-  mode : ModeOK s (width c) (fun i => (r i).mode)
-  ghost : Pixel s (d := width c) (fun i => (r i).slots none)
-  start : Pixel s (d := width c) (fun i => (r i).slots (some 0))
-
 theorem bTest (h : Control s c) (v : RowOK s c r) (x y : Level) :
     Builds s (fun i => testR (c i) ⟨r i,x,y⟩) := by
   have q := bCall h (Num.fixed s 3) v.mode v.ghost v.start (Builds.const _ (name 1))
@@ -195,33 +332,13 @@ theorem bDoublet (h : Control s c) (v : RowOK s c r) :
     Suite s c (fun i => doublet (r i)) :=
   (bTest h v one one).node ((bTest h v two two).node (Builds.const _ nil))
 
-end Matching.Adversary.Run.Print
-
 /-! Compute the whole ordered list, including the colour profiles. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
-open Probe.Level (one two)
-variable {r : Rows c}
 
 def acceptedR (c : Controller) : List (CaseOf c) :=
   (acceptRows (arena c) (palette c)).flatMap doublet
 
 def guardedR (c : Controller) : List (CaseOf c) :=
   (guardRows (palette c)).map (fun r => ⟨r,one,one⟩)
-
-abbrev colorEnv (s : I → Raw) (c : I → Controller) :=
-  mapInput s (fun i (j : Both (width c i)) => pairCode j)
 
 theorem bMixed (h : Control s c) :
     Suite s c (fun i => ((profiles (palette (c i))).map mix).flatMap doublet) := by
@@ -273,26 +390,8 @@ theorem bTrials (h : Control s c) :
   have b := bTest h (r := fun i => Paths.kill (arena (c i))) ⟨.kill,g,g⟩ two one
   exact b.node ((bAccepted h).append (bGuarded h))
 
-end Matching.Adversary.Run.Print
-
 /-! One finite program prints exactly the serialized matching instance
 for each finite controller, including types and both sides of the equation. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
-open Probe.Level (one two)
-variable {r : Rows c}
-
 def packR (k : Nat) (x y : Raw) :=
   app (app (closed (consOp (a := Target)) k) x) y
 

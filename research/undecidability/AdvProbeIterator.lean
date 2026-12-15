@@ -1,5 +1,4 @@
 import AdvTraceWord
-import AdvProtocol
 
 /-! # Recognizing iteration and counting up to three -/
 
@@ -10,7 +9,7 @@ namespace Matching.Adversary.Probe
 
 open Trim
 open Powers (Model dark nil Counts up power count)
-open Trace (Bits Word Base Ops emit insert)
+open Trace (Bits Word Base Ops emit insert Ground endAt)
 variable {a b : Ty} {Γ : Ctx} {J : Type}
 
 def realizes (e : Assignment Counts Γ) (v : Model a) :=
@@ -96,15 +95,8 @@ theorem free_iterator (s : Bits J) (w : Word J)
       obtain ⟨n,p⟩ := k h
       exact ⟨n,fun f x => by rw [emit,e,if_pos rfl,p]⟩
 
-end Matching.Adversary.Probe
-
 /-! The identity probe recovers a genuine iterator in the entire
 function-space model, including on arguments that are not shifts. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Trace (Base Ops Bits Ground emit endAt insert)
-open Powers (Model Counts dark nil count)
 
 def twoVars (f : Model U) (y : Model o) : Assignment Counts [o,U] :=
   extend (a := o) (D := Counts) y (extend (a := U) (D := Counts) f nil)
@@ -163,15 +155,10 @@ theorem read_count (n : Nat) : count n Powers.up (some 0) = some n := by
   | zero => rfl
   | succ n ih => exact congrArg Powers.up ih
 
-end Matching.Adversary.Probe
-
 /-! Three positive levels. Numerical circuits need only distinguish
 one, two and larger answers. The separate level zero is used for
 offsets, never for a circuit input. -/
-namespace Matching.Adversary.Probe
-
-open Trace (Base)
-open Powers (offset power)
+open Powers (offset)
 
 inductive Level
   | one | two | big
@@ -257,12 +244,8 @@ theorem cap_iterate (f : Base → Base) (d : Nat)
     rw [power,h,Nat.succ_mul,Nat.add_comm (n*d),← Powers.offset_add]
     exact cap_shift ih rfl
 
-end Matching.Adversary.Probe
-
 /-! A circuit is uniform in all rows. The only row-dependent operations
 are the specified unary gates. Each input is a positive integer. -/
-namespace Matching.Adversary.Probe
-
 abbrev Gates (R : Type) := (R → Level → Level) → Prop
 abbrev Formula (R I : Type) := R → (I → Level) → Level
 
@@ -337,5 +320,93 @@ theorem Cost.mul (a : Cost G u) (b : Cost G v) : Cost G (fun s => u s * v s) := 
   rw [Level.mul_num]
   exact min_mul ((p z).trans (Nat.min_eq_left (x z).bound).symm)
     ((q z).trans (Nat.min_eq_left (y z).bound).symm)
+
+/-! Shared tests for positive Church arguments. Both proofs use the
+same guarded register and the same interpretation of each probe. -/
+
+open Powers (Tape)
+variable {d : Nat}
+
+abbrev Family (R I : Type) (a : Ty) := Point R I → Tape → Model a
+
+def Local (a : Ty) (v : Family R I a) := ∀ z t, regular a (v z t)
+
+theorem Level.inj {x y : Level} (h : x.num = y.num) : x = y :=
+  x.onto.symm.trans ((congrArg Level.of h).trans y.onto)
+
+def Delivers (v : Family R I C) (f : Formula R I) :=
+  ∀ z t, ∃ x : Pos, v z t = count x.val ∧ grade x = f z.1 (grades z.2)
+
+theorem count_bottom (n : Nat) : count n Powers.up none = none := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg Powers.up ih
+
+def Clear (v : Family R I C) := ∀ z t, ∃ i, v z t = count i
+
+def Box : Nat → Ty
+  | 0 => C
+  | k+1 => C ⇒ Box k
+
+abbrev VectorC (d : Nat) := Fin d → Model C
+
+def offer : {d : Nat} → Model (Box d) → VectorC d → Model C
+  | 0, h, _ => h
+  | _+1, h, x => offer (h (x 0)) (fun i => x i.succ)
+
+def curry : (d : Nat) → (VectorC d → Model C) → Model (Box d)
+  | 0, f => f Fin.elim0
+  | k+1, f => fun x => curry k (fun v => f (Fin.cases x v))
+
+theorem offer_curry (h : VectorC d → Model C) (x : VectorC d) :
+    offer (curry d h) x = h x := by
+  induction d with
+  | zero =>
+    exact congrArg h (funext fun i => i.elim0)
+  | succ k ih =>
+    apply (ih (fun v => h (Fin.cases (x 0) v)) (fun i => x i.succ)).trans
+    exact congrArg h (funext fun i => by cases i using Fin.cases <;> rfl)
+
+def counts (x : I → Pos) : I → Model C := fun i => count (x i).val
+
+def clean (u : Model C) : Model C := fun f x => u id (u f x)
+def pass (p u : Model C) : Model C := fun f x => p id (p (fun _ => u f x) x)
+def test (p u : Model C) : Model C := fun f x => power (p id) 3 (p (fun _ => u f x) x)
+
+theorem clean_count (n) : clean (count n) = count n :=
+  funext fun _ => funext fun _ => id_count n _
+
+theorem pass_pos (i : Pos) (u) : pass (count i.val) u = u := by
+  rcases i with ⟨_|n,h⟩
+  · cases h
+  · exact funext fun _ => funext fun _ => id_count (n+1) _
+
+theorem test_zero (u) : test (count 0) u = count 0 := rfl
+
+theorem test_pos (i : Pos) (u) : test (count i.val) u = u := by
+  have a : count i.val id = id := funext (id_count _)
+  unfold test
+  rw [a]
+  rcases i with ⟨_|n,h⟩
+  · cases h
+  · rfl
+
+def marks : {d : Nat} → VectorC d → Model C → Model C
+  | 0, _, u => u
+  | _+1, x, u => test (x 0) (marks (fun i => x i.succ) u)
+
+def guardBox (h : Model (Box d)) : Model (Box d) :=
+  curry d (fun x => marks x (clean (offer h x)))
+
+theorem marks_pos (x : Fin d → Pos) (u) : marks (counts x) u = u := by
+  induction d with
+  | zero => rfl
+  | succ k ih =>
+    apply (test_pos (x 0) (marks (counts fun i => x i.succ) u)).trans
+    exact ih _
+
+theorem offer_guard (h : Model (Box d)) (x : Fin d → Pos) :
+    offer (guardBox h) (counts x) = clean (offer h (counts x)) := by
+  rw [guardBox,offer_curry,marks_pos]
 
 end Matching.Adversary.Probe

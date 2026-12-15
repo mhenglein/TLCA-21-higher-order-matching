@@ -1,4 +1,5 @@
-import AdvProbeView
+import AdvGraph
+import AdvProbeIterator
 
 /-! # Tracing a successful test to an input register -/
 
@@ -96,17 +97,8 @@ theorem Shape.opens (s : Shape f) (p : Open f) (h : x ≠ one) : f x ≠ one := 
   | raised => exact boost_hot h
   | hot k => exact k _
 
-end Matching.Adversary.Arena.Paths
-
 /-! Fixing both probes forces one factor in a product and every
 factor in a composition. The single-probe comparisons are weaker. -/
-namespace Matching.Adversary.Arena.Paths
-
-open Probe
-open Probe.Level (one two big)
-variable {D I R : Type} {n d : Nat}
-
-variable {f g : Wire} {x : Level}
 
 theorem id_fix : Fix id := ⟨rfl,rfl⟩
 
@@ -161,16 +153,8 @@ theorem prod_live (p : Live (times f g)) : Live f ∨ Live g := by
   obtain ⟨u,v⟩ := (mul_cold _ _).mp p.1
   exact (prod_hot.mp p.2).imp (fun h => ⟨u,h⟩) (fun h => ⟨v,h⟩)
 
-end Matching.Adversary.Arena.Paths
-
 /-! A gate is a family of unary computations. The comparisons do not
 require an input that is already hot to transfer between positive rows. -/
-namespace Matching.Adversary.Arena.Paths
-
-open Probe
-open Probe.Level (one two big)
-variable {D I R : Type} {n d : Nat}
-
 abbrev Demand (D : Type) (n : Nat) := Bool → Env D n → Prop
 abbrev Wires (D : Type) (n : Nat) := Row D n → Wire
 def constant (x : D) : Env D n := fun _ => x
@@ -300,17 +284,8 @@ theorem combine {v : Formula (Row D n) I} (p : Circuit (Gate B) v)
   | mul _ _ a b => exact a.product b
   | apply k _ a => exact k.compose a
 
-end Matching.Adversary.Arena.Paths
-
 /-! Trace an input responsible for a change through a circuit.
 At a fixed probe the selected input must itself fix both values. -/
-namespace Matching.Adversary.Arena.Paths
-
-open Probe
-open Probe.Level (one two big)
-variable {D I R : Type} {n d : Nat}
-variable {B : Board D} {q : Demand D n} {f g : Wires D n}
-
 abbrev Port (I : Type) := (I → Level) → Level
 def feed (v : Port I) (w : I → Wire) : Wire := fun x => v (fun i => w i x)
 def diag (v : Port I) : Wire := feed v (fun _ => id)
@@ -377,16 +352,8 @@ theorem trace_fix (p : Circuit (Gate B) v) (h : Fix (feed (v r) w)) :
 theorem diag_gate (p : Circuit (Gate B) v) : Gate B (fun r => diag (v r)) :=
   combine p (fun _ _ => id) (fun _ => gate_id B)
 
-end Matching.Adversary.Arena.Paths
-
 /-! Restrict the colour test to a chosen triple. This fixes one
 position. Binary recolourings extend it to the entire palette. -/
-namespace Matching.Adversary.Arena.Paths
-
-open Probe
-open Probe.Level (one two big)
-variable {D I R : Type} {n d : Nat}
-
 open Colours (Hue Pattern)
 
 structure Triple (D : Type) where

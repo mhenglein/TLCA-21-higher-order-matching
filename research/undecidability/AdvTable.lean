@@ -1,5 +1,6 @@
 import AdvQuote
 import AdvLoad
+import AdvArenaBridge
 
 /-! # Programs that print the transition tables -/
 
@@ -96,22 +97,9 @@ theorem bAccept {x : Channel (width c)} (h : Control s c) (p : Pixel s x)
     by_cases e : (x i).val < (c i).size + 5 <;>
       simp [arena,board,queueGame,decodeState,e,Queue.dataRep,Queue.dataGame,dataIndex]
 
-end Matching.Adversary.Run.Print
-
 /-! Compute a game cell on any pair of slots. An invalid lookup gives
 the unit numeral. A valid one calls the stored answers in branch order. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
 variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
 
 def cellR (k : Nat) (z : Raw) (u : Both d → Raw) : Option (Bool → Both d) → Raw
   | none => unitR k
@@ -164,22 +152,8 @@ theorem stepR_if {α : Type} {m : Nat} (r : Queue.Representation α (m+5)) (g : 
       cases decodeHue y <;> rfl
   · cases a <;> simp [queueGame,decodeState,e,cellR]
 
-end Matching.Adversary.Run.Print
-
 /-! The two game tables in the matching instance. The first has a
 fixed finite cursor. The second uses the supplied controller table. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
 variable {z : I → Raw}
 
 theorem bStamp (h : Control s c) (k : Num s k') (b : Builds s z)
@@ -243,22 +217,7 @@ theorem bCell (h : Control s c) (k : Num s k') (b : Builds s z)
     exact (stepR_if (Queue.dataRep (c i).machine) (Queue.dataGame (c i).machine)
       (x' := x i) (dataIndex (c i) (x i).val) (fun _ => rfl) a (y i) (k' i) (z i) (u' i)).symm
 
-end Matching.Adversary.Run.Print
-
 /-! Two folds over the child table and two tests on an input vector. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-
 theorem tablePull (t : Table s (width c) u') {e : J → Raw} (r : J → I)
     (h : Builds e (fun j => s (r j))) :
     Table e (width (fun j => c (r j))) (fun j => u' (r j)) := by
@@ -406,24 +365,8 @@ theorem bFinish (h : Control s c) (k : Num s k') (l : Builds s f)
     dsimp only [test]
     split <;> rfl
 
-end Matching.Adversary.Run.Print
-
 /-! A visit may read a pair of slots, recurse through all child answers
 or compare two outside tests. This covers every row of the printer. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
-
 theorem bGrid (h : Control s c) (k : Num s k') (l : Builds s f) (r : Builds s g)
     (b : Builds s z) (t : Table s (width c) u') (a : Act) (v : Bool) :
     Builds s (fun i => feed (f i) (fun x => feed (g i) (fun y =>
@@ -477,5 +420,20 @@ theorem bVisit (h : Control s c) (k : Num s k') (l : Builds s f) (r : Builds s g
     intro i
     simp only [visit,use,use_cell]
     rfl
+
+/-! The initial slots in the shared row format. -/
+abbrev RowOf (c : Controller) := Arena.Row (Slot c.size) 1
+abbrev Rows (c : I → Controller) := ∀ i, RowOf (c i)
+structure RowOK (s : I → Raw) (c : I → Controller) (r : Rows c) : Prop where
+  mode : ModeOK s (width c) (fun i => (r i).mode)
+  ghost : Pixel s (d := width c) (fun i => (r i).slots none)
+  start : Pixel s (d := width c) (fun i => (r i).slots (some 0))
+
+abbrev colorEnv (s : I → Raw) (c : I → Controller) :=
+  mapInput s (fun i (j : Both (width c i)) => pairCode j)
+
+theorem bSample (n : Num s d') (k : Num s k') (b : Builds s f) :
+    Builds s (fun i => sampleR (d' i) (k' i) (f i)) :=
+  bSupply n b (q := fun i _ => unitR (k' i)) (fun r e _ _ => bUnit (k.pull r e))
 
 end Matching.Adversary.Run.Print

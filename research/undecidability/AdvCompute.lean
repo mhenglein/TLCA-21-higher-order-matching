@@ -111,17 +111,8 @@ theorem Builds.cond {b : I → Bool} (a : Bit s b) (l : Builds s f) (r : Builds 
   · exact (l.restrict Subtype.val).congr (fun i => by simp [i.property])
   · exact (r.restrict Subtype.val).congr (fun i => by simp [i.property])
 
-end Matching.Adversary.Run
-
 /-! A loop tests a computed bit, performs a step as long as it is
 true and stops exactly when it is false. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-
 def nonempty : Tree → Bool
   | nil => false
   | .node _ _ => true
@@ -189,16 +180,8 @@ theorem Builds.loopOn {U : Type} (state : U → Tree) (next : U → U) (run : U 
       exact m.step (move ⟨u,r⟩) (k h)
   exact root.bind ⟨loop p q,fun i => steps (route i) (done i)⟩
 
-end Matching.Adversary.Run
-
 /-! Iteration with a counter. A computation of the step need only
 work at the actual indices of the finite traversal. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
 variable {n m : I → Nat} {b : I → Bool}
 
 def num : Nat → Tree
@@ -274,17 +257,7 @@ theorem Num.recur (a : Num s n) (u : I → Nat → Tree)
       exact tail.node (r.left.node (z.succ.node (r.bind step)))
   exact result.right.right.right
 
-end Matching.Adversary.Run
-
 /-! Tests and arithmetic derived from the small tree language. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-variable {n m : I → Nat} {b : I → Bool}
-
 theorem Bit.fixed (s : I → Tree) (b : Bool) : Bit s (fun _ => b) := Builds.const _ _
 
 theorem Bit.neg (h : Bit s b) : Bit s (fun i => !(b i)) := by
@@ -365,18 +338,9 @@ theorem Num.eq (a : Num s n) (b : Num s m) : Bit s (fun i => decide (n i = m i))
       · simp [Nat.not_le_of_lt l,e]
       · simp [Nat.not_le_of_lt l,e]
 
-end Matching.Adversary.Run
-
 /-! Build a list fold by repeatedly inspecting the front of the list.
 Element and accumulator types may depend on the input. The finite
 program sees only their binary tree codes. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-variable {n m : I → Nat} {b : I → Bool}
 variable {A B : I → Type} {E : ∀ i, A i → Tree} {F : ∀ i, B i → Tree}
   {l : ∀ i, List (A i)} {y0 : ∀ i, B i}
 
@@ -457,20 +421,8 @@ theorem Series.foldl (u : Series s E l) (F : ∀ i, B i → Tree) (y0 : ∀ i, B
     (fun i => fold_path _ _ _ _) (fun _ => rfl)
   exact r.right.right
 
-end Matching.Adversary.Run
-
 /-! Exact list programs, including right folds with an extra input
 environment. Only the data trees cross the program boundary. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-variable {n m : I → Nat} {b : I → Bool}
-variable {A B : I → Type} {E : ∀ i, A i → Tree} {F : ∀ i, B i → Tree}
-  {l : ∀ i, List (A i)} {y0 : ∀ i, B i}
-
 def mapInput (s : I → Tree) (E : ∀ i, A i → Tree) (j : Σ i, A i) :=
   Tree.node (s j.1) (E j.1 j.2)
 
@@ -532,19 +484,7 @@ theorem Series.length (u : Series s E l) : Num s (fun i => (l i).length) := by
   | nil => rfl
   | cons _ _ ih => exact congrArg (Tree.node .nil) ih
 
-end Matching.Adversary.Run
-
 /-! Generate finite indices and read entries in a coded list. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-variable {n m : I → Nat} {b : I → Bool}
-variable {A B : I → Type} {E : ∀ i, A i → Tree} {F : ∀ i, B i → Tree}
-  {l : ∀ i, List (A i)} {y0 : ∀ i, B i}
-
 theorem cells_map {α β : Type} (e : β → Tree) (f : α → β) (l : List α) :
     cells e (l.map f) = cells (fun a => e (f a)) l := by
   induction l <;> simp_all [cells]
@@ -603,19 +543,7 @@ theorem Series.select {E : ∀ i, Fin (n i) → Tree} (h : Series s E (fun i => 
   intro i
   exact congrArg (E i) (by simp)
 
-end Matching.Adversary.Run
-
 /-! Dependent list traversal and reindexing. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-variable {n m : I → Nat} {b : I → Bool}
-variable {A B : I → Type} {E : ∀ i, A i → Tree} {F : ∀ i, B i → Tree}
-  {l : ∀ i, List (A i)} {y0 : ∀ i, B i}
-
 theorem Num.pull (a : Num s n) (r : J → I) (u : Builds t (fun j => s (r j))) :
     Num t (fun j => n (r j)) := a.along r u
 
@@ -663,18 +591,9 @@ theorem Series.zip (a : Series s E l) {w : ∀ i, List (B i)} (u : Series s F w)
   · intro j m u
     simp [pick]
 
-end Matching.Adversary.Run
-
 /-! A traversal with a work stack and a value stack. Each internal
 node schedules its children followed by one combination instruction.
 Every finite tree admits this computation without a supplied bound. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-
 def Prog.choose (a l r : Prog) := Prog.alt (.seq (test a true) l) (.seq (test a false) r)
 
 theorem Maps.yes {r : Prog} (a : Maps p x (truth true)) (l : Maps q x y) :
@@ -783,17 +702,8 @@ theorem Builds.treeRec (F : Tree → Tree)
   have run := tree_traversal F (p := p) (fun a b => k (a,b)) u nil nil endRun
   exact (start.seq run).seq (Maps.tail _ _).fst
 
-end Matching.Adversary.Run
-
 /-! A finite program constructs exactly the framed input read by
 the controller. The output here is a coded list of Boolean bits. -/
-namespace Matching.Adversary.Run
-
-open Source
-variable {I J X Y : Type}
-open Tree
-variable {s f g h : I → Tree} {t : J → Tree} {p q : Prog} {x y z : Tree}
-
 abbrev Words (s : I → Tree) (w : I → Source.Bits) :=
   Series s (fun _ => truth) w
 

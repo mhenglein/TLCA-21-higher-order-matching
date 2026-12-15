@@ -353,4 +353,74 @@ def plays (g : Game D) : {n : Nat} → Plan n → Env D n → Prop
 def common (B : Board D) := ∃ p : Plan 1, ∀ i,
   plays (B.game i) p (begin B.ghost (B.game i).initial)
 
+/-! Rows, register names and changes of variables
+
+The two equations use the same test rows. One distinguished name
+denotes the first, expendable register. Old names survive the
+introduction of two new slots. -/
+inductive Mode (D : Type)
+  | high | low | kill | mix
+  | same (i : D) | group (i : D)
+  | game (i : Bool)
+  deriving DecidableEq
+
+structure Row (D : Type) (n : Nat) where
+  mode : Mode D
+  slots : Env D n
+
+abbrev Index (n m : Nat) := Fin n → Name m
+
+variable {m : Nat}
+
+def point (ρ : Index n m) : Name n → Name m
+  | none => none
+  | some i => ρ i
+
+def pull (ρ : Index n m) (w : Row D m) : Row D n :=
+  ⟨w.mode,w.slots ∘ point ρ⟩
+
+def more (w : Row D n) (p : D × D) : Row D (n+2) :=
+  ⟨w.mode,bind w.slots p⟩
+
+def compIndex {n m l : Nat} (ρ : Index n m) (τ : Index m l) : Index n l :=
+  fun i => point τ (ρ i)
+
+theorem pull_comp {n m l : Nat} (ρ : Index n m) (τ : Index m l)
+    (w : Row D l) : pull ρ (pull τ w) = pull (compIndex ρ τ) w := by
+  cases w with
+  | mk mode slots =>
+      change Row.mk mode (fun i => slots (point τ (point ρ i))) =
+        Row.mk mode (fun i => slots (point (compIndex ρ τ) i))
+      have hs : (fun i => slots (point τ (point ρ i))) =
+          (fun i => slots (point (compIndex ρ τ) i)) := by
+        funext i
+        cases i with
+        | none => rfl
+        | some i =>
+            cases ρ i with
+            | none => rfl
+            | some j => rfl
+      rw [hs]
+
+def idIndex (n : Nat) : Index n n := fun i => some i
+
+def olderIndex (n : Nat) : Index n (n+2) := fun i => older (some i)
+
+theorem pull_id {n : Nat} (w : Row D n) : pull (idIndex n) w = w := by
+  cases w with
+  | mk mode slots =>
+      change Row.mk mode (fun i => slots (point (idIndex n) i)) = Row.mk mode slots
+      have hs : (fun i => slots (point (idIndex n) i)) = slots := by
+        funext i
+        cases i <;> rfl
+      rw [hs]
+
+theorem forget_pair (w : Row D n) (i : D × D) :
+    pull (olderIndex n) (more w i) = w := by
+  have f : (more w i).slots ∘ point (olderIndex n) = w.slots := by
+    funext j
+    cases j <;> rfl
+  rw [pull,f]
+  rfl
+
 end Matching.Adversary.Arena

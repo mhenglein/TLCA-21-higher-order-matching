@@ -2,82 +2,6 @@ import AdvReduction
 
 /-! # Orders, ground sorts and constant-free witnesses -/
 
-/-! The three input restrictions use the same syntax traversal.
-Binders checks just the annotations in a constant-free term. All
-checks the type of every subterm, including redexes. -/
-namespace Matching.Adversary.Fragment
-
-variable {Γ Δ : Ctx} {a b : Ty} {P Q : Ty → Prop}
-
-def Binders (P : Ty → Prop) : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, _, .var _ => True
-  | _, _, .con _ => False
-  | _, _, .app f t => Binders P f ∧ Binders P t
-  | _, _, @Tm.lam a _ _ t => P a ∧ Binders P t
-
-def All (P : Ty → Prop) : {Γ : Ctx} → {a : Ty} → Tm Γ a → Prop
-  | _, a, .var _ => P a
-  | _, _, .con _ => False
-  | _, b, .app f t => P b ∧ All P f ∧ All P t
-  | _, _, @Tm.lam a _ b t => P (a ⇒ b) ∧ All P t
-
-theorem result {t : Tm Γ a} (h : All P t) : P a := by
-  cases t with
-  | var => exact h
-  | con => exact False.elim h
-  | app | lam => exact h.1
-
-theorem inspect {t : Tm Γ a} (h : Binders P t) (g : ∀ {b}, Var Γ b → Q b)
-    (wide : ∀ {b}, P b → Q b) (app : ∀ {b c}, Q (b ⇒ c) → Q c)
-    (lam : ∀ {b c}, P b → Q c → Q (b ⇒ c)) : All Q t := by
-  induction t with
-  | var i => exact g i
-  | con => exact False.elim h
-  | app f x ih k =>
-    have l := ih h.1 g
-    exact ⟨app (result l),l,k h.2 g⟩
-  | lam _ ih =>
-    have l := ih h.2 (by
-      intro b i
-      cases i with
-      | vz => exact wide h.1
-      | vs j => exact g j)
-    exact ⟨lam h.1 (result l),l⟩
-
-theorem no_symbol {t : Tm Γ a} (h : Binders P t) : symbols t = [] := by
-  induction t with
-  | var => rfl
-  | con => exact False.elim h
-  | app _ _ l r => rw [symbols,l h.1,r h.2]; rfl
-  | lam _ l => exact l h.2
-
-theorem rename {t : Tm Γ a} (h : Binders P t) (ρ : Ren Γ Δ) : Binders P (ren ρ t) := by
-  induction t generalizing Δ with
-  | var => trivial
-  | con => exact False.elim h
-  | app _ _ l r => exact ⟨l h.1 ρ,r h.2 ρ⟩
-  | lam _ l => exact ⟨h.1,l h.2 (rlift ρ)⟩
-
-theorem map {t : Tm Γ a} (h : All P t) (f : ∀ {b}, P b → Q b) (ρ : Ren Γ Δ) :
-    All Q (ren ρ t) := by
-  induction t generalizing Δ with
-  | var => exact f h
-  | con => exact False.elim h
-  | app _ _ l r => exact ⟨f h.1,l h.2.1 ρ,r h.2.2 ρ⟩
-  | lam _ l => exact ⟨f h.1,l h.2 (rlift ρ)⟩
-
-theorem weaken {t : Tm Γ a} (h : All P t) (f : ∀ {b}, P b → Q b) : All Q t := by
-  simpa only [ren_id] using (map h f (fun i => i))
-
-theorem symbols_nil {t : Tm Γ a} (h : All P t) : symbols t = [] := by
-  induction t with
-  | var => rfl
-  | con => exact False.elim h
-  | app _ _ l r => rw [symbols,l h.2.1,r h.2.2]; rfl
-  | lam _ l => exact l h.2
-
-end Matching.Adversary.Fragment
-
 /-! A syntax-only certificate for a constant-free term using atoms 0
 and 1. In a two-atom context it suffices to check the binder types.
 The stronger statement checks the type of every subterm as well. -/
@@ -90,7 +14,6 @@ open Trim (C U A o)
 variable {D X Y : Type} {d n m : Nat}
 open Powers (Counts numeral)
 variable {Γ Δ : Ctx} {a b : Ty}
-
 
 def Two : Ty → Prop
   | .atom i => i ≤ 1
@@ -147,20 +70,7 @@ theorem two_target : Two Target := ⟨⟨two_C,two_ans⟩,two_ans⟩
 theorem two_bundle (h : Two a) : Two (Bundle a) :=
   ⟨⟨h,two_ans,two_ans⟩,two_ans,two_ans⟩
 
-end Matching.Adversary.Arena.Code
-
 /-! Pure arithmetic, the wrapper and the register constructor. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-
-
 theorem bare_word {f : Tm Γ U} {x : Tm Γ o} (h : Bare f) (k : Bare x) (n) :
     Bare (Powers.word f x n) := by
   induction n with
@@ -227,20 +137,8 @@ theorem bare_token (w : Mode (Fin d)) (i) : Bare (tokenTm (Γ := Γ) w i) := by
     · exact q _
     · exact bare_numeral 1
 
-end Matching.Adversary.Arena.Code
-
 /-! Every recipe used to implement a command constructs bare syntax.
 The same holds as the callback binds successively more answers. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-
 variable {s t : StateTm d Γ} {u : RepliesTm d Γ}
 
 theorem bare_recipe (hs : Bare s) (ht : Bare t) (hu : ∀ i, Bare (u i))
@@ -314,22 +212,10 @@ theorem bare_halt (B : Board (Fin d)) (w : Mode (Fin d)) :
   apply bare_done
   exact True.intro
 
-end Matching.Adversary.Arena.Code
-
 /-! The two sides use no rigid constants and all types in the
 derivations are over the two designated atoms. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
 variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
   {v : Results d 1} {f : Wires (Fin d) 1}
-
 
 theorem bare_cons (p : Two a) : Bare (consOp (Γ := Γ) (a := a)) :=
   ⟨p,two_bundle p,⟨p,two_ans,two_ans⟩,two_ans,⟨True.intro,True.intro⟩,
@@ -382,29 +268,8 @@ theorem pure_equation (B : Board (Fin d)) (P : Palette (Fin d)) :
 theorem pure_input (M : Queue.Machine m) : PureInput (instanceOf M) :=
   pure_equation _ _
 
-end Matching.Adversary.Arena.Code
-
 /-! The unbounded parameter is the palette size. There is one unknown,
 of order eight when atoms have order one. The test count is cubic. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
-theorem box_order (d) : (Box d).order ≤ 4 := by
-  induction d with
-  | zero => decide
-  | succ d h =>
-    change max 4 (Box d).order ≤ 4
-    omega
-
 theorem unknown_order (d) : (Unknown d).order = 8 := by
   have h := box_order d
   have k : (Halt (Box d)).order = 6 := by
@@ -441,23 +306,8 @@ theorem trial_count (B : Board D) (P : Palette D) :
   rw [Nat.add_comm 1 (P.all.length * P.all.length)]
   omega
 
-end Matching.Adversary.Arena.Code
-
 /-! Positive instances have constant-free solutions over the same
 two atoms. Negative instances reject even arbitrary open solutions. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
-
 theorem bare_program (p : Plan n) (s : Frame Γ (Box d) n) : Bare (program s p) := by
   induction p generalizing Γ with
   | stop => exact ⟨True.intro,True.intro⟩
