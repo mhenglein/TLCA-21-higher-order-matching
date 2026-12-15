@@ -27,6 +27,14 @@ counts the surviving constructor and the final leaf separately.
 [Small tests](literal.py) include 26 closed pairs. This is a
 draft for review for [issue 7](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/7).
 
+**Arbitrary powers on one side.** [Counting and deferring](powers.md)
+extends the literal result to `a` against `cⁿ a` with n in the
+input. A shortfall on the second output can be restored at
+the outside when a two-row test certifies the increment.
+[The search](_powers.py) constructs terms and [the checks](powers.py)
+include 47 complete inputs. The same argument does not cover
+two positive powers or a binder under the constructor.
+
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with
