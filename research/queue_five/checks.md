@@ -1,5 +1,8 @@
 # Closed-register evidence for issue 5
 
+The [integrated checks](integration.md) use Lean 4.36.0. This record
+keeps the versions and outcomes of the earlier experiment.
+
 This records the first route only. For the subsequent order-five
 construction use [the separate verification record](open_checks.md).
 

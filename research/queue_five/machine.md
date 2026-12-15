@@ -23,7 +23,7 @@ as the source of undecidability.
    binary prefix word encoding the whole tree. See also the
    existing [decoder and injectivity proof](../undecidability/AdvDecode.lean#L352).
    The latter is separate from this build.
-4. Instantiate [Compiler](../undecidability/AdvTape.lean#L296)
+4. Instantiate [Compiler](../undecidability/AdvTape.lean#L298)
    with that program, [the promise](QFBounds.lean) and
    [the equivalence](QFEquation.lean). For any deterministic tape
    machine D, `Compiler.reduction` supplies a computable map on

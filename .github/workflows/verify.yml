@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      queue_five_bundle:
+        description: Verify and replay order five from the source ZIP
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -44,7 +49,17 @@ jobs:
         run: python3 -B scripts/test_lean_build.py
 
       - name: Replay order five with Lean and Nanoda and check the printed equations and controls
-        run: python3 -B scripts/reproduce.py queue-five
+        env:
+          FROM_BUNDLE: ${{ inputs.queue_five_bundle }}
+        run: |
+          set -euo pipefail
+          python3 -B research/queue_five/bundle.py --verify
+          if [[ "$FROM_BUNDLE" == "true" ]]; then
+            python3 -m zipfile -e paper/queue-five-source.zip "$RUNNER_TEMP/queue-bundle"
+            cd "$RUNNER_TEMP/queue-bundle/TLCA-21-queue-five"
+            sha256sum --check --strict --quiet SHA256SUMS
+          fi
+          python3 -B scripts/reproduce.py queue-five
 
       - name: Replay the earlier independent queue proof and experiments
         run: python3 -B research/undecidability/check.py --jobs 1

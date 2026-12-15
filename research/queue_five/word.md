@@ -102,8 +102,11 @@ reference lists. Consider a tag of colour c. Its single-colour
 row counts it once, so that unique occurrence has to be in a
 reference expecting c. Thus **all** letters of a reference have
 its expected colour. This also excludes state and data confusion.
-The two sort rows give the state sequence and the data sequence
-in binding order.
+Consequently, filtering the claims by expected sort keeps exactly
+the names with the matching binding sort. The two sort rows now
+give the state sequence and the data sequence in binding order.
+The [colour proof](QFColour.lean) establishes equality of the two
+lists of numbered, coloured pairs for each sort.
 
 For n moves there are n+1 state tags including the initial one
 and n+1 nonempty state references including the stop. They must
@@ -111,14 +114,18 @@ each have length one. In order, each instruction consumes precisely
 its predecessor's state. Hence the given initial state, transitions,
 parity changes and final state agree with the listed instructions.
 
-The data words in order partition the data tags in binding order.
+The data words in order partition the data tags into contiguous
+blocks in binding order. This contiguity matters. With three
+puts of the same bit the first and third have the same colour.
+Parity on a list with no order constraint would not exclude
+taking these two together.
 Consecutive tags have opposite put parity by the state calculation.
 One nonempty get word cannot contain two of them, since it expects
 one colour. Each therefore contains one tag. That tag was already
 bound and its bit is the one being read. Every get takes the oldest
 pending bit, no get can occur on the empty queue, and the stop
 leaves the queue empty. This is exactly
-[Runs](../undecidability/AdvQueueMachine.lean#L342).
+[Runs](../undecidability/AdvQueueMachine.lean#L346).
 
 Conversely, take a run and use the literal variables described
 in [the witness](protocol.md#a-pure-witness). Get number i and
@@ -127,3 +134,29 @@ earlier tags of the expected colours. Both complete sequences and
 each single-colour subsequence are in order, with every tag used
 once. All products are one, including for unused colours and
 the run of length zero when the initial state is final.
+
+## Two ways to break the read test
+
+These are counterexamples to simpler word tests on scoped plans.
+They do not change the equation or the formal proof.
+
+* **Drop the data-order row.** Write 1, 0, 0 and read 0, 0, 1,
+  claiming the third, second and first writes. The three data
+  colours are distinct. Each single-colour row sees its one
+  correct claim, and all tags are used once. Only the data-order
+  row fails. Its score is zero. The first read is impossible in
+  the actual queue.
+* **Drop the data parity.** Write 1 twice, then claim both names
+  in a single get of 1, in order. Use `λl r. z₁ (z₂ l r) r` for
+  the data reference. The left path uses both tags and the right
+  path reaches `r`. With parity erased from the data colours,
+  all word tests pass. A real get would leave the second bit
+  pending.
+
+One can use a separate state at each step, a stop only at the
+end and a nonfinal sink for all other actions. The state references
+are the immediate predecessors. The
+[executable examples](../../experiments/queue_five/queue_rows.py)
+check the projected word tests and compare with a separate queue
+check. Run `python3 -B experiments/queue_five/queue_rows.py`.
+These are ordinary examples with finite checks, outside Lean.

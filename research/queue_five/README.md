@@ -1,11 +1,18 @@
 # Order five by queues
 
-**The [new construction](result.md) reaches five.** It keeps one
-atom, one unknown, no rigid input symbols and the fixed target
-Church two. The [equation](protocol.md) passes functions that
-can mention an open answer. The [formal theorem](QFMachine.lean)
-uses the local controller diagonal. Start with [the result](result.md)
-and [verification record](open_checks.md).
+**The [queue proof](../../paper/queue-five.pdf) reaches order five.**
+The equation has one atom, no rigid input constants and the fixed target
+Church two. The same unknown occurs [41 + 4m times](QFOccurrences.lean#L86)
+for m controller states, counted before reduction. The
+[equation](protocol.md) passes functions that can refer to an open
+answer. The [machine theorem](QFMachine.lean#L46) uses the local
+controller diagonal. [Tsukada](https://hexagonmath.org/pdf/2612.02069v1#page=4)
+first proved order-five undecidability by binary Post correspondence.
+
+[Paper](../../paper/queue-five.pdf) · [LaTeX](../../paper/queue-five.tex) · [Source bundle](../../paper/queue-five-source.zip) · [Theorem guide](result.md) · [Checks](integration.md) · [Internal review](../../reviews/queue-five.md)
+
+With Lean 4.36.0 and its bundled tools on the path, run
+`python3 -B scripts/reproduce.py queue-five` at the repository root.
 
 The rest of this file explains the earlier failed route. Its
 hypotheses exclude the calls used in the new construction.

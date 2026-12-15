@@ -3,7 +3,7 @@
 **[Order-five reduction](result.md) for [issue 5](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/5).**
 There is a single unknown X, one atom, no rigid input symbols and the
 target `λf x. f (f x)`. For each finite binary
-[controller](../undecidability/AdvQueueMachine.lean#L331),
+[controller](../undecidability/AdvQueueMachine.lean#L338),
 [the reduction](QFEquation.lean) equates acceptance with solvability
 under arbitrary legal replacements.
 The positive witnesses are closed and pure.

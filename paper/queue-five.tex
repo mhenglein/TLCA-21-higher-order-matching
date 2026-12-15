@@ -1,0 +1,1258 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154D69}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
+ pdftitle={Fifth-order matching by binary queues},
+ pdfauthor={TLCA 21 research project}]{hyperref}
+\newcommand{\src}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3a280d3f05975c90a066ef2f1a9f0a93ce415643/#1}{#2}}
+\newcommand{\qf}[2]{\src{research/queue_five/QF#1.lean}{#2}}
+\newcommand{\ql}[3]{\src{research/queue_five/QF#1.lean\#L#2}{#3}}
+\newcommand{\old}[2]{\src{research/undecidability/#1}{#2}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\id}{I}
+\newcommand{\kon}[1]{K[#1]}
+\newcommand{\bad}{\mathsf{bad}}
+\newcommand{\putb}{\mathsf{put}}
+\newcommand{\getb}{\mathsf{get}}
+\newcommand{\stopb}{\mathsf{stop}}
+\newcommand{\Bind}{\mathsf{Bind}}
+\newcommand{\pre}{\mathsf{before}}
+\newcommand{\tw}{\mathsf{both}}
+\newcommand{\rest}{\mathsf{rest}}
+\newcommand{\tagmark}{\mathsf{mark}}
+\newcommand{\UU}{\mathbf{u}}
+\newcommand{\VV}{\mathbf{v}}
+\newcommand{\HH}{\mathbf{h}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lean}[1]{\par\smallskip\noindent{\small\textit{Lean.} #1\par}}
+\raggedbottom
+\title{Fifth-order matching by binary queues}
+\author{TLCA 21 research project}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We turn a finite controller for a binary queue into one simply typed
+$\lambda$-equation. Its left side uses one fifth-order unknown many
+times. Its right side is always Church two. One atom suffices and
+neither side uses constants. The equation has a solution exactly
+when the controller accepts. A single term must pass several tests
+of how it uses older bound variables. These tests recover the queue
+order even when the term skips instructions or duplicates a call.
+We give the reduction, an inverse on accepting logs, and a Lean
+verification including the printer and the undecidability argument.
+\end{abstract}
+
+\section{What the order bound means}
+In matching, $v$ and a closed $u$ have the same simple type.
+A solution replaces every free unknown of $v$ by a term of its
+declared type and satisfies $v\sigma\eqb u$. Substitution is
+simultaneous and avoids capture. Equality is conversion by
+$\alpha,\beta,\eta$. Types are rigid. We use
+$\ord(o)=1$ and $\ord(A\to B)=\max(1+\ord(A),\ord(B))$.
+The \emph{peak} of a term is the largest order of a subterm type,
+including the term itself.
+
+\begin{theorem}\label{thm:main}
+Consider all matching inputs with one unknown $X$ of order five.
+Both input terms use only the atom $o$ and contain no rigid
+constants. The left side has peak five. The right side is
+$\num{2}=\lambda f^{o\to o}x^o.f(fx)$ of peak three.
+No algorithm decides this family under any of the following
+solution conventions.
+\begin{enumerate}
+\item A closed term, allowing arbitrary typed constants and atoms.
+\item An open term, allowing in addition a finite context of parameters.
+\item A closed term using only $o$, no constants and peak exactly five.
+\end{enumerate}
+\end{theorem}
+
+\noindent In the second case the equation must hold in the parameter
+context itself. In the first two cases there is no bound on the peak
+of a proposed solution. In all cases the type of $X$ varies with
+the controller's operation list. The reduction uses $41+4m$ occurrences of $X$ as printed
+for a controller with $m$ states. It gives no single-occurrence result.
+
+\paragraph{Priority.}
+Tsukada~\cite{tsukada} proved undecidability at order five by binary
+Post correspondence. Padovani~\cite{padovani} proved decidability
+through four. Our independent queue proof attains the same threshold.
+Even the one-atom case answers Urzyczyn's many-atom question~\cite{tlca}
+negatively.
+
+\newpage
+\section{An example and the main difficulty}\label{sec:example}
+A controller has a finite nonempty state set, an initial state, a set
+of final states and a total transition table on the four actions
+$\putb\,0,\putb\,1,\getb\,0,\getb\,1$. A put appends its bit.
+A get requires that bit at the front and removes it. A run chooses
+actions freely subject to these rules. It accepts if it starts in the
+initial state with an empty queue and finishes in a final state with
+an empty queue. A run of length zero is allowed.
+
+\paragraph{A positive and a negative input.}
+Start in state $0$, make $2$ the only final state and send all
+unspecified transitions to a sink $3$. Keep just the two edges
+\[
+ 0 \xrightarrow{\putb\,1} 1 \xrightarrow{\getb\,b} 2.
+\]
+For $b=1$ a solution will encode this log literally. We name a state
+by a variable $t$ and a queued bit by a variable $z$. Each instruction
+receives a block of four functions $\HH$. Write $P,G,E$ for the
+corresponding put, get and stop arguments of $X$. Suppressing the
+unused operation names, the term substituted for $X$ is
+\[
+\begin{aligned}
+ \lambda\,\text{operations}\ \HH_0\, t_0.\quad
+ &P\,\HH_0\,t_0\,(\lambda\HH_1\, t_1\, z.\\
+ &\qquad G\,\HH_1\,t_1\,z\,(\lambda\HH_2\,t_2.\,
+                    E\,\HH_2\,t_2)).
+\end{aligned}
+\]
+The two references of $G$ pick out the immediately preceding state
+and the oldest pending bit. With the parity bits defined below, the
+state colours are $(0,0,0)$, $(1,1,0)$ and $(2,1,1)$. The bit has colour
+$(1,0)$ when written and when read. The state references use
+$t_0,t_1,t_2$ in order and the only data reference uses $z$.
+
+For $b=0$, the only way out of state $1$ towards acceptance asks
+for a bit that is absent. Every reachable configuration is
+$(0,[])$, $(1,[1])$ or in state $3$. We will show that the
+corresponding equation has no solution, even an open one. Both
+equations print 57 occurrences of the same unknown.
+
+\paragraph{Why reading the syntax is insufficient.}
+A replacement can insert a put and then ignore everything it binds.
+Its child might stop using the older fields and the older state name.
+That should count as an immediate stop. If the child takes the
+\emph{new} state name while using the old fields, it should fail.
+There may also be operations inside a field, with access to its
+ground argument. Sections~\ref{sec:one}--\ref{sec:refs} prove that
+one subsequence of instructions works in all tests. The other
+instructions disappear from the log.
+
+\paragraph{What changes at five.}
+The \old{direct.md}{earlier order-seven construction} supplies closed
+registers. At low order that interface can expose an unwanted
+selector~\cite{register}. Here a function $\lambda z.y$ can refer to
+an answer $y$ which is still open. It can even contain another call
+to the same child. This is how we count uses without higher-order
+registers. Tsukada also uses repeated calls to inspect visits. Our
+source problem, tests and proof of extraction are given below.
+
+\lean{\qf{Controls}{The two controllers and the invariant for the negative case}.
+\src{experiments/queue_five/Recover.lean}{Executable examples} include
+skipped moves and captured ground arguments.}
+
+\newpage
+\section{The type and the equation}\label{sec:equation}
+Write the original states as $0,\ldots,m-1$. Augment each with two
+bits $p,r$, initially zero. A put toggles $p$ and a get toggles $r$.
+A \emph{state colour} $q$ is the whole augmented state. A
+\emph{data colour} is a pair of bits, disjoint from state colours.
+Each instruction takes references and can bind fresh names called
+\emph{tags}. Here $q'$ denotes the successor for that action, with
+its updated bits. The data colours use the bits \emph{before} the step.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Instruction & Expected colours of references & Colours bound \\
+\midrule
+$\putb\,b$ at $q$ & $q$ & $q', (b,p)$\\
+$\getb\,b$ at $q$ & $q, (b,r)$ & $q'$\\
+$\stopb$ at final $q$ & $q$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bind the initial state tag once. A put or get is called a move.
+For each state in increasing order, enumerate the parity pairs in
+lexicographic order. At each pair list put 0, put 1, get 0, get 1.
+Then list the stops in the same state and parity order.
+
+\paragraph{Types.}
+Arrows associate to the right. A power in a list of arguments
+means repeated curried arguments. Put
+\[
+\begin{aligned}
+ D&=o\to o,& B&=o\to o\to o,& C&=D\to D,\\
+ H_n&=D^4\to B^n\to o,&
+ S_{t,n}&=D^4\to B^t\to H_n\to o,& E&=H_1.
+\end{aligned}
+\]
+For a move with $t$ references and $n$ new tags, the last argument
+$k:H_n$ is its \emph{child}. It binds four unary fields
+$a,g,d,s$ and the new tags. It gets no ground argument.
+Let $A_1,\ldots,A_N$ be the operation types in order, $S_{1,2}$
+for a put, $S_{2,1}$ for a get, $E$ for a stop. With $h$ final states,
+\[
+  N=16m+4h,\qquad X:Y=A_1\to\cdots\to A_N\to H_1 .
+\]
+$D,B$ have order two, $C,H_n,E$ three, the moves four and $Y$ five.
+There is a move even if there is no final state.
+
+\paragraph{Rows.}
+For each test $j$, form a term $R_j:C$ with $X$ free,
+\[
+ R_j=\lambda f^D x^o.\,
+    (U_j\,f\,x)\bigl(X\,(A_{j1}\,f\,x)\cdots(A_{jN}\,f\,x)\bigr).
+\]
+Here $A_{ji}$ is the closed template for operation $i$ in test $j$.
+The closed template $U_j$ takes $f,x$ and the partially applied
+$X$ of type $H_1$. The next two sections specify the templates by
+their bodies. With $\mu=\lambda m^C n^C f^D.m(n f)$, print
+\[
+ \mu\,R_1\,(\mu\,R_2\,(\cdots(\mu\,R_L\,\num{2})\cdots))
+       \quad\eqb\quad \num{2}.
+\]
+Each row has its own $f,x$. The shared argument of $U_j$ contains
+the only occurrence of $X$ in that row. No binder abstracts $X$.
+
+\lean{\qf{Rows}{Operations and tests}, \qf{Equation}{typed equation},
+\qf{Occurrences}{counts}, \qf{Bounds}{peaks and signature}.}
+
+\newpage
+\section{The 34 structural tests}\label{sec:basic}
+Fix $f,x$ in a row. Write $\id=\lambda z.z$, $\kon{y}=\lambda z.y$
+with $z$ fresh, and $\bad=f(f(fx))$. Write $L_B,R_B$ for the first
+and second projections at $B$. In a move write $\UU=(u_a,u_g,u_d,u_s)$
+for the supplied fields and $\VV$ for the supplied references.
+A stop uses the same notation with one reference. We specify the
+result of $S\,\UU\,\VV\,k$ and $E\,\UU\,\VV$.
+
+In $k[i:=w]$ supply field $i$ with $w$. A tag assignment to $P$
+gives that value to every new tag. All omitted fields and tags
+are constant functions of their respective arities returning $\bad$.
+This convention starts afresh at each call, including the root call
+of the partially applied $X$.
+
+\paragraph{Spine.}
+Use $k[\,]$ at each move and $f x$ at the stop. Omit all root arguments
+under the convention above. This checks that following children
+eventually reaches a stop.
+
+\paragraph{Four tests for each field $i$.}
+The root uses just the indicated field.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Test & Root $i$ & Move & Stop\\
+\midrule
+Charge & $\id$ & $k[i:=u_i]$ & $f(u_i x)$\\
+Count & $f$ & $k[i:=u_i]$ & $u_i x$\\
+First & $\kon{fx}$ & $k[i:=\kon{u_i\,\bad}]$ & $u_i\,\bad$\\
+Copy & $f$ & $k[i:=\kon{k[i:=u_i]}]$ & $u_i x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Copy calls the child again if its fresh field is used. The proof
+of extraction will use Charge, First and Copy. Count is included
+in the printed family and must also pass on witnesses.
+
+\paragraph{Twelve ordered pairs.}
+For each $j\ne i$ set both root fields to $\id$. Use
+\[
+  S\,\UU\,\VV\,k=k[j:=\kon{k[j:=u_j,i:=u_i]}],
+  \qquad E\,\UU\,\VV=u_j(u_i(fx)).
+\]
+Only a use of the new $j$ can expose the new $i$ in this test.
+
+\paragraph{Four path tests.}
+Choose $c\in\{a,g\}$ and $P\in\{L_B,R_B\}$.
+For $V_P(\VV,y)$ fold the references around $y$, earliest outside.
+Wrap a tail $z$ with $v\,z\,\bad$ for $L_B$ and $v\,\bad\,z$ for $R_B$.
+Set root $c$ to $\id$ and the root tag to $P$. Use
+\[
+ S\,\UU\,\VV\,k=k[c:=\lambda z.u_c(V_P(\VV,z)),\,\text{tags}:=P],
+ \qquad E\,\UU\,\VV=f(u_c(V_P(\VV,x))).
+\]
+
+\paragraph{Scope.}
+Put $P=L_B$, set root $a$ to $\id$ and its tag to $P$. Use
+\[
+\begin{aligned}
+ S\,\UU\,\VV\,k&=k[a:=\kon{u_a(V_P(\VV,k[a:=\id,\text{tags}:=P]))}],\\
+ E\,\UU\,\VV&=u_a(V_P(\VV,f x)).
+\end{aligned}
+\]
+Here the first call supplies failing tags. Only the call inside the
+new $a$ supplies projections.
+
+\lean{\qf{Templates}{The closed terms} and \qf{Basic}{their interpretation}.}
+
+\newpage
+\section{The word tests}\label{sec:word}
+The remaining rows inspect the order in which tags are used. Test
+all colours together, then state colours alone and data colours alone,
+then each of the $4m+4$ individual colours. A binding is selected
+when its colour belongs to the test. A reference is selected by its
+\emph{expected} colour. We do not know which tags it will use.
+The all-colours test counts uses. The others also check order.
+
+In $W(\VV,y)$ wrap the selected references around $y$, earliest
+outside, by replacing the tail $z$ with $v\,z\,z$. For $p:D$ write
+$\tagmark(p)=\lambda l^o r^o.p\,l$. The unary function $p$ will mark
+one use of the corresponding tag.
+
+\paragraph{A binder.}
+A word computation has type $D\to D\to D\to o$. A callback $b$
+takes a unary marker $p$ and returns a word computation. For an
+unselected binding let $\Bind(b)=b\,\id$. For a selected binding set
+\[
+\begin{aligned}
+ \pre(y) &= b\,s\,\kon{y}\,\kon{y}\,\id,\\
+ \tw(y)  &= b\,\pre\,\id\,\kon{y}\,\id,\\
+ \rest   &= b\,\id\,\id\,\id\,\tw,\\
+ \Bind(b)\,g\,d\,s &= b\,g'\,\id\,\kon{d\,\rest}\,\id .
+\end{aligned}
+\]
+Here $g'=\id$ in the all-colours test and $g'=g$ otherwise.
+The first two lines abbreviate functions of $y$. All names on
+the right are in the scope of $b,g,d,s$. These are finite, nested
+applications. No recursion is involved. The field $d$ separates
+the original uses from copies made for counting.
+
+\paragraph{Move, stop and root.}
+At a move with new colours $c_1,\ldots,c_n$, write $\Bind_c$
+for the binder using colour $c$ in this test. Define
+\[
+\begin{aligned}
+ H(p_1,\ldots,p_n)\,g\,d\,s
+    &= k[\ a:=\id,\ g:=g,\ d:=d,\ s:=s,\\[-2pt]
+    &\hspace{39mm} \text{tags}:=(\tagmark(p_1),\ldots,\tagmark(p_n))\ ],\\
+ F &= \Bind_{c_1}(\lambda p_1.\cdots
+          \Bind_{c_n}(\lambda p_n.H(p_1,\ldots,p_n))\cdots),\\
+ S\,\UU\,\VV\,k &= k[a:=\kon{u_a(W(\VV,F\,u_g\,u_d\,u_s))}],\\
+ E\,\UU\,\VV &= u_a(W(\VV,u_d(u_s x))).
+\end{aligned}
+\]
+For the root, write $c_0$ for the initial colour and $w:H_1$ for
+the argument of $U_j\,f\,x$. Use
+\[
+ U_j\, f\, x\, w =
+ \Bind_{c_0}(\lambda p\,g\,d\,s.w\,\id\,g\,d\,s\,(\tagmark(p)))\,\id\,\id\, f .
+\]
+Expanding a selected binder inside this template can repeat $w$.
+Its printed argument still occurs once. To fix the syntax, print
+$\Bind$ as $\lambda b\,g\,d\,s.$ followed by its body, including
+$b\,\id\,g\,d\,s$ for the unselected case. Print $F$ using
+$(\lambda k.F)\,k$, and use the same wrapper for $w$ at the root.
+Inline the other abbreviations, leaving these applications intact.
+
+\paragraph{Type check.}
+The callback of $\Bind$ has order three. Binding it costs order four,
+as does binding $k$ or $w$. Expanding these templates with fresh
+variables therefore keeps every subterm other than the occurrence
+of $X$ and its partial applications at order at most four.
+There are $L=34+3+4m+4=41+4m$ rows.
+
+\lean{\qf{Calls}{Binders}, \qf{WordCode}{word templates} and
+\qf{Equation}{row evaluation}.}
+
+\newpage
+\section{What the delimiter counts}\label{sec:counts}
+Consider a sequence of individual bindings and references. For now
+assume each reference acts as a nonempty list of earlier tags, in
+the sense that applying it to $z,z$ composes their markers around
+$z$, first letter outside. A binding wraps the rest of the sequence
+in $\Bind$, a reference wraps it as in $W$, and the final expression
+is $d(s x)$. Section~\ref{sec:refs} will justify this description.
+
+Erase unselected references and uses of unselected tags. Number
+the selected binders $0,\ldots,N'-1$ in binding order. Write $R$
+for the remaining word of uses. Let $m_i$ count occurrences of $i$
+in $R$, and let $h_i$ count those before the first $i+1$, using the
+whole word if there is no such occurrence.
+
+\begin{lemma}\label{lem:count}
+With initial $g=d=\id$ and $s=f$, the result is $f^k x$ where
+\[
+ k=\prod_{i=0}^{N'-1}m_i h_i\quad\text{in an ordered test},\qquad
+ k=\prod_{i=0}^{N'-1}m_i^2\quad\text{in the all-colours test}.
+\]
+\end{lemma}
+\begin{proof}
+Work backwards, leaving earlier markers and $g,d,s$ as fresh unary
+letters. The residual expression is a word $P\,d\,S\,x$, where
+$P$ contains the remaining uses of earlier markers in order.
+In an ordered test $P$ also contains the uses of the first selected
+future binder, as $g$. The suffix $S$ uses only earlier markers,
+$g$ and $s$. Its number of $s$'s is the product for the remaining
+bindings. At the end $P$ is empty and $S=s$. A reference prepends
+its selected letters. None can refer to a future binding. An
+unselected binding uses the identity marker.
+
+Now cross selected binder $i$ backwards. In the child's prefix
+its marker $p$ occurs $m_i$ times, of which $h_i$ precede the
+first $g$. Earlier references cannot have used $i$ or its successor.
+In $\pre(y)$ both $g$ and $d$ discard their tails and return $y$.
+Replacing $p$ by $s$ leaves $h_i$ letters $s$ among old markers,
+ending at $y$. In $\tw(y)$ the $g$'s vanish and $d$ ends the
+prefix at $y$. Each of the $m_i$ copies of $\pre$ preserves its
+endpoint and inserts $h_i$ letters $s$. In $\rest$ erase $p,g,d$
+and substitute $\tw$ for each $s$. This multiplies the suffix count
+by $m_i h_i$ and leaves no delimiter. Finally the outer call erases
+the child's $g$, renames $p$ to $g'$ and replaces the delimiter by
+the constant returning $d\,\rest$. This restores the asserted form.
+In the all-colours test $g'$ always erases $p$, so there is no $g$
+in the child's prefix and the second count is $m_i$. At the root
+only the $s$'s contribute to the exponent.
+\end{proof}
+
+Thus a score of one in an ordered row means exactly the increasing
+word using each tag once. All factors must be one, including the
+two counts for each selected binder. The empty product is one.
+For two selected binders, $h_0$ catches a reversal while $m_0$
+catches an extra use at the end of $010$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Uses $R$ & $m_0$ & $h_0$ & $m_1 h_1$ & Ordered score\\
+\midrule
+$01$ & 1 & 1 & 1 & 1 \\
+$10$ & 1 & 0 & 1 & 0 \\
+$010$ & 2 & 1 & 1 & 2 \\
+$001$ & 2 & 2 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lean{\qf{Word}{Prefix and score identities}, \qf{Score}{application to a list of moves}.}
+
+\newpage
+\section{When the tests describe a queue}\label{sec:run}
+A \emph{plan} consists of a sequence of moves ending in a stop, with
+a nonempty list of strictly earlier tags for each reference. Use
+only the references in Section~\ref{sec:equation}, with no data
+reference on a put. This is the scope condition. We have not yet
+required that a list respect the colours. A get's data reference
+could so far list several state tags.
+
+\begin{lemma}\label{lem:run}
+If the word tests of a plan all score one, its listed instructions
+give an accepting run. Every accepting run gives a plan passing
+all word tests.
+\end{lemma}
+\begin{proof}
+Number all bindings in order, starting with the initial tag at
+zero. Each binding \emph{issues} a pair of its number and actual
+colour. A reference expecting $c$ with list $i_1,\ldots,i_k$
+\emph{claims} the block $(i_1,c),\ldots,(i_k,c)$. Concatenate in
+instruction order. For states and data separately, keep only the
+pairs of that kind. We first prove
+\[
+  \text{state claims}=\text{state issues},\qquad
+  \text{data claims}=\text{data issues}.
+\]
+Indeed every claimed number has a binding by scope. By
+Lemma~\ref{lem:count} the all-colours row forces exactly one claim
+of each number. For a binding of colour $c$, the individual row for
+$c$ forces a claim of that number in a reference expecting $c$.
+This must be the unique claim. Its colour is therefore correct.
+In a group row every number claimed in the group now belongs to
+the selected bindings. Erasing uses of unselected tags removes none
+of these numbers. The ordered test thus gives equality of the lists
+of numbers, and the colours agree as well.
+
+For $n$ moves there are $n+1$ state issues and $n+1$ nonempty
+state claim blocks, counting the initial tag and the stop on the
+respective sides. Each block has length one. Their equality in
+order forces the initial state, each transition with its parity
+updates and a final state. In particular, the put parity alternates
+along the data issues even with intervening gets.
+
+Before each step maintain that the remaining data claims equal
+the pending queue of pairs followed by all future data issues.
+Initially this is the second equality above. A put moves the first
+future issue into the pending queue at its back. At a get the
+remaining claims form a suffix of the original alternating data
+list. The first block is nonempty and has one expected colour,
+so cannot contain two consecutive entries. Its single number
+is strictly earlier than the step. Thus it cannot belong to the
+future issues. It must be the front pending tag and has the
+required bit. Remove it. At the stop there are no data claims
+or future issues, so the queue is empty.
+
+Conversely, in an accepting run use the current state tag and
+at each get the front pending tag. Put and get number $i$ have
+the same prior parity and bit. Stop uses the final state tag.
+The two equalities follow, so also their restrictions to any one
+colour. Each number occurs once. All rows score one, including
+empty selections and the case of no moves.
+\end{proof}
+\lean{\qf{Colour}{Colour balance}, \qf{Controller}{state and queue induction}.}
+
+\newpage
+\subsection{From the log to a typed witness}
+The construction of the last paragraph never needs to guess
+which occurrence of a repeated bit to use. For example, consider
+the five instructions
+\[
+ \putb\,1,\quad\putb\,1,\quad\getb\,1,\quad\getb\,1,\quad\stopb .
+\]
+Take one state, initial and final, with all transitions looping.
+Write $s_{pr}$ for its augmented colour and $d_{bp}$ for a data
+colour. With state bindings numbered before data bindings on
+a put, the two lists are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Instruction & Claims & Issues\\
+\midrule
+Initial & & $(0,s_{00})$\\
+Put 1 & $(0,s_{00})$ & $(1,s_{10}),(2,d_{10})$\\
+Put 1 & $(1,s_{10})$ & $(3,s_{00}),(4,d_{11})$\\
+Get 1 & $(3,s_{00}),(2,d_{10})$ & $(5,s_{01})$\\
+Get 1 & $(5,s_{01}),(4,d_{11})$ & $(6,s_{00})$\\
+Stop  & $(6,s_{00})$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The full claim and issue lists differ. The state projections agree,
+as do the data projections. A single get claiming both 2 and 4
+would attach the same expected colour to them and fail. With
+three puts of bit one the first and third data colours coincide.
+A list taking both would fail the order test if the middle one
+were claimed elsewhere. Parity alone would miss that error.
+
+\paragraph{Constructing the solution.}
+Abstract the operations, the four root fields and the root tag.
+Pass the current fields and the literal tag variables just described
+to each operation. At a move bind the new fields and tags in the
+child and continue. Old tag variables remain in scope. A stop ends
+the term. All types are subtypes of $Y$, giving peak exactly five.
+
+To check the rows, substitute from the stop backwards. In Charge,
+Count, First and Copy the answers for a current frame $\HH$ are
+$f(h_i x)$, $h_i x$, $h_i\,\bad$ and $h_i x$. In Pair they are
+$h_j(h_i(fx))$. For Copy and Pair, the first field used in the
+child triggers the inner call, which supplies exactly the actual
+fields needed in that expression. The root assignments give $fx$
+in every case. Spine and both path directions give $fx$ directly.
+Scope restarts through $a$ and all references then select their left
+input. Likewise the word tests restart through $a$ and perform
+precisely the bindings and uses of the plan. They give $fx$ by the
+lemma. Thus the product equals $\num{2}$.
+
+For the empty accepting log, take just the stop at the initial
+colour with its root fields and tag. If there are no final states
+then there is no stop. Section~\ref{sec:one} shows why no term,
+even one with rigid constants, can then solve the equation.
+
+\lean{\qf{Script}{Literal plan}, \qf{Equiv}{test values} and
+\qf{Witness}{typed witness}.}
+
+\newpage
+\section{Starting from an arbitrary solution}\label{sec:body}
+We now prove the converse. First treat closed replacements,
+including those using constants at arbitrary types.
+
+\begin{lemma}\label{lem:test}
+After substitution, the product converts to $\num{2}$ exactly
+when every row scores one under the following interpretation.
+Interpret each atom by $\mathbb N$, each constant by the function
+returning $3$ after all its arguments, $f$ by successor and $x$ by
+zero. An atomic constant itself denotes $3$.
+\end{lemma}
+\begin{proof}
+Use normalization and uniqueness up to $\alpha$ of $\eta$-long
+$\beta$-normal forms in the simply typed calculus. Interpretation
+in sets respects conversion. In the long form $\lambda f\,x.t$ of
+a closed term of type $C$, the only variable heads available at
+$t:o$ are $f$ and $x$. Strip applications of $f$. The process
+terminates at $x$ or at a rigid constant head. In the former case
+the term is a numeral and its score is the number of applications
+stripped. In the latter case the constant is fully applied at ground
+type. Regardless of its arguments it gives three, so the score
+is at least three. Thus a score of one detects exactly $\num{1}$.
+
+If $\mu\,P\,Q$ gives a positive numeral, both factors must give
+numerals. Substitute $Qf$ for the iterator of $P$. If $Q$ is
+a numeral, its applications leave any rigid end of $P$ rigid,
+even when $Q$ is zero. For a rigid-ended $Q$ the first outer
+application of $Qf$ gives a rigid end, whatever the argument.
+With no applications the result is zero or rigid. Thus a positive
+product requires two numerals, which multiply. Splitting
+the positive product all the way to its final factor two forces
+all other factors to be one. The reverse follows by multiplication.
+\end{proof}
+
+\paragraph{A single body for all tests.}
+Take a long $\beta$-normal, $\eta$-expanded form of the replacement,
+renaming binders freshly. Strip the initial lambdas for operations,
+fields and tag. At ground type record a tree with the following heads.
+\begin{itemize}
+\item A ground variable, or a failure for a rigid head. Arguments
+of that head have no effect in this interpretation.
+\item A field applied to one subtree, or a tag applied to two.
+\item A stop or move. Each field argument opens one new ground
+name, each reference opens two, and a move's child opens a new
+frame and its tags. Keep all older names. In particular the child
+opens no new ground name.
+\end{itemize}
+This list is exhaustive by the displayed types. Evaluation of this
+one tree computes all scores, including calls made inside other calls.
+No linearity or bound on capture has been imposed.
+
+The Lean proof obtains the same uniformity without an assumption
+about the shape of solutions. At an atom, require one tree to
+represent a value in every interpretation of the operations with
+failure $3$, after any renaming of the available variables. At
+an arrow, require this property to be preserved on arguments after
+each renaming. Variables and constant failure satisfy the clauses,
+and induction handles application and abstraction. The supplied
+operations satisfy them by opening the arguments at fresh names
+as above. This gives one tree for all rows and the later log reader.
+
+\lean{\src{formal/Normal.lean\#L207}{Conversion}, \qf{Product}{factor test}, \qf{Source}{trees},
+\qf{World}{logical relation} and \qf{Ports}{uniform body}.}
+
+\newpage
+\section{How one field selects moves}\label{sec:one}
+Assume all rows score one. Follow each move into its child.
+No ground variable is bound on this path. Spine assigns failure to
+every field and tag, so this path consists of moves ending at a stop.
+Call it the \emph{spine}. Give the root and each move's child a
+distinct frame name. In a field argument $\lambda z.t$ directly on
+the spine, $z$ is the fresh ground input. There is no other free
+ground variable of the closed replacement there. Inside $t$, keep
+every surrounding binder, even when entering a move child. Thus
+a nested $\lambda y.z$ can return the captured $z$.
+
+\paragraph{Recording a field.}
+Fix slot $i$. A record $(W,e)$ has a word $W$ of frame names, first
+letter outside, and an end $e$. The end is a particular ground name
+or $\bot$ for failure. A ground variable $z$ starts the record
+$(\epsilon,z)$. Slot $i$ of frame $r$ prepends $r$. Other slots,
+tags, rigid heads and internal stops return $(\epsilon,\bot)$.
+At a move use the Copy rule on records. Compute the child with
+the actual $i$-argument and again with a constant returning that
+inner result. All other fresh entries give $(\epsilon,\bot)$.
+For a spine argument $\lambda z.t$ the record of $t$ is
+\emph{clean} when it ends at $z$.
+
+\begin{lemma}[Reading a record]\label{lem:record}
+Map the ends to ground values and the letters to unary functions.
+Read $(W,e)$ by composing these functions on the value of $e$.
+This agrees with running the tree directly using the mapped values
+and the same rules, with the image of $\bot$ used for failure.
+\end{lemma}
+\begin{proof}
+Lift a relation $R$ on ground values to functions by requiring
+related outputs on related arguments. Tree evaluation respects
+related operations and environments. Induct on the tree. A point
+uses its assigned pair. At a field or tag apply the function clause
+to the induction hypotheses. An internal stop has related outputs
+regardless of its arguments. For a move, the argument subtrees
+give related functions because each new input extends the two
+ground environments by a related pair. Old names retain their
+values. The child gives related results on any related fresh frame
+and tags, without changing the ground environment.
+
+Use the graph of reading as $R$. Prepending a letter corresponds
+to its assigned function. For a move apply the child assertion
+first with the two related $i$-arguments. The resulting constant
+functions are related on every input. Apply the child assertion
+again with these constants. This establishes the move clause and
+finishes the induction, including operations inside arguments.
+\end{proof}
+
+In particular a fresh frame $h$ can be interpreted by a constant
+returning some other record $(V,e')$. If the child gives $(LhS,e)$
+with $h$ absent from $L$, reading now gives $(LV,e')$. Both $S$
+and $e$ disappear. With no $h$ the whole record survives. This
+explains why a captured endpoint must keep its identity. In
+$\lambda y.z$, returning $z$ can reset the computation even when
+no letter was prepended. The lemma also applies separately to two
+calls with different values for $h$.
+
+\lean{\qf{Compare}{Transfer}, \qf{Field}{the record and its reading}.}
+
+\newpage
+\subsection{How Charge and First constrain the word}
+The recording operation makes every internal stop fail. The actual
+tests have different stopping rules. We need three comparisons.
+
+\begin{lemma}[Prediction on a real end]\label{lem:predict}
+In Copy for $i$, or Pair with $i$ first, a clean record predicts
+the indicated composition exactly, for arbitrary values of all
+older fields, tags and the argument's input.
+\end{lemma}
+\begin{proof}
+Relate a record to a value if the end is $\bot$ or the value is
+the reading of the record. Thus a failed record imposes no
+condition, even with nonempty word. An old slot $i$ prepends its
+letter, preserving the relation. Old tags, other fields and stops
+are unconstrained on the numerical side because the corresponding
+record is failed. At a move the new $i$-arguments in the inner calls
+are related by induction. The extra slot of a pair is allowed since
+its symbolic value always fails. The results of the inner calls
+are related, so their constant functions work for the outer calls.
+Apply the transfer argument of Lemma~\ref{lem:record}. For a real
+end only the exact reading is possible.
+\end{proof}
+
+\paragraph{Charge.}
+Mark the root live. At a move mark the fresh frame live if its
+$i$-argument is clean and all its letters are live. In Charge
+maintain the assertion
+\[
+       i_r(y)=0\quad\Longrightarrow\quad r\text{ is live and }y=0
+\]
+for each old frame $r$, with $i_r$ its current slot function.
+This holds at the root. To pass it to the next frame, compare
+Charge with the record evaluated in Booleans. Failure means false,
+$r$ acts by conjunction with its liveness and the input tests
+$y=0$. Relate $n$ to $b$ if $n=0$ implies $b$ is true. An internal
+stop has positive charge. At a move a zero numerical result forces
+true in the inner symbolic call. The constant returning true is
+related to every numerical function, so the outer call gives true
+as well. A true record gives precisely cleanliness, live letters
+and zero input.
+
+\paragraph{First.}
+In First each old slot $i_r$ is constant at some $p_r$, initially
+one. A new constant is the value of its argument at three. For a
+clean argument with value one at three, the recorded word has a
+first letter $r$ with $p_r=1$.
+
+To prove this fact use the comparison above with
+$n=1\Rightarrow b=\mathrm{true}$. Now failure denotes true, each
+letter $r$ is constant at the truth of $p_r=1$, and the input
+denotes false. At a move the numerical field constant at $u_i(3)$
+is related to the symbolic argument function, since three relates
+to both Booleans. If the numerical result is one, the inner
+symbolic call therefore returns true. Its constant again works
+for the outer call. A clean empty word would return false.
+
+\lean{\qf{Field}{Prediction} and \qf{Tests}{the two Boolean comparisons}.}
+
+\newpage
+\subsection{Why copying leaves one predecessor}
+The two tests constrain the leading letter and every retained
+argument. Copy now detects which steps can be ignored.
+
+\begin{lemma}\label{lem:one}
+For each slot there is a subsequence of moves such that each
+retained move and the stop passes a clean singleton referring to
+the preceding retained frame, or the root if there is none.
+\end{lemma}
+\begin{proof}
+Work up the spine from the stop. For each suffix construct a
+word of live frames then in scope. Its first letter $r$ has $p_r=1$,
+and for arbitrary older $i$-functions the Copy answer is this word
+applied to zero. Other slots and tags in Copy are failing.
+
+At the stop, Charge scores one, so the argument gives zero on
+zero. The invariant gives a clean word of live letters. First
+gives its leading letter and the prediction gives the Copy answer.
+
+At a move let $h$ be its fresh frame. If $h$ is absent from the
+child's word, use the same word and skip the move. Otherwise
+write that word $LhS$ with no $h$ in $L$. Since $h$ is live, its
+argument has a clean word $W$ of live letters. The outer call
+reaches $h$ after $L$. There $h$ discards the tail and returns the
+inner call, in which $W$ replaces $h$. Thus the parent word is
+\[
+                         L\,L\,W\,S[h:=W].
+\]
+When $L$ is nonempty it supplies the same leading letter. Otherwise
+$p_h=1$, so First forces $W$ to be nonempty with a successful
+leading letter. This proves the assertion for every suffix.
+
+At the root the only frame acts by successor, so success in Copy
+forces length one. Trace this condition downwards. A skipped
+move leaves the singleton unchanged. In the displayed case $L$
+must be empty. Then $W$ is nonempty, hence a singleton, and
+substitution of $W$ cannot erase any letter of $S$. Thus $S$ is
+empty, the child has precisely $h$, and the parent has precisely
+the predecessor supplied at this move. This gives the subsequence.
+\end{proof}
+
+\noindent A clean singleton need not yet behave as that variable
+in the other tests. An internal move might obtain the singleton
+only through its own fresh field.
+
+\paragraph{Two short examples.}
+If the child's word is $rh$, the parent begins with $rr$ even if
+the fresh argument passes no field. The two copies of $r$ prevent
+a singleton. For $h$ alone with argument word $[r]$, the parent
+has the single letter $r$ and the move is retained. A child using
+only $r$ instead would give the same letter with the move skipped.
+This distinction is needed when deciding which tags are available.
+
+\lean{\qf{One}{The two cases and the singleton conclusion}.}
+
+\newpage
+\section{Why all four fields agree}\label{sec:pair}
+Call a singleton argument for slot $i$ and frame $t$ \emph{direct}
+if it returns $i_t(z)$ on input $z$ for arbitrary older fields
+and tags in every interpretation in which a move returns some
+call to its child. The arguments of that call may themselves
+contain other calls. All later tests satisfy this condition.
+
+\begin{lemma}\label{lem:cut}
+Fix $j\ne i$. A clean $i$-argument with word $[t]$ is direct,
+or in Pair $(j,i)$ it always gives $3$, or in that row it always
+gives $i_t(3)$.
+\end{lemma}
+\begin{proof}
+For a subtree with record $(W,e)$ prove the following disjunction.
+It acts directly as $W$ applied to a real end $e$ in the above
+interpretations, or in this pair row it gives a fixed prefix of
+$W$ applied to three. If $e$ is failure allow also the whole
+$W$ applied to an unspecified value in this row.
+
+A ground variable is direct, an old $i$ prepends a letter, and
+other heads except moves have empty failed record. At a move use
+the induction hypothesis for its child with fresh name $h$.
+Consider all its letters in the direct or unspecified case, and
+only the guaranteed prefix in the prefix case. Up to the first
+$h$ the letters survive in the parent's record. Indeed the symbolic
+outer call replaces $h$ by a constant and does not change old
+letters. If $h$ is encountered in the part considered, the actual
+outer call in Pair gives its $i$ the constant three. We get the
+old prefix before $h$ applied to three. If there is no such $h$,
+the corresponding assertion passes through unchanged, since the
+move returns a child call. For a real singleton the only possible
+prefixes are empty and $[t]$.
+\end{proof}
+
+\paragraph{Comparing the two subsequences.}
+Choose the paths from Lemma~\ref{lem:one}. For a suffix whose
+current predecessors are $r$ for $j$ and $t$ for $i$, the Pair
+answer for all older assignments has one of three forms
+\[
+    j_r(i_t(1)),\qquad j_r(3),\qquad j_r(i_t(3)).
+\]
+In the first alternative we also prove that each move kept by
+$i$ is kept by $j$ in the suffix and all used $i$-arguments are
+direct. At the stop use prediction for $j$ and Lemma~\ref{lem:cut}
+for $i$. At a move skipped by $j$, a fresh $i$ fails and an old
+$i$ stays unchanged. At a move kept by $j$, the fresh $j$ restarts
+the child with both arguments. Prediction replaces $j$ by its
+predecessor. If $i$ too is fresh, apply Lemma~\ref{lem:cut}, also
+at input three in the last failure case. Only the designated $i$
+can precede that failure, so no unchecked field can erase it.
+
+At the root both fields are identities. The last two alternatives
+give three. Success gives inclusion and directness. Reversing pairs
+gives equality of the paths. We have one common subsequence with
+all required fields direct.
+
+\lean{\qf{Bare}{Prefix calculation} and \qf{Pair}{common path}.}
+
+\newpage
+\section{Which tags can a reference see?}\label{sec:refs}
+Keep the common subsequence. Call its moves active. A frame from
+a skipped move can still be in scope inside an active reference, so
+we cannot delete the skipped moves from the term.
+
+\paragraph{Two paths.}
+Fix $P$ and consider the two path rows $c=a,g$ together. In each
+row the stop contributes one successor. Its $c$-argument reads the
+current predecessor, by directness. Following predecessors composes
+exactly the active $V_P$ tests, including the stop's test, in time
+order around zero. The two resulting values before the successor
+must both be zero.
+
+In the first reference $\lambda l\,r.T$, follow moves into children
+and at each tag take the side selected by $P$. Both rows take this
+same path. A unary field head would return three in at least one
+of the two rows, since they enable different slots. This also holds
+for fields introduced inside the reference. An internal stop is
+positive, and a rigid head gives three. The only possible endpoint
+is therefore a ground variable. Entering a move child has added
+none. The wrong one of $l,r$ is set to three. Thus the reference
+passes the tail unchanged in both rows. Induction applies the
+argument to every subsequent reference. We obtain a path to $l$
+for $L_B$ and to $r$ for $R_B$. The left path must encounter a
+tag, since otherwise both paths would have the same endpoint.
+
+\paragraph{Excluding local and skipped names.}
+Record the tag names on each left path. In Scope an older tag
+either selects the left branch or returns three. A move inside the
+reference enters its child with failing tags, and the path invokes
+no field that could restart that child. Thus the reference returns
+its left input if all names on this path are available, and three
+otherwise.
+
+More explicitly, induct backwards with any assignment of available
+older names. The value of the suffix is the current predecessor's
+$a$ applied to a value in $\{1,3\}$ independent of the old fields.
+At a stop this is the preceding reference check on one. At a skipped
+move the predecessor is old and all fresh tags stay unavailable.
+At an active move the predecessor of its child is fresh. Its $a$
+ignores the tail of the first call and restarts the child with
+$a=\id$ and the fresh tags available. The move checks its own
+references with only the earlier names. Failure propagates since
+the checks either preserve the value or give three. The initial
+tag is available and root $a=\id$. Hence each list uses only the
+initial tag and tags of strictly earlier active moves. Number these
+consecutively, starting at zero. This constructs the plan and proves
+its scope condition (\texttt{Presents} and \texttt{Scoped} in Lean).
+
+\paragraph{All word rows at once.}
+Replace each available tag by $\tagmark(p)$ for any unary $p$.
+The left path now composes the recorded list of markers around
+its input. For every assignment of these markers, the suffix value
+is
+\[
+  a_r\bigl(\mathsf{play}(\text{remaining plan},g_r,d_r,s_r)\bigr)
+\]
+where $r$ is the current predecessor and $\mathsf{play}$ is the
+computation of Section~\ref{sec:counts}. The stop gives the formula
+directly. A skipped move contributes nothing, since $r$ is old
+and its new tags are unavailable. For a retained move the child's
+predecessor is fresh. In the first call even a failing tag is
+$\tagmark(\kon{3})$. Apply the child formula with these markers.
+Its fresh $a$ discards the result inside it and restarts the child
+under the binders in Section~\ref{sec:word}. Use the formula again
+for each call, now with $a=\id$ and its own marker and field values.
+Directness supplies the previous fields at the move. This proves
+the formula with the move prepended. Bind the initial tag and set
+$a=\id$. The same plan works for every row, so
+Lemma~\ref{lem:run} supplies an accepting run.
+
+\lean{\qf{Paths}{Path tests}, \qf{Scope}{visibility of names},
+\qf{Plan}{the common plan} and \qf{Rows}{combining all tests}.}
+
+\newpage
+\section{Open solutions and recovery of the log}\label{sec:open}
+The two directions just proved give, for each controller $M$,
+\[
+ \begin{aligned}
+ M\text{ accepts}
+   &\ \Longrightarrow\ \text{a pure closed solution of peak five exists}\\
+   &\ \Longrightarrow\ \text{a closed solution exists}\\
+   &\ \Longrightarrow\ \text{an open solution exists}\\
+   &\ \Longrightarrow\ M\text{ accepts}.
+ \end{aligned}
+\]
+For the last step use the project's unlimited supply of typed
+constants, enlarging the signature first if necessary. Substitute
+a \emph{spare} for each parameter. It ignores its arguments and
+returns a rigid constant at the result atom. Conversion is stable
+under substitution. Apply the closed converse in the enlarged
+signature. The pure construction then needs no spare. For this
+family that argument also works with an empty input and witness
+signature. This last restriction is a corollary in ordinary mathematics.
+Lean uses the ambient constants for the open equivalence and proves
+purity for the reconstructed closed witness.
+
+\paragraph{A reader independent of the tests.}
+Encode the empty log by zero. Prefix an action of digit $d$ by
+$P_d(n)=4n+d+1$, numbering put 0, put 1, get 0, get 1 from zero.
+On positive codes, subtract one, read the remainder modulo four
+and recurse on the quotient. Evaluate the replacement with root
+$a=\id$ and all other root inputs failing. A stop returns $u_a(0)$.
+The move of digit $d$ returns
+\[
+  k[a:=\kon{u_a(P_d(k[a:=\id]))}].
+\]
+The reader is separate from the equation. By induction on the
+extracted plan, each suffix returns its predecessor's $a$ applied
+to the code of the remaining log. A skipped move cannot prefix
+a digit. A kept move restarts through the fresh $a$ and prefixes
+exactly its own digit. Hence every solution gives a valid log.
+Compiling a valid log by Section~\ref{sec:run} and reading it returns
+that very log. For example, the put and get of bit one in
+Section~\ref{sec:example} give $P_1(P_3(0))=18$.
+A non-solution can also return a log.
+
+\paragraph{Can parameters change the recovered log?}
+Close by spares to define the reader on an open term. For an open
+\emph{solution}, every further well-typed substitution gives the
+same log. To see this, use a second reader on the spare closure.
+Replace $P_d$ by a function sending $3$ to $3$ and $2n$ to
+$2P_d(n)$, with arbitrary values on other odd inputs. Relate
+left and right values by $l=3$ or $l=2r$, lifting the relation to
+functions as in Section~\ref{sec:one}. A spare on the left relates
+to any right value. The two readers preserve the relation. In a
+move compare the inner calls first, then prefix, then compare
+the constant fields in the outer calls. Induction on the open
+term now relates the second reading of the spare closure to the
+ordinary reading of any closure. On the spare closure itself the
+two readers extract the same plan with codes $2n,n$. The even
+code excludes $3$, forcing every right code to equal $n$. For a
+further open substitution compose it with a final spare closure.
+
+\lean{\qf{Recover}{Validity and round trip}, \qf{Stable}{stability and the test of a given
+open assignment}, \src{formal/Search.lean}{substitution conventions}.}
+
+\newpage
+\section{Printing the actual input}\label{sec:print}
+Fix the following binary code. Write $e$ for a leaf, $(s,t)$ for
+a node, $[\,]=e$ and $[x_1,\ldots,x_k]=(x_1,[x_2,\ldots,x_k])$
+for nonempty lists. Encode a natural by $n_0=e$,
+$n_{i+1}=(e,n_i)$. The code $\langle-\rangle$ uses the following
+constructors, with the type or term category known from the position.
+\[
+\begin{aligned}
+ \langle o_i\rangle&=(e,n_i),&
+ \langle A\to B\rangle&=(\langle A\rangle,\langle B\rangle),\\
+ \langle v_i\rangle&=(e,n_i),&
+ \langle c_i^A\rangle&=(n_1,(\langle A\rangle,n_i)),\\
+ \langle s\,t\rangle&=(n_2,(\langle s\rangle,\langle t\rangle)),&
+ \langle\lambda x^A.t\rangle&=(n_3,(\langle A\rangle,\langle t\rangle)).
+\end{aligned}
+\]
+Our atom is $o_0$ and no constant constructor is emitted.
+The public word for a leaf is $0$, and for a node it is $1$
+followed by the two words in order. The whole input tree is
+\[
+  ([\langle Y\rangle],(\langle C\rangle,
+       (\langle\text{left}\rangle,\langle\num{2}\rangle))).
+\]
+Use levels for variables. The left context puts $X$ at level zero.
+Inside a row $f,x$ have levels one and two. Closed templates
+start their own binders at three and are then applied to the
+variables at one and two. The copies of $\mu$ and the final
+factor two on the left start at one, the independent right side
+at zero.
+
+\paragraph{Equality of the printed trees.}
+From a controller table enumerate the operations in
+Section~\ref{sec:equation}, then the rows in Sections~\ref{sec:basic}
+and~\ref{sec:word}. For the ordered pairs use lexicographic order
+on $a,g,d,s$, omitting equal pairs. For paths use $a$ then $g$,
+left then right. Individual colours come in state order followed
+by the data pairs in lexicographic order. The table supplies all
+successor and selection bits. The templates are fixed finite terms
+chosen by these bits and the kind of operation and row.
+
+At a fixed starting level, weakening a closed template preserves
+its encoding, by induction on the term. Thus applying it to the two row variables
+has the indicated tree. By induction over the operation list the
+left fold of application nodes from the level-zero variable encodes
+the partial call. Applying the root template and wrapping the two
+lambdas gives the row tree. Induction over the right fold now
+gives exactly the tree of the typed problem, including its context.
+
+\paragraph{Effectivity.}
+A finite list traversal suffices for each enumeration. For the type
+fold put a type node in front of the accumulated tail. In the call
+fold append an argument by one application node. In the product
+fold insert two application nodes per row. Finally prefix-encode
+the tree by visiting each node before its children. The only table
+tests are finite lookups, comparisons and tests of finality.
+
+In Lean, \old{AdvCompute.lean\#L16}{\texttt{Builds}$(s,t)$}
+requires a single finite tree program $p$ with
+$\operatorname{Eval}(p,s(i),y)\iff y=t(i)$ for all $i,y$.
+For \texttt{Words} the output is a list of Boolean trees. The
+\ql{Printer}{94}{printer theorem} gives this for every controller
+code and the public word of its equation.
+Both existence and uniqueness matter. Enumerating finite program
+derivations until an output appears also gives an effective printer
+on this domain. There is no premise about accepting a run.
+
+\lean{\old{AdvQuote.lean}{Public code}, \qf{Encode}{tree equality},
+\qf{Table}{table}, \qf{Select}{template selection} and
+\qf{Printer}{the printer theorem}.}
+
+\newpage
+\section{Why no machine decides these inputs}\label{sec:machine}
+We first give a direct mathematical reduction from tape acceptance.
+The next page explains the precise machine theorem checked in Lean.
+
+\paragraph{Representing a tape.}
+Take a deterministic machine with finite state set and alphabet,
+distinct yes and no states, and a two-way infinite tape. Each step
+reads and writes the scanned cell and moves left, stays or moves
+right. At either halt state the machine stays put. Initially a
+binary input occupies a finite interval, the head on its first
+letter, or on a single blank for empty input. All other cells are
+blank.
+
+Encode each symbol with or without a head mark, and one extra
+end symbol $\#$, in distinct binary blocks of the same positive
+length. At the start of each pass store the current state in
+finite control. The queue consists of the blocks for a nonempty
+tape interval in left-to-right order, exactly one cell marked,
+then $\#$. Outside the interval all cells are blank. A finite chain
+of put instructions loads the initial queue from empty. The chain
+depends effectively on the given input.
+
+\paragraph{One pass.}
+In a nonhalting state scan the old list, growing the interval by
+one blank at each end. After reading $j$ old cells the queue has
+the form
+\[
+  \underbrace{c_{j+1}\ldots c_n\,\#}_{\text{unread old blocks}}\quad
+  \underbrace{c'_0\ldots c'_{j-1}}_{\text{output already fixed}} .
+\]
+Keep cell $c'_j$ pending, starting with the extra left blank.
+Remember also whether the next cell should receive the head.
+To read $c_{j+1}$, decode a whole block. If it is marked, consult
+the transition table, record the next state and replace its symbol.
+For a left move mark the pending cell, for a stay mark the replaced
+cell, and for a right move set the request for the next cell.
+If the old block is unmarked, copy its symbol and mark it just
+when there was a request from the preceding cell. Consume that
+request. Emit the pending block, then keep the processed cell
+pending. No later cell can affect the block just emitted. This
+proves the invariant by induction, including the case of a marked
+first cell.
+
+On reading $\#$, emit the pending cell and the extra right blank,
+using any outstanding request on the blank, then emit $\#$.
+Exactly one old cell was marked. Exactly one new mark has been
+placed, even for a move out of the old interval. This gives the
+next configuration.
+
+\paragraph{Correctness for freely chosen actions.}
+All buffers and flags are finite. During a write only the prescribed
+put avoids a permanent nonfinal sink. During a read only gets avoid
+it and only the actual front bit is legal. Invalid blocks also lead
+to the sink. All control changes can be made on the last action
+of a block. At no, reject. At yes, drain through the end block,
+entering the sole final state on its last bit. Thus every accepting
+run follows the prescribed simulation and reaches yes. Conversely,
+a computation reaching yes gives a legal accepting run. There is
+no test for an empty queue during the simulation. Composing this
+construction with Section~\ref{sec:print} reduces tape acceptance
+to each form of matching in Theorem~\ref{thm:main}.
+
+\newpage
+\subsection{The formal diagonal on valid inputs}\label{sec:formal}
+The formal argument uses the project's earlier simulation of tree
+programs. It proves a contradiction for each proposed machine
+without assuming an undecidability theorem for the source model.
+
+\paragraph{Two encodings.}
+Let $C(c)$ be the \old{AdvLoad.lean\#L234}{tree of a controller}.
+It contains its size, start state and, for every state in order,
+the final bit followed by the four successors. For a tree $x$
+the internal queue uses $F(B(x))$. With $E$ replacing each bit
+$b$ by $1b$ and $F(w)=E(w)0$, put
+\[
+   B(e)=\epsilon,\qquad B((s,t))=F(B(s))E(B(t)).
+\]
+The proposed matching machine instead reads the public prefix
+word $\operatorname{out}(P)$ of Section~\ref{sec:print}.
+Write $L(c)$ for the controller obtained by prepending a loader
+of $F(B(C(c)))$ to $c$. The \old{AdvLoad.lean\#L221}{loader lemma}
+says $L(c)$ accepts from empty exactly when $c$ accepts from
+that initial queue. A \old{AdvLoad.lean\#L308}{finite program}
+builds $C(L(c))$ from $C(c)$, prefixing the puts in reverse
+construction order so the bits are written forwards.
+
+\paragraph{Composition.}
+Fix the deterministic tape machine $D$ and a desired halt bit $b$.
+Let $\mathcal E(c)$ denote our equation. For a controller $c$,
+put $P_c=\mathcal E(L(c))$. A tree program $p$ on $C(c)$ does
+the following.
+\begin{enumerate}
+\item Build $C(L(c))$ and print the bits of $\operatorname{out}(P_c)$
+as a list of Boolean trees.
+\item Simulate $D$ on these bits for any finite number of steps,
+including zero. Keep a result only at halt bit $b$.
+\end{enumerate}
+By \old{AdvTape.lean\#L230}{\texttt{simulate}} and
+\old{AdvTape.lean\#L261}{\texttt{afterPrinter}}, existence of an
+output is exactly reachability of that halt. The printer can
+neither block on a valid code nor supply a wrong input.
+By \old{AdvTape.lean\#L270}{\texttt{to\_queue}} there is a single
+controller $q$ which accepts from $F(B(x))$ exactly when $p$
+has an output on $x$. Here $p$ was constructed for all controllers
+before $q$ was chosen.
+
+\paragraph{Specialization.}
+Put $x=C(q)$ and let $S$ be any of the three solution predicates.
+The resulting input $P_q$ satisfies the promise and
+\[
+\begin{aligned}
+ D\text{ reaches }b\text{ on }\operatorname{out}(P_q)
+ &\iff p\text{ has an output on }C(q)\\
+ &\iff L(q)\text{ accepts}\iff S(P_q).
+\end{aligned}
+\]
+For a decider on promised inputs, choose $b=\mathrm{no}$.
+Halting is required there and deterministic halts are unique.
+Hence the left side is equivalent to $\neg S(P_q)$, a contradiction.
+This proves Theorem~\ref{thm:main}. Choosing yes also rules out
+a recognizer of precisely the negative instances for ordinary
+closed solvability. No behaviour is required on malformed inputs.
+
+\lean{\old{AdvTape.lean\#L319}{The diagonal}, \qf{Machine}{the three compiler instances}.}
+
+\newpage
+\section{Scope and verification}\label{sec:scope}
+The proof works for a single equation of functional result type
+and a fixed target. The unknown has unbounded arity across the
+family. The count $41+4m$ concerns the syntax sent to the printer.
+Reducing a sharing redex can copy a call. A restriction to one
+occurrence in long normal form leads to a different problem.
+The project's \src{research/once_five/boundary/README.md}{separate
+proof} gives a decision procedure through order six under that
+restriction. The present reduction makes no claim about simple
+or polymorphic retractions.
+
+\paragraph{What is verified.}
+Use the namespace \texttt{Matching.Adversary.Five} at
+\qf{Machine}{revision \texttt{3a280d3}}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Closed and open equivalence & \ql{Equation}{100}{\texttt{reduction}}, \ql{Equation}{103}{\texttt{open\_reduction}}\\
+Input restrictions and pure witnesses & \ql{Bounds}{79}{\texttt{shape}}, \ql{Bounds}{86}{\texttt{pure\_reduction}}\\
+Printed occurrences and operations & \ql{Occurrences}{86}{\texttt{unknown\_occurrences}}, \ql{Occurrences}{89}{\texttt{length\_ports}}\\
+Log recovery and compilation & \ql{Recover}{94}{\texttt{recover\_valid}}, \ql{Recover}{114}{\texttt{compile\_valid}}\\
+Stability for open solutions & \ql{Stable}{197}{\texttt{recover\_open\_same}}\\
+Printer and tape reduction & \ql{Printer}{94}{\texttt{print\_equation}}, \ql{Machine}{37}{\texttt{tape\_reduction}}\\
+Decision and recognition & \ql{Machine}{46}{\texttt{undecidable}}, \ql{Machine}{58}{\texttt{negative\_unrecognizable}}\\
+Other conventions & \ql{Machine}{50}{\texttt{open\_undecidable}}, \ql{Machine}{54}{\texttt{pure\_undecidable}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+With Lean 4.36.0 on the path, including its export tools and Nanoda,
+run from the repository root with Python 3.12
+\begin{verbatim}
+python3 -B scripts/reproduce.py queue-five
+\end{verbatim}
+This checks the 66-module closure of \qf{Controls}{\texttt{QFControls}},
+the \src{research/queue_five/axioms.json}{exact axiom sets} of 413
+local theorems and a fresh kernel replay. The same theorem roots are
+exported for Lean and Nanoda. Finite checks compare six printed
+equations against a separate decoder. These examples supplement
+the universal proofs. The tape sweep in Section~\ref{sec:machine}
+is an ordinary alternative to the formal simulation.
+
+\paragraph{Context.}
+The result contradicts the decidability claim in
+Stirling~\cite{stirling}. A flaw in a size estimate alone would not
+prove this. The argument above uses neither that estimate nor the
+Post correspondence reduction. Codex produced the project text and
+local proofs. Internal AI reviews do not constitute external peer
+review.
+
+\begingroup
+\small
+\begin{thebibliography}{5}
+\bibitem{tsukada} T. Tsukada.
+\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{\emph{Undecidability
+of Fifth-Order $\beta\eta$-Matching}}. Hexagon 2612.02069v1, 2026,
+Theorem 1.6 and Corollary 1.7.
+\bibitem{padovani} V. Padovani.
+\href{https://doi.org/10.1017/S0960129500003108}{Decidability of
+fourth-order matching}. \emph{Math. Structures Comput. Sci.}
+10 (2000), 361--372.
+\bibitem{tlca} P. Urzyczyn.
+\href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{Higher-order
+matching with many atoms}. TLCA Problem 21, 2007.
+\bibitem{register} TLCA 21 research project.
+\old{selector.md}{When can a register hide a bit?} See also \src{research/queue_five/README.md}{the obstruction
+for closed supplies}.
+\bibitem{stirling} C. Stirling.
+\href{https://lmcs.episciences.org/757/pdf}{Decidability of higher-order
+matching}. \emph{Logical Methods in Computer Science} 5(3:2), 2009.
+\end{thebibliography}
+\endgroup
+\end{document}

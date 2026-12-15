@@ -181,5 +181,25 @@ def controls():
     print("empty unrestricted shortcut and literal edge cases checked")
 
 
+def weakened_checks():
+    """Section 7 of the paper needs order and parity together."""
+    # Distinct data colours, each used once with the right parity and bit.
+    moves = [("+", 1), ("+", 0), ("+", 0), ("-", 0), ("-", 0), ("-", 1)]
+    out_of_order = linear(moves, [(2,), (1,), (0,)])
+    assert not correct(out_of_order)
+    assert [(mode, score) for mode, score in tests(out_of_order) if score != 1] == [(DATA, 0)]
+
+    # Remove parity from data labels on both sides of a reference.
+    def erase(c):
+        return data(c[1][0], 0) if c[0] == "data" else c
+
+    pair = linear([("+", 1), ("+", 1), ("-", 1)], [(0, 1)])
+    merged = [([(erase(c), t) for c, t in uses], [erase(c) for c in new])
+              for uses, new in pair]
+    assert not passes(pair) and passes(merged) and not correct(merged)
+    print("Both weakened word tests admit an invalid plan.")
+
+
 if __name__ == "__main__":
     controls()
+    weakened_checks()

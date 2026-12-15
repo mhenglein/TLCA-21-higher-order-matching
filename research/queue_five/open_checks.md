@@ -1,4 +1,8 @@
-# Evidence for the order-five equation
+# Worker evidence for the order-five equation
+
+These are the historical checks before integration. Use
+[the current instructions](integration.md) for Lean 4.36.0 on both
+builds and the pinned axiom inventory.
 
 [Verified source f33e42d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/f33e42d2664c7c6ca26928ed1d968eecb2e30f5e)
 on `codex/tlca21-queue-five`, based on

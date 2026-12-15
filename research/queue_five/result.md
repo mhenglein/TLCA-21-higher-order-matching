@@ -5,8 +5,12 @@ A finite binary queue controller can be compiled into one matching
 equation. It has a solution precisely when the controller can run
 from an empty queue to an accepting state with an empty queue.
 The compilation, both implications and the tape-machine consequence
-have [Lean proofs](QFMachine.lean) on this branch. See
-[checks and limits](open_checks.md) for the exact replay scope.
+have [Lean proofs](QFMachine.lean#L37). See the
+[paper](../../paper/queue-five.pdf), [LaTeX](../../paper/queue-five.tex),
+[source bundle](../../paper/queue-five-source.zip),
+[current verification](integration.md) and [worker checks](open_checks.md).
+[Tsukada's earlier proof](https://hexagonmath.org/pdf/2612.02069v1#page=4)
+uses binary Post correspondence. The queue reduction is independent.
 
 For example, a controller may allow only **put 1, get 1** before
 it accepts. The put binds two new names, one for the next state
@@ -53,7 +57,7 @@ term must be closed, use only o, contain no constants and have peak
 exactly five. In particular, forbidding all constants in solutions
 does not affect any instance produced here.
 
-For the [project prefix code](../undecidability/AdvQuote.lean#L433),
+For the [project prefix code](../undecidability/AdvQuote.lean#L441),
 no deterministic tape machine decides solvability on all inputs
 with the promise `Restricted` of [QFBounds](QFBounds.lean).
 The promise includes the type, exact target, signature and input
@@ -88,7 +92,8 @@ functions only. It gets no fresh ground endpoint.
 * [The delimiter](word.md) separates the remaining references
   from the counts made while checking them. Reentry counts both
   total uses of a name and uses before the next name. Exactly one
-  of each forces the order of use. Parity prevents several data
+  of each forces the order of use. Once the two lists of data
+  agree in order, alternating put parity prevents several data
   names from passing as one get.
 * [The printer](machine.md) uses only the finite table. The solution
   test never enters the printer.
@@ -209,8 +214,11 @@ fails the open test even when the problem has many solutions.
 This work uses the local queue proof and local computability argument
 only. The [older obstruction](README.md) still applies to its
 closed supplies. The independent fifth-order result uses a different
-interface and score. There is no single-occurrence claim, arity
-bound independent of the controller, or lower-order classification.
+interface and score. There is no arity bound independent of the
+controller. For a single occurrence in long normal form, the
+[separate decision proof](../once_five/rigid/RigidSix.lean#L61)
+covers unknowns through order six. The order-five queue result
+uses many occurrences.
 
 One next question is how many structural rows are essential.
 The proof already avoids using the four Count rows for extraction.

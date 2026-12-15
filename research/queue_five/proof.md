@@ -323,12 +323,12 @@ the two new binders introduced recursively at each step. There are
 at most six other free function names at any subterm. Choose F as the
 subtypes of the unknown. Substitute the root operations, leaving
 their answer results unevaluated. In
-[actBody](../undecidability/AdvDirectOps.lean#L382) every child use
+[actBody](../undecidability/AdvDirectOps.lean#L381) every child use
 expands from `callTm` on a fixed pair of `tokenTm` terms. These are
 [closed expressions](../undecidability/AdvCode.lean#L138) independent
 of all registers. This includes the preliminary sample. Expand calls
 inside the child before using its functional result. Each expansion
-descends to a shorter plan. The finite [outer fold](../undecidability/AdvDirectWitness.lean#L34)
+descends to a shorter plan. The finite [outer fold](../undecidability/AdvDirectWitness.lean#L35)
 poses no extra requirement. This proves the expansion property
 except for the order bound on the tokens.
 
