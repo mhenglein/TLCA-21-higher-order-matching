@@ -1,0 +1,421 @@
+# Order five for the identity child
+
+Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7729385009),
+based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
+This is a separate investigation from the earlier calibration count.
+
+**Result so far.** [One-marker tests](#a-failed-test-for-a-single-marker)
+admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)
+can miss a changed label at a callback. Both are ordinary negative
+results about specific constructions. The order-five question for J
+remains open here.
+
+## Question and route
+
+Can a single unknown of order five, with repetitions, already give
+undecidability with fixed target `J = λg. g (λx. x)`? Work modulo
+αβη. Inputs and positive witnesses should be pure over one atom o.
+The converse must allow arbitrary well-typed replacements, extra atoms
+and rigid symbols. See the [problem](../../../research/problem.md).
+Order starts at one. With `S = o → o`, the type of g is `S → o` of
+order three. J has order four.
+
+The [existing proof](../../../research/fixed_target/branch.md) uses
+Takeshi Tsukada's [reduction](https://hexagonmath.org/pdf/2612.02069v1)
+and uses an order-six unknown. His [state-depth tests](https://hexagonmath.org/pdf/2612.02069v1#page=36)
+can count a nested call by producing two successive constructors.
+A constant success marker loses that distinction. The order-six proof
+uses three unary arguments in a state to recover the upper bound.
+
+Aim for a replacement for these state checks, extraction of a labelled
+sequence and visit order, and verification of the source constraints
+on that one structure. The [product and transfer](../../../research/fixed_target/child.md)
+then give one J equation and an extension to other closed children.
+Those steps alone cannot supply extraction.
+
+## A failed test for a single marker
+
+Consider a different representation in which a site supplies a bit
+and three unary slots. A re-entry changes that site's bit. One might
+try to read off the presence of a changed bit at the end of the term.
+With arrows curried the types are
+
+```text
+P = o → o → o              order 2
+C = P → S → S → S → o      order 3
+A = C → o                  order 4
+X = A → A → C → o          order 5
+```
+
+Write 0,1 for first and second projection at P. In the following
+two-site candidate, f and h stand for triples of slots, given in
+the order O,V,U.
+
+```text
+λA B r. A (λp f. B (λq h. r k (fO ∘ hO) (fV ∘ hV) (fU ∘ hU)))
+
+ordinary     k = λx y. p (q x y) y
+alternative  k = λx y. p (q x y) (r 1 fO fV fU)
+```
+
+Both terms are closed, pure and of the specified type. Test against
+`g I` at ground type in fresh b,g, with I the identity, `K a = λu.a`
+and `Z = K b`. Write w for the three word arguments of the reader.
+Check the [shape, scrub, word and ring tests](../../../research/fixed_target/closed_children_overnight.md#2-the-20-calibration-tests)
+specialized to three channels, all six directed edges, no incoming
+state and every bit set to `λx y.b`. Both terms expose the same words
+and the reader never examines k. They pass all eleven. The ordinary
+bit test with both bits 0, all slots Z and reader `g (λx. k x b)`
+also passes.
+
+For every pair of different channels i,j use the following further row.
+Both allocators give bit 0, the i slot `λz. cb(1, j = K z)` and the
+j slot I. The inner call re-enters the same callback. All unmentioned
+slots in either call are Z. The reader returns `k (g wᵢ) (wⱼ b)`.
+With no mark both candidates take the first branch. After a switch at
+site B the second word returns the argument saved at B. After a switch
+at A the alternative invokes the reader with first-site slots alone.
+The j slot there already returns the saved argument. Thus **all six
+rows pass** even though the reader can be given a shorter word.
+
+To distinguish the terms enclose a call in `g (λy. ...)`. Let the reader
+return `k (wO y) (wV y)`. Use the following two allocators.
+
+```text
+A cb = cb 0 (λu. cb 1 Z I Z) I Z
+B cb = cb 0 I Z Z
+```
+
+The O word switches at A. The ordinary V word then rejects at B.
+The alternative reads V at A alone and returns y. This refutes the
+inference from these eighteen guards to faithful reading under a single
+switch. It is a counterexample to this proposed replacement only.
+
+[The typed check](bypass.py) uses the existing long normalizer and a
+200,000 step budget per normalization. From the repository root run
+
+```sh
+python3 -B experiments/closed_children_overnight/j_five/bypass.py
+```
+
+## A limit on uniform tests with projection states
+
+**Ordinary proof for review.** Keep the four-word terms and the First
+and Next queries of [Tsukada, Sections 2.1 and 2.3](https://hexagonmath.org/pdf/2612.02069v1#page=22).
+Use the [J product](../../../research/fixed_target/child.md) to combine
+tests. The following result rules out a class of replacements for
+the state checks. It concerns a translation of **general 2OLS**. It
+does not say that the counterexample is generated by the PCP compiler.
+The source uses a genuine successor in its depth tests. This argument
+does not apply to that signature or the repository's unary-state proof.
+
+### Precise statement
+
+Use two labels α,β. In the rest of this note the types are
+
+```text
+D = o → o → o → o          order 2
+C = D → S → S → S → S → o  order 3
+A = D → C → o              order 4
+X = D → A → A → C → o      order 5.
+```
+
+Write πᵢ for the projections at D, indexed by 0,1,2. A canonical
+term starts with `λd Aα Aβ r`. Write s₀ = d. At each position j, in
+physical order, call the corresponding allocator on sⱼ₋₁ and
+`λsⱼ fⱼ. rest`. Here fⱼ stands for four unary slots. At the end call
+`r sₙ W_O W_V W_U W_R` with the O and R words in physical order
+and V and U in visit order, composed with the first position on
+the outside. Each position occurs once in each word.
+
+A **row** is a pure ground expression in b,g that must equal `g I`.
+A uniform test here makes one call `X d A A r`. Its parameters are
+pure terms in b,g. Also allow that call under a fixed pure ground
+context built using b,g, for example inside `g (λy. ...)` with
+the parameters then allowed to use y. Formally it is enough to use
+a single hole of ground type under binders of ground type. The term
+around the hole contains no further X. The two allocators supplied to
+X are identical. We admit any of the following tests.
+
+1. The reader ignores its state. There is no condition on the root or
+   allocator.
+2. All callbacks receive the same fixed constant state `λx y z. L`,
+   with L independent of x,y,z. This includes forwarding the same
+   constant root unchanged.
+3. The root is a projection. Each time the allocator receives a
+   projection πᵢ, its use of the callback Φ factors through
+   `Φ π₀`, `Φ π₁` and `Φ π₂`. More precisely, for each i there is a
+   term in the row parameters and three variables of type
+   `S → S → S → S → o` such that substituting these three functions
+   gives `A πᵢ Φ` by βη conversion with Φ free. The term may duplicate,
+   discard, combine or nest them. The reader is arbitrary.
+
+The third case allows re-entry. In particular an allocator may forward
+the state on an ordinary call and use `κⱼ(k) = λx₀ x₁ x₂. k xⱼ xⱼ xⱼ`
+on a second call. On a projection this is πⱼ. The second condition
+likewise means that every call factors through the callback specialized
+to the fixed constant. We only need that factorization on reachable
+states, including the given root.
+
+**Proposition.** Suppose each of finitely many such uniform tests
+accepts every nonempty canonical term with both orders equal. With
+just these tests and the usual translations of First and Next, a
+false two-label instance has a pure closed solution. In fact the
+same two constraints work for every such list. With m tests of the
+third kind, length m+3 suffices.
+
+The five uniform structural queries in
+[Corollary 2.13](https://hexagonmath.org/pdf/2612.02069v1#page=22)
+fit here after replacing their ground literals a and c(a) by b and
+the success variable y and putting the call inside `g (λy. ...)`.
+They accept the indicated canonical terms. Count those queries among
+the uniform tests if they are used. No bound on the complexity of
+the uniform readers or the number of re-entries is needed.
+
+### Substitutions that replay a suffix
+
+Fix n ≥ 3 and consider the n−2 cuts `2 ≤ p < n`. Initially keep the
+labels arbitrary and both orders fixed. For each cut make a new
+candidate by changing only the state argument at the final reader.
+In the scope just after receiving sₚ and fₚ let Lₚ be a fresh,
+ordinary copy of the rest of the computation, except that the label
+at p+1 in the copy is α. In particular the copy calls r with its
+own final state. It does not use the change described next. It
+retains the prefix states and slots, with fresh binders for the
+remaining ones. All calls are finite simply typed syntax.
+
+In the original reader call use `λx₀ x₁ x₂. B₁` as the state,
+with the following abbreviations for ground expressions.
+
+```text
+N   = sₙ x₀ x₁ x₂
+Bₚ  = sₚ N Lₚ N
+Bⱼ  = sⱼ Bⱼ₊₁ N N          for j = p−1 down to 1
+```
+
+On projections this replaces the terminal state by the constant Lₚ
+precisely when the first nonzero callback state is π₁ at p. All
+other projection histories give the original state. If all callback
+states are the same constant the first application already returns
+that constant's value, as did N. And a reader ignoring the state
+erases the change. This disposes of the first two kinds of test.
+
+The main point is that **one passing test of the third kind can
+reject at most one of these n−2 candidates**. Simply counting calls
+of g in one final normal form would leave a gap. A callback can be
+used repeatedly and the different candidates can follow different
+paths. The simultaneous comparison below handles this issue.
+
+### The simultaneous comparison
+
+Use the three-colour model with ground values 0,1,2 and full function
+spaces, b = 0 and `g(f) = 1` if `f(2) = 2`, zero otherwise. A pure
+ground term in b,g returns 1 exactly when it converts to `g I`.
+Indeed a successful outer head must be g. Under it only the newly
+bound ground variable can return 2. A further g returns at most 1.
+Call 2 the pin.
+
+Compare tuples of values indexed by the original and all cuts. Use
+two relations on these tuples, before and inside the test on the pin.
+For the first relation require values denoted by terms in b,g. For
+the second allow one additional variable denoting the pin. Each
+component can use its own term. Denotable values are closed under
+application. At ground type the conditions are
+
+* **Inside.** If the original returns the pin then every variant
+  returns the pin.
+* **Before.** If the original returns 1 then all but at most one
+  variant return 1.
+
+At a function type, inside means sending inside-related arguments
+to inside-related results. Before means being inside-related and
+also sending before-related arguments to before-related results.
+At ground type the inside condition already follows for before
+tuples because no closed ground value in b,g is the pin.
+
+The same term on all sides preserves these relations under related
+assignments, by induction on terms. For abstraction use the inside
+case as well in proving the before case. Denotability follows by
+closing the environment with the given representatives. The only
+nontrivial fixed operation is g. It never returns the pin. If it
+accepts an argument in the original, apply the inside relation for
+that argument at the constant tuple of pins. Every variant is then
+accepted. This reasoning also works for using a related family of
+ground subexpressions under binders.
+
+The following details about **unary slots** are important. In a
+before tuple, if the original slot is identity, every variant is
+identity. This follows by testing at the pin, since in the long form
+of a unary term in b,g only its own parameter can give the pin.
+If the original slot returns 1 on both 0 and 1, all but at most one
+variant do so. Test at 0 and inspect the possible long forms
+`λz.z`, `λz.b` and `λz.g (λu.M)`. In the last case M has head u,
+z, b or g. On the two inputs 0,1 the last three heads cannot give
+the pin. Thus on these two inputs the only behaviours are identity
+and the two constants. The statement concerns these two inputs.
+For instance `λz.g (λu.z)` acts differently at the pin.
+
+**Local lemma.** Take a single ground term E(w) with a distinguished
+unary variable w and other free variables consisting of b,g, ground
+parameters and unary slots. Give the latter parameters and slots
+related assignments. Write Eⱼ for the term evaluated with component j
+of the assignments. Start with `Eⱼ(I)` in every component. For any
+one cut p, replace just its result by
+
+```text
+Eₚ(K (Eₚ(I))).
+```
+
+The resulting tuple remains related, for either relation.
+
+* Inside, if the original gives the pin, all `Eⱼ(I)` give the pin.
+  The tuple of identities with one constant pin still preserves the
+  pin. Apply term induction again.
+* Before, suppose the original gives 1. Normalize the common syntax
+  E(w) with the slots and w free. Its outer path follows unary slots
+  and w until reaching a ground parameter, b or g. If some original
+  slot on this path is constant on 0,1, take the first such one.
+  It must return 1. Every preceding slot is identity in every
+  component. Except for at most one component, this first constant
+  slot still returns 1. In each of those components `Eⱼ(I) = 1`.
+  If p is one of them, its new w returns 1, so that component still
+  succeeds. A final ground parameter is handled the same way by the
+  ground relation.
+* Otherwise all those slots are identities in every component, and b
+  cannot end a successful path. At a g head the original argument
+  passes the pin. With w = I, term induction inside gives success at
+  g in **every** component. The replacement may affect that argument
+  at p. This costs at most the one permitted failure.
+
+**Apply the lemma at the first switch.** Follow the physical syntax
+by induction on the remaining length, with any related tuples of the
+earlier slots. As long as all callback states so far are π₀, every
+candidate makes the same allocator call on the same incoming state.
+For each of the three projections compare the remaining callbacks
+applied to arbitrary related slots, in both relations. This suffices
+by the factorization of A and term induction. Thus the proof handles
+calls in the slot arguments themselves. It does not assume the
+allocator calls its callback just once.
+
+If the first nonzero state is π₂, or is outside the permitted cuts,
+no change can fire and the common remaining term preserves the
+relations. The same is true if the reader is reached with no switch.
+If the first nonzero state is π₁ at cut p, all later histories keep
+that prefix. Only the variant for p changes its terminal state in
+this continuation.
+
+Indeed, in the ordinary suffix after p, replace the final state by
+`λx₀ x₁ x₂. w (sₙ x₀ x₁ x₂)`. This defines the common E(w) of the
+lemma after inserting the uniform allocator and reader and reducing
+the prefix projections. Its only remaining parameters besides w,b,g
+are ground names and the earlier slots, including the slots at p.
+All later binders are internal to E. With w = I it is the original
+suffix. The copy Lₚ has precisely the value `Eₚ(I)` because both
+labels have the same allocator in this test. Thus the changed
+suffix at p is exactly `Eₚ(K (Eₚ(I)))`. The local lemma applies.
+A jump through an earlier slot is covered by the relation on that
+slot, even if it re-enters a callback with a different first switch.
+
+This finishes the induction. Term induction also covers the surrounding
+row context. Before, a successful test therefore excludes at most
+one cut. This is a bound per row, not per dynamic invocation.
+
+### A false constraint instance passes
+
+Use the following two constraints from
+[Definition 2.14](https://hexagonmath.org/pdf/2612.02069v1#page=22).
+
+```text
+First_≺({α})       Next({α}, {α}, 0)
+```
+
+The first visited position must carry α. The physically last α cannot
+be final and must be followed immediately by another α. No nonempty
+finite structure satisfies both.
+
+Choose n = m+3. In each uniform test the labels in
+both versions of the syntax can all be replaced by α, so we can choose the labels **after**
+excluding at most m cuts. Select one of the remaining cuts p. Take
+physical and visit order equal and the labels `αᵖ βⁿ⁻ᵖ`. Use the
+variant at p throughout.
+
+First reads the first V slot and succeeds. For clarity, here are the
+operations of [C2 for e = 0](https://hexagonmath.org/pdf/2612.02069v1#page=24).
+Use `g (λy. X π₀ Aα Aβ r)`. An ordinary call forwards its input k.
+The U and R slots are I. The other two slots and the reader are
+
+```text
+Oα = λu. k u (cb (κ₂ k) I I I I) u
+Oβ = λu. k u b u
+Vα = λu. cb (κ₁ k) I I I (K u)
+Vβ = I
+r k w = k (wV y) (wO b) (wR b).
+```
+
+On the ordinary call the terminal state is π₀. The V word visits
+every site. At any α it switches to π₁ and deposits the rest of
+the scan on R. For an α before p the switch is too early to change
+the reader. The O scan passes through that position. Its immediate
+successor is α, so the next switch selects R and returns the deposit.
+
+At p the terminal state instead returns Lₚ. This is the ordinary
+suffix with the next site labelled α. Its O scan therefore also
+switches to π₂ at that successor, retrieving the same deposit.
+The earlier R slot is still in scope. There is no extra outer V
+test of the new α. All actual positions after p are β and pass.
+Hence the result is y, proving the proposition. The substitution
+uses no extra symbol, type variable or capture. The J product now
+passes on a false instance.
+
+### Checks and boundary of the argument
+
+[replay.py](replay.py) builds the actual typed terms. From the root run
+
+```sh
+python3 -B experiments/closed_children_overnight/j_five/replay.py
+```
+
+The core has 33 rows. It includes Shape, Scrub, four Word and four
+Ring rows, one constant marker, three marked returns, three Wrap rows,
+three returns with all three arguments equal, all six directed versions
+of Cover, five structural queries, First and Next. The canonical
+sequences are ααβ, ααββ and αααβ. There is also a check of αααβ
+visiting 2,4,1,3. For each sequence both the original and the changed
+versions were checked. All four originals fail Next. All four changes
+pass the entire product. For the nontrivial visit order both α's before
+p still have actual α successors and the first visited position is α.
+
+Three additional rows help identify the boundary.
+
+* With the end bit 1, a genuine all-α sequence passes. The original
+  α-prefix followed by β still fails. Its last α has a wrong successor.
+* With root π₂ let the allocator send π₀ on π₂ and π₁ on either other
+  projection, with zero slots. The reader asks for `g (λx. k x x x)`.
+  This is a test of the third kind. It detects exactly the change at
+  cut 2. There the inner result is a further `g I`.
+* A **mixed** test detects every listed change. Inside `g (λy. ...)`
+  send π₀ on every ordinary call. Give out the O slot
+  `λu. cb (λx₀ x₁ x₂. b) (K y) Z Z Z`. The other slots are Z.
+  The reader returns `k (wO b) b b`. At the first site O now puts a
+  dead state into an earlier position while the last position still
+  has a live projection. In the original the first O slot returns y
+  on re-entry. Each altered selector looks first at the dead s₁.
+  This test is outside the proposition and fails even on the honest
+  length-one chain. It does not supply a solution to the problem.
+
+**PASS** on Python 3.9.6. Nine candidates including the positive
+all-α control, 36 rows each. All 324 individual results agree between
+β-normal η-long comparison and direct three-colour evaluation. Nine
+actual products were checked by long forms, including the positive
+control with the other end bit. Both evaluators share the typed term
+constructors. A strict evaluator originally exceeded the 200,000
+visit budget on unused branches. The direct model now delays its
+arguments. Both final checks raise an error on exhaustion at 200,000
+steps per term. No search, Lean build or full replay.
+
+**Open.** The obstruction uses a particular state representation and
+label-uniform tests. A successful repair could exploit mixed states,
+checks distinguishing labels, a different witness, or properties of
+the PCP image. An independent reader should first check the local
+lemma under re-entry and the repeated use of the original prefix
+variables in the copied suffix.
