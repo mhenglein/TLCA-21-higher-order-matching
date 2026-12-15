@@ -37,6 +37,11 @@ section 6 doubles the prescribed list at each step and fails the
 earlier criterion. Section 7 gives an obstruction to extending the
 condition to all supplies.
 
+**Replacing a call.** [A finite test](replacement.md) can also
+handle nonconjunctive supplies. It gives a bound of one retained
+order-four site per original request in an extended search.
+Three trials defeat all such replacements by first-order queries.
+
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
