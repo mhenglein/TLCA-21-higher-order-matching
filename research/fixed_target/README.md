@@ -67,7 +67,9 @@ jobs in the test. The [Lean theorem](FixedWordEdge.lean#L235)
 leaves `λh. h (λx. x)` unresolved. For that target, Lean
 [combines tests and allows just one occurrence](child.md). A
 [reduction from that one target](child.md#from-j-to-any-target-with-closed-arguments)
-reaches all remaining cases, regardless of their order.
+reaches all remaining cases, regardless of their order. A
+[separate state comparison](branch.md) recovers an exact depth test
+from two inequalities.
 
 ## One occurrence in one equation
 
