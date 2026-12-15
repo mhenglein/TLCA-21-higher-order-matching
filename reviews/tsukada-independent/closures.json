@@ -1,0 +1,621 @@
+{
+  "HOM.Theorem16.reduction": {
+    "declarations": 4418,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Manuscript.literal_reduction_correct",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Theorem16.instance_specification": {
+    "declarations": 2594,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Theorem16.pure_normal_solution": {
+    "declarations": 4645,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Manuscript.literal_reduction_correct",
+      "HOM.Manuscript.witness_tree",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Theorem16.effective_reduction": {
+    "declarations": 4947,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Manuscript.literal_many_one",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact",
+      "HOM.Surface.Judgment.language_exact"
+    ]
+  },
+  "HOM.Theorem16.encoded_stages": {
+    "declarations": 2925,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Manuscript.literal_factorization"
+    ]
+  },
+  "HOM.Theorem16.undecidable_on_outputs": {
+    "declarations": 5827,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.Computability.Diagonal.no_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact",
+      "HOM.Undecidability.no_machine_on_image"
+    ]
+  },
+  "HOM.Manuscript.literal_reduction_correct": {
+    "declarations": 4391,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Manuscript.literal_factorization": {
+    "declarations": 2516,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Manuscript.orderInput_correct": {
+    "declarations": 2771,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Manuscript.order_reduction_correct": {
+    "declarations": 3983,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Extraction.base_extraction_conversion",
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Manuscript.literal_many_one": {
+    "declarations": 4803,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact",
+      "HOM.Surface.Judgment.language_exact"
+    ]
+  },
+  "HOM.Manuscript.literal_undecidable": {
+    "declarations": 5822,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.Computability.Diagonal.no_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Surface.Judgment.conversion_exact",
+      "HOM.Surface.Judgment.language_exact",
+      "HOM.Undecidability.no_machine",
+      "HOM.Undecidability.no_machine_on_image"
+    ]
+  },
+  "HOM.Manuscript.witness_tree": {
+    "declarations": 3677,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Manuscript.decode_correct": {
+    "declarations": 4047,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct"
+    ]
+  },
+  "HOM.PCP.reduction_correct": {
+    "declarations": 4083,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct"
+    ]
+  },
+  "HOM.PCP.pcp_iff_constraints": {
+    "declarations": 2531,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.PCP.extract_correct": {
+    "declarations": 3972,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.PCP.empty_unsolvable": {
+    "declarations": 4086,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct"
+    ]
+  },
+  "HOM.constraints_reduction": {
+    "declarations": 3496,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Extraction.base_extraction_conversion": {
+    "declarations": 3372,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Surface.Judgment.language_exact": {
+    "declarations": 2055,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Surface.Judgment.conversion_exact"
+    ]
+  },
+  "HOM.Surface.Judgment.conversion_exact": {
+    "declarations": 822,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Computability.Diagonal.no_pcp_program": {
+    "declarations": 3084,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "HOM.Computability.Diagonal.no_program": {
+    "declarations": 5450,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct"
+    ]
+  },
+  "HOM.Undecidability.no_pcp_machine": {
+    "declarations": 3295,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program"
+    ]
+  },
+  "HOM.Undecidability.no_order_machine_on_image": {
+    "declarations": 4174,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program"
+    ]
+  },
+  "HOM.Undecidability.no_machine_on_image": {
+    "declarations": 5565,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.Computability.Diagonal.no_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct"
+    ]
+  },
+  "HOM.Undecidability.no_machine": {
+    "declarations": 5741,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.Computability.Diagonal.no_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "HOM.Undecidability.no_machine_on_image"
+    ]
+  },
+  "Matching.Scan.pair_iff": {
+    "declarations": 561,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [],
+    "other_roots_used": []
+  },
+  "Matching.Scan.single": {
+    "declarations": 620,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [],
+    "other_roots_used": [
+      "Matching.Scan.pair_iff"
+    ]
+  },
+  "Matching.Scan.equivalent": {
+    "declarations": 856,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [],
+    "other_roots_used": [
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.reduction": {
+    "declarations": 4358,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.open_reduction": {
+    "declarations": 4364,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.reduction",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.fifth": {
+    "declarations": 338,
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [],
+    "other_roots_used": []
+  },
+  "Matching.Scan.effective": {
+    "declarations": 2819,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "Matching.Scan.faithful": {
+    "declarations": 1733,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "Matching.Scan.language_bits": {
+    "declarations": 1769,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": []
+  },
+  "Matching.Scan.no_program": {
+    "declarations": 6006,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.effective",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.reduction",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.no_machine_on_image": {
+    "declarations": 6121,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.effective",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.no_program",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.reduction",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.fifth_undecidable": {
+    "declarations": 6144,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.effective",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.fifth",
+      "Matching.Scan.no_machine_on_image",
+      "Matching.Scan.no_program",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.reduction",
+      "Matching.Scan.single"
+    ]
+  },
+  "Matching.Scan.no_machine": {
+    "declarations": 6195,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "opaque": [
+      "String.Internal.append"
+    ],
+    "other_roots_used": [
+      "HOM.Computability.Diagonal.no_pcp_program",
+      "HOM.PCP.extract_correct",
+      "HOM.PCP.reduction_correct",
+      "Matching.Scan.effective",
+      "Matching.Scan.equivalent",
+      "Matching.Scan.fifth",
+      "Matching.Scan.fifth_undecidable",
+      "Matching.Scan.language_bits",
+      "Matching.Scan.no_machine_on_image",
+      "Matching.Scan.no_program",
+      "Matching.Scan.pair_iff",
+      "Matching.Scan.reduction",
+      "Matching.Scan.single"
+    ]
+  }
+}
