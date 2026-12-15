@@ -19,6 +19,12 @@ family](crossing.md) forces k! earlier senders to feed one later
 selector. Its exact width is max((k+1)·k! + 2, k·k! + 4). The left
 term and the unknown type vary. These are ordinary proofs for review.
 
+**A stopping criterion.** [Written occurrences](occurrences.md)
+bound how many tests each call sends to one child. The bound
+can be sharp. In particular the search terminates when the
+erased supplies use each formal argument at most once. Section 4
+also covers some duplicated arguments.
+
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can

@@ -237,4 +237,5 @@ only, pending review.
 The remaining problem is to bound the sequences of applications
 that keep the same global sources alive while adding and reusing
 local returns. An argument that only counts global sources would
-miss the return tests.
+miss the return tests. [A bound using written calls](occurrences.md)
+covers a class of supplies and is sharp at one step.
