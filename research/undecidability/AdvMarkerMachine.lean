@@ -1,4 +1,4 @@
-import AdvMarkerFragment
+import AdvMarkerQueue
 import AdvDirectMachine
 
 /-! # Printing both restrictions
@@ -127,7 +127,6 @@ theorem open_undecidable (j : Nat) (M : Machine) :
 theorem negative_unrecognizable (j : Nat) (M : Machine) :
     ¬ ∀ P, Marker.Single j P → (Stops M (output P) true ↔ ¬ Solvable P) :=
   (single j).negative_unrecognizable M
-
 
 /-- Both counts refer to the unique free variable at level zero. -/
 theorem one_atom_once (M : Machine) :

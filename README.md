@@ -16,15 +16,21 @@ To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L26
 python3 -B research/undecidability/check.py --direct
 ```
 
-This builds 47 modules and runs a fresh kernel replay. For local edits, add `--edit` to rebuild only affected files and audit axioms. This faster mode skips the replay. The [independent export check](research/undecidability/README.md#independent-export-check) also accepts `--direct`. It rebuilds those 47 modules and checks the same export with Lean and Nanoda.
+This checks 35 modules and runs a fresh kernel replay. **For local edits**, use
+
+```sh
+python3 -B research/undecidability/check.py --direct --edit
+```
+
+This caches the build and checks the same 872 theorem axiom sets. It skips fresh replay. Use `--reuse` for cached builds with replay. The [independent export check](research/undecidability/README.md#independent-export-check) checks the same proof with Lean and Nanoda.
 
 **Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
 **[One occurrence and Church two suffice](research/undecidability/numeral.md).** At order nine, [Lean proves undecidability for every fixed Church numeral at least two](research/undecidability/AdvNumeralMachine.lean#L196). The unknown occurs once before and after normalization. [Excluding a single answer](research/undecidability/AdvAvoid.lean#L202) handles nested calls and preserves the target.
 
-The [observer argument](research/undecidability/marker.md) also gives [one call at order nine](research/undecidability/AdvMarkerMachine.lean#L133) with target `λf x g. g (f (f x))`. Its [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). All these results allow a single atom.
+The [observer argument](research/undecidability/marker.md) also gives [one call at order nine](research/undecidability/AdvMarkerMachine.lean#L132) with target `λf x g. g (f (f x))`. Its [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). All these results allow a single atom.
 
-**How simple can the registers be?** With one input changing from one to two, an enabled slot echoes the input. A disabled slot returns one both times. [Lean proves](research/undecidability/AdvFactorMask.lean#L319) that preserving even these four answers requires an interface of order four. This [limit](research/undecidability/factor.md) applies to replacing the guarded registers in this proof.
+**How simple can the registers be?** With one input changing from one to two, an enabled slot echoes the input. A disabled slot returns one both times. [Lean proves](research/undecidability/AdvFactorMask.lean#L314) that preserving even these four answers requires an interface of order four. This [limit](research/undecidability/factor.md) applies to replacing the guarded registers in this proof.
 
 The [earlier order-eight proof](research/undecidability/packed.md) uses two atoms and accounts for [returns to older continuations](research/undecidability/control.md). Its [order-ten refinement](research/undecidability/origin.md) identifies the source of an observed value.
 
@@ -197,8 +203,10 @@ Run each proof in its own environment from the repository root. The independent 
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
 | [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
 
-For the independent result, start with `--direct`. Its 47 modules
-include the queue reduction, printer and diagonal argument. To recheck
+For the independent result, start with `--direct`. Its 35 modules
+include the queue reduction, printer and diagonal argument. To check just
+the [machine argument](research/undecidability/diagonal.md#the-general-machine-argument),
+use `--diagonal`. Its 11 modules use no matching definitions. To recheck
 edits, use `python3 -B research/undecidability/check.py --direct --edit`.
 This caches local objects, checks the axioms and skips fresh replay.
 Use `--reuse` to include replay with trusted local objects. The fixed-target

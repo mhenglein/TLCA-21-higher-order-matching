@@ -80,25 +80,7 @@ theorem bScript (level : Nat) (h : Control s c) :
   have b := bRecord level h (r := fun i => Paths.kill (arena (c i))) ⟨.kill,g,g⟩ .close
   exact b.node ((bHitRows level h).append (bGuardRows level h))
 
-end Matching.Adversary.Run.Print
-
 /-! Construct the exact syntax, including the one constant target. -/
-namespace Matching.Adversary.Run.Print
-
-open Source Run
-open Arena Arena.Code Probe Arena.Paths
-open Trim (C U A o)
-open Powers (numeral)
-open Run.Tree (node nil)
-variable {I J X Y : Type} {s : I → Run.Tree} {d m n k : Nat} {Γ Δ : Ctx} {a b : Ty}
-variable {f g t : I → Raw} {u v : I → Ty} {k' d' : I → Nat}
-variable {c : I → Controller}
-variable {x y : Channel (width c)} {u' : ∀ i, Both (width c i) → Raw}
-open Colours (Hue)
-variable {z : I → Raw} {mode : Modes (width c)}
-open Probe.Level (one two)
-variable {r : Rows c}
-
 def compactR (level : Nat) (c : Controller) (l : List (Record c)) :=
   l.foldr (fun i v => app (recordR level c i) v) (closed Pack.unitTm (level+1))
 

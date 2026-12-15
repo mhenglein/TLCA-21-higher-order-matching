@@ -2,92 +2,6 @@ import AdvBareWitness
 
 /-! # Compressing the test list to one fixed pure target -/
 
-/-! Collapse every row to one step on a three-valued counter.
-    An accepted step must reflect the value two. Squaring prevents
-    a hot constant from replacing the two supplied by the tail. -/
-namespace Matching.Adversary.Arena.Code.Pack
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
-inductive Kind where
-  | close
-  | guard
-  | hit
-
-abbrev Item (D : Type) := Kind × Row D 1
-
-def script (B : Board D) (P : Palette D) : List (Item D) :=
-  (.close,kill B) ::
-    ((acceptRows B P).map (fun r => (.hit,r)) ++ (guardRows P).map (fun r => (.guard,r)))
-
-def probe : Kind → Wire → Level
-  | .close, w => w two
-  | .guard, w | .hit, w => w one
-
-def tail : Kind → Wire → Level → Level
-  | .hit, w => w
-  | .guard, _ | .close, _ => id
-
-def step (k : Kind) (w : Wire) (x : Level) :=
-  let a := probe k w
-  (a.mul a).mul (tail k w x)
-
-def required : Kind → Wire → Prop
-  | .close, w => w two = one
-  | .guard, w => w one = one
-  | .hit, w => Fix w
-
-theorem square_two (x y : Level) :
-    (x.mul x).mul y = two ↔ x = one ∧ y = two := by
-  cases x <;> cases y <;> decide
-
-theorem detect {w : Wire} (s : Shape w) (k : Kind) (x : Level) :
-    step k w x = two ↔ required k w ∧ x = two := by
-  unfold step
-  rw [square_two]
-  cases k with
-  | close | guard => rfl
-  | hit =>
-    change w one = one ∧ w x = two ↔ Fix w ∧ x = two
-    constructor
-    · rintro ⟨a,b⟩
-      cases s with
-      | blank => cases b
-      | direct => exact ⟨id_fix,b⟩
-      | raised => cases x <;> cases b
-      | hot h => exact (h _ a).elim
-    · rintro ⟨a,rfl⟩
-      exact a
-
-def score (f : Wires D 1) (l : List (Item D)) :=
-  l.foldr (fun i x => step i.1 (f i.2) x) two
-
-theorem score_iff {f : Wires D 1} (s : ∀ r, Shape (f r)) (l : List (Item D)) :
-    score f l = two ↔ ∀ i ∈ l, required i.1 (f i.2) := by
-  induction l with
-  | nil => simp [score]
-  | cons i l ih =>
-    change step i.1 (f i.2) (score f l) = two ↔ _
-    rw [detect (s _),ih,List.forall_mem_cons]
-
-theorem passes (s : ∀ r, Shape (f r)) :
-    score f (script B P) = two ↔ Pass B (request B) f := by
-  rw [score_iff s]
-  simp only [script,List.forall_mem_cons,List.forall_mem_append,List.forall_mem_map,
-    required,acceptRows_iff,guardRows_iff]
-  exact ⟨fun ⟨k,h,g⟩ => ⟨fun {_} => h _,fun {_} => g _,k⟩,
-    fun a => ⟨a.close,fun _ h => a.yes h,fun _ g => a.no g⟩⟩
-
-end Matching.Adversary.Arena.Code.Pack
-
 /-! The finite score is exact on extracted positive data. In the
     other two uniform cases the first check rejects immediately. -/
 namespace Matching.Adversary.Arena.Code.Pack
@@ -101,59 +15,6 @@ open Powers (Counts numeral)
 variable {Γ Δ : Ctx} {a b : Ty}
 variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
   {v : Results d 1} {f : Wires (Fin d) 1}
-
-def mark : Kind → Model A → Model C
-  | .close, h => h (count 2)
-  | .guard, h | .hit, h => h (count 1)
-
-def next : Kind → Model A → Model C → Model C
-  | .hit, h => h
-  | .close, _ | .guard, _ => id
-
-def applyStep (k : Kind) (h : Model A) (x : Model C) : Model C :=
-  let a := mark k h
-  pass a (mult (mult a a) (next k h x))
-
-def total (v : Results d 1) (l : List (Item (Fin d))) :=
-  l.foldr (fun i x => applyStep i.1 (v i.2) x) (count 2)
-
-theorem measured {w : Wire} {h : Model A} (a : Acts w h) (k : Kind) {x t}
-    (b : Means x t) : Means (step k w x) (applyStep k h t) := by
-  have l : Means (probe k w) (mark k h) := by
-    cases k
-    · exact a.map Means.double
-    · exact a.map Means.unit
-    · exact a.map Means.unit
-  have r : Means (tail k w x) (next k h t) := by
-    cases k
-    · exact b
-    · exact b
-    · exact a.map b
-  have j := (l.mul l).mul r
-  obtain ⟨i,p,_⟩ := l
-  unfold applyStep
-  dsimp only
-  rw [p,pass_pos]
-  rw [p] at j
-  exact j
-
-theorem exact_total (p : ∀ r, Acts (f r) (v r)) (l : List (Item (Fin d))) :
-    Means (score f l) (total v l) := by
-  induction l with
-  | nil => exact Means.double
-  | cons i _ ih => exact measured (p _) i.1 ih
-
-theorem reads_two {x t} (p : Means x t) :
-    observeEnd t = some 2 ↔ x = two := by
-  constructor
-  · obtain ⟨i,rfl,rfl⟩ := p
-    unfold observeEnd
-    rw [read_count]
-    intro e
-    exact congrArg Level.of (Option.some.inj e : i.val = 2)
-  · rintro rfl
-    rw [p.small (by decide)]
-    exact read_count 2
 
 theorem total_iff (p : Term (language B) A v) :
     observeEnd (total v (script B P)) = some 2 ↔
@@ -188,34 +49,8 @@ theorem total_iff (p : Term (language B) A v) :
   · obtain ⟨g,b,a⟩ := extract_gate k t
     exact (reads_two (exact_total a _)).trans ((passes b.shape).trans (read_pass a).symm)
 
-end Matching.Adversary.Arena.Code.Pack
-
 /-! The fold uses one call of the unknown per item. Each returned
     function is shared between both tests at a positive row. -/
-namespace Matching.Adversary.Arena.Code.Pack
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
-def markTm (k : Kind) (h : Tm Γ A) : Tm Γ C :=
-  .app h (numeral (match k with | .close => 2 | _ => 1))
-
-def nextTm (k : Kind) (h : Tm Γ A) (x : Tm Γ C) : Tm Γ C :=
-  match k with
-  | .hit => .app h x
-  | _ => x
-
-def stepTm (k : Kind) (h : Tm Γ A) (x : Tm Γ C) : Tm Γ C :=
-  let y := markTm k h
-  passTm y (Powers.join (Powers.join y y) (nextTm k h x))
-
 def link (k : Kind) : Tm Γ (Out ⇒ Target ⇒ Target) :=
   .lam (.lam (.lam
     (.app (.var (.vs (.vs .vz))) (.lam
@@ -230,19 +65,6 @@ def add (B : Board (Fin d)) (P : Palette (Fin d)) (i : Item (Fin d))
 
 def collect (B : Board (Fin d)) (P : Palette (Fin d)) (l : List (Item (Fin d))) :=
   l.foldr (add B P) unitTm
-
-theorem eval_step (k : Kind) (e : Assignment Counts Γ) (h : Tm Γ A) (x : Tm Γ C) :
-    eval dark e (stepTm k h x) = applyStep k (eval dark e h) (eval dark e x) := by
-  have a : eval dark e (markTm k h) = mark k (eval dark e h) := by
-    cases k <;> exact congrArg (eval dark e h) (eval_n e _)
-  have b : eval dark e (nextTm k h x) = next k (eval dark e h) (eval dark e x) := by
-    cases k <;> rfl
-  unfold stepTm
-  rw [eval_pass]
-  change pass (eval dark e (markTm k h)) (mult (mult (eval dark e (markTm k h))
-    (eval dark e (markTm k h))) (eval dark e (nextTm k h x))) = _
-  rw [a,b]
-  rfl
 
 theorem eval_link (k : Kind) (e : Assignment Counts Γ)
     (u : Model Out) (t : Model Target) (c : Model EndObs) :
@@ -277,32 +99,12 @@ theorem eval_collect (e : Assignment Counts [Unknown d])
     rw [eval_add]
     exact (p i.2 _).trans (ih (fun x => c (applyStep i.1 (v i.2) x)))
 
-end Matching.Adversary.Arena.Code.Pack
-
 /-! The right side is always λf x g. g (f (f x)). It has order
     three, the type of g changing the data atom to the answer atom. -/
-namespace Matching.Adversary.Arena.Code.Pack
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
-abbrev Result := U ⇒ o ⇒ (o ⇒ Ans) ⇒ Ans
-
 def readout : Tm Γ (Target ⇒ Result) :=
   .lam (.lam (.lam (.lam (.app (.var (.vs (.vs (.vs .vz)))) (.lam
     (.app (.var (.vs .vz))
       (.app (.app (.var .vz) (.var (.vs (.vs (.vs .vz))))) (.var (.vs (.vs .vz))))))))))
-
-def answer2 : Tm [] Result :=
-  .lam (.lam (.lam (.app (.var .vz)
-    (.app (.var (.vs (.vs .vz))) (.app (.var (.vs (.vs .vz))) (.var (.vs .vz)))))))
 
 theorem test (t : Tm [] Target) :
     Conv (.app readout t) answer2 ↔ eval dark nil t observeEnd = some 2 := by
@@ -354,21 +156,7 @@ theorem pure_fixed (M : Queue.Machine m) :
     exact ⟨σ,(packed_iff _ _ _).mpr q,s⟩
   · exact fun h => (fixed_reduction M).mpr (pure_implies h)
 
-end Matching.Adversary.Arena.Code.Pack
-
 /-! Constant-free matching against a single fixed term at order three. -/
-namespace Matching.Adversary.Arena.Code.Pack
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
 theorem bare_step (k : Kind) {h : Tm Γ A} {x : Tm Γ C} (p : Bare h) (q : Bare x) :
     Bare (stepTm k h x) := by
   have a : Bare (markTm k h) := ⟨p,bare_numeral _⟩

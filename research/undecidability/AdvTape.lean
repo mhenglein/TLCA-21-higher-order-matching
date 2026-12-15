@@ -1,6 +1,14 @@
-import AdvBinary
+import AdvLoad
+import AdvTreeBits
+import AdvMulti
 
-/-! # Simulating deterministic tape machines -/
+/-! # Tape simulation and a diagonal argument for any binary compiler -/
+
+namespace Matching.Adversary.Run
+
+def Accepts (p : Prog) (x : Tree) := ∃ t, Eval p x t
+
+end Matching.Adversary.Run
 
 /-! An ordinary deterministic one-tape machine. State and alphabet
 are arbitrary finite sets with distinguished input and halting symbols.
@@ -111,15 +119,7 @@ theorem rejects_iff {w : Source.Bits} {P : Prop} (h : DecidesAt M w P) :
     · exact k
     · exact False.elim (r (a.mp rfl))
 
-end Matching.Adversary.Run.Tape
-
 /-! Finite lookup and movement of the two stacks next to the head. -/
-namespace Matching.Adversary.Run.Tape
-
-open Source
-open Run.Tree
-variable {I X Y : Type} {s : I → Tree}
-
 theorem table {m n : Nat} {x : I → Fin m} {y : I → Fin n}
     (p : Num s (fun i => (x i).val)) (q : Num s (fun i => (y i).val))
     (f : Fin m → Fin n → Tree) : Builds s (fun i => f (x i) (y i)) := by
@@ -152,8 +152,6 @@ theorem head {l : I → List X} {e : X → Tree} (a : Series s (fun _ => e) l) (
 
 def code {n : Nat} (j : Fin n) := num j.val
 
-variable {M : Machine}
-
 def config (q : Config M) :=
   node (code q.state) (node (cells code q.left) (node (code q.scan) (cells code q.right)))
 
@@ -181,16 +179,8 @@ theorem move_program (r : Config M → State M) (a : Config M → Letter M)
   · exact p.node ((v.node l).node ((head u M.blank).node u.tail))
   · exact p.node (l.node (v.node u))
 
-end Matching.Adversary.Run.Tape
-
 /-! Simulate exactly as many tape steps as the tree program chooses.
 The last state has to be the requested halting state. -/
-namespace Matching.Adversary.Run.Tape
-
-open Source
-open Run.Tree
-variable {I X Y : Type} {s : I → Tree}
-variable {M : Machine}
 
 theorem event (M : Machine) (f : State M → Letter M → Tree) :
     Builds (config (M := M)) (fun q => f q.state q.scan) := by
@@ -256,3 +246,96 @@ theorem simulate (M : Machine) (b : Bool) :
     · exact (test_iff (endTest y)).mpr ⟨decide_eq_true e,rfl⟩
 
 end Matching.Adversary.Run.Tape
+
+/-! The diagonal uses no matching syntax. A program for the negative
+instances would yield a controller accepting its own code precisely
+when it does not accept that code. -/
+namespace Matching.Adversary.Run
+
+open Source
+variable {I : Type} {s : I → Tree}
+
+def acceptsInput (c : Controller) (x : Tree) :=
+  Queue.Runs c.machine c.machine.start (frame (bits x))
+
+theorem afterPrinter {f : I → Tree} (a : Builds s f) (p : Prog) :
+    ∃ q : Prog, ∀ i, Accepts q (s i) ↔ Accepts p (f i) := by
+  obtain ⟨r,h⟩ := a
+  refine ⟨.seq r p, fun i => ⟨?_,?_⟩⟩
+  · rintro ⟨v,u,e,b⟩
+    exact ⟨v,(h i).eq e ▸ b⟩
+  · rintro ⟨v,b⟩
+    exact ⟨v,f i,(h i).out,b⟩
+
+theorem to_queue (p : Prog) :
+    ∃ c : Controller, ∀ x, Accepts p x ↔ acceptsInput c x := by
+  obtain ⟨q,h⟩ := tree_machine (.seq p .erase)
+  obtain ⟨c,a⟩ := one_queue q
+  refine ⟨c,fun x => Iff.trans ?_ (a (bits x))⟩
+  rw [h]
+  constructor
+  · rintro ⟨v,b⟩
+    refine ⟨.nil,⟨v,b,rfl⟩,?_⟩
+    funext i
+    simp [single,blank,set,bits]
+  · rintro ⟨_,⟨v,b,_⟩,_⟩
+    exact ⟨v,b⟩
+
+theorem no_negation {Q : Prop} (h : ¬Q ↔ Q) : False :=
+  let a : ¬Q := fun b => h.mpr b b
+  a (h.mp a)
+
+end Matching.Adversary.Run
+
+/-! Any exact binary printer from controllers inherits the diagonal.
+    Separate the input promise from the interpretation of the output. -/
+namespace Matching.Adversary.Run
+
+open Source
+open Tape (Machine Stops DecidesAt simulate rejects_iff)
+variable {X : Type} {s : X → Tree} {code : X → Bits} {yes good : X → Prop}
+
+structure Compiler (code : X → Bits) (good yes : X → Prop) where
+  build : Controller → X
+  printer : Words controllerCode (fun c => code (build c))
+  promise : ∀ c, good (build c)
+  correct : ∀ c, Queue.acceptsQueue c.machine ↔ yes (build c)
+
+variable (a : Compiler code good yes)
+include a
+
+theorem Compiler.reduction (M : Machine) :
+    ∃ F : Bits → X, Words (cells truth) (fun x => code (F x)) ∧
+      ∀ x, good (F x) ∧ (Stops M x true ↔ yes (F x)) := by
+  obtain ⟨p,h⟩ := simulate M true
+  obtain ⟨c,q⟩ := to_queue p
+  let input := fun w : Bits => preload c (frame (bits (cells truth w)))
+  have v : Builds (cells truth) (fun w => controllerCode (input w)) :=
+    build_preload _ (fun _ => c) _ (Builds.const _ _) (Builds.input _).frame_bits
+  refine ⟨fun w => a.build (input w),a.printer.along input v,fun w => ⟨a.promise _,?_⟩⟩
+  exact (h w).symm.trans ((q _).trans
+    ((preload_iff c _).symm.trans (a.correct (input w))))
+
+theorem Compiler.self (M : Machine) (b : Bool) :
+    ∃ z, good z ∧ (Stops M (code z) b ↔ yes z) := by
+  obtain ⟨p,h⟩ := simulate M b
+  let loaded := fun c => preload c (frame (bits (controllerCode c)))
+  have v : Builds controllerCode (fun c => controllerCode (loaded c)) :=
+    build_preload _ id _ (Builds.input _) (Builds.input _).frame_bits
+  obtain ⟨q,k⟩ := afterPrinter (a.printer.along loaded v) p
+  obtain ⟨c,u⟩ := to_queue q
+  exact ⟨a.build (loaded c),a.promise _,
+    (h _).symm.trans ((k c).symm.trans ((u _).trans
+      ((preload_iff c _).symm.trans (a.correct _))))⟩
+
+theorem Compiler.undecidable (M : Machine) :
+    ¬ ∀ z, good z → DecidesAt M (code z) (yes z) := by
+  obtain ⟨z,r,h⟩ := a.self M false
+  exact fun v => no_negation ((rejects_iff (v z r)).symm.trans h)
+
+theorem Compiler.negative_unrecognizable (M : Machine) :
+    ¬ ∀ z, good z → (Stops M (code z) true ↔ ¬ yes z) := by
+  obtain ⟨z,r,h⟩ := a.self M true
+  exact fun v => no_negation ((v z r).symm.trans h)
+
+end Matching.Adversary.Run

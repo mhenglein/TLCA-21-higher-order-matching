@@ -3,6 +3,145 @@ import AdvColourChoice
 
 /-! # Classifying the Boolean tables of the switches -/
 
+/-! Split at the first occurrence of a letter, uniformly in all
+switch settings. Its prefix remains admissible. -/
+namespace Matching.Adversary.Trace
+
+variable {J : Type}
+
+theorem same_emit (s : Bits J) (e d : Ops) (w : Word J) (x : Base)
+    (h : ∀ i, has w i → e i = d i) : emit s e w x = emit s d w x := by
+  induction w generalizing x with
+  | empty => rfl
+  | letter j => exact congrFun (h j rfl) x
+  | seq a b p q =>
+    rw [emit,emit,q _ (fun i k => h i (Or.inr k)),p _ (fun i k => h i (Or.inl k))]
+  | gate i b p =>
+    rw [emit,emit,p _ h]
+
+structure Split (w : Word J) (i : Nat) (a b : Word J) : Prop where
+  fine : Fine a
+  fresh : ¬ has a i
+  tail : inside b w
+  atRun : ∀ s e x, emit s e w x = emit s e a (e i (emit s e b x))
+
+theorem Split.append {w a b : Word J} {i : Nat} (h : Split w i a b) (r : Word J) :
+    Split (.seq w r) i a (.seq b r) := by
+  refine ⟨h.fine,h.fresh,?_,?_⟩
+  · intro j k
+    rcases k with p|q
+    · exact Or.inl (h.tail _ p)
+    · exact Or.inr q
+  · intro s e x
+    rw [emit,emit,h.atRun]
+
+theorem Split.prepend {w a b : Word J} {i : Nat} (h : Split w i a b)
+    {r : Word J} (f : Fine r) (p : ¬ has r i) : Split (.seq r w) i (.seq r a) b := by
+  refine ⟨.seq f h.fine,fun k => Or.elim k p h.fresh,fun j k => Or.inr (h.tail j k),?_⟩
+  intro s e x
+  rw [emit,emit,h.atRun]
+
+theorem first {w : Word J} (f : Fine w) (i : Nat) (h : has w i) :
+    ∃ a b, Split w i a b := by
+  induction f with
+  | empty => cases h
+  | letter j =>
+    obtain rfl : i = j := h
+    exact ⟨.empty,.empty,.empty,fun p => p,fun _ p => p.elim,fun _ _ _ => rfl⟩
+  | @seq a b fa _ l r =>
+    by_cases p : has a i
+    · obtain ⟨_,_,k⟩ := l p
+      exact ⟨_,_,k.append b⟩
+    · obtain ⟨_,_,k⟩ := r (Or.resolve_left h p)
+      exact ⟨_,_,k.prepend fa p⟩
+  | @more a b j _ d l =>
+    obtain ⟨_,_,k⟩ := l (Or.elim h id (d i))
+    exact ⟨_,_,k.append (.gate j b)⟩
+
+def fill (w : Word J) : Nat → Word J
+  | 0 => w
+  | j+1 => .letter j
+
+theorem fill_fine {w : Word J} (p : Fine w) : ∀ i, Fine (fill w i)
+  | 0 => p
+  | _+1 => .letter _
+
+theorem emit_fill (s : Bits J) (e : Ops) (w u : Word J) (x : Base) :
+    emit s e (replaceLetters (fill u) w) x = emit s (insert (emit s e u) e) w x := by
+  rw [emit_replace]
+  exact same_emit _ _ _ _ _ (fun i _ => by cases i <;> rfl)
+
+theorem emit_id (s : Bits J) (e : Ops) (w : Word J) (x : Base) :
+    emit s e (replaceLetters (fill .empty) w) x = emit s (insert id e) w x :=
+  emit_fill _ _ _ _ _
+
+theorem ignore {w : Word J} (h : ¬ has w 0) (s : Bits J) (e : Ops)
+    (f g : Base → Base) (x : Base) :
+    emit s (insert f e) w x = emit s (insert g e) w x := by
+  apply same_emit
+  intro i p
+  cases i with
+  | zero => exact (h p).elim
+  | succ => rfl
+
+theorem reuse {w v : Word J} (p : inside v w) (u : Word J) :
+    inside (replaceLetters (fill u) v) (.seq u (replaceLetters (fill .empty) w)) := by
+  intro i t
+  obtain ⟨j,k,m⟩ := (has_replace _ _ _).mp t
+  cases j with
+  | zero => exact Or.inl m
+  | succ j => exact Or.inr ((has_replace _ _ _).mpr ⟨j+1,p _ k,m⟩)
+
+/-! Recomputing p at the current endpoint can only add a suffix
+of old letters. This is the reason for using p id in both switches. -/
+theorem splice {w u : Word J} (p : Fine w) (q : Fine u) (j : J) :
+    ∃ t : Word J, Fine t ∧ ∀ s e x,
+      let a := use w s e
+      let h := fun y => emit s e u (a id y)
+      (if s j then a h x else a (fun _ => h x) x) = emit s e t x := by
+  by_cases m : has w 0
+  · obtain ⟨l,r,k⟩ := first p 0 m
+    let z := replaceLetters (fill .empty) w
+    let y := Word.seq u z
+    have b : Fine y := .seq q (p.replace _ (fill_fine .empty))
+    let v := replaceLetters (fill .empty) l
+    let a := Word.seq v y
+    let tail := replaceLetters (fill y) r
+    have g : Fine a := .seq (k.fine.replace _ (fill_fine .empty)) b
+    have f : inside tail a := fun i h => Or.inr (reuse k.tail y i h |>.elim id Or.inr)
+    refine ⟨_,.more j g f,?_⟩
+    intro s e x
+    have er (x) : emit s e z x = use w s e id x := emit_id _ _ _ _
+    have ey : emit s e y = fun x => emit s e u (use w s e id x) := by
+      funext t
+      rw [show y = Word.seq u z from rfl,emit,er]
+    have vq (d : Base → Base) (t : Base) :
+        emit s (insert d e) l t = emit s e v t :=
+      (ignore k.fresh _ _ _ id _).trans (emit_id _ _ _ _).symm
+    dsimp only
+    rw [← ey]
+    cases h : s j with
+    | false =>
+      simp only [Bool.false_eq_true,if_false,emit,h]
+      rw [← congrFun ey x]
+      change emit s (insert (fun _ => emit s e y x) e) w x = emit s e a x
+      rw [k.atRun,vq]
+      rfl
+    | true =>
+      simp only [if_true,emit,h]
+      change emit s (insert (emit s e y) e) w x = emit s e a (emit s e tail x)
+      rw [k.atRun,vq]
+      unfold tail a
+      rw [emit_fill s e r y x]
+      rfl
+  · refine ⟨_,p.replace _ (fill_fine .empty),?_⟩
+    intro s e x
+    rw [emit_id]
+    dsimp only [use]
+    split <;> exact ignore m _ _ _ _ _
+
+end Matching.Adversary.Trace
+
 /-! Every term with switched inputs produces a finite trace in the
 word language. Letters can include arbitrary higher-order probes
 once specialized to unary functions. -/
@@ -80,16 +219,9 @@ theorem word_form (σ : Bits J → Sub Γ []) (h : Supply σ) (v : Tm Γ C) :
   rw [eval_sub]
   exact a _ _ _
 
-end Matching.Adversary.Trace
-
 /-! Lengths of traces are sums of monomials in the activation bits.
 Repeated factors in a monomial and repeated monomials are allowed. -/
-namespace Matching.Adversary.Trace
-
-open Trim
 open Powers (numeral observe recognize up)
-
-variable {J : Type} {Γ : Ctx}
 
 def terms : Word J → List (List J)
   | .empty => []

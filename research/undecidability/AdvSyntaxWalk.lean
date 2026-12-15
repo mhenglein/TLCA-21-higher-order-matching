@@ -1,9 +1,8 @@
-import AdvRecipe
+import AdvCode
+import AdvProbeView
 
-/-! # Typed implementation of the controller -/
+/-! # Returning an answer through a continuation -/
 
-/-! Terms for the numerical tests. All indices in these small
-combinators are local. No rigid symbol occurs in them. -/
 namespace Matching.Adversary.Arena.Code
 
 open Probe Paths
@@ -11,61 +10,67 @@ open Probe.Level (one two big)
 open Powers (Model count dark nil)
 open Trim (C U A o)
 variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
+variable {B : Board (Fin d)} {P : Palette (Fin d)} {a : Act}
+  {s t : State d} {u : Replies d} {v : Port (Fin d)} {w : Children (Fin d)}
 
-def cleanTm : Tm Γ (C ⇒ C) :=
-  .lam (.lam (.lam (.app (.app (.var (.vs (.vs .vz))) (.lam (.var .vz)))
-    (.app (.app (.var (.vs (.vs .vz))) (.var (.vs .vz))) (.var .vz)))))
+theorem token_view (B : Board (Fin d)) (i : Name n) :
+    View (Gate B) (fun r => tokenBody r.mode (r.slots i)) :=
+  Or.inr (Or.inr ⟨_,mask_circuit B i,fun _ => body_reads _ _⟩)
 
-def watchTm (n : Nat) : Tm Γ (C ⇒ C ⇒ C) :=
-  .lam (.lam (.lam (.lam
-    (Powers.word (.app (.var (.vs (.vs (.vs .vz)))) (.lam (.var .vz)))
-      (.app (.app (.var (.vs (.vs (.vs .vz))))
-        (.lam (.app (.app (.var (.vs (.vs (.vs .vz)))) (.var (.vs (.vs .vz))))
-          (.var (.vs .vz))))) (.var .vz)) n))))
+def watch (y : Model C) (f : Model A) : Model A := fun x => pass y (f x)
 
-def passTm (v u : Tm Γ C) : Tm Γ C := .app (.app (watchTm 1) v) u
-def testTm (v u : Tm Γ C) : Tm Γ C := .app (.app (watchTm 3) v) u
+def stopRaw (B : Board (Fin d)) (m : Mode (Fin d)) (s : State d) : Model A :=
+  watch (sample s) (fun x => use (arithmetic s s (fun _ => id)) x (finish B m))
 
-def marksTm : {d : Nat} → (Fin d → Tm Γ C) → Tm Γ C → Tm Γ C
-  | 0, _, u => u
-  | _+1, x, u => testTm (x 0) (marksTm (fun i => x i.succ) u)
+def stepRaw (B : Board (Fin d)) (P : Palette (Fin d)) (a : Act)
+    (m : Mode (Fin d)) (s t : State d) (u : Replies d) : Model A :=
+  watch (sample s) (watch (sample t) (watch (u (B.ghost,B.ghost) (count 1))
+    (fun x => use (arithmetic s t u) x (visit B P a m))))
 
-theorem eval_n (e : Assignment Counts Γ) (n) : eval dark e (numeral n) = count n :=
-  funext fun _ => funext (Powers.eval_numeral _ _ _ _)
+def answer (f : Model A) : Model A := guardBox (d := 1) f
 
-theorem eval_clean (e : Assignment Counts Γ) (u : Tm Γ C) :
-    eval dark e (.app cleanTm u) = clean (eval dark e u) := rfl
+def done (B : Board (Fin d)) (m : Mode (Fin d)) (_g : Fin d) (s : State d) :=
+  answer (stopRaw B m s)
 
-theorem eval_pass (e : Assignment Counts Γ) (p u : Tm Γ C) :
-    eval dark e (passTm p u) = pass (eval dark e p) (eval dark e u) := rfl
+def join (B : Board (Fin d)) (P : Palette (Fin d)) (m : Mode (Fin d)) (_g : Fin d)
+    (a : Act) (s t : State d) (u : Replies d) := answer (stepRaw B P a m s t u)
 
-theorem eval_test (e : Assignment Counts Γ) (p u : Tm Γ C) :
-    eval dark e (testTm p u) = Probe.test (eval dark e p) (eval dark e u) := rfl
+theorem watch_ok {y} (h : ∃ i : Pos, y = count i.val) (f) : watch y f = f := by
+  obtain ⟨i,rfl⟩ := h
+  exact funext fun _ => pass_pos _ _
 
-theorem eval_marks (e : Assignment Counts Γ) (x : Fin d → Tm Γ C) (u : Tm Γ C) :
-    eval dark e (marksTm x u) = marks (fun i => eval dark e (x i)) (eval dark e u) := by
-  induction d with
-  | zero => rfl
-  | succ d ih =>
-    exact congrArg (Probe.test (eval dark e (x 0))) (ih (fun i => x i.succ))
+theorem answer_acts {f g} (h : Acts f g) : Acts f (answer g) := by
+  intro i
+  obtain ⟨j,k,l⟩ := h i
+  have t : answer g (count i.val) = clean (g (count i.val)) :=
+    offer_guard (d := 1) g (fun _ => i)
+  rw [t,k,clean_count]
+  exact ⟨j,rfl,l⟩
 
-theorem weaken (e : Assignment Counts Γ) (x : Model a) (t : Tm Γ b) :
-    eval dark (extend x e) (ren shift t) = eval dark e t := by
-  rw [eval_ren]
-  rfl
+theorem stop_acts (p : Reads v s) (B : Board (Fin d)) (m : Mode (Fin d)) :
+    Acts (stopAt B m v) (stopRaw B m s) := by
+  unfold stopRaw
+  erw [watch_ok (sample_ok p)]
+  intro i
+  have h := means_use p p (w := fun _ => id) (y := fun _ => id)
+    (fun _ x => Means.id x) i (finish B m)
+  rw [finish_eq] at h
+  exact h
 
-theorem eval_const (e : Assignment Counts Γ) (t : Tm [] a) :
-    eval dark e (sub empty t) = eval dark nil t := by
-  rw [eval_sub]
-  congr 1
-  funext _ i
-  cases i
+theorem step_acts {z} (p : Reads v s) (q : Reads z t) (h : ∀ i, Acts (w i) (u i))
+    (B : Board (Fin d)) (P : Palette (Fin d)) (a) (m) :
+    Acts (stepAt B P a m v z w) (stepRaw B P a m s t u) := by
+  unfold stepRaw
+  erw [watch_ok (sample_ok p),watch_ok (sample_ok q),watch_ok (child_ok h _)]
+  intro i
+  have k := means_use p q h i (visit B P a m)
+  rw [visit_eq] at k
+  exact k
 
 end Matching.Adversary.Arena.Code
 
-/-! Curried finite products of inputs, and the term for the wrapper. -/
+/-! Uniform failure and zero cases do not depend on which child
+is later inspected. In the positive case use the gate proof. -/
 namespace Matching.Adversary.Arena.Code
 
 open Probe Paths
@@ -73,150 +78,93 @@ open Probe.Level (one two big)
 open Powers (Model count dark nil)
 open Trim (C U A o)
 variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
 
-abbrev Inputs (d : Nat) (Γ : Ctx) := Fin d → Tm Γ C
-abbrev Body (d : Nat) (Γ : Ctx) :=
-  ∀ {Δ : Ctx}, Ren Γ Δ → Inputs d Δ → Tm Δ C
+variable {B : Board (Fin d)} {P : Palette (Fin d)} {a : Act}
+  {s t : Terms d n} {u : Results d (n+2)} {v : Results d n}
 
-def supply : {d : Nat} → Tm Γ (Box d) → Inputs d Γ → Tm Γ C
-  | 0, h, _ => h
-  | _+1, h, x => supply (.app h (x 0)) (fun i => x i.succ)
+def Response (B : Board (Fin d)) (v : Results d n) := View (d := 1) (Gate B) v
 
-def pack : {d : Nat} → {Γ : Ctx} → Body d Γ → Tm Γ (Box d)
-  | 0, _, f => f (fun j => j) Fin.elim0
-  | k+1, _, f => .lam (pack (d := k)
-      (fun ρ x => f (fun j => ρ (.vs j)) (Fin.cases (.var (ρ .vz)) x)))
+theorem response_of_gate {f : Wires (Fin d) n} (p : Gate B f)
+    (h : ∀ r, Acts (f r) (v r)) : Response B v :=
+  Or.inr (Or.inr ⟨_,Circuit.apply p (.input (0 : Fin 1)),fun r x => h r (x 0)⟩)
 
-def guardTm (t : Tm Γ (Box d)) : Tm Γ (Box d) :=
-  pack (fun ρ x => marksTm x (.app cleanTm (supply (ren ρ t) x)))
+theorem extract_gate {f : Formula (Row (Fin d) n) (Fin 1)}
+    (p : Circuit (Gate B) f) (h : Positive (d := 1) v f) :
+    ∃ w, Gate B w ∧ ∀ r, Acts (w r) (v r) :=
+  ⟨_,diag_gate p,fun r i => h r (fun _ => i)⟩
 
-theorem eval_supply (e : Assignment Counts Γ) (h : Tm Γ (Box d)) (x : Inputs d Γ) :
-    eval dark e (supply h x) = offer (eval dark e h) (fun i => eval dark e (x i)) := by
-  induction d with
-  | zero => rfl
-  | succ k ih => exact ih (.app h (x 0)) (fun i => x i.succ)
+theorem watch_fail {x : Row (Fin d) n → Model C} (h : ∀ r y, x r id y = none) :
+    Response B (fun r => watch (x r) (v r)) := by
+  left
+  intro r i y
+  exact h _ _
 
-def Covers (e : Assignment Counts Γ) (ρ : Ren Γ Δ) (v : Assignment Counts Δ) :=
-  ∀ {a} (i : Var Γ a), v (ρ i) = e i
-
-theorem eval_along {e : Assignment Counts Γ} {ρ : Ren Γ Δ} {v : Assignment Counts Δ}
-    (h : Covers e ρ v) (t : Tm Γ a) : eval dark v (ren ρ t) = eval dark e t := by
-  rw [eval_ren]
-  congr 1
-  funext _ i
-  exact h i
-
-theorem eval_pack (e : Assignment Counts Γ) (f : Body d Γ) (v : VectorC d → Model C)
-    (h : ∀ {Δ} (ρ : Ren Γ Δ) (x : Inputs d Δ) (u : Assignment Counts Δ), Covers e ρ u →
-      eval dark u (f ρ x) = v (fun i => eval dark u (x i))) :
-    eval dark e (pack f) = Probe.curry d v := by
-  induction d generalizing Γ with
-  | zero =>
-    apply (h (fun i => i) Fin.elim0 e (fun _ => rfl)).trans
-    exact congrArg v (funext fun i => i.elim0)
-  | succ k ih =>
-    funext y
-    refine ih (extend (a := C) y e)
-      (fun ρ x => f (fun j => ρ (.vs j)) (Fin.cases (.var (ρ .vz)) x))
-      (fun z => v (Fin.cases y z)) ?_
-    intro Δ ρ x u a
-    apply (h (fun j => ρ (.vs j)) (Fin.cases (.var (ρ .vz)) x)
-      u (fun i => a (.vs i))).trans
-    apply congrArg v
-    funext i
-    cases i using Fin.cases with
-    | zero => exact a .vz
-    | succ => rfl
-
-theorem eval_guard (e : Assignment Counts Γ) (t : Tm Γ (Box d)) :
-    eval dark e (guardTm t) = guardBox (eval dark e t) := by
-  unfold guardTm guardBox
-  apply eval_pack
-  intro Δ ρ x v h
-  rw [eval_marks,eval_clean,eval_supply,eval_along h]
-
-theorem guard_closed {v : Model (Box d)} (h : closed (Box d) v) :
-    closed (Box d) (guardBox v) := by
-  obtain ⟨t,rfl⟩ := h
-  exact ⟨guardTm t,eval_guard _ _⟩
-
-end Matching.Adversary.Arena.Code
-
-/-! The same arithmetic expressions instantiate at typed syntax and
-at the counter model. Here is the evaluation lemma between them. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-
-abbrev StateTm (d : Nat) (Γ : Ctx) := Tm Γ (Box d)
-abbrev RepliesTm (d : Nat) (Γ : Ctx) := Fin d × Fin d → Tm Γ A
-
-def tokenTm (m : Mode (Fin d)) (i : Fin d) : StateTm d Γ :=
-  guardTm (pack (fun _ x =>
-    fold Powers.join (numeral 1) (select m i (numeral 1) x) (List.finRange d)))
-
-def sampleTm (s : StateTm d Γ) := supply s (fun _ => numeral 1)
-
-def syntaxOps (s t : StateTm d Γ) (u : RepliesTm d Γ) : Algebra (Fin d) (Tm Γ C) :=
-  ⟨numeral 1,numeral 2,Powers.join,supply s,supply t,fun i x => .app (u i) x⟩
-
-def Denotes (e : Assignment Counts Γ) (t : Tm Γ C) (u : Model C) := eval dark e t = u
-
-theorem denotes_mul (e : Assignment Counts Γ) {x y u v}
-    (p : Denotes e x u) (q : Denotes e y v) :
-    Denotes e (Powers.join x y) (mult u v) := by
-  unfold Denotes at p q
-  subst u
-  subst v
+theorem watch_zero {x : Row (Fin d) n → Model C} (h : ∀ r, x r = count 0) :
+    Response B (fun r => watch (x r) (v r)) := by
+  right; left
+  intro r i
+  dsimp only [ValueAt]
+  rw [h]
   rfl
 
-theorem eval_token (e : Assignment Counts Γ) (m : Mode (Fin d)) (i) :
-    eval dark e (tokenTm m i) = token m i := by
-  rw [tokenTm,eval_guard,token,tokenBody]
-  apply congrArg guardBox
-  apply eval_pack
-  intro Δ ρ x v _
-  apply fold_related (r := Denotes v) (eval_n v 1) (denotes_mul v)
-  intro j
-  unfold select
-  split
-  · rfl
-  · exact eval_n _ _
+theorem watch_success {x : Row (Fin d) n → Model C}
+    (h : ∀ r, ∃ i : Pos, x r = count i.val) (p : Response B v) :
+    Response B (fun r => watch (x r) (v r)) := by
+  have k : (fun r => watch (x r) (v r)) = v := funext fun _ => watch_ok (h _) _
+  rw [k]
+  exact p
 
-theorem token_closed (m : Mode (Fin d)) (i) : closed (Box d) (token m i) :=
-  ⟨tokenTm _ _,eval_token _ _ _⟩
+theorem watch_state (p : View (Gate B) s)
+    (k : ∀ f, Circuit (Gate B) f → (∀ r, Reads (f r) (s r)) → Response B v) :
+    Response B (fun r => watch (sample (s r)) (v r)) := by
+  rcases p with h|h|⟨f,q,h⟩
+  · exact watch_fail (fun r => h r (fun _ => number one))
+  · exact watch_zero (fun r => h r (fun _ => number one))
+  · exact watch_success (fun r => sample_ok (h r)) (k f q h)
 
-theorem eval_sample (e : Assignment Counts Γ) (s : StateTm d Γ) :
-    eval dark e (sampleTm s) = sample (eval dark e s) := by
-  rw [sampleTm,eval_supply,sample]
-  simp only [eval_n]
+theorem watch_child (p : Response B u)
+    (k : ∀ f, Gate B f → (∀ r, Acts (f r) (u r)) → Response B v) :
+    Response B (fun r => watch (u (more r (B.ghost,B.ghost)) (count 1)) (v r)) := by
+  rcases p with h|h|⟨f,q,h⟩
+  · exact watch_fail (fun r => h (more r (B.ghost,B.ghost)) (fun _ => number one))
+  · exact watch_zero (fun r => h (more r (B.ghost,B.ghost)) (fun _ => number one))
+  · obtain ⟨w,l,e⟩ := extract_gate q h
+    refine watch_success ?_ (k w l e)
+    intro r
+    obtain ⟨i,z,_⟩ := e (more r (B.ghost,B.ghost)) (number one)
+    exact ⟨i,z⟩
 
-theorem eval_op (e : Assignment Counts Γ) (s : StateTm d Γ)
-    {x y} (h : ∀ i, Denotes e (x i) (y i)) :
-    Denotes e (supply s x) (offer (eval dark e s) y) := by
-  unfold Denotes
-  rw [eval_supply]
-  exact congrArg _ (funext h)
+theorem stop_view (T : Triple (Fin d)) (p : View (Gate B) s) :
+    Response B (fun r => stopRaw B r.mode (s r)) := by
+  unfold stopRaw
+  apply watch_state p
+  intro f k h
+  apply response_of_gate (stop_gate T k)
+  intro r
+  have l := stop_acts (h r) B r.mode
+  unfold stopRaw at l
+  erw [watch_ok (sample_ok (h r))] at l
+  exact l
 
-theorem eval_recipe (e : Assignment Counts Γ) (s t : StateTm d Γ) (u : RepliesTm d Γ)
-    (x : Tm Γ C) (p : Recipe (Fin d)) :
-    eval dark e (use (syntaxOps s t u) x p) =
-    use (arithmetic (eval dark e s) (eval dark e t) (fun i => eval dark e (u i)))
-      (eval dark e x) p := by
-  have a : Related (Denotes e) (syntaxOps s t u)
-      (arithmetic (eval dark e s) (eval dark e t) (fun i => eval dark e (u i))) := by
-    refine ⟨eval_n _ _,eval_n _ _,denotes_mul e,eval_op e s,eval_op e t,?_⟩
-    intro i x y k
-    exact congrArg (eval dark e (u i)) k
-  exact a.use (x := x) rfl p
+theorem step_view (P : Palette (Fin d)) (a) (p : View (Gate B) s)
+    (q : View (Gate B) t) (k : Response B u) :
+    Response B (fun r => stepRaw B P a r.mode (s r) (t r) (fun i => u (more r i))) := by
+  unfold stepRaw
+  apply watch_state p
+  intro f b h
+  apply watch_state q
+  intro g c l
+  apply watch_child k
+  intro w z j
+  apply response_of_gate (step_gate P a b c z)
+  intro r
+  have m := step_acts (h r) (l r) (w := children w r) (u := fun i => u (more r i))
+    (fun i => j (more r i)) B P a r.mode
+  unfold stepRaw at m
+  have e := child_ok (w := children w r) (u := fun i => u (more r i))
+    (fun i => j (more r i)) (B.ghost,B.ghost)
+  erw [watch_ok (sample_ok (h r)),watch_ok (sample_ok (l r)),watch_ok e] at m
+  exact m
 
 end Matching.Adversary.Arena.Code
 
@@ -235,9 +183,6 @@ variable {Γ Δ : Ctx} {a b : Ty}
 def keepTm (t : Tm Γ C) (v : Tm Γ A) : Tm Γ A :=
   .lam (passTm (ren shift t) (.app (ren shift v) (.var .vz)))
 
-def bodyTm (s t : StateTm d Γ) (u : RepliesTm d Γ) (p : Recipe (Fin d)) : Tm Γ A :=
-  .lam (use (syntaxOps (ren shift s) (ren shift t) (fun i => ren shift (u i))) (.var .vz) p)
-
 def doneTm (B : Board (Fin d)) (w : Mode (Fin d)) (s : StateTm d Γ) : Tm Γ A :=
   guardTm (d := 1) (keepTm (sampleTm s)
     (bodyTm s s (fun _ => .lam (.var .vz)) (finish B w)))
@@ -254,16 +199,6 @@ theorem eval_keep (e : Assignment Counts Γ) (t : Tm Γ C) (v : Tm Γ A) :
     (passTm (ren shift t) (.app (ren shift v) (.var .vz))) = _
   rw [eval_pass,weaken]
   exact congrArg (pass (eval dark e t)) (congrFun (weaken e (a := C) x v) x)
-
-theorem eval_body (e : Assignment Counts Γ) (s t : StateTm d Γ)
-    (u : RepliesTm d Γ) (p : Recipe (Fin d)) :
-    eval dark e (bodyTm s t u p) = fun x => use
-      (arithmetic (eval dark e s) (eval dark e t) (fun i => eval dark e (u i))) x p := by
-  funext x
-  apply (eval_recipe (extend (a := C) x e) (ren shift s) (ren shift t)
-    (fun i => ren shift (u i)) (.var .vz) p).trans
-  simp only [weaken]
-  rfl
 
 theorem eval_done (e : Assignment Counts Γ) (B : Board (Fin d))
     (w : Mode (Fin d)) (g : Fin d) (s : StateTm d Γ) :
@@ -297,22 +232,10 @@ theorem join_closed (B : Board (Fin d)) (P : Palette (Fin d)) (w : Mode (Fin d))
   refine ⟨joinTm B P w a x y v,?_⟩
   rw [eval_join _ _ _ _ g,k]
 
-end Matching.Adversary.Arena.Code
-
 /-! Each operation calls its callback on a finite list of pairs.
 It starts with the two ghost arguments and ends with all answers
 available at once. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
 abbrev ChildFn (d : Nat) := Model (Child (Box d))
-abbrev Both (d : Nat) := Fin d × Fin d
 
 variable {B : Board (Fin d)} {P : Palette (Fin d)} {w : Mode (Fin d)} {g : Fin d}
 
@@ -361,19 +284,7 @@ def engine (B : Board (Fin d)) (P : Palette (Fin d)) : Engine (Fin d) (Box d) wh
     intro w g a s t h k y p
     exact p _
 
-end Matching.Adversary.Arena.Code
-
 /-! Implement the finite list of calls under nested answer binders. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {w : Mode (Fin d)} {g : Fin d}
 
 def save (u : RepliesTm d Γ) (i : Both d) : RepliesTm d (A :: Γ) :=
   put (fun j => ren shift (u j)) i (.var .vz)

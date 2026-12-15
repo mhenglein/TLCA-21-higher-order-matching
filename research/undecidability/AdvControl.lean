@@ -1,10 +1,80 @@
-import AdvProtocol
+import AdvGraph
+import AdvCounter
 
 /-! # Extracting a common plan from any typed substitution -/
 
-/-! A first semantic layer for the arena interface.  This file is deliberately
-    independent of the queue reduction.  The relation below records data
-    expressions at atom `0` and one observer exit at atom `1`. -/
+/-! A formal parameter at data type can receive only a pure expression. -/
+namespace Matching.Adversary.Arena
+
+open Trim
+open Powers (Model dark Counts nil)
+
+variable {D : Type} {n m l : Nat} {Γ : Ctx} {a b T : Ty}
+
+structure Language (D : Type) where
+  atom : {n : Nat} → (a : Ty) → (Row D n → Model a) → Prop
+  reindex : ∀ {n m a} {v : Row D n → Model a}, atom a v → ∀ ρ : Index n m,
+    atom a (fun w => v (pull ρ w))
+
+abbrev Value (D : Type) (n : Nat) (Γ : Ctx) (a : Ty) :=
+  Row D n → Assignment Counts Γ → Model a
+
+inductive Data (L : Language D) : {n : Nat} → {Γ : Ctx} → (a : Ty) → Value D n Γ a → Prop
+  | var {n : Nat} {Γ : Ctx} {a : Ty} (i : Var Γ a) :
+      Data (n := n) L a (fun _ e => e i)
+  | con {n : Nat} {Γ : Ctx} (a : Ty) :
+      Data (n := n) (Γ := Γ) L a (fun _ _ => Powers.black a)
+  | atom {n : Nat} {Γ : Ctx} {a : Ty} {v : Row D n → Model a} :
+      L.atom a v → Data (Γ := Γ) L a (fun w _ => v w)
+  | app {n : Nat} {Γ : Ctx} {a b : Ty} {f : Value D n Γ (a ⇒ b)} {x : Value D n Γ a} :
+      Data L (a ⇒ b) f → Data L a x → Data L b (fun w e => f w e (x w e))
+  | lam {n : Nat} {Γ : Ctx} {a b : Ty} {v : Value D n (a :: Γ) b} :
+      Data L b v → Data (Γ := Γ) L (a ⇒ b) (fun w e x => v w (extend x e))
+
+def Term (L : Language D) (a : Ty) (v : Row D n → Model a) :=
+  Data (Γ := []) L a (fun w _ => v w)
+
+abbrev Obs := A ⇒ Ans
+abbrev Out := Obs ⇒ Ans
+abbrev Halt (T : Ty) := T ⇒ Out
+abbrev Child (T : Ty) := T ⇒ T ⇒ Out
+abbrev Step (T : Ty) := T ⇒ T ⇒ Child T ⇒ Out
+abbrev Goal (T : Ty) := T ⇒ Halt T ⇒ Step T ⇒ Step T ⇒ Step T ⇒ Out
+
+structure Engine (D : Type) (T : Ty) where
+  token : Mode D → D → Model T
+  done : Mode D → D → Model T → Model A
+  join : Mode D → D → Act → Model T → Model T → (D × D → Model A) → Model A
+  action : Mode D → D → Act → Model (Step T)
+  returns : ∀ r g a s t h k (v : D × D → Model A),
+    (∀ p (c : Model Obs), h (token r p.1) (token r p.2) c = c (v p)) →
+    action r g a s t h k = k (join r g a s t v)
+  escapes : ∀ r g a s t h k (y : Model Ans),
+    (∀ c : Model Obs, h (token r g) (token r g) c = y) → action r g a s t h k = y
+
+structure Valid (L : Language D) (e : Engine D T) : Prop where
+  pure : Pure T
+  token : ∀ {n} (j : Name n), L.atom T (fun w => e.token w.mode (w.slots j))
+  done : ∀ {n} {s : Row D n → Model T}, Term L T s →
+    L.atom A (fun w => e.done w.mode (w.slots none) (s w))
+  join : ∀ {n} {s t : Row D n → Model T} {u : Row D (n+2) → Model A}, Term L T s →
+    Term L T t → Term L A u → ∀ a,
+    L.atom A (fun w => e.join w.mode (w.slots none) a (s w) (t w) (fun p => u (more w p)))
+
+def execute (e : Engine D T) (x : Model (Goal T)) (w : Row D 1) : Model Out :=
+  let g := w.slots none
+  let h : Model (Halt T) := fun t k => k (e.done w.mode g t)
+  x (e.token w.mode (w.slots (some 0))) h (e.action w.mode g (.put true))
+    (e.action w.mode g (.put false)) (e.action w.mode g .get)
+
+def Extracts (L : Language D) (e : Engine D T) (x : Tm [] (Goal T)) :=
+  (∀ w (k : Model Obs), execute e (eval dark nil x) w k = none) ∨
+  ∃ u, Term (n := 1) L A u ∧ ∀ w (k : Model Obs), execute e (eval dark nil x) w k = k (u w)
+
+end Matching.Adversary.Arena
+
+/-! The control argument is independent of the queue reduction.
+The relation records data expressions at atom 0 and a single observer exit at atom 1. -/
 namespace Matching.Adversary.Arena
 
 open Trim
@@ -82,26 +152,6 @@ theorem data_rebase {n m : Nat} {Γ Δ : Ctx} {a : Ty}
       rw [eqv]
       exact hl
 
-def compIndex {n m l : Nat} (ρ : Index n m) (τ : Index m l) : Index n l :=
-  fun i => point τ (ρ i)
-
-theorem pull_comp {n m l : Nat} (ρ : Index n m) (τ : Index m l)
-    (w : Row D l) : pull ρ (pull τ w) = pull (compIndex ρ τ) w := by
-  cases w with
-  | mk mode slots =>
-      change Row.mk mode (fun i => slots (point τ (point ρ i))) =
-        Row.mk mode (fun i => slots (point (compIndex ρ τ) i))
-      have hs : (fun i => slots (point τ (point ρ i))) =
-          (fun i => slots (point (compIndex ρ τ) i)) := by
-        funext i
-        cases i with
-        | none => rfl
-        | some i =>
-            cases ρ i with
-            | none => rfl
-            | some j => rfl
-      rw [hs]
-
 theorem good_rebase {n m : Nat} {Γ Δ : Ctx} {a : Ty}
     {f : Family D n Γ a} (h : Good (L := L) a f) (ρ : Index n m)
     (σ : Ren Γ Δ) (τ : Nat → Nat) :
@@ -151,19 +201,6 @@ theorem good_rebase {n m : Nat} {Γ Δ : Ctx} {a : Ty}
       have q := h (ρ := compIndex ρ τ') (σ := fun i => μ (σ i))
         (fun j => τ'' (τ j)) v hv
       simpa [rebase, pull_comp] using q
-
-def idIndex (n : Nat) : Index n n := fun i => some i
-
-def olderIndex (n : Nat) : Index n (n+2) := fun i => older (some i)
-
-theorem pull_id {n : Nat} (w : Row D n) : pull (idIndex n) w = w := by
-  cases w with
-  | mk mode slots =>
-      change Row.mk mode (fun i => slots (point (idIndex n) i)) = Row.mk mode slots
-      have hs : (fun i => slots (point (idIndex n) i)) = slots := by
-        funext i
-        cases i <;> rfl
-      rw [hs]
 
 theorem good_black {n : Nat} {Γ : Ctx} (a : Ty) :
     Good (L := L) a
@@ -340,33 +377,15 @@ theorem good_observer (i : Nat) :
     obtain ⟨s,u,l⟩ := as_term pure_answer h
     exact Or.inr ⟨τ i,s,u,fun w z k => congrArg (k (τ i)) (l w z k)⟩
 
-end Matching.Adversary.Arena
-
 /-! Supply two new registers and a new observer, then read the single
 uniform exit. Returning through the fresh observer gives a data term
 for every pair. Any older exit can be specialized at the ghost pair. -/
-namespace Matching.Adversary.Arena
-
-open Trim
-open Powers (Model dark Counts nil)
-variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
-  {L : Language D} {e : Engine D T}
-
-
 def ghostIndex (n : Nat) : Index (n+2) n :=
   Queue.extendBy none (Queue.extendBy none some)
 
 def pushObs (c : Model Obs) (k : Kappa) : Kappa
   | 0 => c
   | i+1 => k i
-
-theorem forget_pair (w : Row D n) (i : D × D) :
-    pull (olderIndex n) (more w i) = w := by
-  have f : (more w i).slots ∘ point (olderIndex n) = w.slots := by
-    funext j
-    cases j <;> rfl
-  rw [pull,f]
-  rfl
 
 theorem ghost_pair (w : Row D n) :
     pull (ghostIndex n) w = more w (w.slots none,w.slots none) := by
@@ -421,18 +440,9 @@ theorem child_cases (p : Valid L e) {h : Family D n [] (Child T)}
       intro w z k f
       exact (probe_eval (e := e) h w z k (w.slots none,w.slots none) f).symm.trans (b _ _ _)
 
-end Matching.Adversary.Arena
-
 /-! At the final answer atom the data context is empty. Each actual
 argument is now a closed expression, so the board's two closure rules
 can be applied. An escape instead preserves the earlier answer. -/
-namespace Matching.Adversary.Arena
-
-open Trim
-open Powers (Model dark Counts nil)
-variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
-  {L : Language D} {e : Engine D T}
-
 def ChildLaw (L : Language D) (e : Engine D T) :=
   ∀ {n} {h : Family D n [] (Child T)}, Good (L := L) (Child T) h → ChildCases L e h
 
@@ -476,17 +486,8 @@ theorem action_application (p : Valid L e) (a : Act)
     rw [m]
     exact join_application p a hs ht hk r
 
-end Matching.Adversary.Arena
-
 /-! Control application commutes with all three extensions. A renaming
 of registers preserves the distinguished slot used for the first call. -/
-namespace Matching.Adversary.Arena
-
-open Trim
-open Powers (Model dark Counts nil)
-variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
-  {L : Language D} {e : Engine D T}
-
 theorem good_stop (p : Valid L e) :
     Good (L := L) (n := n) (Γ := Γ) (Halt T)
       (fun w _ _ s k => k (e.done w.mode (w.slots none) s)) := by
@@ -530,18 +531,8 @@ theorem extracts (p : Valid L e) (c : ChildLaw L e) (x : Tm [] (Goal T)) :
   · exact Or.inl (fun w f => k w nil (fun _ => f))
   · exact Or.inr ⟨v,h,fun w f => k w nil (fun _ => f)⟩
 
-end Matching.Adversary.Arena
-
 /-! The control theorem is uniform in the data language and the
 implementation of the four commands. It applies to all witness terms. -/
-namespace Matching.Adversary.Arena
-
-open Trim
-open Powers (Model dark Counts nil)
-variable {D : Type} {n m : Nat} {Γ Δ : Ctx} {T a b : Ty}
-  {L : Language D} {e : Engine D T}
-
-
 theorem extract_control (p : Valid L e) (x : Tm [] (Goal T)) :
     Extracts L e x :=
   extracts p (fun h => child_cases p h) x

@@ -5,7 +5,7 @@ The new [direct proof](AdvDirectMachine.lean#L266) fixes the target
 to Church two. It replaces the continuation with a second evaluation
 at 1 that keeps captured numbers from changing a successful test.
 
-[No deterministic tape machine decides higher-order βη matching](AdvPackMachine.lean#L165),
+[No deterministic tape machine decides higher-order βη matching](AdvPackMachine.lean#L147),
 even for the one fixed target `λf x g. g (f (f x))`.
 The [diagonal argument](diagonal.md) constructs a counterexample for
 each proposed machine. Lean checks the simulation, the printer for
@@ -18,10 +18,10 @@ The [observer proof](marker.md) gives the same occurrence bound for
 `λf x g. g (f (f x))`. With repeated calls this last target works at
 order seven. Both observer variants can use one or two ground atoms.
 
-The key [equivalence](AdvReduction.lean#L357) turns acceptance by a finite
+The key [equivalence](AdvReduction.lean#L339) turns acceptance by a finite
 binary queue machine into solvability of [one equation](equation.md).
-The [one unknown](AdvBareWitness.lean#L387) has order eight. Its register arity
-grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean#L446)
+The [one unknown](AdvBareWitness.lean#L271) has order eight. Its register arity
+grows with the machine. [Both sides and a complete family of witnesses](AdvBareWitness.lean#L309)
 use just two ground atoms and no constants. The converse covers
 arbitrary well-typed replacements. Open solutions give the same answer.
 
@@ -43,14 +43,31 @@ From the repository root, for the one-atom theorem with target Church two, run
 python3 -B research/undecidability/check.py --direct
 ```
 
-This builds 47 modules and audits 1,164 local theorems. For the
-[one-call theorem](AdvMarkerMachine.lean#L133), run
+This checks 35 modules, audits 872 local theorems and runs fresh kernel replay.
+For day-to-day edits, use
+
+```sh
+python3 -B research/undecidability/check.py --direct --edit
+```
+
+This reuses unchanged modules after the first run. It audits the same
+theorems and skips replay, including the replay of Lean's base library.
+For a full replay with cached objects, use `--reuse` in place of `--edit`.
+Both options require a trusted local cache in `work/lean-cache`.
+
+The [machine argument](diagonal.md#the-general-machine-argument) can also
+be checked on its own with `--diagonal`. Its 11 modules import only
+one another and Lean's base library. This is useful when checking the
+translation into queues separately from the translation into matching.
+
+For the
+[one-call theorem](AdvMarkerMachine.lean#L132), run
 
 ```sh
 python3 -B research/undecidability/check.py --once
 ```
 
-This builds 51 modules and audits 1,231 local theorems. For the
+This builds 38 modules and audits 939 local theorems. For the
 order-eight theorem with the continuation target, run
 
 ```sh
@@ -60,27 +77,21 @@ python3 -B research/undecidability/check.py --proof
 This checks the independent fixed-target theorem end to end. Its
 40 modules include six [foundations](../../formal) and 34 queue
 modules. The check starts in an empty directory, treats warnings as
-errors, audits all 991 local theorems against the three permitted
+errors, audits all 981 local theorems against the three permitted
 core axioms and runs `leanchecker --fresh` on the entire import tree.
 There is no external download in this command.
 
-* **For local edits**, add `--edit`. Subsequent builds reuse unchanged
-  modules in `work/lean-cache`. Lean checks the changes and the script
-  still audits the axioms. This mode skips the fresh kernel replay.
-* **For replay with cached builds**, add `--reuse` instead. A change
-  to the compiler, a file or any of its imports invalidates its cache
-  entry. Use only your own trusted local cache.
-* **For the complete archive**, omit the selection flags. This also checks the
-  single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,859 local theorems across 65 queue files and builds 85
-  foundation modules. All modes support `--jobs 1` on limited memory.
-  By default at most four Lean processes run in parallel.
+**For the complete archive**, omit the selection flags. This also checks
+the single-occurrence theorem, word rewriting and the earlier experiments.
+It audits 1,859 local theorems across 62 queue files and builds 85
+foundation modules. All modes support `--jobs 1` on limited memory.
+By default at most four Lean processes run in parallel.
 
 A [single call suffices for any fixed Church numeral at least two](numeral.md).
 The [transformation itself](numeral.md#preserve-the-exact-target)
 preserves every numeral, including zero and one.
 Run `python3 -B research/undecidability/check.py --numeral` to check
-the order-nine proof in 53 modules with 1,258 theorem audits.
+the order-nine proof in 40 modules with 966 theorem audits.
 
 The separate [low-order encoding test](factor.md) uses eight modules.
 Run `python3 -B research/undecidability/check.py --factor` to check it.
@@ -109,13 +120,13 @@ unbounded length.
    [circuits](gates.md) must select the same register across the tests.
    The [implementation](engine.md) realizes those tests in typed syntax.
 4. **Match a run.** An accepting run gives a pure witness. In the
-   converse direction the [two extractions](AdvAcceptance.lean#L610)
+   converse direction the [two extractions](AdvAcceptance.lean#L396)
    and the [queue translation](AdvArenaBridge.lean#L755) recover an
-   accepting run. This gives [both directions](AdvReduction.lean#L357)
+   accepting run. This gives [both directions](AdvReduction.lean#L339)
    for ordinary matching.
 5. **Fix the target.** The [square in the numerical test](packed.md)
    uses the fact that a²b = 2 forces a = 1 and b = 2 for positive
-   integers. [Compression](AdvPackTarget.lean#L326) preserves each
+   integers. [Compression](AdvPackTarget.lean#L128) preserves each
    solving substitution.
 6. **Defeat a proposed decider.** A finite program prints the whole
    typed equation, including the type of its unknown. Give a controller
@@ -128,8 +139,8 @@ unbounded length.
   `z (λy. g (q y)) = g r`. It works with arbitrary parameters and
   answer types. The observer `g` is a fresh variable of a possibly
   familiar type. First cancel its outer call. Then set `g` to a constant
-  function to remove any dependence on the parameters inside `t`. The [queue specialization](AdvMarkerQueue.lean#L175)
-  takes the order to nine. Its [type and occurrence checks](AdvMarkerFragment.lean#L112)
+  function to remove any dependence on the parameters inside `t`. The [queue specialization](AdvMarkerQueue.lean#L173)
+  takes the order to nine. Its [type and occurrence checks](AdvMarkerQueue.lean#L316)
   also cover the earlier two-atom target.
 * The earlier [single-occurrence proof](origin.md) retains the fixed target and raises
   the order to ten. The [origin lemma](AdvOriginOnce.lean#L447)
@@ -152,7 +163,7 @@ absolute path. To check only the independent order-seven proof, run
 python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct
 ```
 
-[The export checker](check_export.py) builds the same 47 modules as
+[The export checker](check_export.py) builds the same 35 modules as
 `check.py --direct`. The same selection flags work in both scripts.
 Omit the flag for the complete archive. The export always starts from
 a fresh directory and ignores the local cache. Up to four processes

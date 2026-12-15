@@ -45,7 +45,7 @@ In the other direction `λk. k t` works whenever `t` solves the original
 equation. This direction preserves purity. Extracting an arbitrary
 solution in the first direction can use a spare constant, as permitted
 by the [general convention](../problem.md). The queue construction
-separately [supplies a pure witness](AdvMarkerFragment.lean#L156) on
+separately [supplies a pure witness](AdvMarkerQueue.lean#L359) on
 each positive input.
 
 ## Application to the independent queue proof
@@ -62,18 +62,18 @@ three when atoms have order one.
   including its type.
 
 The old unknown type `T` has order seven. With repeated calls, an
-[outer observer alone](AdvMarkerQueue.lean#L145) suffices at that same
+[outer observer alone](AdvMarkerQueue.lean#L143) suffices at that same
 order. With one call the new type is `(T → oⱼ) → oⱼ`, of order nine.
-The [restrictions](AdvMarkerFragment.lean#L112) check every subterm in
+The [restrictions](AdvMarkerQueue.lean#L316) check every subterm in
 both inputs. The witness family meets the same bound. The argument
 passed to the unknown can refer to the target binders, so this is
 not a single closed interpolation test.
 
-The [literal counter](AdvMarkerFragment.lean#L186) counts occurrences
+The [literal counter](AdvMarkerQueue.lean#L389) counts occurrences
 of variable level zero before and after normalization. That is the
 unique free variable. All lambda binders have higher levels. The
-[one-atom machine theorem](AdvMarkerMachine.lean#L133) makes both counts
-explicit. The [order-seven theorem](AdvMarkerMachine.lean#L140)
+[one-atom machine theorem](AdvMarkerMachine.lean#L132) makes both counts
+explicit. The [order-seven theorem](AdvMarkerMachine.lean#L139)
 retains the earlier two-atom target with unrestricted occurrence count.
 These results do not establish that the orders are optimal.
 

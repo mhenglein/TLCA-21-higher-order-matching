@@ -1,5 +1,4 @@
 import AdvDirectPolynomial
-import AdvControl
 
 /-! # Direct results under arbitrary binders
 

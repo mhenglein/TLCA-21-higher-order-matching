@@ -1,4 +1,5 @@
 import AdvProbeIterator
+import AdvControl
 
 /-! # From typed arguments to numerical circuits -/
 
@@ -12,13 +13,9 @@ open Powers (Model dark Counts nil offset Tape)
 open Arena (Data Language Row)
 variable {R I D : Type} {G : Gates R} {a b : Ty} {n : Nat} {Γ Δ : Ctx}
 
-abbrev Family (R I : Type) (a : Ty) := Point R I → Tape → Model a
-
 def Ground (G : Gates R) (v : Family R I o) :=
   ∃ (j : Nat) (c : Point R I → Nat), Cost G c ∧
     ∀ z t, cap (v z t) = cap (offset (c z) (t j))
-
-def Local (a : Ty) (v : Family R I a) := ∀ z t, regular a (v z t)
 
 def Good (G : Gates R) : (a : Ty) → Family R I a → Prop
   | .atom _, v => Ground G v
@@ -110,12 +107,6 @@ theorem Ground.rename {u : Family R I o} (p : Ground G u) (ρ : Nat → Nat) :
   obtain ⟨j,c,k,f⟩ := p
   exact ⟨ρ j,c,k,fun z _ => f z _⟩
 
-theorem Level.inj {x y : Level} (h : x.num = y.num) : x = y :=
-  x.onto.symm.trans ((congrArg Level.of h).trans y.onto)
-
-def Delivers (v : Family R I C) (f : Formula R I) :=
-  ∀ z t, ∃ x : Pos, v z t = count x.val ∧ grade x = f z.1 (grades z.2)
-
 theorem iterates {v : Family R I C} {f : Formula R I}
     (h : Delivers v f) (p : Circuit G f) : Safe G C v := by
   constructor
@@ -153,27 +144,10 @@ theorem input (i : I) : Safe G (I := I) C (fun z _ => count (z.2 i).val) :=
 theorem unit_good : Good G (I := I) C (fun _ _ => count 0) :=
   fun _ _ _ _ _ _ _ k => k
 
-theorem count_bottom (n : Nat) : count n Powers.up none = none := by
-  induction n with
-  | zero => rfl
-  | succ n ih => exact congrArg Powers.up ih
-
-end Matching.Adversary.Probe
-
 /-! A fresh endpoint isolates numerical input. A result attached to
 an older endpoint must be saturated, since the iterator preserves the
 fresh failure endpoint. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Powers (Model dark Counts nil offset Tape count power)
-open Trace (Base)
-open Arena (Data Language Row)
-variable {R I J D : Type} {G : Gates R} {a b : Ty} {n d : Nat} {Γ Δ : Ctx}
-
 variable {v : Family R I C}
-
-def Clear (v : Family R I C) := ∀ z t, ∃ i, v z t = count i
 
 theorem read_cost (h : Safe G C v) (p : Clear v) :
     ∃ c, Cost G c ∧ ∀ z t, cap (v z t Powers.up (some 0)) = min (c z) 3 := by
@@ -233,41 +207,8 @@ theorem inspect (h : Safe G C v) :
     have b := q z
     omega
 
-end Matching.Adversary.Probe
-
 /-! A box takes a fixed finite list of Church arguments. Extracting
 all arguments at once gives equivalent tests under reindexing. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Powers (Model dark Counts nil offset Tape count power)
-open Trace (Base)
-open Arena (Data Language Row)
-variable {R I J D : Type} {G : Gates R} {a b : Ty} {n d : Nat} {Γ Δ : Ctx}
-
-def Box : Nat → Ty
-  | 0 => C
-  | k+1 => C ⇒ Box k
-
-abbrev VectorC (d : Nat) := Fin d → Model C
-
-def offer : {d : Nat} → Model (Box d) → VectorC d → Model C
-  | 0, h, _ => h
-  | _+1, h, x => offer (h (x 0)) (fun i => x i.succ)
-
-def curry : (d : Nat) → (VectorC d → Model C) → Model (Box d)
-  | 0, f => f Fin.elim0
-  | k+1, f => fun x => curry k (fun v => f (Fin.cases x v))
-
-theorem offer_curry (h : VectorC d → Model C) (x : VectorC d) :
-    offer (curry d h) x = h x := by
-  induction d with
-  | zero =>
-    exact congrArg h (funext fun i => i.elim0)
-  | succ k ih =>
-    apply (ih (fun v => h (Fin.cases (x 0) v)) (fun i => x i.succ)).trans
-    exact congrArg h (funext fun i => by cases i using Fin.cases <;> rfl)
-
 theorem safe_offer {h : Family R I (Box d)} (a : Safe G (Box d) h)
     (x : Fin d → Family R I C) (p : ∀ i, Safe G C (x i)) :
     Safe G C (fun z t => offer (h z t) (fun i => x i z t)) := by
@@ -295,8 +236,6 @@ theorem good_box {h : Family R I (Box d)}
       | succ j => exact b j
     exact p (τ ∘ ρ) y r
 
-def counts (x : I → Pos) : I → Model C := fun i => count (x i).val
-
 def ValueAt (v : R → Model (Box d)) (r : R) (x : Fin d → Pos) := offer (v r) (counts x)
 
 def Failed (v : R → Model (Box d)) := ∀ r x y, ValueAt v r x id y = none
@@ -315,49 +254,17 @@ theorem closed_offer {h : Model (Box d)} (p : closed (Box d) h) (x : Fin d → P
     have q : closed (C ⇒ Box k) h := p
     exact ih (realizes.app q (count_closed (x 0).val)) (fun i => x i.succ)
 
-end Matching.Adversary.Probe
-
 /-! The test uses three copies of the identity probe. A single
 surrounding successor must already saturate the capped answer. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Powers (Model dark Counts nil offset Tape count power)
-open Trace (Base)
-open Arena (Data Language Row)
-variable {R I J D : Type} {G : Gates R} {a b : Ty} {n d : Nat} {Γ Δ : Ctx}
-
-def clean (u : Model C) : Model C := fun f x => u id (u f x)
-def pass (p u : Model C) : Model C := fun f x => p id (p (fun _ => u f x) x)
-def test (p u : Model C) : Model C := fun f x => power (p id) 3 (p (fun _ => u f x) x)
-
 def poison : Model C := fun _ _ => none
 
 theorem clean_fail {u : Model C} (h : ∀ x, u id x = none) : clean u = poison :=
   funext fun _ => funext fun _ => h _
 
-theorem clean_count (n) : clean (count n) = count n :=
-  funext fun _ => funext fun _ => id_count n _
-
 theorem pass_fail {p : Model C} (h : ∀ x, p id x = none) (u) : pass p u = poison :=
   funext fun _ => funext fun _ => h _
 
 theorem pass_zero (u) : pass (count 0) u = count 0 := rfl
-
-theorem pass_pos (i : Pos) (u) : pass (count i.val) u = u := by
-  rcases i with ⟨_|n,h⟩
-  · cases h
-  · exact funext fun _ => funext fun _ => id_count (n+1) _
-
-theorem test_zero (u) : test (count 0) u = count 0 := rfl
-
-theorem test_pos (i : Pos) (u) : test (count i.val) u = u := by
-  have a : count i.val id = id := funext (id_count _)
-  unfold test
-  rw [a]
-  rcases i with ⟨_|n,h⟩
-  · cases h
-  · rfl
 
 theorem test_good {p u : Family R I C} (h : Safe G C p)
     (body : ∀ f, Circuit G f → Delivers p f → Good G C u) :
@@ -386,36 +293,8 @@ theorem test_good {p u : Family R I C} (h : Safe G C p)
     rw [a]
     exact body f r q
 
-def marks : {d : Nat} → VectorC d → Model C → Model C
-  | 0, _, u => u
-  | _+1, x, u => test (x 0) (marks (fun i => x i.succ) u)
-
-def guardBox (h : Model (Box d)) : Model (Box d) :=
-  curry d (fun x => marks x (clean (offer h x)))
-
-theorem marks_pos (x : Fin d → Pos) (u) : marks (counts x) u = u := by
-  induction d with
-  | zero => rfl
-  | succ k ih =>
-    apply (test_pos (x 0) (marks (counts fun i => x i.succ) u)).trans
-    exact ih _
-
-theorem offer_guard (h : Model (Box d)) (x : Fin d → Pos) :
-    offer (guardBox h) (counts x) = clean (offer h (counts x)) := by
-  rw [guardBox,offer_curry,marks_pos]
-
-end Matching.Adversary.Probe
-
 /-! The raw operation sees only genuine positive numerals when its
 result can affect an observation through this interface. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Powers (Model dark Counts nil offset Tape count power)
-open Trace (Base)
-open Arena (Data Language Row)
-variable {R I J D : Type} {G : Gates R} {a b : Ty} {n d : Nat} {Γ Δ : Ctx}
-
 theorem marks_good (x : Fin d → Family R I C) (h : ∀ i, Safe G C (x i))
     (u : Family R I C)
     (body : (∀ i, ∃ f, Circuit G f ∧ Delivers (x i) f) → Good G C u) :
@@ -556,18 +435,8 @@ theorem safe_term (p : Basis L H) {u : Arena.Row D n → Model a} (q : Term L a 
     Safe H (I := I) a (fun z _ => u z.1) :=
   safe_data p q (fun _ _ => nil) (fun i => nomatch i)
 
-end Matching.Adversary.Probe
-
 /-! A derived term with any fixed number of Church inputs has one
 uniform class over all rows and all tuples of positive numerals. -/
-namespace Matching.Adversary.Probe
-
-open Trim
-open Powers (Model dark Counts nil offset Tape count power)
-open Trace (Base)
-open Arena (Data Language Row)
-variable {R I J D : Type} {G : Gates R} {a b : Ty} {n d : Nat} {Γ Δ : Ctx}
-
 theorem view_of_safe {v : R → Model (Box d)}
     (c : ∀ r, closed (Box d) (v r))
     (s : Safe G (I := Fin d) (Box d) (fun z _ => v z.1)) : View G v := by

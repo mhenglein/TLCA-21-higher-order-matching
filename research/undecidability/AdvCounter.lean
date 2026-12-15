@@ -176,3 +176,15 @@ theorem closed_sub {Γ : Ctx} {a : Ty} (t : Tm [] a) (σ : Sub Γ []) :
   rw [sub_sub,empty_unique (fun i => sub σ (empty i)) vars,sub_id]
 
 end Matching.Adversary.Powers
+
+/-! A pure data type uses only atom 0. The continuation may also use atom 1. -/
+
+namespace Matching.Adversary.Arena
+
+def Pure : Ty → Prop
+  | .atom i => i = 0
+  | .arr a b => Pure a ∧ Pure b
+
+abbrev Ans := O 1
+
+end Matching.Adversary.Arena

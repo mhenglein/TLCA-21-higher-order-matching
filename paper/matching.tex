@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fa6fc219c831d27084c0ea8d8c804f0960c26cf1/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b99dd78c3cf945a93bde4890df40c1866e7fb86/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -186,19 +186,19 @@ even when the prediction says nothing about large actual values.
 \paragraph{Why the same plan works across rows.}
 A separate polynomial for each row would let the solution choose a
 different register at each test. The
-\queuefile{AdvDirectWorld.lean\#L168}{logical relation} also tracks a
+\queuefile{AdvDirectWorld.lean\#L167}{logical relation} also tracks a
 single circuit across all rows. It treats an arbitrary typed term
 under its binders. Fresh endpoints distinguish genuine counts from
 arguments which discard an endpoint or add a fixed offset to it.
-After a positive sample, the \queuefile{AdvDirectRegister.lean\#L187}{child
+After a positive sample, the \queuefile{AdvDirectOps.lean\#L187}{child
 lemma} gives a circuit uniform in both newly supplied registers.
 Setting captured parameters to one therefore yields the same
 \queuefile{gates.md}{register tests} as in the earlier proof.
 
-A total of two forces a \queuefile{AdvDirectConverse.lean\#L91}{winning
+A total of two forces a \queuefile{AdvDirectWitness.lean\#L92}{winning
 plan}. Conversely, the wire of an honest plan sends one to one on
 the relevant rows, so its extra factors disappear. The
-\queuefile{AdvDirectWitness.lean\#L266}{two directions} give an equation
+\queuefile{AdvDirectWitness.lean\#L371}{two directions} give an equation
 with right side $\lambda f\,x.\,f(f\,x)$.
 
 \paragraph{Why a decider is impossible.}
@@ -211,9 +211,11 @@ its own code. Calling the resulting equation $P$, we get
   \quad\Longleftrightarrow\quad P\text{ has a solution}.
 \]
 This contradicts correctness on valid inputs alone. The
-\queuefile{AdvDirectMachine.lean\#L262}{checked diagonal argument}
-includes the printer and simulation. It imports no undecidability
-theorem from the fifth-order proof.
+\queuefile{AdvTape.lean\#L319}{machine argument} uses no matching
+definitions. The \queuefile{AdvDirectMachine.lean\#L245}{printer and
+reduction} supply its hypotheses. The
+\queuefile{AdvDirectMachine.lean\#L262}{conclusion} uses no external
+undecidability theorem.
 
 \newpage
 \section{One occurrence, even after normalization}
@@ -235,10 +237,10 @@ have equal normal forms. Only now set $g$ to a constant function.
 Every copy of $k$ inside $u$ becomes a closed constant function.
 This gives a closed witness independent of $f,x$. The
 \queuefile{AdvMarker.lean\#L159}{lemma} works at arbitrary types.
-The \queuefile{AdvMarkerMachine.lean\#L133}{machine theorem}
-\queuefile{AdvMarkerFragment.lean\#L186}{counts one call}
+The \queuefile{AdvMarkerMachine.lean\#L132}{machine theorem}
+\queuefile{AdvMarkerQueue.lean\#L389}{counts one call}
 before and after normalization. Its argument can use $f,x,g$.
-The \queuefile{AdvMarkerMachine.lean\#L140}{repeated-call version}
+The \queuefile{AdvMarkerMachine.lean\#L139}{repeated-call version}
 keeps order seven and can use the exact two-atom target from section 3.
 
 \paragraph{Keep the same numeral.}
@@ -252,7 +254,7 @@ Church type and \emph{any} $n\ge0$, replace $p[y]\eqb\lambda f\,x.f^n x$ by
 The \queuefile{AdvAvoid.lean\#L202}{equivalence} holds for every type
 of $y$. A witness $t$ gives $Z=\lambda k.k\,t$ since iterating $I$
 changes nothing. The test uses the queue's
-\queuefile{AdvSyntaxWalk.lean\#L17}{cleaning operation}, suggested here
+\queuefile{AdvCode.lean\#L17}{cleaning operation}, suggested here
 by the second \prooflink{research/fixed_target/interpolation.md}{interpolation row}.
 
 \textbf{Exclude one answer.}
@@ -269,7 +271,7 @@ $v=p[u]$. Both $v$ and $v\,I$ are safe. Since $v\,I\,(v\,f\,x)=n$,
 the inner $v\,f\,x$ must already equal $n$. Thus $v\,I$ fixes $n$.
 It cannot discard its input, since it sends failure to a safe value.
 
-The \queuefile{AdvTraceWord.lean\#L354}{word lemma} now writes the
+The \queuefile{AdvTraceWord.lean\#L199}{word lemma} now writes the
 action of $v$ as a sequence of its own steps and copies of the captured
 $f$, starting at its own input. Setting its own step to $I$, even one
 captured successor would increase $n$. Hence there are none.
@@ -442,12 +444,12 @@ In section 4, test one register slot on one and two, setting all other
 slots to one. An enabled slot returns $(1,2)$ and a disabled slot
 returns $(1,1)$. Can a fixed encoder turn the register into a tuple
 of lower-order values before the decoder sees the varying input?
-The \queuefile{AdvFactorMask.lean\#L319}{minimum interface order} is
+The \queuefile{AdvFactorMask.lean\#L314}{minimum interface order} is
 four. A single $C\to C$ value suffices by fixing the other slots.
 
 For the lower bound, interpret ground types as the two-element chain,
 compare functions on monotone arguments and put each constant at the
-top of its type. All \queuefile{AdvFactorMask.lean\#L209}{guarded
+top of its type. All \queuefile{AdvFactorMask.lean\#L207}{guarded
 registers agree} here. Yet they differ on whether the numerical answer
 changes. The \queuefile{AdvFactor.lean\#L546}{invariance theorem}
 shows that no finite tuple of types of order at most three can transmit

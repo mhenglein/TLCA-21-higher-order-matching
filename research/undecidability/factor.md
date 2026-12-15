@@ -27,26 +27,26 @@ the table. At zero the result is `f x`, and at one it is `n f x`.
 four. One value at order four suffices.** This includes every
 positive register size in the queue compiler.
 
-Fix two [register terms](AdvSyntaxWalk.lean#L162) whose masks disagree
+Fix two [register terms](AdvCode.lean#L138) whose masks disagree
 at slot `j`. For example, `high` enables every slot and `low` disables
 every slot. Set all arguments to one except `j`, and try one and two
-there. Lean checks [the actual outputs](AdvFactorMask.lean#L251) of
+there. Lean checks [the actual outputs](AdvFactorMask.lean#L248) of
 the terms. They give the table above, up to exchanging the rows.
 
 Can we first turn a register into a tuple of lower-order values and
 then recover just these four answers? The same encoder and decoder
 must work on both rows. Both can depend on the chosen pair and slot.
-Only the decoder receives the varying input. [Realizes](AdvFactorMask.lean#L313)
-makes these quantifiers explicit. [The exact bound](AdvFactorMask.lean#L319)
+Only the decoder receives the varying input. [Realizes](AdvFactorMask.lean#L308)
+makes these quantifiers explicit. [The exact bound](AdvFactorMask.lean#L314)
 says such a tuple with all types of order at most `r` exists exactly
-when `4 ≤ r`. At order four, [store the function](AdvFactorMask.lean#L302)
+when `4 ≤ r`. At order four, [store the function](AdvFactorMask.lean#L297)
 from the remaining input to the answer.
 
 The lower bound uses two different views of the same register.
 
 * The numerical test above can tell the masks apart.
 * In the monotone Boolean interpretation below, [all guarded masks
-  agree](AdvFactorMask.lean#L209). At a given ground point a guard
+  agree](AdvFactorMask.lean#L207). At a given ground point a guard
   either erases the difference or [forces each of its arguments](AdvFactorMask.lean#L42)
   to act as the identity there. Then selecting any subset gives the
   [same result](AdvFactorMask.lean#L93).
@@ -122,6 +122,6 @@ guarded registers, run
 python3 -B research/undecidability/check.py --register
 ```
 
-The second check covers 19 modules and 389 local theorems. Both use
+The second check covers 17 modules and 334 local theorems. Both use
 fresh kernel replay. Neither is needed to check the [order-seven
 undecidability proof](direct.md).

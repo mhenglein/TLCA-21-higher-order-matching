@@ -1,5 +1,5 @@
 import AdvSyntaxWalk
-import AdvControl
+import AdvScore
 
 /-! # From successful tests to a plan and back -/
 
@@ -22,10 +22,6 @@ def interpret {T : Ty} (e : Engine D T) : {n : Nat} → Plan n → Row D n → M
       (e.token r.mode (r.slots i)) (e.token r.mode (r.slots j))
       (fun p => interpret e w (more r p))
 
-def wire (B : Board (Fin d)) (P : Palette (Fin d)) : {n : Nat} → Plan n → Wires (Fin d) n
-  | _, .stop i => stop B (literal i)
-  | _, .step a i j w => step B P a (literal i) (literal j) (wire B P w)
-
 theorem interpret_acts (B : Board (Fin d)) (P : Palette (Fin d)) (p : Plan n) (r : Row (Fin d) n) :
     Acts (wire B P p r) (interpret (engine B P) p r) := by
   induction p with
@@ -34,115 +30,6 @@ theorem interpret_acts (B : Board (Fin d)) (P : Palette (Fin d)) (p : Plan n) (r
     exact answer_acts (step_acts (token_reads r.mode (r.slots i))
       (token_reads r.mode (r.slots j)) (w := children (wire B P w) r)
       (u := fun z => interpret (engine B P) w (more r z)) (fun z => ih (more r z)) B P a r.mode)
-
-theorem wire_hi (p : Plan n) : wire B P p (hi B) = id := by
-  induction p with
-  | stop => rfl
-  | step _ _ _ _ h =>
-    rw [wire,hi,step_canonical _ (Or.inl rfl)]
-    exact h
-
-theorem wire_lo (p : Plan n) : wire B P p (lo B) = id := by
-  induction p with
-  | stop => rfl
-  | step _ _ _ _ h =>
-    rw [wire,lo,step_canonical _ (Or.inr (Or.inl rfl))]
-    exact h
-
-theorem wire_kill (p : Plan n) : wire B P p (kill B) = off := by
-  induction p with
-  | stop => rfl
-  | step _ _ _ _ h =>
-    rw [wire,kill,step_canonical _ (Or.inr (Or.inr rfl))]
-    exact h
-
-theorem diag_literal (i : Name n) (x : Env (Fin d) n) :
-    diag (literal i (mix x)) = id := funext fun _ => singleton_port .mix (x i) _
-
-theorem wire_mix (p : Plan n) (x : Env (Fin d) n) : wire B P p (mix x) = id := by
-  induction p with
-  | stop i => exact diag_literal i x
-  | step a i j w ih =>
-    change diag (literal i (mix x)) ∘ diag (literal j (mix x)) ∘
-      sequence (children (wire B P w) (mix x)) P.pairs = id
-    rw [diag_literal,diag_literal]
-    exact sequence_id (fun z => ih (bind x z)) _
-
-end Matching.Adversary.Arena.Code
-
-/-! A literal plan satisfies every calibration. A game demands
-the identity wire only when the plan wins at the prescribed profile. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {a : Act}
-  {s t : State d} {u : Replies d} {v : Port (Fin d)} {w : Children (Fin d)}
-
-theorem verify_ok {f x y} (p : x = one) (q : y = one) (h : f one = one) :
-    verify f x y one = one := by
-  subst x; subst y
-  exact (mul_cold _ _).mpr ⟨rfl,h⟩
-
-theorem wire_same (p : Plan n) (c : Fin d) : wire B P p (same c) one = one := by
-  induction p with
-  | stop => exact (mul_cold _ _).mpr ⟨rfl,same_port _⟩
-  | step a i j w ih =>
-    have h : wire B P w (more (same c) (c,c)) one = one := by
-      unfold same
-      rw [more_constant]
-      exact ih
-    exact verify_ok (same_port c) (same_port c) h
-
-theorem wire_group (p : Plan n) (c : Fin d) (x : Env (Fin d) n) :
-    wire B P p (group c x) one = one := by
-  induction p with
-  | stop i => exact (mul_cold _ _).mpr ⟨rfl,group_port c (x i)⟩
-  | step a i j w ih =>
-    exact verify_ok (group_port c (x i)) (group_port c (x j))
-      (product_unit (v := children (wire B P w) (group c x)) (fun z => ih (bind x z)) P.pairs)
-
-theorem wire_game (p : Plan n) (b : Bool) (x : Env (Fin d) n)
-    (h : plays (B.game b) p x) : wire B P p (game b x) = id := by
-  induction p with
-  | stop i =>
-    funext z
-    apply (singleton_port (.game b) (x i)
-      (fun j => pick ((B.game b).accept j) z)).trans
-    change (B.game b).accept (x i) = true at h
-    rw [h]
-    rfl
-  | step a i j w ih =>
-    obtain ⟨f,e,k⟩ := h
-    let v := children (wire B P w) (game b x)
-    have l (z) : v (f z) = id := ih _ (k z)
-    funext z
-    let m (q) := fun t => entry v ((B.game b).next a q t) z
-    apply (singleton_port (.game b) (x i)
-      (fun q => port (.game b) (x j) (m q))).trans
-    apply (singleton_port (.game b) (x j) (m (x i))).trans
-    unfold m
-    rw [e,entry,l,l]
-    rfl
-
-theorem play_pass (p : Plan n) {q : Demand (Fin d) n}
-    (h : ∀ b x, q b x → plays (B.game b) p x) : Pass B q (wire B P p) := by
-  constructor
-  · intro r k
-    cases k with
-    | high => rw [wire_hi]; exact id_fix
-    | low => rw [wire_lo]; exact id_fix
-    | mix => rw [wire_mix]; exact id_fix
-    | game b x e => rw [wire_game p b x (h b x e)]; exact id_fix
-  · intro r k
-    cases k with
-    | same => exact wire_same _ _
-    | group => exact wire_group _ _ _
-  · rw [wire_kill]
-    rfl
 
 end Matching.Adversary.Arena.Code
 
@@ -216,22 +103,9 @@ theorem eval_program (p : Plan n) {f : Frame Γ T n} {z : Assignment Counts Γ}
     intro q y
     exact ih (assigned_descend h q) y
 
-end Matching.Adversary.Arena.Code
-
 /-! The extra register has a literal implementation. An initial
 callback escapes immediately to the outer observer, keeping its
 first argument in scope while the plan runs. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {T : Ty} {e : Engine D T} {r : Row D n}
-
 abbrev Outer (T : Ty) := [Obs,Step T,Step T,Step T,Halt T,T]
 abbrev Inner (T : Ty) := Obs :: T :: T :: Outer T
 
@@ -282,76 +156,7 @@ theorem run_witness (e : Engine D T) (p : Plan 1) (w : Row D 1) (k : Model Obs) 
   intro l
   exact eval_program p (assigned_start e w k l) k
 
-end Matching.Adversary.Arena.Code
-
-/-! Enumerate the finite root tests. There are two free choices of
-colour in a mixed or grouped root row, one for each initial slot. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-
-def start (B : Board D) (b : Bool) := begin B.ghost (B.game b).initial
-def request (B : Board D) : Demand D 1 := fun b v => v = start B b
-
-theorem winning_iff (B : Board D) : Winning B (request B) ↔ common B :=
-  ⟨fun ⟨p,h⟩ => ⟨p,fun i => h i _ rfl⟩,
-    fun ⟨p,h⟩ => ⟨p,fun i v e => (show v = start B i from e).symm ▸ h i⟩⟩
-
-def profiles (P : Palette D) : List (Env D 1) := P.pairs.map (fun p => begin p.1 p.2)
-
-theorem complete (P : Palette D) (v : Env D 1) : v ∈ profiles P := by
-  refine List.mem_map.mpr ⟨(v none,v (some 0)),P.covers _,?_⟩
-  funext j
-  rcases j with _|i
-  · rfl
-  · have k : i = 0 := Subsingleton.elim _ _
-    subst i
-    rfl
-
-def acceptRows (B : Board D) (P : Palette D) : List (Row D 1) :=
-  hi B :: lo B :: game false (start B false) :: game true (start B true) ::
-    (profiles P).map mix
-
-def guardRows (P : Palette D) : List (Row D 1) :=
-  P.all.flatMap (fun c => same c :: (profiles P).map (group c))
-
-theorem acceptRows_iff (B : Board D) (P : Palette D) (r : Row D 1) :
-    r ∈ acceptRows B P ↔ Hit B (request B) r := by
-  constructor
-  · intro h
-    simp only [acceptRows,List.mem_cons,List.mem_map] at h
-    rcases h with rfl|rfl|rfl|rfl|⟨u,_,rfl⟩
-    · exact .high
-    · exact .low
-    · exact .game _ _ rfl
-    · exact .game _ _ rfl
-    · exact .mix u
-  · intro h
-    cases h with
-    | high | low => simp [acceptRows]
-    | mix u =>
-      simp only [acceptRows,List.mem_cons,List.mem_map]
-      exact Or.inr (Or.inr (Or.inr (Or.inr ⟨u,complete P _,rfl⟩)))
-    | game b v e =>
-      unfold request at e
-      subst v
-      cases b <;> simp [acceptRows]
-
-theorem guardRows_iff (P : Palette D) (r : Row D 1) : r ∈ guardRows P ↔ Paths.Neg r := by
-  simp only [guardRows,List.mem_flatMap,List.mem_map,List.mem_cons]
-  constructor
-  · rintro ⟨c,_,rfl|⟨v,_,rfl⟩⟩
-    · exact .same c
-    · exact .group c v
-  · intro h
-    cases h with
-    | same c => exact ⟨c,P.full c,.inl rfl⟩
-    | group c u => exact ⟨c,P.full c,.inr ⟨u,complete P u,rfl⟩⟩
-
+/-! The continuation observes a separate input and answer for each trial. -/
 structure Trial (D : Type) where
   row : Row D 1
   input : Level
@@ -435,11 +240,6 @@ theorem pull_more (ρ : Index n m) (r : Row D m) (i) :
     cases j using Fin.cases with
     | zero => rfl
     | succ j => exact bind_older r.slots i (ρ j)
-
-theorem pure_box (d : Nat) : Pure (Box d) := by
-  induction d with
-  | zero => exact ⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩
-  | succ _ h => exact ⟨⟨⟨rfl,rfl⟩,⟨rfl,rfl⟩⟩,h⟩
 
 theorem allowed_token (B : Board (Fin d)) (j : Name n) :
     Allows B (Box d) (fun r => token r.mode (r.slots j)) := by
@@ -577,22 +377,8 @@ theorem nonzero (p : Term (language B) A v) (h : readAt two (v (kill B)) = some 
     cases b
   · exact extract_gate k t
 
-end Matching.Adversary.Arena.Code
-
 /-! Both directions of the semantic reduction. The reverse direction
 takes exactly the control classification as its remaining premise. -/
-namespace Matching.Adversary.Arena.Code
-
-open Probe Paths
-open Probe.Level (one two big)
-open Powers (Model count dark nil)
-open Trim (C U A o)
-variable {D X Y : Type} {d n m : Nat}
-open Powers (Counts numeral)
-variable {Γ Δ : Ctx} {a b : Ty}
-variable {B : Board (Fin d)} {P : Palette (Fin d)} {z : Tm [] (Goal (Box d))}
-  {v : Results d 1} {f : Wires (Fin d) 1}
-
 theorem win_accepted (p : Plan 1)
     (h : ∀ b, plays (B.game b) p (start B b)) :
     Accepted B P (witness (Box d) p) := by
