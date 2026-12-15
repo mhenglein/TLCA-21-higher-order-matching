@@ -15,14 +15,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-One equation and one unknown suffice. Takeshi Tsukada proved
-undecidability at order five over a single base type. We explain the
-transfer of his result to the matching problem studied here and an
-independent proof by binary queues. The queue proof uses one atom, no
-constants and the same target, Church two, on every input. The unknown
-has order seven. At order nine a single occurrence suffices for
-every fixed Church numeral from two up. Using Tsukada's reduction,
-we also classify all pure fixed targets over one atom.
+We give an independent proof that higher-order $\beta\eta$ matching
+is undecidable. We encode each binary queue machine as a single
+equation with one base type, no constants and one unknown of order
+seven. The target is always Church two. At order nine, one occurrence
+of the unknown suffices for every fixed Church numeral $N\geq 2$.
+
+In parallel, Takeshi Tsukada established the sharp fifth-order bound
+by reducing binary Post correspondence to matching. Building on his
+reduction, we determine exactly which closed pure targets over one
+base type make matching decidable when the target is fixed.
 \end{abstract}
 
 \section{What must an algorithm decide?}
@@ -36,20 +38,20 @@ the unknown separately from that of the equation's result.
 
 \href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{Pawe\l{}
 Urzyczyn's question} allows arbitrarily many atoms. A procedure for
-all such inputs would decide the one-atom subproblem. The first row
-below already precludes this. Each row describes a family of single
-equations. The type of the unknown may vary within the family.
+all such inputs would decide the one-atom subproblem. The direct queue
+construction already rules this out. Each row describes a family of
+single equations with one unknown whose type may vary.
 
 \begin{center}
 \begin{tabular}{@{}lcll@{}}
 \toprule
 Construction & Order & Input signature & Target \\
 \midrule
-Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 Direct queue & 7 & One atom, no constants & Church two \\
 Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 One head call & 9 & One atom, no constants & Church $N$, $N\ge 2$ \\
+Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -63,44 +65,11 @@ constant-free witness whenever they admit any witness.
 \paragraph{How to read the bounds.}
 Church $N$ means $\lambda f^{o\to o}\,x^o.\,f^N x$, of order three.
 The rows with $g$ use $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps
-$o$ to $o$ or to a second atom. The last two rows require exactly one
-occurrence of the unknown before and after normalization.
+$o$ to $o$ or to a second atom. In both rows with one head call,
+the unknown occurs exactly once before and after normalization.
 
 \newpage
-\section{The fifth-order boundary}
-\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
-Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
-matching. A nonempty sequence of tiles must spell the same word
-along its two edges. Each compiled row applies the same fifth-order
-unknown to closed arguments and asks for $a:o$ or $c\,a$, where
-$c:o\to o$. Corollary 1.7(iii) gives a single ground equation with
-an additional binary symbol $p:o\to o\to o$. Together with
-\href{https://doi.org/10.1017/S0960129500003108}{Padovani's
-fourth-order decision result}~\cite{padovani}, this locates the boundary.
-
-Here is why packing rows works. For a row $L=R$, compare
-$p\,L\,R$ with $p\,R\,R$. Nest these pairs using $p$, ending in
-$a$. Equality of long normal forms at a rigid head forces equality
-of corresponding children. We recover each row with the same
-substitution, even if the witness itself uses $p$.
-
-There is one further obligation. Could extra constants give an answer
-when Tsukada's original problem has none? After separating the rows,
-the \prooflink{research/scans/ScanRows.lean}{transfer proof} collapses
-types to a single atom, keeps $c$ and sends other constants to functions
-returning $a$. A logical relation preserves the required ground
-observations. Ground completeness in the source signature gives a
-single solution of the original rows. The
-\prooflink{research/scans/ScanMachine.lean}{machine theorem} also
-checks that a finite program can print the equation. It uses
-\href{https://github.com/agent-tsukada/hom-lean}{Tsukada's Lean development}.
-
-A \prooflink{research/fixed_target/README.md}{further construction}
-using this reduction removes input constants and fixes the target
-to $\lambda f.f$ with $f:o\to o$, still at order five. It permits
-repeated uses of the unknown.
-
-\section{An independent proof by queues}
+\section{An independent proof by queues}\label{sec:queues}
 A binary queue reads bits in the order in which they were written.
 For example, after writing $0$ and then $1$, the first read must return
 $0$. A substitution may refer to any earlier write. Simply exhibiting
@@ -141,8 +110,7 @@ failed probes separately. Reading out the numeral through an observer gives the 
 The \queuefile{AdvPackTarget.lean}{equivalence} is exact. A successful
 queue run yields a witness, and a witness forces acceptance.
 
-\newpage
-\section{A direct return at order seven}
+\section{A direct return at order seven}\label{sec:direct}
 A callback can remember an earlier argument. Imagine asking for the
 value of the identity at 2. A callback that always returns an older
 2 passes this test. Ask also for its value at 1 and compute
@@ -217,9 +185,8 @@ reduction} supply its hypotheses. The
 \queuefile{AdvDirectMachine.lean\#L262}{conclusion} uses no external
 undecidability theorem.
 
-\newpage
 \section{One occurrence, even after normalization}
-Use the order-seven type $Y$ from section 4. With $f,x$ in
+Use the order-seven type $Y$ from section~\ref{sec:direct}. With $f,x$ in
 scope, let $q\,y$ be the left side applied to $f,x$ and let $w=f(f\,x)$.
 Bind a fresh $g:o\to o$ and ask for $Z:(Y\to o)\to o$ of order nine satisfying
 \[
@@ -241,7 +208,7 @@ The \queuefile{AdvMarkerMachine.lean\#L132}{machine theorem}
 \queuefile{AdvMarkerQueue.lean\#L389}{counts one call}
 before and after normalization. Its argument can use $f,x,g$.
 The \queuefile{AdvMarkerMachine.lean\#L139}{repeated-call version}
-keeps order seven and can use the exact two-atom target from section 3.
+keeps order seven and can use the exact two-atom target from section~\ref{sec:queues}.
 
 \paragraph{Keep the same numeral.}
 The observer $g$ can be removed for a Church target. Put $I=\lambda a.a$
@@ -286,8 +253,41 @@ An earlier test needed a prefix of length at least $n$. Its
 \queuefile{AdvNumeral.lean\#L396}{sharp bound} and
 \queuefile{numeral.md}{counterexample} apply only to that test.
 
+\section{The fifth-order boundary}
+\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
+Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
+matching. A nonempty sequence of tiles must spell the same word
+along its two edges. Each compiled row applies the same fifth-order
+unknown to closed arguments and asks for $a:o$ or $c\,a$, where
+$c:o\to o$. Corollary 1.7(iii) gives a single ground equation with
+an additional binary symbol $p:o\to o\to o$. Together with
+\href{https://doi.org/10.1017/S0960129500003108}{Padovani's
+fourth-order decision result}~\cite{padovani}, this locates the boundary.
+
+Here is why packing rows works. For a row $L=R$, compare
+$p\,L\,R$ with $p\,R\,R$. Nest these pairs using $p$, ending in
+$a$. Equality of long normal forms at a rigid head forces equality
+of corresponding children. We recover each row with the same
+substitution, even if the witness itself uses $p$.
+
+There is one further obligation. Could extra constants give an answer
+when Tsukada's original problem has none? After separating the rows,
+the \prooflink{research/scans/ScanRows.lean}{transfer proof} collapses
+types to a single atom, keeps $c$ and sends other constants to functions
+returning $a$. A logical relation preserves the required ground
+observations. Ground completeness in the source signature gives a
+single solution of the original rows. The
+\prooflink{research/scans/ScanMachine.lean}{machine theorem} also
+checks that a finite program can print the equation. It uses
+\href{https://github.com/agent-tsukada/hom-lean}{Tsukada's Lean development}.
+
+A \prooflink{research/fixed_target/README.md}{further construction}
+using this reduction removes input constants and fixes the target
+to $\lambda f.f$ with $f:o\to o$, still at order five. It permits
+repeated uses of the unknown.
+
 \newpage
-\section{Which pure fixed targets are hard?}
+\section{Which pure fixed targets are hard?}\label{sec:targets}
 
 Here the hard cases use Tsukada's reduction. Fix a closed pure target $R$ over one atom, of any order.
 The \prooflink{research/fixed_target/FixedAll.lean\#L47}{classification}
@@ -368,7 +368,7 @@ and applications} preserve the test. The next case needs a different test.
 Let $I=\lambda x.x$ and $J=\lambda h.h\,I$, with $h:(o\to o)\to o$.
 Matching $J$ is \prooflink{research/fixed_target/FixedAll.lean\#L16}{undecidable}
 with one order-six unknown. The order is eight with one occurrence.
-Here and in section 6 the bounds refer to the unknown, whose type can vary.
+Here and in section~\ref{sec:targets} the bounds refer to the unknown, whose type can vary.
 We use Tsukada's reduction. The unary state type and the depth test
 come from the
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/8d365e98958b74a19e72a31e0de7ae7885a2bed7}{closed-children investigation}.
@@ -440,7 +440,7 @@ functions by requiring preservation on related triples of inputs.
 
 \newpage
 \section{A limit on lowering the register order}
-In section 4, test one register slot on one and two, setting all other
+In section~\ref{sec:direct}, test one register slot on one and two, setting all other
 slots to one. An enabled slot returns $(1,2)$ and a disabled slot
 returns $(1,1)$. Can a fixed encoder turn the register into a tuple
 of lower-order values before the decoder sees the varying input?
@@ -482,7 +482,7 @@ the bit is constant at each leaf. This gives one selector for the
 whole family.
 
 \paragraph{How a candidate skips both games.}
-Keep the tests of section 4. Suppose immediate stop passes the
+Keep the tests of section~\ref{sec:direct}. Suppose immediate stop passes the
 non-game tests and the first register uses a low-order code that
 preserves the two numerical tests for each slot. Take a slot different
 from the spare colour. In the closing test
