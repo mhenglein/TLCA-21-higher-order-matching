@@ -12,6 +12,13 @@ suffices to represent all the returns. [Checks](two.py) compare
 588 mixed states with direct ground saturation. Ordinary draft,
 not a Lean result or a claim for arbitrary nesting.
 
+**Two closed tests with a literal constructor.** [A separate
+decision argument](literal.md) covers `Z F = a` and `Z G = c a`
+with unrestricted closed F,G of order four over a,c. It
+counts the surviving constructor and the final leaf separately.
+[Small tests](literal.py) include 26 closed pairs. This is a
+draft for review for [issue 7](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/7).
+
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with
