@@ -14,7 +14,7 @@ ROOT = HERE.parents[1]
 SPEC = importlib.util.spec_from_file_location("scans", HERE.parent / "scans" / "check.py")
 scans = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scans)
-TOP = ["FixedSingle", "FixedObserveFinite"]
+TOP = ["FixedSingle", "FixedObserveFinite", "FixedWordClass"]
 
 
 def plan(external):
@@ -64,6 +64,7 @@ def verify(directory, archive):
         subprocess.run(["curl", "-fsSL", "--retry", "2", scans.ARCHIVE, "-o", archive], check=True)
     scans.unpack(archive, external)
     order = plan(external)
+    before = scans.digest(scans.source_files(order))
     env = dict(os.environ, LEAN_PATH=str(obj), ELAN_TOOLCHAIN=scans.TOOLCHAIN,
                TMPDIR=str(directory), LEAN_NUM_THREADS="2")
     run = scans.run
@@ -82,15 +83,25 @@ def verify(directory, archive):
 
     # Audit every theorem here against the scan checker's core allowlist.
     # The checks include transitive dependencies in the imported proofs.
-    scans.TOP = TOP
     audited = {k: ("bridge", root, rel) for k, (f, root, rel) in order.items() if f == "fixed"}
-    scans.audit(audited, directory, env)
-    print("Imported source digest", scans.digest(scans.source_files(order)), flush=True)
-    env["LEAN_SYSROOT"] = run(["lean", "--print-prefix"], directory, env).strip()
-    checker = Path(env["LEAN_SYSROOT"]) / "src/lean/LeanChecker.lean"
-    for name in TOP:
-        print(run(["lean", "-j1", "-M", "1700", "--run", checker, "--fresh", "-v", name],
-                  obj, env).strip(), flush=True)
+    scan_roots = scans.TOP
+    try:
+        scans.TOP = TOP
+        scans.audit(audited, directory, env)
+    finally:
+        scans.TOP = scan_roots
+    # Import all roots together so the shared foundations are replayed once.
+    replay = obj / "FixedReplay.lean"
+    replay.write_text("".join(f"import {name}\n" for name in TOP))
+    run(["lean", "-j2", "-DwarningAsError=true", "-o", "FixedReplay.olean", replay.name], obj, env)
+    prefix = run(["lean", "--print-prefix"], directory, env).strip()
+    env["LEAN_SYSROOT"] = prefix
+    log = run([Path(prefix) / "bin/leanchecker", "--fresh", "-v", "FixedReplay"], obj, env).strip()
+    scans.require(log == "replaying FixedReplay with --fresh", log)
+    print(log, flush=True)
+    scans.require(plan(external) == order and scans.digest(scans.source_files(order)) == before,
+                  "Sources changed during verification")
+    print("Imported source digest", before, flush=True)
     print("PASS")
 
 

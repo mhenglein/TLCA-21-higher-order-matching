@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2337b863ae19add4e7ccbc836bb03bb44084e844/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0877905d57d18d30b3a164196b51480d649cb66b/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -21,8 +21,8 @@ transfer of his result to the matching problem studied here and an
 independent proof by binary queues. The queue proof uses one atom, no
 constants and the same target, Church two, on every input. The unknown
 has order seven. At order nine a single occurrence suffices for
-every fixed Church numeral from two up. This guide explains the
-checked results and the scope of the earlier audit.
+every fixed Church numeral from two up. Using Tsukada's reduction,
+we also classify pure fixed targets through order three.
 \end{abstract}
 
 \section{What must an algorithm decide?}
@@ -285,6 +285,71 @@ An earlier test needed a prefix of length at least $n$. Its
 \queuefile{numeral.md}{counterexample} apply only to that test.
 
 \newpage
+\section{Which pure fixed targets are hard?}
+
+This section uses the order-five product from section 2 and the
+single-call lemma from section 5. Fix any closed, constant-free
+target $R$ over one atom, of order at most three. Vary the left
+side and the type of its unknown. The
+\prooflink{research/fixed_target/FixedWordClass.lean\#L115}{classification}
+depends only on the body of the long normal form of $R$, after removing
+its leading lambdas.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Target & Body & Matching \\
+\midrule
+$\lambda f\,x.\,x$ & $x$ & Decidable \\
+$\lambda f\,x.\,(\lambda y.\,x)(f\,x)$ & $x$ & Decidable \\
+$\lambda f.\,f$, for unary $f$ & $f\,x$ & Undecidable \\
+$\lambda f\,g\,x.\,f(g\,x)$ & $f(g\,x)$ & Undecidable \\
+$\lambda b\,x\,y.\,b\,x\,y$, for binary $b$ & $b\,x\,y$ & Undecidable \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{A variable.}
+The existing \prooflink{formal/CellDecision.lean\#L58}{leaf solver}
+decides matching at every order, for any number of unknowns. The
+solver uses the usual convention that substitutions can contain
+additional typed constants. This covers Church zero.
+
+\textbf{An application.}
+Every bound variable has order at most two. The last application
+therefore has the form $F\,X$, where $F:o\to o$ and $X:o$.
+In $b\,x\,y$ take $F=b\,x$ and $X=y$. In $f(g\,x)$ take $F=f$ and
+$X=g\,x$. Replace this application by $t\,F\,X$ for a test $t$ of
+Church type. The resulting term matches $R$ exactly when $t$ becomes
+Church one.
+
+To see why, interpret ground variables as zero. Let each function
+variable return the successor of its last argument. In these open
+terms \prooflink{research/fixed_target/FixedWord.lean\#L241}{$F$ is
+successor and $X$ has a finite value $i$}, even if $F$ and $X$
+share variables. The closed instance of $t$ must take $i$ to $i+1$.
+The \queuefile{AdvProduct.lean\#L376}{shape lemma} rules out an
+accidental success. On successor, a closed Church term either fails
+at every starting value or is convertible to a numeral. Here that
+numeral is one. Conversely, Church one returns $F\,X$ directly.
+
+\textbf{Two bounds.}
+Take $t$ to be the \prooflink{research/fixed_target/FixedIdentity.lean\#L51}{product}
+to get an order-five unknown. For a single occurrence, use the
+\prooflink{research/fixed_target/FixedOnce.lean\#L112}{order-seven version}
+of the test for one. Its bound argument can refer to both $f$ and $x$.
+The fixed context uses $t$ once and
+\prooflink{research/fixed_target/FixedWord.lean\#L145}{preserves the count}
+after normalization. Each reduction prints the original right side
+and admits pure witnesses on all positive instances. The
+\prooflink{research/fixed_target/functional.md}{examples} include
+every positive numeral and every nonempty word in bound unary letters.
+
+At order four, a head can take a function as its last argument, as
+in $\lambda h.\,h\,(\lambda x.x)$. The ground-argument proof then
+needs a new idea.
+
+\newpage
 \section{A limit on lowering the register order}
 In section 4, test one register slot on one and two, setting all other
 slots to one. An enabled slot returns $(1,2)$ and a disabled slot
@@ -320,12 +385,13 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{2337b86}}.
-Run the following commands from its root. The first uses Lean 4.34.1.
+\prooflink{README.md}{revision \texttt{0877905}}.
+Run the following commands from its root. The first two use Lean 4.34.1.
 The other commands use Lean 4.33.1 for the direct proof, both
 single-call proofs and the full archive, including the register test.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
+python3.12 -B research/fixed_target/check.py
 python3 -B research/undecidability/check.py --direct
 python3 -B research/undecidability/check.py --once
 python3 -B research/undecidability/check.py --numeral
