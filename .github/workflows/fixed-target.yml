@@ -1,0 +1,54 @@
+name: Verify fixed-target matching
+
+# Keep the upstream-dependent proof separate from the Lean 4.33.1 queue proof.
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+    paths: &inputs
+      - '.github/workflows/fixed-target.yml'
+      - 'research/fixed_target/**'
+      - 'research/scans/**'
+      - 'research/undecidability/**'
+      - 'formal/**'
+      - 'scripts/lean_build.py'
+  pull_request:
+    paths: *inputs
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    name: Fixed-target Lean 4.34.1 replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Lean 4.34.1 release
+        env:
+          VERSION: 4.34.1
+          SHA256: 47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-$VERSION-linux.tar.zst"
+          curl --fail --location --retry 3 --proto '=https' --proto-redir '=https' \
+            "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-linux.tar.zst" \
+            --output "$archive"
+          printf '%s  %s\n' "$SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd --extract --file "$archive" --directory "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$VERSION-linux/bin" >> "$GITHUB_PATH"
+
+      - name: Check pinned sources, audit every local theorem and replay in a fresh kernel
+        run: python3.12 -B research/fixed_target/check.py --jobs 2
