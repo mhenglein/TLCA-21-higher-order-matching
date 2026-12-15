@@ -380,3 +380,5 @@ not implement the saturation or verify the general proof in Lean.
 uniform replacement for two slots while reducing the number of live
 function binders? The fixed-pair obstruction requires any such
 argument to account for different projections at successive calls.
+The [permutation family](permutations.md) uses this fact to force
+many simultaneously live pairs.

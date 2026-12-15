@@ -4,7 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
-**Result so far.** [One-marker tests](#a-failed-test-for-a-single-marker)
+**Width result.** [The permutation family](permutations.md)
+forces exactly 2·k! + k live function variables at a fixed J, with
+two outer parameters and k unary slots per site. The left term and
+the unknown type vary. This is an ordinary proof for review.
+
+**Limits on two approaches.** [One-marker tests](#a-failed-test-for-a-single-marker)
 admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)
 can miss a changed label at a callback. Both are ordinary negative
 results about specific constructions. The order-five question for J
