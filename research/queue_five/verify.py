@@ -54,7 +54,7 @@ def inputs(target):
 
 def main():
     parser = ArgumentParser()
-    parser.add_argument("target", nargs="?", default="QFPair")
+    parser.add_argument("target", nargs="?", default="QFMachine")
     parser.add_argument("--edit", action="store_true",
                         help="Fresh compilation and axiom checks only, skip kernel replay")
     args = parser.parse_args()
@@ -105,7 +105,7 @@ def main():
             print(log, flush=True)
         else:
             print("kernel replay SKIPPED", flush=True)
-        require(all(p.read_bytes() == s for p, s in paths.values()), "Source changed")
+        require(inputs(args.target) == (paths, names), "Source changed")
         print(args.target, "PASS")
 
 
