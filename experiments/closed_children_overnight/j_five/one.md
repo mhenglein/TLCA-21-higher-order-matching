@@ -410,5 +410,6 @@ surviving before rows. Different projections can leave
 genuine branching after the change of variables. Even with
 one before row, with three other tuples two words can start
 with the same letter while a third row prevents a split.
-The next question is how many of these letters can be needed
-when the sets of tuples sharing them keep changing.
+[The three-track example](triangle.md) needs 2k−2 tests under
+substitution of unary words. Another body needs just three.
+The open point is how to find such bodies in general.
