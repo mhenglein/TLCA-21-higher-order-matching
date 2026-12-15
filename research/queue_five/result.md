@@ -159,6 +159,51 @@ The functions use the original four actions of
 whose child ignores all its new variables, a nested move capturing
 a ground argument, and open candidates with a peak of seven.
 
+## Can a free parameter choose the recovered run?
+
+**No, if the term solves the equation in its open context.**
+[recover_open_same](QFStable.lean) proves this for every further
+well-typed substitution of the parameters, including substitutions
+into a new open context.
+
+The choice of dummy values has a precise role. On the left close
+the parameters with spares and use a second reader that doubles
+the usual log codes. Zero still denotes the empty list. Prefixing
+an action to 3 returns 3. On a doubled code it doubles the result
+of ordinary prefixing. On the right close the parameters by any
+terms and use the original reader. Relate values L and R when
+`L = 3` or `L = 2R`. Lift the relation to functions by requiring that
+related arguments give related results.
+
+Each spare on the left is related to every right value of its
+type. The stop and move operations preserve the relation. At a
+move compare the calls on the identity field first. Prefixing
+preserves the relation, so the constant fields for the outer calls
+are again related. Induction on the given replacement now relates
+the two results. Since the left closure solves the equation, both
+readers applied **to that closure** see the same extracted plan.
+The doubled result there is even, never 3. Thus the right result
+under any closure must equal the original reading under the spare
+closure. Composing with a final closure handles open substitutions.
+
+The same file proves `testOpenRows_iff`. A given open substitution
+solves the equation iff its spare closure passes the closed factor
+test. For the reverse implication use the counter interpretation.
+A spare evaluates to the missing value at its result atom and can
+therefore be compared with any value assigned to that parameter.
+If the counter recognizes a numeral after closing, the open term
+denotes that exact iterate for every assignment in the project's
+normalization model. This gives conversion before closing.
+No spare appears in the printed input or in a constructed witness.
+
+The [mixed-path example](../../experiments/queue_five/Recover.lean)
+replaces a tag t by `λl r. t l (t (z l r) r)` with z free.
+Instantiating z with the two projections changes the normal form.
+Both instances and the open substitution itself give the forced
+pair. A bare variable of the unknown's type can have
+two solving instances with different logs. That particular variable
+fails the open test even when the problem has many solutions.
+
 ## Scope
 
 This work uses the local queue proof and local computability argument

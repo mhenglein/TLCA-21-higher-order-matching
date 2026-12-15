@@ -1,9 +1,11 @@
 # Evidence for the order-five equation
 
-[Verified source 124034d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/124034dd7a0aaf21326e0e6b5d145943225cc813)
+[Verified source f33e42d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/f33e42d2664c7c6ca26928ed1d968eecb2e30f5e)
 on `codex/tlca21-queue-five`, based on
 [2383660](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/2383660b3492d17202fb7bb29f25ed88eeb00b0e).
-Checks below ran from that clean committed tree on 15 December 2026.
+Checks of the order-five proof ran from that clean committed tree
+on 15 December 2026. The earlier finite controls have their own
+revision below.
 No shared build output is used. The commands run in sequence at the
 repository root. Use the project pin for `lean` and Python 3.12.5 for
 these checks. The alternate export needs the indicated 4.36.0
@@ -30,15 +32,15 @@ argument in [extraction](extraction.md) enters the order-five proof.
 
 ## Lean
 
-**PASS.** [verify.py](verify.py) built 65 modules from copied source,
+**PASS.** [verify.py](verify.py) built 66 modules from copied source,
 using Lean 4.33.1 revision `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`,
 `-j1`, warnings as errors and an empty private output directory.
 The source digest was
-`4ff18202467e82a5b815bc113581d9ed90669f79ddaa21d7fcfbda7868173a8a`.
+`8a8f693dfc20195ad0e3d2ea44d7256920f8fed4eb968c57d6db48f58bc1cb2e`.
 For each module in the script's dependency order the digest reads
 the module name, a zero byte, and the binary SHA-256 of the source
 into another SHA-256. The root is [QFControls](QFControls.lean).
-All 39 `QF*.lean` files are in this closure. The 26 existing modules
+All 40 `QF*.lean` files are in this closure. The 26 existing modules
 are as follows, in dependency order.
 
 ```text
@@ -48,7 +50,7 @@ AdvGate AdvGateForce AdvRecipe AdvCode AdvQuote AdvLoad AdvTreeMove
 AdvTreeEscape AdvTreeState AdvTreeBits AdvRegular AdvMulti AdvTape
 ```
 
-The source inventory and `#print axioms` cover 391 named local theorem
+The source inventory and `#print axioms` cover 413 named local theorem
 declarations, including those with attributes. The union of the axiom
 sets is `Classical.choice`, `Quot.sound` and `propext`. The count covers explicit source declarations and excludes
 automatically generated declarations. The proof dependencies of the exported statements
@@ -60,7 +62,9 @@ controllers. It proves pure solvability for immediate acceptance,
 a nonzero accepting start and the forced pair. The proofs use no
 depth or search bound. [QFMachine](QFMachine.lean) includes the
 tape reduction and diagonal. [QFRecover](QFRecover.lean) covers
-arbitrary solutions and the exact log image. No finite example is
+arbitrary solutions and the exact log image. [QFStable](QFStable.lean)
+proves independence of all further substitutions for an open solution
+and an exact test for any given open assignment. No finite example is
 a premise of these general theorems.
 
 ## Fresh replay
@@ -70,21 +74,25 @@ a premise of these general theorems.
   separate kernel replay of the import closure.
 * **PASS** with [export.py](export.py), a second fresh serial build
   on Lean 4.36.0 revision `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
-  It gave 64 deprecation warnings. The pinned build gave none.
-  `lean4export` 3.1.0 emitted all 391 requested statements with
+  It gave 65 deprecation warnings. The pinned build gave none.
+  `lean4export` 3.1.0 emitted all 413 requested statements with
   their dependencies. The inventory found the same three axioms.
   Export SHA-256 was
-  `fbaa0e43c8c111848a47c96ee59d94c1c322f64f84438abc72c4af19c8362b24`.
+  `4f9329e9fcee3076822ec26de484d233b5235b01bb5d1230e1198479cf448090`.
 * **PASS** for Lean's default kernel reading that export and for
-  Nanoda checking 5,122 declarations in the same stream. Only the
+  Nanoda checking 5,159 declarations in the same stream. Only the
   three named axioms were permitted. The two checks share the
   exporter. Nanoda gives an independent kernel check of the
   selected proof objects. Human review of definitions is separate.
 
 ## Executable checks on the printed syntax
 
-**PASS** for all 19 [Lean examples](../../experiments/queue_five/Recover.lean).
+**PASS** for all 21 [Lean examples](../../experiments/queue_five/Recover.lean).
 
+* An open solution has a free tag on a mixed branch. Its two
+  instances have different normal forms and recover the same log.
+  A bare variable fails the open test. It admits two solving
+  instances that recover different logs.
 * Construction rejects a nonfinal stop, an empty get, a pending put
   and two reversed reads. Immediate acceptance, the forced pair
   and `put 0, put 1, get 0, get 1` round-trip from the action log
@@ -97,9 +105,10 @@ a premise of these general theorems.
   empty, empty, and `put 1, get 1`. Each also passes with an open
   redex of peak seven using a parameter with a second atom.
 
-The positives in the last group are checked on the complete product
-in both closed and open form. All closed examples that give a
-candidate are checked by individual factors.
+The mixed tag and the positives in the last group use the complete product
+in open form. The last three also use the closed product. All closed
+examples that give a candidate are checked by individual factors.
+The open assignments also use `testOpenRows`.
 [QFDelay](QFDelay.lean) proves agreement of the delayed normalizer
 with `Matching.nf` for any typed term. It proves that a closed
 assignment passes its factor test exactly when it solves the
@@ -148,8 +157,9 @@ product and its factors. This covers 16,816,154 bits, 302 rows and
   A hidden stop, incompatible frame choices, a local tag and a
   repeated tag failed. The [earlier exposed-register controls](checks.md)
   still admit the bypass on all 44 of their rows. Those tests and
-  the separate 15-theorem closed-register replay were rerun with
-  Python 3.9.6.
+  the separate 15-theorem closed-register replay were rerun at
+  [124034d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/124034dd7a0aaf21326e0e6b5d145943225cc813)
+  with Python 3.9.6. Their sources are unchanged.
 * **PASS** for [sweep](../../experiments/queue_five/sweep.py).
   Direct [syntax inspection](../../experiments/queue_five/readback.py)
   and [typed head reduction](../../experiments/queue_five/stlc.py)
@@ -187,7 +197,10 @@ product and its factors. This covers 16,816,154 bits, 302 rows and
   An incremental build at [a609c94](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/a609c943cb352214cd94af29b8eb2912d01804d3)
   missed a name clash with the existing printer. Fresh compilation
   caught it. [124034d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/124034dd7a0aaf21326e0e6b5d145943225cc813)
-  renamed the helper and passed both fresh builds.
+  renamed the helper and passed both fresh builds. Adding the open
+  stability result at `f33e42d` changed the theorem inventory.
+  Both builds, the complete export and the examples were run again.
+  All six emitted words retained the same hashes.
 * **NOT RUN** for integration on main, whole-repository checks
   and independent human review. No `scripts/reproduce.py` is present
   at the base. All work remains within the two issue directories.
