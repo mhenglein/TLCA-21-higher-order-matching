@@ -14,7 +14,7 @@ ROOT = HERE.parents[1]
 SPEC = importlib.util.spec_from_file_location("scans", HERE.parent / "scans" / "check.py")
 scans = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scans)
-TOP = ["FixedSingle", "FixedObserveFinite", "FixedOnce"]
+TOP = ["FixedSingle", "FixedObserveFinite", "FixedWordClass"]
 
 
 def plan(external):

@@ -49,6 +49,18 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 [FixedTests](FixedTests.lean) proves the test equivalences. [FixedBounds](FixedBounds.lean) composes the reductions and proves the open and pure versions. [FixedRestrictions](FixedRestrictions.lean) checks the literal targets and allowed syntax.
 
+## All pure targets through order three
+
+[The normal form of the target decides which problem you have](functional.md).
+For example, `λf x. x` is decidable, while `λf x. f x` is undecidable.
+For every closed pure target of order at most three over one atom,
+remove the leading lambdas from its long normal form. A leaf gives
+a decision procedure at all orders. An application gives
+undecidability at order five, or at order seven with just one
+occurrence of the unknown before and after normalization.
+[The Lean theorem](FixedWordClass.lean#L115) includes trees with
+branching and any number of bound letters.
+
 ## One occurrence in one equation
 
 [Church one is enough at order seven](FixedOnce.lean#L112) even if
