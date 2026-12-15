@@ -5,13 +5,13 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d3b218044a77b2bb2bd61ec8e87e8e285d7b48dc/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/992164d077651355cda53e3af74fadc9bf9fd49f/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
 \title{Why higher-order matching is undecidable}
 \author{TLCA 21 research project}
-\date{14 December 2026}
+\date{15 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -20,10 +20,9 @@ undecidability at order five over a single base type. We explain the
 transfer of his result to the matching problem studied here and an
 independent proof by binary queues. The queue proof uses one atom, no
 constants and the same target, Church two, on every input. The unknown
-has order seven. With one atom, a different fixed target and order
-nine, even a single occurrence suffices. This guide identifies
-the checked statements and explains why the earlier audit of a proposed
-decision procedure answers a different question.
+has order seven. At order nine a single occurrence suffices for
+every fixed Church numeral from four up. This guide explains the
+checked results and the scope of the earlier audit.
 \end{abstract}
 
 \section{What must an algorithm decide?}
@@ -50,6 +49,7 @@ Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 Direct queue & 7 & One atom, no constants & Church two \\
 Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+One head call & 9 & One atom, no constants & Church $N$, $N\ge 4$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -61,11 +61,10 @@ close free parameters as well. All queue families admit a
 constant-free witness whenever they admit any witness.
 
 \paragraph{How to read the bounds.}
-The direct queue target is
-$\lambda f^{o\to o}\,x^o.\,f(f\,x)$, of order three.
-In the last two rows the full target is $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps $o$
-to $o$ or to a second atom. Only the last row restricts the number of
-calls. None of these bounds fixes the size of the unknown's type.
+Church $N$ means $\lambda f^{o\to o}\,x^o.\,f^N x$, of order three.
+The rows with $g$ use $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps
+$o$ to $o$ or to a second atom. The last two rows require exactly one
+occurrence of the unknown before and after normalization.
 
 \newpage
 \section{The fifth-order boundary}
@@ -242,6 +241,70 @@ before and after normalization. Its argument can use $f,x,g$.
 The \queuefile{AdvMarkerMachine.lean\#L140}{repeated-call version}
 keeps order seven and can use the exact two-atom target from section 3.
 
+\paragraph{Keeping just a numeral on the right.}
+For a Church-typed expression $p[y]$ from section 4 set
+\[
+ B(v)\,f\,x = v\,(\lambda u.\,v\,f\,x)\,(f\,x).
+\]
+This maps zero to one and fixes every positive numeral. Replace the
+old test for two by
+\[
+  \lambda f\,x.\ Z\,(\lambda y.\ f^r(B(p[y])\,f\,x))
+  \quad\eqb\quad \lambda f\,x.\ f^{r+2}x,\qquad r\ge 2 .
+\]
+The \queuefile{AdvNumeralMachine.lean\#L221}{machine theorem} covers
+every fixed numeral from four up. A witness $t$ again gives
+$Z=\lambda k.k\,t$. Conversely, write a solution as $\lambda k.k\,u$.
+The outer prefix accounts for $r$ steps. We must recover two from
+$p[u]$ even though $u$ can call $k$.
+
+\textbf{Three evaluations.}
+Take successor and zero for the outer $f,x$. Count steps in $p[u]$
+and call the result $w$. Start again at one with every step returning
+$w$. This second run is the body of $B$, so it returns two. In the
+third run count from zero with each inner $k$ replaced by a closed
+constant function returning failure.
+
+An inner call in the first run costs at least $r$ steps or fails.
+At $r=2$ that alone is insufficient. In the second run $w$ cannot
+be zero. Otherwise the relation \emph{zero in the first run implies one
+in the second} forces the answer one. With nonzero inputs the
+\queuefile{AdvNumeral.lean\#L56}{guard} cannot return zero. Thus an
+inner call in this run costs at least $r+1$ steps or fails.
+
+The \queuefile{AdvNumeral.lean\#L86}{relation under binders} preserves
+first results below two in the third run. If the second result is two,
+it forces $w=2$ and also preserves a first result of two. Successor
+uses the strict bound on its input. An inner call meets both conditions
+by the two cost bounds. This \queuefile{AdvNumeral.lean\#L210}{recovers}
+a closed witness. For a target $n\ge2$ the construction works for
+all tests \queuefile{AdvNumeral.lean\#L420}{exactly when} $r\ge n$.
+
+\textbf{Why one extra step fails.}
+Take $p[y]=\lambda f\,x.\,y(f\,x)$ with $y:o\to o$.
+No closed $y$ can supply a second $f$. With $r=1$,
+$Z=\lambda k.\, k\,(\lambda a.\,k\,(\lambda b.b))$
+\queuefile{numeral.md}{wins anyway}. Its inner call supplies two,
+and the outer prefix adds one.
+
+\newpage
+\section{A limit on lowering the register order}
+In section 4, test one register slot on one and two, setting all other
+slots to one. An enabled slot returns $(1,2)$ and a disabled slot
+returns $(1,1)$. Can a fixed encoder turn the register into a tuple
+of lower-order values before the decoder sees the varying input?
+The \queuefile{AdvFactorMask.lean\#L319}{minimum interface order} is
+four. A single $C\to C$ value suffices by fixing the other slots.
+
+For the lower bound, interpret ground types as the two-element chain,
+compare functions on monotone arguments and put each constant at the
+top of its type. All \queuefile{AdvFactorMask.lean\#L209}{guarded
+registers agree} here. Yet they differ on whether the numerical answer
+changes. The \queuefile{AdvFactor.lean\#L546}{invariance theorem}
+shows that no finite tuple of types of order at most three can transmit
+this difference. The \queuefile{factor.md}{proof} permits arbitrary
+orders inside the encoder and decoder. It leaves other protocols open.
+
 \section{What the earlier papers establish}
 The \prooflink{paper/paper.pdf}{earlier paper on bounds} gives a
 decision procedure through order four and sufficient tests at higher
@@ -260,14 +323,15 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{d3b2180}}.
+\prooflink{README.md}{revision \texttt{992164d}}.
 Run the following commands from its root. The first uses Lean 4.34.1.
-The remaining commands use Lean 4.33.1. They check the direct proof,
-the single-call proof and the full queue archive respectively.
+The other commands use Lean 4.33.1 for the direct proof, both
+single-call proofs and the full archive, including the register test.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
 python3 -B research/undecidability/check.py --direct
 python3 -B research/undecidability/check.py --once
+python3 -B research/undecidability/check.py --numeral
 python3 -B research/undecidability/check.py
 \end{verbatim}
 The \prooflink{research/scans/common/README.md}{joint check} compares
