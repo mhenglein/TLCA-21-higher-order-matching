@@ -1,0 +1,71 @@
+# Order five at a fixed target
+
+**The repeated-use case at `J = λg.g (λx.x)` is open in this
+draft.** Two simultaneous tests at J have a stopping argument.
+For a different target, the two closed tests of
+[issue 7](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/7)
+have a decision argument for the full input format.
+
+These are ordinary mathematical arguments for independent review
+on a worker branch for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9).
+The Python checks are bounded. No Lean verification, independent
+review or integration of these results is claimed. Use one atom
+of order one, arrows of order `max(1+domain order, range order)`
+and αβη equality. A witness may use its formal parameters arbitrarily often.
+Input occurrences and equality tests are counted separately.
+
+## What to read first
+
+| Question | Draft result and principal check |
+|---|---|
+| Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
+| Arbitrary occurrences at J | [Two levels of tests](rows.md), [one continuing source](tokens.md), [two sufficient criteria](nested.md). The general number of local returns still lacks a bound. |
+| Exact agreement on Church numerals in every pure context | [Decision through input order four](unbounded.md). This covers part of [issue 8](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/8), which has no input order bound. [Program](unbounded.py) |
+| Which sets of signed differences between two outputs can be tested? | [Exact criterion for pure inputs through order four](differences.md). Test that the integer gcd argument only uses nonnegative sums when printing witnesses. [Program for periodic tails](differences.py) |
+| Two prescribed positive lengths | [All minimal positive unequal pairs](positive.md), including the exact pair (1,2). [The pair (1,3)](chains.md) on pure inputs with at most three functional slots per callback. Check the wait at an early exit and the length bound over all chain witnesses. [Step tests](chains.py) |
+| Can a graph encoded at J enforce a correspondence solution? | [Three lengths](clock.md) synchronize one path if the clock positions form a line. The compiled tests fail to force it. [Exact criterion and fixed counterexample](lookahead.md). [Program](lookahead.py) |
+
+See [the longer index and initial obstruction](argument.md) for
+the remaining arguments, examples and links. The graph construction
+adapts [Takeshi Tsukada's word and ring tests](https://hexagonmath.org/pdf/2612.02069v1#page=33)
+and the project's [identity-child product](../../../research/fixed_target/child.md).
+The difference classification uses the
+[Diophantine representation theorem](https://www.mathnet.ru/eng/dan35274).
+The notes identify the prior results and the steps to review.
+
+## Run the small checks
+
+From the repository root, run any linked program with
+`python3 -B`. Here is the scoped suite used on Python 3.9.6
+with the standard library. It includes the parent calibration
+and skips files starting with an underscore, which are
+imported by the tests. Each script has its own time limit.
+A limit or an exception gives no negative mathematical verdict.
+
+```sh
+python3 -B - <<'PY'
+from pathlib import Path
+import subprocess, sys
+root = Path("experiments/closed_children_overnight/j_five")
+assert (root / "argument.md").is_file()
+for f in [root.parent / "check.py", *sorted(root.glob("*.py"))]:
+    if not f.name.startswith("_"):
+        subprocess.run([sys.executable, "-B", str(f)], check=True, timeout=12)
+PY
+```
+
+## Where to resume
+
+For J, either bound the simultaneous local returns while two or
+more original requests survive, or force consistent symbols at
+equal remaining distances in the graph experiment. First recipients
+need not compose. The counterexample leaves that gap even when
+minimum positions agree at every future distance.
+
+For the separate fixed pair (1,3), a fourth functional slot may
+put an early exit between two positions that both contribute on
+the second input. The one-sided sequence of cuts does not yet
+cover such exits. The chain result has step checks, while
+[the executable search](_three.py) implements the earlier
+[two-slot proof](three.md) and its two wider sufficient cases.
