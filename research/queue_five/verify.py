@@ -54,7 +54,7 @@ def inputs(target):
 
 def main():
     parser = ArgumentParser()
-    parser.add_argument("target", nargs="?", default="QFMachine")
+    parser.add_argument("target", nargs="?", default="QFControls")
     parser.add_argument("--edit", action="store_true",
                         help="Fresh compilation and axiom checks only, skip kernel replay")
     args = parser.parse_args()
