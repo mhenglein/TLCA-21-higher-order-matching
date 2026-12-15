@@ -23,6 +23,12 @@ three length measurements can use different sets of positions.
   not an undecidability proof for J. A decision for all the
   graph tests is also not obtained.
 
+[An exact test for the incomplete construction](lookahead.md)
+shows that it always has a model with at most two tile
+vertices if it has any. A fixed false instance also
+survives every prescribed finite lookahead, even with
+singleton pointers and nondecreasing clock successors.
+
 The clock here is a finite list of symbol positions. It
 records positions in words, with no reference to actual time.
 

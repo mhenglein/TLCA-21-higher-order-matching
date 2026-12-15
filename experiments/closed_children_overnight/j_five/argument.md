@@ -110,7 +110,10 @@ to attain two maxima when first clock successors form
 a line. The graph tests do not enforce this condition.
 [Countermodels](clocks.py) include six positions that
 accept a false single tile and a larger example that
-also defeats nondecreasing first successors.
+also defeats nondecreasing first successors. [The exact
+criterion](lookahead.md) for the incomplete construction
+uses at most two tile vertices. One fixed false instance
+defeats all prescribed finite windows of symbol agreement.
 
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
