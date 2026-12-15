@@ -30,6 +30,13 @@ cuts when one row at a time has a synchronized finite automaton.
 A covered blocked group also refutes a mixed cut. The proof needs
 no size bound on the group.
 
+**Decision with growing lists.** [The path argument](segments.md)
+allows an unbounded number of calls and returns when every erased
+inside supply has a fixed conjunction of tests. The example in
+section 6 doubles the prescribed list at each step and fails the
+earlier criterion. Section 7 gives an obstruction to extending the
+condition to all supplies.
+
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
