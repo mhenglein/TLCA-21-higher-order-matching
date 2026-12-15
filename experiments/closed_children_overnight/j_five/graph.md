@@ -399,6 +399,9 @@ is claimed.
 [One common recursive traversal](traversal.md) also admits a
 stopping rule by first visits to the gaps in the lists. Two
 traversals obstruct that particular subsequence proof.
-The next question is whether a finite computation can be forced
+[Three length measurements](clock.md) synchronize two
+maxima along the same tile path if a separate clock condition
+holds. Six clock positions refute the version without that
+condition. The next question is whether a finite computation can be forced
 despite the freedom to repeat a vertex or to choose several
 recipients, possibly using additional rows at the same types.

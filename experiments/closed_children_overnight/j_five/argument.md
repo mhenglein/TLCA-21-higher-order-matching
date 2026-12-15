@@ -104,6 +104,14 @@ handle nonconjunctive supplies. It gives a bound of one retained
 order-four site per original request in an extended search.
 Three trials defeat all such replacements by first-order queries.
 
+**A conditional correspondence reduction at J.**
+[Three length measurements](clock.md) force one path
+to attain two maxima when first clock successors form
+a line. The graph tests do not enforce this condition.
+[Countermodels](clocks.py) include six positions that
+accept a false single tile and a larger example that
+also defeats nondecreasing first successors.
+
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
