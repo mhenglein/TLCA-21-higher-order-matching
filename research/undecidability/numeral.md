@@ -1,5 +1,11 @@
 # One call with a numeral on the right
 
+**[One occurrence and Church two suffice](AdvNumeralMachine.lean#L196).**
+For each fixed numeral n ≥ 2, matching is undecidable with one
+order-nine unknown occurring once before and after normalization.
+The inputs are pure and use one ground atom. This proof uses the
+independent queue reduction.
+
 ## Preserve the exact target
 
 Take the smallest example that matters for the [queue proof](direct.md).
@@ -34,7 +40,7 @@ For the converse, suppose no closed input solves the old equation.
 Count with `f` as successor and `x` as zero, sending rigid constants
 to failure. A ground result is safe when it is **anything except n**.
 A function is safe when it sends safe arguments to safe results.
-Only test arguments [represented by terms](AdvAvoid.lean#L23) in the
+Only test arguments [represented by terms](AdvAvoid.lean#L22) in the
 two variables f and x. Substitution and induction on terms show that
 every closed candidate z preserves safety. This covers arbitrarily
 nested calls, including calls inside lambdas.
@@ -59,14 +65,47 @@ Thus the [callback preserves safety](AdvAvoid.lean#L140). No closed z
 can use it to obtain n. The restriction to terms in step 3 matters.
 An arbitrary function on sets need not have a word representation.
 
+## From queues to the fixed target
+
+The [order-seven queue test](direct.md) always asks for two. For a
+target N ≥ 2, [add N-2 steps to that test](AdvAvoid.lean#L243) before
+applying H. At two this adds no steps. In the actual syntax a lambda
+binds the argument of H, so the printer only writes the queue test once.
+
+* The [restrictions](AdvNumeralMachine.lean#L46) check every subterm,
+  the absence of constants and both counts of the unique unknown.
+  The [count proof](AdvMarker.lean#L286) uses the fact that the
+  argument has only the two target binders in scope.
+* The [reduction](AdvNumeralMachine.lean#L66) covers arbitrary
+  well-typed substitutions. Every positive instance also has a
+  [pure witness](AdvNumeralMachine.lean#L70) within the same order bound.
+* The [printer](AdvNumeralMachine.lean#L148) produces the full typed
+  instance. Lean checks the [diagonal](AdvNumeralMachine.lean#L190),
+  the [pure](AdvNumeralMachine.lean#L200) and [open](AdvNumeralMachine.lean#L204)
+  variants and the [absence of a recognizer for negative instances](AdvNumeralMachine.lean#L212).
+
+The [observer transformation](marker.md) works for arbitrary right
+sides and parameter contexts. Here the call uses the two binders of a
+Church numeral. Neither argument requires Tsukada's reduction.
+
+From the repository root, run
+
+```sh
+python3 -B research/undecidability/check.py --numeral
+```
+
+This builds 53 modules, audits 1,258 local theorems and runs fresh
+kernel replay. The [independent export check](README.md#independent-export-check)
+accepts the same flag.
+
 ## An alternative with a sharp prefix bound
 
-**[Matching is undecidable](AdvNumeralMachine.lean#L221) for each
-fixed Church numeral at least four**, even with one order-nine unknown
-occurring exactly once before and after normalization. The inputs are
-pure and use one ground atom. At four the entire right side is
-`λf x. f (f (f (f x)))`. The construction below is independent of
-the [fifth-order transfer](../scans/README.md).
+The [first printer](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/992164d077651355cda53e3af74fadc9bf9fd49f/research/undecidability/AdvNumeralMachine.lean#L172)
+used a different test B. That proof starts at four. Its
+counterexamples explain why removing a few steps from B does not
+give the result above. The full archive check retains the
+[exact prefix criterion](AdvNumeral.lean#L396) and the counterexamples.
+The focused command above only builds the proof using H.
 
 ### The transformation
 
@@ -156,36 +195,3 @@ the same example with `n-r` steps in place of one. A [different example](AdvNume
 covers no prefix. Thus [the exact condition](AdvNumeral.lean#L396) for
 this transformation to work on **all** tests is `n ≤ r`. This says
 nothing about the minimum numeral for other transformations.
-
-### From queues to the fixed target
-
-Use the [order-seven queue test](direct.md) as `p[y]`. Its target
-is always two. For any fixed target `N ≥ 4`, choose `r = N-2`. The
-[general transformation](AdvNumeral.lean#L295) applies since `r ≥ 2`.
-
-* The [restrictions](AdvNumeralMachine.lean#L67) cover every subterm,
-  the absence of constants and both counts of the unique unknown.
-  The [count proof](AdvNumeralMachine.lean#L51) uses the fact that the
-  argument has only the two target binders in scope.
-* The [queue reduction](AdvNumeralMachine.lean#L87) covers arbitrary
-  well-typed substitutions. Every positive instance also has a
-  [pure witness](AdvNumeralMachine.lean#L92) within the same order bound.
-* The [printer](AdvNumeralMachine.lean#L172) produces the full typed
-  instance. Lean checks the [diagonal](AdvNumeralMachine.lean#L215),
-  the [pure](AdvNumeralMachine.lean#L225) and [open](AdvNumeralMachine.lean#L229)
-  variants and the [absence of a recognizer for negative instances](AdvNumeralMachine.lean#L237).
-
-The earlier [observer transformation](marker.md) works for an arbitrary
-right side and parameter context. This numerical argument uses the two
-binders of a Church numeral. Its prefix condition applies only to B. The first argument above
-uses H and needs no prefix.
-
-From the repository root, run
-
-```sh
-python3 -B research/undecidability/check.py --numeral
-```
-
-This builds 53 modules, audits 1,276 local theorems and runs fresh
-kernel replay. The [independent export check](README.md#independent-export-check)
-accepts the same flag.
