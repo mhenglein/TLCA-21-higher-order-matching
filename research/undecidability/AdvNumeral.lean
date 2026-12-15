@@ -148,8 +148,6 @@ theorem recover {p q : Model C} (d : 1 < n) (h : Safe C p)
 
 variable {r : Nat}
 
-def run (p : Tm [T] C) (x : Model T) := eval dark (extend x nil) p
-
 def send (r : Nat) (p : Tm [T] C) : Model (Ask 0 T) :=
   fun x => power (X := Value) up r (guard (run p x))
 
@@ -237,21 +235,13 @@ def protect : Tm Γ (C ⇒ C) :=
         (.var (.vs .vz)))))
       (.app (.var (.vs .vz)) (.var .vz)))))
 
-def keep : Ren [] Γ := fun i => nomatch i
-
 def argument (r : Nat) (p : Tm [T] C) : Tm [o,U] (Ask 0 T) :=
   .lam (Powers.word (.var (.vs (.vs .vz)))
     (.app (.app (.app protect (ren (rlift keep) p)) (.var (.vs (.vs .vz))))
       (.var (.vs .vz))) r)
 
-def outer (v : Tm [o,U] (Ask 0 T)) : Tm [Subject 0 T] C :=
-  .lam (.lam (.app (.var (.vs (.vs .vz))) (ren (rlift (rlift shift)) v)))
-
 def instanceAt (r n : Nat) (p : Tm [T] C) : Problem :=
   ⟨[Subject 0 T],C,outer (argument r p),numeral (r+n)⟩
-
-def base : Assignment Counts [o,U] :=
-  extend (D := Counts) (a := o) (some 0) (extend (D := Counts) (a := U) up nil)
 
 theorem eval_arg (r : Nat) (p : Tm [T] C) : eval dark base (argument r p) = send r p := by
   funext y
@@ -272,21 +262,7 @@ theorem eval_arg (r : Nat) (p : Tm [T] C) : eval dark base (argument r p) = send
 theorem solves_iff (p : Tm [T] C) (σ : Sub [Subject 0 T] []) :
     Solves (instanceAt r n p) σ ↔ eval dark nil (σ .vz) (send r p) = some (r+n) := by
   change Conv (sub σ (outer (argument r p))) (numeral (r+n)) ↔ _
-  rw [← Powers.recognize,observe,eval_sub]
-  let e := @extend [U,Subject 0 T] o Counts (some 0)
-    (extend (D := Counts) (a := U) up (fun i => eval dark nil (σ i)))
-  have k : eval dark e (ren (rlift (rlift shift)) (argument r p)) = send r p := by
-    rw [eval_ren]
-    have he : (fun {b} (j : Var [o,U] b) => e (rlift (rlift shift) j)) = @base := by
-      funext _ j
-      cases j with
-      | vz => rfl
-      | vs j => cases j with
-        | vz => rfl
-        | vs i => cases i
-    rw [he,eval_arg]
-  change eval dark nil (σ .vz) (eval dark e (ren (rlift (rlift shift)) (argument r p))) = _ ↔ _
-  rw [k]
+  rw [eval_outer,eval_arg]
 
 
 theorem extract (p : Tm [T] C) (d : 1 < n) (l : n ≤ r)

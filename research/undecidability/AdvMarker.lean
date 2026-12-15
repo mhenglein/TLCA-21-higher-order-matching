@@ -166,3 +166,42 @@ theorem one_call (j : Nat) (q : Tm Γ (T ⇒ a)) (r : Tm Γ a) :
     exact ⟨_,choose_wins j q r t h⟩
 
 end Matching.Adversary.Marker
+
+/- Both numerical tests put the single call under the two binders
+of the target. Its argument may mention f and x but cannot mention z. -/
+namespace Matching.Adversary.Numeral
+
+open Powers (Counts Model dark nil up numeral observe)
+open Trim (o U C)
+open Marker (Ask Subject)
+variable {Γ : Ctx} {T : Ty} {n : Nat}
+
+def run (p : Tm [T] C) (x : Model T) := eval dark (extend x nil) p
+
+def keep : Ren [] Γ := fun i => nomatch i
+
+def outer (v : Tm [o,U] (Ask 0 T)) : Tm [Subject 0 T] C :=
+  .lam (.lam (.app (.var (.vs (.vs .vz))) (ren (rlift (rlift shift)) v)))
+
+def base : Assignment Counts [o,U] :=
+  extend (D := Counts) (a := o) (some 0) (extend (D := Counts) (a := U) up nil)
+
+theorem eval_outer (v : Tm [o,U] (Ask 0 T)) (σ : Sub [Subject 0 T] []) :
+    Conv (sub σ (outer v)) (numeral n) ↔ eval dark nil (σ .vz) (eval dark base v) = some n := by
+  rw [← Powers.recognize,observe,eval_sub]
+  let e := @extend [U,Subject 0 T] o Counts (some 0)
+    (extend (D := Counts) (a := U) up (fun i => eval dark nil (σ i)))
+  have k : eval dark e (ren (rlift (rlift shift)) v) = eval dark base v := by
+    rw [eval_ren]
+    have he : (fun {b} (j : Var [o,U] b) => e (rlift (rlift shift) j)) = @base := by
+      funext _ j
+      cases j with
+      | vz => rfl
+      | vs j => cases j with
+        | vz => rfl
+        | vs i => cases i
+    rw [he]
+  change eval dark nil (σ .vz) (eval dark e (ren (rlift (rlift shift)) v)) = _ ↔ _
+  rw [k]
+
+end Matching.Adversary.Numeral

@@ -49,7 +49,7 @@ This builds 47 modules and audits 1,164 local theorems. For the
 python3 -B research/undecidability/check.py --once
 ```
 
-This builds 51 modules and audits 1,229 local theorems. For the
+This builds 51 modules and audits 1,230 local theorems. For the
 order-eight theorem with the continuation target, run
 
 ```sh
@@ -71,10 +71,12 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit the selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,849 local theorems across 64 queue files and builds 85
+  It audits 1,862 local theorems across 65 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
+[One call can preserve the exact numeral](numeral.md#preserve-the-exact-target).
+The full archive checks this transformation for every n.
 A [single call also suffices for any fixed Church numeral at least four](numeral.md).
 Run `python3 -B research/undecidability/check.py --numeral` to check
 the order-nine proof in 53 modules.
