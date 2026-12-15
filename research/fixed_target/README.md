@@ -49,27 +49,25 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 [FixedTests](FixedTests.lean) proves the test equivalences. [FixedBounds](FixedBounds.lean) composes the reductions and proves the open and pure versions. [FixedRestrictions](FixedRestrictions.lean) checks the literal targets and allowed syntax.
 
-## All pure targets through order three
+## All pure targets over one atom
 
 [The normal form of the target decides which problem you have](functional.md).
 For example, `λf x. x` is decidable, while `λf x. f x` is undecidable.
-For every closed pure target of order at most three over one atom,
-remove the leading lambdas from its long normal form. A leaf gives
-a decision procedure at all orders. An application gives
-undecidability at order five, or at order seven with just one
-occurrence of the unknown before and after normalization.
-[The Lean theorem](FixedWordClass.lean#L115) includes trees with
-branching and any number of bound letters.
+For any closed pure target over one atom, remove the leading
+lambdas from its long normal form. A variable gives a decision
+procedure at all orders. An application gives undecidability.
 
-At any order, [one open argument suffices](functional.md#a-test-that-works-at-every-order).
-For example, `λh. h (λx. h (λy. y))` is hard. The same h does two
-jobs in the test. The [Lean theorem](FixedWordEdge.lean#L235)
-leaves `λh. h (λx. x)` unresolved. For that target, Lean
-[combines tests and allows just one occurrence](child.md). A
-[reduction from that one target](child.md#from-j-to-any-target-with-closed-arguments)
-reaches all remaining cases, regardless of their order. The
-[typed PCP reduction to the identity child](branch.md) uses one
-order-six unknown. It recovers an exact depth test from two inequalities.
+[Lean proves the classification at every target order](FixedAll.lean#L47).
+If any argument uses an older binder, one order-five unknown suffices,
+or order seven with one occurrence. Otherwise, for a body with an
+application, the bounds are six and eight. The one-occurrence
+result counts before and after normalization.
+
+For example, `λh. h (λx. h (λy. y))` uses the outer h again.
+For `λh. h (λx. x)`, [two inequalities](branch.md) force a state
+to be used exactly once in the original depth test. A
+[reduction from this target](child.md#from-j-to-any-target-with-closed-arguments)
+covers all other nonterminal cases with closed arguments.
 
 ## One occurrence in one equation
 

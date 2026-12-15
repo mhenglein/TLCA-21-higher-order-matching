@@ -111,9 +111,9 @@ and a third color otherwise. Thus the function supplied to t
 The [case split](FixedWordTarget.lean#L303) now covers all pure,
 closed, one-atom targets. A variable body is decidable. An open
 argument at any depth gives the [hardness result](functional.md#a-test-that-works-at-every-order).
-For all remaining targets, J reduces to that target. This last
-implication has a direction. Proving hardness for J would settle
-all of these targets at once.
+For all remaining targets, matching J reduces to matching that
+target. The [source proof for J](branch.md) therefore completes
+the [classification](FixedAll.lean#L47).
 
 [The transfer theorem](FixedWordTarget.lean#L401) takes an explicit
 reduction from binary PCP to J, including the two printing programs,

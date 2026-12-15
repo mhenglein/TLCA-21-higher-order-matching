@@ -129,6 +129,17 @@ re-entry. Checking only that it returns zero on zero would be too
 weak. Each original factor is Church one, so also passes at the
 constant success function.
 
-This typed equivalence and the effective bit-level reduction are
-separate results. See [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
-for the printer check.
+## From syntax to a machine result
+
+The [projection printer](FixedBranchProjection.lean#L88) visits
+the label positions in reverse. It carries the type of the remaining
+arguments and their program. At position j the ground placeholder
+is two binders deeper for each earlier allocator. The program
+therefore adds 2j to its starting index before printing that step.
+
+The [complete printer](FixedBranchPrint.lean#L222) handles all
+thirteen extra tests, reuses the original factor list and packs
+the result. It prints the binary syntax of the actual matching
+problem. The [hardness theorem for J](FixedAll.lean#L16) thus
+includes a computable reduction. Together with the [transfer](child.md)
+it gives the [classification at every order](functional.md).
