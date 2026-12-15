@@ -426,10 +426,12 @@ $001$ & 2 & 2 & 1 & 4 \\
 \section{When the tests describe a queue}\label{sec:run}
 A \emph{plan} consists of a sequence of moves ending in a stop, with
 a nonempty list of strictly earlier tags for each reference. Use
-only the references in Section~\ref{sec:equation}, with no data
-reference on a put. This is the scope condition. We have not yet
-required that a list respect the colours. A get's data reference
-could so far list several state tags.
+only the references observed in Section~\ref{sec:equation}.
+In particular the plan records no data reference on a put.
+The typed put has one reference. Lean's uniform move tree has
+two slots, so \ql{Ports}{24}{the put interpretation} repeats that
+reference in the unused slot. Scope alone does not enforce colour.
+A get's data reference could still list several state tags.
 
 \begin{lemma}\label{lem:run}
 If the word tests of a plan all score one, its listed instructions
@@ -575,9 +577,11 @@ a numeral, its applications leave any rigid end of $P$ rigid,
 even when $Q$ is zero. For a rigid-ended $Q$ the first outer
 application of $Qf$ gives a rigid end, whatever the argument.
 With no applications the result is zero or rigid. Thus a positive
-product requires two numerals, which multiply. Splitting
-the positive product all the way to its final factor two forces
-all other factors to be one. The reverse follows by multiplication.
+product requires two numerals, which multiply. No suffix of
+our fold gives one. The empty suffix gives two, and a product
+of one would force its tail to give one. Thus at each split of
+two the tail must be two and the leading factor one. Induction
+down the fold finishes the proof. The reverse follows by multiplication.
 \end{proof}
 
 \paragraph{A single body for all tests.}
@@ -932,16 +936,17 @@ The two directions just proved give, for each controller $M$,
    &\ \Longrightarrow\ M\text{ accepts}.
  \end{aligned}
 \]
-For the last step use the project's unlimited supply of typed
-constants, enlarging the signature first if necessary. Substitute
-a \emph{spare} for each parameter. It ignores its arguments and
-returns a rigid constant at the result atom. Conversion is stable
-under substitution. Apply the closed converse in the enlarged
-signature. The pure construction then needs no spare. For this
-family that argument also works with an empty input and witness
-signature. This last restriction is a corollary in ordinary mathematics.
-Lean uses the ambient constants for the open equivalence and proves
-purity for the reconstructed closed witness.
+For the last implication, Lean works in the ambient language with
+unlimited typed constants. Substitute a \emph{spare} for each
+parameter. It ignores its arguments and returns a rigid constant
+at the result atom. Conversion is stable under substitution, so
+the closed converse applies.
+
+For these equations there is an ordinary corollary for the open
+language with no constants. An accepting controller has the pure
+closed witness above. A rejecting one has no open solution even
+in the larger language. This reasoning does not require a spare
+in the smaller signature.
 
 \paragraph{A reader independent of the tests.}
 Encode the empty log by zero. Prefix an action of digit $d$ by
@@ -1046,9 +1051,10 @@ $\operatorname{Eval}(p,s(i),y)\iff y=t(i)$ for all $i,y$.
 For \texttt{Words} the output is a list of Boolean trees. The
 \ql{Printer}{94}{printer theorem} gives this for every controller
 code and the public word of its equation.
-Both existence and uniqueness matter. Enumerating finite program
-derivations until an output appears also gives an effective printer
-on this domain. There is no premise about accepting a run.
+For this particular witnessing program, a valid code admits at
+least one finite evaluation, and every such evaluation gives the
+specified output. Neither the finite traversal nor the program
+requires an accepting run.
 
 \lean{\old{AdvQuote.lean}{Public code}, \qf{Encode}{tree equality},
 \qf{Table}{table}, \qf{Select}{template selection} and
@@ -1056,8 +1062,8 @@ on this domain. There is no premise about accepting a run.
 
 \newpage
 \section{Why no machine decides these inputs}\label{sec:machine}
-We first give a direct mathematical reduction from tape acceptance.
-The next page explains the precise machine theorem checked in Lean.
+We give an ordinary reduction from tape acceptance. The next page
+explains the separate simulation checked in Lean.
 
 \paragraph{Representing a tape.}
 Take a deterministic machine with finite state set and alphabet,
@@ -1104,18 +1110,27 @@ Exactly one old cell was marked. Exactly one new mark has been
 placed, even for a move out of the old interval. This gives the
 next configuration.
 
-\paragraph{Correctness for freely chosen actions.}
-All buffers and flags are finite. During a write only the prescribed
-put avoids a permanent nonfinal sink. During a read only gets avoid
-it and only the actual front bit is legal. Invalid blocks also lead
-to the sink. All control changes can be made on the last action
-of a block. At no, reject. At yes, drain through the end block,
-entering the sole final state on its last bit. Thus every accepting
-run follows the prescribed simulation and reaches yes. Conversely,
-a computation reaching yes gives a legal accepting run. There is
-no test for an empty queue during the simulation. Composing this
-construction with Section~\ref{sec:print} reduces tape acceptance
-to each form of matching in Theorem~\ref{thm:main}.
+\paragraph{Finite control.}
+In addition to the loading chain, use states consisting of the
+tape state, pending cell, seen-head and right-request bits, and
+one of the following phases. Read stores a proper block prefix,
+write stores the remaining bits of at most three blocks and a
+flag for the end of the pass, and drain stores a proper block prefix. During read or drain offer
+both gets. Only the front bit is legal. On completing a block,
+reject invalid codes. In read compute the update above, rejecting
+a second head or a missing head at $\#$. In write only the put
+of the next bit proceeds. The last bit returns to read, except
+that after loading or finishing a pass the new state selects read,
+drain at yes or rejection at no. Start each read pass with clear
+flags and the extra blank pending. Drain discards cells and reaches
+the sole final state on the last bit of $\#$. Send every rejection
+and unspecified action to a permanent nonfinal sink.
+
+Thus a run avoiding the sink is forced up to the first final
+state. The invariant gives acceptance exactly on reaching yes,
+without testing for an empty queue. Composing with
+Section~\ref{sec:print} reduces tape acceptance to each form of
+matching in Theorem~\ref{thm:main}.
 
 \newpage
 \subsection{The formal diagonal on valid inputs}\label{sec:formal}
@@ -1132,7 +1147,14 @@ $b$ by $1b$ and $F(w)=E(w)0$, put
 \[
    B(e)=\epsilon,\qquad B((s,t))=F(B(s))E(B(t)).
 \]
-The proposed matching machine instead reads the public prefix
+These are exactly the
+\old{AdvRun.lean\#L277}{internal encodings}. Induction on words
+gives $E=\texttt{escape}$, hence $F=\texttt{frame}$. At a leaf,
+$B$ and \texttt{bits} both give the empty word. At a node the
+induction hypotheses on the children identify the two concatenated
+parts, so $F(B(x))=\texttt{frame}\,(\texttt{bits}\,x)$.
+
+The proposed matching machine reads the public prefix
 word $\operatorname{out}(P)$ of Section~\ref{sec:print}.
 Write $L(c)$ for the controller obtained by prepending a loader
 of $F(B(C(c)))$ to $c$. The \old{AdvLoad.lean\#L221}{loader lemma}
@@ -1162,8 +1184,8 @@ has an output on $x$. Here $p$ was constructed for all controllers
 before $q$ was chosen.
 
 \paragraph{Specialization.}
-Put $x=C(q)$ and let $S$ be any of the three solution predicates.
-The resulting input $P_q$ satisfies the promise and
+Set $x=C(q)$ and $P_q=\mathcal E(L(q))$. Let $S$ be any of the
+three solution predicates. The input $P_q$ satisfies the promise and
 \[
 \begin{aligned}
  D\text{ reaches }b\text{ on }\operatorname{out}(P_q)

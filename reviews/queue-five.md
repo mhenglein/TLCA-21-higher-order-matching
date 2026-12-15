@@ -135,3 +135,35 @@ following points about the exposition.
   [the proof revision](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3a280d3f05975c90a066ef2f1a9f0a93ce415643)
   pinned by the paper. The [old checks](../research/queue_five/open_checks.md)
   are labelled historical. The new replay uses 4.36.0 throughout.
+
+## Second reading
+
+Both reviewers checked the revised 19-page argument against
+[3a280d3](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3a280d3f05975c90a066ef2f1a9f0a93ce415643).
+The draft SHA-256 was
+`fbb76d21807585ca6fdf3d1ab8d1a0d6a9958a4071fa2d1158e673471db28ed8`.
+The review found no remaining counterexample to extraction or mismatch
+in the decision theorem. The following clarifications followed that
+reading. The integrator checked the final wording against the linked
+definitions.
+
+* The [typed put](../research/queue_five/QFWorld.lean#L138) has
+  one reference. The auxiliary [move tree](../research/queue_five/QFSource.lean#L30)
+  provides two slots, and [the interpretation](../research/queue_five/QFPorts.lean#L24)
+  repeats the reference in the unused slot. Only the state reference
+  enters the plan. Section 11 writes out the suffix identity, including
+  the first child call with failing tags.
+* Section 8 spells out why [no tail of the fold gives one](../research/queue_five/QFProduct.lean#L191).
+  The final factor is two. For a product to give one both factors
+  would have to give one. This excludes a leading two with tail one.
+* Sections 12–14 distinguish the empty-signature corollary from
+  closure using spares, state the finite traversal and the exact
+  contract on the witnessing printer, and specify the read, write
+  and drain phases of the ordinary simulation. The diagonal
+  identifies the internal queue word by induction with
+  [`frame (bits x)`](../research/undecidability/AdvRun.lean#L277).
+  The public word is [`output P`](../research/undecidability/AdvQuote.lean#L445).
+
+The [two failed simplifications](../research/queue_five/word.md#two-ways-to-break-the-read-test)
+are extra integration controls. They concern weakened tests on plans.
+Neither the Lean proof nor its statement changed during review.
