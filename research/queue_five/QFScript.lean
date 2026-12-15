@@ -83,20 +83,20 @@ def byLog (M : Queue.Machine m) :
     .move ⟨⟨s,p,r⟩,true,b⟩ x (pending.headD x)
       (byLog M w (M.get s b) p (!r) (.inl false) (pending.tail.map Sum.inr) ok)
 
-def Names (ρ : T → Option Nat) (pending : List T) (tags : TaggedWord (Hue m)) :=
+def PendingNames (ρ : T → Option Nat) (pending : List T) (tags : TaggedWord (Hue m)) :=
   pending.map ρ = tags.map (fun i => some i.1)
 
 theorem names_shift {ρ : T → Option Nat} {pending : List T} {tags : TaggedWord (Hue m)}
-    (e : Names ρ pending tags) (n : Nat) (g : Bool) :
-    Names (grow ρ n g) (pending.map Sum.inr) tags := by
-  rw [Names,List.map_map]
+    (e : PendingNames ρ pending tags) (n : Nat) (g : Bool) :
+    PendingNames (grow ρ n g) (pending.map Sum.inr) tags := by
+  rw [PendingNames,List.map_map]
   exact e
 
 theorem log_plan (l : Source.Log) {T : Type} (s : Fin m) (p r : Bool) (x : T)
     (pending : List T) {q : List Bool} {tags : TaggedWord (Hue m)}
     (ok : M.final (Source.drive M s l) = true) (done : Source.replay l q = some [])
     (carry : QueueTags p r q tags) {ρ : T → Option Nat} {i : Nat} (n : Nat)
-    (curr : ρ x = some i) (names : Names ρ pending tags) :
+    (curr : ρ x = some i) (names : PendingNames ρ pending tags) :
     ∃ t : Trace M, Fits ρ n (byLog M l s p r x pending ok) t ∧ logOf t = l ∧
       States M n i ⟨s,p,r⟩ t ∧ Data M n tags t := by
   induction l generalizing T s p r q tags i n with
@@ -111,9 +111,9 @@ theorem log_plan (l : Source.Log) {T : Type} (s : Fin m) (p r : Bool) (x : T)
   | cons a l ih =>
     cases a with
     | put b =>
-      have st : Names (grow ρ n false) (pending.map Sum.inr ++ [.inl true])
+      have st : PendingNames (grow ρ n false) (pending.map Sum.inr ++ [.inl true])
           (tags ++ [(n+1,.inr (b,p))]) := by
-        rw [Names,List.map_append,List.map_append]
+        rw [PendingNames,List.map_append,List.map_append]
         exact congrArg (· ++ [some (n+1)]) (names_shift names n false)
       obtain ⟨t,fit,dlog,s',d⟩ := ih (M.put s b) (!p) r (.inl false) _ ok done
         (enqueue carry (n+1) b) (n+2) (i := n) rfl st
