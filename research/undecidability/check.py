@@ -45,9 +45,11 @@ def declarations(code, module):
 
 
 TARGETS = {
-    "direct": ("AdvDirectMachine", "Seven.undecidable", "One atom at order seven"),
-    "once": ("AdvMarkerMachine", "Marked.one_atom_once", "One head call at order nine"),
-    "proof": ("AdvPackMachine", "Packed.undecidable", "Continuation proof at order eight"),
+    "direct": ("AdvDirectMachine", "Run.Seven.undecidable", "One atom at order seven"),
+    "once": ("AdvMarkerMachine", "Run.Marked.one_atom_once", "One head call at order nine"),
+    "factor": ("AdvFactor", "Factor.Same.factor", "Limits of low-order encodings"),
+    "register": ("AdvFactorMask", "Factor.exact_order", "Exact order of a guarded register test"),
+    "proof": ("AdvPackMachine", "Run.Packed.undecidable", "Continuation proof at order eight"),
 }
 
 
@@ -75,7 +77,7 @@ def sources(target=None):
     if target:
         module, theorem, _ = TARGETS[target]
         add(module)
-        require("Matching.Adversary.Run." + theorem in names, "Missing " + theorem)
+        require("Matching.Adversary." + theorem in names, "Missing " + theorem)
     else:
         for source in sorted(HERE.glob("*.lean")):
             add(source.stem)

@@ -71,9 +71,14 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit the selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,741 local theorems across 60 queue files and builds 85
+  It audits 1,803 local theorems across 62 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
+
+The separate [low-order encoding test](factor.md) uses eight modules.
+Run `python3 -B research/undecidability/check.py --factor` to check it.
+Use `--register` to include the exact order-four bound for the queue
+registers. This constraint applies to the interface used in this proof.
 
 ## The order-eight proof in six steps
 

@@ -22,6 +22,8 @@ This builds 47 modules and runs a fresh kernel replay. For local edits, add `--e
 
 **[One written call of the unknown](research/undecidability/marker.md) also suffices.** At order nine, [Lean counts exactly one call](research/undecidability/AdvMarkerMachine.lean#L133) before and after normalization. The target is always `λf x g. g (f (f x))`. A solution can still make nested calls. The [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). Both results allow a single atom.
 
+**How simple can the registers be?** With one input changing from one to two, an enabled slot echoes the input. A disabled slot returns one both times. [Lean proves](research/undecidability/AdvFactorMask.lean#L319) that preserving even these four answers requires an interface of order four. This [limit](research/undecidability/factor.md) applies to replacing the guarded registers in this proof.
+
 The [earlier order-eight proof](research/undecidability/packed.md) uses two atoms and accounts for [returns to older continuations](research/undecidability/control.md). Its [order-ten refinement](research/undecidability/origin.md) identifies the source of an observed value.
 
 [Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The queue proofs use only Lean's core and local modules.

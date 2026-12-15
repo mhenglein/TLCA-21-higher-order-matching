@@ -1,4 +1,4 @@
-# Research status on 14 December 2026
+# Research status on 15 December 2026
 
 [Current guide](paper/matching.pdf) · [Editable source](paper/matching.tex) · [Earlier bounds](paper/paper.pdf) · [Stirling audit](paper/audit.pdf) · [Claim register](research/INDEX.md) · [Review notes](reviews/2026-12-13.md)
 
@@ -10,6 +10,8 @@
 * With the [fixed target `λf x g. g (f (f x))`](research/undecidability/marker.md), [one head occurrence](research/undecidability/AdvMarkerMachine.lean#L133) suffices at order nine. The count is one both before and after normalization. The argument can use the three target binders. Repeated calls suffice at order seven. Both results work with one atom and also with [the exact earlier two-atom target](research/undecidability/AdvMarkerMachine.lean#L140).
 * The earlier [continuation proof](research/undecidability/packed.md) and [origin argument](research/undecidability/origin.md) remain checked at orders eight and ten.
 * The [transfer of Tsukada's proof](research/scans/README.md) reaches one ground equation at order five with one atom. [Further results using that proof](research/fixed_target/README.md) include the fixed pure identity target, a [ground-target classification](research/fixed_target/ground.md) and [pure contextual equivalence at a fixed numeral](research/fixed_target/observation.md).
+
+[C205](research/undecidability/factor.md) checks one limit of the independent method. A fixed encoder for guarded registers must transmit at least one value of order four or higher to preserve a slot where their masks differ. One such value suffices for that slot. This assumes only the decoder sees the varying input. A different order-six queue reduction remains open. Run `python3 -B research/undecidability/check.py --register` for the [exact bound](research/undecidability/AdvFactorMask.lean#L319).
 
 [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
 
