@@ -10,9 +10,12 @@ import re
 import tempfile
 
 
-def options(parser):
+def options(parser, *, fresh_only=False):
     parser.add_argument("-j", "--jobs", type=int, default=min(4, os.cpu_count() or 1),
                         help="parallel Lean processes (default up to 4, each with two threads)")
+    if fresh_only:
+        parser.set_defaults(reuse=False, edit=False)
+        return
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--reuse", action="store_true",
                       help="reuse trusted local objects, still audit and replay")
@@ -24,7 +27,7 @@ def imports(source):
     return [m for m in re.findall(r"^import (\w+)$", source, re.M) if m != "Init"]
 
 
-def compile_all(paths, folder, lean, version, run, args):
+def compile_all(paths, folder, lean, version, run, args, *, flags=("-j2", "-DwarningAsError=true")):
     """Use an isolated output directory even when reading a trusted local cache."""
     if args.jobs < 1:
         raise SystemExit("--jobs must be positive")
@@ -32,7 +35,6 @@ def compile_all(paths, folder, lean, version, run, args):
     reuse = args.reuse or args.edit
     if reuse:
         cache.mkdir(parents=True, exist_ok=True)
-    flags = ("-j2", "-DwarningAsError=true")
     tool = repr((version, platform.system(), platform.machine(), flags)).encode()
     dependencies, keys = {}, {}
     for name, path in paths.items():

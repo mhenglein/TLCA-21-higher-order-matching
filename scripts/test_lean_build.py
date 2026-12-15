@@ -22,10 +22,11 @@ class BuildTest(unittest.TestCase):
         for n, dep in zip(self.paths, ["Init", "A", "B", "Init"]):
             self.paths[n].write_text("import " + dep + "\n")
 
-    def build(self, *, version="v1", reuse=True, fail=False):
+    def build(self, *, version="v1", reuse=True, fail=False, fresh_only=False):
         called = set()
 
         def compile_one(cmd, folder):
+            self.assertEqual("-DwarningAsError=true" in cmd, not fresh_only)
             src = folder / cmd[-1]
             called.add(src.stem)
             for dep in lean_build.imports(src.read_text()):
@@ -36,8 +37,11 @@ class BuildTest(unittest.TestCase):
             return ""
 
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
-            args = argparse.Namespace(jobs=2, reuse=reuse, edit=False)
-            lean_build.compile_all(self.paths, Path(tmp), "lean", version, compile_one, args)
+            parser = argparse.ArgumentParser()
+            lean_build.options(parser, fresh_only=fresh_only)
+            args = parser.parse_args(["-j", "2"] + (["--reuse"] if reuse and not fresh_only else []))
+            kwargs = {"flags": ("-j2",)} if fresh_only else {}
+            lean_build.compile_all(self.paths, Path(tmp), "lean", version, compile_one, args, **kwargs)
             for name, path in self.paths.items():
                 self.assertEqual((Path(tmp) / (name + ".olean")).read_bytes(), path.read_bytes())
         return called
@@ -56,6 +60,16 @@ class BuildTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "compilation failed"):
             self.build(fail=True)
         self.assertEqual(self.build(), {"B"})
+
+    def test_fresh_only(self):
+        self.build()
+        self.assertEqual(self.build(fresh_only=True), set(self.paths))
+        self.assertEqual(self.build(), set())
+        parser = argparse.ArgumentParser()
+        lean_build.options(parser, fresh_only=True)
+        for option in ["--reuse", "--edit"]:
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                parser.parse_args([option])
 
     def test_invalid_graph(self):
         self.paths["A"].write_text("import C\n")

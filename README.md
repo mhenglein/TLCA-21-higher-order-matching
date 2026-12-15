@@ -16,7 +16,7 @@ To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L26
 python3 -B research/undecidability/check.py --direct
 ```
 
-This builds 47 modules and runs a fresh kernel replay. For local edits, add `--edit` to rebuild only affected files and audit axioms. This faster mode skips the replay.
+This builds 47 modules and runs a fresh kernel replay. For local edits, add `--edit` to rebuild only affected files and audit axioms. This faster mode skips the replay. The [independent export check](research/undecidability/README.md#independent-export-check) also accepts `--direct`. It rebuilds those 47 modules and checks the same export with Lean and Nanoda.
 
 **Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
@@ -188,7 +188,7 @@ Run each proof in its own environment from the repository root. The independent 
 | [One call, order nine](research/undecidability/marker.md) | 4.33.1 | `python3 -B research/undecidability/check.py --once` |
 | [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
 | [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
-| [Second kernel check of the queue proof](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin` |
+| [Second kernel check at order seven](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct` |
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
 | [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
 
@@ -213,7 +213,7 @@ python3 -B research/neutral_check.py
 
 The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [earlier paper on bounds](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
-For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. Both checkers default to clean builds and accept `--jobs 1` to limit memory.
+For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. The two pinned checkers default to clean builds. The export checker always builds from scratch. All three accept `--jobs 1` to limit memory.
 
 The second command rebuilds the guide and both earlier PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write all three PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 
