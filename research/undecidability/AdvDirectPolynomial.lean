@@ -175,7 +175,7 @@ theorem literal_ok (B : Board (Fin d)) (i : Name n) : FormulaOk B (literal i) :=
     apply Poly.mul _ ih
     unfold select
     by_cases e : bit r.mode (r.slots i) j
-    · simp only [e,if_true]
+    · simp only [e,ite_true]
       exact .input _
     · simp only [e]
       exact .fixed _

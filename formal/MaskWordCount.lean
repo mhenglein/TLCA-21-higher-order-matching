@@ -58,7 +58,7 @@ theorem ignore_first (h : i ∉ l) {p : Probe n} (u : p ∈ probes l) :
   obtain ⟨m,v⟩ := probe_in u
   have z : p.1 ≠ i := by intro e; exact h (e ▸ m)
   have t : p.2 ≠ some i := fun e => h (v _ e)
-  simp only [tally,if_neg t,if_neg z]
+  simp only [tally,ite_eq_right t,ite_eq_right z]
 
 theorem absent : tally (i,none) l = 0 ↔ i ∉ l := by
   induction l with

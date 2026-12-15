@@ -113,12 +113,12 @@ theorem section_value (a : Ty) (p : Paths) (x : Obj (trim p a)) :
     revert x
     rw [maps]
     by_cases e : live (step p b.result) a.result = true
-    · rw [if_pos e]
+    · rw [ite_eq_left e]
       intro f
       funext y
       simp only [keep,value,eval,extend,lifted]
       exact Eq.trans (r p _) (congrArg f (l _ y))
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       intro z
       simp only [omitArg,value,eval,extend,lifted]
       exact r p z

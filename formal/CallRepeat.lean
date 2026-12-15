@@ -36,7 +36,7 @@ theorem whole {u : Query F a → Query F b}
     step F k f x = x := by
   funext i
   have z := (step_read v k p.1 f i.isLt).trans (identity p v i.isLt)
-  simp only [Frame.read,dif_pos i.isLt] at z
+  simp only [Frame.read,dite_eq_left i.isLt] at z
   cases e : step F k f x i <;> cases w : x i <;> rw [e,w] at z <;> simp at z ⊢
   exact Subtype.ext z
 

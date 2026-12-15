@@ -21,7 +21,7 @@ theorem Select.principal (p : Select x t) (w : patch t = t) (v : x ≠ spare Γ 
   | @right b f _ =>
     have d : a.result = b.result := Classical.byContradiction (fun k => v ((unchanged w).2 k))
     have m := (remaining f).2.1
-    rw [number,if_pos d] at m
+    rw [number,ite_eq_left d] at m
     exact m
   | left _ _ ih =>
     have m := ih (unchanged w).1
@@ -38,7 +38,7 @@ theorem Select.before (p : Select x t) (h : Old ρ)
     have r : ∃ k, a = Callback b.result k :=
       ⟨_,(unary_arr ((remaining f).2.2 shape.2)).1 d⟩
     obtain ⟨g,e⟩ := lifted h (Visit.parts (q := false) l).1 m (unchanged w).1 (by
-      rw [number,if_pos d]
+      rw [number,ite_eq_left d]
       exact Nat.le_trans shape.1 (Nat.le_add_left _ _))
     obtain ⟨k,rfl⟩ := r
     rw [← e]
@@ -50,7 +50,7 @@ theorem Select.before (p : Select x t) (h : Old ρ)
     rw [number] at q
     have d : b.result ≠ c.result := by
       intro e
-      rw [if_pos e] at q
+      rw [ite_eq_left e] at q
       omega
     have k := ih (Visit.parts (q := false) l).1 m shape y (.more (spare _ _) s)
     rw [move,ren_spare,fill,← g d] at k

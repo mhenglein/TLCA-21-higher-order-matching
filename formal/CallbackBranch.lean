@@ -8,9 +8,9 @@ theorem bind_choice (e : Env Γ) (p j : Fin m) (x : Tm Γ (O i)) (z : Cell) :
     value c (extendBy (a := O i) z e) (if p = j then .var .vz else ren shift x) =
       (if p = j then z else (value c e x : Cell)) := by
   by_cases h : p = j
-  · rw [if_pos h]; exact (if_pos h).symm
-  · rw [if_neg h]
-    exact (value_shift _ _ _).trans (if_neg h).symm
+  · rw [ite_eq_left h]; exact (ite_eq_left h).symm
+  · rw [ite_eq_right h]
+    exact (value_shift _ _ _).trans (ite_eq_right h).symm
 
 theorem run_drive (n : Nat) (e : Env Γ) (g : Panel Γ i m) (v : Ports Γ i m)
     (j : Fin m) (s : Word m) (x : Tm Γ (O i)) :
@@ -25,10 +25,10 @@ theorem run_drive (n : Nat) (e : Env Γ) (g : Panel Γ i m) (v : Ports Γ i m)
     apply congrArg (loadG e g s)
     funext p
     by_cases h : p ∈ s
-    · rw [if_pos h]
-      exact (run_point _ _ _ _ _).trans (if_pos h).symm
-    · rw [if_neg h]
-      refine Eq.trans ?_ (if_neg h).symm
+    · rw [ite_eq_left h]
+      exact (run_point _ _ _ _ _).trans (ite_eq_left h).symm
+    · rw [ite_eq_right h]
+      refine Eq.trans ?_ (ite_eq_right h).symm
       rw [value_app,fun_body]
       apply congrArg (fun f => ask (loadR e v p) (make f))
       funext z

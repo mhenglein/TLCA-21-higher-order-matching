@@ -60,7 +60,7 @@ theorem route {f : F.Value a} (p : Inside F K h a f) (bad : ¬ Determined F K h 
     if w : Valid F K h a z then u (take z w) (slot F a z) else start F b 0
   refine ⟨_,CallSource.smaller (in_domain k),k,go,r,?_,?_⟩
   · intro z w
-    simp only [go,dif_pos w]
+    simp only [go,dite_eq_left w]
     have vz : slot F a z < F.limit := by
       clear p bad fit k r u sl e v g take eq go f
       induction a with
@@ -71,7 +71,7 @@ theorem route {f : F.Value a} (p : Inside F K h a f) (bad : ¬ Determined F K h 
     rw [eq z w] at y
     exact y.trans (at_slot f z)
   · intro D z y w m c
-    simp only [go,dif_pos w,dif_pos m]
+    simp only [go,dite_eq_left w,dite_eq_left m]
     apply g
     · rw [eq z w,eq y m]
       exact c

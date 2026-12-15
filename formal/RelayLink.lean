@@ -35,7 +35,7 @@ theorem After.trans {r s t : World α} (p : After r s) (q : After s t) : After r
 def grow (s : World α) (x : α) : World α := ⟨s.d+1,put s.e s.d x⟩
 
 theorem grows (s : World α) (x : α) : After s (grow s x) :=
-  ⟨Nat.le_succ _,fun _ h => if_neg (Nat.ne_of_lt h)⟩
+  ⟨Nat.le_succ _,fun _ h => ite_eq_right (Nat.ne_of_lt h)⟩
 
 def Link (i k : Nat) (b : α) (w : Val (Const α) (Callback i k)) :
     (a : Ty) → World α → Val Scripts a → Val (Const α) a → Prop
@@ -52,7 +52,7 @@ theorem later {t : Val Scripts a} {u : Val (Const α) a}
 theorem key (s : World α) (x : α) :
     Link i k b w (.atom i) (grow s x) (fun _ => .param s.d) x := by
   intro u p _
-  exact (p.2 s.d (Nat.lt_succ_self _)).trans (if_pos rfl)
+  exact (p.2 s.d (Nat.lt_succ_self _)).trans (ite_eq_left rfl)
 
 theorem zero_link (a : Ty) (r : World α) :
     Link i k b w a r (zero dead a) (zero b a) := by

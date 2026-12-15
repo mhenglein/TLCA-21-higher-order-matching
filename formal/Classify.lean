@@ -54,7 +54,7 @@ theorem answer (b : Ty) (r s : Nat) :
     rw [check?]
     split
     · exact ⟨_,rfl⟩
-    · rw [ready,Demand.check?,if_pos accepts]; exact ⟨_,rfl⟩
+    · rw [ready,Demand.check?,ite_eq_left accepts]; exact ⟨_,rfl⟩
   obtain ⟨v,h⟩ := returns
   rw [h]
   apply congrArg some

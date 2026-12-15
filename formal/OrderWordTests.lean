@@ -23,8 +23,8 @@ theorem count [DecidableEq I] (l : List I) (i : I) :
   | cons j l ih =>
     rw [List.count_cons,run,eval,ih]
     by_cases e : j = i
-    · subst j; simp only [countAt,if_true,BEq.rfl]; rfl
-    · simp only [countAt,beq_iff_eq,e,if_false]; rfl
+    · subst j; simp only [countAt,ite_true,BEq.rfl]; rfl
+    · simp only [countAt,beq_iff_eq,e,ite_false]; rfl
 
 theorem single_test [DecidableEq I] (l : List I) (i : I) (p : l.Nodup) (u : i ∈ l) :
     Conv (run (countAt i) l leaf) goal := by
@@ -41,11 +41,11 @@ theorem single_test [DecidableEq I] (l : List I) (i : I) (p : l.Nodup) (u : i �
         | nil => rfl
         | cons j l h =>
           simp only [List.mem_cons,not_or] at a
-          simp only [run,countAt,if_neg (Ne.symm a.1)]
+          simp only [run,countAt,ite_eq_right (Ne.symm a.1)]
           exact congrArg _ (h a.2)
       rw [x]
-      exact Conv.app (by simp only [countAt,if_true]; exact .refl _) (unchanged l leaf)
-    · rw [countAt,if_neg e]
+      exact Conv.app (by simp only [countAt,ite_true]; exact .refl _) (unchanged l leaf)
+    · rw [countAt,ite_eq_right e]
       exact (Conv.beta _ _).trans (ih b ((List.mem_cons.mp u).resolve_left (Ne.symm e)))
 
 def Pass (l v : List I) :=
@@ -61,8 +61,8 @@ theorem override [DecidableEq I] (i : I) (x : I → Tm [] D) (l : List I) (p : i
     | nil => rfl
     | cons j l ih =>
       simp only [List.mem_cons,not_or] at p
-      simp only [run,if_neg (Ne.symm p.1),ih p.2]
-  simp only [run,if_true,s]
+      simp only [run,ite_eq_right (Ne.symm p.1),ih p.2]
+  simp only [run,ite_true,s]
   exact Conv.beta _ _
 
 theorem recover [DecidableEq I] {l v : List I} (nd : l.Nodup)
@@ -82,11 +82,11 @@ theorem recover [DecidableEq I] {l v : List I} (nd : l.Nodup)
         split
         · exact .inr (.inr (.inr rfl))
         · exact .inr (.inr (.inl rfl))
-      have y := p (sweep i) u (by simp only [run,sweep,if_true]; exact conv_iff.mpr rfl)
+      have y := p (sweep i) u (by simp only [run,sweep,ite_true]; exact conv_iff.mpr rfl)
       have e : j = i := by
         apply Decidable.byContradiction
         intro q
-        simp only [run,sweep,if_neg q] at y
+        simp only [run,sweep,ite_eq_right q] at y
         exact Bool.false_ne_true (y.semantic bits nilEnv)
       subst j
       have u (k : I) : l.count k = v.count k := by
@@ -110,7 +110,7 @@ theorem identify {l v : List I} (nd : l.Nodup) (all : ∀ i, i ∈ l) (p : Pass 
   apply Eq.symm
   apply recover nd _ p
   intro i
-  rw [nd.count,if_pos (all i),← count]
+  rw [nd.count,ite_eq_left (all i),← count]
   have u : Legal (countAt i) := by
     intro k
     unfold countAt

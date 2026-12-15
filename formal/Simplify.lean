@@ -12,9 +12,9 @@ theorem solutions (i : Nat) (v : Tm Γ a) (t : Tm [] a) (σ : Sub Γ []) :
     Solves (problem v t) σ ↔ Solves (problem (reduce i v t) t) σ := by
   unfold reduce
   by_cases s : safeAt i (mark i a) (nf t) = true
-  · rw [if_pos s]
+  · rw [ite_eq_left s]
     exact ⟨transfer (simplify i v).toNew s σ,transfer (simplify i v).toOld s σ⟩
-  · rw [if_neg s]
+  · rw [ite_eq_right s]
 
 def pass (i : Nat) (P : Problem) := problem (reduce i P.lhs P.rhs) P.rhs
 

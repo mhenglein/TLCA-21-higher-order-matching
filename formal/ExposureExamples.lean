@@ -14,7 +14,7 @@ theorem recovered :
   have y := (complete a).mpr Middle.yes
   have n := Bool.eq_false_iff.mpr (fun e => Middle.no ((complete b).mp e))
   exact ⟨Middle.missed.2.2.2.2.1,Middle.missed.2.2.2.2.2,a,b,
-    by rw [try?,if_pos a,y],by rw [try?,if_pos b,n]⟩
+    by rw [try?,ite_eq_left a,y],by rw [try?,ite_eq_left b,n]⟩
 
 /-- Removing the leading lambda leaves height three. -/
 theorem sizes :

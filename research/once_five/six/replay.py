@@ -66,7 +66,7 @@ def replay(tmp, args):
     env["LEAN_SYSROOT"] = str(prefix)
     lean = prefix / "bin/lean"
     version = run([lean, "--version"])
-    if verify.COMMIT not in version or "version 4.33.1," not in version:
+    if verify.COMMIT not in version or "version 4.36.0," not in version:
         raise ValueError(version)
     print(version, flush=True)
     paths = sources()
@@ -96,8 +96,7 @@ def replay(tmp, args):
         raise ValueError(log)
     print(log, "PASS", flush=True)
     if args.checker:
-        second_kernel.check_exported(tmp, obj, args.checker.resolve(), args.exporter,
-                                     paths, TOP, names)
+        second_kernel.check_exported(obj, args.checker.resolve(), paths, TOP, names)
     else:
         print("Second kernel NOT RUN. Use --checker with a Lean 4.36.0 prefix.")
     if paths != sources() or initial != verify.digest(paths):
@@ -107,7 +106,6 @@ def replay(tmp, args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checker", type=Path, help="Lean 4.36.0 prefix for export and Nanoda")
-    parser.add_argument("--exporter", type=Path, help="offline pinned lean4export tar.gz")
     folder = HERE.parent / ".build"
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder, prefix="six-") as work:

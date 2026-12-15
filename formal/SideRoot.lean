@@ -34,7 +34,7 @@ theorem unchanged (u : patch (.app f x) = .app f x) :
   refine ⟨?_,fun v => ?_⟩
   · exact eq_of_heq p.1
   · have k := p.2
-    rw [if_neg v] at k
+    rw [ite_eq_right v] at k
     exact eq_of_heq k.symm
 
 theorem lifted (h : Old ρ) (l : Head t) (p : 3 < (initial t).order) (w : patch t = t)
@@ -51,9 +51,9 @@ theorem lifted (h : Old ρ) (l : Head t) (p : 3 < (initial t).order) (w : patch 
     rw [number] at m
     have d : a.result ≠ b.result := by
       intro e
-      rw [if_pos e] at m
+      rw [ite_eq_left e] at m
       omega
-    rw [if_neg d,Nat.add_zero] at m
+    rw [ite_eq_right d,Nat.add_zero] at m
     obtain ⟨k,y⟩ := unchanged w
     obtain ⟨g,e⟩ := ih h (Visit.parts (q := false) l).1 p k (by rw [number]; omega)
     exact ⟨.app g (spare _ _),by rw [ren,ren_spare,e,y d]⟩

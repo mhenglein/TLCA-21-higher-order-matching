@@ -23,7 +23,7 @@ theorem Chain.finish (s : @Chain Γ Δ (@ρ) j a v) (d : Nat) (p m : Mask)
     simp only [second,Held.term h]
     split
     · next w =>
-      rw [if_pos (q j w),Held.term k]
+      rw [ite_eq_left (q j w),Held.term k]
       exact Below.self d (ren τ y)
     · split
       · next _ =>

@@ -94,7 +94,7 @@ theorem data_row (L : Letters n) (a : Fin n) :
   intro e
   apply run_ext (i := i) (n := n)
   intro x
-  rw [observe,read_proj,if_pos rfl,(delta_top L a).semantic rigid e,read_proj,read_proj]
+  rw [observe,read_proj,ite_eq_left rfl,(delta_top L a).semantic rigid e,read_proj,read_proj]
 
 /-- In order, the five tests are F, H, G at dot, G at one and G at zero. -/
 theorem five (L : Letters n) (u : Tm Γ (K i n)) :
@@ -106,7 +106,7 @@ theorem five (L : Letters n) (u : Tm Γ (K i n)) :
   have d := data_row (Γ := Γ) (i := i) L L.dot
   have y := data_row (Γ := Γ) (i := i) L L.one
   have z := data_row (Γ := Γ) (i := i) L L.zero
-  simp only [choice,L.different,L.zero_dot,L.zero_one,if_pos] at d y z
+  simp only [choice,L.different,L.zero_dot,L.zero_one,ite_eq_left] at d y z
   exact ⟨guard L u,d,d,y,z⟩
 
 abbrev Rule (i n : Nat) := Endo i n ⇒ Endo i n
@@ -256,7 +256,7 @@ theorem all_systems (L : Letters n) (f h g : Supply i n l) :
   have q := round L g τ _ e L.dot
   have r := round L g τ _ e L.one
   have s := round L g τ _ e L.zero
-  simp only [choice,L.different,L.zero_dot,L.zero_one,if_pos] at p q r s
+  simp only [choice,L.different,L.zero_dot,L.zero_one,ite_eq_left] at p q r s
   refine ⟨σ,.lam (.app (.app (.app (.app (.app (.refl _) (.lam ?_)) p) q) r) s)⟩
   exact (call_sub L f _ _ v _ _).trans (guard L _)
 

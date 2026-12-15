@@ -61,7 +61,7 @@ theorem decrease {v : Point l → F.Base i} (vx : Inside F K hk a x)
       · have eq : (fun j : Point m => switch (m := l) x y r ⟨j.val,by omega⟩) =
             fun _ => x := by
           funext j
-          exact if_neg (show j.val ≠ r by omega)
+          exact ite_eq_right (show j.val ≠ r by omega)
         rw [eq]
         exact .fixed (inside_decrease le vx)
   · intro j hj

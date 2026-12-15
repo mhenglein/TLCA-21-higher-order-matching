@@ -11,10 +11,10 @@ variable {α : Type} {Γ : Ctx} {a b : Ty} {m n i : Nat} {B : Labels Γ} {A : Si
   {f u : Tm Γ (Iter a b m)} {w : Vec m (Tm Γ a)} {F : Batch Γ (Iter a b m)}
   {j : Fin m} {X : Batch Γ a}
 
-theorem vary_at (v : Vec m α) (j : Fin m) (x : α) : vary v j x j = x := if_pos rfl
+theorem vary_at (v : Vec m α) (j : Fin m) (x : α) : vary v j x j = x := ite_eq_left rfl
 
 theorem vary_off (v : Vec m α) (x : α) {p : Fin m} (q : p ≠ j) :
-    vary v j x p = v p := if_neg q
+    vary v j x p = v p := ite_eq_right q
 
 theorem vary_same (v : Vec m α) (j : Fin m) : vary v j (v j) = v := by
   funext p
@@ -48,14 +48,14 @@ theorem Edits.choose (u : Clean A false f) (v : ∀ j, Clean A true (w j))
       have e (k : Mode) : feed f (vary w 0 (X k)) =
           feed (a := a) (b := b) (m := m) (.app f (X k)) (fun j => w j.succ) := by
         rw [feed,vary_at]
-        simp only [vary,Fin.succ_ne_zero,if_false]
+        simp only [vary,Fin.succ_ne_zero,ite_false]
       simp only [e]
       exact (Edits.right u p).all (w := fun j => w j.succ) (fun _ => v _)
     | succ j =>
       have e (k : Mode) : feed f (vary w j.succ (X k)) =
           feed (a := a) (b := b) (m := m) (.app f (w 0)) (vary (fun l => w l.succ) j (X k)) := by
         rw [feed]
-        simp only [vary,Ne.symm (Fin.succ_ne_zero j),Fin.succ_inj,if_false]
+        simp only [vary,Ne.symm (Fin.succ_ne_zero j),Fin.succ_inj,ite_false]
         rfl
       simp only [e]
       exact ih (f := .app f (w 0)) (w := fun l => w l.succ) (j := j)

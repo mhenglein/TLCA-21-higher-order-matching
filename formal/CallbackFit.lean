@@ -90,7 +90,7 @@ theorem identity (g : t.Ground) (h : k ∈ t.holes) (z : t.size = 0) : t = .hole
 theorem plug_sum (g : t.Ground) (h : k ∈ t.holes) (s : Shape) :
     t.score + s.score ≤ (plug k s t).score := by
   by_cases e : t.size = 0
-  · rw [score_zero e,identity g h e,plug,if_pos rfl,Nat.zero_add]
+  · rw [score_zero e,identity g h e,plug,ite_eq_left rfl,Nat.zero_add]
     exact Nat.le_refl _
   by_cases v : s.size = 0
   · rw [score_zero v,Nat.add_zero]

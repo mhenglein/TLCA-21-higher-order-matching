@@ -61,7 +61,7 @@ theorem lift (t : Tm Γ a) (r : Roles Γ) (q : Bool) (m : Mark)
         have o := old_lam t e
         have eq : cost k c r q (.lam t) = cost k c (more r q) q t := by
           simp only [cost,Tally.count,Tally.below,Tally.charge,fixed,Bool.false_eq_true,
-            if_false,Nat.add_zero,code,AtomPath.changes,Ty.result]
+            ite_false,Nat.add_zero,code,AtomPath.changes,Ty.result]
         apply Nat.le_trans _ d
         apply Nat.add_le_add _ (Nat.le_of_eq eq.symm)
         omega

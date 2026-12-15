@@ -82,9 +82,9 @@ theorem through_mask (m : Mode (Fin d)) (i : Fin d) {x : Fin d → Bit C}
     apply Through.mul _ ih
     unfold select
     by_cases w : Paths.bit m i j = true
-    · erw [if_pos w]
+    · erw [ite_eq_left w]
       exact h j
-    · erw [if_neg w]
+    · erw [ite_eq_right w]
       exact through_one z
 
 def result (x : Fin d → Bit C) (p : Bit C) : Bit C :=
@@ -168,9 +168,9 @@ theorem apply_token (m : Mode (Fin d)) (i : Fin d) (x : Fin d → Bit C) :
   · intro j
     unfold select
     by_cases k : Paths.bit m i j = true
-    · erw [if_pos k,if_pos k]
+    · erw [ite_eq_left k,ite_eq_left k]
       exact a j
-    · erw [if_neg k,if_neg k]
+    · erw [ite_eq_right k,ite_eq_right k]
       rfl
 
 theorem below_boxes {p q w : Bit (Box d)} (h : Below (Box d) p q)
@@ -231,14 +231,14 @@ theorem read_one (m : Mode (Fin d)) (i j : Fin d) (b : Bool) :
     intro k _ ne
     unfold select
     split
-    · simp only [grades,inputs,if_neg ne]
+    · simp only [grades,inputs,ite_eq_right ne]
       rfl
     · rfl
   have h := token_reads m i (inputs j b)
   rw [e] at h
   have a : (f j).num = expected m i j b ∧ (f j).num < 3 := by
     unfold f select grades inputs expected
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     cases Paths.bit m i j <;> cases b <;> exact ⟨rfl,by decide⟩
   rw [h.small a.2,a.1]
 
@@ -252,9 +252,9 @@ theorem actual_eq (m : Mode (Fin d)) (i j : Fin d) (b : Bool) :
       counts (inputs j b) := by
     funext k
     by_cases eq : k = j
-    · rw [if_pos eq,counts,inputs,if_pos eq]
+    · rw [ite_eq_left eq,counts,inputs,ite_eq_left eq]
       exact eval_n nil (sample b)
-    · rw [if_neg eq,counts,inputs,if_neg eq]
+    · rw [ite_eq_right eq,counts,inputs,ite_eq_right eq]
       exact eval_n e 1
   have g : eval dark e (.var (.vs .vz)) = token m i := eval_token nil _ _
   rw [actual,trials_eq,testBox]

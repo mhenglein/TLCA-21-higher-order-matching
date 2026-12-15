@@ -86,7 +86,7 @@ theorem symbol_ok (a : Ty) (i : Nat) : Reaches a (.con i) (resultModel a i) := b
       change Option.map (fun t => Tm.app (.con i) t) x = some v at e
       obtain ⟨t,ht,rfl⟩ := Option.map_eq_some_iff.mp e
       exact .app (.refl _) (hx _ ht)
-    · rw [resultModel,dif_neg h]
+    · rw [resultModel,dite_eq_right h]
       exact unknown_ok _
 
 theorem reduction_sound (t : Tm Γ a) (σ : Sub Γ []) (e : Assignment Result Γ)

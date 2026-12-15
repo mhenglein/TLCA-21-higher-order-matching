@@ -67,7 +67,7 @@ theorem one_tuple (z : Stable P (budget P H) j)
     unfold fee
     omega
   have h := (bounded z s p n q loc g charge).1 v (by change 1 ≤ 4; decide)
-    (by simpa only [slots,Ty.order,show (1 : Nat) ≤ 2 by decide,if_true,Nat.add_zero] using charge)
+    (by simpa only [slots,Ty.order,show (1 : Nat) ≤ 2 by decide,ite_true,Nat.add_zero] using charge)
   exact ⟨_,enclose Γ z m o h,((open_feed _ A).trans (e.trans orig.symm)).same_nf⟩
 
 theorem end_call (z : Stable P (budget P H) j) (m : T ∈ P.palette) (o : T.order ≤ 6)

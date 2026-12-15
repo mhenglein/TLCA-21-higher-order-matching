@@ -20,7 +20,7 @@ def step : Option Nat → Option Nat
 
 theorem advance (i : Nat) (a b : Ty) : step (mark i (a ⇒ b)) = mark i b := by
   simp only [mark,Ty.result,Ty.arity]
-  by_cases h : b.result = i <;> simp only [h,if_true,if_false,step]
+  by_cases h : b.result = i <;> simp only [h,ite_true,ite_false,step]
 
 /-- A marked result may have arbitrary structure so long as no strict
     descendant reached by entering an argument ends in the same atom. -/
@@ -61,7 +61,7 @@ theorem unchanged (h : Link w none n x y) (c : clearBelow w.atom x = true) :
     cases h with
     | app l r =>
       simp only [clearBelow,Bool.and_eq_true,decide_eq_true_eq] at c
-      rw [mark,if_neg c.1] at r
+      rw [mark,ite_eq_right c.1] at r
       exact congr (congrArg (Code.app a) (hf l c.2.1)) (ht r c.2.2)
 
 theorem observed (h : Link w (some 0) n x y) (c : clearBelow w.atom x = true) :
@@ -75,7 +75,7 @@ theorem observed (h : Link w (some 0) n x y) (c : clearBelow w.atom x = true) :
     exact z
   | app l r =>
     simp only [clearBelow,Bool.and_eq_true,decide_eq_true_eq] at c
-    rw [mark,if_neg c.1] at r
+    rw [mark,ite_eq_right c.1] at r
     intro _ z
     rw [← unchanged l c.2.1,← unchanged r c.2.2]
     exact z

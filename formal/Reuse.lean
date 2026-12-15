@@ -46,7 +46,7 @@ theorem descend (f : Tm Γ (a ⇒ b)) (s : Tm Γ a) (h : Head f) (m : a ∈ P.pa
   cases e : fixed r f with
   | false =>
     have z := enter (K := K) f h r e
-    simp only [Visibility.next,Bool.false_eq_true,if_false]
+    simp only [Visibility.next,Bool.false_eq_true,ite_false]
     omega
   | true =>
     rw [e] at le

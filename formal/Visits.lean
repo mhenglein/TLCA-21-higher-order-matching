@@ -31,10 +31,10 @@ theorem base_count (i : Nat) (t : Tm Γ a) (e : SpineCount i t)
   | @base _ j u l =>
     simp only [Safe,mark,visits,cost,Ty.result,Ty.arity]
     by_cases m : j = i
-    · erw [if_pos m,if_pos m]
+    · erw [ite_eq_left m,ite_eq_left m]
       rw [safeAt,none_below]
       omega
-    · erw [if_neg m,if_neg m,Nat.add_zero]
+    · erw [ite_eq_right m,ite_eq_right m,Nat.add_zero]
       exact e l
   | lam => exact False.elim (flat _ rfl)
 
@@ -50,7 +50,7 @@ theorem count (i : Nat) (t : Tm Γ a) :
             safeAt i (mark i b) (code t) := by
           rw [code]
           simp only [mark,Ty.result,Ty.arity]
-          by_cases m : b.result = i <;> simp only [m,if_true,if_false] <;> rfl
+          by_cases m : b.result = i <;> simp only [m,ite_true,ite_false] <;> rfl
         unfold Safe
         rw [e]
         exact (ih.1 l)

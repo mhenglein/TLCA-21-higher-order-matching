@@ -43,7 +43,7 @@ theorem no_span (h : stops B t = true) : span B t = 0 := by
   | lam => cases h
   | app =>
     rw [stops] at h
-    rw [span,if_pos h]
+    rw [span,ite_eq_left h]
 
 theorem scaled_head (s : Alphabet F M A) (c : Context F M Γ) (v : Uses A t)
     (l : Head t) : Scale F M a := by

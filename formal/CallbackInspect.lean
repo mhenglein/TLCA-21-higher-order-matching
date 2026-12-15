@@ -43,7 +43,7 @@ theorem cut_result (h : Full i d r) (o : Open d r a) (l : ¬Live d (context (r p
     intro m
     rw [List.append_nil] at m
     exact l (o _ (thin_mem.mp (List.mem_reverse.mp m)).1)
-  rw [thin_join,thin,if_neg n,cut h l,cut h l,along,along,start_thin h o t]
+  rw [thin_join,thin,ite_eq_right n,cut h l,cut h l,along,along,start_thin h o t]
 
 theorem Changes.stop (h : Changes i d j R) (n : ¬Open d (R none) w)
     (z : ∀ k, ¬Open d (R k) w → F k = along (R k) w muted)

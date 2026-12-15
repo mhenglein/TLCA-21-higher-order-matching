@@ -103,7 +103,7 @@ theorem step (t : Tm Γ a) (g : Good r) (q : Bool) (K : Nat) :
               | true => rw [(y e s).2 eq]; exact Nat.zero_le _
               | false =>
                 have ne := (z eq).1.resolve_left k
-                rw [gap,if_neg (Ne.symm ne)]
+                rw [gap,ite_eq_right (Ne.symm ne)]
                 exact (y e s).1
           exact Nat.max_le.mpr ⟨Nat.le_trans (u.1 e s) (Nat.le_max_left _ _),
             Nat.le_trans (Nat.add_le_add fee (v.1 e s)) (Nat.le_max_right _ _)⟩

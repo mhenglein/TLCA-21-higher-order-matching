@@ -17,7 +17,7 @@ theorem index {N : Nat} {l : N ≤ d} {Q : Fin N → Query F a}
     (s : b.result = a.result) (e : Q j = board F a.result n x y a m) :
     ask F a f (Q j) = some c ↔ number k < m := by
   have w : get F k (Q j) = constant F (if number k < m then x else y) b := by
-    rw [e,entry,if_pos s]
+    rw [e,entry,ite_eq_left s]
   rw [← at_slot,p.fixed j w,e,(v.ok _ _).2]
   split
   · next g => exact iff_of_true v.hit g

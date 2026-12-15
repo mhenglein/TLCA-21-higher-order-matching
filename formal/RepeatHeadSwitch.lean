@@ -41,13 +41,13 @@ def codes (m : Mask) : Constants Tree := fun a j => ((token a j).run m id).2
 
 theorem codes_lit (m : Mask) (a : Ty) (j : Nat) : codes m a (2*j) = rigid a j := by
   have n : 2*j % 2 = 0 := by omega
-  rw [codes, token,if_pos n,show 2*j/2 = j by omega]
+  rw [codes, token,ite_eq_left n,show 2*j/2 = j by omega]
   rfl
 
 theorem codes_echo (m : Mask) (i j : Nat) (w : Obj (Callback i 2)) :
     codes m (R i) (2*j+1) w = w id (if m j then fun z => w (fun _ => z) id else id) := by
   have u : (2*j+1) % 2 ≠ 0 := by omega
-  rw [codes,token,if_neg u,dif_pos (show R (R i).result = R i from rfl),
+  rw [codes,token,ite_eq_right u,dite_eq_left (show R (R i).result = R i from rfl),
     show (2*j+1)/2 = j by omega]
   change (if m j then Relay.strip (echo i) else Relay.fallback i 2).2 w = _
   cases m j <;> rfl

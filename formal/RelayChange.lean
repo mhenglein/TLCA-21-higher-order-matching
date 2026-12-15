@@ -79,11 +79,11 @@ theorem restore_entry {m n : Mask} (h : Extends m n) (d : Nat) (w : Action a) (t
   | drop i k =>
     rw [entry,entry]
     by_cases b : m d = true
-    · rw [if_pos b,if_pos (h _ b)]
+    · rw [ite_eq_left b,ite_eq_left (h _ b)]
       exact self _ ((ink_safe t).1 full)
-    · rw [if_neg b]
+    · rw [ite_eq_right b]
       split
-      · next r => simp only [swap,r,if_true]; exact restore t
+      · next r => simp only [swap,r,ite_true]; exact restore t
       · exact self _ ((swap_safe d t).1 n)
 
 theorem restore_body (p : Labels Γ) (σ : Sub Γ Δ) (t : Tm Γ a)

@@ -75,7 +75,7 @@ def ink (d : Nat) (m : Mask) : Out := if m d then some (dot []) else none
 
 theorem intact_ink (d : Nat) : Intact (ink d) := by
   intro c p
-  exact ⟨[d],c.pos,fun m h => by rw [ink,if_pos (h d List.mem_cons_self)]; exact p⟩
+  exact ⟨[d],c.pos,fun m h => by rw [ink,ite_eq_left (h d List.mem_cons_self)]; exact p⟩
 
 theorem protect_term (d : Nat) (t : Tm Γ a) :
     Protect a (fun m => if m d then (inkTerm t id).1 else (strip t).1) := by
@@ -86,7 +86,7 @@ theorem protect_term (d : Nat) (t : Tm Γ a) :
     funext m
     dsimp only [C,e,ink]
     cases m d
-    · simp only [Bool.false_eq_true,if_false,off_up]
+    · simp only [Bool.false_eq_true,ite_false,off_up]
       exact (act_eval (erased hole.1) t (outside _) 0).symm
     · rfl
   rw [eq]

@@ -26,8 +26,8 @@ theorem up_one {z : Cell} {j : Ink} {a : Nat} (h : Inside (child l a) z j) :
 theorem ancestors {x y : Cell} {d : Nat} (q : Here (put e d x) y) : y = x ∨ Here e y := by
   obtain ⟨j,rfl⟩ := q
   by_cases a : j = d
-  · exact .inl (if_pos a)
-  · exact .inr ⟨j,if_neg a⟩
+  · exact .inl (ite_eq_left a)
+  · exact .inr ⟨j,ite_eq_right a⟩
 
 theorem seen (h : Real (Callback i k) w) (p : Paint) (t : Plan) (l : Path) (d : Nat)
     (e : Nat → Cell) : Seen (once i k (w p)) l e (visit (copies w p) t l d e) := by

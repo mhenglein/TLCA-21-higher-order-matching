@@ -36,7 +36,7 @@ tracks this route and its checks.
 
 ## Reproduce the checks
 
-Use Python 3.9 or later and the [pinned Lean 4.33.1](../../formal/lean-toolchain).
+Use Python 3.9 or later and the [pinned Lean 4.36.0](../../formal/lean-toolchain).
 From the repository root, for the one-atom theorem with target Church two, run
 
 ```sh
@@ -163,7 +163,7 @@ A second check uses the Lean 4.36.0 distribution with `leanexport`,
 absolute path. To check only the independent order-seven proof, run
 
 ```sh
-python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct
+python3 -B research/undecidability/check_export.py "$(lean --print-prefix)/bin" --direct
 ```
 
 [The export checker](check_export.py) builds the same 35 modules as
@@ -174,6 +174,4 @@ compile independent imports in parallel. Use `--jobs 1` to run serially.
 
 It checks that each requested theorem occurs in the export and that
 every axiom is permitted. The Lean kernel and Nanoda then check the
-same proof data. The newer compiler warns about renamed
-conditional lemmas. Use the pinned version above for the separate
-warnings-as-errors check. Neither script changes tracked files.
+same proof data. Both builds treat warnings as errors, including deprecated lemma names. Neither script changes tracked files.

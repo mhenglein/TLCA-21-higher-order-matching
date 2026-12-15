@@ -16,7 +16,7 @@ FORMAL = HERE.parents[1] / "formal"
 sys.path.insert(1, str(FORMAL.parent / "scripts"))
 import lean_build
 
-REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 FORBIDDEN = re.compile(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|"
                        r"implemented_by|extern|opaque|partial|run_tac)\b")
@@ -120,9 +120,9 @@ def main():
             return process.stdout.strip()
 
         binary = Path(run("lean", "--print-prefix", cwd=FORMAL)) / "bin"
-        lean = [binary / "lean", "-j2", "-DwarningAsError=true"]
+        lean = [binary / "lean", "-j1", "-DwarningAsError=true"]
         version = run(binary / "lean", "--version")
-        require("version 4.33.1," in version and REVISION in version, version)
+        require("version 4.36.0," in version and REVISION in version, version)
         print(version, flush=True)
         lean_build.compile_all(paths, folder, binary / "lean", version,
                                lambda cmd, cwd: run(*cmd, cwd=cwd), args)

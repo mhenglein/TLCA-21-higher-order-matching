@@ -27,11 +27,11 @@ theorem again (o : a.order = 2) (c : s x = some r) :
     have v : size (.var x) = 1 := rfl
     unfold gate
     by_cases u : d ∈ L
-    · rw [if_pos u] at b
-      rw [if_pos (show enable L d = true from decide_eq_true u)]
+    · rw [ite_eq_left u] at b
+      rw [ite_eq_left (show enable L d = true from decide_eq_true u)]
       exact ⟨1,Cost.plain ⟨_,.refl _,.var _,trivial,Nat.le_refl _⟩,by omega⟩
-    · rw [if_neg u] at b
-      rw [if_neg (show enable L d ≠ true from fun y => u (of_decide_eq_true y))]
+    · rw [ite_eq_right u] at b
+      rw [ite_eq_right (show enable L d ≠ true from fun y => u (of_decide_eq_true y))]
       exact ⟨0,cut o r,by omega⟩
   · change Checked _ _ _
     intro Δ e h

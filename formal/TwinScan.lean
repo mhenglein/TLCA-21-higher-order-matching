@@ -27,7 +27,7 @@ theorem implements (s : Callback.Word 2) :
     bank (panel s) = Callback.selector (Γ := [Duo]) .vz s := by
   unfold panel
   by_cases p : (0 : Fin 2) ∈ s <;> by_cases q : (1 : Fin 2) ∈ s <;>
-    simp only [p,q,if_true,if_false] <;>
+    simp only [p,q,ite_true,ite_false] <;>
     simp [bank,push,Callback.selector,Callback.closeBlock,Callback.feed,
       Callback.offer,Callback.bound,Callback.raise,p,q] <;> rfl
 

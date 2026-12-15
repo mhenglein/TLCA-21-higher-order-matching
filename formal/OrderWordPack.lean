@@ -69,8 +69,8 @@ theorem packed (l w : List I) (j : I) :
     rw [play,ih,List.count_cons,pack]
     simp only [beq_iff_eq]
     by_cases e : a = j
-    · erw [if_pos e,if_pos e]; rfl
-    · erw [if_neg e,if_neg e]; rfl
+    · erw [ite_eq_left e,ite_eq_left e]; rfl
+    · erw [ite_eq_right e,ite_eq_right e]; rfl
 
 def OneLetter (l : List I) (H : Nat) :=
   ∃ j ∈ l, ∀ (F : Frame) (K : Sig) (d i n : Nat) (h : 2 ≤ d), 3 ≤ d →

@@ -38,7 +38,7 @@ def cut (w : Price) (p : Mode) : {Γ : Ctx} → {a : Ty} → Roles Γ → Bool �
 
 theorem original (w : Price) (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat) :
     cut w none r q d t = (t,t) := by
-  induction t generalizing d q <;> simp_all only [cut, replace, hit, Bool.false_eq_true, if_false]
+  induction t generalizing d q <;> simp_all only [cut, replace, hit, Bool.false_eq_true, ite_false]
 
 def Source (w : Price) (q : Bool) (l : Label) (a : Ty) (v : Family a) :=
   if q then Neutral w l a v else Stable w a v
@@ -82,12 +82,12 @@ theorem finish {i : Nat} {q : Bool} {l : Label}
   have out : Stable w (.atom i)
       (fun p => eval rigid (e p) (replace p d (if q then w l else 0) (t p)).1) := by
     cases q with
-    | false => simpa only [replace, Bool.false_eq_true, if_false, hit_zero] using
+    | false => simpa only [replace, Bool.false_eq_true, ite_false, hit_zero] using
         (show Stable w (.atom i) (fun p => eval rigid (e p) (t p)) from h)
     | true =>
       apply change (l := l) (u := fun p => eval rigid (e p) (t p)) d h
       intro p ne
-      simp only [replace,if_true,ne,Bool.false_eq_true,if_false]
+      simp only [replace,ite_true,ne,Bool.false_eq_true,ite_false]
   cases wanted with
   | false => exact out
   | true => exact (read_reflect w _).1 _ out
@@ -137,7 +137,7 @@ theorem cut_stable (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat)
         cases q with
         | false =>
           unfold Need
-          simp only [Bool.false_eq_true,if_false,Stable]
+          simp only [Bool.false_eq_true,ite_false,Stable]
           intro x hx
           exact (ih (more r false) false d (fun p => extend (x p) (e p))
             (extend_ok aligned (v := x) (q := false) hx)).1 ht
@@ -146,7 +146,7 @@ theorem cut_stable (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat)
           let x : Family a := fun _ => (bridge a).up (fun _ => .var n)
           have z := (ih (more r true) true d (fun p => extend (x p) (e p))
             (extend_ok aligned (v := x) (q := true) (variable_head w a n))).1 ht
-          simp only [Need,if_true] at z
+          simp only [Need,ite_true] at z
           obtain ⟨l,k,w⟩ := z (n+1)
           exact ⟨l,k,fun j hj => congrArg Code.lam (w j hj)⟩
     · intro h; cases h

@@ -15,7 +15,7 @@ theorem cheaper (p : Priced R r s) (l : Form t q) (h : Hit B R j n t) :
   | var x =>
     obtain ⟨rfl,u,v⟩ := hit_var h
     change Cmp 1 _ (charge r (choose (some j) j (R x) x)) _
-    rw [choose,if_pos rfl,v]
+    rw [choose,ite_eq_left rfl,v]
     exact p.2 x _ v
   | con =>
     rcases h with ⟨_,_,h⟩ | ⟨e,y,_⟩

@@ -44,7 +44,7 @@ variable {e : Env I} {s : Assignment Two Γ} {r : Index Γ}
 theorem old_fetch (t : Inputs I) (x y : Bool) (e : Env I) (n : Nat) :
     fetch (frame t x y ++ e) (.bound (n + 7)) = fetch e (.bound n) := by
   simp only [fetch,List.getD_eq_getElem?_getD,List.getElem?_append,frame_length]
-  rw [if_neg (by omega), Nat.add_sub_cancel]
+  rw [ite_eq_right (by omega), Nat.add_sub_cancel]
 
 theorem valid_three (h : Valid p leaf r e s) {u : Token I} {v : Val Two a}
     (k : Fits p leaf a u v) (x y : Bool) :

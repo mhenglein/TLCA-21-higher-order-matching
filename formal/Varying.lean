@@ -39,7 +39,7 @@ theorem missed (p : Problem) (x : Tm [A,T] A) (e : p = prompt x)
   subst p
   have g := no_answer _ f r rfl rfl (trial.no_budget (input x))
   simp only [try?,y,answer?,z,w,Project.answer?,u,Cellular.test,c,k,
-    Cellular.answer?,a,g,Bool.false_or,Bool.false_eq_true,if_false]
+    Cellular.answer?,a,g,Bool.false_or,Bool.false_eq_true,ite_false]
 
 theorem obstruction :
     Solvable good ∧ ¬ Solvable bad ∧ step good = none ∧ step bad = none ∧

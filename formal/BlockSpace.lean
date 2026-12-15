@@ -22,7 +22,7 @@ theorem passive_atom {i : Nat} {x : F.Value (.atom i)} (r : Inside F K h (.atom 
   refine ⟨r,F.read x,?_⟩
   change x = F.clip (F.read x)
   funext j
-  simp only [Frame.clip,Frame.read,dif_pos j.isLt]
+  simp only [Frame.clip,Frame.read,dite_eq_left j.isLt]
   cases x j with
   | none => rfl
   | some c => simp [c.property]
@@ -97,8 +97,8 @@ theorem exists_space (F : Frame) (K : Sig) (h : 2 ≤ d) (U : Ctx) (m p : Nat) :
     rw [q]
     dsimp only
     by_cases y : k = j
-    · simp only [if_pos y]
+    · simp only [ite_eq_left y]
       exact read_other _ _ (z.resolve_right (fun neq => neq y))
-    · simp only [if_neg y]
+    · simp only [ite_eq_right y]
 
 end Matching.Block

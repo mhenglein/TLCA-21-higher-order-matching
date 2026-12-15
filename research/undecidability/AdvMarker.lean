@@ -189,7 +189,7 @@ theorem clear_bridge (a : Ty) :
   | arr a b i k =>
     constructor
     · intro v h n d
-      have u : Clear (fun _ => .var n) := fun _ _ => if_neg (Nat.ne_of_gt d)
+      have u : Clear (fun _ => .var n) := fun _ _ => ite_eq_right (Nat.ne_of_gt d)
       exact k.1 _ (h _ (i.2 _ u)) (n+1) (Nat.succ_pos _)
     · intro s h x u
       apply k.2
@@ -214,7 +214,7 @@ theorem before (v : Tm Γ a) (ρ : Ren Γ Δ) (h : ∀ {b} (x : Var Γ b), 0 < (
     (d : 0 < Δ.length) :
     calls (code (ren ρ v)) = 0 := by
   induction v generalizing Δ with
-  | var x => exact if_neg (Nat.ne_of_gt (h x))
+  | var x => exact ite_eq_right (Nat.ne_of_gt (h x))
   | con => rfl
   | app _ _ i k => exact congr (congrArg Nat.add (i ρ h d)) (k ρ h d)
   | lam _ i =>
@@ -231,7 +231,7 @@ theorem after_readback (v : Tm Γ a) (ρ : Ren Γ Δ)
     rw [eval_ren]
     apply clean_eval
     intro b x
-    exact (clear_bridge b).2 _ (fun _ _ => if_neg (Nat.ne_of_gt (h x)))
+    exact (clear_bridge b).2 _ (fun _ _ => ite_eq_right (Nat.ne_of_gt (h x)))
   exact (clear_bridge a).1 _ p _ d
 
 theorem nf_lam (v : Tm (a :: Γ) b) : nf (.lam v) = .lam (nf v) := by

@@ -37,9 +37,9 @@ with tempfile.TemporaryDirectory(prefix='tlca-replay-') as directory:
         if m == entry:
             local = out / rel
             local.write_bytes(path.read_bytes())
-            run(['lean','-R',str(out),'-o',str(file),str(local)])
+            run(['lean','-DwarningAsError=true','-R',str(out),'-o',str(file),str(local)])
         else:
-            run(['lean','-o',str(file),str(rel)])
+            run(['lean','-DwarningAsError=true','-o',str(file),str(rel)])
         seen.add(m)
     visit(mod)
     print("compiled",len(seen),"modules",round(time.monotonic()-t0,2),"seconds",flush=True)
@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory(prefix='tlca-replay-') as directory:
     audit=task/'Audit.lean'
     if mod == entry:
         assert audit.is_file()
-        text=run(['lean','--stdin'],audit.read_text())
+        text=run(['lean','-DwarningAsError=true','--stdin'],audit.read_text())
         assert 'sorryAx' not in text and 'depends on axioms' in text
         entries = re.findall(r'depends on axioms: \[([^\]]*)\]',text)
         assert len(entries) == int(re.search(r'Audited (\d+) declarations',text).group(1)) > 0

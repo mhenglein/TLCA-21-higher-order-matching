@@ -92,10 +92,10 @@ theorem simultaneous (s : I → W) (xs : List I) (w : Covered A meaning view dir
     · intro j m
       by_cases f : j = i
       · simp [edit,f,r]
-      · simpa only [edit,if_neg f] using q j ((List.mem_cons.mp m).resolve_left f)
+      · simpa only [edit,ite_eq_right f] using q j ((List.mem_cons.mp m).resolve_left f)
     · intro j m
       have ne : j ≠ i := fun f => m (List.mem_cons.mpr (.inl f))
-      rw [edit,if_neg ne]
+      rw [edit,ite_eq_right ne]
       exact old _ (fun a => m (List.mem_cons_of_mem _ a))
 
 end Matching.Choice

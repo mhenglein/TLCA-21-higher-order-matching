@@ -18,7 +18,7 @@ theorem pay (P : Problem) (K : List Nat) (d : Nat) :
     | cons x xs ih =>
       simp only [left,List.filter_cons,List.mem_cons,decide_eq_true_eq] at *
       by_cases hx : d ∈ xs <;> by_cases he : d = x <;>
-        simp only [hx,he,or_true,or_false,if_true,if_false] at * <;>
+        simp only [hx,he,or_true,or_false,ite_true,ite_false] at * <;>
         (repeat' split) <;> (try simp only [List.length_cons]) <;> omega
   have l := Nat.mul_le_mul_right (block P) h
   rw [Nat.add_mul] at l
@@ -103,7 +103,7 @@ theorem compile (z : Stable P n j) (K : List Nat) (t : Tm Γ a)
       | true =>
         have f : (higher (a :: Δ)).length + fee P K d + Charge true b ≤ n := by
           rw [higher_cons]
-          simp only [Charge,if_true,Ty.arity] at w ⊢
+          simp only [Charge,ite_true,Ty.arity] at w ⊢
           cases a <;> simp only [charge] <;> omega
         have v : Room P n (a :: Δ) := ⟨extendCtx g.1 ma,by omega⟩
         have p : Pair P n j (slift (b := a) σ) (slift (b := a) τ) := by
@@ -121,7 +121,7 @@ theorem compile (z : Stable P n j) (K : List Nat) (t : Tm Γ a)
         have c := (low z _ v ma).1 (by omega) r
         apply Red.conv _ (beta_mix t σ τ ρ s)
         exact (ih u _ _ (add z h ρ ma (by omega) c) v d).1 l mb ob false
-          (by simp only [Charge,Bool.false_eq_true,if_false] at w ⊢; omega)
+          (by simp only [Charge,Bool.false_eq_true,ite_false] at w ⊢; omega)
   | @app Γ a b f s l r =>
     have step (p : Head (.app f s)) (m : Ty.atom b.result ∈ P.palette)
         (w : (higher Δ).length + fee P K d ≤ n) :
@@ -138,7 +138,7 @@ theorem compile (z : Stable P n j) (K : List Nat) (t : Tm Γ a)
           (by simp only [Charge,decide_eq_true_eq]; by_cases hk : d ∈ K <;> simp [hk] at e ⊢ <;> omega)
         refine ⟨mb,ob,?_⟩
         simp only [Goal,mix,decide_eq_true_eq] at c v ⊢
-        by_cases hk : d ∈ K <;> simp only [hk,if_true,if_false] at c v ⊢
+        by_cases hk : d ∈ K <;> simp only [hk,ite_true,ite_false] at c v ⊢
         · exact combine z g mf c v
         · exact Red.apply c g.1 v
     refine ⟨?_,step⟩

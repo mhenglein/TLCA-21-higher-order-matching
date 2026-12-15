@@ -233,8 +233,8 @@ def ramp (a b : Bool) (s : Run Unit) : Tm [] A :=
 
 theorem ramp_safe (a b : Bool) : Safe (fun s _ => eval dark nil (ramp a b s)) := by
   by_cases h : a = b
-  · simp only [ramp,h,if_true]; exact Switch.closed _
-  · simp only [ramp,h,if_false]; exact Switch.action_safe _
+  · simp only [ramp,h,ite_true]; exact Switch.closed _
+  · simp only [ramp,h,ite_false]; exact Switch.action_safe _
 
 theorem ramp_low {a b : Bool} (h : a = true → b = true) : ramp a b lo = knob a := by
   cases a <;> cases b <;> first | rfl | exact (Bool.false_ne_true (h rfl)).elim

@@ -18,7 +18,7 @@ theorem win (h : w.find? S = some j) (f : Nat → Spine) (x : Spine) :
     · have r : k = j := Option.some.inj ((List.find?_cons_of_pos q).symm.trans h)
       simp [stop,q,r.symm]
     · rw [List.find?_cons_of_neg q] at h
-      exact (if_neg q).trans (ih h)
+      exact (ite_eq_right q).trans (ih h)
 
 theorem miss (h : w.find? S = none) (f : Nat → Spine) (x : Spine) :
     w.foldr (stop S f) x = x := by
@@ -27,7 +27,7 @@ theorem miss (h : w.find? S = none) (f : Nat → Spine) (x : Spine) :
   | cons k w ih =>
     have q := List.find?_eq_none.mp h k List.mem_cons_self
     rw [List.find?_cons_of_neg q] at h
-    exact (if_neg q).trans (ih h)
+    exact (ite_eq_right q).trans (ih h)
 
 theorem fires (p : Trial Γ) (t : Marked Γ i) (S : Nat → Bool) (j n : Nat) :
     (visits p t).find? S = some j ↔
@@ -73,7 +73,7 @@ theorem initial (w v : List Nat) (h : Earlier w v) :
       let F := fun k => !(k == a)
       have m : Earlier (w.filter F) (v.filter F) := by
         have r := earlier_filter h F
-        simp only [List.filter_cons, show F a = false by simp [F], Bool.false_eq_true,if_false] at r
+        simp only [List.filter_cons, show F a = false by simp [F], Bool.false_eq_true,ite_false] at r
         exact r
       obtain ⟨u,l⟩ := initial _ _ m
       rw [List.eraseDups_cons,List.eraseDups_cons]

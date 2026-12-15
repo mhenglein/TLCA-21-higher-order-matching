@@ -44,7 +44,7 @@ theorem Partial.app {f : Batch Γ (a ⇒ b)} {v : Batch Γ a} (n : Nat)
     cases b with
     | arr => exact ⟨g,m⟩
     | atom =>
-      simp only [finish,Bool.false_eq_true,and_false,if_false]
+      simp only [finish,Bool.false_eq_true,and_false,ite_false]
       exact ⟨g,m⟩
   | true =>
     have w : Bare (a ⇒ b) (obs e f) := h
@@ -54,7 +54,7 @@ theorem Partial.app {f : Batch Γ (a ⇒ b)} {v : Batch Γ a} (n : Nat)
     | atom =>
       refine ⟨Nat.le_add_right 1 3,Visibility.cut_head n m ?_⟩
       intro k ne
-      simp only [obs,finish,ne,false_and,if_false]
+      simp only [obs,finish,ne,false_and,ite_false]
       rfl
 
 end Matching.StretchOps

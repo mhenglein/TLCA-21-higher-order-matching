@@ -22,10 +22,10 @@ def just (q : F.Value D) : F.Value R := fun u =>
   if (F.table D).eq u q then yes else nilVal
 
 theorem same (q : F.Value D) : just q q = yes :=
-  if_pos (((F.table D).correct q q).mpr rfl)
+  ite_eq_left (((F.table D).correct q q).mpr rfl)
 
 theorem other {q u : F.Value D} (ne : u ≠ q) : just q u = nilVal :=
-  if_neg (fun h => ne (((F.table D).correct _ _).mp h))
+  ite_eq_right (fun h => ne (((F.table D).correct _ _).mp h))
 
 theorem fails (q : F.Value D) (z : q ≠ fun _ => nilVal) :
     see F A (root (just q)) slot = none := by
@@ -102,7 +102,7 @@ theorem rejected_if (v : Tm [Y] H) (r : F.Value H)
   intro h
   have good : Success (ask v) (set (accepts r)) := by
     change see F A (accepts r (eval F.interp (set (accepts r)) v)) slot = some (Code.con 0)
-    rw [fixed,accepts,if_pos (((F.table H).correct _ _).mpr rfl)]
+    rw [fixed,accepts,ite_eq_left (((F.table H).correct _ _).mpr rfl)]
     rfl
   obtain ⟨s,m,p⟩ := guard_iff.mp h (set (accepts r)) good
   have noneLeft : s .vz = [] := by

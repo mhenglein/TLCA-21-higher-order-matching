@@ -14,14 +14,14 @@ theorem before_reset {a b : I} (e : a ≠ b) (t : List I) {w : List I} (r : b �
     rw [List.cons_append,run,eval,List.count_cons]
     by_cases m : i = b
     · subst i
-      rw [pair,if_neg (Ne.symm e),if_pos rfl]
+      rw [pair,ite_eq_right (Ne.symm e),ite_eq_left rfl]
       exact Nat.zero_le _
     have g := ih ((List.mem_cons.mp r).resolve_left (Ne.symm m))
     by_cases h : i = a
     · subst i
-      simp only [pair,if_true,BEq.rfl]
+      simp only [pair,ite_true,BEq.rfl]
       exact Nat.succ_le_succ g
-    · simp only [pair,h,m,beq_iff_eq,if_false,Nat.add_zero]
+    · simp only [pair,h,m,beq_iff_eq,ite_false,Nat.add_zero]
       exact g
 
 theorem missed {l : List I} {B : I → List I} {i a b : I} (m : i ∈ l)
@@ -59,7 +59,7 @@ theorem separate {l : List I} {B : I → List I} (n : l.Nodup) (all : ∀ i, i �
         obtain ⟨u,w,r⟩ := List.mem_iff_append.mp (all i)
         rw [r] at z
         simp only [List.flatMap_append,List.flatMap_cons,List.count_append,h,
-          List.count_cons,BEq.rfl,if_true] at z
+          List.count_cons,BEq.rfl,ite_true] at z
         omega
       have f : a ∈ B i := h.symm ▸ List.mem_cons_self
       have g : b ∈ B i := h.symm ▸ List.mem_cons_of_mem _ List.mem_cons_self

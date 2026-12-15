@@ -9,7 +9,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 FORMAL = HERE.parents[1] / "formal"
-COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 ROOT = "OnceChecks"
 
 
@@ -79,7 +79,7 @@ def verify(build):
     env["LEAN_SYSROOT"] = str(prefix)
     lean = prefix / "bin/lean"
     version = run([lean, "--version"])
-    if COMMIT not in version or "version 4.33.1," not in version:
+    if COMMIT not in version or "version 4.36.0," not in version:
         raise ValueError(version)
     print(version, flush=True)
     paths = sources()

@@ -13,7 +13,7 @@ theorem pair :
   have b : shells negative = true := rfl
   have yes := (solve_iff a).mpr both.1
   have no := Bool.eq_false_iff.mpr (fun h => Demand.BoundTarget.impossible ((solve_iff b).mp h))
-  exact ⟨both.2.2.1,both.2.2.2,a,b,by rw [answer?,if_pos a,yes],by rw [answer?,if_pos b,no]⟩
+  exact ⟨both.2.2.1,both.2.2.2,a,b,by rw [answer?,ite_eq_left a,yes],by rw [answer?,ite_eq_left b,no]⟩
 
 theorem quick : test problem 3 = some true ∧ test negative 3 = some false :=
   ⟨covered pair.2.2.2.2.1,covered pair.2.2.2.2.2⟩

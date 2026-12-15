@@ -55,9 +55,9 @@ theorem shorten {s t : Nat} {r : Row} {x : Vec n} {z : B}
   unfold cut at h
   by_cases u : r = .minus
   · subst r
-    simp only [if_true,List.reverse_append,join,after,id] at h ⊢
+    simp only [ite_true,List.reverse_append,join,after,id] at h ⊢
     rw [h,← join,← List.reverse_append,List.take_append_drop]
-  · simp only [if_neg u,join] at h ⊢
+  · simp only [ite_eq_right u,join] at h ⊢
     rw [← h,← join,List.take_append_drop]
 
 theorem small_word (small : m ≤ k) (big : 4^k ≤ n) (r : Fin m → Row)

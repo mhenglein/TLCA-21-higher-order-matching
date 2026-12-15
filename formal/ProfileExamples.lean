@@ -17,8 +17,8 @@ theorem opposite :
   have p : guard Cellular.Constructor.positive = true := rfl
   have q : guard Cellular.Constructor.negative = true := rfl
   refine ⟨a,b,?_,?_⟩
-  · rw [answer?,if_pos p,(auto p).mpr y]
-  · rw [answer?,if_pos q,Bool.eq_false_iff.mpr (fun e => n ((auto q).mp e))]
+  · rw [answer?,ite_eq_left p,(auto p).mpr y]
+  · rw [answer?,ite_eq_left q,Bool.eq_false_iff.mpr (fun e => n ((auto q).mp e))]
 
 abbrev X := Relay 0 2 ⇒ A
 abbrev Pair := A ⇒ A ⇒ B
@@ -43,7 +43,7 @@ theorem shared :
     have z : Visibility.allowed (countFunctions r) true X := p _ List.mem_cons_self
     have e : 2 + r 0 ≤ r 0 := z.1.1
     omega
-  · rw [answer?,if_pos h,(auto h).mpr s]
+  · rw [answer?,ite_eq_left h,(auto h).mpr s]
 
 abbrev two := Focus.Repeat.twice
 abbrev F := frame two

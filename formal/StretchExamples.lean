@@ -82,8 +82,8 @@ theorem verdicts :
   have y : guard yes = true := rfl
   have n : guard no = true := rfl
   refine ⟨rfl,⟨rfl,rfl,rfl,rfl⟩,⟨rfl,rfl,rfl,rfl⟩,y,n,?_,?_⟩
-  · rw [answer?,if_pos y,(dispatched y).mpr feasible]
-  · rw [answer?,if_pos n,Bool.eq_false_iff.mpr (fun e => infeasible ((dispatched n).mp e))]
+  · rw [answer?,ite_eq_left y,(dispatched y).mpr feasible]
+  · rw [answer?,ite_eq_left n,Bool.eq_false_iff.mpr (fun e => infeasible ((dispatched n).mp e))]
 
 theorem growing (n : Nat) : guard (Recall.instanceAt n) = true ∧
     n+1 ≤ budget (Recall.instanceAt n) ∧ answer? (Recall.instanceAt n) = some true :=

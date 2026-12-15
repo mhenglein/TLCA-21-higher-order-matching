@@ -123,10 +123,10 @@ theorem scan (t : Tm Γ a) (i : Var Γ b) (r : Rigid m σ) (w : i.level ∈ seen
     rw [seen] at w
     rw [solid]
     by_cases h : solid m f = true
-    · rw [if_pos h] at w
+    · rw [ite_eq_left h] at w
       rw [h]
       exact argument r h (List.mem_append.mp w) (l i r) (k i r)
-    rw [if_neg h] at w
+    rw [ite_eq_right h] at w
     split at w
     · next g =>
       obtain ⟨d,s⟩ := (l i r w).2

@@ -27,10 +27,10 @@ theorem endpoints (fit : 3 ≤ d) (p : Inside F K h a f) (bad : ¬ Determined F 
   constructor
   · apply third fit p bad
     intro b k t
-    rw [entry,if_pos t,if_neg (Nat.not_lt_zero _)]
+    rw [entry,ite_eq_left t,ite_eq_right (Nat.not_lt_zero _)]
   · apply third fit p bad
     intro b k t
-    rw [entry,if_pos t,if_pos (small _)]
+    rw [entry,ite_eq_left t,ite_eq_left (small _)]
 
 def Jump (F : Frame) (a : Ty) (n : Nat) (x y : Base F) (c : Code) (f : F.Value a) (m : Nat) :=
   let u := board F a.result n x y a

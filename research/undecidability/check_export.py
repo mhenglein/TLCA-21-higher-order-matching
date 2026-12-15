@@ -64,7 +64,7 @@ def main():
     with TemporaryDirectory(prefix="tlca21-export-") as tmp:
         folder = Path(tmp)
         env = dict(os.environ, LEAN_PATH=tmp, TMPDIR=tmp, LEAN_SYSROOT=str(binary.parent),
-                   LEAN_NUM_THREADS="2", PATH=str(binary) + os.pathsep + os.environ["PATH"])
+                   LEAN_NUM_THREADS="1", PATH=str(binary) + os.pathsep + os.environ["PATH"])
 
         def run(tool, *args, cwd=folder, **kwargs):
             process = subprocess.run([binary / tool, *args], cwd=cwd, env=env,
@@ -76,25 +76,14 @@ def main():
         version = run("lean", "--version")
         require("version " + VERSION + "," in version and REVISION in version, version)
         print(version, flush=True)
-        warnings = {}
-
-        def compile_one(cmd, cwd):
-            log = run(*cmd, cwd=cwd, stderr=subprocess.STDOUT)
-            # The repository's pinned Lean uses the older conditional lemma names.
-            lines = [line for line in log.splitlines() if "warning:" in line]
-            for line in lines:
-                require("has been deprecated: Use" in line, line)
-            warnings[cmd[-1]] = len(lines)
-            return ""
-
-        lean_build.compile_all(paths, folder, binary / "lean", version, compile_one, args,
-                               flags=("-j2",))
-        print(f"Built {len(paths)} modules with {sum(warnings.values())} deprecation warnings",
-              flush=True)
+        lean_build.compile_all(paths, folder, binary / "lean", version,
+                               lambda cmd, cwd: run(*cmd, cwd=cwd, stderr=subprocess.STDOUT),
+                               args)
+        print(f"Built {len(paths)} modules with warnings as errors", flush=True)
 
         aggregate = folder / "ExportAll.lean"
         aggregate.write_text("".join(f"import {module}\n" for module in paths))
-        run("lean", "-j2", "-o", "ExportAll.olean", aggregate.name)
+        run("lean", "-j1", "-DwarningAsError=true", "-o", "ExportAll.olean", aggregate.name)
         proof = folder / "proof.ndjson"
         with proof.open("wb") as out:
             subprocess.run([binary / "leanexport", "ExportAll", "--", *names],

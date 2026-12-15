@@ -36,7 +36,7 @@ def prune (p : Mode) : {Γ : Ctx} → {a : Ty} → Roles Γ → Bool → Nat →
 
 theorem intact (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat) :
     prune none r q d t = (t,t) := by
-  induction t generalizing d q <;> simp_all only [prune, guard, reduceCtorEq, and_false, if_false]
+  induction t generalizing d q <;> simp_all only [prune, guard, reduceCtorEq, and_false, ite_false]
 
 def Realized (q : Bool) (a : Ty) (v : Family a) :=
   if q then Bare a v else Safe a v
@@ -70,12 +70,12 @@ theorem protect {i : Nat} {q : Bool} (d : Nat) (t : Mode → Tm Γ (.atom i)) (e
     Requested wanted (.atom i) (fun p => eval rigid (e p) (guard p d q (t p)).1) := by
   have out : Safe (.atom i) (fun p => eval rigid (e p) (guard p d q (t p)).1) := by
     cases q with
-    | false => simpa only [guard, Bool.false_eq_true, false_and, if_false] using
+    | false => simpa only [guard, Bool.false_eq_true, false_and, ite_false] using
         (show Safe (.atom i) (fun p => eval rigid (e p) (t p)) from h)
     | true =>
       apply cut_head (u := fun p => eval rigid (e p) (t p)) d h
       intro p ne
-      simp only [guard, ne, and_false, if_false]
+      simp only [guard, ne, and_false, ite_false]
   cases wanted with
   | false => exact out
   | true => exact (safe_reads_bare _).1 _ out
@@ -125,7 +125,7 @@ theorem prune_safe (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat)
         cases q with
         | false =>
           unfold Requested
-          simp only [Bool.false_eq_true,if_false,Safe]
+          simp only [Bool.false_eq_true,ite_false,Safe]
           intro x hx
           exact (ih (more r false) false d (fun p => extend (x p) (e p))
             (aligned_more aligned (v := x) (q := false) hx)).1 ht
@@ -134,7 +134,7 @@ theorem prune_safe (t : Tm Γ a) (r : Roles Γ) (q : Bool) (d : Nat)
           let x : Family a := fun _ => (bridge a).up (fun _ => .var n)
           have z := (ih (more r true) true d (fun p => extend (x p) (e p))
             (aligned_more aligned (v := x) (q := true) (bare_var a n))).1 ht
-          simp only [Requested,if_true] at z
+          simp only [Requested,ite_true] at z
           obtain ⟨l,k,w⟩ := z (n+1)
           exact ⟨l,k,fun j hj => congrArg Code.lam (w j hj)⟩
     · intro h; cases h

@@ -25,7 +25,7 @@ theorem cheaper_fill (h : Supports r e d) (x : Var Γ a) (j n : Nat) :
     by_cases z : j = n
     · subst j
       simp only [marked,Option.isSome_some,Bool.toNat_true,saved,Nat.le_refl,
-        Nat.lt_succ_self,and_self,if_true,fill,charge_ren]
+        Nat.lt_succ_self,and_self,ite_true,fill,charge_ren]
       have w : (fun b (i : Var [] b) => e (vac i)) = @emptyRates := by
         funext _ i; cases i
       rw [w]
@@ -35,7 +35,7 @@ theorem cheaper_fill (h : Supports r e d) (x : Var Γ a) (j n : Nat) :
         unfold saved
         split <;> omega
       rw [s]
-      simp only [fill,Option.some.injEq,z,if_false]
+      simp only [fill,Option.some.injEq,z,ite_false]
       exact h.1 x
 
 theorem cheaper_edit (h : Supports r e d) (t : Tm Γ a) (j n : Nat) :

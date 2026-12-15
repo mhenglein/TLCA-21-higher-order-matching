@@ -470,7 +470,7 @@ theorem action_safe (j : J) : Safe (fun s _ => eval dark nil (action j s)) := by
     funext s e y
     cases s with
     | none => rfl
-    | some s => cases g : s j <;> simp only [action,toggle,g,if_false,if_true,
+    | some s => cases g : s j <;> simp only [action,toggle,g,ite_false,ite_true,
         Bool.false_eq_true] <;> rfl
   rw [eq]
   exact a
@@ -571,7 +571,7 @@ theorem witness (s : Run Unit) :
   cases s with
   | none => exact conv_iff.mpr rfl
   | some u =>
-    cases h : u () <;> simp only [action,h,if_true,if_false,Bool.false_eq_true] <;>
+    cases h : u () <;> simp only [action,h,ite_true,ite_false,Bool.false_eq_true] <;>
       exact conv_iff.mpr rfl
 
 end Matching.Adversary.Switch
@@ -883,7 +883,7 @@ theorem table (P : (Fin n → Bool) → Bool) (u : Fin n → Bool) :
     have e : prepend (u 0) v = u := by
       funext i
       cases i using Fin.cases <;> rfl
-    cases r : u 0 <;> rw [r] at e <;> simp only [Bool.false_eq_true,if_false,if_true,e] <;>
+    cases r : u 0 <;> rw [r] at e <;> simp only [Bool.false_eq_true,ite_false,ite_true,e] <;>
       exact .refl _
 
 theorem two_only (P : (Fin n → Bool) → Bool)

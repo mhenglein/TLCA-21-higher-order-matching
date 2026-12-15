@@ -232,11 +232,11 @@ theorem derivative_mem_pool (p : Rx) {r : Rx} (hr : r ∈ pool p)
           exact List.mem_cons_of_mem _ (List.mem_map.mpr
             ⟨s,ihp hr hs,rfl⟩)
         · by_cases hn : nullable r = true
-          · rw [if_pos hn] at hq
+          · rw [ite_eq_left hn] at hq
             obtain ⟨s,hs,hseq⟩ := List.mem_map.mp hq
             exact List.mem_cons_of_mem _ (List.mem_map.mpr
               ⟨s,ihp (root_mem_pool p) hs,hseq⟩)
-          · rw [if_neg hn] at hq
+          · rw [ite_eq_right hn] at hq
             cases hq
 
 def normalize (pool s : List Rx) : List Rx :=

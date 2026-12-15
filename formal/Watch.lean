@@ -16,7 +16,7 @@ def Rel (w : Watch) : (a : Ty) → Obj a → Obj a → Prop
 theorem bit {s t : Spine} :
     Rel w (.atom w.atom) s t ↔ (Hit w s → Hit w t) := by
   change (if w.atom = w.atom then (Hit w s → Hit w t) else ∀ d, Link w none d (s d) (t d)) ↔ _
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem view (ok : clearBelow w.atom w.tag = true) (a : Ty) :
     (∀ x y, Rel w a x y → ∀ n, Link w (mark w.atom a) n
@@ -30,12 +30,12 @@ theorem view (ok : clearBelow w.atom w.tag = true) (a : Ty) :
       rw [mark,Ty.result,Ty.arity]
       rw [Rel] at h
       by_cases m : i = w.atom
-      · rw [if_pos m] at h ⊢
+      · rw [ite_eq_left m] at h ⊢
         apply Link.watch
         intro e
         subst n
         exact h
-      · rw [if_neg m] at h ⊢
+      · rw [ite_eq_right m] at h ⊢
         exact h n
     · intro s t h
       rw [Rel]

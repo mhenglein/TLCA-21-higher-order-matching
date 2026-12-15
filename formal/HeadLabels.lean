@@ -98,7 +98,7 @@ theorem all_fixed (w : Price) (t : Tm Γ a) (r : Roles Γ) (q : Bool)
         | vz => rfl
         | vs x => exact h x
       have u := (ih (more r true) true y).1 ht (.inr rfl)
-      simp only [count,below,charge,fixed,Bool.false_eq_true,if_false,Nat.add_zero]
+      simp only [count,below,charge,fixed,Bool.false_eq_true,ite_false,Nat.add_zero]
       exact u
   | app f t l u =>
     have z : Head (.app f t) → fixed r (.app f t) = true ∧
@@ -113,7 +113,7 @@ theorem all_fixed (w : Price) (t : Tm Γ a) (r : Roles Γ) (q : Bool)
     cases g with
     | base hd =>
       obtain ⟨x,y⟩ := z hd
-      rw [count,charge,if_pos x]
+      rw [count,charge,ite_eq_left x]
       exact congrArg (fun n => n + _) y
 
 end Matching.Tally

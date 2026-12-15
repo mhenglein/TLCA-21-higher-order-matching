@@ -145,8 +145,8 @@ theorem outside_eq {f g} (h : Call (levels s t w) x f g) (c) :
   funext i
   unfold rest
   by_cases e : i = c
-  · rw [if_pos e,if_pos e]; rfl
-  · rw [if_neg e,if_neg e]; rfl
+  · rw [ite_eq_left e,ite_eq_left e]; rfl
+  · rw [ite_eq_right e,ite_eq_right e]; rfl
 
 theorem both_eq {f g} (h : Call (levels s t w) x f g) (c) :
     use (levels s t w) x (both f c) = paired c g := by
@@ -155,8 +155,8 @@ theorem both_eq {f g} (h : Call (levels s t w) x f g) (c) :
   funext i
   unfold only
   by_cases e : i = c
-  · rw [if_pos e,if_pos e]; exact outside_eq h c
-  · rw [if_neg e,if_neg e]; rfl
+  · rw [ite_eq_left e,ite_eq_left e]; exact outside_eq h c
+  · rw [ite_eq_right e,ite_eq_right e]; rfl
 
 theorem finish_eq (B : Board D) (m : Mode D) :
     use (levels s t w) x (finish B m) = stopAt B m s x := by
@@ -358,8 +358,8 @@ theorem fold_at {f : D → Level} {l : List D} {j : D} (k : j ∈ l) (h : l.Nodu
 theorem singleton_port {m : Mode (Fin d)} (h : Single m) (i : Fin d) (x) :
     port m i x = x i := by
   apply (fold_at (List.mem_finRange i) (List.nodup_finRange _) ?_).trans
-  · rw [select,if_pos ((single_bit h _ _).mpr rfl)]
-  · exact fun j _ k => if_neg (fun a => k ((single_bit h _ _).mp a))
+  · rw [select,ite_eq_left ((single_bit h _ _).mpr rfl)]
+  · exact fun j _ k => ite_eq_right (fun a => k ((single_bit h _ _).mp a))
 
 theorem same_port (c : Fin d) : other c (port (.same c) c) two = one := by
   apply fold_one

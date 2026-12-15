@@ -91,7 +91,7 @@ theorem sensitive (fit : 3 ≤ d) (ok : ∀ j, Inside F K h (U i) (f j))
       have z : cost F i f (j :: l) = cost F i f l := by
         unfold cost
         rw [List.filter_cons]
-        rw [if_neg (fun e => (of_decide_eq_true e) a)]
+        rw [ite_eq_right (fun e => (of_decide_eq_true e) a)]
       rw [z]
       exact ih hit miss
     · obtain ⟨m,t,b,u,v⟩ := lower_change fit (ok j) a

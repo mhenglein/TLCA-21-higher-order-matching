@@ -97,7 +97,7 @@ rigid labels, and consulting x again costs the extra level.
 
 ## Replay scope
 
-Use Lean 4.33.1 with warnings as errors. Build the transitive imports
+Use Lean 4.36.0 with warnings as errors. Build the transitive imports
 of Depend in dependency order, Depend, then CloudPilot21, with objects
 in a fresh LEAN_PATH. Run leanchecker --fresh -v CloudPilot21 there
 with the pinned bin directory on PATH. Import CloudPilot21 and use

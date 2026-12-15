@@ -22,7 +22,7 @@ theorem shorter {i : Var Γ a} (h : i.level ∈ l) (r : Tm [] b) :
   induction i with
   | vz =>
     rw [Var.level] at h
-    rw [batch,if_pos h]
+    rw [batch,ite_eq_left h]
     apply Nat.succ_le_succ
     simp only [assign]
     exact (remains l r _).2
@@ -39,7 +39,7 @@ theorem unchanged {Γ : Ctx} (h : ∀ {a} (i : Var Γ a), i.level ∉ l) (r : Tm
   induction Γ with
   | nil => rfl
   | cons a Γ ih =>
-    rw [batch,if_neg (show Γ.length ∉ l from h .vz)]
+    rw [batch,ite_eq_right (show Γ.length ∉ l from h .vz)]
     exact congrArg (List.cons a) (ih (fun j => h (.vs j)))
 
 /-- Inspect the remaining types without generating any terms. -/

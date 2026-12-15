@@ -26,14 +26,14 @@ theorem name (x : Var Γ a) (l : Form (.var x) q) : Has A q (.var x) := by
   by_cases h : a.order = 2
   · cases c : s x with
     | some p =>
-      simp only [repeats,atHead,h,c,Option.isSome_some,Option.isNone_some,true_and,if_true,
-        Bool.false_eq_true,if_false]
+      simp only [repeats,atHead,h,c,Option.isSome_some,Option.isNone_some,true_and,ite_true,
+        Bool.false_eq_true,ite_false]
       exact ⟨_,again h c⟩
     | none =>
-      simp only [repeats,atHead,h,c,Option.isSome_none,Option.isNone_none,true_and,if_true,
-        Bool.false_eq_true,if_false]
+      simp only [repeats,atHead,h,c,Option.isSome_none,Option.isNone_none,true_and,ite_true,
+        Bool.false_eq_true,ite_false]
       exact ⟨_,unchanged_head (.var _) trivial (fun _ p => start x (Nat.le_of_eq h) p)⟩
-  · simp only [repeats,atHead,h,false_and,if_false]
+  · simp only [repeats,atHead,h,false_and,ite_false]
     exact ⟨_,unchanged_head (.var _) trivial (fun _ p => .plain (p.all x))⟩
 
 theorem constant {j : Nat} {t : Tm Γ a} (e : t = .con j) (l : Form t q)

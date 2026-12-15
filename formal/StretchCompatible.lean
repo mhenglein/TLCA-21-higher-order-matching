@@ -66,7 +66,7 @@ theorem Permit.name (h : Permit B R e) (a : Ty) (n : Nat) :
 theorem Permit.low (h : Permit B R e) (p : a.order ≤ 3) (q : Safe a x) :
     Permit (under B a) (nextPlan R a) (extendE e x) := by
   apply h.bind
-  rw [bound,dif_pos p]
+  rw [bound,dite_eq_left p]
   exact ⟨Nat.le_succ_of_le p,q⟩
 
 end Matching.StretchOps

@@ -30,7 +30,7 @@ theorem Path.low (p : Path M t rs) (s : r ≤ 3) : prefixCount r rs = 0 := by
   induction p with
   | done => rfl
   | lam _ ih | free _ _ _ ih | mark _ _ _ ih => exact ih
-  | pay _ g => rw [prefixCount,if_pos (Nat.lt_of_le_of_lt s g.1)]
+  | pay _ g => rw [prefixCount,ite_eq_left (Nat.lt_of_le_of_lt s g.1)]
 
 theorem Path.offers (p : Path M t rs) (s : 3 < r) (w : a.order ≤ r)
     (l : Long t) (g : Uses A t) : Offers A r (prefixCount r rs) t := by

@@ -65,15 +65,15 @@ theorem scan_key (p : Trial Γ) (r : Key i Γ a) :
     change y = checkFirst S j b w at h
     by_cases l : S k = true
     · by_cases e : (k == j) = true
-      · rw [step,if_pos l,if_pos e]
+      · rw [step,ite_eq_left l,ite_eq_left e]
         change b = checkFirst S j b (k :: w)
         rw [checkFirst,List.find?_cons_of_pos l]
         cases b <;> simp [e]
-      · rw [step,if_pos l,if_neg e]
+      · rw [step,ite_eq_left l,ite_eq_right e]
         change (!b) = checkFirst S j b (k :: w)
         rw [checkFirst,List.find?_cons_of_pos l]
         cases b <;> simp_all
-    · rw [step,if_neg l]
+    · rw [step,ite_eq_right l]
       change y = checkFirst S j b (k :: w)
       rw [h]
       unfold checkFirst

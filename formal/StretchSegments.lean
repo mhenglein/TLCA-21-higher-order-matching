@@ -40,7 +40,7 @@ theorem segments (s : Alphabet F M A) (c : Context F M Γ) (l : Form t q)
     rw [span] at budget
     cases e : stops B f with
     | false =>
-      rw [if_neg (by simp [e])] at budget
+      rw [ite_eq_right (by simp [e])] at budget
       exact iu (q := true) c m v.2 p.split.1 ht (Nat.le_trans
         (Nat.add_le_add_left (Nat.le_max_right _ _) _) budget)
         (Nat.le_trans (Nat.le_add_right _ _) hr)

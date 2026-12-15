@@ -101,13 +101,13 @@ theorem correct (t : Tm [] (.atom i ⇒ a)) : inverse a t = true ↔ Sensitive t
     · subst j
       simp only [inverse,↓reduceDIte]
       exact atom t
-    · rw [inverse,dif_neg e]
+    · rw [inverse,dite_eq_right e]
       exact iff_of_false Bool.false_ne_true fun h => h (fun k => False.elim (e k))
   | arr d b _ ih =>
     by_cases p : d.order ≤ 2
-    · rw [inverse,if_pos p,List.any_eq_true,branch t p]
+    · rw [inverse,ite_eq_left p,List.any_eq_true,branch t p]
       simp only [ih]
-    · rw [inverse,if_neg p]
+    · rw [inverse,ite_eq_right p]
       exact (Cellular.leaf_decision rfl).trans (exact_decoder t)
 
 theorem inverse_iff (t : Tm [] (.atom i ⇒ a)) :

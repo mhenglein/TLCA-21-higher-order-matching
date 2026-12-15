@@ -80,7 +80,7 @@ theorem by_bit {f g : F.Value (U i)} {a : F.Base i}
     · exact e
     · simp [Frame.read,e] at hit
   have mem : Code.con r ∈ F.pool := by
-    simp only [Frame.read,dif_pos pos] at hit
+    simp only [Frame.read,dite_eq_left pos] at hit
     cases e : a ⟨n,pos⟩ with
     | none => rw [e] at hit; cases hit
     | some z =>

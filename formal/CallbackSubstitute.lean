@@ -11,24 +11,24 @@ def install (k : Nat) (f : Unary) : Map :=
   ⟨Shape.run k f.1,fun s => s.give k (f.2 s),rfl,fun _ => rfl,fun _ _ _ => rfl⟩
 
 theorem insert_fixes (k : Nat) (x : Cell) : Fixes (insert k x) k :=
-  ⟨fun _ h => if_neg (Nat.ne_of_lt h),fun _ _ _ => rfl,
-    fun _ h _ => if_neg (Nat.ne_of_lt h),fun _ _ _ => rfl⟩
+  ⟨fun _ h => ite_eq_right (Nat.ne_of_lt h),fun _ _ _ => rfl,
+    fun _ h _ => ite_eq_right (Nat.ne_of_lt h),fun _ _ _ => rfl⟩
 
 theorem install_fixes (k : Nat) (f : Unary) : Fixes (install k f) k :=
-  ⟨fun _ _ => rfl,fun _ h _ => if_neg (Nat.ne_of_lt h),
-    fun _ _ _ => rfl,fun _ h _ => if_neg (Nat.ne_of_lt h)⟩
+  ⟨fun _ _ => rfl,fun _ h _ => ite_eq_right (Nat.ne_of_lt h),
+    fun _ _ _ => rfl,fun _ h _ => ite_eq_right (Nat.ne_of_lt h)⟩
 
 theorem dot_link (k : Nat) (x : Cell) : Linked (insert k x) (dot k) x :=
-  ⟨if_pos rfl,fun _ => if_pos rfl⟩
+  ⟨ite_eq_left rfl,fun _ => ite_eq_left rfl⟩
 
 theorem fresh_link (i k : Nat) (f : Unary) : Lift (install k f) (D i) (fresh k) f := by
   intro x y g
   have q : Linked (install k f) x y := g
   constructor
-  · exact (if_pos rfl).trans (congrArg f.1 q.1)
+  · exact (ite_eq_left rfl).trans (congrArg f.1 q.1)
   · intro s
     change ((install k f).act s).unary k (x.2 ((install k f).act s)) = f.2 s (y.2 s)
-    exact congr (if_pos rfl) (q.2 s)
+    exact congr (ite_eq_left rfl) (q.2 s)
 
 theorem unary_link (h : Real (D i) d f) (p : d ≤ k) (x : Cell) :
     Linked (insert k x) (run f (dot k)) (run f x) :=

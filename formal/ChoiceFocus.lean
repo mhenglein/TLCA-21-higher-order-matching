@@ -33,7 +33,7 @@ theorem variable_case (e : Frame A Γ) (j : Var Γ a) (n : Nat) :
   | ask =>
     have h : calls e (.var j) = true := by rw [calls,w]; rfl
     left
-    refine ⟨h,rfl,?_,by rw [parts,if_pos h]⟩
+    refine ⟨h,rfl,?_,by rw [parts,ite_eq_left h]⟩
     intro s
     simp only [eval,data,w,val]
   | name s =>

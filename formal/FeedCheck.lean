@@ -72,7 +72,7 @@ theorem covered {i j k n : Nat} {v : Tm [high i j k n] t}
     (h : accepts (.atom i) (.atom j) (.atom k) n v = true) (u : Tm [] t) :
     ∃ r, attempt i j k n v u = some r ∧ (r = true ↔ Solvable (Focus.problem v u)) := by
   have z : attempt i j k n v u = some (solve (lower (.atom i) (.atom j) (.atom k) n v) u) := by
-    rw [attempt,if_pos h]
+    rw [attempt,ite_eq_left h]
   exact ⟨_,z,verdict z⟩
 
 end Matching.RepeatedFeed

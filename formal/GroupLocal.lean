@@ -60,7 +60,7 @@ theorem many (s : Few I) (F : X → (Env P Γ → Tape P I) → Prop)
       apply inc
       intro d j
       by_cases e : j = i
-      · simp only [if_pos e,lit]; exact a d
+      · simp only [ite_eq_left e,lit]; exact a d
       · simp [e]
     have same (x) (v : Env P Γ → Tape P I)
         (a : ∀ d j, j ≠ i → v d j = w x d j) :
@@ -85,18 +85,18 @@ theorem many (s : Few I) (F : X → (Env P Γ → Tape P I) → Prop)
     have eq : (fun x => F x (w' x)) = fun x => G x (fun d => Hit (r x) (v x d)) := by
       funext x
       rw [same x (w' x) (by intro d j e; simp [w',e])]
-      simp only [w',if_true]
+      simp only [w',ite_true]
     rw [← eq]
     apply ih
     · intro j
       by_cases e : j = i
       · subst j
         apply enough_local
-        simpa only [w',if_true] using q
-      · simpa only [Enough,w',if_neg e] using z j
+        simpa only [w',ite_true] using q
+      · simpa only [Enough,w',ite_eq_right e] using z j
     · intro j m
       by_cases e : j = i
-      · subst j; simpa only [w',if_true] using q
-      · simpa only [w',if_neg e] using h j (by simp [e,m])
+      · subst j; simpa only [w',ite_true] using q
+      · simpa only [w',ite_eq_right e] using h j (by simp [e,m])
 
 end Matching.Group

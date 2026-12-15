@@ -51,11 +51,11 @@ theorem tape_at (e : Assignment F.Base Γ) {i : Nat} (x : Var Γ (.atom i)) :
   | nil => cases x
   | cons t Γ ih =>
     cases x with
-    | vz => rw [Var.level,tape,if_pos rfl]
+    | vz => rw [Var.level,tape,ite_eq_left rfl]
     | vs x =>
       cases t with
       | atom i =>
-        rw [Var.level,tape,if_neg (Nat.ne_of_lt x.lt)]
+        rw [Var.level,tape,ite_eq_right (Nat.ne_of_lt x.lt)]
         exact ih (fun i => e (.vs i)) x
       | arr => exact ih (fun i => e (.vs i)) x
 
@@ -72,9 +72,9 @@ theorem tape_same (e f : Assignment F.Base Γ) (S : List Nat)
     | atom i =>
       rw [tape,tape]
       by_cases p : n = Γ.length
-      · rw [if_pos p,if_pos p]
+      · rw [ite_eq_left p,ite_eq_left p]
         exact h .vz (by rw [p] at m; exact m)
-      · rw [if_neg p,if_neg p]; exact eq
+      · rw [ite_eq_right p,ite_eq_right p]; exact eq
 
 def plug (F : Frame) (Γ : Ctx) (d : Assignment F.Base (higher Γ)) (v : Tape F) :
     Assignment F.Base Γ

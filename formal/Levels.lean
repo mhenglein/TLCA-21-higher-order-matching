@@ -55,7 +55,7 @@ theorem walk (n d q : Nat) (e : Nat → Nat) (x : e 1 = 2) (h : 1 < d) :
     have y : env 1 = 2 := by simp [env,Nat.ne_of_lt h,x]
     have step := ih (d+1) 4 env y (by omega)
     rw [line,third]
-    simp only [x, Nat.reduceAdd, Nat.reduceEqDiff, if_false, if_true, third, List.range'_succ]
+    simp only [x, Nat.reduceAdd, Nat.reduceEqDiff, ite_false, ite_true, third, List.range'_succ]
     exact congrArg (List.cons d) step
 
 def ids (t : Tm [] V) := third (code t) 0 1 (fun _ => 0)

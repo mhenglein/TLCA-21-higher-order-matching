@@ -38,6 +38,6 @@ theorem eta (f : Tm Γ (a ⇒ b)) :
   have e : guess (.app (ren shift f) (.var (.vz : Var (a :: Γ) a))) = f := by
     simp only [guess,sub_ren]
     exact sub_id f
-  rw [unwrap,e,if_pos (check_iff.mpr (Conv.eta _).symm)]
+  rw [unwrap,e,ite_eq_left (check_iff.mpr (Conv.eta _).symm)]
 
 end Matching.Exposure

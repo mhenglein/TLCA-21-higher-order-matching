@@ -22,9 +22,9 @@ theorem total (s : Test) (ts : Script) (h : Unary) (x : Note) :
   | nil => rfl
   | cons t ts ih =>
     cases e : keeps s t with
-    | false => simp only [chain,read,e,Bool.false_eq_true,if_false,times,id_pow,lengthAt,live]; rfl
+    | false => simp only [chain,read,e,Bool.false_eq_true,ite_false,times,id_pow,lengthAt,live]; rfl
     | true =>
-      simp only [chain,read,e,if_true,lengthAt,live,Bool.true_and,ih]
+      simp only [chain,read,e,ite_true,lengthAt,live,Bool.true_and,ih]
       exact composition _ _ _ _
 
 theorem size (n : Nat) (x : Note) :
@@ -39,7 +39,7 @@ theorem recover_all {s : Test} {ts : Script}
   | nil => intro _ m; cases m
   | cons t ts ih =>
     obtain ⟨a,b⟩ := (Bool.and_eq_true _ _).mp q
-    rw [lengthAt,if_pos a] at p
+    rw [lengthAt,ite_eq_left a] at p
     obtain ⟨c,d⟩ := counts p
     intro u m
     rcases List.mem_cons.mp m with rfl | h

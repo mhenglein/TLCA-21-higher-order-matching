@@ -75,7 +75,7 @@ theorem gameB (m : Nat) (t : Site) (r : Demand) (θ ξ : Stack) (w : r.wrapped =
   obtain ⟨c,h,k⟩ := single_arg args
   apply advance (q := ⟨m+1,c,.args [] ⟨false,r.bit⟩,θ,ξ⟩)
   · change _ ∈ moveB m t r θ ξ
-    rw [moveB,if_pos w]
+    rw [moveB,ite_eq_left w]
     exact next_child r w t (fun s => ⟨m+1,s,.args [] ⟨false,r.bit⟩,θ,ξ⟩) h
   · exact k _ _ _ _ rfl
 
@@ -131,12 +131,12 @@ theorem gameC (m : Nat) (t l : Site) (r : Demand) (θ ξ : Stack)
         obtain ⟨c,h,k⟩ := single_arg args
         apply advance (q := ⟨m+1,t,.val c ⟨false,r.bit⟩,θ,ξ'⟩)
         · change _ ∈ moveC m t l r θ ξ
-          rw [moveC]; simp only [eq,if_neg b,if_pos j]
+          rw [moveC]; simp only [eq,ite_eq_right b,ite_eq_left j]
           exact next_child r z.1.1 l (fun s => ⟨m+1,t,.val s ⟨false,r.bit⟩,θ,ξ'⟩) h
         · exact k _ _ _ _ (.inr rfl)
       · apply advance (q := ⟨m+1,t,.final false,θ,ξ'⟩)
         · change _ ∈ moveC m t l r θ ξ
-          rw [moveC]; simp only [eq,if_neg b,if_neg j]
+          rw [moveC]; simp only [eq,ite_eq_right b,ite_eq_right j]
           exact List.mem_singleton_self _
         · exact end_final _ _ _ _ _
 
@@ -152,7 +152,7 @@ theorem prepared_good {side : Side} {s : Site} {e : Stack} {a : Ty}
     cases a with
     | atom => rfl
     | arr a b =>
-      rw [if_neg (by simp [width])]
+      rw [ite_eq_right (by simp [width])]
       rcases k with k | ⟨x,xs,bad,_⟩
       · exact k
       · cases bad
@@ -303,7 +303,7 @@ theorem finite_play (p : Experiment I A) (H : I → Bool) (t : Tm [] (X A))
 
 theorem complete_one (p : Position) (h : Ends p) : (complete p).length = 1 := by
   unfold Ends at h
-  rw [complete,dif_pos h]; rfl
+  rw [complete,dite_eq_left h]; rfl
 
 theorem play_count (p : Experiment I A) (H : I → Bool) (t : Tm [] (X A))
     (l : Long t) : (plays p H t).length = 2 := by

@@ -53,7 +53,7 @@ theorem Case.job (c : Case I A B) (s : I → Tm [] B) (i : I) :
     · left; subst k; simp [v]
     · right; intro x y
       dsimp only
-      rw [show v k = u k from if_neg q]
+      rw [show v k = u k from ite_eq_right q]
       exact (Classical.choose_spec (a k) x).trans (Classical.choose_spec (a k) y).symm
   · intro w
     simp only [Case.read,Job.test,Row.after,h]
@@ -61,7 +61,7 @@ theorem Case.job (c : Case I A B) (s : I → Tm [] B) (i : I) :
     funext k
     by_cases q : k = i
     · subst k; simp [v,edit]
-    · simp only [v,edit,if_neg q]
+    · simp only [v,edit,ite_eq_right q]
       exact (Classical.choose_spec (a k) _).symm
 
 end Matching.Choice

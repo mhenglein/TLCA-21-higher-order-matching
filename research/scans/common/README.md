@@ -32,8 +32,8 @@ Use the [export prerequisites](../README.md#second-kernel). Git must have commit
 python3 -B research/scans/compare.py
 ```
 
-The script reads the queue sources using `git archive`, without changing branches. It checks a digest of the 260 reachable source files, including the 85 local foundation files, before compilation. It also checks the pinned 303-module scan closure. There are 78 identical shared modules. Together with [SameProblem](SameProblem.lean) the combined build has 486 modules.
+The script reads the queue sources using `git archive`, without changing branches. It checks a digest of the 260 reachable source files, including the 85 local foundation files, before compilation. In a temporary copy it replaces 33 uses of four deprecated conditional lemmas with their Lean 4.36 names. It verifies a [second digest](../compare.py) of the exact compiled sources. It also checks the pinned 303-module scan closure. There are 78 identical shared modules. Together with [SameProblem](SameProblem.lean) the combined build has 486 modules.
 
-The optional arguments `--archive` and `--exporter` accept the same two source archives as [check_export.py](../check_export.py). The export selects twelve existing results and the comparison theorems. It checks the dependencies of these roots. The separate audits give the broader theorem inventories for the individual routes.
+For offline replay, pass the pinned hom-lean archive with `--archive PATH` as in [check_export.py](../check_export.py). The export selects twelve existing results and the comparison theorems. It checks the dependencies of these roots. The separate audits give the broader theorem inventories for the individual routes.
 
 The comparison also audits dependencies by theorem and requests a fresh Lean replay of the shared environment. The [review notes](../../../reviews/2026-12-14.md#comparing-the-two-routes) record the checks, including the hash of the joint export.

@@ -71,19 +71,12 @@ def verify(directory, args):
     order = plan(external)
     before = scans.digest(scans.source_files(order))
     env = dict(os.environ, LEAN_PATH=str(obj), ELAN_TOOLCHAIN=scans.TOOLCHAIN,
-               TMPDIR=str(directory), LEAN_NUM_THREADS="2")
+               TMPDIR=str(directory), LEAN_NUM_THREADS="1")
     run = scans.run
     version = run(["lean", "--version"], directory, env)
-    scans.require("version 4.34.1," in version, version)
+    scans.require(f"version {scans.VERSION}," in version and scans.REVISION in version, version)
     print(version.strip(), flush=True)
-    flags = {}
-    for name, (family, _, _) in order.items():
-        opts = ["-j2", "-M", "1450"]
-        if family != "external":
-            opts.append("-DwarningAsError=true")
-        if family in ("formal", "queue"):
-            opts.append("-Dlinter.deprecated=false")
-        flags[name] = tuple(opts)
+    flags = ("-j1", "-M", "1450", "-DwarningAsError=true")
     paths = {name: src / rel for name, (_, src, rel) in order.items()}
     lean_build.compile_all(paths, obj, "lean", version, lambda cmd, cwd: run(cmd, cwd, env),
                            args, flags=flags, cache_group="fixed-target")
@@ -101,7 +94,7 @@ def verify(directory, args):
         # Import all roots together so the shared foundations are replayed once.
         replay = obj / "FixedReplay.lean"
         replay.write_text("".join(f"import {name}\n" for name in TOP))
-        run(["lean", "-j2", "-DwarningAsError=true", "-o", "FixedReplay.olean", replay.name], obj, env)
+        run(["lean", "-j1", "-DwarningAsError=true", "-o", "FixedReplay.olean", replay.name], obj, env)
         prefix = run(["lean", "--print-prefix"], directory, env).strip()
         env["LEAN_SYSROOT"] = prefix
         log = run([Path(prefix) / "bin/leanchecker", "--fresh", "-v", "FixedReplay"], obj, env).strip()

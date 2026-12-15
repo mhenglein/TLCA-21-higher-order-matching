@@ -41,7 +41,7 @@ theorem newly_solved :
   refine ⟨Demand.omitted.2,?_⟩
   rw [check?,Demand.omitted.2]
   change Demand.check? (prepare Demand.Reentry.problem) = _
-  rw [calculated,Demand.check?,if_pos safe,z]
+  rw [calculated,Demand.check?,ite_eq_left safe,z]
 
 def twice : Tm [] A := .app (.con 1 : Tm [] J) (.app (.con 1 : Tm [] J) (.con 0))
 def test : Tm [] (G ⇒ A) :=

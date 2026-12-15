@@ -45,7 +45,7 @@ theorem any_true (r : I → Bool) (l : List I) :
   | cons i l ih =>
     cases e : r i with
     | false =>
-      simp only [word,overwrite,e,Bool.false_eq_true,if_false]
+      simp only [word,overwrite,e,Bool.false_eq_true,ite_false]
       have v : Conv (.app (.lam (.var .vz)) (word r l)) sample.rhs ↔
           Conv (word r l) sample.rhs := by
         erw [conv_iff,conv_iff]
@@ -53,7 +53,7 @@ theorem any_true (r : I → Bool) (l : List I) :
       erw [v,ih]
       simp [e]
     | true =>
-      simp only [word,overwrite,e,if_true]
+      simp only [word,overwrite,e,ite_true]
       exact ⟨fun _ => ⟨i,List.mem_cons_self,e⟩,fun _ => conv_iff.mpr rfl⟩
 
 theorem overwrite_not_box : ¬ Box (fun r : Bool → Bool => Conv (word r [false,true]) sample.rhs) := by

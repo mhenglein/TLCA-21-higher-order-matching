@@ -16,7 +16,7 @@ theorem level_read (j : Var Γ a) : fromLevel a j.level Γ = some j := by
   induction j with
   | vz => simp [fromLevel,Var.level]
   | vs j ih =>
-    rw [Var.level,fromLevel,if_neg (Nat.ne_of_lt j.lt),ih]
+    rw [Var.level,fromLevel,ite_eq_right (Nat.ne_of_lt j.lt),ih]
     rfl
 
 def decode : Code → (Γ : Ctx) → (a : Ty) → Option (Tm Γ a)

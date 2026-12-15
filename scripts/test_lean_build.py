@@ -30,7 +30,8 @@ class BuildTest(unittest.TestCase):
             src = folder / cmd[-1]
             name = ".".join(src.relative_to(folder).with_suffix("").parts)
             if flags is None:
-                self.assertEqual("-DwarningAsError=true" in cmd, not fresh_only)
+                self.assertIn("-DwarningAsError=true", cmd)
+                self.assertIn("-j1", cmd)
             else:
                 self.assertEqual(tuple(cmd[1:-3]), flags[name])
             called.add(name)
@@ -45,7 +46,7 @@ class BuildTest(unittest.TestCase):
             parser = argparse.ArgumentParser()
             lean_build.options(parser, fresh_only=fresh_only)
             args = parser.parse_args(["-j", "2"] + (["--reuse"] if reuse and not fresh_only else []))
-            kwargs = {"flags": ("-j2",)} if fresh_only else {}
+            kwargs = {}
             if flags is not None:
                 kwargs["flags"] = flags
             lean_build.compile_all(self.paths, Path(tmp), "lean", version, compile_one, args,

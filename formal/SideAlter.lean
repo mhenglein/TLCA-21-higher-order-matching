@@ -21,15 +21,15 @@ theorem Edits.pay (h : Edits A r n false t X) (k : Spine r Γ X)
     Offers A r (n+1) t := by
   refine ⟨addAt n X (remove t),h.same,?_,?_,?_⟩
   · intro j w
-    rw [addAt,if_neg (fun f => Nat.ne_of_gt w (Option.some.inj f))]
+    rw [addAt,ite_eq_right (fun f => Nat.ne_of_gt w (Option.some.inj f))]
     exact h.beyond j (by omega)
   · intro j w
     by_cases e : j = n
     · subst j
-      rw [addAt,if_pos rfl]
+      rw [addAt,ite_eq_left rfl]
       exact p.drop l v
     · obtain ⟨a,b,c⟩ := h.clean j (by omega)
-      rw [addAt,if_neg (fun f => e (Option.some.inj f))]
+      rw [addAt,ite_eq_right (fun f => e (Option.some.inj f))]
       exact ⟨Long.base a,b,c⟩
   · intro e g
     rw [obs_add,remove]

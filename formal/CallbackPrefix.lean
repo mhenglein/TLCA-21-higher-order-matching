@@ -44,15 +44,15 @@ theorem Agree.right (h : Agree r s (a ++ b)) : Agree r s b :=
 theorem toll_zero (e : fare d r w j = 0) : toll d r w j = 0 := by
   unfold toll fare at *
   split
-  · next g => rw [if_pos g] at e; exact Shape.score_zero e
+  · next g => rw [ite_eq_left g] at e; exact Shape.score_zero e
   · rfl
 
 theorem toll_lt {x : Shape} (p : fare d r w j < x.size) : toll d r w j < x.score := by
   unfold fare toll at *
   split
-  · next g => rw [if_pos g] at p; exact Shape.score_lt p
+  · next g => rw [ite_eq_left g] at p; exact Shape.score_lt p
   · next g =>
-    rw [if_neg g] at p
+    rw [ite_eq_right g] at p
     have u : Shape.name.score < x.score := Shape.score_lt p
     rw [Shape.score_zero (t := .name) rfl] at u
     exact u

@@ -95,7 +95,7 @@ theorem patch {X : Type} (x : X) (R : ∀ w : Block P b, (Fin w.val.n → X) →
   have e (w) : slice L v w = f w := by
     funext i
     have h : ∃ s, L.tag s = L.tag ⟨w,i⟩ := ⟨_,rfl⟩
-    simp only [slice,v,dif_pos h]
+    simp only [slice,v,dite_eq_left h]
     exact congrArg (fun s : Seat P b => f s.fst s.snd) (L.unique _ _ (Classical.choose_spec h))
   refine ⟨v,fun w => ?_,by rw [e]; simp [f]⟩
   rw [e]

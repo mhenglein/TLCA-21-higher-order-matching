@@ -1,9 +1,9 @@
 {
-  "lean": "4.34.1",
+  "lean": "4.36.0",
   "upstream": "https://github.com/agent-tsukada/hom-lean",
   "revision": "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0",
   "upstream_lean_sha256": "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635",
-  "imported_sources_sha256": "cd6eb343582f07810db1ef5b41b63333e81128c98115db75a2d7ff24c6cec1e6",
+  "imported_sources_sha256": "6c0c28adcb03c3bb444e4e9ac32e5cacd471baa3879de96baf9ab7468ef1291b",
   "modules": {
     "external": [
       "AsciiNotation",

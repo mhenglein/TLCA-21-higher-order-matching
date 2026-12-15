@@ -41,7 +41,7 @@ theorem less : fuel P r L k j (d+1) ≤ fuel P r L k j d := by
 theorem spend (p : d ∈ L) (m : a ∈ P.palette) :
     fuel P r L k j (d+1) + weight (countFunctions r) a ≤ fuel P r L k j d := by
   have h := left_le L d
-  rw [if_pos p] at h
+  rw [ite_eq_left p] at h
   have u := Nat.mul_le_mul_right (largest P (countFunctions r)) h
   rw [Nat.succ_mul] at u
   have v := Visibility.weight_le (countFunctions r) m

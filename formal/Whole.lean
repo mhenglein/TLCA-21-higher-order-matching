@@ -21,11 +21,11 @@ theorem reduce (K : Sig) (t : Tm Γ a) (w : narrow n t = true) :
   | @con Γ a i =>
     by_cases e : (a,i) ∈ K
     · have q : Conv (trim K (.con i : Tm Γ a)) (.con i) := by
-        rw [trim,if_pos e]; exact .refl _
+        rw [trim,ite_eq_left e]; exact .refl _
       exact ⟨fun h => ⟨_,q,h,Or.inl e,w,fun _ p => p⟩,
         fun h => Or.inl ⟨_,q,h,Or.inl e,w,fun _ p => p⟩⟩
     · have q : Conv (trim K (.con i : Tm Γ a)) (spare Γ a) := by
-        rw [trim,if_neg e]; exact .refl _
+        rw [trim,ite_eq_right e]; exact .refl _
       refine ⟨?_,fun _ => Or.inr q⟩
       intro h
       cases h

@@ -75,7 +75,7 @@ theorem step (p : Option Nat) (n : Nat) :
 theorem intact (n : Nat) : value none n = obs.denote target := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [step,if_neg (by simp),ih]
+  | succ n ih => rw [step,ite_eq_right (by simp),ih]
 
 theorem erased (k n : Nat) (l : k < n) : value (some k) n = obs.interp A 0 := by
   induction n with

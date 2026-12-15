@@ -113,7 +113,7 @@ theorem recover_combine (m k : Nat) (j₀ : I) (g : I → Sub Γ Δ) :
   | cons a Γ ih =>
     by_cases h : a = .atom i ∧ k + Γ.length = r
     · obtain ⟨rfl,rfl⟩ := h
-      simp only [recover, dif_pos, true_and, eq_self, combine]
+      simp only [recover, dite_eq_left, true_and, eq_self, combine]
       split
       · exact .inl (by assumption)
       · next bad => exact .inr ⟨rfl,fun e => bad (e j₀)⟩
@@ -121,7 +121,7 @@ theorem recover_combine (m k : Nat) (j₀ : I) (g : I → Sub Γ Δ) :
       have eq : (fun {b} (x : Var Γ b) => combine m j₀ g (.vs x)) = @combine Γ Δ I m j₀ t := by
         funext b x
         cases b <;> rfl
-      simp only [recover,dif_neg h]
+      simp only [recover,dite_eq_right h]
       rw [eq]
       exact ih t
 

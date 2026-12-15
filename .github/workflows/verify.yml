@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  LEAN_NUM_THREADS: '1'
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -23,10 +26,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned Lean 4.33.1 release
+      - name: Install pinned Lean 4.36.0 release
         env:
-          VERSION: 4.33.1
-          SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          VERSION: 4.36.0
+          SHA256: 2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
         run: |
           set -euo pipefail
           archive="$RUNNER_TEMP/lean-$VERSION-linux.tar.zst"
@@ -41,7 +44,7 @@ jobs:
         run: python3 -B scripts/test_lean_build.py
 
       - name: Replay the independent queue proof and experiments
-        run: python3 -B research/undecidability/check.py
+        run: python3 -B research/undecidability/check.py --jobs 1
 
       - name: Replay the earlier library and check all examples
-        run: python3 scripts/check.py
+        run: python3 scripts/check.py --jobs 1

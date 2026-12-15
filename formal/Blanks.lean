@@ -27,7 +27,7 @@ theorem increases (h : Fills j c d) :
   | hole v =>
     cases v with
     | con i =>
-      simp only [score,if_pos,Nat.zero_le,true_and]
+      simp only [score,ite_eq_left,Nat.zero_le,true_and]
       split <;> simp_all
     | var | app | lam => simp [score]
   | same => exact ⟨Nat.le_refl _,fun _ => rfl⟩

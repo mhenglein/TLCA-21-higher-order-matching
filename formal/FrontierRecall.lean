@@ -88,7 +88,7 @@ theorem collect_check (n j : Nat) (C : Scope K (stack j) A) (r : Roles (stack j)
       rw [follow]
       split
       · exact Nat.le_succ _
-      · rw [if_neg z.1]
+      · rw [ite_eq_right z.1]
         exact Nat.le_refl _
     simp only [collect,Frontier.check,Bool.and_eq_true,decide_eq_true_eq]
     exact ⟨one _ h p,one _ h p,one _ (down _ _ _ h) p,ih _ _ _ _ z.2 e⟩

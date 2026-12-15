@@ -42,9 +42,9 @@ theorem counted [DecidableEq I] (l : List I) (i : I) (n : l.count i = 2) :
     | cons j w ih =>
       rw [run,countAt,List.count_cons]
       by_cases e : j = i
-      · simp only [e,if_true,BEq.rfl]
+      · simp only [e,ite_true,BEq.rfl]
         exact Conv.app (.refl mark) ih
-      · simp only [beq_iff_eq,e,if_false,Nat.add_zero]
+      · simp only [beq_iff_eq,e,ite_false,Nat.add_zero]
         exact (Conv.beta _ _).trans ih
   have z := g l
   rw [n] at z
@@ -64,7 +64,7 @@ theorem once_in_blocks {l : List I} {B : I → List I}
     split
     · exact .inr (.inl rfl)
     · exact .inl rfl
-  have v := p (countAt i) u (counted _ i (by rw [twice_count,nd.count,if_pos a]))
+  have v := p (countAt i) u (counted _ i (by rw [twice_count,nd.count,ite_eq_left a]))
   have e : ((twice l).flatMap B).count i = 2 := by
     rw [← count]
     exact v.semantic numbers nilEnv
@@ -88,7 +88,7 @@ theorem no_mark {a : I} (b : I) {l : List I} (z : a ∉ l) :
   | nil => exact .refl _
   | cons i l ih =>
     simp only [List.mem_cons,not_or] at z
-    simp only [twice_cons,run,pair,if_neg (Ne.symm z.1)]
+    simp only [twice_cons,run,pair,ite_eq_right (Ne.symm z.1)]
     split
     · exact conv_iff.mpr rfl
     · exact (Conv.beta _ _).trans ((Conv.beta _ _).trans (ih z.2))
@@ -103,14 +103,14 @@ theorem first (a b : I) {l : List I} (n : l.Nodup) (i : a ∈ l) (j : b ∈ l) :
     by_cases e : x = a
     · subst x
       left
-      simp only [twice_cons,run,pair,if_true]
+      simp only [twice_cons,run,pair,ite_true]
       exact .app (.refl mark) (.app (.refl mark) (no_mark b m))
     by_cases f : x = b
     · subst x
       right
-      simp only [twice_cons,run,pair,if_true]
+      simp only [twice_cons,run,pair,ite_true]
       exact .app (.refl mark) (.app (.refl mark) (no_mark a m))
-    simp only [twice_cons,run,pair,if_neg e,if_neg f]
+    simp only [twice_cons,run,pair,ite_eq_right e,ite_eq_right f]
     rcases ih d ((List.mem_cons.mp i).resolve_left (Ne.symm e))
         ((List.mem_cons.mp j).resolve_left (Ne.symm f)) with q | q
     · exact .inl ((Conv.beta _ _).trans ((Conv.beta _ _).trans q))

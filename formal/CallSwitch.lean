@@ -206,7 +206,7 @@ theorem strict_miss {x y : Base F} {n : Nat}
     · exact z
     · simp [Frame.read,z] at hit
   have m : c ∈ F.pool := by
-    simp only [Frame.read,dif_pos w] at hit
+    simp only [Frame.read,dite_eq_left w] at hit
     obtain ⟨z,_,e⟩ := Option.map_eq_some_iff.mp hit
     exact e ▸ z.property
   obtain ⟨u,ex,_⟩ := plugged k (show Inside F K h (.atom b.result) x by rw [r]; exact vx) w

@@ -37,16 +37,16 @@ theorem Plan.cross {s : Host Γ} {t : Tm Δ (.atom s.i)} {x : Tm Δ s.arg}
     obtain ⟨w,e,r,y,c,z⟩ := h.save L
     rw [change,change,b,emit,sub]
     by_cases m : d ∈ L
-    · rw [if_pos (show enable L d = true from decide_eq_true m),sub,g]
+    · rw [ite_eq_left (show enable L d = true from decide_eq_true m),sub,g]
       obtain ⟨b,f,l,a,h⟩ := v.put w r y
       refine ⟨_,(Conv.app (.refl _) e).trans f,ends l,a,by omega,?_⟩
       intro d'
       have := z (by omega)
       have p' := left_le L d
-      rw [if_pos m] at p'
+      rw [ite_eq_left m] at p'
       rw [List.length_cons]
       omega
-    · rw [if_neg (show enable L d ≠ true from fun y => m (of_decide_eq_true y)),substitute_default]
+    · rw [ite_eq_right (show enable L d ≠ true from fun y => m (of_decide_eq_true y)),substitute_default]
       obtain ⟨b,f,l,a,h⟩ := shrink (i := s.i) (k := s.k) r y
       have := v.cheaper
       exact ⟨_,(Conv.app (.refl _) e).trans f,ends l,a,by omega,by intro; omega⟩

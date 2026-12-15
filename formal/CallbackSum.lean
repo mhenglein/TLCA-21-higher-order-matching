@@ -71,15 +71,15 @@ theorem Shape.act_lower (k : Nat) (t : Shape) (l : k ∈ x.holes) :
     · have := iu.2 u; have := ih.1; omega
   | mark j t ih =>
     by_cases e : j = k
-    · rw [Shape.run,if_pos e]
-      have u : Shape.act k k x (Shape.mark j t) = Shape.plug k (Shape.act k k x t) x := if_pos e
+    · rw [Shape.run,ite_eq_left e]
+      have u : Shape.act k k x (Shape.mark j t) = Shape.plug k (Shape.act k k x t) x := ite_eq_left e
       rw [u]
       have z := Shape.plug_live l (Shape.act k k x t)
       have a : (Shape.run k id t).size + x.size ≤ (Shape.plug k (Shape.act k k x t) x).size :=
         Nat.le_trans (by rw [Nat.add_comm]; exact Nat.add_le_add_left ih.1 _) z
       exact ⟨Nat.le_trans (Nat.le_add_right _ _) a,fun _ => a⟩
-    · have u : Shape.act k k x (Shape.mark j t) = .mark j (Shape.act k k x t) := if_neg e
-      rw [Shape.run,if_neg e,u,Shape.size,Shape.size]
+    · have u : Shape.act k k x (Shape.mark j t) = .mark j (Shape.act k k x t) := ite_eq_right e
+      rw [Shape.run,ite_eq_right e,u,Shape.size,Shape.size]
       refine ⟨Nat.succ_le_succ ih.1,?_⟩
       intro p
       have := ih.2 ((List.mem_cons.mp p).resolve_left (Ne.symm e))

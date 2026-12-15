@@ -37,12 +37,12 @@ theorem Chain.board (s : @Chain Γ Δ (@ρ) j a v) (d : Nat) (p : Mask)
     · refine ⟨ren η (ren ρ y),?_⟩
       intro m
       rw [h.untouched]
-      simp only [second,w,if_true]
+      simp only [second,w,ite_true]
       exact .refl _
     · obtain ⟨x,z,u⟩ := h.listed ⟨i,k,host s (erase d y)⟩ List.mem_cons_self
       refine ⟨client d s (.var x),?_⟩
       intro m
-      simp only [second,if_neg w]
+      simp only [second,ite_eq_right w]
       refine Conv.trans (client_name s m r z j σ) ?_
       split
       · change σ x = ren ρ (host s (erase d y)) at u

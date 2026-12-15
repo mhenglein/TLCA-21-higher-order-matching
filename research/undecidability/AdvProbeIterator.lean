@@ -91,9 +91,9 @@ theorem free_iterator (s : Bits J) (w : Word J)
   | gate i w k =>
     cases e : s i
     · exact ⟨0,fun f x => by rw [emit,e]; rfl⟩
-    · rw [emit,e,if_pos rfl] at h
+    · rw [emit,e,ite_eq_left rfl] at h
       obtain ⟨n,p⟩ := k h
-      exact ⟨n,fun f x => by rw [emit,e,if_pos rfl,p]⟩
+      exact ⟨n,fun f x => by rw [emit,e,ite_eq_left rfl,p]⟩
 
 /-! The identity probe recovers a genuine iterator in the entire
 function-space model, including on arguments that are not shifts. -/

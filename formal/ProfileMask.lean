@@ -37,7 +37,7 @@ theorem origin (D : Closed) (F : Frame) (a : Ty) (p : Option Code) (j : Nat) :
   intro _ c _ h
   refine ⟨[j],visible c,?_⟩
   intro m w
-  simp only [swap,w _ List.mem_cons_self,full,if_true] at h ⊢
+  simp only [swap,w _ List.mem_cons_self,full,ite_true] at h ⊢
   exact h
 
 theorem companion {v : F.Value a} (p : Real F a v) (D : Closed) (j : Nat) :

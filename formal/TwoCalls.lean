@@ -28,9 +28,9 @@ theorem leaf (b : Ty) (r : Nat) : (simplify 0 (send (Γ := Γ) b r)).out = once 
       some (.lam (.con r)) := by
     simp only [extract]
     rfl
-  simp only [send,nested,simplify,ren,atApp,atLambda,dif_pos rfl,shift,eq,
-    dif_pos trivial]
-  erw [dif_pos (check_iff.mpr (.refl _))]
+  simp only [send,nested,simplify,ren,atApp,atLambda,dite_eq_left rfl,shift,eq,
+    dite_eq_left trivial]
+  erw [dite_eq_left (check_iff.mpr (.refl _))]
   rfl
 
 theorem simplified (b : Ty) (r s : Nat) :
@@ -43,7 +43,7 @@ theorem simplified (b : Ty) (r s : Nat) :
     simp only [Ty.order] at t
     omega
   have no (i : Nat) : atApp 0 (.var .vz : Tm [Ask b] (H b 0 ⇒ A)) (send b i) = none := by
-    simp only [atApp,send,nested,ren,shift,atLambda,extract,dif_neg ne]
+    simp only [atApp,send,nested,ren,shift,atLambda,extract,dite_eq_right ne]
     rfl
   have out (i : Nat) : (simplify 0 (.app (.var .vz : Tm [Ask b] (H b 0 ⇒ A)) (send b i))).out =
       .app (.var .vz) (once b i) := by

@@ -86,7 +86,7 @@ theorem pure_red (z : Stable P n j) (t : Tm Γ a) (σ : Sub Γ Δ)
   induction t generalizing Δ with
   | var x => exact h x
   | con =>
-    simp only [trim,List.not_mem_nil,if_false,sub_spare]
+    simp only [trim,List.not_mem_nil,ite_false,sub_spare]
     exact spare_red z g _
   | app _ _ l r => exact Red.apply (l σ g h) g.1 (r σ g h)
   | lam t ih =>

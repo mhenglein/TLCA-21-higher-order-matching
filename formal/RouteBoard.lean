@@ -83,8 +83,8 @@ theorem linked (vx : Inside F K h (.atom i) x) (s : F.read x n = some c)
       split
       · exact fun ok => Nat.ne_of_lt (short g ne) (uniform vx _ n r c ok s)
       · rw [z]; simp
-    rw [if_pos e,if_pos e,constant_ask,constant_ask]
+    rw [ite_eq_left e,ite_eq_left e,constant_ask,constant_ask]
     exact iff_of_false (neg _) (neg _)
-  · rw [if_neg e,if_neg e]
+  · rw [ite_eq_right e,ite_eq_right e]
 
 end Matching.Routes

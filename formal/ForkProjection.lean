@@ -59,7 +59,7 @@ theorem two_choices (fit : 3 ≤ d) (p : Inside F K h (Binary i) f)
 theorem read_ext {x y : Base F} (eq : ∀ j, F.read x j = F.read y j) : x = y := by
   funext j
   have z := eq j.val
-  simp only [Frame.read,dif_pos j.isLt] at z
+  simp only [Frame.read,dite_eq_left j.isLt] at z
   cases e : x j <;> cases w : y j <;> rw [e,w] at z <;> simp at z ⊢
   exact Subtype.ext z
 

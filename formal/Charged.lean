@@ -99,19 +99,19 @@ theorem right {f : Tm Γ (a ⇒ b)} {t : Tm Γ a} (p : Ready r c)
     Nat.le_trans d (Nat.le_add_left _ _)
   cases e : fixed r f with
   | true =>
-    simp only [enter,e,true_or,if_true,skip,credit,fixed,bill] at due ⊢
+    simp only [enter,e,true_or,ite_true,skip,credit,fixed,bill] at due ⊢
     omega
   | false =>
     have sm := Nat.le_trans (block_le a) (smaller (ready_head l p e)).1
     by_cases eq : a.result = b.result
     · have y := old_right m f t
       simp only [enter,e,Bool.false_eq_true,eq,ne_eq,not_true_eq_false,or_self,
-        if_false,skip,credit,fixed] at z ⊢
+        ite_false,skip,credit,fixed] at z ⊢
       omega
-    · have eq' : AtomPath.gap b.result a.result = 1 := if_neg (Ne.symm eq)
+    · have eq' : AtomPath.gap b.result a.result = 1 := ite_eq_right (Ne.symm eq)
       rw [eq',Nat.one_mul] at z
-      rw [enter,if_pos (Or.inr eq),eq']
-      simp only [skip,credit,fixed,e,Bool.false_eq_true,if_false]
+      rw [enter,ite_eq_left (Or.inr eq),eq']
+      simp only [skip,credit,fixed,e,Bool.false_eq_true,ite_false]
       omega
 
 end Matching.StretchWidth

@@ -13,13 +13,13 @@ theorem growing (n : Nat) :
     answer? (Recall.instanceAt n) = some true := by
   have p : guard (Recall.instanceAt n) = true := rfl
   have h := (auto p).mpr (Recall.unbounded n).1
-  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,if_pos p,h]⟩
+  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,ite_eq_left p,h]⟩
 
 theorem reentry :
     (∀ k, Demand.guard Demand.Reentry.problem k = false) ∧
     answer? Demand.Reentry.problem = some true := by
   have p : guard Demand.Reentry.problem = true := rfl
-  exact ⟨Demand.Reentry.rejected,by rw [answer?,if_pos p,(auto p).mpr Demand.Reentry.outside.1]⟩
+  exact ⟨Demand.Reentry.rejected,by rw [answer?,ite_eq_left p,(auto p).mpr Demand.Reentry.outside.1]⟩
 
 def tall : Tm [] D := .lam (.app (.con 1 : Tm _ D) (.app (.con 1 : Tm _ D) (.var .vz)))
 
@@ -55,9 +55,9 @@ theorem taller :
   have p := no_answer yesCase rfl rfl rfl rfl exampleTrial.rejects
   have q := no_answer noCase rfl rfl rfl rfl (exampleTrial.no_budget Cellular.Constructor.hide)
   refine ⟨?_,?_,a,b,?_,?_⟩
-  · simp only [Profile.answer?,Cellular.answer?,y,u,Bool.false_eq_true,if_false,p]
-  · simp only [Profile.answer?,Cellular.answer?,n,v,Bool.false_eq_true,if_false,q]
-  · rw [answer?,if_pos a,(auto a).mpr possible]
-  · rw [answer?,if_pos b,Bool.eq_false_iff.mpr (fun e => impossible_case ((auto b).mp e))]
+  · simp only [Profile.answer?,Cellular.answer?,y,u,Bool.false_eq_true,ite_false,p]
+  · simp only [Profile.answer?,Cellular.answer?,n,v,Bool.false_eq_true,ite_false,q]
+  · rw [answer?,ite_eq_left a,(auto a).mpr possible]
+  · rw [answer?,ite_eq_left b,Bool.eq_false_iff.mpr (fun e => impossible_case ((auto b).mp e))]
 
 end Matching.Relay

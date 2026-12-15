@@ -65,7 +65,7 @@ theorem log_bound (F : Frame) (u : Mark Γ) (e : Assignment F.Base Γ) (t : Tm �
     apply Nat.add_le_add (ihf u e _)
     by_cases z : cost F u s = 0
     · simp [z]
-    · simp only [z,if_false]
+    · simp only [z,ite_false]
       exact sum_bound _ _ _ (ihs u e)
 
 theorem from_log {e : Assignment F.Base Γ} (he : InModel F K h e) (u : Mark Γ)

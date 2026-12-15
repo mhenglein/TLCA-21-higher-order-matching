@@ -61,8 +61,8 @@ theorem interpret (C : Constants Tree) (s : Key) (x : Var Δ s.1) (ρ : Ren Γ �
   | @con Γ d n =>
     by_cases h : s.1 = d
     · subst d
-      by_cases m : s.2 = n <;> simp only [eval,insert,set,m,dif_pos,↓reduceIte]
-    · simp only [insert,eval,set,dif_neg h]
+      by_cases m : s.2 = n <;> simp only [eval,insert,set,m,dite_eq_left,↓reduceIte]
+    · simp only [insert,eval,set,dite_eq_right h]
   | app f v l r => simp only [insert,eval,l,r]
   | @lam d Γ b t ih =>
     funext v
@@ -89,8 +89,8 @@ theorem unchanged (s : Key) (v : Obj s.1) (t : Tm Γ a) (h : s ∉ symbols t)
   | @con Γ d n =>
     by_cases l : s.1 = d
     · have p : s.2 ≠ n := fun q => h (List.mem_singleton.mpr (Prod.ext l q))
-      simp only [eval,assign,set,dif_pos l,if_neg p]
-    · simp only [eval,assign,set,dif_neg l]
+      simp only [eval,assign,set,dite_eq_left l,ite_eq_right p]
+    · simp only [eval,assign,set,dite_eq_right l]
   | app f u l r =>
     rw [eval,eval,l (fun p => h (List.mem_append_left _ p)),r (fun p => h (List.mem_append_right _ p))]
   | lam _ ih => exact funext fun x => ih h (extend x e)

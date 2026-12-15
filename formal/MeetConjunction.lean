@@ -103,7 +103,7 @@ theorem conjunction (fit : 3 ≤ d) (T : Table I) (os : OneSlot D)
         (fun ne => no ⟨y,a,fun f => (ne f).elim⟩)))
   obtain ⟨y,u,k⟩ := source
   let z := fun i => if T.eq i j then x i else y i
-  refine ⟨z,down y z ?_ u,if_pos ((T.correct j j).mpr rfl)⟩
+  refine ⟨z,down y z ?_ u,ite_eq_left ((T.correct j j).mpr rfl)⟩
   · intro i
     unfold z
     split

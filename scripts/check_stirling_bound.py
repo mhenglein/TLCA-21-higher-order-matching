@@ -63,7 +63,7 @@ def main():
             return proc.stdout.strip()
 
         version = run("lean", "--version")
-        check("version 4.33.1," in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version,
+        check("version 4.36.0," in version and "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" in version,
               f"Unexpected Lean version {version}")
         print(version, flush=True)
         checker = Path(run("lean", "--print-prefix")) / "bin" / "leanchecker"

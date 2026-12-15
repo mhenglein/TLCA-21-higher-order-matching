@@ -41,8 +41,8 @@ theorem run_point (e : Env Γ) (v : Ports Γ i m) (j : Fin m) (x : Tm Γ (O i)) 
     value c e (point v j x p) = answer (loadR e v) j (value c e x) p := by
   unfold point answer
   by_cases h : p = j
-  · rw [if_pos h]; exact (if_pos h).symm
-  · rw [if_neg h]; exact (if_neg h).symm
+  · rw [ite_eq_left h]; exact (ite_eq_left h).symm
+  · rw [ite_eq_right h]; exact (ite_eq_right h).symm
 
 theorem point_clean (v : Ports Γ i m) (j : Fin m) {x : Tm Γ (O i)}
     (u : CompleteHead.Clean A true x) (p : Fin m) :

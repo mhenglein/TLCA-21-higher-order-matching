@@ -64,9 +64,9 @@ theorem safe_visit (t : Plan) (w : Path → Family (Callback i k)) (l : Path) (d
       refine (ih j _ _ _ _ (fun a => (hw a).paint s) ?_).2
       intro a
       by_cases y : a = d
-      · rw [put,if_pos y]
+      · rw [put,ite_eq_left y]
         exact ⟨r,h⟩
-      · rw [put,if_neg y]
+      · rw [put,ite_eq_right y]
         exact (he a).paint s
 
 theorem copies_good {w : Family (Callback i k)} (h : Safe (Callback i k) w)

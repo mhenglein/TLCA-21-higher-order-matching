@@ -63,8 +63,8 @@ theorem old :
   have q := no_answer negative rfl rfl rfl rfl (trial.no_budget deep)
   have a : Cellular.shells positive = false := rfl
   have b : Cellular.shells negative = false := rfl
-  exact ⟨by rw [Cellular.answer?,a,if_neg Bool.false_ne_true,p],
-    by rw [Cellular.answer?,b,if_neg Bool.false_ne_true,q]⟩
+  exact ⟨by rw [Cellular.answer?,a,ite_eq_right Bool.false_ne_true,p],
+    by rw [Cellular.answer?,b,ite_eq_right Bool.false_ne_true,q]⟩
 
 theorem missed :
     Solvable positive ∧ ¬ Solvable negative ∧
@@ -77,7 +77,7 @@ theorem missed :
   have u : Project.try? positive 3 = none := by decide
   have v : Project.try? negative 3 = none := by decide
   refine ⟨yes,no,rfl,rfl,?_⟩
-  simp only [Project.answer?,u,v,Cellular.test,p,q,a,b,Bool.false_eq_true,if_false]
+  simp only [Project.answer?,u,v,Cellular.test,p,q,a,b,Bool.false_eq_true,ite_false]
   exact old
 
 end Matching.Middle

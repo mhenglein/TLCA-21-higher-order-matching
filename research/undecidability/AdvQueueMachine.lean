@@ -39,7 +39,7 @@ theorem Law.different (h : Law f) (u v : Pattern n) (ne : f u ≠ f v) :
     unfold w
     by_cases k : u i = f u
     · simp [k]
-    · rw [if_neg k]; split
+    · rw [ite_eq_right k]; split
       · exact iff_of_false k ne.symm
       · exact iff_of_false k p)
   have y := h.depends v w (f v) rfl (by
@@ -67,12 +67,12 @@ theorem Law.intersect (h : Law f) (u v : Pattern n) :
     obtain ⟨i,l,r⟩ := h.different u w e.symm
     have t : f w = j := by
       rw [← show w i = f w from r]
-      exact if_pos l
+      exact ite_eq_left l
     obtain ⟨m,x,y⟩ := h.different v w (p ▸ e.symm)
     exact ⟨m,by
       by_cases u' : u m = f u
       · exact u'
-      · exact (d (t.symm.trans ((show w m = f w from y).symm.trans (if_neg u')))).elim,x⟩
+      · exact (d (t.symm.trans ((show w m = f w from y).symm.trans (ite_eq_right u')))).elim,x⟩
   · exact h.different u v p
 
 theorem Law.refine (h : Law f) (u v : Pattern n) :
@@ -84,12 +84,12 @@ theorem Law.refine (h : Law f) (u v : Pattern n) :
   have a : f w ≠ 2 := by
     rw [← show w i = f w from y]
     unfold w
-    rw [if_pos (show u i = f u from x)]
+    rw [ite_eq_left (show u i = f u from x)]
     split <;> decide
   have b : f w ≠ 1 := by
     rw [← show w j = f w from t]
     unfold w
-    rw [if_pos (show v j = f v from r)]
+    rw [ite_eq_left (show v j = f v from r)]
     split <;> decide
   refine ⟨w,fun k p => ?_⟩
   change w k = f w at p

@@ -29,8 +29,8 @@ theorem adjacent (C : (I → Y) → Prop) {s t : I → Y} (y : C s) (n : ¬ C t)
       intro j q
       by_cases e : j = i
       · simp [m,e]
-      · exact (if_neg e).trans (z j (by simp [e,q]))
-    · exact ⟨i,s,m,y,h,fun j e => (if_neg e).symm⟩
+      · exact (ite_eq_right e).trans (z j (by simp [e,q]))
+    · exact ⟨i,s,m,y,h,fun j e => (ite_eq_right e).symm⟩
 
 def Selects (r : Obs P) (C : Tape P I → Prop) :=
   (∀ s t, C s ↔ C t) ∨ ∃ i, ∀ s, C s ↔ Hit r (s i)

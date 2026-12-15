@@ -58,8 +58,8 @@ theorem specialize (s : Key) (r : Tm [] (a ⇒ c)) :
     · subst d
       by_cases p : s.2 = n
       · subst n; simp only [set,↓reduceDIte,↓reduceIte]
-      · simp only [set,↓reduceDIte,if_neg p]
-    · exact dif_neg m
+      · simp only [set,↓reduceDIte,ite_eq_right p]
+    · exact dite_eq_right m
   rw [h]
 
 def domains : Sig → Ty → Ty

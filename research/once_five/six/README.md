@@ -51,15 +51,12 @@ one literal occurrence to two or to zero.
 
 Run from the repository root. The second command includes a fresh build
 of the original fifth-order proof, its examples and the order-six extension.
-The checker path is the installation prefix of Lean 4.36.0. Put Lean
-4.33.1 on PATH for elaboration. Omit `--checker` for Lean only.
-For offline replay supply `--exporter PATH` with a local tar.gz of
-[lean4export at the pin](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680).
-The script validates both exporter sources by hash.
+Put Lean 4.36.0 on PATH. Its bundled exporter works offline. Omit
+`--checker` for Lean only.
 
 ```sh
 python3.12 -B research/once_five/six/trials.py
-python3.12 -B research/once_five/six/replay.py --checker "$HOME/.local/share/lean/4.36.0"
+python3.12 -B research/once_five/six/replay.py --checker "$(lean --print-prefix)"
 ```
 
 **Finite tests PASS.** [The Python test](trials.py) enumerates 480
@@ -86,25 +83,24 @@ syntax nodes to 17. The prices before replacement, just after replacement
 and after β-reduction are 1,317, 1,316 and 561. The second growth case
 replaces Z with a spare. In all, 1,757 individual β-steps increased size.
 
-**Lean PASS.** [Serial fresh build](replay.py) with Lean 4.33.1, commit
-`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, warnings as errors.
+**Lean PASS.** [Serial fresh build](replay.py) with Lean 4.36.0, commit
+`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, warnings as errors.
 57 modules, 409 named theorem audits including 45 in OnceSix.
-Lean source digest `c916ab8a6f8f9a1c8df8953eb6fb67df9a5420a4e7476764587c9e52e6009a76`.
+Lean source digest `1a1eeecdf4a4a063693df28b5586cdb9f1925cc3074cd0927dd1cb1c171b7e86`.
 The full union of axioms was `propext`, `Quot.sound`, `Classical.choice`.
 
 **Fresh replay PASS.** `leanchecker --fresh -v SixChecks` on that build.
 
 **Second kernel PASS.** [The export check](../second_kernel.py) found
-all 409 named theorems among 3,633 declarations. The Lean 4.36.0 default
+all 409 named theorems among 3,636 declarations. The Lean 4.36.0 default
 kernel and Nanoda from that distribution both accepted the export.
 Its SHA256 on this run was
-`a9a22fde31911e1f8baaee82cfae58abbcc97104f85d55731d42e6388da7f68f`.
+`7bf1da275ac187f10b577d82450be2969c79a84da39b6b7568745650445a2bfa`.
 The script prints platform-specific checker hashes. Both checks use
 the same exported proof. Neither validates the choice of mathematical
 statement or independently establishes the order-seven lower bound.
 
 **Scope.** No Lean encoding of this positive procedure as a machine on
-bit strings. No full repository suite, integration or change to the
-shared paper. The later
+bit strings. The later
 [order check](../boundary/PrintedOrder.lean) bounds every subterm of the
 original C208 printer as well as the order of the unknown.

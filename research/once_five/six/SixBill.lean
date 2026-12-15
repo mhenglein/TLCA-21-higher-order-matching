@@ -48,7 +48,7 @@ theorem uplift {τ : Sub Γ Γ} {e f : Rates Γ} {x y : Num a} {n : Nat}
   intro b i
   cases i with
   | vz =>
-    rw [tax,Var.level,if_neg (Nat.not_lt_of_le w.1)]
+    rw [tax,Var.level,ite_eq_right (Nat.not_lt_of_le w.1)]
     exact shrink k (Nat.zero_le _)
   | vs i =>
     simp only [tax,Var.level,extend,slift,price_ren,shift]
@@ -98,7 +98,7 @@ theorem initial (A : Sub Γ Δ) :
     exact raising (i := 0) (priced (sub blank (A i)) base) 1 1 (Nat.le_refl _)
   · intro a i
     dsimp only [rates]
-    rw [tax,if_pos i.lt,closed_price (A i) (rates A) zero]
+    rw [tax,ite_eq_left i.lt,closed_price (A i) (rates A) zero]
     exact premium (priced _ base) 1
 
 end Matching.OnceSix

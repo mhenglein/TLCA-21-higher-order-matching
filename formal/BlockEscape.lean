@@ -45,7 +45,7 @@ theorem cover (K : Sig) (h : 2 ≤ d) (u : Eligible A a) (q : Fin m → Query F 
         · exact probe _ _ _ _ _
       refine ⟨L,Nat.succ_le_succ l,_,.given z (pick_more test (List.subset_cons_of_subset _ (List.Subset.refl _))),?_⟩
       intro g e
-      exact ⟨(if_pos e.1).symm,s g e.2⟩
+      exact ⟨(ite_eq_left e.1).symm,s g e.2⟩
 
 theorem list_all (F : Frame) (K : Sig) (h : 2 ≤ d) (a : Ty)
     (b : (queries F a).length ≤ m) :
@@ -54,7 +54,7 @@ theorem list_all (F : Frame) (K : Sig) (h : 2 ≤ d) (a : Ty)
   refine ⟨fun i => if z : i.val < w.length then w.get ⟨i.val,z⟩ else start F a 0,?_⟩
   intro r e
   obtain ⟨j,p⟩ := List.mem_iff_get.mp (listed e)
-  exact ⟨⟨j.val,Nat.lt_of_lt_of_le j.isLt b⟩,by simpa only [w,dif_pos j.isLt] using p⟩
+  exact ⟨⟨j.val,Nat.lt_of_lt_of_le j.isLt b⟩,by simpa only [w,dite_eq_left j.isLt] using p⟩
 
 theorem no_cover (f : Fixed P v) (i : Var P.unknowns A)
     (miss : ¬ Named (frame P.rhs) P.alphabet A (v i))

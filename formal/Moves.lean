@@ -39,7 +39,7 @@ theorem back_lift (h : Back σ φ) : Back (slift (b := a) σ) (up Δ Γ φ) := b
   | vz => exact ⟨.vz,rfl,by simp [up,Var.level]⟩
   | vs x =>
     obtain ⟨y,e,l⟩ := h x
-    exact ⟨.vs y,congrArg (ren shift) e,by rw [Var.level,up,if_neg (Nat.ne_of_lt y.lt)]; exact l⟩
+    exact ⟨.vs y,congrArg (ren shift) e,by rw [Var.level,up,ite_eq_right (Nat.ne_of_lt y.lt)]; exact l⟩
 
 theorem width_ge (t : Tm Γ a) (s : Simple σ) (b : Back σ φ) :
     width t ≤ width (sub σ t) := by

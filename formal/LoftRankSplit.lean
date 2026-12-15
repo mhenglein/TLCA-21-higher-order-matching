@@ -30,7 +30,7 @@ theorem Lane.low_count (p : Lane t rs) (s : r ≤ 3) : prefixCount r rs = 0 := b
   induction p with
   | done => rfl
   | lam _ ih | low _ _ _ ih => exact ih
-  | rigid _ g | call _ _ g => rw [prefixCount,if_pos (Nat.lt_of_le_of_lt s g)]
+  | rigid _ g | call _ _ g => rw [prefixCount,ite_eq_left (Nat.lt_of_le_of_lt s g)]
 
 /-- Split the same path into literal edits and calls to variables
 already in scope. Both traces stop just before the first larger rank. -/

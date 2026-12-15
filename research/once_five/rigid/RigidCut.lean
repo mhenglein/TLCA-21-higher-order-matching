@@ -105,7 +105,7 @@ theorem cut_bound (P : Problem) (k : Nat) (t : Tm Γ a) (r : Roles Γ)
       intro v
       refine ⟨(ctx.2 x v).1,?_⟩
       intro j
-      rw [bill,if_neg j,tax] at s
+      rw [bill,ite_eq_right j,tax] at s
       exact (ctx.2 x v).2 (by split at s <;> omega)
     refine ⟨?_,fun _ _ _ => step⟩
     intro l _ q _ le

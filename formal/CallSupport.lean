@@ -98,7 +98,7 @@ theorem input_ok (ok : 1 ≤ k) (t : Tm Γ a)
         have f' := (lf e w r c (by omega)).2 hf
         rw [Good] at f'
         exact f' (eval rigid e t) (fun m u => input j (w m) (g m && u) t)
-          (fun u h => (lt e w r (c.and (h : Cost 1 u)) (by simp only [quota, if_true]; omega)).1 ht)
+          (fun u h => (lt e w r (c.and (h : Cost 1 u)) (by simp only [quota, ite_true]; omega)).1 ht)
     exact ⟨fun h => by cases h with | base hh => exact v hh,v⟩
   | @lam a Γ b t ih =>
     refine ⟨?_,fun h => nomatch h⟩

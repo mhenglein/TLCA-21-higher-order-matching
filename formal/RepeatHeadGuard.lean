@@ -42,11 +42,11 @@ theorem Free.next (p : Free i f) (j : Nat) : Free i (RepeatHead.next i j f) := b
     intro k
     by_cases l : k = j
     · have e : (fun m e => y m e k) = (fun _ (e : Inputs Δ) => e (ρ .vz)) :=
-        funext fun m => funext fun _ => if_pos l
+        funext fun m => funext fun _ => ite_eq_left l
       rw [e]
       exact .var _
     · have e : (fun m e => y m e k) = (fun m e => v m e k) :=
-        funext fun m => funext fun _ => if_neg l
+        funext fun m => funext fun _ => ite_eq_right l
       rw [e]
       exact g k
   exact (Built.var (ρ (.vs .vz))).app (p (fun x => ρ (prev i x)) y b)
@@ -64,7 +64,7 @@ theorem guard (a : Built h) (p : Free i f) (L : List Nat) :
     intro m e
     have u : install m (h m e) [] = fun _ => id := by
       funext j
-      exact if_neg (by simp)
+      exact ite_eq_right (by simp)
     rw [u]
     rfl
   | cons j L ih =>

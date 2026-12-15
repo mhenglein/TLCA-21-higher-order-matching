@@ -138,11 +138,11 @@ theorem at_name (k : Nat) (g : Sub Γ Δ) (x : Var Γ (.atom j)) :
   | nil => cases x
   | cons a Γ ih =>
     cases x with
-    | vz => rw [recover,dif_pos ⟨rfl,rfl⟩]
+    | vz => rw [recover,dite_eq_left ⟨rfl,rfl⟩]
     | vs x =>
       have ne : ¬ (a = .atom j ∧ k + Γ.length = k + x.level) :=
         fun h => Nat.ne_of_lt x.lt (Nat.add_left_cancel h.2).symm
-      rw [Var.level,recover,dif_neg ne]
+      rw [Var.level,recover,dite_eq_right ne]
       exact ih (fun y => g (.vs y)) x
 
 theorem before (g : Sub Γ Δ) {r : Nat} (l : r < k) :
@@ -151,7 +151,7 @@ theorem before (g : Sub Γ Δ) {r : Nat} (l : r < k) :
   | nil => rfl
   | cons a Γ ih =>
     have ne : ¬ (a = .atom j ∧ k + Γ.length = r) := by omega
-    rw [recover,dif_neg ne]
+    rw [recover,dite_eq_right ne]
     exact ih (fun y => g (.vs y))
 
 

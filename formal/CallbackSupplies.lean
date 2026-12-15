@@ -32,7 +32,7 @@ theorem first_budget (h : Full i d r) (u : Open d r a)
   unfold fare at e
   split at e
   · next q =>
-    rw [toll,if_pos q]
+    rw [toll,ite_eq_left q]
     have s := sum_body h v
     have p' := sum_member (d := d) (r := r) q
     rw [sum_append] at p'

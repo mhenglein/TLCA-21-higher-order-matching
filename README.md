@@ -192,19 +192,37 @@ The [single-use argument](paper/paper.pdf#page=67) and the [width estimate betwe
 
 ## Reproduce
 
-Run each proof in its own environment from the repository root. The independent queue proofs need no external Lean project.
+All current checks use [Lean 4.36.0](lean-toolchain). Run from the repository root.
+With elan, the project pin selects the release. For a standalone installation,
+put its `bin` directory first on `PATH` for this shell. For example,
 
-| Result | Lean | Command |
-| --- | --- | --- |
-| [One atom, order seven](research/undecidability/direct.md) | 4.33.1 | `python3 -B research/undecidability/check.py --direct` |
-| [One call with Church two, order nine](research/undecidability/numeral.md) | 4.33.1 | `python3 -B research/undecidability/check.py --numeral` |
-| [One call with an observer, order nine](research/undecidability/marker.md) | 4.33.1 | `python3 -B research/undecidability/check.py --once` |
-| [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
-| [Register bound and order-six counterexample](research/undecidability/selector.md) | 4.33.1 | `python3 -B research/undecidability/check.py --bypass` |
-| [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
-| [Second kernel check at order seven](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct` |
-| [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
-| [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
+```sh
+export PATH="$HOME/.local/share/lean/4.36.0/bin:$PATH"
+lean --version
+```
+
+The release includes `leanexport`, `leanchecker` and `nanoda_bin`. The
+independent queue proofs need no external Lean project. The
+[one-occurrence check](research/once_five/boundary/README.md#checks)
+and [guide replay](research/once_five/manuscript/README.md#replay) use
+the same installation for compilation and both kernels.
+
+The migration preserves the [exact library axiom inventory](formal/axioms.json).
+The [equality instances](formal/Syntax.lean#L168) keep list membership
+constructive. [Two local edits](research/scans/README.md#lean-436-compatibility)
+let the same toolchain check Tsukada’s sources after verifying the archive.
+
+| Result | Command |
+| --- | --- |
+| [One atom, order seven](research/undecidability/direct.md) | `python3 -B research/undecidability/check.py --direct` |
+| [One call with Church two, order nine](research/undecidability/numeral.md) | `python3 -B research/undecidability/check.py --numeral` |
+| [One call with an observer, order nine](research/undecidability/marker.md) | `python3 -B research/undecidability/check.py --once` |
+| [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | `python3 -B research/undecidability/check.py --proof` |
+| [Register bound and order-six counterexample](research/undecidability/selector.md) | `python3 -B research/undecidability/check.py --bypass` |
+| [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | `python3 -B research/undecidability/check.py` |
+| [Second kernel check at order seven](research/undecidability/README.md#independent-export-check) | `python3 -B research/undecidability/check_export.py "$(lean --print-prefix)/bin" --direct` |
+| [Tsukada transfer](research/scans/README.md#reproduce) | `python3.12 -B research/scans/check.py` |
+| [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | `python3.12 -B research/fixed_target/check.py` |
 
 For the independent result, start with `--direct`. Its 35 modules
 include the queue reduction, printer and diagonal argument. To check just
@@ -218,7 +236,7 @@ default to a clean build. Add `--jobs 1` to limit memory.
 
 ### Earlier formal library and paper builds
 
-Use Python 3.9+, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
+Use Python 3.9+, [Lean 4.36.0](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
 
 ```sh
 python3 -B scripts/check.py

@@ -25,11 +25,11 @@ theorem Plan.call (x : Var Γ (a ⇒ .atom i)) (s : Slots i a k)
   have z := Profile.left_le L j
   have one : size (Tm.var (ρ x)) = 1 := rfl
   by_cases r : j ∈ L
-  · rw [if_pos (show enable L j = true from decide_eq_true r)]
-    rw [if_pos r] at z
+  · rw [ite_eq_left (show enable L j = true from decide_eq_true r)]
+    rw [ite_eq_left r] at z
     exact ⟨_,(Conv.refl _).app e,ends (.base (.app (.var _) h)),⟨trivial,u⟩,
       by rw [both_sizes,both_sizes]; omega⟩
-  · rw [if_neg (show enable L j ≠ true from fun l => r (of_decide_eq_true l))]
+  · rw [ite_eq_right (show enable L j ≠ true from fun l => r (of_decide_eq_true l))]
     obtain ⟨b,f,l,a,y⟩ := shrink s h u
     exact ⟨b,((Conv.refl _).app e).trans f,ends l,a,by rw [both_sizes]; omega⟩
 

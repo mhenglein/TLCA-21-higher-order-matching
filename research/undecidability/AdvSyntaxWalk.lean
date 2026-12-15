@@ -268,7 +268,7 @@ theorem completes (a : Act) (s t : State d) (h : ChildFn d) (k : Model Obs) (v :
     intro j b
     by_cases m : j = i
     · simp [put,m]
-    · rw [put,if_neg m]
+    · rw [put,ite_eq_right m]
       exact e j (by simp [m,b])
 
 def engine (B : Board (Fin d)) (P : Palette (Fin d)) : Engine (Fin d) (Box d) where

@@ -46,31 +46,27 @@ It compiles the union of both plans and replays the imports of
 and the nine companion theorems. All shared modules must agree on
 their source before compilation.
 
-Run from the repository root with Python 3.12. Set `L34` and `L36`
-to the installation prefixes of Lean 4.34.1 and 4.36.0. For an offline
-run, also export `HOM` and `EXPORTER` pointing to local copies of the
-two pinned archives described in the boundary check.
+Run from the repository root with Python 3.12. Put Lean 4.36.0 on
+PATH. For an offline run, export `HOM` pointing to the
+pinned hom-lean archive described in the boundary check.
 
 ```sh
-export L34 L36
+export L36="$(lean --print-prefix)"
 python3.12 -B - <<'PY'
 from pathlib import Path
-from types import SimpleNamespace
 import os, sys, tempfile
 sys.path.insert(0, "research/once_five/boundary")
 import check_boundary as b
 
-compiler = Path(os.environ["L34"]).resolve()
-checker = Path(os.environ["L36"]).resolve()
-def archive(key):
-    return Path(os.environ[key]).resolve() if key in os.environ else None
+compiler = Path(os.environ["L36"]).resolve()
+archive = Path(os.environ["HOM"]).resolve() if "HOM" in os.environ else None
 base = b.HOME / ".build"
 base.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=base, prefix="guide-") as work:
     tmp = Path(work)
     hom, obj = tmp / "hom", tmp / "obj"
     obj.mkdir()
-    src = b.export.get_archive(archive("HOM"), b.scans.ARCHIVE, tmp / "hom.tgz")
+    src = b.export.get_archive(archive, b.scans.ARCHIVE, tmp / "hom.tgz")
     b.scans.unpack(src, hom)
     joint, fixed = b.plan(hom), b.fixed_plan(hom)
     for name in joint.keys() & fixed.keys():
@@ -79,15 +75,25 @@ with tempfile.TemporaryDirectory(dir=base, prefix="guide-") as work:
     order["Guide"] = ("local", b.HOME, "manuscript/Guide.lean")
     digest = b.scans.digest(b.scans.source_files(order))
     print("Build input", len(order), digest, flush=True)
-    env = b.env_for(compiler, obj, b.export.VERSION, b.export.REVISION)
+    env, binary = b.export.toolchain(obj, compiler)
     names = b.indexed(order, True)
     b.scans.require("Matching.Guide.rows" in names and
                     "Matching.PaperExample.computes" in names, "Missing checks")
-    b.build(order, obj, compiler / "bin/lean", env, True)
-    b.audit_and_replay("Guide", obj, compiler / "bin", env, names)
-    args = SimpleNamespace(joint=True, checker=checker, exporter=archive("EXPORTER"))
-    b.second("Guide", obj, compiler / "bin", env, names, args)
+    b.build(order, obj, binary / "lean", env)
+    b.audit_and_replay("Guide", obj, binary, env, names)
+    b.export.check_export(obj, binary, env, ["Guide"], names, b.scans.CORE)
     b.scans.require(b.scans.digest(b.scans.source_files(order)) == digest, "Source drift")
     print("PASS")
 PY
 ```
+
+### Lean 4.36 replay
+
+A clean build compiled 293 modules, audited 504 theorems and replayed
+`Guide` in a fresh kernel. Lean and Nanoda accepted the same 9,175
+declarations. Both checks used the same elaboration and exporter.
+
+* Imported sources SHA256
+  `5912c1b7124f5c34c3cb019aae76212b5c87feb51734f6d1b4e7e6f517498f8f`.
+* Export SHA256 on arm64 macOS
+  `bd71836c383308bcd52beb7cc81aa29acc8702bc9c47ba10eaef5b565295a0cf`.

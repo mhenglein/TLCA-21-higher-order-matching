@@ -37,7 +37,7 @@ theorem cons_pick (a : Ty) (p : Pick ρ T)
     | vz => simp [rlift,up,Var.level]
     | vs i =>
       change up Γ Δ ψ (ρ i).level = i.level
-      rw [up,if_neg (Nat.ne_of_lt (ρ i).lt)]
+      rw [up,ite_eq_right (Nat.ne_of_lt (ρ i).lt)]
       exact g i
 
 theorem select (Γ : Ctx) (S : List Nat) :

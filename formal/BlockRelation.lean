@@ -125,7 +125,7 @@ noncomputable def code (F : Frame) (a : Ty) (x : F.Value a) : Frame.PartialCode 
 theorem encoded {x : F.Value a} (r : Passive F K h a x) :
     x = (F.view a).up (code F a x) := by
   classical
-  rw [code,dif_pos r.2]
+  rw [code,dite_eq_left r.2]
   exact Classical.choose_spec r.2
 
 theorem coordinate (S : Space F K h U m p n) (g : Fin m) (l : n ≤ k) (a : Ty) (j : Fin p) :

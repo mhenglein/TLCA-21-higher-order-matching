@@ -32,7 +32,7 @@ theorem once (h : Real (K i) d q) (l : Live d (context q))
   refine Prod.ext ?_ ?_
   · change _ = f.1 (line q).1
     have v : d ∉ u.labels := by simp [b]
-    rw [ask_at h (Nat.le_refl _),e,a,Shape.run,Shape.run,if_pos rfl,if_pos rfl,
+    rw [ask_at h (Nat.le_refl _),e,a,Shape.run,Shape.run,ite_eq_left rfl,ite_eq_left rfl,
       Shape.run_absent v,Shape.run_absent v]; rfl
   · funext s
     change _ = f.2 s ((ask q identity).2 s)
@@ -41,8 +41,8 @@ theorem once (h : Real (K i) d q) (l : Live d (context q))
     have p : (s.give d (f.2 s)).On (s.give d id) u := by
       refine ⟨fun _ _ => rfl,?_⟩
       simp [b]
-    have r := (trace_real h (Nat.le_refl d)).1.once d u a _ _ p (if_pos rfl)
-    rw [show (s.give d (f.2 s)).unary d = f.2 s from if_pos rfl] at r
+    have r := (trace_real h (Nat.le_refl d)).1.once d u a _ _ p (ite_eq_left rfl)
+    rw [show (s.give d (f.2 s)).unary d = f.2 s from ite_eq_left rfl] at r
     exact r
 
 theorem Shape.reset_labels (d : Nat) (t : Shape) :

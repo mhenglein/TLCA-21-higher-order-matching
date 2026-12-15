@@ -38,7 +38,7 @@ theorem needs_recent (n j k : Nat) (t : Tm (stack j) A) (l : Long t)
     have v : Local k (more r false) false (some 1) u := by
       have z := p.2.2
       simp only [enter,Visibility.fixed,ordinary,Bool.false_eq_true,e,show R.result = A.result from rfl,
-        ne_eq,not_true_eq_false,or_self,if_false] at z
+        ne_eq,not_true_eq_false,or_self,ite_false] at z
       exact z.2
     have z := ih (j+1) u g (advance n j u h) (more r false) ordinary (some 1) rfl v
     omega

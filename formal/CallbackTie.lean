@@ -69,14 +69,14 @@ theorem act_marks (k n : Nat) (v t : Shape) :
         (i ∈ (mark j u).labels ∧ i ≠ k) ∨ i ∈ v.labels :=
       (ih.1 i m).imp_left fun z => ⟨List.mem_cons_of_mem _ z.1,z.2⟩
     by_cases e : j = k
-    · have h : act k n v (mark j u) = plug n (act k n v u) v := if_pos e
+    · have h : act k n v (mark j u) = plug n (act k n v u) v := ite_eq_left e
       rw [h]
       obtain ⟨l,b⟩ := plug_labels n (act k n v u) v
       constructor
       · intro i m
         exact (List.mem_append.mp (l m)).elim Or.inr (aux i)
       · exact fun z => (b z).elim Or.inr ih.2
-    · have h : act k n v (mark j u) = mark j (act k n v u) := if_neg e
+    · have h : act k n v (mark j u) = mark j (act k n v u) := ite_eq_right e
       rw [h]
       refine ⟨?_,ih.2⟩
       intro i m

@@ -12,10 +12,10 @@ theorem slots_pay (a b : Ty) : slots b + charge a ≤ slots (a ⇒ b) := by
   have q : charge a ≤ 1 := by cases a <;> simp [charge]
   by_cases h : (a ⇒ b).order ≤ 2
   · obtain ⟨p,r⟩ := Nat.max_le.mp h
-    rw [slots,if_pos r,free_first a (by omega),slots,if_pos h]
+    rw [slots,ite_eq_left r,free_first a (by omega),slots,ite_eq_left h]
     exact Nat.le_refl _
   · unfold slots
-    rw [if_neg h,Ty.arity]; split <;> omega
+    rw [ite_eq_right h,Ty.arity]; split <;> omega
 
 def Locals (m : Nat) (Γ : Ctx) := ∀ {a} (x : Var Γ a), a.order ≤ 5 ∧
   (m ≤ x.level → a.order ≤ 3)
@@ -34,11 +34,11 @@ theorem reserve (P : Problem) (K : List Nat) (d : Nat)
   have e := pay P K d
   have l : a.arity ≤ block P := le_peak (List.mem_map.mpr ⟨_,g,rfl⟩)
   by_cases h : d ∈ K
-  · rw [if_pos h] at e
+  · rw [ite_eq_left h] at e
     rw [slots]; split <;> omega
-  · rw [if_neg h] at e
+  · rw [ite_eq_right h] at e
     have w := (Nat.max_le.mp (v h)).1
-    rw [slots,if_pos (show a.order ≤ 2 by omega)]
+    rw [slots,ite_eq_left (show a.order ≤ 2 by omega)]
     exact e
 
 /-- The first implication treats bodies, the second treats neutral heads
@@ -55,7 +55,7 @@ theorem bounded (z : Stable P n j) (t : Tm Γ a) (u : Uses [] t)
     have can := pack z g p (.var x)
     refine ⟨fun _ _ _ => can,fun _ _ => ⟨p,(l x).1,?_,can⟩⟩
     intro h
-    rw [bill,if_neg h,tax] at q
+    rw [bill,ite_eq_right h,tax] at q
     exact (l x).2 (by split at q <;> omega)
   | @con Γ a i =>
     rcases (show Allowed [] a i from u) with e|⟨b,rfl,rfl⟩

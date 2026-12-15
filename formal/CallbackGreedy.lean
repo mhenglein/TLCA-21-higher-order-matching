@@ -12,7 +12,7 @@ theorem past (h : Covered s w) (z : Vector m) :
   induction w with
   | nil => rfl
   | cons j w ih =>
-    rw [chain,ih (fun _ e => h (List.mem_cons_of_mem _ e)),offered,if_pos (h List.mem_cons_self)]
+    rw [chain,ih (fun _ e => h (List.mem_cons_of_mem _ e)),offered,ite_eq_left (h List.mem_cons_self)]
     rfl
 
 theorem front (e : thin s w = p :: a) (z : Vector m) (x : Cell) :
@@ -24,10 +24,10 @@ theorem front (e : thin s w = p :: a) (z : Vector m) (x : Cell) :
     rw [cons]
     split at e
     · next h =>
-      rw [ih e,offered,if_pos h]; rfl
+      rw [ih e,offered,ite_eq_left h]; rfl
     · next h =>
       cases e
-      rw [offered,if_neg h]; rfl
+      rw [offered,ite_eq_right h]; rfl
 
 theorem gate_call {F : Row m → Unary}
     (v : ∀ x, Visits w (fun r => run (F r) x)) (j : Fin m) :
@@ -37,11 +37,11 @@ theorem gate_call {F : Row m → Unary}
   change ask (offered s z j) (F (offered s z)) = _
   split at e
   · next h =>
-    have u : offered s z j = throughAt (z j) := if_pos h
+    have u : offered s z j = throughAt (z j) := ite_eq_left h
     rw [u]; exact v (z j) s z p a e
   · next h =>
     cases e
-    have u : offered s z j = constantAt (z j) := if_neg h
+    have u : offered s z j = constantAt (z j) := ite_eq_right h
     rw [u]; rfl
 
 theorem gate_pivot (a : Word m) (p : Fin m) (b : Word m) :
@@ -59,7 +59,7 @@ theorem gate_pivot (a : Word m) (p : Fin m) (b : Word m) :
 theorem at_end (h : Covered s (a ++ p :: b)) (z : Vector m) :
     pivot (offered s z) a p b = z p := by
   have v : p ∈ s := h (List.mem_append_right _ List.mem_cons_self)
-  have e : offered s z p = throughAt (z p) := if_pos v
+  have e : offered s z p = throughAt (z p) := ite_eq_left v
   have c : Covered s a := fun _ t => h (List.mem_append_left _ t)
   have g : Covered s b := fun _ t => h (List.mem_append_right _ (List.mem_cons_of_mem _ t))
   rw [pivot,along,past c,past g,e]

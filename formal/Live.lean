@@ -80,9 +80,9 @@ def mapping : {Γ Δ : Ctx} → Sub Γ Δ → Nat → Nat
 
 theorem maps {σ : Sub Γ Δ} (x : Var Γ a) : mapping σ x.level = index (σ x) := by
   induction x with
-  | vz => rw [Var.level,mapping,if_pos rfl]
+  | vz => rw [Var.level,mapping,ite_eq_left rfl]
   | vs i ih =>
-    rw [Var.level,mapping,if_neg (Nat.ne_of_lt i.lt)]
+    rw [Var.level,mapping,ite_eq_right (Nat.ne_of_lt i.lt)]
     exact ih (σ := fun x => σ (.vs x))
 
 theorem moves {σ : Sub Γ Δ} (s : Simple σ) : Moves σ (mapping σ) := by
@@ -104,7 +104,7 @@ theorem lift (h : Moves σ φ) : Moves (slift (b := a) σ) (up Γ Δ φ) := by
   | vz => exact ⟨.vz,rfl,by simp [up,Var.level]⟩
   | vs x =>
     obtain ⟨y,e,l⟩ := h x
-    exact ⟨.vs y,congrArg (ren shift) e,by rw [Var.level,up,if_neg (Nat.ne_of_lt x.lt)]; exact l⟩
+    exact ⟨.vs y,congrArg (ren shift) e,by rw [Var.level,up,ite_eq_right (Nat.ne_of_lt x.lt)]; exact l⟩
 
 theorem move_lt (h : Moves σ φ) {t : Tm Γ a} (p : j ∈ refs t) : φ j < Δ.length := by
   obtain ⟨_,_,i,rfl⟩ := owner p
@@ -140,11 +140,11 @@ theorem change_refs (t : Tm Γ a) (s : Simple σ) (h : Moves σ φ) :
       rw [List.length_cons] at k
       have z : i ≠ Γ.length := by
         intro e'
-        rw [up,if_pos e'] at e
+        rw [up,ite_eq_left e'] at e
         exact Nat.ne_of_lt lt e.symm
-      exact ⟨i,⟨m,by omega⟩,by rwa [up,if_neg z] at e⟩
+      exact ⟨i,⟨m,by omega⟩,by rwa [up,ite_eq_right z] at e⟩
     · rintro ⟨i,⟨m,lt⟩,rfl⟩
       have x : i ∈ refs (.lam t) := List.mem_filter.mpr ⟨m,decide_eq_true lt⟩
-      exact ⟨⟨i,m,by rw [up,if_neg (Nat.ne_of_lt lt)]⟩,move_lt h x⟩
+      exact ⟨⟨i,m,by rw [up,ite_eq_right (Nat.ne_of_lt lt)]⟩,move_lt h x⟩
 
 end Matching.Live

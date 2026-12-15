@@ -77,6 +77,6 @@ theorem Schedule.split_max (h : Schedule P B z xs) (m : ∀ a ∈ xs, a ≤ r) :
     · exact .inl (extend u)
     · refine .inr ⟨a :: us,vs,rfl,extend v,.cons (fun i => ?_) w,g,?_⟩
       · exact Nat.le_trans (prefixCount_append i (a :: us) (r :: vs)) (c i)
-      · rw [prefixCount,if_neg (Nat.not_lt.mpr l),if_neg e,j]
+      · rw [prefixCount,ite_eq_right (Nat.not_lt.mpr l),ite_eq_right e,j]
 
 end Matching.Side

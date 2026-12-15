@@ -45,10 +45,10 @@ theorem Edits.endAt {t : Tm Γ (O i)} {X : Batch Γ (O i)} (p : Edits A B false 
   ⟨p.start,fun k => ⟨CompleteHead.at_atom (p.clean k).1,(p.clean k).2⟩,p.fixed,p.cheaper⟩
 
 theorem extra_here (X : Batch Γ a) (n : Nat) (v : Tm Γ a) :
-    extra X n v (some n) = v := if_pos rfl
+    extra X n v (some n) = v := ite_eq_left rfl
 
 theorem extra_skip (X : Batch Γ a) (v : Tm Γ a) {k : Nat} (p : k ≠ n) :
-    extra X n v (some k) = X (some k) := if_neg (fun h => p (Option.some.inj h))
+    extra X n v (some k) = X (some k) := ite_eq_right (fun h => p (Option.some.inj h))
 
 theorem Edits.add (h : Edits A B q n t X) (g : Clean A q v) (r : Drop B v t) :
     Edits A B q (n+1) t (extra X n v) := by

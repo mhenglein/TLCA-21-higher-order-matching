@@ -10,12 +10,12 @@ theorem growing (n : Nat) :
     answer? (Recall.instanceAt n) = some true := by
   have p : guard (Recall.instanceAt n) = true := rfl
   have h := (auto p).mpr (Recall.unbounded n).1
-  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,if_pos p,h]⟩
+  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,ite_eq_left p,h]⟩
 
 theorem reentry : guard Demand.Reentry.problem = true ∧
     answer? Demand.Reentry.problem = some true := by
   have p : guard Demand.Reentry.problem = true := rfl
-  exact ⟨p,by rw [answer?,if_pos p,(auto p).mpr Demand.Reentry.outside.1]⟩
+  exact ⟨p,by rw [answer?,ite_eq_left p,(auto p).mpr Demand.Reentry.outside.1]⟩
 
 theorem audit_types :
     accepts (StirlingBound.X StirlingBound.Z) = false ∧
@@ -76,7 +76,7 @@ theorem pair :
   have y : guard positive = true := rfl
   have n : guard negative = true := rfl
   refine ⟨rfl,rfl,rfl,rfl,rfl,rfl,y,n,?_,?_⟩
-  · rw [answer?,if_pos y,(auto y).mpr possible]
-  · rw [answer?,if_pos n,Bool.eq_false_iff.mpr (fun e => impossible_case ((auto n).mp e))]
+  · rw [answer?,ite_eq_left y,(auto y).mpr possible]
+  · rw [answer?,ite_eq_left n,Bool.eq_false_iff.mpr (fun e => impossible_case ((auto n).mp e))]
 
 end Matching.Callback

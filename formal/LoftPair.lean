@@ -75,7 +75,7 @@ theorem verdicts :
   have y : guard yes = true := rfl
   have n : guard no = true := rfl
   refine ⟨rfl,⟨⟨rfl,rfl,rfl,rfl⟩,rfl,rfl⟩,⟨⟨rfl,rfl,rfl,rfl⟩,rfl,rfl⟩,y,n,?_,?_⟩
-  · rw [answer?,Rank.answer?,if_pos y,← solve,(auto y).mpr feasible]
-  · rw [answer?,Rank.answer?,if_pos n,← solve,Bool.eq_false_iff.mpr (fun e => infeasible ((auto n).mp e))]
+  · rw [answer?,Rank.answer?,ite_eq_left y,← solve,(auto y).mpr feasible]
+  · rw [answer?,Rank.answer?,ite_eq_left n,← solve,Bool.eq_false_iff.mpr (fun e => infeasible ((auto n).mp e))]
 
 end Matching.Loft

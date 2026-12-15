@@ -14,8 +14,8 @@ import lean_build
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "formal"
-PIN = "leanprover/lean4:v4.33.1"
-REV = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+PIN = "leanprover/lean4:v4.36.0"
+REV = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 MODULES = ("Syntax Semantics Normal Generate Support Search Retraction Examples "
            "FiniteModel Tables Saturation Decide Rank Stress Interpolation Binders "
            "Visibility Prune Layer Weight Rigid "
@@ -241,8 +241,9 @@ def main():
     lean_build.options(parser)
     args = parser.parse_args()
     lean = shutil.which("lean")
-    require(lean, "Lean 4.33.1 required")
-    require((SRC / "lean-toolchain").read_text().strip() == PIN, "toolchain pin mismatch")
+    require(lean, "Lean 4.36.0 required")
+    for folder in (ROOT, SRC):
+        require((folder / "lean-toolchain").read_text().strip() == PIN, "toolchain pin mismatch")
     expected = json.loads((SRC / "axioms.json").read_text())
     names = declarations()
     require(set(names) == set(expected), "inventory does not match source")
@@ -253,7 +254,7 @@ def main():
         env = dict(os.environ, LEAN_PATH=d, TMPDIR=d)
         env.pop("LEAN_SYSROOT", None)
         version = run([lean, "--version"], env, SRC)
-        require("version 4.33.1," in version and REV in version, "wrong Lean: " + version)
+        require("version 4.36.0," in version and REV in version, "wrong Lean: " + version)
         checker = Path(run([lean, "--print-prefix"], env, SRC)) / "bin" / "leanchecker"
         print(version, flush=True)
         paths = {m: SRC / (m + ".lean") for m in MODULES}
@@ -274,7 +275,7 @@ def main():
             return
         imports = folder / "Replay.lean"
         imports.write_text("".join("import " + m + "\n" for m in MODULES))
-        run([lean, "-o", "Replay.olean", imports.name], env, folder)
+        run([lean, "-DwarningAsError=true", "-o", "Replay.olean", imports.name], env, folder)
         replay = run([checker, "--fresh", "-v", "Replay"], env, folder)
         require(replay == "replaying Replay with --fresh", "unexpected replay: " + replay)
         require(initial == digest(), "source changed during replay")

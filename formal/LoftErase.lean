@@ -28,7 +28,7 @@ theorem Protected.assign (I : Relabel.Image) (q : Mask → Bool) (n : Nat)
   | con j =>
     apply Protected.whenOn (.con j) n
     intro m k
-    rw [if_pos (ok m k)]
+    rw [ite_eq_left (ok m k)]
     exact .refl _
   | app f x l r =>
     apply (Protected.app (l e h) (r e h)).change
@@ -55,7 +55,7 @@ theorem Protected.always (t : Tm Γ a) : Protected a (fun _ => t) := by
     fun j => .neutral ⟨.var j,[],.var _,Nat.zero_le _,fun _ _ => .refl _⟩
   have p := Protected.assign (fun _ i => .con i) (fun _ => true) 0
     (fun _ _ => rfl) t (fun _ => vars) h
-  simp only [if_true,sub_id] at p
+  simp only [ite_true,sub_id] at p
   exact p
 
 theorem erasures (t : Tm Γ a) (d n : Nat) :
@@ -65,17 +65,17 @@ theorem erasures (t : Tm Γ a) (d n : Nat) :
     intro b j
     apply Protected.whenOn (.var j) n
     intro m k
-    simp only [e,k,if_true]
+    simp only [e,k,ite_true]
     exact .refl _
   apply (Protected.assign (fun b _ => blank d [] b) (fun m => m n) n
     (fun _ k => k) t e h).change
   intro m
   by_cases k : m n = true
-  · have z : @e m = @vars Γ := by funext b j; simp only [e,k,if_true,vars]
-    rw [if_pos k,if_pos k,z,sub_id]
+  · have z : @e m = @vars Γ := by funext b j; simp only [e,k,ite_true,vars]
+    rw [ite_eq_left k,ite_eq_left k,z,sub_id]
     exact .refl _
-  · have z : @e m = fun b _ => blank d Γ b := by funext b j; simp only [e,if_neg k]
-    rw [if_neg k,if_neg k,z]
+  · have z : @e m = fun b _ => blank d Γ b := by funext b j; simp only [e,ite_eq_right k]
+    rw [ite_eq_right k,ite_eq_right k,z]
     exact .refl _
 
 end Matching.Loft

@@ -16,7 +16,10 @@ ROOT = HERE.parents[1]
 PIN = "c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0"
 ARCHIVE = "https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/" + PIN
 UPSTREAM = "a4fab24b3238a6d777e44f407b83247a0595a607baa7142dcf390007c9dad635"
-TOOLCHAIN = "leanprover/lean4:v4.34.1"
+ADAPTED = "074992defb1c58fea627c55d3080d15f5fc869de10643cafc02a928b7296439c"
+VERSION = "4.36.0"
+REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
+TOOLCHAIN = "leanprover/lean4:v" + VERSION
 TOP = ["ScanLimitEstimate"]
 CORE = {"propext", "Quot.sound", "Classical.choice"}
 REPORT = HERE / "verified.json"
@@ -52,6 +55,19 @@ def unpack(archive, folder):
                     "Unexpected archive path " + key)
             sources[key] = src.extractfile(entry).read()
     require(digest(sources) == UPSTREAM, "Upstream Lean sources differ from the audited snapshot")
+    # Lean 4.36 parses the right operand of ▸ directly, without a null node.
+    # Adapt the verified ASCII macro in the temporary copy only.
+    notation = sources["AsciiNotation.lean"]
+    old = b"mkNullNode #[e.raw]"
+    require(notation.count(old) == 1, "Unexpected substIn notation")
+    sources["AsciiNotation.lean"] = notation.replace(old, b"e.raw")
+    # In atPos_eq only, avoid the new route through order and Classical.choice.
+    alphabet = sources["Computability/Alphabet.lean"]
+    theorem = b"theorem atPos_eq"
+    require(alphabet.count(theorem) == 1, "Unexpected atPos_eq declaration")
+    sources["Computability/Alphabet.lean"] = alphabet.replace(
+        theorem, b"attribute [local instance high] instLawfulBEq in\n" + theorem)
+    require(digest(sources) == ADAPTED, "Unexpected adapted source digest")
     for name, data in sources.items():
         path = folder / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -147,6 +163,12 @@ def audit(order, folder, env):
     }
 
 
+def replay(checker, module, obj, env):
+    log = run([checker, "--fresh", "-v", module], obj, env).strip()
+    require(log == f"replaying {module} with --fresh", log)
+    print(log, flush=True)
+
+
 def verify(args, directory):
     ext, obj = directory / "source", directory / "obj"
     obj.mkdir()
@@ -159,23 +181,19 @@ def verify(args, directory):
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=str(obj),
                ELAN_TOOLCHAIN=TOOLCHAIN, TMPDIR=str(directory))
     version = run(["lean", "--version"], directory, env)
-    require("version 4.34.1," in version, version)
+    require(f"version {VERSION}," in version and REVISION in version, version)
     print(version.strip(), flush=True)
     for i, (name, (family, src, rel)) in enumerate(order.items(), 1):
         dest = obj / Path(rel).with_suffix(".olean")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        opts = ["-DwarningAsError=true"] if family != "external" else []
-        if family == "formal":
-            opts.append("-Dlinter.deprecated=false")
-        run(["lean", "-j1", "-M", "1250", *opts, "-o", dest, rel], src, env)
+        run(["lean", "-j1", "-M", "1250", "-DwarningAsError=true", "-o", dest, rel], src, env)
         if i % 25 == 0 or family == "bridge":
             print(f"Checked {i}/{len(order)} through {name}", flush=True)
     report = audit(order, directory, env)
     env["LEAN_SYSROOT"] = run(["lean", "--print-prefix"], directory, env).strip()
-    checker = Path(env["LEAN_SYSROOT"]) / "src/lean/LeanChecker.lean"
+    checker = Path(env["LEAN_SYSROOT"]) / "bin/leanchecker"
     for module in TOP:
-        print(run(["lean", "-j1", "-M", "1700", "--run", checker, "--fresh", "-v", module],
-                  obj, env).strip(), flush=True)
+        replay(checker, module, obj, env)
     report["fresh_replay"] = TOP
     if args.record:
         REPORT.write_text(json.dumps(report, indent=2) + "\n")

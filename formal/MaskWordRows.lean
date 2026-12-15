@@ -94,12 +94,5 @@ theorem exact_wanted {z : B} {j : Fin 6} (e : M.read z 0 = some (letters j)) : z
   rw [← read_wanted j] at e
   funext i
   rw [slot i]
-  change Option.map Subtype.val (z ⟨0,_⟩) = Option.map Subtype.val (wanted j ⟨0,_⟩) at e
-  cases h : z ⟨0,_⟩ <;> cases g : wanted j ⟨0,_⟩ <;> rw [h,g] at e
-  · exact h.trans g.symm
-  · cases e
-  · cases e
-  · rw [h,g]
-    exact congrArg some (Subtype.ext (Option.some.inj e))
-
+  exact Option.map_injective (f := Subtype.val) (fun _ _ h => Subtype.ext h) e
 end Matching.MaskWord

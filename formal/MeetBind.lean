@@ -34,7 +34,7 @@ theorem shrink (P : J → (I → S) → Prop) (hp : ∀ j, Box (P j))
   refine ⟨f,bx,rd,?_,?_,?_⟩
   · intro k h
     have w := col k
-    simp only [color,if_neg h] at w
+    simp only [color,ite_eq_right h] at w
     split at w
     · contradiction
     · exact Option.some.inj w
@@ -46,7 +46,7 @@ theorem shrink (P : J → (I → S) → Prop) (hp : ∀ j, Box (P j))
     intro no
     apply Nat.not_lt_of_ge (bd none l nd ?_) big
     intro i m
-    refine ⟨if_pos m,?_⟩
+    refine ⟨ite_eq_left m,?_⟩
     apply Classical.byContradiction
     intro ne
     exact no ⟨i,m,fun k eq => ne (eq ▸ idm k)⟩
@@ -82,9 +82,9 @@ theorem bind (s : Simple e X l) (P : J → (I → S) → Prop) (hp : ∀ j, Box 
   refine ⟨.lam (ren (rlift τ) w),Samples.rename_uses w uses _,?_⟩
   intro j u g
   let t := fun k => if T.eq k i then input j else u k
-  have ti : t i = input j := if_pos ((T.correct i i).mpr rfl)
+  have ti : t i = input j := ite_eq_left ((T.correct i i).mpr rfl)
   have tf : (fun k => t (f k)) = (fun k => u (f k)) :=
-    funext (fun k => if_neg (fun a => away k ((T.correct _ _).mp a)))
+    funext (fun k => ite_eq_right (fun a => away k ((T.correct _ _).mp a)))
   have goal := body j t ti (tf.symm ▸ ok j u g)
   rw [ti,tf] at goal
   let V : Assignment F.Base (a :: Γ) := extend (X (label j) (input j)) (e (label j) u)

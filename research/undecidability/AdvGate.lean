@@ -448,7 +448,7 @@ theorem Rule.position (p : Rule f) : ∃ i, ∀ u, f u = u i := by
       intro j
       by_cases q : u j = u i <;> simp [v,x,q,moveNames,k.symm,z])
     rw [h] at l
-    simp only [x,if_pos rfl] at l
+    simp only [x,ite_eq_left rfl] at l
     exact z l
   have e : f v = u i := by
     obtain ⟨j,l⟩ := p.range t v

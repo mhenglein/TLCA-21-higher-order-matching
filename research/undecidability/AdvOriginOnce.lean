@@ -312,7 +312,7 @@ theorem Rel.lift {x y : Model a} (h : Rel p w a x y) (k : Later w u) : Rel p u a
       cases w with
       | none => contradiction
       | some n => exact h _ rfl
-    · simpa only [Rel,if_neg f] using h
+    · simpa only [Rel,ite_eq_right f] using h
   | arr a b => exact fun _ z => h _ (k.trans z)
 
 theorem black_rel (a) : Rel p w a (black a) (black a) := by
@@ -416,10 +416,10 @@ theorem rel_query (q : Tm [] (Reader T D)) (t : Arena.Pure D) (bad : ¬ Wins q p
     (keep q t hr _).trans e
   by_cases a : query q p (some (n+1)) y = some (n+1)
   · exact (bad (fresh_wins q t hl (fresh_compare q t hl hr h _ a))).elim
-  · have z : query q p (some (n+1)) y = some i := (if_neg a).symm.trans k
+  · have z : query q p (some (n+1)) y = some i := (ite_eq_right a).symm.trans k
     have v := fresh_compare q t hl hr h _ z
     have d : query q p (some (n+1)) x ≠ some (n+1) := fun f => a (z.trans (v.symm.trans f))
-    exact (keep q t hl none).symm.trans ((if_neg d).trans v)
+    exact (keep q t hl none).symm.trans ((ite_eq_right d).trans v)
 
 theorem has_query_left (q : Tm [] (Reader T D)) :
     Has p false 0 (Ask T) (query q p none) := by

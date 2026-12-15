@@ -4,11 +4,8 @@ import argparse
 from collections import Counter
 from hashlib import sha256
 import importlib.util
-import json
-import os
 from pathlib import Path
 import re
-import subprocess
 import sys
 import tempfile
 
@@ -95,26 +92,13 @@ def indexed(order, joint):
     return names
 
 
-def env_for(root, obj, version, commit):
-    env = dict(os.environ, LEAN_PATH=str(obj), LEAN_SYSROOT=str(root), LEAN_NUM_THREADS="1",
-               RAYON_NUM_THREADS="1", OMP_NUM_THREADS="1", TMPDIR=str(obj.parent),
-               PATH=str(root / "bin") + os.pathsep + os.environ["PATH"])
-    info = scans.run([root / "bin/lean", "--version"], obj, env).strip()
-    scans.require(f"version {version}," in info and commit in info, info)
-    print(info, flush=True)
-    return env
-
-
-def build(order, obj, compiler, env, joint):
+def build(order, obj, compiler, env):
     for i, (name, (group, root, rel)) in enumerate(order.items(), 1):
         out = obj / (name.replace(".", "/") + ".olean")
         out.parent.mkdir(exist_ok=True, parents=True)
-        flags = [] if group == "external" else ["-DwarningAsError=true"]
-        if joint and group in ("formal", "queue", "local"):
-            flags.append("-Dlinter.deprecated=false")
         src = root / rel
         # Local filenames coincide with module names despite the source subdirectories.
-        scans.run([compiler, "-j1", "-M", "1700", *flags, "-o", out,
+        scans.run([compiler, "-j1", "-M", "1700", "-DwarningAsError=true", "-o", out,
                    src.name if group == "local" else rel],
                   src.parent if group == "local" else root, env)
         if i % 40 == 0 or i == len(order):
@@ -136,42 +120,6 @@ def audit_and_replay(top, obj, binary, env, names):
     print(log, "PASS", flush=True)
 
 
-def second(top, obj, binary, env, names, args):
-    tmp = obj.parent
-    tool = tmp / "exporter"
-    source = export.get_archive(args.exporter, export.EXPORT_SRC, tmp / "export.tar.gz")
-    export.exporter(source, tool)
-    check_root = args.checker.resolve()
-    check_env = env_for(check_root, obj, "4.36.0", export.CHECKER_REV)
-    for name in ["leanchecker", "nanoda_bin"]:
-        print(name, "SHA256", sha256((check_root / "bin" / name).read_bytes()).hexdigest(),
-              flush=True)
-    scans.run([binary / "lean", "-j1", "-o", obj / "Export.olean", "Export.lean"], tool, env)
-    proof = tmp / "proof.ndjson"
-    with proof.open("wb") as out:
-        subprocess.run([binary / "lean", "-j1", "-M", "4050", "--run", "Main.lean",
-                        top, "--", *names], cwd=tool, env=env, stdout=out, check=True)
-    if not args.joint:
-        export.VERSION, export.REVISION = "4.33.1", verify.COMMIT
-    count = export.inventory(proof, names, scans.CORE)
-    result = scans.run([check_root / "bin/leanchecker", "--from-export", proof], obj, check_env)
-    print(result.strip(), flush=True)
-    scans.require("Lean default kernel accepts the solution" in result, "Lean rejection")
-    policy = tmp / "nanoda.json"
-    policy.write_text(json.dumps({
-        "use_stdin": True, "permitted_axioms": sorted(scans.CORE),
-        "unpermitted_axiom_hard_error": True, "nat_extension": True,
-        "string_extension": True, "pp_to_stdout": True, "print_success_message": True
-    }))
-    with proof.open("rb") as stream:
-        proc = subprocess.run([check_root / "bin/nanoda_bin", policy], cwd=obj, env=check_env,
-                              stdin=stream, stdout=subprocess.PIPE, text=True, check=True)
-    print(proc.stdout.strip(), flush=True)
-    scans.require(re.search(f"^Checked {count} declarations with no errors$", proc.stdout, re.M),
-                  "Nanoda acceptance missing")
-    print("Second kernel PASS", flush=True)
-
-
 def check_all(tmp, args):
     obj = tmp / "obj"
     obj.mkdir()
@@ -180,27 +128,25 @@ def check_all(tmp, args):
         archive = export.get_archive(args.archive, scans.ARCHIVE, tmp / "hom.tar.gz")
         scans.unpack(archive, hom)
         print("hom-lean", scans.PIN, scans.UPSTREAM, flush=True)
-        version, commit = export.VERSION, export.REVISION
     else:
         hom = None
-        version, commit = "4.33.1", verify.COMMIT
     top = JOINT_TOP if args.joint else BASE_TOP
-    compiler = args.compiler.resolve()
-    env = env_for(compiler, obj, version, commit)
+    env, binary = export.toolchain(obj, args.compiler.resolve())
     order = plan(hom)
     initial = scans.digest(scans.source_files(order))
     print(dict(Counter(g for g, _, _ in order.values())), "SHA256", initial, flush=True)
     names = indexed(order, args.joint)
     examples = sha256(EXAMPLES.read_bytes()).hexdigest()
-    build(order, obj, compiler / "bin/lean", env, args.joint)
+    build(order, obj, binary / "lean", env)
     # Run finite #guard tests separately. They cannot contribute to any proof.
-    scans.run([compiler / "bin/lean", "-j1", "-M", "680", "-DwarningAsError=true",
+    scans.run([binary / "lean", "-j1", "-M", "680", "-DwarningAsError=true",
                EXAMPLES.name], EXAMPLES.parent, env)
     scans.require(sha256(EXAMPLES.read_bytes()).hexdigest() == examples, "Examples changed")
     print("Finite runtime examples PASS, SHA256", examples, flush=True)
-    audit_and_replay(top, obj, compiler / "bin", env, names)
+    audit_and_replay(top, obj, binary, env, names)
     if args.checker:
-        second(top, obj, compiler / "bin", env, names, args)
+        env, binary = export.toolchain(obj, args.checker.resolve())
+        export.check_export(obj, binary, env, [top], names, scans.CORE)
     else:
         print("Second kernel NOT RUN")
     scans.require(order == plan(hom) and scans.digest(scans.source_files(order)) == initial,
@@ -212,10 +158,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--joint", action="store_true", help="include C208 and both proofs of the threshold")
     parser.add_argument("--compiler", type=Path, required=True,
-                        help="Lean 4.33.1 prefix, or Lean 4.34.1 for --joint")
+                        help="Lean 4.36.0 prefix")
     parser.add_argument("--checker", type=Path, help="Lean 4.36.0 prefix for export and Nanoda")
     parser.add_argument("--archive", type=Path, help="offline hom-lean tar.gz")
-    parser.add_argument("--exporter", type=Path, help="offline pinned lean4export tar.gz")
     folder = HOME / ".build"
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder, prefix="bound-") as work:

@@ -61,7 +61,7 @@ theorem cheaper {i : Nat} {r : Roles Γ} {t : Tm Γ (.atom i)}
     rename_i f t
     have hf := positive (code f)
     have ht := positive (code t)
-    simp only [code,extra,heads,if_true]
+    simp only [code,extra,heads,ite_true]
     omega
 
 theorem full {i : Nat} {r : Roles Γ} {t u : Tm Γ (.atom i)}
@@ -114,7 +114,7 @@ theorem cut_saves (free : FreeSpare w) (t : Tm Γ a) (r : Roles Γ) (q : Bool) (
       cases l with
       | lam ht =>
         obtain ⟨v,p⟩ := (ih (more r q) q d).1 ht
-        simp only [count,below,charge,fixed,Bool.false_eq_true,if_false,Nat.add_zero]
+        simp only [count,below,charge,fixed,Bool.false_eq_true,ite_false,Nat.add_zero]
         exact ⟨.lam v,p⟩
     · intro h; cases h
 

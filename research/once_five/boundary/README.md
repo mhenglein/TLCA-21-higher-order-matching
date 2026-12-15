@@ -58,30 +58,27 @@ seven. Some other targets are decidable at all orders. See
 
 ## Checks
 
-The proofs are at `7643de2cae88a7c3e8fe9ce9b5e5841fd995dfb7`. Both
-checks below ran again with the runtime examples on a clean checkout
-of `0a4614657d3b0c8e0d893587430323e71c40cc9a`, based on
-`2383660b3492d17202fb7bb29f25ed88eeb00b0e`. The later main
-`f5fb0919550ca624ce5d918eccb4860748a7b3d6` changes no imported sources.
+The [original checks](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5669e7a2ccf5edd75b07b131ed772038fc9cc85a/research/once_five/boundary/README.md#checks)
+used separate Lean versions. The commands below use Lean 4.36.0 throughout.
 The [script](check_boundary.py) uses Python 3.12, one Lean worker and
-fresh output directories under `research/once_five/.build/`. Supply the
-installation prefixes of the named Lean versions. The second command
-also needs Tsukada's Lean sources. The script downloads the pinned
-archives unless local `--archive PATH` for hom-lean or `--exporter PATH`
-for lean4export is supplied. Omit `--checker` to skip export and Nanoda.
+fresh output directories under `research/once_five/.build/`. The joint check
+downloads the pinned hom-lean archive unless you supply `--archive PATH`.
+After verifying the original archive it makes [two compatibility edits](../../scans/README.md#lean-436-compatibility)
+in the temporary copy. Omit `--checker` to skip export and Nanoda.
 
 ```sh
+L36="$(lean --print-prefix)"
 python3.12 -B research/once_five/boundary/check_boundary.py \
-  --compiler "$LEAN_4331" --checker "$LEAN_4360"
+  --compiler "$L36" --checker "$L36"
 python3.12 -B research/once_five/boundary/check_boundary.py --joint \
-  --compiler "$LEAN_4341" --checker "$LEAN_4360"
+  --compiler "$L36" --checker "$L36"
 ```
 
 Both builds check the original fifth-order proof and the pure and rigid
 sixth-order proofs. The first avoids external proof dependencies.
 The joint build adds only the needed C208 imports. It does not build
 the whole repository. Sources are indexed by group and relative name
-using [the existing digest convention](../../scans/check.py#L37).
+using [the existing digest convention](../../scans/check.py#L40).
 Axiom audits cover the original proof's named theorems, every named
 theorem in this workstream and, in joint mode, every named theorem in
 FixedOnce. Fresh replay includes the full import closure. Export
@@ -91,33 +88,27 @@ the mathematical question.
 
 | Check | Decision only | Both endpoints |
 | --- | --- | --- |
-| Lean compilation | PASS, 4.33.1, 94 modules | PASS, 4.34.1, 255 modules |
+| Lean compilation | PASS, 4.36.0, 94 modules | PASS, 4.36.0, 255 modules |
 | Named theorem audits | PASS, 462 | PASS, 495 |
 | Fresh replay | PASS, `leanchecker --fresh -v NormalInput` | PASS, `leanchecker --fresh -v PrintedOrder` |
-| Lean 4.36.0 default kernel on export | PASS, 3,845 declarations | PASS, 7,844 declarations |
-| Nanoda on export | PASS, 3,845 declarations | PASS, 7,844 declarations |
+| Lean 4.36.0 default kernel on export | PASS, 3,851 declarations | PASS, 8,147 declarations |
+| Nanoda on export | PASS, 3,851 declarations | PASS, 8,147 declarations |
 
 Both axiom unions were exactly `propext`, `Quot.sound` and
-`Classical.choice`. Local warnings are errors. The joint run disables
-the deprecation linter for the code shared with 4.33.1, as in the
-fixed-target build. Warnings in the external sources are allowed.
+`Classical.choice`. Both checks treat warnings as errors.
 
 * Decision only. The 70 formal and 24 local Lean files had SHA256
-  `94cb74755c414c77e84c4268c476878b73e6d110a4de11fcfb583dc17987a02d`.
+  `fdd4114a61f3895460809334c5b20cfb718468c08b3a68fdd3da831adb1dd058`.
   Export SHA256
-  `f5ea19ab2de93965096aac7aac97df18b620d095394ea118b14f67b7bb66cca3`.
+  `507641823bb972c177560140df773a8cb2561370159eabc0afe3d9b6bb42601c`.
 * Joint. 85 formal, 26 local, 21 fixed-target, 14 scan, six queue and
   103 pinned external modules had SHA256
-  `ddd538aea35b2cd973db588e418bd5915d2a4725b82bc2afe1ac450a9f0e9879`.
+  `41a0ea6411f533135d98b3c06774f3fd00e955f3e6fbc6c23ff6ad31621ec00b`.
   Export SHA256
-  `800ab20a55bd15565a9bb38c3be35e069ccc3302a5fae04935058c1a20c26547`.
-* Toolchain commits for the three versions in order are
-  `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`,
-  `5045d0056413266e57c625dcd7c365b10e377c52` and
-  `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`.
-  [Pinned lean4export](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680)
-  and [pinned hom-lean](https://github.com/agent-tsukada/hom-lean/tree/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0)
-  are checked by source hash. On arm64 macOS the 4.36.0 binaries had
+  `d038c8fb5176bdbf8062c13bd08e5358a750ee2295ccfd7fdb108d17538bb97e`.
+* Lean commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`
+  includes the exporter. The script verifies [pinned hom-lean](https://github.com/agent-tsukada/hom-lean/tree/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0)
+  by source hash. On arm64 macOS the 4.36.0 binaries had
   SHA256 `30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092`
   for leanchecker and
   `85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c`
@@ -133,13 +124,13 @@ index, leaving the type untouched. On this exact export the single row
 before the edit was
 
 ```json
-{"thm":{"all":[69652],"levelParams":[],"name":69652,"type":1034368,"value":1034399}}
+{"thm":{"all":[71115],"levelParams":[],"name":71115,"type":1047419,"value":1047450}}
 ```
 
-Changing only `"value":1034399` to `"value":1034368` gave SHA256
-`e6a61249d30c5febd98ec2b53648cce409c484e9db128a2776fe4934a473cb96`.
-Run the two export checks from [the export routine](check_boundary.py#L139)
-with the same versions and permitted axioms, from a fresh directory
+Changing only `"value":1047450` to `"value":1047419` gave SHA256
+`5c12273b72e9b971c1fbb989177e3ba890fb36cbf5a753e61966d7b723837c91`.
+Run the two export checks from [the export routine](../../scans/check_export.py#L76)
+with the same toolchain and permitted axioms, from a fresh directory
 without project objects.
 
 * Lean rejected the copy, exit 1. It named the threshold theorem and
@@ -153,8 +144,8 @@ without project objects.
 
 ### Runtime examples
 
-The [runtime file](examples/Runtime.lean) runs separately under both
-compilers. Its SHA256 is
+The [runtime file](examples/Runtime.lean) runs separately in both
+checks. Its SHA256 is
 `d54af046d62a069e714fcb1caa7b90a57a8101080159334b750abb9beaaa41a6`.
 It contributes no declarations to the proof exports. The full solver
 returns true at its computed height limit of 40 for the atomic equation
@@ -183,8 +174,8 @@ The positive proof gives an executable function on typed terms.
 The negative proof quantifies over tape machines working on the
 printed bits of promised inputs. The positive algorithm and the
 optional postprocessing normalizer have no additional bit-machine
-formalization here. The full height bound is enormous. No human
-review, full repository CI, merge or shared paper edit is claimed.
+formalization here. The full height bound is enormous. These checks do
+not provide external peer review.
 See [review scope](../six/review.md) and [prior art](../literature.md).
 A remaining question is whether the two-site bound for Church one
 can give a practical search through order six.

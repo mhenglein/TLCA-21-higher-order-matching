@@ -80,6 +80,6 @@ theorem retains (e : Focus.answer? P = some b) : answer? P = some b := by
 
 theorem total (p : shells P = true) :
     ∃ b, answer? P = some b ∧ (b = true ↔ Solvable P) :=
-  ⟨solve P,by rw [answer?,if_pos p],solve_iff p⟩
+  ⟨solve P,by rw [answer?,ite_eq_left p],solve_iff p⟩
 
 end Matching.Cellular

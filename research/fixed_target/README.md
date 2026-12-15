@@ -111,7 +111,7 @@ The four tape-machine theorems in namespace `Matching.Fixed` are `identity_undec
 
 ## Reproduction and scope
 
-From the repository root use Python 3.12 and Lean 4.34.1.
+From the repository root use Python 3.12 and Lean 4.36.0.
 
 ```sh
 python3.12 -B research/fixed_target/check.py
@@ -122,8 +122,8 @@ Use `--jobs 1` for a serial build. For repeated local checks, add
 `--reuse` to cache trusted local objects and still run fresh kernel
 replay. Use `--edit` to check changes and audit the theorems while
 skipping replay. Both modes verify the archive and the source digest.
-Their cache is separate from the independent Lean 4.33.1 proof.
+Their cache is separate from the independent queue proof.
 
-An offline copy of the [pinned archive](https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0) can be supplied with `--archive PATH`. The checker verifies the upstream Lean sources, compiles all dependencies in isolation, audits local theorems for dependencies outside Lean's three standard axioms, and replays the combined imports once in a fresh kernel. The [upstream formalization by Takeshi Tsukada](https://github.com/agent-tsukada/hom-lean) is used unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+An offline copy of the [pinned archive](https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0) can be supplied with `--archive PATH`. The checker verifies the upstream Lean sources, compiles all dependencies in isolation, audits local theorems for dependencies outside Lean's three standard axioms, and replays the combined imports once in a fresh kernel. The [upstream formalization by Takeshi Tsukada](https://github.com/agent-tsukada/hom-lean) is used with [two compatibility edits](../scans/README.md#lean-436-compatibility) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 No priority claim is made for the new bounds. See [issue 3](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/3) for updates.

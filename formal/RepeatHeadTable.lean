@@ -46,14 +46,14 @@ theorem Fits.set (f : Fits s d n m e w) (x : Var Γ (U i)) :
     cases Var.inj q
     intro _ k _ b
     have yes : slot w x (install m (e x) (List.range (d+n))) x =
-        install m (e x) (List.range (d+n)) := if_pos (by simp)
+        install m (e x) (List.range (d+n)) := ite_eq_left (by simp)
     refine (congrFun yes k).trans ?_
     by_cases z : m k = true
-    · exact (if_pos ⟨List.mem_range.mpr b,z⟩).trans (if_pos z).symm
-    · exact (if_neg (fun u => z u.2)).trans (if_neg z).symm
+    · exact (ite_eq_left ⟨List.mem_range.mpr b,z⟩).trans (ite_eq_left z).symm
+    · exact (ite_eq_right (fun u => z u.2)).trans (ite_eq_right z).symm
   · intro t k l b
-    have no : note s x y = s y := if_neg h
-    exact (congrFun (if_neg h) k).trans (f _ (no.symm.trans t) k l b)
+    have no : note s x y = s y := ite_eq_right h
+    exact (congrFun (ite_eq_right h) k).trans (f _ (no.symm.trans t) k l b)
 
 theorem Open.set {Ω : Ctx} {u : Supply Δ Γ} (p : Open u)
     (x : Var Γ (U i)) (ρ : Ren Δ Ω) (v : Mask → Inputs Ω → Ports)
@@ -63,7 +63,7 @@ theorem Open.set {Ω : Ctx} {u : Supply Δ Γ} (p : Open u)
   by_cases h : i = j ∧ x.level = y.level
   · obtain ⟨rfl,q⟩ := h
     cases Var.inj q
-    exact (b k).same_as fun _ _ => congrFun (if_pos (by simp)) k
-  · exact ((p y k).ren ρ).same_as fun _ _ => congrFun (if_neg h) k
+    exact (b k).same_as fun _ _ => congrFun (ite_eq_left (by simp)) k
+  · exact ((p y k).ren ρ).same_as fun _ _ => congrFun (ite_eq_right h) k
 
 end Matching.RepeatHead

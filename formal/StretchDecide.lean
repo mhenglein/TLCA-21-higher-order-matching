@@ -67,6 +67,6 @@ theorem retains (p : Callback.answer? P = some b) : answer? P = some b := by
   · exact p
 
 theorem answers (p : guard P = true) : ∃ b, answer? P = some b ∧ (b = true ↔ Solvable P) :=
-  ⟨_,by rw [answer?,if_pos p],dispatched p⟩
+  ⟨_,by rw [answer?,ite_eq_left p],dispatched p⟩
 
 end Matching.StretchOps

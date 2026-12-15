@@ -49,7 +49,7 @@ theorem packet (K : Sig) (h : 2 ≤ d) (t : ∀ {b}, Domain b a → Deep A b)
       intro g q' good eq
       have k : q'.1 = (q g).1 := (Prod.mk.inj eq).1
       have w : Inside F K h (c ⇒ y) (q g).1 := k ▸ good.1
-      exact ⟨k.trans (if_pos w).symm,u g _ good.2 (congrArg Prod.snd eq)⟩
+      exact ⟨k.trans (ite_eq_left w).symm,u g _ good.2 (congrArg Prod.snd eq)⟩
 
 def SameRow (e : Env F n Γ) (i j : Fin n) := ∀ {a} (x : Var Γ a), e i x = e j x
 
@@ -100,7 +100,7 @@ theorem small_lists (ctx : Context S A R e) (l : n ≤ d) (crit : Critical A a)
       else ((0 : Fin (m+1)),start F a 0)
     have mem (x) (g : x ∈ L) : ∃ i, b i = x := by
       obtain ⟨j,eq⟩ := List.mem_iff_get.mp g
-      exact ⟨⟨j.val,Nat.lt_of_lt_of_le j.isLt len⟩,by simpa only [b,dif_pos j.isLt] using eq⟩
+      exact ⟨⟨j.val,Nat.lt_of_lt_of_le j.isLt len⟩,by simpa only [b,dite_eq_left j.isLt] using eq⟩
     let ρ := fun i => (b i).1
     obtain ⟨u,p,w⟩ := packet K h (A := A) (fun t => ⟨_,crit,t⟩) (fun i => (b i).2)
     obtain ⟨t,ut,yes⟩ := z ρ u p

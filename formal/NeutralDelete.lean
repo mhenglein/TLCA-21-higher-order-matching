@@ -82,7 +82,7 @@ theorem leaf_top (c : Nat) (v : F.Value a) (e : F.pool = [.con c]) :
       · exact w
       · simp [Frame.read,w] at p
     have mem : z ∈ F.pool := by
-      simp only [Frame.read,dif_pos t] at p
+      simp only [Frame.read,dite_eq_left t] at p
       obtain ⟨u,_,rfl⟩ := Option.map_eq_some_iff.mp p
       exact u.property
     rw [e,List.mem_singleton] at mem

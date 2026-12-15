@@ -40,7 +40,7 @@ theorem named (K : Sig) (Γ : Ctx) (a : Ty) (j : Nat) :
 theorem stays (K : Sig) (Γ : Ctx) (a : Ty) :
     Relabel.map (image K) (stop K Γ a) = stop K Γ a := by
   induction a generalizing Γ with
-  | atom => rw [stop,named,if_neg (fresh _ _)]; rfl
+  | atom => rw [stop,named,ite_eq_right (fresh _ _)]; rfl
   | arr _ _ _ h => exact congrArg Tm.lam (h _)
 
 theorem twice (K : Sig) (t : Tm Γ a) :
@@ -50,7 +50,7 @@ theorem twice (K : Sig) (t : Tm Γ a) :
   | con =>
     rw [named]
     split
-    · next h => rw [named,if_pos h]
+    · next h => rw [named,ite_eq_left h]
     · exact stays _ _ _
   | lam _ h => exact congrArg Tm.lam h
   | app _ _ l r => simp only [Relabel.map,l,r]
@@ -63,7 +63,7 @@ def Clean (K : Sig) (t : Tm Γ a) := ∀ k ∈ symbols t, Allowed K k.1 k.2
 theorem fixed {t : Tm Γ a} (h : symbols t ⊆ K) : Relabel.map (image K) t = t := by
   induction t with
   | var => rfl
-  | con => rw [named,if_pos (h List.mem_cons_self)]
+  | con => rw [named,ite_eq_left (h List.mem_cons_self)]
   | lam _ ih => exact congrArg Tm.lam (ih h)
   | app _ _ l r =>
     exact congr (congrArg Tm.app (l (fun _ m => h (List.mem_append_left _ m))))
@@ -101,7 +101,7 @@ theorem normal_forms (K : Sig) (t : Tm Γ a) :
   | @con Γ a j =>
     by_cases h : (a,j) ∈ K
     · have e : Kept K (.con j : Tm Γ a) (.con j) := by
-        refine ⟨by rw [named,if_pos h]; exact .refl _,?_,fun _ => rfl⟩
+        refine ⟨by rw [named,ite_eq_left h]; exact .refl _,?_,fun _ => rfl⟩
         intro k m
         have x : k = (a,j) := List.mem_singleton.mp m
         subst k
@@ -110,7 +110,7 @@ theorem normal_forms (K : Sig) (t : Tm Γ a) :
       · intro l; cases l; exact ⟨_,.base (.con _),e⟩
       · exact fun _ => Or.inl ⟨_,.con _,e⟩
     · have e : Conv (Relabel.map (image K) (.con j : Tm Γ a)) (stop K Γ a) := by
-        rw [named,if_neg h]; exact .refl _
+        rw [named,ite_eq_right h]; exact .refl _
       constructor
       · intro l; cases l; exact ⟨_,.base (.con _),failed e⟩
       · exact fun _ => Or.inr e

@@ -44,7 +44,7 @@ def read (v : Fin F.limit → F.Cell) : PartialCode := fun n =>
 theorem clipped (s : PartialCode) (n : Nat) (c : Code) :
     F.read (F.clip s) n = some c ↔ n < F.limit ∧ s n = some c ∧ c ∈ F.pool := by
   by_cases h : n < F.limit
-  · simp only [read, clip, dif_pos h]
+  · simp only [read, clip, dite_eq_left h]
     cases e : s n with
     | none => simp [h]
     | some d =>

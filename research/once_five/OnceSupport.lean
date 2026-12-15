@@ -125,14 +125,14 @@ theorem argument (t : Tm Γ a) (d : Nat) :
   have p (L : List Nat) :
       eval rigid reflectVars (if d ∈ L then t else sub blank t) = eval rigid (w L) t := by
     by_cases k : d ∈ L
-    · simp only [w,k,if_true]
-    · simp only [w,k,if_false,eval_sub]
+    · simp only [w,k,ite_true]
+    · simp only [w,k,ite_false,eval_sub]
   rw [funext p]
   apply track_term t reflectVars w
   intro b i
   apply switch b (fun _ => .var i.level) d
   intro L k
-  simp only [w,k,if_true]
+  simp only [w,k,ite_true]
   rfl
 
 theorem track_mix (t : Tm Γ a) (σ τ : Sub Γ Δ)

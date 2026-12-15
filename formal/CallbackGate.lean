@@ -25,7 +25,7 @@ theorem sweep_step (v : Visits w y) (e : thin s w = p :: a)
       ask (r p) (make fun z => sweep (gates y) r j n (p :: s) (if p = j then z else x)) := by
   have u : p ∈ thin s w := e ▸ List.mem_cons_self
   rw [sweep,v _ _ _ _ e]
-  exact if_neg (thin_mem.mp u).2
+  exact ite_eq_right (thin_mem.mp u).2
 
 theorem sweeping (v : Visits w y) (r : Row m) (j : Fin m)
     (e : thin s w = a) (l : a.length ≤ n) (x : Cell) :
@@ -65,7 +65,7 @@ theorem state_var (h : ∀ s, Covered s w → ∀ x, G s x = x p) (t : p ∈ w)
   cases m - (thin [] w).length
   · rw [sweep,h _ u]
   · rw [sweep,h _ u]
-    exact if_pos (u t)
+    exact ite_eq_left (u t)
 
 theorem short_const {z : Cell} (v : Visits w y) (h : ∀ s, Covered s w → ∀ x, gates y s x = z)
     (r : Row m) (j : Fin m) : short (gates y) r j = along r (thin [] w) z := by
@@ -81,7 +81,7 @@ theorem short_return (v : Visits w y) (h : ∀ s, Covered s w → ∀ x, gates y
     exact follow_back _ (fun h => e (thin_mem.mp h).1)
       (fun h => (thin_mem.mp h).2 List.mem_cons_self) _
   · intro n
-    simp only [answer,if_neg (Ne.symm n)]
+    simp only [answer,ite_eq_right (Ne.symm n)]
     exact follow_const _ _ _ _ _
 
 theorem short_stop (v : Visits w y) (h : Full i d r) (e : ¬Open d r w) (j : Fin m) :

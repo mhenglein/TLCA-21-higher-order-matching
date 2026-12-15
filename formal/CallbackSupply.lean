@@ -72,10 +72,10 @@ def Supply.give (s : Supply) (i : Nat) (x : Spine → Spine) : Supply :=
 
 theorem Supply.no_hole (s : Supply) (v : Spine) {q : Shape} (h : n ∉ q.holes) :
     (s.put n v).On s q :=
-  ⟨fun _ m => if_neg (by rintro rfl; exact h m),fun _ _ => rfl⟩
+  ⟨fun _ m => ite_eq_right (by rintro rfl; exact h m),fun _ _ => rfl⟩
 
 theorem Supply.no_label (s : Supply) (v : Spine → Spine) {q : Shape} (h : n ∉ q.labels) :
     (s.give n v).On s q :=
-  ⟨fun _ _ => rfl,fun _ m => if_neg (by rintro rfl; exact h m)⟩
+  ⟨fun _ _ => rfl,fun _ m => ite_eq_right (by rintro rfl; exact h m)⟩
 
 end Matching.Callback

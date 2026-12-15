@@ -71,7 +71,7 @@ theorem swap_safe (d : Nat) (t : Tm Γ (Profile.Relay i k)) :
         choose d (fun m => runOne i k (w m p) (stripped t)) (fun m => once i k (w m p)) := by
       funext m
       simp only [use,paint,swap,choose,represents]
-      cases m d <;> simp only [Bool.false_eq_true,if_false,if_true] <;> rfl
+      cases m d <;> simp only [Bool.false_eq_true,ite_false,ite_true] <;> rfl
     rw [eq]
     exact switch_good d ⟨r,h⟩ p _
 

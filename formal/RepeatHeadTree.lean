@@ -21,10 +21,10 @@ theorem branch {f : Tm Γ (a ⇒ b)} (l : Form (.app f t) q)
   | single x =>
     by_cases h : s x
     · obtain ⟨_,e⟩ := ht s (d+1)
-      rw [inside,if_pos h]
+      rw [inside,ite_eq_left h]
       exact ⟨_,e.again h⟩
     · obtain ⟨_,e⟩ := ht (note s x) d
-      rw [inside,if_neg h]
+      rw [inside,ite_eq_right h]
       exact ⟨_,e.first⟩
 
 theorem tree (l : Form t q) (g : Uses A t) : HasPlan A q t := by

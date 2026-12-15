@@ -22,9 +22,9 @@ theorem stays (t : Tm [] b) (Γ : Ctx) :
   | cons a Γ ih =>
     rw [remove,List.filter_cons]
     by_cases h : can a.result t = true
-    · simp only [h,dif_pos,dropOne,Bool.not_true,Bool.false_eq_true,if_false]
+    · simp only [h,dite_eq_left,dropOne,Bool.not_true,Bool.false_eq_true,ite_false]
       exact ih
-    · simp only [Bool.eq_false_iff.mpr h,Bool.not_false,if_true,dif_neg h,leaveOne]
+    · simp only [Bool.eq_false_iff.mpr h,Bool.not_false,ite_true,dite_eq_right h,leaveOne]
       exact congrArg _ ih
 
 def finished (P : Problem) := P.unknowns.all (fun a => can a.result P.rhs)
@@ -90,7 +90,7 @@ theorem stop (s : AtomPath.sorted (residual P) = true) :
     rw [tryRest]
     split
     · exact ⟨_,rfl⟩
-    · rw [check?,Demand.check?,Demand.accepts,m,Bool.true_or,if_pos rfl]
+    · rw [check?,Demand.check?,Demand.accepts,m,Bool.true_or,ite_eq_left rfl]
       exact ⟨_,rfl⟩
   obtain ⟨r,m⟩ := e _ s
   have y : answer? P = some r := by rw [answer?,m]

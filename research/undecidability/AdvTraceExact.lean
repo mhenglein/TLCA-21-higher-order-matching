@@ -122,13 +122,13 @@ theorem splice {w u : Word J} (p : Fine w) (q : Fine u) (j : J) :
     rw [← ey]
     cases h : s j with
     | false =>
-      simp only [Bool.false_eq_true,if_false,emit,h]
+      simp only [Bool.false_eq_true,ite_false,emit,h]
       rw [← congrFun ey x]
       change emit s (insert (fun _ => emit s e y x) e) w x = emit s e a x
       rw [k.atRun,vq]
       rfl
     | true =>
-      simp only [if_true,emit,h]
+      simp only [ite_true,emit,h]
       change emit s (insert (emit s e y) e) w x = emit s e a (emit s e tail x)
       rw [k.atRun,vq]
       unfold tail a

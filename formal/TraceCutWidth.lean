@@ -63,11 +63,11 @@ theorem old (t : Tm Γ a) (h : Insert σ φ d n)
     obtain ⟨k,g,e⟩ := ih h.under m.1
     have ne : k ≠ Γ.length := by
       intro q
-      rw [up,if_pos q] at e
+      rw [up,ite_eq_left q] at e
       exact Nat.ne_of_lt m.2 e.symm
     have lt := Live.in_scope g
     rw [List.length_cons] at lt
-    rw [up,if_neg ne] at e
+    rw [up,ite_eq_right ne] at e
     exact ⟨k,List.mem_filter.mpr ⟨g,decide_eq_true (by omega)⟩,e⟩
 
 theorem added (t : Tm Γ a) (h : Insert σ φ d n) : width (sub σ t) ≤ width t + d := by

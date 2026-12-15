@@ -14,7 +14,8 @@ from check import require
 import check_export
 
 QUEUE = "ad4242ea9c71656c25efb9353bbbca4f6e6cd0c1"
-DIGEST = "9a2f12d2c574481d45ea406778eb34bb4730171dc607d4cfad140f7f2913d332"
+DIGEST = "d9e74b140d4ad90ef232ff0c0e6cc87cade7a87a811d336ed6a5a4342470fd7c"
+COMPILED = "82b1da18fb1873e12a88e3dca2a1e32a422d7a05e878f9b9decddb731d7a4ac0"
 AREA = "research/undecidability"
 COMMON = check.HERE / "common"
 ROOTS = [
@@ -64,10 +65,19 @@ def queue_plan(folder):
 
     visit("AdvUndecidable")
     require(check.digest(sources) == DIGEST, "Queue proof or formal imports changed")
+    # Adapt only the four old lemma names in the verified historical copy.
+    aliases = {b"if_pos": b"ite_eq_left", b"if_neg": b"ite_eq_right",
+               b"if_true": b"ite_true", b"if_false": b"ite_false"}
+    replaced = 0
     folder.mkdir()
     for name, (group, _, rel) in modules.items():
         if group == "queue":
-            (folder / rel).write_bytes(candidates[name])
+            data, n = re.subn(rb"\bif_(?:pos|neg|true|false)\b",
+                              lambda m: aliases[m[0]], candidates[name])
+            replaced += n
+            (folder / rel).write_bytes(data)
+    require(replaced == 33, f"Unexpected historical alias count: {replaced}")
+    require(check.digest(check.source_files(modules)) == COMPILED, "Adapted imports changed")
     return modules
 
 
@@ -89,7 +99,7 @@ def combine(scans, tmp):
 def replay(tmp):
     """Check the selected dependencies in Lean and replay the joint import closure."""
     obj = tmp / "obj"
-    env, binary = check_export.toolchain(check_export.VERSION, check_export.REVISION, obj)
+    env, binary = check_export.toolchain(obj)
     names = ROOTS + check.declarations({"bridge/SameProblem.lean":
                                       (COMMON / "SameProblem.lean").read_bytes()})
     audit = tmp / "ReviewBoth.lean"
@@ -104,16 +114,13 @@ def replay(tmp):
         found[name] = deps
     require(set(names) == set(found), "Incomplete joint audit")
     print(log.strip(), flush=True)
-    checker = binary.parent / "src/lean/LeanChecker.lean"
-    print(check.run([binary / "lean", "-j1", "-M", "2300", "--run", checker,
-                     "--fresh", "-v", "SameProblem"], obj, env).strip(), flush=True)
+    check.replay(binary / "leanchecker", "SameProblem", obj, env)
     print("Joint replay passed", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="local hom-lean source tar.gz for offline replay")
-    parser.add_argument("--exporter", type=Path, help="local lean4export tar.gz for offline replay")
     work = check.ROOT / "work"
     work.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work, prefix="scans-common-") as tmp:

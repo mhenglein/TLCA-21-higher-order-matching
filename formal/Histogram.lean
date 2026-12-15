@@ -66,7 +66,7 @@ theorem multiplicity (l : Normal σ) (m : Trimmed P (pack P.result σ))
     mass (copies h) σ ≤ total (copies h) P.result (nf P.rhs) := by
   apply histogram l m
   intro i
-  exact if_neg (ok i)
+  exact ite_eq_right (ok i)
 
 def slots : Price := fun l => l.1.arity
 

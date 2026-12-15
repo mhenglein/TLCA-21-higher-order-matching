@@ -40,7 +40,7 @@ def trim (K : Sig) : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm Γ a
 theorem trim_fix {t : Tm Γ a} (h : symbols t ⊆ K) : trim K t = t := by
   induction t with
   | var => rfl
-  | con i => exact if_pos (h List.mem_cons_self)
+  | con i => exact ite_eq_left (h List.mem_cons_self)
   | app f s ih ih' =>
     rw [trim, ih (fun _ p => h (List.mem_append_left _ p)),
       ih' (fun _ p => h (List.mem_append_right _ p))]
@@ -102,11 +102,11 @@ theorem compact (K : Sig) (t : Tm Γ a) :
     · exact fun _ => .inl ⟨_, .refl _, .var x, trivial⟩
   | @con Γ a i =>
     by_cases h : (a,i) ∈ K
-    · rw [trim, if_pos h]
+    · rw [trim, ite_eq_left h]
       constructor
       · exact fun l => ⟨_, .refl _, l, Or.inl h⟩
       · exact fun l => .inl ⟨_, .refl _, l, Or.inl h⟩
-    · rw [trim, if_neg h]
+    · rw [trim, ite_eq_right h]
       constructor
       · intro l; cases l
         exact ⟨_, .refl _, .base (.con _), Or.inr ⟨_,rfl,rfl⟩⟩

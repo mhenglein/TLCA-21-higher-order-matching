@@ -43,15 +43,15 @@ theorem missed :
   have b : shells negative = false := rfl
   have p := no_answer positive rfl rfl rfl rfl trial.rejects
   have q := no_answer negative rfl rfl rfl rfl (trial.no_budget hide)
-  exact ⟨yes,no,a,b,by rw [answer?,a,if_neg Bool.false_ne_true,p],
-    by rw [answer?,b,if_neg Bool.false_ne_true,q]⟩
+  exact ⟨yes,no,a,b,by rw [answer?,a,ite_eq_right Bool.false_ne_true,p],
+    by rw [answer?,b,ite_eq_right Bool.false_ne_true,q]⟩
 
 theorem still_open : test positive 3 = none ∧ test negative 3 = none := by
   have p : search positive 3 = false := by decide
   have q := Bool.eq_false_iff.mpr (fun h : search negative 3 = true => no (search_sound h))
   have a : conflict positive = false := rfl
   have b : conflict negative = false := rfl
-  simp only [test,p,q,a,b,Bool.false_eq_true,if_false]
+  simp only [test,p,q,a,b,Bool.false_eq_true,ite_false]
   exact missed.2.2.2.2
 
 end Matching.Cellular.Constructor

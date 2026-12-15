@@ -28,12 +28,12 @@ theorem blocks (p : ∀ j, Gives (Body s m fit) D (fun i => x i j))
     refine ⟨v,w :: L,by simp [len],?_,?_⟩
     · intro i ne
       have a := e i
-      simp only [b,if_neg ne] at a
+      simp only [b,ite_eq_right ne] at a
       simp only [List.flatten_cons,join,play,a]
       rw [up i ne]
     · intro i eq
       have a := e i
-      simp only [b,if_pos eq] at a
+      simp only [b,ite_eq_left eq] at a
       have d := down i eq
       simp only [List.reverse_cons,List.flatten_append,List.flatten_cons,List.flatten_nil,
         List.append_nil,join,play,id]

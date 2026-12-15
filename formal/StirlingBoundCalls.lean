@@ -141,10 +141,10 @@ theorem simple_frame {e : Bool → Bool → Env I} (h : SimpleEnv e)
     | 0 => exact .inr ⟨y,hy,fun _ _ => by cases s <;> rfl⟩
     | 1 => exact .inr ⟨x,hx,fun _ _ => by cases s <;> rfl⟩
     | n+2 =>
-      simp only [List.getD_eq_getElem?_getD, List.getElem?_append, frame_length, if_pos q]
+      simp only [List.getD_eq_getElem?_getD, List.getElem?_append, frame_length, ite_eq_left q]
       cases s <;> simp only [frame, List.getElem?_cons_succ] <;>
         exact .inl ⟨_,fun _ _ => rfl⟩
-  · simp only [List.getD_eq_getElem?_getD, List.getElem?_append, frame_length, if_neg q]
+  · simp only [List.getD_eq_getElem?_getD, List.getElem?_append, frame_length, ite_eq_right q]
     exact h (n-7)
 
 theorem simple_body (p : Tests I) (leaf : (I → Bool) → Bool) (a : Body I)

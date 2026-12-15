@@ -94,8 +94,8 @@ theorem retains (e : Cellular.test P k = some r) : answer? P k = some r := by
 theorem stops (e : accepts P = true) (k : Nat) :
     ∃ b, answer? P k = some b ∧ (b = true ↔ Solvable P) := by
   by_cases m : conflict P = true
-  · exact ⟨false,keeps (by rw [try?,if_pos m]),iff_of_false Bool.false_ne_true (impossible m)⟩
+  · exact ⟨false,keeps (by rw [try?,ite_eq_left m]),iff_of_false Bool.false_ne_true (impossible m)⟩
   obtain ⟨b,h,z⟩ := total e k
-  exact ⟨b,keeps (by rw [try?,if_neg m]; exact h),z⟩
+  exact ⟨b,keeps (by rw [try?,ite_eq_right m]; exact h),z⟩
 
 end Matching.Project

@@ -80,7 +80,7 @@ theorem stay (a : live p i = true) : live (step p i) i = true := by
   | cons j s ih =>
     by_cases e : j = i
     · simp [seek,e]
-    · rw [seek,if_neg e]
+    · rw [seek,ite_eq_right e]
       exact ih ((List.mem_cons.mp k).resolve_left (Ne.symm e))
 
 def words (i : Nat) : Code → Paths

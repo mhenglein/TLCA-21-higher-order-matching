@@ -91,7 +91,7 @@ theorem apply_ok (cert : valid P L = true) (m : (a ⇒ b) ∈ P.palette)
   have q := (rule_at cert m).2
   rw [rules] at q
   have v := List.all_eq_true.mp q f (Table.covers _ _)
-  rw [if_pos hf] at v
+  rw [ite_eq_left hf] at v
   have p := List.all_eq_true.mp v x (Table.covers _ _)
   simpa only [hx,Bool.not_true,Bool.false_or] using p
 
@@ -104,7 +104,7 @@ theorem abstract_ok (cert : valid P L = true) (m : (a ⇒ b) ∈ P.palette)
   have v := List.all_eq_true.mp q f (Table.covers _ _)
   by_cases p : L (a ⇒ b) f = true
   · exact p
-  · rw [if_neg p,List.all_eq_true.mpr
+  · rw [ite_eq_right p,List.all_eq_true.mpr
       (fun ρ _ => List.all_eq_true.mpr (fun x _ => g ρ x))] at v
     contradiction
 

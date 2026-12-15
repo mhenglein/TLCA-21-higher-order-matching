@@ -141,7 +141,7 @@ This explains the increase in C208. No such wrapper is used here.
 
 ## Checks on the scoped branch
 
-Run from the repository root with Python 3.12 and Lean 4.33.1.
+Run from the repository root with Python 3.12 and Lean 4.36.0.
 
 ```sh
 python3.12 -B research/once_five/trials.py
@@ -156,22 +156,20 @@ python3.12 -B research/once_five/verify.py
   check on a unary family. It proves no search bound.
 * **Lean PASS.** Fresh serial elaboration of 50 modules including
   [the examples](OnceChecks.lean), warning errors enabled, Lean commit
-  `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. All 364 named theorem
+  `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`. All 364 named theorem
   audits passed, including 61 here. The union was `propext`,
   `Classical.choice`, `Quot.sound`. The example verdicts follow by
   proof, without running the full enumeration.
 * **Fresh replay PASS.** `leanchecker --fresh -v OnceChecks` on the
   combined dependency closure. Lean source digest
-  `a19b2ae3413f1584e1499f1585b7012326f7008fbc0220c6b5f468354159f1d9`
+  `0daae0ba4a5330d5a133b816fe210ea675c772230d36722f71e5d1f39dfc6b9b`
   using [the scoped verification script](verify.py).
 * **Second kernel PASS.** Run
-  `python3.12 -B research/once_five/second_kernel.py --checker "$HOME/.local/share/lean/4.36.0"`.
-  All 364 roots were present. Lean 4.36.0 and Nanoda accepted 3,480
+  `python3.12 -B research/once_five/second_kernel.py --checker "$(lean --print-prefix)"`.
+  All 364 roots were present. Lean 4.36.0 and Nanoda accepted 3,483
   declarations. Export SHA256
-  `1bc805076a211eb551014376514c0e5519b4e4efec59a655b86736db6146b401`.
-* **Not run.** Human review, the full repository suite and integration.
-  This branch has no shared register updates. The base tree has no `scripts/reproduce.py` or
-  `research/registry.json`. The scoped checks above are the evidence.
+  `d91f6c5ef7d42a7597dcffc71430bae593684c022cc2bbe9beac679eb5c3c8f0`.
+* These checks cover the original order-five proof. See the [joint replay](boundary/README.md#checks) for both endpoints.
 
 This particular compilation stops at five. An order-four callback can
 receive an order-three argument whose leading lambda binds a function. The [minimum-price proof](six/argument.md) handles this case.

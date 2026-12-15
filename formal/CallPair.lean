@@ -38,8 +38,8 @@ theorem replace_two (least : ∀ l, Missing F K h e a v l → j ≤ l)
     refine Nat.not_le_of_lt lt (least l.length ⟨b,f,d',?_,p⟩)
     intro i
     by_cases e' : l.get i = y
-    · simpa only [b,f,d',if_pos e'] using And.intro g z
-    · simpa only [b,f,d',if_neg e'] using ok (l.get i)
+    · simpa only [b,f,d',ite_eq_left e'] using And.intro g z
+    · simpa only [b,f,d',ite_eq_right e'] using ok (l.get i)
   obtain ⟨t,ut,hit⟩ := meets
   have get (i : Fin j) (p : i ≠ x) :
       Hits F e t (if i = y then u else s i) (if i = y then r else q i)
@@ -49,7 +49,7 @@ theorem replace_two (least : ∀ l, Missing F K h e a v l → j ≤ l)
     have v : Hits F e t (b k) (f k) (d' k) := hit k
     simpa only [b,f,d',ek] using v
   have rest (i : Fin j) (p : i ≠ x) (l : i ≠ y) : Hits F e t (s i) (q i) (c i) := by
-    simpa only [if_neg l] using get i p
+    simpa only [ite_eq_right l] using get i p
   refine ⟨t,ut,by simpa using get y ne.symm,rest,?_⟩
   intro both
   refine no ⟨t,ut,?_⟩

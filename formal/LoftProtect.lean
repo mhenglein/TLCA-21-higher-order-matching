@@ -16,7 +16,7 @@ theorem Protected.sub (t : Tm Δ a) (e : Env Δ Ξ)
     (p : ∀ {b} (x : Var Δ b), Protected b (fun m => e m x)) :
     Protected a (fun m => Matching.sub (e m) t) := by
   have h := assign (fun _ i => .con i) (fun _ => true) 0 (fun _ _ => rfl) t e p
-  simp only [if_true] at h
+  simp only [ite_true] at h
   exact h
 
 theorem Chain.protect (s : @Chain Γ Δ (@ρ) j a v) (d : Nat)

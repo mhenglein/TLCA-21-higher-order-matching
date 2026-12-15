@@ -97,7 +97,7 @@ theorem computes (P : (Fin n → Bool) → Bool) (u : Fin n → Bool) :
     have e : prepend (u 0) v = u := by
       funext j
       cases j using Fin.cases <;> rfl
-    cases r : u 0 <;> rw [r] at e <;> simp only [Bool.false_eq_true,if_false,if_true,e] <;>
+    cases r : u 0 <;> rw [r] at e <;> simp only [Bool.false_eq_true,ite_false,ite_true,e] <;>
       exact .refl _
 
 /-- The equivalent observation with both the head and its argument bound.
@@ -460,7 +460,7 @@ theorem change (u : Tape n) (i : Fin n) (b : Bool) :
     cases i using Fin.cases with
     | zero =>
       rw [sum,sum]
-      simp only [set,if_true,Fin.succ_ne_zero,if_false]
+      simp only [set,ite_true,Fin.succ_ne_zero,ite_false]
       cases b <;> cases u 0 <;> cases sum (n := n) (fun j => u j.succ) <;> rfl
     | succ i =>
       let w : Tape n := fun j => u j.succ
@@ -468,7 +468,7 @@ theorem change (u : Tape n) (i : Fin n) (b : Bool) :
         funext j
         simp [set,w]
       rw [sum,h,ih,sum]
-      have k : set u i.succ b 0 = u 0 := if_neg (Fin.succ_ne_zero i).symm
+      have k : set u i.succ b 0 = u 0 := ite_eq_right (Fin.succ_ne_zero i).symm
       rw [k]
       change (u 0 ^^ (if b = w i then sum w else !(sum w))) =
         if b = w i then (u 0 ^^ sum w) else !(u 0 ^^ sum w)
@@ -538,7 +538,7 @@ theorem no_merge (k : Nat) (f : Fin (2*k+1) → Fin (2*k+1))
   let t : Tape (2*k+1) := fun _ => true
   have e : set t j false ∘ f = t := by
     funext i
-    exact if_neg (fun y => h ⟨i,y⟩)
+    exact ite_eq_right (fun y => h ⟨i,y⟩)
   have p : accepts (set t j false) := by
     rw [accepts_iff,change,odd]
     rfl

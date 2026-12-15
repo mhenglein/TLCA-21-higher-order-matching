@@ -31,10 +31,10 @@ def just (q : w.F.Value D) : w.F.Value R := fun u =>
   if (w.F.table D).eq u q then q w.yes else w.fail
 
 theorem same (q : w.F.Value D) : w.just q q = q w.yes :=
-  if_pos (((w.F.table D).correct q q).mpr rfl)
+  ite_eq_left (((w.F.table D).correct q q).mpr rfl)
 
 theorem other {q u : w.F.Value D} (ne : u ≠ q) : w.just q u = w.fail :=
-  if_neg (fun h => ne (((w.F.table D).correct _ _).mp h))
+  ite_eq_right (fun h => ne (((w.F.table D).correct _ _).mp h))
 
 theorem misses (q : w.F.Value D) (nz : q w.yes ≠ w.fail) : w.root (w.just q) = w.fail := by
   change w.just q (fun x => w.just q (fun _ => x)) = w.fail
@@ -92,10 +92,10 @@ def set (x : w.F.Value T) : Env w.problem := extend (Γ := []) (a := T)
   (D := w.F.Base) x (fun i => nomatch i)
 
 theorem accepts_root : w.select w.root = (fun _ => w.out) :=
-  if_pos (((w.F.table H).correct _ _).mpr rfl)
+  ite_eq_left (((w.F.table H).correct _ _).mpr rfl)
 
 theorem only {x : w.F.Value H} (h : x ≠ w.root) : w.select x = (fun _ => w.fail) :=
-  if_neg (fun e => h (((w.F.table H).correct _ _).mp e))
+  ite_eq_right (fun e => h (((w.F.table H).correct _ _).mp e))
 
 theorem full_read (v : w.F.Value T) : read w.problem (w.set v) =
     (w.F.view D).down (v w.root) 0 := rfl

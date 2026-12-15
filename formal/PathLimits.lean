@@ -13,7 +13,7 @@ theorem again (a : Ty) (p : Paths) :
   | arr a b l r =>
     rw [arrow]
     split
-    · next m => rw [arrow,result,result,if_pos m,l,r]
+    · next m => rw [arrow,result,result,ite_eq_left m,l,r]
     · exact r _
 
 theorem intact {i : Nat} {p : Paths} {a : Ty}
@@ -23,7 +23,7 @@ theorem intact {i : Nat} {p : Paths} {a : Ty}
   | arr a b l r =>
     have x : a.result = i := last h.1
     have y : b.result = i := last h.2
-    rw [arrow,x,y,if_pos (stay m),l h.1 (stay m),r h.2 m]
+    rw [arrow,x,y,ite_eq_left (stay m),l h.1 (stay m),r h.2 m]
 
 abbrev back := (A ⇒ B) ⇒ A
 

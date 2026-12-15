@@ -24,7 +24,7 @@ theorem both (n : Nat) :
   have q := (strict n Dispatch.no).2
   have y := (solve_iff p).mpr (Dispatch.hit n)
   have z := Bool.eq_false_iff.mpr (fun h => Dispatch.miss n ((solve_iff q).mp h))
-  rw [check?,check?,if_pos p,if_pos q,y,z]
+  rw [check?,check?,ite_eq_left p,ite_eq_left q,y,z]
   exact ⟨rfl,rfl⟩
 
 theorem omitted : Solvable Reentry.problem ∧ check? Reentry.problem = none := by

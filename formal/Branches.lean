@@ -17,7 +17,7 @@ theorem skip (i : Nat) (h : 0 ≠ i) (b : Ty) (r s : Nat) :
     have z : A ≠ .atom i := fun p => h (Ty.atom.inj p)
     unfold left join
     rw [simplify,outer]
-    simp only [simplify,atApp,dif_neg z,send,nested,ren,shift]
+    simp only [simplify,atApp,dite_eq_right z,send,nested,ren,shift]
     rfl
   rw [reduce,e,ite_self]
   rfl
@@ -33,12 +33,12 @@ theorem stable (i : Nat) (b : Ty) (r s : Nat) :
       omega
     by_cases hi : 0 = i
     · subst i
-      simp only [plain,join,simplify,atApp,once,direct,atLambda,extract,dif_neg n]
+      simp only [plain,join,simplify,atApp,once,direct,atLambda,extract,dite_eq_right n]
       rfl
     have z : A ≠ .atom i := fun p => hi (Ty.atom.inj p)
     unfold plain join
     rw [simplify,outer]
-    simp only [simplify,atApp,dif_neg z,once,direct]
+    simp only [simplify,atApp,dite_eq_right z,once,direct]
     rfl
   rw [reduce,e,ite_self]
   rfl

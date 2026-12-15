@@ -111,7 +111,7 @@ theorem point (z : Stable P (budget P H) j)
     have a : left K 0 ≤ H := Nat.le_trans (List.length_filter_le _ _) (Nat.le_trans k w)
     have b := Nat.mul_le_mul_right (block P) a
     rw [budget,Nat.succ_mul]
-    simp only [fee,Charge,if_true,Ty.arity]
+    simp only [fee,Charge,ite_true,Ty.arity]
     omega
   have h := (compile z K t u' _ _ env g 0).1 l' v (by change 1 ≤ 3; decide) true charge
   exact ⟨_,closeCan Γ z m o h,((open_feed _ A).trans (q.trans orig.symm)).same_nf⟩

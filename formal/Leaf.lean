@@ -17,15 +17,15 @@ theorem absent (t : Tm [] b) (r : b.result ≠ i) (h : clearBelow i (nf t) = tru
     | lam _ ih => exact ih (d+1) m
     | app _ _ _ l k =>
       simp only [clearBelow,Bool.and_eq_true,decide_eq_true_eq] at m
-      simp only [matchesAt,mark,if_neg m.1,l d m.2.1,k d m.2.2,Bool.and_self]
-  rw [usable,mark,if_neg r,walk _ _ h]
+      simp only [matchesAt,mark,ite_eq_right m.1,l d m.2.1,k d m.2.2,Bool.and_self]
+  rw [usable,mark,ite_eq_right r,walk _ _ h]
   rfl
 
 theorem available (t : Tm [] (.atom i)) (h : clearBelow i (nf t) = true) :
     can i t = true := by
   apply (selection _ _).mpr
   refine ⟨t,?_⟩
-  rw [usable,mark,Ty.result,Ty.arity,if_pos rfl,matchesAt]
+  rw [usable,mark,Ty.result,Ty.arity,ite_eq_left rfl,matchesAt]
   have e : atDepth t 0 = nf t := rfl
   rw [e,h,decide_eq_true rfl]
   rfl

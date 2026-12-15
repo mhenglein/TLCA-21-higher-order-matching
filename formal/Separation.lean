@@ -32,9 +32,9 @@ theorem later (C D : Scope K Γ b) (f : Tm Γ (a ⇒ b)) (r : Roles Γ)
   split
   · exact ⟨Nat.le_refl _,fun _ => rfl⟩
   · by_cases e : D.cut = (D.right f).cut
-    · rw [if_pos e,if_pos (p e)]
+    · rw [ite_eq_left e,ite_eq_left (p e)]
       exact ⟨h.1,by simp⟩
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       split
       · exact ⟨v,by simp⟩
       · exact ⟨Nat.le_refl _,by simp⟩

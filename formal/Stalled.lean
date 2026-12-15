@@ -57,7 +57,7 @@ theorem lower (n j k : Nat) (t : Tm (stack j) A) (l : Long t)
     rw [eq] at p o
     have v := next d
     have q : follow C r m (.var (mainVar j)) = some 1 := by
-      rw [follow,if_neg,if_pos v.1,e]
+      rw [follow,ite_eq_right,ite_eq_left v.1,e]
       simp [Visibility.fixed,ordinary,show R.result = A.result from rfl]
     simp only [Frontier.check,Bool.and_eq_true,q,Visibility.fixed,ordinary] at p
     have w := ih (j+1) u hu (advance n j u o) _ v.2 (Visibility.more r false)

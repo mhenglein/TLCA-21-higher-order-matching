@@ -31,7 +31,7 @@ theorem drive (p : Inside F K h (a ⇒ b ⇒ b) H) (s : Inside F K h b z)
   | zero =>
     have eq : stage (m := m) z v 0 = fun _ => z := by
       funext j
-      exact if_neg (by omega)
+      exact ite_eq_right (by omega)
     rw [eq]
     exact supply (.fixed s)
   | succ t ih =>
@@ -52,8 +52,8 @@ theorem repeated (p : Inside F K h (a ⇒ b ⇒ b) H) (s : Inside F K h b z)
   refine ⟨_,test (drive p s same hold move m (Nat.le_refl _)) u,?_⟩
   intro j hj
   rw [CallHead.at_slot,CallHead.at_slot]
-  have e : stage z v m j = v := if_pos ⟨hj,by omega⟩
-  have r : stage z v m (0 : Point m) = z := if_neg (by simp)
+  have e : stage z v m j = v := ite_eq_left ⟨hj,by omega⟩
+  have r : stage z v m (0 : Point m) = z := ite_eq_right (by simp)
   rw [e,r]
   exact flips
 

@@ -19,7 +19,7 @@ def again (x : Var Γ (U i)) (d : Nat) (u : Patch Γ (.atom i)) : Patch Γ (.ato
 theorem Plan.again (h : s x) (p : Plan A s (d+1) n true t u) :
     Plan A s d (1+n) q (.app (.var x) t) (RepeatHead.again x d u) := by
   constructor
-  · simp only [RepeatHead.again,p.all,full,if_true]
+  · simp only [RepeatHead.again,p.all,full,ite_true]
   · intro L
     obtain ⟨l,g,j⟩ := p.save L
     have b := left_le L d
@@ -27,13 +27,13 @@ theorem Plan.again (h : s x) (p : Plan A s (d+1) n true t u) :
     dsimp only [RepeatHead.again]
     rw [Visit.both_sizes,show size (.var x) = 1 from rfl]
     by_cases k : d ∈ L
-    · rw [if_pos k] at b
-      rw [if_pos (show enable L d = true from decide_eq_true k)]
+    · rw [ite_eq_left k] at b
+      rw [ite_eq_left (show enable L d = true from decide_eq_true k)]
       refine ⟨Visit.ends (.base (.app (.var _) l)),⟨trivial,g⟩,?_⟩
       rw [Visit.both_sizes,show size (.var x) = 1 from rfl]
       omega
-    · rw [if_neg k] at b
-      rw [if_neg (show enable L d ≠ true from fun y => k (of_decide_eq_true y))]
+    · rw [ite_eq_right k] at b
+      rw [ite_eq_right (show enable L d ≠ true from fun y => k (of_decide_eq_true y))]
       exact ⟨Visit.ends l,g,by omega⟩
   · intro m e w b
     have v : Fits s (d+1) n m e w :=

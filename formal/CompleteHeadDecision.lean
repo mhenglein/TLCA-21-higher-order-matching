@@ -46,6 +46,6 @@ theorem retains (p : Relay.answer? P = some b) : answer? P = some b := by
 
 theorem total (p : guard P flat = true) :
     ∃ b, answer? P = some b ∧ (b = true ↔ Solvable P) :=
-  ⟨_,by rw [answer?,if_pos p],auto p⟩
+  ⟨_,by rw [answer?,ite_eq_left p],auto p⟩
 
 end Matching.CompleteHead

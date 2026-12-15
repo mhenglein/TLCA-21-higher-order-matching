@@ -42,7 +42,7 @@ theorem switch (d : Nat) (a : GoodAt u) (b : GoodAt v) (p : ∀ m, Smaller (v m)
       intro m j
       have r := y m (fun _ h => j _ (List.mem_cons_of_mem _ h))
       change (if m d then u m else v m) = u full
-      rw [if_pos (j d List.mem_cons_self),← h m,r,h]
+      rw [ite_eq_left (j d List.mem_cons_self),← h m,r,h]
 
 variable {i k : Nat} {w : Family (Callback i k)}
 

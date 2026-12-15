@@ -12,13 +12,13 @@ theorem growing (n : Nat) :
     answer? (Recall.instanceAt n) = some true := by
   have p : guard (Recall.instanceAt n) flat = true := rfl
   have h := (auto p).mpr (Recall.unbounded n).1
-  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,if_pos p,h]⟩
+  exact ⟨p,(Recall.exact_live n _).mp h,by rw [answer?,ite_eq_left p,h]⟩
 
 theorem reentry :
     guard Demand.Reentry.problem flat = true ∧
     answer? Demand.Reentry.problem = some true := by
   have p : guard Demand.Reentry.problem flat = true := rfl
-  exact ⟨p,by rw [answer?,if_pos p,(auto p).mpr Demand.Reentry.outside.1]⟩
+  exact ⟨p,by rw [answer?,ite_eq_left p,(auto p).mpr Demand.Reentry.outside.1]⟩
 
 abbrev J := H ⇒ A
 abbrev U := J ⇒ A
@@ -62,8 +62,8 @@ theorem nested :
   have y : guard boxYes flat = true := rfl
   have n : guard boxNo flat = true := rfl
   refine ⟨rfl,rfl,rfl,y,n,?_,?_⟩
-  · rw [answer?,if_pos y,(auto y).mpr box_possible]
-  · rw [answer?,if_pos n,Bool.eq_false_iff.mpr (fun e => box_impossible ((auto n).mp e))]
+  · rw [answer?,ite_eq_left y,(auto y).mpr box_possible]
+  · rw [answer?,ite_eq_left n,Bool.eq_false_iff.mpr (fun e => box_impossible ((auto n).mp e))]
 
 abbrev Two := Choice.Duo ⇒ A
 def incompatible : Problem :=
@@ -97,7 +97,7 @@ theorem wildcard_yes :
   have s : Solvable wildcard :=
     ⟨push (.lam (.app (.app (.var .vz) (.lam (.app (.var .vz) (.con 0)))) (.lam (.con 0)))) empty,
       conv_iff.mpr rfl⟩
-  refine ⟨?_,p,by rw [answer?,if_pos p,(auto p).mpr s]⟩
+  refine ⟨?_,p,by rw [answer?,ite_eq_left p,(auto p).mpr s]⟩
   intro h
   cases h
 

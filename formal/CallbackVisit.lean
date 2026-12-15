@@ -29,7 +29,7 @@ theorem follow_skip (h : j ∉ a) (b : Word m) (g : Cell → Cell) (x : Cell) :
   | cons p w ih =>
     obtain ⟨e,u⟩ := not_or.mp (mt List.mem_cons.mpr h)
     rw [List.cons_append,follow]
-    simp only [if_neg (Ne.symm e),ih u]; rfl
+    simp only [ite_eq_right (Ne.symm e),ih u]; rfl
 
 theorem follow_back (r : Row m) (u : j ∉ a) (v : j ∉ b) (x : Cell) :
     follow r j (a ++ j :: b) id x = pivot r a j b := by

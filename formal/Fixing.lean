@@ -35,7 +35,7 @@ theorem meaning (F : Image) (s : Key) (u : Tm [] s.1) :
   by_cases e : s.1 = d
   · subst d
     by_cases h : s.2 = n <;> simp only [interp,update,set,h,↓reduceDIte,↓reduceIte]
-  · simp only [interp,update,set,dif_neg e]
+  · simp only [interp,update,set,dite_eq_right e]
 
 theorem apply_slot (F : Image) (s : Key) (u : Tm [] s.1)
     (r : Tm [] (.atom i ⇒ c)) :
@@ -54,8 +54,8 @@ theorem extend_fix {K : Sig} {F : Image} (h : Fixes K F) (s : Key) (u : Tm [] s.
   have e := h d n (fun m => p (List.mem_cons_of_mem _ m))
   by_cases k : s.1 = d
   · have q : s.2 ≠ n := fun z => p (List.mem_cons.mpr (Or.inl (Prod.ext k z).symm))
-    simp only [update,dif_pos k,if_neg q,e]
-  · simp only [update,dif_neg k,e]
+    simp only [update,dite_eq_left k,ite_eq_right q,e]
+  · simp only [update,dite_eq_right k,e]
 
 theorem specialize_all (K : Sig) (r : Tm [] (.atom i ⇒ c))
     (h : Solvable (Factor.decoder (abstractAll K r))) :

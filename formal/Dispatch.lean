@@ -90,8 +90,8 @@ theorem miss (n : Nat) : ¬ Solvable (task n no) := by
   have inside : symbols no ⊆ K := fun _ m => m
   rw [trim_fix inside] at q
   have p : (Binary,5) ∈ K := List.mem_cons_self
-  simp only [lhs,send,trim,if_pos p,if_neg (outside 1 (Or.inl rfl)),
-    if_neg (outside 2 (Or.inr rfl)),sub] at q
+  simp only [lhs,send,trim,ite_eq_left p,ite_eq_right (outside 1 (Or.inl rfl)),
+    ite_eq_right (outside 2 (Or.inr rfl)),sub] at q
   have z := q.same_nf
   let u : Tm [] (Want a) := trim K (σ .vz)
   let v : Tm [] (Feed a) := .lam (.app (.var .vz) (spare _ a))

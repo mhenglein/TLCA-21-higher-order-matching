@@ -85,7 +85,7 @@ at a function type. Its arguments are allowed to vary. -/
 theorem exception (h : Bare a v) (n : Nat) (u : Obj a) : Safe a (altered v n u) := by
   induction a with
   | atom =>
-    exact cut_head n h (fun _ ne => if_neg ne)
+    exact cut_head n h (fun _ ne => ite_eq_right ne)
   | arr a b _ ih =>
     rw [Safe]
     intro x g

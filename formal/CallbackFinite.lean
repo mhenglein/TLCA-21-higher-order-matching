@@ -54,9 +54,9 @@ theorem thin_skip (e : thin s w = p :: a) : thin (p :: s) w = a := by
   | cons j w ih =>
     rw [thin] at e
     split at e
-    · next h => rw [thin,if_pos (List.mem_cons_of_mem _ h)]; exact ih e
+    · next h => rw [thin,ite_eq_left (List.mem_cons_of_mem _ h)]; exact ih e
     · cases e
-      rw [thin,if_pos List.mem_cons_self]
+      rw [thin,ite_eq_left List.mem_cons_self]
 
 theorem thin_add (e : thin s w = a) : Covered (a.reverse ++ s) w := by
   intro j u
@@ -66,7 +66,7 @@ theorem thin_add (e : thin s w = a) : Covered (a.reverse ++ s) w := by
 
 theorem thin_at (a b : Word m) (e : p ∉ a) :
     thin [] (a ++ p :: b) = thin [] a ++ p :: thin (p :: (thin [] a).reverse) b := by
-  rw [thin_join,List.append_nil,thin,if_neg (fun t => e (thin_mem.mp (List.mem_reverse.mp t)).1)]
+  rw [thin_join,List.append_nil,thin,ite_eq_right (fun t => e (thin_mem.mp (List.mem_reverse.mp t)).1)]
 
 theorem thin_stop (n : ¬Open d r w) : ¬Open d r (thin [] w) :=
   fun g => n fun j m => g _ (thin_mem.mpr ⟨m,by simp⟩)

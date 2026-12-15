@@ -33,7 +33,7 @@ theorem switch (h : a.order ≤ 2) (l : Long t) (g : 2 ≤ size t)
     Safe 1 a (fun m => if m j then t else u) := by
   apply (fixed h l).pay [j] g
   intro m k
-  rw [if_pos (k _ List.mem_cons_self)]
+  rw [ite_eq_left (k _ List.mem_cons_self)]
   exact .refl _
 
 end Matching.SelectorUse

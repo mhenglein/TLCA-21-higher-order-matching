@@ -165,4 +165,16 @@ theorem under_lam (t : Tm (a :: Γ) b) (σ : Sub Γ Δ) (ρ : Ren Δ Ξ) (s : Tm
     simp only [push, slift, ren_ren, sub_ren, rlift, shift, single, vars]
     exact (sub_ren (σ x) ρ vars).symm.trans (sub_id _)
 
+-- Keep the original constructive list membership tests in this namespace.
+-- Lean 4.36 otherwise uses order instances that depend on Classical.choice.
+scoped instance (priority := high) lawfulNatBEq : LawfulBEq Nat where
+  rfl := by simp [BEq.beq]
+  eq_of_beq := of_decide_eq_true
+
+scoped instance (priority := high) finBEq {n : Nat} : BEq (Fin n) :=
+  instBEqOfDecidableEq
+
+scoped instance (priority := high) lawfulFinBEq {n : Nat} : LawfulBEq (Fin n) :=
+  instLawfulBEq
+
 end Matching

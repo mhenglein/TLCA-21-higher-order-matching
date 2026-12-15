@@ -17,7 +17,7 @@ theorem lift_bill (t : Tm Γ a) (ρ : Ren Γ Δ) (g : m ≤ Γ.length) (k : m �
     apply ih (rlift (b := a) ρ) (Nat.le_succ_of_le g) (Nat.le_succ_of_le k)
     intro _ x
     cases x with
-    | vz => simp only [rlift,tax,Var.level,if_neg (Nat.not_lt_of_le k),if_neg (Nat.not_lt_of_le g)]
+    | vz => simp only [rlift,tax,Var.level,ite_eq_right (Nat.not_lt_of_le k),ite_eq_right (Nat.not_lt_of_le g)]
     | vs x => exact u x
 
 def Expand (m : Nat) (K : List Nat) (d : Nat) (S : Sig) (t : Tm Γ a) :=
@@ -32,7 +32,7 @@ theorem eta_head (a : Ty) :
     intro Γ d t h u w q
     have v := Nat.le_succ_of_le w
     have i : bill m K (d+1) (.var (.vz : Var (a :: Γ) a)) = 0 := by
-      simp only [bill,tax,Var.level,if_neg (Nat.not_lt_of_le w),ite_self]
+      simp only [bill,tax,Var.level,ite_eq_right (Nat.not_lt_of_le w),ite_self]
     obtain ⟨s,e,g,p,z⟩ := l (Γ := a :: Γ) _ (.var .vz) trivial v i
     have x := Ground.ren_shape t (shift (a := a)) u
     have j : bill m K d (.app (ren shift t) s) = 0 := by

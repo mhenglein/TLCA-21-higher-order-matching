@@ -153,7 +153,7 @@ theorem skip (p : Ready B rest v) (keep : Root d → Bool)
     · exact p.guard h
     · rfl
   · unfold filter
-    rw [if_pos yes]
+    rw [ite_eq_left yes]
     exact p.finish
 
 /-! A candidate needs only two options. It can return the supplied

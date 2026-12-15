@@ -12,7 +12,7 @@ import tempfile
 
 def options(parser, *, fresh_only=False):
     parser.add_argument("-j", "--jobs", type=int, default=min(4, os.cpu_count() or 1),
-                        help="parallel Lean processes (default up to 4, each with two threads)")
+                        help="parallel Lean processes (default up to 4, each with one thread)")
     if fresh_only:
         parser.set_defaults(reuse=False, edit=False)
         return
@@ -39,7 +39,7 @@ def imports(source):
     return deps
 
 
-def compile_all(paths, folder, lean, version, run, args, *, flags=("-j2", "-DwarningAsError=true"),
+def compile_all(paths, folder, lean, version, run, args, *, flags=("-j1", "-DwarningAsError=true"),
                 cache_group=""):
     """Use an isolated output directory even when reading a trusted local cache."""
     if args.jobs < 1:

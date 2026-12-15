@@ -51,7 +51,7 @@ theorem Chain.begin (s : @Chain Γ Δ (@ρ) j a v) (d : Nat) (p : Mask) :
   | lam _ ih => exact Covered.lam ih
   | @test _ a i _ j ρ s g y =>
     intro Ξ τ e f h k _
-    simp only [first,second,full,if_true,Held.term h,Held.term k]
+    simp only [first,second,full,ite_true,Held.term h,Held.term k]
     have b : Below d (a ⇒ .atom i) (if p j then y else erase d y)
         (if p j then y else proxy d s (erase d y)) := by
       split

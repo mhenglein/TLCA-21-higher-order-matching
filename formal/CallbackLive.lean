@@ -10,7 +10,7 @@ theorem Shape.plug_contains (l : k ∈ t.holes) (h : d ∈ x.holes) :
   | name => cases l
   | hole j =>
     obtain rfl := List.mem_singleton.mp l
-    rw [Shape.plug,if_pos rfl]; exact h
+    rw [Shape.plug,ite_eq_left rfl]; exact h
   | lam _ ih | mark _ _ ih => exact ih l
   | app _ _ _ ih iu => exact List.mem_append.mpr ((List.mem_append.mp l).imp ih iu)
 

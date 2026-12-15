@@ -105,7 +105,7 @@ theorem fundamental (t : Tm Γ a) (q : Bool) (e f : Assignment Tree Γ)
     | zero => rw [Nat.eq_zero_of_le_zero l]; exact zero _ _ _
     | succ m =>
       have p := h x
-      simp only [gap,if_pos, Nat.sub_zero] at p
+      simp only [gap,ite_eq_left, Nat.sub_zero] at p
       simpa only [out,cut,ite_self,eval] using p
   | @con Γ a i =>
     cases m with

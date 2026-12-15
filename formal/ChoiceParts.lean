@@ -43,7 +43,7 @@ theorem direct_app (h : Direct e f n) : Direct e (.app f u) n := by
   refine ⟨h.1,h.2.1,?_,?_⟩
   · intro s
     rw [eval,h.2.2.1]; rfl
-  · rw [parts,calls,if_pos h.1]
+  · rw [parts,calls,ite_eq_left h.1]
 
 theorem fixed_app (h : Fixed e f n) (p : Solved e u n) : Fixed e (.app f u) n := by
   obtain ⟨d,r,c,g,l,v⟩ := h

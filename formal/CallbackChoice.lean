@@ -13,7 +13,7 @@ theorem kept (e : Env Γ) (eq : e y = value false (names false) t)
     readings e (replaceAt y g w j n X) k =
       host (value false (names false) t) (table e w j X k) := by
   unfold readings replaceAt extra
-  rw [if_neg ne,eval_rows]
+  rw [ite_eq_right ne,eval_rows]
   exact congrArg (fun a => host (i := i) a (table e w j X k)) eq
 
 theorem changed (e : Env Γ) (eq : e y = value false (names false) t)

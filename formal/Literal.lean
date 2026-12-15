@@ -20,11 +20,11 @@ theorem all_fixed (v : Tm Γ (.atom i)) (r : Nat) (h : Solvable (problem v (.con
       unfold usable mark
       by_cases e : i = a.result
       · subst i
-        simp only [Ty.result,if_true]
+        simp only [Ty.result,ite_true]
         change (true && matchesAt _ _ (some 0) 0 (.con r)) = true
         rw [matchesAt,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq]
         exact ⟨rfl,rfl,rfl⟩
-      · erw [if_neg e]
+      · erw [ite_eq_right e]
         rfl
     obtain ⟨σ,u⟩ := h
     let x := fixed [] a (.con r)

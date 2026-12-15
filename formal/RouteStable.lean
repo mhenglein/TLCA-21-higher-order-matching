@@ -20,12 +20,12 @@ theorem Focus.changeBudget {d' : Nat} {h' : 2 ≤ d'}
   have eq (m) : ask F a f (Q m) = F.read (if number k < m then x else y) n := by
     have t : get F k (Q m) = constant F (if number k < m then x else y) b := by
       unfold Q
-      rw [entry,if_pos p.1]
+      rw [entry,ite_eq_left p.1]
     rw [← at_slot,p.fixed fit t]
     exact congrArg (F.read _) (v.ok a m).2
   have j : Jump F a n x y c f (number k) := by
     change ask F a f (Q _) = some c ∧ ask F a f (Q _) ≠ some c
-    rw [eq,eq,if_pos (Nat.lt_succ_self _),if_neg (Nat.lt_irrefl _),v.miss]
+    rw [eq,eq,ite_eq_left (Nat.lt_succ_self _),ite_eq_right (Nat.lt_irrefl _),v.miss]
     exact ⟨v.hit,by simp⟩
   obtain ⟨t,l,r,z⟩ := focus_jump fit' u v j
   cases Routes.unique l k r

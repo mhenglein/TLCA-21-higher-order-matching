@@ -84,7 +84,7 @@ def run (k : Nat) (v : Shape → Shape) : Shape → Shape
 theorem plug_absent {x : Shape} (p : k ∉ t.holes) : plug k x t = t := by
   induction t with
   | name => rfl
-  | hole i => simp only [holes,List.mem_singleton] at p; rw [plug,if_neg (Ne.symm p)]
+  | hole i => simp only [holes,List.mem_singleton] at p; rw [plug,ite_eq_right (Ne.symm p)]
   | lam _ ih => rw [plug,ih p]
   | mark _ _ ih => rw [plug,ih p]
   | app _ _ _ ih iu =>
@@ -100,7 +100,7 @@ theorem run_absent {v : Shape → Shape} (p : k ∉ t.labels) : run k v t = t :=
     rw [run,ih p.1,iu p.2]
   | mark i t ih =>
     simp only [labels,List.mem_cons,not_or] at p
-    rw [run,if_neg (Ne.symm p.1),ih p.2]
+    rw [run,ite_eq_right (Ne.symm p.1),ih p.2]
 
 end Shape
 end Matching.Callback

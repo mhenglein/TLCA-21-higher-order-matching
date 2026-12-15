@@ -57,10 +57,10 @@ theorem count (p : Probe n) (l : Tape n) (f : U) :
     by_cases u : p.2 = some i
     · simp [tally,play,pick,u,power]
     · by_cases v : p.1 = i
-      · simp only [play,ih,tally,if_neg u,if_pos v,power]
-        simp only [pick,if_neg u,if_pos v]
-      · simp only [play,ih,tally,if_neg u,if_neg v]
-        simp only [pick,if_neg u,if_neg v,id]
+      · simp only [play,ih,tally,ite_eq_right u,ite_eq_left v,power]
+        simp only [pick,ite_eq_right u,ite_eq_left v]
+      · simp only [play,ih,tally,ite_eq_right u,ite_eq_right v]
+        simp only [pick,ite_eq_right u,ite_eq_right v,id]
 
 theorem factors (ps : List (Probe n)) (l : Tape n) :
     ∃ r, chain (pureWord l) ps = power F r ∧

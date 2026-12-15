@@ -42,7 +42,7 @@ theorem parts (m : Mark) (t : Tm Γ a) : width t = old m t + recent m t := by
   | nil => rfl
   | cons i l ih =>
     cases e : fresh m i <;> simp only [List.filter_cons,before,e,Bool.not_true,
-      Bool.not_false,if_true,Bool.false_eq_true,if_false,List.length_cons] <;> omega
+      Bool.not_false,ite_true,Bool.false_eq_true,ite_false,List.length_cons] <;> omega
 
 theorem filtered (g : Nat → Bool) {t : Tm Γ a} {u : Tm Γ b} (h : refs u ⊆ refs t) :
     ((active u).filter g).length ≤ ((active t).filter g).length :=
