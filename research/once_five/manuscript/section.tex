@@ -1,0 +1,213 @@
+% Insert after the fifth-order section. The standalone preview supplies
+% the same order and equality notation. Proof links point to a fixed revision.
+\providecommand{\oncebreak}{\par}
+\newcommand{\onceproof}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7643de2cae88a7c3e8fe9ce9b5e5841fd995dfb7/#1}{#2}}
+\section{One occurrence in higher-order matching}\label{sec:once-six}
+
+\textbf{Theorem.}
+Suppose the left side of one matching equation has just one unknown
+$X$, occurring once in its $\beta$-normal, $\eta$-long form.
+Matching modulo $\beta\eta$ is decidable if $\ord(X)\leq 6$.
+At order seven it is undecidable, even with one literal occurrence,
+one atom, no input constants and the fixed target
+$\lambda f^{o\to o}\,x^o.\,f\,x$.
+
+Here $\ord(o)=1$ and $\ord(A\to B)=\max(1+\ord(A),\ord(B))$.
+The decision procedure allows any finite collection of atoms, rigid
+constants of any order and any closed target. In both parts a witness may
+use extra types and rigid symbols. Bound variables can be copied or
+discarded. In particular, the single occurrence of $X$ in
+$\lambda f\,x.\,X\,a$ puts no limit on how many times a witness calls $a$.
+
+\subsection{One experiment}
+
+Normalize with $X$ free. Follow its unique occurrence to the head of a
+fully applied subterm of atomic type. All heads above this subterm are
+variables bound on the path or rigid constants. Compare abstractions,
+heads and sibling subtrees with the corresponding target parts. They
+cannot change under substitution for $X$. After rejecting any mismatch
+we have one test
+\[
+                 X\,A_1\cdots A_r \eqb B .
+\]
+The path introduces fresh names, available in the $A_i$ and $B$ but
+forbidden to the witness. Let $H$ count variable and constant occurrences
+in the long target, including those under binders. Then $B$ has at most
+$H$ such heads.
+
+Write a solution as $\lambda y_1\cdots y_r.\,t$. Replace any extra
+symbols in it by functions returning a spare constant of the result
+atom. This preserves the equation by substitution, and also lets us
+close any extra free parameters. Let $A_i^0$ be $A_i$ with free path
+names replaced by such functions. Keep input constants and every local
+binder. For example, if $A_i=\lambda k.\,k\,x$ then $A_i^0=\lambda k.\,k\,\star$.
+A callback which ignores its argument can still return a needed value.
+
+\textbf{Lemma.} At every order, if the test at this one tuple succeeds,
+it has a $\beta$-normal body $t$ with at most $H$ occurrences of the $y_i$
+in total.
+
+\emph{Proof.}
+Replace each $y_i$ in a prospective body by
+$D_i=(\lambda z.\,A_i^0)\,\star$, with $z$ fresh of ground type. Minimize
+the maximum length of a $\beta$-reduction from this auxiliary term over
+all successful bodies, including those with redexes. Strong normalization
+and finite branching modulo renaming make the price finite. A redex in
+$t$ would permit a step in the auxiliary term and a cheaper successful
+body. Thus the minimum is $\beta$-normal.
+
+Give every occurrence of a $y_i$ its own label. Insert $A_i$ there with
+its free path names indexed by this label. Normalize. Forgetting indices
+preserves conversion and long form, so the result becomes $B$. At most
+$H$ labels survive. For an absent label, restore all other names and
+replace just its names by the spare functions. The answer stays $B$,
+even if evaluation copied that site. This replaces one $y_i$ in $t$
+by $A_i^0$, contracting the corresponding $D_i$ in the auxiliary term.
+Minimality excludes this step.\hfill$\square$
+
+For Church one, $H=2$. This bounds a suitable body's parameter sites,
+even when evaluation duplicates them. With two tests the very same
+site might need two different replacements $A_i^0$. The proof then
+fails. The \onceproof{research/once_five/rigid/RigidSites.lean}{Lean proof}
+uses a decreasing numerical interpretation in place of maximum reduction
+length.
+
+\oncebreak
+\subsection{From the occurrence bound to a decision}
+
+Assume $\ord(X)\leq 6$. Let $L$ be the largest arity among subtypes of the unknown and the input
+constants. Arity counts domains down the right-hand arrow chain.
+Expand the minimum body to long form. This introduces fresh binders and
+preserves the original parameter occurrences. The subformula property
+places every subterm type in this finite set of types. A ground spare
+can occur only at a required atom.
+
+\textbf{Counting function binders.}
+In the absence of input constants, each parameter $y_i$ has order at
+most five. Its argument has order at most four, so that argument's
+leading lambdas bind locals of order at most three. An argument to any
+such local has order at most two and binds only ground variables.
+Thus each block that adds a function variable is either the initial
+block or lies under a parameter head. On any branch there are at most
+$(H+1)L$ function binders. Ground binders remain unrestricted.
+
+With input constants, call a head rigid if it is a constant or a
+variable introduced by the initial lambdas of an argument to a rigid
+head. Count strict rigid ancestors to define rigid depth. By the
+\onceproof{research/rigid.md}{rigid layer lemma}, some $k\leq H$ allows
+us to replace every fully applied rigid head at rigid depth $k$,
+including its arguments, by a ground spare. The answer at the actual
+tuple $A_1,\ldots,A_r$ stays the same.
+
+Here is the counting argument for that lemma. Compare the uncut
+evaluation with the family of evaluations indexed by the cut depth.
+At ground type require that at each readback depth the list of
+exceptions has length at most the uncut head count. At arrows require
+preservation on argument families satisfying the same condition.
+Reflected neutral heads reserve one unit of this budget. Applying them
+adds the exception lists of their quoted arguments and preserves that
+unit. Quoting a function supplies a fresh reflected variable. Induction
+on types therefore gives the ground bound after readback. In the
+induction over a long term a rigid head can spend its reserved unit
+on the exceptional index for its own cut. The binders in its quoted
+arguments are reflected and have their own reserve. Ordinary heads use
+only preservation. Thus at most $H$ indices can change the answer.
+
+The cut introduces no parameter sites. The surviving rigid heads add
+at most $HL$ function binders per branch. Every other local still has
+order at most three. Consequently
+\[
+                  N=(2H+1)L
+\]
+bounds the maximum number of function binders on a branch of some
+solution. This maximum is called \texttt{Ground.expense} in Lean.
+
+\textbf{Stopping.}
+Apply the \onceproof{research/fourth.md}{ground support theorem} with
+this $N$. It gives a computable width $W$ for the finite model of the
+target. At most $N$ function variables and a bounded selection of ground
+variables suffice at each judgement. The bound is uniform over the
+finite list of assignments to the function variables. Omitted ground
+variables can be replaced by spares while preserving agreement in the
+model, after renaming back.
+
+List all semantic tables at judgements of width at most $W$, recording
+the type, context and syntactic class. Let $D$ be the length of this
+list. The subsets realized by syntax of increasing depth have a pair
+of equal consecutive stages $j,j+1$ with $j\leq D$. Induction on
+the original term packs the context at a binder, rebuilds each
+constructor up to depth $j+1$ and uses the equality to return to depth
+$j$. Agreement composes and preserves a successful target readback.
+Thus enumerating actual long terms through $D$ and checking conversion
+decides the equation. No test for definability of arbitrary tables is
+needed.
+
+\oncebreak
+\subsection{Why seven is sharp}
+
+At order seven a parameter may bind an order-four local through its
+argument. For $U=o\to o$ a local $c:(U\to o)\to o$ permits
+$c\,(\lambda u_1.\,c\,(\lambda u_2.\,\cdots))$.
+The lemma still bounds parameter occurrences, but this chain can
+introduce arbitrarily many function variables below a single one.
+
+The order-seven reduction uses
+\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Takeshi Tsukada's
+reduction from binary Post correspondence}, the
+\onceproof{research/fixed_target/FixedIdentity.lean}{fixed-target product}
+and the \onceproof{research/fixed_target/FixedOnce.lean}{one-call construction}.
+Recall how the orders arise. Tsukada's rows use a common unknown
+$X:T$ of order five, a base $a$ and a step $s$. For a row with left
+side $M$ put
+\[
+ q=\lambda f\,x.\,(\lambda X.\,M[s:=f,a:=x])\,(Y\,f\,x),
+ \qquad Y:(o\to o)\to o\to T .
+\]
+Use $q$ as a factor if the target is $s\,a$, and its Church successor
+if the target is $a$. Form their Church product $Q[Y]$ with multiplication
+$\lambda m\,n\,g.\,m\,(n\,g)$ and unit Church one. A source
+solution can abstract $s,a$ to supply $Y$. Conversely, a closed product
+equal to Church one forces each factor to be Church one. In long form
+a closed factor either iterates its step on its own endpoint or ends
+in a rigid head. A product returning exactly one step on its endpoint
+requires every factor to pass the endpoint and the product of the
+iteration counts to be one. The
+\onceproof{research/fixed_target/FixedFactor.lean}{row proof} recovers
+the same source witness from $Y\,s\,a$ in every row, using the typed
+collapse of extra atoms and symbols.
+
+Write $S$ for the type of $Y$ and $I=\lambda z^o.\,z$. The final test is
+\[
+ \lambda f\,x.\,Z\,(\lambda y^S.\,Q[y]\,I\,(Q[y]\,f\,x))
+           \eqb \lambda f\,x.\,f\,x .
+\]
+The checker takes an order-five candidate, hence has order six.
+Passing it to $Z:(S\to o)\to o$ gives order seven. The printer binds
+the two uses of $Q[y]$ with a lambda. Only $Z$ is unknown and it
+occurs once before and after normalization.
+
+If $t$ passes the product test, take $Z=\lambda k.\,k\,t$.
+For the converse assume no closed input passes. Interpret $x$ as zero,
+$f$ as successor preserving failure, and all rigid symbols as functions
+returning failure. Call a ground value safe if it differs from one.
+At arrows require preservation of safe arguments represented by terms
+in $f,x$. Substitution proves representability and induction on terms
+proves safety under safe, represented assignments.
+
+Suppose the checker returns one on a safe argument represented by $u$.
+Then $v=Q[u]$ is safe. As $v\,I$ is safe, $v\,f\,x$ must already be one,
+and $v\,I\,1=1$. Also $v\,I$ cannot return one on failure. In long
+form $v$ applies a word of its own step and captured $f$ to an endpoint.
+A rigid endpoint gives failure. A captured endpoint would ignore the
+local endpoint. Both are excluded. The identity test now rules out each
+captured $f$, so the word has precisely one local step. Replacing the free $f,x$
+in $u$ by rigid symbols now gives a closed solution, a contradiction. The checker is therefore
+safe. This excludes every closed $Z$, including nested calls.
+
+The \onceproof{research/once_five/boundary/PrintedOrder.lean}{combined
+theorem} checks maximum subterm orders seven and three for the printed
+sides. The \onceproof{research/once_five/rigid/RigidSix.lean}{positive
+algorithm} puts no bound on that maximum. Lean checks a Boolean
+function on typed syntax on the positive side and the impossibility
+of a deciding tape machine on the negative side. The finite search
+bound proves termination and can be extremely large.

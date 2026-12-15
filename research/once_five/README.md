@@ -1,9 +1,23 @@
-# One occurrence through order six
+# The one-occurrence boundary
 
-**The first undecidable order is seven for Church one.** See the
-[order-six theorem and checks](six/README.md), [ordinary proof](six/argument.md),
-[prior work](literature.md) and [review record](six/review.md).
-The earlier proof below reaches five by a different argument.
+**Decidable up to order six. Undecidable at seven.** The negative side
+already holds for one equation, one atom, no input constants and the
+fixed target Church one, `λf x. f x`. The unknown occurs exactly once
+both literally and in the β-normal η-long left side. The positive side
+needs only the normalized count and works for every closed target.
+
+* [Exact joint statement and verification](boundary/README.md).
+  In the hard family the unknown and maximum left subterm both have
+  order seven, before and after normalization. The target has order three.
+* [Decision procedure for arbitrary rigid inputs](rigid/README.md).
+  There is no bound on other subterm orders. Witnesses may use any
+  extra symbols and may re-enter callbacks without restriction.
+* [Ordinary proof](six/argument.md), [typeset section](manuscript/section.tex),
+  [literature comparison](literature.md) and [review](six/review.md).
+  The hardness result uses Takeshi Tsukada's reduction via the local
+  fixed-target construction. The decision procedure is independent.
+* [Pure order-six proof and finite checks](six/README.md). The original
+  argument below reaches five by a different compilation.
 
 ## Original result through order five
 
@@ -24,7 +38,8 @@ the target across instances.
   decides [open solutions](OnceFive.lean#L101). This theorem makes no claim about
   restricting solutions to pure terms.
 * The [ordinary proof](proof.md) also treats rigid input constants.
-  Only the pure-input result is claimed as formalized here. The Lean
+  The first formalization handles pure inputs. The [extension](rigid/README.md)
+  covers arbitrary rigid inputs by a different argument. The Lean
   code works directly with the repository's typed syntax. There is
   no separate formalization of a Turing machine on input strings.
 * The proof uses the local fourth-order finite model and ground
@@ -160,3 +175,18 @@ python3.12 -B research/once_five/verify.py
 
 This particular compilation stops at five. An order-four callback can
 receive an order-three argument whose leading lambda binds a function. The [minimum-price proof](six/argument.md) handles this case.
+
+## Standalone proof section
+
+[Section source](manuscript/section.tex) and [standalone wrapper](manuscript/preview.tex).
+From the repository root, run
+
+```sh
+mkdir -p research/once_five/.build/typeset
+tectonic --untrusted --outdir research/once_five/.build/typeset \
+  research/once_five/manuscript/preview.tex
+```
+
+The three-page preview was checked with Tectonic 0.17.0 and Poppler
+26.06.0. The links use the proof revision `7643de2`. The generated
+PDF stays local. No shared paper was changed.

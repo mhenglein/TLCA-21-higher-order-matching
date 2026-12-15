@@ -7,12 +7,14 @@ one pure equation and the fixed target `λf x. f x`, where `f : o → o` and
 [order-seven construction](../../fixed_target/FixedOnce.lean) give the two
 directions. The latter relies on Takeshi Tsukada's PCP reduction.
 
-The positive theorem applies to **every** closed pure target, varying or
+This proof applies to **every** closed pure target, varying or
 fixed, and to any number of base types. It puts no limit on other input
 subterms. The threshold seven concerns the whole class and, separately,
 the specific fixed target above. It does not say every target is hard at
 seven. See [the other target classes](../../fixed_target/FixedAll.lean).
 
+* [Later extension](../rigid/README.md) for arbitrary input signatures and
+  [joint threshold](../boundary/README.md) including the original printer.
 * [Ordinary proof](argument.md) and [prior work](../literature.md).
 * [Lean, exact promise](OnceSix.lean#L170). Both literal count one and
   count one after β-normalization and η-long expansion can be imposed.
@@ -103,6 +105,6 @@ statement or independently establishes the order-seven lower bound.
 
 **Scope.** No Lean encoding of this positive procedure as a machine on
 bit strings. No full repository suite, integration or change to the
-shared paper. The ordinary argument for the maximum input order of the
-normalized hardness family uses the subformula property. It does not
-claim a maximum order for every redex of the original C208 printer.
+shared paper. The later
+[order check](../boundary/PrintedOrder.lean) bounds every subterm of the
+original C208 printer as well as the order of the unknown.

@@ -3,6 +3,7 @@
 **Ordinary proof.** Use the [project conventions](../problem.md).
 [The Lean theorem](OnceFive.lean#L92) covers the pure-input case.
 The extension to rigid input constants below is an ordinary argument.
+A [different formal proof](rigid/README.md) now covers that case too.
 Atoms have order 1 and an arrow has order the larger of its domain
 order plus one and its codomain order.
 
@@ -290,8 +291,8 @@ not practical enumeration.
   argument with a function binder. Section 4 then has no uniform
   budget for local variables. For example, with U = o → o, a
   fourth-order callback can take a term of type U → o.
-  Its leading binder has type U. This proof gives no answer
-  there.
+  Its leading binder has type U. The [minimum argument](six/argument.md)
+  resolves this case without relying on the compilation in section 4.
 * Even for pure inputs the search can use ground spares in solutions.
   The theorem addresses unrestricted substitutions. It makes no
   assertion that all positive instances have pure witnesses.

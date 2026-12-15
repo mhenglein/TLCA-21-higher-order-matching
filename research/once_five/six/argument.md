@@ -9,8 +9,8 @@ additional rigid symbols in the substitution. The number of base types,
 arities, subterm orders and the closed target may vary.
 
 The [Lean proof](OnceSix.lean#L157) here proves this for inputs with
-no constants. Section 5 explains the extension to arbitrary rigid input
-constants. The proof is uniform. The search never needs to know the
+no constants. Section 5 explains the [checked extension](../rigid/README.md)
+to arbitrary rigid input constants. The proof is uniform. The search never needs to know the
 price of an optimal witness.
 
 ## 1. One experiment
@@ -44,8 +44,9 @@ closed and legal in the solution.
 
 **Lemma.** At *every* order, if the experiment succeeds, it succeeds
 with a β-normal body containing at most H occurrences of the yᵢ in
-total. This is an existence claim about one body. The Lean proof
-uses the weaker conclusion of at most H distinct argument depths.
+total. This is an existence claim about one body. [The stronger lemma](../rigid/RigidSites.lean#L152)
+is checked separately. Both solvers use only the weaker conclusion of at
+most H distinct argument depths.
 
 Here is a short proof using strong normalization. Count occurrences
 in syntax trees. For a prospective body t, replace all yᵢ by the
@@ -202,13 +203,14 @@ at most three as before. By the existing
 [rigid layer theorem](../../../formal/Layer.lean), one can cut off all
 rigid spines at some common rigid depth k ≤ H in the long witness,
 replacing their ground results by spares and preserving the solution.
-This cut only removes subtrees. It adds no parameter occurrences.
+Each cut replaces the entire subtree by a ground spare. This adds no
+parameter occurrences. The equality holds at the actual tuple of arguments.
 Surviving rigid heads may therefore charge at most H additional
 blocks per branch. Taking L over the problem palette, including the
 input constant types, gives N = (2H + 1)L. The long witness now meets
 [the sufficient expense bound](../../../formal/Expense.lean). Run
 the repository's finite long-term search with that bound. This proves
-the extension by ordinary reasoning.
+the extension. [RigidSix](../rigid/RigidSix.lean) checks the result in Lean.
 
 ## 6. Sharpness
 
@@ -233,6 +235,10 @@ To impose **maximum input subterm order seven**, output the β-normal
 solvability and already has one occurrence. Its only free variable has
 order seven and its result has order three. Purity and the subformula
 property give maximum order at most seven, with equality at the
-unknown itself. The fixed target is already long. This last observation
-is an ordinary argument about a normalized printer. On the decidable
+unknown itself. The fixed target is already long. [The typed normalization](../boundary/ExactOrder.lean)
+checks this argument. More strongly, [the order audit](../boundary/PrintedOrder.lean)
+shows that the original bit printer already has maximum order seven,
+including its redexes. Each source row has maximum order at most five,
+the abstraction over its unknown and the product have maximum at most
+six, and the final application has maximum seven. On the decidable
 side no such maximum is needed.

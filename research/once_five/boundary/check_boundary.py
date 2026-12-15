@@ -23,6 +23,7 @@ import check_export as export
 BASE_TOP = "NormalInput"
 JOINT_TOP = "PrintedOrder"
 JOINT_FILES = {"ExactOrder", JOINT_TOP}
+EXAMPLES = HERE / "examples" / "Runtime.lean"
 REQUIRED = {
     "Matching.OnceSix.Rigid.Sites.few_sites",
     "Matching.OnceSix.Rigid.solve_iff", "Matching.OnceSix.Rigid.open_iff",
@@ -190,7 +191,13 @@ def check_all(tmp, args):
     initial = scans.digest(scans.source_files(order))
     print(dict(Counter(g for g, _, _ in order.values())), "SHA256", initial, flush=True)
     names = indexed(order, args.joint)
+    examples = sha256(EXAMPLES.read_bytes()).hexdigest()
     build(order, obj, compiler / "bin/lean", env, args.joint)
+    # Run finite #guard tests separately. They cannot contribute to any proof.
+    scans.run([compiler / "bin/lean", "-j1", "-M", "680", "-DwarningAsError=true",
+               EXAMPLES.name], EXAMPLES.parent, env)
+    scans.require(sha256(EXAMPLES.read_bytes()).hexdigest() == examples, "Examples changed")
+    print("Finite runtime examples PASS, SHA256", examples, flush=True)
     audit_and_replay(top, obj, compiler / "bin", env, names)
     if args.checker:
         second(top, obj, compiler / "bin", env, names, args)
