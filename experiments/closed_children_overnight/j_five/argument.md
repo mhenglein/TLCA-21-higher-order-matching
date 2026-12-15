@@ -12,6 +12,14 @@ suffices to represent all the returns. [Checks](two.py) compare
 588 mixed states with direct ground saturation. Ordinary draft,
 not a Lean result or a claim for arbitrary nesting.
 
+**More tests at J.** [Compressing returns](nested.md) gives
+two sufficient decisions for any number of initial requests.
+One tests whether looking through g can distinguish two
+tuples. The other uses nested sets of projections. Three
+fixed tests defeat a more restrictive compression even with
+one return color. [Checks](nested.py) include 11,825 small
+reconstructions and the sharp k-versus-one example.
+
 **Two closed tests with a literal constructor.** [A separate
 decision argument](literal.md) covers `Z F = a` and `Z G = c a`
 with unrestricted closed F,G of order four over a,c. It
