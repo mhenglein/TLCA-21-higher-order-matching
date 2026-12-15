@@ -58,7 +58,9 @@ seven. Some other targets are decidable at all orders. See
 
 ## Checks
 
-Code revision `7643de2cae88a7c3e8fe9ce9b5e5841fd995dfb7`, based on
+The proofs are at `7643de2cae88a7c3e8fe9ce9b5e5841fd995dfb7`. Both
+checks below ran again with the runtime examples on a clean checkout
+of `0a4614657d3b0c8e0d893587430323e71c40cc9a`, based on
 `2383660b3492d17202fb7bb29f25ed88eeb00b0e`. The later main
 `f5fb0919550ca624ce5d918eccb4860748a7b3d6` changes no imported sources.
 The [script](check_boundary.py) uses Python 3.12, one Lean worker and
@@ -121,6 +123,34 @@ fixed-target build. Warnings in the external sources are allowed.
   `85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c`
   for Nanoda.
 
+### Negative control on the joint export
+
+One additional local check used a copy of the joint export above.
+This diagnostic is separate from the two standard runs. Resolve
+`Matching.OnceSix.Boundary.printed_threshold` in the export's name
+table. In the copy replace the theorem's proof index by its proposition
+index, leaving the type untouched. On this exact export the single row
+before the edit was
+
+```json
+{"thm":{"all":[69652],"levelParams":[],"name":69652,"type":1034368,"value":1034399}}
+```
+
+Changing only `"value":1034399` to `"value":1034368` gave SHA256
+`e6a61249d30c5febd98ec2b53648cce409c484e9db128a2776fe4934a473cb96`.
+Run the two export checks from [the export routine](check_boundary.py#L139)
+with the same versions and permitted axioms, from a fresh directory
+without project objects.
+
+* Lean rejected the copy, exit 1. It named the threshold theorem and
+  reported a declaration type mismatch. The proposition has type
+  `Prop`, where a proof of the conjunction was expected.
+* Nanoda stopped with `assertion failed: self.def_eq(u, v)`, exit 101.
+  Its diagnostic did not name the declaration.
+* Both kernels then accepted the original joint export again from
+  another directory without project objects. The original SHA256 was
+  unchanged. No proof source or theorem statement was changed.
+
 ### Runtime examples
 
 The [runtime file](examples/Runtime.lean) runs separately under both
@@ -141,7 +171,7 @@ returns true at its computed height limit of 40 for the atomic equation
 | Same with erased function | Miss | Miss | Miss | No |
 
 A miss means **unknown at that depth**. The penultimate row has
-a solution by [direct conversion](../rigid/RigidChecks.lean#L21).
+a solution by [direct conversion](../rigid/RigidChecks.lean#L24).
 The independent negative arguments use two interpretations of a
 function, so they quantify over every substitution. The [fifth-order
 trials](../README.md#checks-on-the-scoped-branch) and [sixth-order

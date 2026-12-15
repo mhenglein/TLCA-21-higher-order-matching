@@ -33,7 +33,7 @@ the target across instances.
   The maximum order of an input subterm is **unbounded**. A closed
   target can have arbitrarily high type. Even with a fixed target,
   an erased redex can involve an arbitrarily high type.
-* Solutions in [Solvable](../../formal/Search.lean#L12) can use other
+* Solutions in [Solvable](../../formal/Search.lean#L16) can use other
   constants and atoms without any order bound. The same algorithm
   decides [open solutions](OnceFive.lean#L101). This theorem makes no claim about
   restricting solutions to pure terms.
@@ -190,3 +190,10 @@ tectonic --untrusted --outdir research/once_five/.build/typeset \
 The three-page preview was checked with Tectonic 0.17.0 and Poppler
 26.06.0. The links use the proof revision `7643de2`. The generated
 PDF stays local. No shared paper was changed.
+
+The section also passed a local layout test against the main paper
+at `f5fb091`. In a temporary copy, the insertion point was immediately
+after the fifth-order section, before the section on pure fixed targets.
+Defining `\oncebreak` as `\newpage` in the wrapper put the insert on
+pages 5 to 7 of the 11-page test document. All three inserted pages
+were rendered and inspected. This tests layout only.

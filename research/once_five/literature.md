@@ -25,6 +25,18 @@ single interpolation equation.
 
 ## Closest comparisons
 
+* [Padovani, TLCA 1995, abstract](https://link.springer.com/chapter/10.1007/BFb0014063)
+  groups interpolation equations by equality of their solution sets.
+  His finiteness theorem fixes the entire type of the unknown and the
+  target term. Here only the order is fixed. In the hard family the
+  number of parameters inside the type grows with the alphabet of the
+  Post instance. Finiteness for each type alone supplies no uniform
+  stopping rule for this family.
+* [Padovani, revised note, pages 1 and 2](https://arxiv.org/pdf/1210.3599#page=1)
+  studies minimal models and atomic matching. The targets for atomic
+  matching are ground constants. Opening Church one gives the
+  application `f x` with two names unavailable to a substitution.
+  Using a single atom does not make that target a ground constant.
 * [Schubert, 1997, abstract](https://link.springer.com/chapter/10.1007/BFb0030617)
   treats collections of equations and a special fifth-order case. In
   each supplied term the arguments of the leading variables may not
@@ -35,6 +47,17 @@ single interpolation equation.
   `(o → o) → o` and the supplied term `λk. k (λu. k (λv. u))`.
   The [new decision procedure](six/OnceSix.lean) permits both forms.
   This comparison uses the publisher's statement of the restriction.
+  [Stirling, page 4](https://arxiv.org/pdf/0907.3804#page=4) also cites
+  Schubert's order n + 2 bound for reducing matching to interpolation.
+  Interpolation there means a collection of equations with a shared
+  unknown. The increase by two orders alone does not imply one total
+  occurrence or a fixed target.
+* [Schubert, FCT 2005, abstract](https://link.springer.com/chapter/10.1007/11537311_31)
+  restricts self-dependency in dual interpolation, including during
+  reduction. A variable may not receive an argument that contains that
+  same variable. In [the order-six test](six/SixChecks.lean#L16) the
+  bound variable `k` occurs in an argument of `k` already on input.
+  The witness also uses `h` inside an argument to `h`.
 * [Comon and Jurski, sections 5 and 8](https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/CJ-csl97.pdf#page=19)
   study fourth-order matching by automata and discuss the failure of
   their variable bound at fifth order. The [minimum argument](six/argument.md#2-a-small-number-of-parameter-occurrences)
@@ -89,7 +112,8 @@ matching, single or linear occurrences, one interpolation equation,
 restricted fifth-order interpolation, sixth-order matching, bounded
 duplication and the recent βη undecidability result. Searches also
 covered the terms “linear matching”, “single argument” and “one
-unknown”. They conflate different restrictions. The arXiv title and
-abstract query returned irrelevant matches. Older results and work
+unknown”. They conflate different restrictions. The initial arXiv title and
+abstract query returned irrelevant matches. A subsequent full-text
+query returned Stirling and earlier low-order results. Older results and work
 published under other terminology or still unindexed may have been
 missed. Do not claim a first publication from this search.
