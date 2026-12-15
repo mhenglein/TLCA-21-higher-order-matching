@@ -14,8 +14,9 @@ term and the unknown type vary. These are ordinary proofs for review.
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
-compare first recipients. Deciding graph existence is a separate
-problem.
+compare first recipients. [One-edge tests are decidable](flat.md)
+using one flag per required letter and port. Longer paths can
+invalidate that simplification.
 
 **Limits on two approaches.** [One-marker tests](#a-failed-test-for-a-single-marker)
 admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)

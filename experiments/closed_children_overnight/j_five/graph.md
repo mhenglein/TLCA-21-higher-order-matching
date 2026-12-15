@@ -3,8 +3,8 @@
 **Draft ordinary reduction for review.** A family of order-five
 equations at J can express the finite graph conditions below.
 The graph size is unbounded. The reduction goes **from graph
-existence to matching**. The decidability of the graph conditions
-is a separate question. In particular the reduction alone gives
+existence to matching**. [Flat tests are decidable](flat.md). The general graph conditions
+are a separate question. In particular the reduction alone gives
 neither hardness nor decidability of matching.
 
 The point is to use states only on a single checked path. It is
@@ -395,6 +395,7 @@ arbitrary witnesses. In particular the unrestricted converse
 depends on the argument above. No Lean check or independent review
 is claimed.
 
+[With empty G lists there is a stopping rule](flat.md).
 The next question is whether a finite computation can be forced
 despite the freedom to repeat a vertex or to choose several
 recipients, possibly using additional rows at the same types.
