@@ -35,6 +35,11 @@ undecidability claim for any pair of fixed matching targets
 or for the identity child J. See also [the pair 1 and 3](three.md)
 for a positive decision under a type restriction.
 
+[A general classification](differences.md) covers an
+arbitrary fixed set of admissible signed differences.
+It also sharpens the fixed-gap lower bound by controlling
+the gcd in advance.
+
 ## 1. Source and plan
 
 Use the undecidability of existence of a natural-number

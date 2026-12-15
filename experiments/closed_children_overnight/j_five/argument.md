@@ -54,6 +54,15 @@ the starting length unspecified. It does not concern a fixed
 right-hand side. [Grid checks](unbounded.py) and
 [typed gap examples](adjacent.py) accompany the arguments.
 
+**Which sets of differences admit a decision?**
+[The signed difference theorem](differences.md) gives an
+exact criterion for any fixed set B on pure inputs through
+order four. If B excludes zero, divisibility by arbitrary
+positive integers must be testable in B. Whenever B has
+a multiple, such multiples must be unbounded in both
+directions. [The program](differences.py) covers periodic
+tails and computes the gcd from a finite grid.
+
 **The exact pair 1 and 3.** [A guard argument](three.md)
 decides this next pair on pure inputs when each callback has
 at most two functional slots. These slots may have arbitrary

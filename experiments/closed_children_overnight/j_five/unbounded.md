@@ -29,6 +29,9 @@ context. See section 6 for the precise order restriction. Compare
 [the project's fixed observations](../../../research/fixed_target/observation.md).
 These are different tests. For another boundary, see
 [requiring a specified positive difference](adjacent.md).
+The same grid, with an integer finite-difference argument,
+also yields [the gcd and a classification of signed
+differences](differences.md).
 
 ## 1. One call can minimize either coordinate
 
