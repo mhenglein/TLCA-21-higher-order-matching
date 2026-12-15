@@ -64,7 +64,8 @@ branching and any number of bound letters.
 At any order, [one open argument suffices](functional.md#a-test-that-works-at-every-order).
 For example, `λh. h (λx. h (λy. y))` is hard. The same h does two
 jobs in the test. The [Lean theorem](FixedWordEdge.lean#L235)
-leaves `λh. h (λx. x)` unresolved.
+leaves `λh. h (λx. x)` unresolved. For that target, Lean
+[combines tests and allows just one occurrence](child.md).
 
 ## One occurrence in one equation
 
