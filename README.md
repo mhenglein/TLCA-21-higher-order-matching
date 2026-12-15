@@ -197,6 +197,14 @@ Run each proof in its own environment from the repository root. The independent 
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
 | [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | 4.34.1 | `python3.12 -B research/fixed_target/check.py` |
 
+For the independent result, start with `--direct`. Its 47 modules
+include the queue reduction, printer and diagonal argument. To recheck
+edits, use `python3 -B research/undecidability/check.py --direct --edit`.
+This caches local objects, checks the axioms and skips fresh replay.
+Use `--reuse` to include replay with trusted local objects. The fixed-target
+checker accepts the same two options and keeps a separate cache. Both
+default to a clean build. Add `--jobs 1` to limit memory.
+
 ### Earlier formal library and paper builds
 
 Use Python 3.9+, [Lean 4.33.1](formal/lean-toolchain) and Tectonic 0.17.0 on PATH. Run from the repository root.
@@ -218,7 +226,7 @@ python3 -B research/neutral_check.py
 
 The first command compiles 804 modules from scratch, checks the [exact axioms](formal/axioms.json) of 4,373 named theorems, checks 79 [example outputs](scripts/Smoke.lean) and replays all imports with Lean’s own kernel. Only `Init` and local modules are needed. The [earlier paper on bounds](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/b98f9fa7c6772244c01b64d598ec009fc6861847) and the [audit](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b6e4ae2e9a468af5b0d03f61ecbbb149166ed98) link to their checked Lean revisions. The full search bounds can be impractically large.
 
-For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. The two pinned checkers default to clean builds. The export checker always builds from scratch. All three accept `--jobs 1` to limit memory.
+For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. The export checker always builds from scratch. Both the earlier library and the export checker accept `--jobs 1` to limit memory.
 
 The second command rebuilds the guide and both earlier PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write all three PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 

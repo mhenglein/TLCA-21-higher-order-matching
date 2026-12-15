@@ -23,35 +23,55 @@ def options(parser, *, fresh_only=False):
                       help="incremental build and audit for edits, skip fresh replay and reports")
 
 
+MODULE = r"\w+(?:\.\w+)*"
+
+
 def imports(source):
-    return [m for m in re.findall(r"^import (\w+)$", source, re.M) if m != "Init"]
+    # These projects use one module per import. Do not silently drop a
+    # dependency from the object key when an import line changes format.
+    deps = []
+    for line in re.findall(r"^[ \t]*(?:(?:public|meta|private|all)[ \t]+)*import\b.*$", source, re.M):
+        match = re.fullmatch(r"import (" + MODULE + r")\s*(?:--.*)?", line)
+        if not match:
+            raise SystemExit("Unsupported import: " + line)
+        if match[1] != "Init":
+            deps.append(match[1])
+    return deps
 
 
-def compile_all(paths, folder, lean, version, run, args, *, flags=("-j2", "-DwarningAsError=true")):
+def compile_all(paths, folder, lean, version, run, args, *, flags=("-j2", "-DwarningAsError=true"),
+                cache_group=""):
     """Use an isolated output directory even when reading a trusted local cache."""
     if args.jobs < 1:
         raise SystemExit("--jobs must be positive")
-    cache = Path(__file__).resolve().parents[1] / "work" / "lean-cache"
+    cache = Path(__file__).resolve().parents[1] / "work" / "lean-cache" / cache_group
     reuse = args.reuse or args.edit
     if reuse:
         cache.mkdir(parents=True, exist_ok=True)
-    tool = repr((version, platform.system(), platform.machine(), flags)).encode()
-    dependencies, keys = {}, {}
+    platform_key = version, platform.system(), platform.machine()
+    dependencies, keys, sources, options = {}, {}, {}, {}
     for name, path in paths.items():
         data = path.read_bytes()
         # Compile exactly the source snapshot used to derive the cache key.
-        (folder / path.name).write_bytes(data)
+        if not re.fullmatch(MODULE, name):
+            raise SystemExit("Invalid Lean module name: " + name)
+        rel = Path(*name.split(".")).with_suffix(".lean")
+        sources[name] = rel
+        (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+        (folder / rel).write_bytes(data)
         deps = imports(data.decode())
         if not set(deps) <= keys.keys():
             raise SystemExit("Missing or out-of-order imports in " + name)
         dependencies[name] = deps
+        options[name] = flags[name] if isinstance(flags, dict) else flags
+        tool = repr((*platform_key, options[name])).encode()
         key = sha256(tool + b"\0" + name.encode() + b"\0" + sha256(data).digest())
         for dep in deps:
             key.update(keys[dep])
         keys[name] = key.digest()
 
     def build(name):
-        dest = folder / (name + ".olean")
+        dest = folder / sources[name].with_suffix(".olean")
         entry = cache / name
         key = keys[name]
         if reuse and entry.is_file():
@@ -60,7 +80,7 @@ def compile_all(paths, folder, lean, version, run, args, *, flags=("-j2", "-Dwar
             if record[:32] == sha256(key + blob).digest():
                 dest.write_bytes(blob)
                 return 1
-        result = run([lean, *flags, "-o", dest, paths[name].name], folder)
+        result = run([lean, *options[name], "-o", dest, str(sources[name])], folder)
         if result:
             raise SystemExit("Unexpected output from " + name + ": " + result)
         if reuse:
