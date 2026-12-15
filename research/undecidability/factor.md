@@ -53,7 +53,8 @@ The lower bound uses two different views of the same register.
 
 The theorem rules out a local replacement of the existing registers.
 A redesigned protocol could expose different data to the encoder,
-or choose different terms for the two rows.
+or choose different terms for the two rows. [The selector theorem](selector.md)
+checks when such new codes can hide the bit from the candidate.
 
 ## A stronger test for a proposed encoding
 

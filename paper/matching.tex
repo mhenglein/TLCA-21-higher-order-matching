@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5b99dd78c3cf945a93bde4890df40c1866e7fb86/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2a4969aa866a13c315e75e07dfb822ea011fc362/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -454,8 +454,60 @@ registers agree} here. Yet they differ on whether the numerical answer
 changes. The \queuefile{AdvFactor.lean\#L546}{invariance theorem}
 shows that no finite tuple of types of order at most three can transmit
 this difference. The \queuefile{factor.md}{proof} permits arbitrary
-orders inside the encoder and decoder. It leaves other protocols open.
+orders inside the encoder and decoder.
 
+\paragraph{What if we design new codes from scratch?}
+Fix a finite tuple of one-atom types of order at most three. Take
+any family of closed, constant-free codes of those types, possibly
+infinite. A decoder sees the tuple and one extra numeral. Suppose
+its numerical observation changes between one and two exactly when
+a given bit is set. The observation gives the numeral if there is one,
+with a single failure value for any other result. Then a \queuefile{AdvSelector.lean\#L327}{single
+typed selector} using only the tuple converts to $\lambda x y.x$
+when the bit is set and to $\lambda x y.y$ otherwise. Conversely,
+a selector can choose between $n f x$ and $f x$ to give the two
+rows above. A one-slot guard at order four
+\queuefile{AdvSelector.lean\#L382}{hides this bit}.
+
+The key is to realize the tests used in the Boolean proof by actual
+terms. An order-three code receives arguments of order at most two.
+Give each ground argument a fresh coordinate. Across all markings
+of these coordinates, the response to each test is a constant or
+\queuefile{AdvSelector.lean\#L23}{one fixed projection}. The two
+variables $x,y$ supply the constants. Thus, if all binary choices
+agree, so does sensitivity to the extra numeral. There are finitely
+many Boolean observations of the tuple types. Split on those with
+\queuefile{AdvSelector.lean\#L290}{syntactic representatives} until
+the bit is constant at each leaf. This gives one selector for the
+whole family.
+
+\paragraph{How a candidate skips both games.}
+Keep the tests of section 4. Suppose immediate stop passes the
+non-game tests and the first register uses a low-order code that
+preserves the two numerical tests for each slot. Take a slot different
+from the spare colour. In the closing test
+the slot is enabled. In each game it is disabled. The candidate
+can \queuefile{AdvSelectorQueue.lean\#L219}{use the bit} to stop
+in the closing test and return the input unchanged in both games.
+Either choice passes every remaining test.
+
+On a \queuefile{AdvSelectorQueue.lean\#L376}{three-colour board}
+with no accepting state and no moves, the guarded equation rejects.
+The order-six replacement accepts for every choice of transition
+terms. Number slots from zero. With spare colour zero, the first
+register $a$ gives its bit at slot one to the second projection.
+The \queuefile{AdvSelectorQueue.lean\#L367}{candidate} ignores the
+other register $b$ and all three transitions $w_1,w_0,r$.
+\[
+  \lambda a\,b\,s\,w_1\,w_0\,r\,n\,f\,x.\;
+       a\,(\lambda u\,v\,w.v)\,(s\,a\,n\,f\,x)\,(n\,f\,x)
+\]
+Here $s$ is the stop operation. Of \queuefile{AdvSelectorQueue.lean\#L457}{44 tests}, always
+stopping fails two and always returning the input fails one. The
+selector passes all 44. This limits the register design. Other
+protocols may still reduce the order.
+
+\newpage
 \section{What the earlier papers establish}
 The \prooflink{paper/paper.pdf}{earlier paper on bounds} gives a
 decision procedure through order four and sufficient tests at higher
@@ -474,7 +526,7 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{fa6fc21}}.
+\prooflink{README.md}{revision \texttt{2a4969a}}.
 Run the following commands from its root. The first two use Lean 4.34.1.
 The other commands use Lean 4.33.1 for the direct proof, both
 single-call proofs and the full archive, including the register test.
@@ -484,8 +536,16 @@ python3.12 -B research/fixed_target/check.py
 python3 -B research/undecidability/check.py --direct
 python3 -B research/undecidability/check.py --once
 python3 -B research/undecidability/check.py --numeral
+python3 -B research/undecidability/check.py --bypass
 python3 -B research/undecidability/check.py
 \end{verbatim}
+The direct proof uses 35 modules. For local edits,
+\texttt{--direct --edit} reuses unchanged objects and checks the
+axioms of all 872 local theorems. It skips fresh replay. Use
+\texttt{--direct --reuse} for a cached build with replay.
+\queuefile{README.md}{The checking guide} also explains the
+separate Lean and Nanoda check.
+
 The \prooflink{research/scans/common/README.md}{joint check} compares
 the two encodings using the earlier queue construction with a variable
 target. Each proof verifies its own printer. This guide summarizes

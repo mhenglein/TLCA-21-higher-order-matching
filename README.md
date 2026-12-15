@@ -30,7 +30,7 @@ This caches the build and checks the same 872 theorem axiom sets. It skips fresh
 
 The [observer argument](research/undecidability/marker.md) also gives [one call at order nine](research/undecidability/AdvMarkerMachine.lean#L132) with target `λf x g. g (f (f x))`. Its [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). All these results allow a single atom.
 
-**How simple can the registers be?** With one input changing from one to two, an enabled slot echoes the input. A disabled slot returns one both times. [Lean proves](research/undecidability/AdvFactorMask.lean#L314) that preserving even these four answers requires an interface of order four. This [limit](research/undecidability/factor.md) applies to replacing the guarded registers in this proof.
+**Why does this proof use order seven?** A register can pass through a numeral or replace it with one. [Order four is the minimum](research/undecidability/selector.md) for hiding that choice from the candidate while allowing the two numerical tests. With lower-order codes, a candidate can read one slot and skip both games. In a [three-colour example](research/undecidability/AdvSelectorQueue.lean#L376) this passes all 44 tests on a board with no winning plan. The limit concerns this register design.
 
 The [earlier order-eight proof](research/undecidability/packed.md) uses two atoms and accounts for [returns to older continuations](research/undecidability/control.md). Its [order-ten refinement](research/undecidability/origin.md) identifies the source of an observed value.
 
@@ -198,6 +198,7 @@ Run each proof in its own environment from the repository root. The independent 
 | [One call with Church two, order nine](research/undecidability/numeral.md) | 4.33.1 | `python3 -B research/undecidability/check.py --numeral` |
 | [One call with an observer, order nine](research/undecidability/marker.md) | 4.33.1 | `python3 -B research/undecidability/check.py --once` |
 | [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
+| [Register bound and order-six counterexample](research/undecidability/selector.md) | 4.33.1 | `python3 -B research/undecidability/check.py --bypass` |
 | [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |
 | [Second kernel check at order seven](research/undecidability/README.md#independent-export-check) | 4.36.0 | `python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct` |
 | [Tsukada transfer](research/scans/README.md#reproduce) | 4.34.1 | `python3.12 -B research/scans/check.py` |
