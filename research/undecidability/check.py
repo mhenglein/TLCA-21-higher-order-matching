@@ -48,6 +48,7 @@ TARGETS = {
     "direct": ("AdvDirectMachine", "Run.Seven.undecidable", "One atom at order seven"),
     "once": ("AdvMarkerMachine", "Run.Marked.one_atom_once", "One head call at order nine"),
     "factor": ("AdvFactor", "Factor.Same.factor", "Limits of low-order encodings"),
+    "register": ("AdvFactorMask", "Factor.exact_order", "Exact order of a guarded register test"),
     "proof": ("AdvPackMachine", "Run.Packed.undecidable", "Continuation proof at order eight"),
 }
 

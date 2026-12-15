@@ -21,6 +21,40 @@ positive codes. Zero matters. Given a code `b` equal to zero or one,
 [`λb n f x. b (λ_. n f x) (f x)`](AdvFactor.lean#L606) does implement
 the table. At zero the result is `f x`, and at one it is `n f x`.
 
+## The exact bound for the queue registers
+
+**The guarded register test needs an interface of order at least
+four. One value at order four suffices.** This includes every
+positive register size in the queue compiler.
+
+Fix two [register terms](AdvSyntaxWalk.lean#L162) whose masks disagree
+at slot `j`. For example, `high` enables every slot and `low` disables
+every slot. Set all arguments to one except `j`, and try one and two
+there. Lean checks [the actual outputs](AdvFactorMask.lean#L251) of
+the terms. They give the table above, up to exchanging the rows.
+
+Can we first turn a register into a tuple of lower-order values and
+then recover just these four answers? The same encoder and decoder
+must work on both rows. Both can depend on the chosen pair and slot.
+Only the decoder receives the varying input. [Realizes](AdvFactorMask.lean#L313)
+makes these quantifiers explicit. [The exact bound](AdvFactorMask.lean#L319)
+says such a tuple with all types of order at most `r` exists exactly
+when `4 ≤ r`. At order four, [store the function](AdvFactorMask.lean#L302)
+from the remaining input to the answer.
+
+The lower bound uses two different views of the same register.
+
+* The numerical test above can tell the masks apart.
+* In the monotone Boolean interpretation below, [all guarded masks
+  agree](AdvFactorMask.lean#L209). At a given ground point a guard
+  either erases the difference or [forces each of its arguments](AdvFactorMask.lean#L42)
+  to act as the identity there. Then selecting any subset gives the
+  [same result](AdvFactorMask.lean#L93).
+
+The theorem rules out a local replacement of the existing registers.
+A redesigned protocol could expose different data to the encoder,
+or choose different terms for the two rows.
+
 ## A stronger test for a proposed encoding
 
 Interpret every ground type as the two-element chain, every rigid
@@ -81,5 +115,13 @@ From the repository root, run
 python3 -B research/undecidability/check.py --factor
 ```
 
-This checks eight modules with fresh kernel replay. It is separate
-from the [order-seven undecidability proof](direct.md).
+This checks the general test in eight modules. To include the actual
+guarded registers, run
+
+```sh
+python3 -B research/undecidability/check.py --register
+```
+
+The second check covers 19 modules and 389 local theorems. Both use
+fresh kernel replay. Neither is needed to check the [order-seven
+undecidability proof](direct.md).
