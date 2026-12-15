@@ -18,7 +18,9 @@ each entry type as `D₁ → ... → Dₘ → o`. Each D has the form
 In each D at most **two** of the r's may be positive. There is
 no bound on m, on the number of ground slots, or on the positive
 arities. We give two further sufficient cases without this
-restriction in section 6. The same Z may call its parameters
+restriction in section 6. A [separate argument](chains.md)
+extends the result to **three** positive r's per callback.
+The same Z may call its parameters
 repeatedly, inside the arguments of later calls. The input
 purity is important. The supplies contain neither a nor c.
 
@@ -477,7 +479,9 @@ one intervening slot may matter on F and a different
 one on G. A weak operation repeats the entire intervening
 function on F. The one-slot argument for ignoring that
 extra use no longer applies. Failure of the finite test
-alone gives no impossibility result there.
+alone gives no impossibility result there. The
+[chain argument](chains.md) resolves this case when
+every callback has at most three functional slots.
 
 
 ## 7. Worked examples and checks

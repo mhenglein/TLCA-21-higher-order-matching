@@ -60,7 +60,11 @@ at most two functional slots. These slots may have arbitrary
 arities. Some wider inputs are covered too. The argument
 uses a common tree of first visits and one extra surviving
 visit. [Checks](three.py) include a nested witness where
-every direct call fails.
+every direct call fails. [A chain of guards](chains.md)
+extends the decision to **three** functional slots in
+each callback. The least successful chain length is
+computable and need not be bounded by a constant.
+[Tests](chains.py) check the cut calculation and examples.
 
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
