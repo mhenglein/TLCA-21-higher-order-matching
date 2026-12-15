@@ -25,6 +25,11 @@ can be sharp. In particular the search terminates when the
 erased supplies use each formal argument at most once. Section 4
 also covers some duplicated arguments.
 
+[A test for large lists](cuts.md) decides whole families of inside
+cuts when one row at a time has a synchronized finite automaton.
+A covered blocked group also refutes a mixed cut. The proof needs
+no size bound on the group.
+
 **Graph reduction.** [Finite ordered graphs](graph.md) with
 lists of backward references and a test for each marked position
 can be encoded at the same target and order. The tests can
