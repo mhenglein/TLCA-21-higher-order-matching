@@ -49,6 +49,26 @@ The same k, m and live flag work for every d and n. A second interpretation in t
 
 [FixedTests](FixedTests.lean) proves the test equivalences. [FixedBounds](FixedBounds.lean) composes the reductions and proves the open and pure versions. [FixedRestrictions](FixedRestrictions.lean) checks the literal targets and allowed syntax.
 
+## One occurrence in one equation
+
+[Church one is enough at order seven](FixedOnce.lean#L112) even if
+the unknown must occur once, as the head of a single call, before
+and after normalization. For the product Q above, put `I = λx.x` and use
+
+```text
+λf x. Z (λy. Q[y] I (Q[y] f x)) = λf x. f x.
+```
+
+The [printed term](FixedOnce.lean#L76) binds the two uses of Q by one
+lambda. The [type and two occurrence counts](FixedOnce.lean#L25) refer
+to the input. The witness for Z is free to nest calls. The
+[one-call lemma](../undecidability/numeral.md#preserve-the-exact-target)
+proves that nesting cannot introduce false positives.
+[Pure solutions](FixedOnce.lean#L54) and [open solutions](FixedOnce.lean#L70)
+give the same decision problem on this family. This application uses
+Tsukada's PCP reduction through Q. The independent queue proof
+starts at Church two and uses order nine for one occurrence.
+
 ## Two interpolation rows
 
 If each left side must have the form `Z F` for one closed argument F, [two rows still suffice at order seven](interpolation.md). The proof handles all nested uses of the argument inside Z. The order-five results above allow more general left sides.
@@ -74,9 +94,9 @@ The four tape-machine theorems in namespace `Matching.Fixed` are `identity_undec
 From the repository root use Python 3.12 and Lean 4.34.1.
 
 ```sh
-python3 -B research/fixed_target/check.py
+python3.12 -B research/fixed_target/check.py
 ```
 
-An offline copy of the [pinned archive](https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0) can be supplied with `--archive PATH`. The checker verifies the upstream Lean sources, compiles all dependencies in isolation, audits local theorems for dependencies outside Lean's three standard axioms, and runs fresh kernel replay. The [upstream formalization by Takeshi Tsukada](https://github.com/agent-tsukada/hom-lean) is used unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+An offline copy of the [pinned archive](https://codeload.github.com/agent-tsukada/hom-lean/tar.gz/c8cca21368a79930f02e1c1b6820177605063cb56a18bb17fe2ae0ccd26d18f0) can be supplied with `--archive PATH`. The checker verifies the upstream Lean sources, compiles all dependencies in isolation, audits local theorems for dependencies outside Lean's three standard axioms, and replays the combined imports once in a fresh kernel. The [upstream formalization by Takeshi Tsukada](https://github.com/agent-tsukada/hom-lean) is used unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 No priority claim is made for the new bounds. See [issue 3](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/3) for updates.
