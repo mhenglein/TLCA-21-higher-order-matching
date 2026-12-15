@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**General reduction.** [Two levels of requests](rows.md)
+give an exact search for arbitrary order-five inputs at J.
+[One before request need never fork](sparse.md), even with
+re-entry. The remaining difficulty is to control the inside
+requests that accumulate while before requests are still active.
+This is an ordinary proof for review, with [small checks](rows.py).
+
 **Width result.** [The permutation family](permutations.md)
 forces exactly 2·k! + k live function variables at a fixed J, with
 two outer parameters and k unary slots per site. A [second
