@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/992164d077651355cda53e3af74fadc9bf9fd49f/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2337b863ae19add4e7ccbc836bb03bb44084e844/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -21,7 +21,7 @@ transfer of his result to the matching problem studied here and an
 independent proof by binary queues. The queue proof uses one atom, no
 constants and the same target, Church two, on every input. The unknown
 has order seven. At order nine a single occurrence suffices for
-every fixed Church numeral from four up. This guide explains the
+every fixed Church numeral from two up. This guide explains the
 checked results and the scope of the earlier audit.
 \end{abstract}
 
@@ -49,7 +49,7 @@ Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 Direct queue & 7 & One atom, no constants & Church two \\
 Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
-One head call & 9 & One atom, no constants & Church $N$, $N\ge 4$ \\
+One head call & 9 & One atom, no constants & Church $N$, $N\ge 2$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -236,56 +236,53 @@ Every copy of $k$ inside $u$ becomes a closed constant function.
 This gives a closed witness independent of $f,x$. The
 \queuefile{AdvMarker.lean\#L159}{lemma} works at arbitrary types.
 The \queuefile{AdvMarkerMachine.lean\#L133}{machine theorem}
-\queuefile{AdvMarkerFragment.lean\#L267}{counts one call}
+\queuefile{AdvMarkerFragment.lean\#L186}{counts one call}
 before and after normalization. Its argument can use $f,x,g$.
 The \queuefile{AdvMarkerMachine.lean\#L140}{repeated-call version}
 keeps order seven and can use the exact two-atom target from section 3.
 
-\paragraph{Keeping just a numeral on the right.}
-For a Church-typed expression $p[y]$ from section 4 set
+\paragraph{Keep the same numeral.}
+The observer $g$ can be removed for a Church target. Put $I=\lambda a.a$
+and $H(v)\,f\,x=v\,I\,(v\,f\,x)$. For \emph{any} test $p[y]$ of
+Church type and \emph{any} $n\ge0$, replace $p[y]\eqb\lambda f\,x.f^n x$ by
 \[
- B(v)\,f\,x = v\,(\lambda u.\,v\,f\,x)\,(f\,x).
+ \lambda f\,x.\ Z\,(\lambda y.\ H(p[y])\,f\,x)
+ \quad\eqb\quad \lambda f\,x.\ f^n x .
 \]
-This maps zero to one and fixes every positive numeral. Replace the
-old test for two by
-\[
-  \lambda f\,x.\ Z\,(\lambda y.\ f^r(B(p[y])\,f\,x))
-  \quad\eqb\quad \lambda f\,x.\ f^{r+2}x,\qquad r\ge 2 .
-\]
-The \queuefile{AdvNumeralMachine.lean\#L221}{machine theorem} covers
-every fixed numeral from four up. A witness $t$ again gives
-$Z=\lambda k.k\,t$. Conversely, write a solution as $\lambda k.k\,u$.
-The outer prefix accounts for $r$ steps. We must recover two from
-$p[u]$ even though $u$ can call $k$.
+The \queuefile{AdvAvoid.lean\#L202}{equivalence} holds for every type
+of $y$. A witness $t$ gives $Z=\lambda k.k\,t$ since iterating $I$
+changes nothing. The test uses the queue's
+\queuefile{AdvSyntaxWalk.lean\#L17}{cleaning operation}, suggested here
+by the second \prooflink{research/fixed_target/interpolation.md}{interpolation row}.
 
-\textbf{Three evaluations.}
-Take successor and zero for the outer $f,x$. Count steps in $p[u]$
-and call the result $w$. Start again at one with every step returning
-$w$. This second run is the body of $B$, so it returns two. In the
-third run count from zero with each inner $k$ replaced by a closed
-constant function returning failure.
+\textbf{Exclude one answer.}
+Suppose no closed $y$ works. Interpret $f$ as successor and $x$ as zero,
+and send all rigid constants to failure. A ground value is safe if it
+differs from $n$. A function is safe if it sends safe arguments to safe
+results. Test it only on arguments represented by terms in $f,x$.
+\queuefile{AdvAvoid.lean\#L42}{Induction under binders} now ensures
+that every closed $Z$ is safe. It suffices to show that its argument,
+the callback, is safe.
 
-An inner call in the first run costs at least $r$ steps or fails.
-At $r=2$ that alone is insufficient. In the second run $w$ cannot
-be zero. Otherwise the relation \emph{zero in the first run implies one
-in the second} forces the answer one. With nonzero inputs the
-\queuefile{AdvNumeral.lean\#L56}{guard} cannot return zero. Thus an
-inner call in this run costs at least $r+1$ steps or fails.
+Suppose a safe argument $u$ makes the callback return $n$. Write
+$v=p[u]$. Both $v$ and $v\,I$ are safe. Since $v\,I\,(v\,f\,x)=n$,
+the inner $v\,f\,x$ must already equal $n$. Thus $v\,I$ fixes $n$.
+It cannot discard its input, since it sends failure to a safe value.
 
-The \queuefile{AdvNumeral.lean\#L86}{relation under binders} preserves
-first results below two in the third run. If the second result is two,
-it forces $w=2$ and also preserves a first result of two. Successor
-uses the strict bound on its input. An inner call meets both conditions
-by the two cost bounds. This \queuefile{AdvNumeral.lean\#L210}{recovers}
-a closed witness. For a target $n\ge2$ the construction works for
-all tests \queuefile{AdvNumeral.lean\#L420}{exactly when} $r\ge n$.
+The \queuefile{AdvTraceWord.lean\#L354}{word lemma} now writes the
+action of $v$ as a sequence of its own steps and copies of the captured
+$f$, starting at its own input. Setting its own step to $I$, even one
+captured successor would increase $n$. Hence there are none.
+\queuefile{AdvAvoid.lean\#L96}{Replace both captured variables} in $u$
+by rigid constants. The counter still reads $n$, giving a closed
+solution of the original test. This contradiction covers arbitrary
+nested calls.
 
-\textbf{Why one extra step fails.}
-Take $p[y]=\lambda f\,x.\,y(f\,x)$ with $y:o\to o$.
-No closed $y$ can supply a second $f$. With $r=1$,
-$Z=\lambda k.\, k\,(\lambda a.\,k\,(\lambda b.b))$
-\queuefile{numeral.md}{wins anyway}. Its inner call supplies two,
-and the outer prefix adds one.
+The \queuefile{AdvNumeralMachine.lean\#L196}{queue theorem} starts at
+two. For any $N\ge2$ first add $N-2$ steps to $p$, then apply $H$.
+An earlier test needed a prefix of length at least $n$. Its
+\queuefile{AdvNumeral.lean\#L396}{sharp bound} and
+\queuefile{numeral.md}{counterexample} apply only to that test.
 
 \newpage
 \section{A limit on lowering the register order}
@@ -323,7 +320,7 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The linked files refer to
-\prooflink{README.md}{revision \texttt{992164d}}.
+\prooflink{README.md}{revision \texttt{2337b86}}.
 Run the following commands from its root. The first uses Lean 4.34.1.
 The other commands use Lean 4.33.1 for the direct proof, both
 single-call proofs and the full archive, including the register test.

@@ -20,7 +20,7 @@ This builds 47 modules and runs a fresh kernel replay. For local edits, add `--e
 
 **Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
-**[One written call and Church four suffice](research/undecidability/numeral.md).** At order nine, [Lean proves undecidability for every fixed Church numeral at least four](research/undecidability/AdvNumeralMachine.lean#L221). The unknown occurs exactly once before and after normalization. A solution can still make nested calls. [Three evaluations](research/undecidability/AdvNumeral.lean#L86) show how to erase them.
+**[One occurrence and Church two suffice](research/undecidability/numeral.md).** At order nine, [Lean proves undecidability for every fixed Church numeral at least two](research/undecidability/AdvNumeralMachine.lean#L196). The unknown occurs once before and after normalization. [Excluding a single answer](research/undecidability/AdvAvoid.lean#L202) handles nested calls and preserves the target.
 
 The [observer argument](research/undecidability/marker.md) also gives [one call at order nine](research/undecidability/AdvMarkerMachine.lean#L133) with target `λf x g. g (f (f x))`. Its [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). All these results allow a single atom.
 
@@ -187,7 +187,7 @@ Run each proof in its own environment from the repository root. The independent 
 | Result | Lean | Command |
 | --- | --- | --- |
 | [One atom, order seven](research/undecidability/direct.md) | 4.33.1 | `python3 -B research/undecidability/check.py --direct` |
-| [One call with Church four, order nine](research/undecidability/numeral.md) | 4.33.1 | `python3 -B research/undecidability/check.py --numeral` |
+| [One call with Church two, order nine](research/undecidability/numeral.md) | 4.33.1 | `python3 -B research/undecidability/check.py --numeral` |
 | [One call with an observer, order nine](research/undecidability/marker.md) | 4.33.1 | `python3 -B research/undecidability/check.py --once` |
 | [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py --proof` |
 | [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | 4.33.1 | `python3 -B research/undecidability/check.py` |

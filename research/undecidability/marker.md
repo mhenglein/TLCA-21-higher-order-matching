@@ -69,7 +69,7 @@ both inputs. The witness family meets the same bound. The argument
 passed to the unknown can refer to the target binders, so this is
 not a single closed interpolation test.
 
-The [literal counter](AdvMarkerFragment.lean#L267) counts occurrences
+The [literal counter](AdvMarkerFragment.lean#L186) counts occurrences
 of variable level zero before and after normalization. That is the
 unique free variable. All lambda binders have higher levels. The
 [one-atom machine theorem](AdvMarkerMachine.lean#L133) makes both counts

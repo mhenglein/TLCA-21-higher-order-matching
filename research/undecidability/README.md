@@ -12,10 +12,11 @@ each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
 undecidability theorem.
 
-[One head occurrence](marker.md) before and after normalization
-suffices at order nine, even over one atom. The target is always
-`λf x g. g (f (f x))`. With repeated calls, the same target works
-at order seven. Both variants can also use the earlier two-atom types.
+[One head occurrence and the same target](numeral.md) suffice at
+order nine. The unknown appears once before and after normalization.
+The [observer proof](marker.md) gives the same occurrence bound for
+`λf x g. g (f (f x))`. With repeated calls this last target works at
+order seven. Both observer variants can use one or two ground atoms.
 
 The key [equivalence](AdvReduction.lean#L357) turns acceptance by a finite
 binary queue machine into solvability of [one equation](equation.md).
@@ -49,7 +50,7 @@ This builds 47 modules and audits 1,164 local theorems. For the
 python3 -B research/undecidability/check.py --once
 ```
 
-This builds 51 modules and audits 1,229 local theorems. For the
+This builds 51 modules and audits 1,231 local theorems. For the
 order-eight theorem with the continuation target, run
 
 ```sh
@@ -71,13 +72,15 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit the selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,849 local theorems across 64 queue files and builds 85
+  It audits 1,859 local theorems across 65 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
-A [single call also suffices for any fixed Church numeral at least four](numeral.md).
+A [single call suffices for any fixed Church numeral at least two](numeral.md).
+The [transformation itself](numeral.md#preserve-the-exact-target)
+preserves every numeral, including zero and one.
 Run `python3 -B research/undecidability/check.py --numeral` to check
-the order-nine proof in 53 modules.
+the order-nine proof in 53 modules with 1,258 theorem audits.
 
 The separate [low-order encoding test](factor.md) uses eight modules.
 Run `python3 -B research/undecidability/check.py --factor` to check it.
