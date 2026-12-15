@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6d66524eda0447d30d6596cd1eb51c56d863e931/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/69a46ece6e8c1c2639b437e9bafa95ad755781ef/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -757,9 +757,10 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The links point to
-\prooflink{README.md}{revision \texttt{6d66524}}. Run the following
-commands from that revision. The first two use Lean 4.34.1.
-The others use Lean 4.33.1.
+\prooflink{README.md}{revision \texttt{69a46ec}}. Run these commands
+from that revision with Lean 4.36.0 on the path. The
+\prooflink{research/scans/README.md\#lean-436-compatibility}{replay notes}
+describe two compatibility edits to the verified copy of Tsukada's sources.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
 python3.12 -B research/fixed_target/check.py
@@ -773,13 +774,13 @@ The direct proof uses 35 modules. The
 \queuefile{README.md}{checking guide} explains cached builds, fresh
 replay and the separate Lean and Nanoda check.
 
-For section~\ref{sec:single}, set \texttt{L34} and \texttt{L36} to the
-installation prefixes of Lean 4.34.1 and 4.36.0. The
+For section~\ref{sec:single}, use the same Lean 4.36.0 installation. The
 \prooflink{research/once_five/boundary/README.md\#checks}{joint check}
 replays the proof and verifies its export with both Lean and Nanoda.
 \begin{verbatim}
+L36="$(lean --print-prefix)"
 python3.12 -B research/once_five/boundary/check_boundary.py \
-  --joint --compiler "$L34" --checker "$L36"
+  --joint --compiler "$L36" --checker "$L36"
 \end{verbatim}
 The \prooflink{research/once_five/manuscript/README.md\#replay}{companion
 checks} also verify the worked example in section~\ref{sec:single}
