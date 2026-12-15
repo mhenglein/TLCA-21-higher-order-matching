@@ -48,6 +48,11 @@ nine structural and twelve placement checks passed. They do not
 verify the general argument. The complete machine result above is
 for the alternate Lean construction.
 
+[Section 7](#7-exactly-two-wrap-rows-suffice) is a later follow-up.
+It proves a sharper result for this draft and gives counterexamples to
+a further deletion. The integration review above covers the original
+twenty rows.
+
 ## Original draft
 
 **Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7720103113), 15 December 2026.** Ordinary proof for review.
@@ -606,3 +611,231 @@ needs independent review before integration. The next decisive check
 is a separate verification of the three-head substitution argument in
 Section 4, with arbitrary terms inside discarded operands and re-entry
 into the same callback.
+
+## 7. Exactly two Wrap rows suffice
+
+**Follow-up for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7728934707),
+15 December 2026. Ordinary proof for review.** Fix all rows other than
+Wrap in Sections 2 and 5. Any two of the three Wrap rows imply the
+third. This yields **19 calibration rows** and **24 plus the number
+of constraints** before packing. For each choice of just one Wrap row,
+a false 2OLS instance passes even the packed test. This also rules out
+keeping none.
+
+This threshold concerns this particular translation of general 2OLS.
+It gives no lower bound on other tests, on the order of the unknown
+or on reductions restricted to instances generated from PCP. The
+separate [Lean construction](branch.md) re-encodes the state on the
+ordinary call too. Nothing in its proof depends on this change.
+
+### Why two work
+
+Here is a second proof of the state step adapted from Takeshi Tsukada's
+[Lemma 3.9](https://hexagonmath.org/pdf/2612.02069v1#page=37).
+Use the definitions of Part, Full and (1) in Section 4. Leave d, r,
+the physical slots and the F variables free. We track three fresh
+ground names from the reader's state argument back to the root d.
+
+**Find the path first.** Let J be the two tested indices. By the Wrap
+composition argument, every active site p satisfies `k eᵢ(z) ≡ z` in
+each of the two corresponding rows, with k the input there. Thus
+Full(Tₚ) cannot start with a formal pⱼ. One of the tested i differs
+from j, and its result would be b. A formal root of Part(Tₚ) would
+also persist in Full. This uses no assumption on the arguments of pⱼ.
+
+Return and Depth give (1) for Full(T★) with v equal to d. Trace the
+root of Part(T★). Whenever it is sₚ, continue at Part(Tₚ). Site indices
+strictly decrease, so there is no repetition. The root of each new
+state is independent of its formal arguments by the preceding paragraph.
+Any head other than an active sₚ or d would therefore persist to the
+root of Full(T★), which is impossible. The path ends at d, possibly
+immediately. Its sites form a subset D★ of L.
+
+**Track the arguments.** At each link the long body in Part has form
+`v V₀ V₁ V₂` with v the next state or d. Inside each V expand all free
+active states using Full, separately, before inserting the current
+triple of unary arguments. This includes side occurrences of v if v
+is a state variable. It is just substitution on finite open terms.
+A branch `λz.M` cannot acquire a formal head pⱼ or a head z in this
+expansion. An active state at the head expands to a term whose head
+is a free symbol independent of its own arguments. All other heads
+persist. Use fresh binders throughout.
+
+Start with `(K c₀, K c₁, K c₂)` for distinct fresh ground variables cᵢ.
+At each link substitute its incoming triple q for the three formals
+in the expanded V's. The three resulting unary normal forms are the
+next triple. For a unary normal form `λu.N` record colour j if N is
+cⱼ, record identity if N is u, and leave it uncoloured otherwise.
+
+An outgoing colour must occur among the incoming colours. Indeed,
+inspect M before inserting q. At `pᵢ B` a constant colour in qᵢ
+returns that colour. An identity in qᵢ continues the inspection in
+the strict subterm B. For any other qᵢ, substituting a ground operand
+for its binder cannot change its different head into a colour.
+A head other than a formal in M persists, and none of the fresh names
+was in M. This argument permits arbitrary duplication, erasure and
+nested callback uses in B.
+
+At d all three colours occur in their original order by (1) for
+Full(T★). No step could have lost one. With just three positions,
+**every triple consists of the three distinct constant colours**.
+In particular there is never an identity step. Each link must already
+have had a permutation of p₀,p₁,p₂ as its branch heads in Part. These
+permutations work on every triple of constant functions since the
+operands of those heads are discarded.
+
+**Determine each permutation.** For a site p on the path, compose the
+permutations from Part(Tₚ) down to d. Write τ so that on the three
+initial colours the argument in position j at d is `K c_{τ(j)}`.
+Substitute b for all colours except cᵢ, substitute z for cᵢ, and
+instantiate d and the other free symbols as in Wrap i. This computes
+`k eᵢ(z)` at that site. The result is z precisely when τ(i) = i.
+Both tested indices are fixed, so τ is the identity. The whole path
+has identity permutation already, as does the empty suffix at d.
+Cancelling adjacent suffixes proves (1) for every link in Part.
+
+**Check the sites off the path.** In Cover, re-entry at an active
+site replaces its state by π₁ and its V slot by K n. Earlier slots
+are fixed. Inactive sites still forward. The link equalities after
+decoding give projection 1 at the reader exactly for a site on the
+path. There the V word returns n by common support. Else the reader
+selects projection 0's branch and returns a term headed by g. The
+first omitted site in the O word would therefore give an extra g
+under the outer one. Cover implies D★ = L, including when L is empty.
+
+Thus every active input decodes to the root in an ordinary forwarding
+run. In the omitted Wrap row each used O slot is consequently identity,
+so that row follows. More generally (1) gives the decoded equalities
+with arbitrary earlier active states and slots. This is exactly what
+Section 5 needs to compare the callbacks on fresh arguments. It does
+not assert equality on arbitrary nonconstant state arguments.
+
+### Why one fails, even with all five structural queries
+
+Take two labels α, β and the following instance of
+[Definition 2.14](https://hexagonmath.org/pdf/2612.02069v1#page=22).
+
+```text
+First_≺({α})
+GapEx   ({α}, {α}, {β})
+GapEmpty({α}, {α}, {β})
+```
+
+The first visited position must carry α. At that position the last
+two constraints require and forbid a witness for the same gap. Such
+a witness would be a β later in both orders and earlier in visit order
+than every physically later α. The instance is well formed and false.
+
+For the sole retained Wrap index i use the following closed pure
+substitution. The type is `D → A → A → C → o` of order six. Write
+f,h for the four slots each, and compose outermost first.
+
+```text
+Xᵢ = λd Aα Aβ r.
+       Aα (Pᵢ d) (λs f.
+         Aβ s (λt h.
+           r (Qᵢ d t) (fO ∘ hO) (fV ∘ hV) (fU ∘ hU) (fR ∘ hR)))
+
+i = 0 or 2
+Pᵢ d   = λp₀ p₁ p₂. pᵢ (d I I I)
+Qᵢ d t = λp₀ p₁ p₂. t (K (d p₀ p₁ p₂)) p₁ (K (d p₀ p₁ p₂))
+
+i = 1
+flip k = λp₀ p₁ p₂. k p₂ p₁ p₀
+P₁ d   = flip d
+Q₁ d t = flip t
+```
+
+Use the same substitution everywhere. The key conversions are
+
+```text
+Qᵢ d (Pᵢ d) ≡ d         Qᵢ d π₁ ≡ π₁         Qᵢ π₀ π₂ ≡ π₀.
+```
+
+For i = 0 or 2 the first conversion discards `d I I I` under K.
+For i = 1 it cancels two flips. In particular these equalities
+hold before choosing any reader. The last one explains the error
+in the weakened test list. A switch to state 2 can become state 0.
+
+* **Calibration.** Shape, Scrub, Word and Ring ignore the state and
+  see the same two sites in every word. Return and Depth receive d
+  itself. On root πⱼ, both ordinary site inputs equal πᵢ for i = 0
+  or 2, and equal `π_{2−j}` for i = 1. Thus Wrap j passes exactly
+  when j = i. In Cover, a switch at either site passes π₁ to the
+  end. Its V slot returns the saved argument and the other V slot
+  passes it through.
+* **Structural queries.** The O word is nonempty. In the two
+  physical-order and two order-comparison queries the ordinary
+  reader sees state 0. Both ordinary site inputs decode to 0 or 2.
+  A slot testing `k u (...) u` therefore passes u before re-entry.
+  The first switch at a site sends state 1, since repeating one
+  argument three times at a projection selects that argument. It
+  stores the continuation at this site in the scanned word. Earlier
+  slots still pass, and in the common order α then β that stored
+  continuation is read before any later slot could cause a second
+  switch. Thus both outer calls return their arguments, giving y.
+* **Constraint queries.** Use Tsukada's
+  [C1](https://hexagonmath.org/pdf/2612.02069v1#page=23) and
+  [C4–C5](https://hexagonmath.org/pdf/2612.02069v1#page=25) with
+  the Section 5 adapters. First reads α on V and returns y.
+  For both gap tests, β's ordinary O slot passes y. The O slot at
+  α switches to 1 and saves K y on R. It saves K y on U for GapEx
+  and K b for GapEmpty. Now α passes on V and the new β slot on V
+  switches to 2. The earlier α slots are frozen. A faithful reader
+  would use U and hence return y and b respectively. Instead
+  `Qᵢ π₀ π₂ ≡ π₀` selects `wR (wO y)`. The frozen R slot at α
+  returns y in **both** tests.
+
+Only the two removed Wrap rows fail. Section 1 therefore packs the
+remaining 26 rows to a matching equation with a solution even though
+the original instance has none. For example the fixed right side can
+be `λH. H (λx y. x) (λx y. y)` of order four. No extra atom, rigid
+symbol, free parameter or capture is used in Xᵢ.
+
+### Bounded verification
+
+Run the [two-label check](../../experiments/closed_children_overnight/state_path.py)
+from the repository root.
+
+```sh
+python3 -B experiments/closed_children_overnight/state_path.py
+```
+
+| Candidate | Failing rows among all 28 |
+| --- | --- |
+| Ordinary α then β | GapEmpty |
+| Ordinary β then α | First, GapEx |
+| Physical β then α, visit α then β | GapEx |
+| X₀ | Wrap 1, Wrap 2 |
+| X₁ | Wrap 0, Wrap 2 |
+| X₂ | Wrap 0, Wrap 1 |
+
+The script checks the six terms above on every row and packs each
+of the eight subsets of Wrap with all other rows. It also checks two
+positive cases for every subset. Remove GapEmpty for ordinary α then β,
+or remove GapEx with physical order β then α and visit order α then β.
+Both packed equations now pass with the indicated ordinary witnesses.
+
+Six more controls exercise skipped sites, repeated calls, a hidden
+reader, capture, duplication and an extra atom. Each runs on the 20
+calibration rows. A full pack with these extra callbacks can exceed
+the strict evaluator's Python recursion limit. For these six
+controls alone the script uses two packs of ten.
+
+Two evaluators share the typed input terms. One computes β-normal
+η-long forms using `check.py`. The other evaluates functions directly
+over {0,1,2}. It uses b = 0 and rigid symbols constantly 0. For rows
+it sets g(f) to 1 if f(2) = 2, else 0. For the displayed packed target
+it sets H(f,h) to 1 if f(2,0) = h(0,2) = 2, else 0. Only the intended
+variable in each tested body can return 2. A nested g or H returns at
+most 1. This distinguishes the specified targets here. It gives no
+decision procedure for arbitrary equations.
+
+**PASS** on Python 3.9.6 for 288 row checks and 76 packed checks
+with both evaluators, with a budget of 200,000 head steps or evaluator
+visits per term. Exhaustion raises an error. The direct evaluator
+checks the same syntax. I compared the three translated constraints
+with C1, C4 and C5 in v1. The evaluators do not check that translation.
+No Lean build or full replay was run for this follow-up. An independent
+reader should check why a side occurrence of an active state cannot
+introduce a fresh colour, then trace the two re-entries in the gap tests.
