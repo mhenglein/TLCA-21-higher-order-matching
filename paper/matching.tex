@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/69a46ece6e8c1c2639b437e9bafa95ad755781ef/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2d52462037a83497dcbce2521be14d3d52a9c88b/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -15,17 +15,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give an independent proof that higher-order $\beta\eta$ matching is
-undecidable. We encode a binary queue machine by one equation with one
-base type, no constants and one unknown of order seven. The target is
-always Church two.
+Takeshi Tsukada proved that higher-order $\beta\eta$ matching is
+undecidable at order five, the first possible order. We give an
+independent proof by binary queues. One equation uses one atom,
+no constants and one fifth-order unknown many times. The target
+is always Church two.
 
-Takeshi Tsukada proved undecidability at order five, the first possible
-order. We show that the boundary rises to seven when the sole unknown
-occurs once in $\beta$-normal, $\eta$-long form. We decide this case
-through order six for every closed target. Using Tsukada's reduction,
-we prove undecidability at seven for Church one and classify all
-closed pure targets over one base type.
+With one occurrence in $\beta$-normal, $\eta$-long form, we decide
+matching through order six for every closed target. Using Tsukada's
+reduction, we prove undecidability at seven for Church one and
+classify all closed pure targets over one atom.
 \end{abstract}
 
 \section{What must an algorithm decide?}
@@ -47,6 +46,7 @@ undecidable family of single equations with one unknown of varying type.
 \toprule
 Construction & Order & Input signature & Target \\
 \midrule
+\hyperref[sec:openqueue]{Queue with open fields} & 5 & One atom, no constants & Church two \\
 Direct queue & 7 & One atom, no constants & Church two \\
 Queue with $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
 Queue with $g$, once & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
@@ -72,7 +72,7 @@ occurs once in the input and once in its long normal form.
 Section~\ref{sec:single} proves the last bound is sharp.
 
 \newpage
-\section{An independent proof by queues}\label{sec:queues}
+\section{The earlier queue constructions}\label{sec:queues}
 A binary queue reads bits in the order in which they were written.
 For example, after writing $0$ and then $1$, the first read must return
 $0$. A substitution may refer to any earlier write. Simply exhibiting
@@ -735,8 +735,69 @@ other register $b$ and all three transitions $w_1,w_0,r$.
 \]
 Here $s$ is the stop operation. Of \queuefile{AdvSelectorQueue.lean\#L457}{44 tests}, always
 stopping fails two and always returning the input fails one. The
-selector passes all 44. This limits the register design. Other
-protocols may still reduce the order.
+selector passes all 44. This limits the register design. The next
+section uses a different way to pass values to the child.
+
+\newpage
+\section{How the queue proof reaches five}\label{sec:openqueue}
+The \prooflink{paper/queue-five.pdf}{independent order-five proof}
+uses functions that can refer to an answer still in scope.
+For example, a move can give its child $\lambda z.y$ where $y$
+itself calls the same child on different arguments. The limit in
+the preceding section applies to closed registers. The new tests
+use this dependence on $y$ to count uses of a bound variable.
+
+\paragraph{One equation.}
+Take a controller with $m$ states, starting with an empty binary
+queue. It accepts by finishing in a final state with the queue
+empty. Each move binds four unary functions and a binary
+function naming the next state. A put also binds a binary
+function naming the bit it adds. The functions have order two.
+A child accepting them and returning a ground result has order
+three. A move accepting the child has order four. Thus the unknown
+$X$ accepting all the operations has
+\prooflink{research/queue_five/QFRows.lean\#L58}{order five}.
+
+Each test is an expression of Church numeral type with one occurrence
+of $X$. Multiply them with a final factor two and require Church two.
+For a closed replacement, a positive numeral as product forces all
+factors to be numerals. A rigid end cannot yield a positive numeral. Thus every
+test must give one.
+The \prooflink{research/queue_five/QFOccurrences.lean\#L86}{printed count}
+is $34+(7+4m)$, with no single-occurrence conclusion.
+
+\paragraph{Recovering a run.}
+Take a long form of an arbitrary closed solution. It can skip
+moves, reuse older variables and duplicate arguments. The first
+34 tests force the four fields to use the same subsequence of
+moves. They leave a nonempty list of earlier names at each required
+reference. The remaining tests check these lists. For a selected
+name count both its total uses and its uses before the first use
+of the next selected name. The all-colours test counts every name once. The individual colour
+tests ensure each use has the expected colour. A delimiter separates the original uses
+from copies created for counting. In each ordered test both counts must be one for every selected name.
+This forces the order of use.
+
+The state and data sequences must separately agree with their
+binding sequences. Consecutive puts carry opposite parity, so a
+get expecting one colour cannot consume two consecutive bits.
+Each get must take the oldest pending bit. An accepting run gives
+a pure solution by passing just these names. For example, writing
+1 and reading 1 works. Changing the sole allowed read to 0 in the
+\prooflink{research/queue_five/QFControls.lean\#L54}{four-state example}
+leaves no solution.
+
+\paragraph{From controllers to undecidability.}
+The \prooflink{research/queue_five/QFPrinter.lean\#L94}{printer}
+computes the complete equation. The
+\prooflink{research/queue_five/QFMachine.lean\#L46}{machine theorem}
+uses the local controller diagonal. It covers closed solutions,
+open solutions and pure closed witnesses of peak five. The
+\prooflink{research/queue_five/QFBounds.lean\#L79}{input peaks}
+are five and three. The
+\prooflink{paper/queue-five.tex}{LaTeX} and
+\prooflink{paper/queue-five-source.zip}{source bundle} include the
+full argument.
 
 \newpage
 \section{What the earlier papers establish}
@@ -751,17 +812,18 @@ The \prooflink{paper/audit.pdf}{separate audit} gives counterexamples
 to the solution-size estimate in Theorem 9.11 of
 \href{https://lmcs.episciences.org/757/pdf}{Stirling's 2009 article}~\cite{stirling}.
 Failure of one estimate alone cannot establish undecidability.
-Neither reduction above uses that estimate. The general negative answer
+The reductions above do not use that estimate. The general negative answer
 also leaves special instances, such as the retraction question, to be
 studied separately.
 
 \paragraph{Verification and sources.}
 The links point to
-\prooflink{README.md}{revision \texttt{69a46ec}}. Run these commands
+\prooflink{research/queue_five/integration.md}{revision \texttt{2d52462}}. Run these commands
 from that revision with Lean 4.36.0 on the path. The
 \prooflink{research/scans/README.md\#lean-436-compatibility}{replay notes}
 describe two compatibility edits to the verified copy of Tsukada's sources.
 \begin{verbatim}
+python3 -B scripts/reproduce.py queue-five
 python3.12 -B research/scans/check.py
 python3.12 -B research/fixed_target/check.py
 python3 -B research/undecidability/check.py --direct
@@ -770,9 +832,9 @@ python3 -B research/undecidability/check.py --numeral
 python3 -B research/undecidability/check.py --bypass
 python3 -B research/undecidability/check.py
 \end{verbatim}
-The direct proof uses 35 modules. The
-\queuefile{README.md}{checking guide} explains cached builds, fresh
-replay and the separate Lean and Nanoda check.
+The first command replays 66 modules and checks the export in Lean
+and Nanoda. The \queuefile{README.md}{order-seven proof} uses 35 modules
+with \texttt{--direct} and has a separate export check.
 
 For section~\ref{sec:single}, use the same Lean 4.36.0 installation. The
 \prooflink{research/once_five/boundary/README.md\#checks}{joint check}

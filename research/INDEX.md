@@ -1,12 +1,14 @@
 # Research records
 
-[Independent proof by queues](undecidability/README.md) · [Order-seven machine theorem](undecidability/AdvDirectMachine.lean#L266) · [Fixed-target results](fixed_target/README.md)
+[Order-five queue proof](../paper/queue-five.pdf) · [Machine theorem](queue_five/QFMachine.lean#L46) · [Checks](queue_five/integration.md) · [Review](../reviews/queue-five.md)
 
-[Undecidability at order five](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
+[Earlier queue proofs](undecidability/README.md) · [Order-seven machine theorem](undecidability/AdvDirectMachine.lean#L266) · [Fixed-target results](fixed_target/README.md)
+
+[Tsukada’s order-five reduction](scans/README.md) · [Lean transfer](scans/ScanMachine.lean) · [Checked sources](scans/verified.json)
 
 [Current guide](../paper/matching.pdf) · [Earlier bounds](../paper/paper.pdf) · [Proof audit](../paper/audit.pdf) · [Problem](problem.md) · [Status](../STATE.md) · [Review](../reviews/2026-12-14.md)
 
-The [order-five machine theorem](scans/README.md) supersedes the earlier search for general termination. Any older question proposing a sufficient criterion for unrestricted decision should be read in that light. The historical notes and PDFs retain their original conclusions.
+The [Tsukada transfer](scans/README.md) and [independent queue proof](queue_five/result.md) supersede the earlier search for general termination. Any older question proposing a sufficient criterion for unrestricted decision should be read in that light. The historical notes and PDFs retain their original conclusions.
 
 | Record | Status | Evidence |
 | --- | --- | --- |
@@ -271,6 +273,7 @@ The [order-five machine theorem](scans/README.md) supersedes the earlier search 
 | C215. All closed pure one-atom fixed targets | Lean. The long body is either a variable, decidable, or an application, hard at unknown order five or six. One occurrence adds two orders. Uses C210, C212 and C214 | [Explanation](fixed_target/functional.md), [printer](fixed_target/FixedBranchPrint.lean#L222), [classification](fixed_target/FixedAll.lean#L47), [machines](fixed_target/FixedAll.lean#L55) |
 | C216. Minimum order for hiding sensitivity to a numerical input | Lean. For any family of closed constant-free tuples of one-atom types of order at most three, a bit detected by changing one to two is equivalent to a typed selector. One guarded value at order four hides it | [Proof](undecidability/selector.md), [equivalence](undecidability/AdvSelector.lean#L327), [threshold](undecidability/AdvSelector.lean#L382) |
 | C217. Lowering the register order can let a candidate skip both games | Lean. Given the non-game calibrations in C203, one readable slot other than the spare colour suffices. C216 yields a solution for every board. An explicit order-six instance has a spurious solution for all transition terms | [Argument](undecidability/selector.md#how-the-candidate-skips-both-games-c217), [general criterion](undecidability/AdvSelectorQueue.lean#L219), [typed example](undecidability/AdvSelectorQueue.lean#L376), [orders](undecidability/AdvSelectorQueue.lean#L444), [controls](undecidability/AdvSelectorQueue.lean#L457) |
+| C218. Fifth-order matching by binary queues | Lean. One atom, no constants in the input, one unknown used 41 + 4m times as printed, Church two. Exact input peaks 5 and 3. All three solution conventions. Uses the local queue simulation and diagonal. Independent of Tsukada’s earlier order-five proof | [Paper](../paper/queue-five.pdf), [equivalence](queue_five/QFEquation.lean#L100), [printer](queue_five/QFPrinter.lean#L94), [machine theorem](queue_five/QFMachine.lean#L46), [evidence](queue_five/integration.md), [review](../reviews/queue-five.md) |
 
 The following questions record earlier work on a positive proof. Any proposed stopping condition that implies a general algorithm must fail on some input by C196.
 

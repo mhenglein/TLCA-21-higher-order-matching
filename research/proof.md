@@ -1,6 +1,6 @@
 # Guide to the Lean proofs
 
-The [working paper](../paper/paper.pdf) is the main account. These notes trace the intermediate decisions in the code, including the earlier rank and fixed-menu results.
+These notes accompany the [earlier paper on bounds](../paper/paper.pdf). They trace the intermediate decisions in the code, including the rank and fixed-menu results. For the negative answer use the [order-five queue paper](../paper/queue-five.pdf), [Lean theorem](queue_five/QFMachine.lean#L46) and [current guide](../paper/matching.pdf).
 
 ## A two-atom example
 

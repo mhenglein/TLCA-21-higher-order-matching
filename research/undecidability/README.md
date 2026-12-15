@@ -1,7 +1,14 @@
 # An independent proof of undecidability by queues
 
-**[One ground atom and order seven suffice](direct.md).**
-The new [direct proof](AdvDirectMachine.lean#L266) fixes the target
+**The [order-five proof](../../paper/queue-five.pdf) uses the controller
+simulation here and [a different equation](../queue_five/result.md).**
+One atom, no constants, Church two and one unknown used many times
+suffice. See its [machine theorem](../queue_five/QFMachine.lean#L46)
+and [replay](../queue_five/integration.md). Run
+`python3 -B scripts/reproduce.py queue-five` for that proof.
+
+**[Earlier order-seven proof](direct.md).**
+The [direct proof](AdvDirectMachine.lean#L266) fixes the target
 to Church two. It replaces the continuation with a second evaluation
 at 1 that keeps captured numbers from changing a successful test.
 
@@ -12,7 +19,7 @@ each proposed machine. Lean checks the simulation, the printer for
 the entire matching problem and the contradiction. It uses no external
 undecidability theorem.
 
-[One head occurrence and the same target](numeral.md) suffice at
+[One head occurrence and Church two](numeral.md) suffice at
 order nine. The unknown appears once before and after normalization.
 The [observer proof](marker.md) gives the same occurrence bound for
 `λf x g. g (f (f x))`. With repeated calls this last target works at
@@ -26,9 +33,9 @@ use just two ground atoms and no constants. The converse covers
 arbitrary well-typed replacements. Open solutions give the same answer.
 
 Takeshi Tsukada's [earlier preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4)
-gives a stronger bound of order five with one atom. The queue reduction
-was developed independently. Its proof imports only the repository's
-Lean foundations and the files here. The [order-five transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/scans)
+first proved undecidability at order five with one atom. The independent
+queue construction now attains that order. It imports the repository's
+Lean foundations and local queue modules. The [order-five transfer](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/scans)
 and [fixed-target extensions](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/main/research/fixed_target) use Tsukada's work.
 The negative answer contradicts [Stirling's decidability claim](https://lmcs.episciences.org/757/pdf#page=3).
 [Issue #2](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/2)

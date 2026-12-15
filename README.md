@@ -1,30 +1,32 @@
 # TLCA 21. Higher-order matching with many atoms
 
-**Higher-order βη matching is undecidable.** Our [independent proof](research/undecidability/direct.md) encodes each binary queue machine as a single matching equation. The equation uses one base type, no constants and one unknown of order seven. The target is always Church two, `λf x. f (f x)`.
+**Is [higher-order βη matching](https://tlca.di.unito.it/opltlca/opltlcasu28.html) decidable with arbitrarily many base types? No.** Even one atom suffices for undecidability. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved decidability through order four. [Takeshi Tsukada](https://hexagonmath.org/pdf/2612.02069v1#page=4) first proved undecidability at order five by binary Post correspondence. Atoms have order one.
 
-In parallel, [Takeshi Tsukada](https://hexagonmath.org/pdf/2612.02069v1#page=4) proved undecidability at order five by reducing the binary Post correspondence problem to matching. This bound is sharp. We count base types as order one.
+**New independent proof.** We turn a binary queue controller into one equation with **one fifth-order unknown used many times**. Both sides are constant-free over one atom. The target is always Church two, `λf x. f (f x)`. The equation has a solution exactly when the controller accepts.
 
-[Read the current guide (PDF)](paper/matching.pdf) · [Standalone LaTeX](paper/matching.tex) · [Earlier papers](#earlier-results-on-bounds-and-decidable-fragments)
+**[Read the queue proof (PDF)](paper/queue-five.pdf)** · [LaTeX](paper/queue-five.tex) · [Source ZIP](paper/queue-five-source.zip) · [Lean theorem](research/queue_five/QFMachine.lean#L46) · [Checks](research/queue_five/integration.md) · [Internal review](reviews/queue-five.md)
 
-The guide compares the restrictions on the equations and explains how a queue computation can be recovered from a solution. It supersedes the open termination question in the earlier paper on bounds.
+[Guide to the results (PDF)](paper/matching.pdf) · [Guide LaTeX](paper/matching.tex) · [Earlier papers](#earlier-results-on-bounds-and-decidable-fragments) · [Reproduce](#reproduce)
 
 ## Independent proof by queues
 
-**[From runs to solutions and back](research/undecidability/AdvDirectWitness.lean#L371).** An accepting run gives a constant-free solution. Every subterm of the equation and that solution has [order at most seven](research/undecidability/AdvDirectFragment.lean#L253). Conversely, we can recover an accepting run from any well-typed solution, even one that uses extra constants.
+In the [four-state example](research/queue_five/QFControls.lean#L81), the only accepting path writes 1, reads 1 and stops. Require a read of 0 instead and [no solution exists](research/queue_five/QFControls.lean#L54). Both four-state examples print 57 occurrences of the same unknown. The tests force a candidate to use the oldest pending bit, even if it copies a call or refers to an older variable.
 
-To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L266) with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
+* [Lean proves both directions](research/queue_five/QFEquation.lean#L100) for closed and open replacements, including terms with extra constants and arbitrary subterm orders. The [maximum subterm orders](research/queue_five/QFBounds.lean#L79) are 5 on the left and 3 on the right. Every accepting run gives a constant-free closed witness with maximum order 5.
+* The [printer](research/queue_five/QFPrinter.lean#L94) computes the actual input. The [machine proof](research/queue_five/QFMachine.lean#L58) also rules out a recognizer for negative closed instances. The [recovered log](research/queue_five/QFStable.lean#L197) is unchanged by further substitution in an open solution.
+* With `m` states the printed left side contains [`41 + 4m` occurrences](research/queue_five/QFOccurrences.lean#L86). The unknown's arity also grows. **This proof gives no single-occurrence result.** With one occurrence in long normal form, [a separate procedure](research/once_five/rigid/RigidSix.lean#L61) decides matching through order six. [Church one gives hardness at seven](research/once_five/boundary/PrintedOrder.lean#L165). How far the queue test count can be reduced remains open.
 
-```sh
-python3 -B research/undecidability/check.py --direct
-```
-
-This checks 35 modules and runs a fresh kernel replay. **For local edits**, use
+To replay order five with Python 3.12 and the [Lean 4.36.0 release](lean-toolchain), including Nanoda, run from the repository root or the unpacked ZIP.
 
 ```sh
-python3 -B research/undecidability/check.py --direct --edit
+python3 -B scripts/reproduce.py queue-five
 ```
 
-This caches the build and checks the same 872 theorem axiom sets. It skips fresh replay. Use `--reuse` for cached builds with replay. The [independent export check](research/undecidability/README.md#independent-export-check) checks the same proof with Lean and Nanoda.
+The [verification record](research/queue_five/integration.md) covers 66 modules, 413 exact theorem axiom sets, a fresh Lean replay, both export kernels and finite controls. Use `python3 -B scripts/paper.py --only queue-five` with Tectonic 0.17.0 to rebuild the paper.
+
+### Earlier queue proofs
+
+**[The order-seven proof](research/undecidability/AdvDirectWitness.lean#L371)** also uses one atom and Church two. It supplies closed registers. Every subterm of the equation and a complete family of pure witnesses has [order at most seven](research/undecidability/AdvDirectFragment.lean#L253). The [machine theorem](research/undecidability/AdvDirectMachine.lean#L266) and [separate replay](research/undecidability/README.md#reproduce-the-checks) remain available.
 
 **Why the extra test matters.** A callback asked for 2 can cheat by returning an older 2. Test it again at 1, then multiply its answer at 2 by the square of its answer at 1. The identity gives 2. The constant answer gives 8. The [general argument](research/undecidability/AdvDirectPolynomial.lean#L123) handles any number of captured values and arbitrary typed callbacks. A [finite printer and diagonal argument](research/undecidability/AdvDirectMachine.lean#L225) produce a valid problem on which a proposed decider says no exactly when a solution exists.
 
@@ -32,13 +34,13 @@ This caches the build and checks the same 872 theorem axiom sets. It skips fresh
 
 The [observer argument](research/undecidability/marker.md) also gives [one call at order nine](research/undecidability/AdvMarkerMachine.lean#L132) with target `λf x g. g (f (f x))`. Its [key lemma](research/undecidability/AdvMarker.lean#L159) first cancels the outer `g`, then makes each remaining call return a constant. With repeated calls the same target works at [order seven](research/undecidability/AdvMarkerMachine.lean#L98). All these results allow a single atom.
 
-**Why does this proof use order seven?** A register can pass through a numeral or replace it with one. [Order four is the minimum](research/undecidability/selector.md) for hiding that choice from the candidate while allowing the two numerical tests. With lower-order codes, a candidate can read one slot and skip both games. In a [three-colour example](research/undecidability/AdvSelectorQueue.lean#L376) this passes all 44 tests on a board with no winning plan. The limit concerns this register design.
+**Why did the direct proof use order seven?** A register can pass through a numeral or replace it with one. [Order four is the minimum](research/undecidability/selector.md) for hiding that choice from the candidate while allowing the two numerical tests. With lower-order codes, a candidate can read one slot and skip both games. In a [three-colour example](research/undecidability/AdvSelectorQueue.lean#L376) this passes all 44 tests on a board with no winning plan. The limit concerns this register design.
 
 The [earlier order-eight proof](research/undecidability/packed.md) uses two atoms and accounts for [returns to older continuations](research/undecidability/control.md). Its [order-ten refinement](research/undecidability/origin.md) identifies the source of an observed value.
 
-[Compare the two proofs](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The queue proofs use only Lean's core and local modules.
+[Compare the original queue proof with the Tsukada transfer](research/scans/common/README.md). The joint Lean check uses the first queue construction and the order-five transfer. It verifies that both encodings preserve the same problem and the same notion of solvability. The queue proofs use only Lean's core and local modules.
 
-[Proof guide](research/undecidability/README.md) · [The direct equation](research/undecidability/direct.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
+[Earlier proof guide](research/undecidability/README.md) · [The direct equation](research/undecidability/direct.md) · [Reproduce with Lean and Nanoda](research/undecidability/README.md#reproduce-the-checks)
 
 ## Tsukada's reduction and extensions
 
@@ -66,7 +68,7 @@ The two papers predate these undecidability results. Their proof audits and rest
 
 [A fixed equation can require 2ⁿ tests](research/undecidability/branching.md) to check a body below a prescribed depth-n prefix. The equation itself admits a constant solution. [Three calls](supplements/proof.md) to the same unknown can have a width-one answer for every pair, yet require width two together.
 
-[Paweł Urzyczyn asked](https://tlca.di.unito.it/opltlca/opltlcasu28.html) whether higher-order matching stays decidable with arbitrarily many base types. [Colin Stirling](https://lmcs.episciences.org/757/pdf#page=3) states that it does. [Vincent Padovani](https://doi.org/10.1017/S0960129500003108) proved fourth-order decidability earlier. We audit Stirling and give a separate Lean proof for the cases below. We make no priority claim.
+[Paweł Urzyczyn’s question](https://tlca.di.unito.it/opltlca/opltlcasu28.html) cites [Colin Stirling’s claim of decidability](https://lmcs.episciences.org/757/pdf#page=3). The audit tests a size estimate. The independent reduction establishes the negative answer. Simple and polymorphic retractions are separate questions.
 
 **Decidable fragments.** For positive simply typed βη matching, Lean proves termination, soundness and completeness through order four and for [some inputs at every higher order](formal/CellDecision.lean). Atoms have order one. Unknowns share one substitution, the target is closed and each atom has a spare constant. [Exact conventions](research/problem.md).
 
@@ -214,18 +216,20 @@ let the same toolchain check Tsukada’s sources after verifying the archive.
 
 | Result | Command |
 | --- | --- |
+| [Queue proof, order five, including both kernels](research/queue_five/integration.md) | `python3 -B scripts/reproduce.py queue-five` |
+| [Check the published source ZIP](research/queue_five/bundle.py) | `python3 -B research/queue_five/bundle.py --verify` |
 | [One atom, order seven](research/undecidability/direct.md) | `python3 -B research/undecidability/check.py --direct` |
 | [One call with Church two, order nine](research/undecidability/numeral.md) | `python3 -B research/undecidability/check.py --numeral` |
 | [One call with an observer, order nine](research/undecidability/marker.md) | `python3 -B research/undecidability/check.py --once` |
 | [Continuations, order eight](research/undecidability/README.md#reproduce-the-checks) | `python3 -B research/undecidability/check.py --proof` |
 | [Register bound and order-six counterexample](research/undecidability/selector.md) | `python3 -B research/undecidability/check.py --bypass` |
-| [All queue results and experiments](research/undecidability/README.md#reproduce-the-checks) | `python3 -B research/undecidability/check.py` |
+| [Earlier queue proofs and experiments](research/undecidability/README.md#reproduce-the-checks) | `python3 -B research/undecidability/check.py` |
 | [Second kernel check at order seven](research/undecidability/README.md#independent-export-check) | `python3 -B research/undecidability/check_export.py "$(lean --print-prefix)/bin" --direct` |
 | [Tsukada transfer](research/scans/README.md#reproduce) | `python3.12 -B research/scans/check.py` |
 | [Fixed-target extensions](research/fixed_target/README.md#reproduction-and-scope) | `python3.12 -B research/fixed_target/check.py` |
 
-For the independent result, start with `--direct`. Its 35 modules
-include the queue reduction, printer and diagonal argument. To check just
+For the earlier order-seven result, `--direct` checks 35 modules
+including the queue reduction, printer and diagonal argument. To check just
 the [machine argument](research/undecidability/diagonal.md#the-general-machine-argument),
 use `--diagonal`. Its 11 modules use no matching definitions. To recheck
 edits, use `python3 -B research/undecidability/check.py --direct --edit`.
@@ -257,10 +261,10 @@ The first command compiles 804 modules from scratch, checks the [exact axioms](f
 
 For local edits to the earlier library, `python3 -B scripts/check.py --edit` reuses unchanged objects, checks axioms and runs the examples. It skips fresh replay and leaves the report unchanged. Use `--reuse` for a replay from trusted local objects. The export checker always builds from scratch. Both the earlier library and the export checker accept `--jobs 1` to limit memory.
 
-The second command rebuilds the guide and both earlier PDFs from their LaTeX sources and compares bytes. Omit `--verify` to write all three PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
+The second command rebuilds the order-five paper, the guide and both earlier PDFs from LaTeX and compares bytes. Omit `--verify` to write all four PDFs. Use `--offline` with cached TeX resources. The third command checks reduced table examples and arithmetic for the audit. The fourth checks the two exact test counts for one through four binders. The fifth checks the [Boolean tables and common head examples](research/column_check.py). The sixth checks all 103,823 assignments of three variables in the word example, selected larger cases and [three tests of a higher input](paper/paper.pdf#page=149) on two smaller complete pools. It also tests the choice of a marked occurrence and the [two-terminal construction](paper/paper.pdf#page=166). The seventh checks abstract pairs of edge records for [the audit](paper/audit.pdf#page=16). The eighth checks [pattern selection and renaming](paper/paper.pdf#page=197) on 18,432 small row cases. The ninth checks all 4,096 Boolean tables in the [example about connected components](paper/paper.pdf#page=210). The tenth tests the [sensitivity estimate](paper/paper.pdf#page=215) on two products of paths and the deletion argument on 32,768 word tables. The eleventh [replays the two games](research/move_check.py) and checks up to 32 visits to one leaf. The last checks the [unary substitution and deletion rules](research/neutral.md) on small trees.
 
 To check just the two numerical counterexamples with their dependencies, run [the smaller check](scripts/check_stirling_bound.py) with `python3 -B scripts/check_stirling_bound.py`. It builds 18 modules, checks the 190 new theorem declarations against the three allowed axioms and replays the imports. The full check above compares exact dependencies theorem by theorem.
 
-[Proof guide](research/proof.md) · [Results and counterexamples](research/INDEX.md) · [Stirling and retractions](research/stirling.md) · [Sources](research/sources.md) · [Current work](STATE.md) · [Internal AI review](reviews/2026-12-14.md) · [Earlier review](reviews/2026-12-13.md)
+[Proof guide](research/proof.md) · [Results and counterexamples](research/INDEX.md) · [Stirling and retractions](research/stirling.md) · [Sources](research/sources.md) · [Current work](STATE.md) · [Queue review](reviews/queue-five.md) · [December 14 review](reviews/2026-12-14.md) · [Earlier review](reviews/2026-12-13.md)
 
 Codex produced the development and text. There has been no external peer review.
