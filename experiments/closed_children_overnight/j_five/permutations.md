@@ -319,4 +319,6 @@ verification or independent review of this draft has been run.
 
 **Next question.** The replay here reads the order of first uses
 at one site. Can one force a relation between the orders at
-different sites without losing the head-path argument?
+different sites without losing the head-path argument? The
+[common receiver](crossing.md) gives one such relation and an
+example showing why the reverse checks matter.

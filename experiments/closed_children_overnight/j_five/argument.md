@@ -6,8 +6,10 @@ This is a separate investigation from the earlier calibration count.
 
 **Width result.** [The permutation family](permutations.md)
 forces exactly 2·k! + k live function variables at a fixed J, with
-two outer parameters and k unary slots per site. The left term and
-the unknown type vary. This is an ordinary proof for review.
+two outer parameters and k unary slots per site. A [second
+family](crossing.md) forces k! earlier senders to feed one later
+selector. Its exact width is max((k+1)·k! + 2, k·k! + 4). The left
+term and the unknown type vary. These are ordinary proofs for review.
 
 **Limits on two approaches.** [One-marker tests](#a-failed-test-for-a-single-marker)
 admit a hidden reader. More generally, [projection-state tests](#a-limit-on-uniform-tests-with-projection-states)
