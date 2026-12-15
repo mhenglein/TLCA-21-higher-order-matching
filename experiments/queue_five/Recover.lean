@@ -60,7 +60,8 @@ def test {m : Nat} (label : String) (M : Queue.Machine m)
   let foreign := (GoalTy M ⇒ Ty.atom 7)
   let y : Tm [foreign] (GoalTy M) :=
     .app (.lam (sub empty x)) (.var .vz)
-  unless recoverOpen M y == expected && productCheck M y do
+  unless recoverOpen M y == expected && productCheck M y &&
+      testOpenRows M (Matching.push y empty) do
     throw (IO.userError s!"{label} open check failed")
   IO.println s!"{label} open, peak {peak y} PASS"
 
@@ -81,7 +82,51 @@ def buildTest {m : Nat} (label : String) (M : Queue.Machine m) (l : Source.Log)
     if expect then throw (IO.userError s!"{label} unexpectedly rejected")
     IO.println s!"{label} invalid log PASS"
 
+/-- Put the free parameter on a path that turns right and then left.
+This appears inside the normal form of the replacement. -/
+def mixed {Γ : Ctx} (x z : Var Γ Bi) : Tm Γ Bi :=
+  let call (v : Var Γ Bi) (l r : Tm (Gnd :: Gnd :: Γ) Gnd) :=
+    Tm.app (Tm.app (Tm.var (.vs (.vs v))) l) r
+  let l : Tm (Gnd :: Gnd :: Γ) Gnd := .var (.vs .vz)
+  let r : Tm (Gnd :: Gnd :: Γ) Gnd := .var .vz
+  .lam (.lam (call x l (call x (call z l r) r)))
+
+def decorate {Γ Δ : Ctx} {a : Ty} (ρ : Ren Γ Δ) (z : Var Δ Bi) : Tm Γ a → Tm Δ a
+  | .var x => if e : a = Bi then e.symm ▸ mixed (e ▸ ρ x) z else .var (ρ x)
+  | .con j => .con j
+  | .app f x => .app (decorate ρ z f) (decorate ρ z x)
+  | .lam t => .lam (decorate (rlift ρ) (.vs z) t)
+
+def mixedTest : IO Unit := do
+  let M := forced true
+  let x : Tm [Bi] (GoalTy M) := decorate nilRen .vz (pairX true)
+  let l := sub (Matching.push (projP false).term empty) x
+  let r := sub (Matching.push (projP true).term empty) x
+  let expected : Source.Log := [.put true,.get true]
+  if testConv l r then throw (IO.userError "lost the free parameter")
+  unless productCheck M x && testOpenRows M (Matching.push x empty) &&
+      testRows M (Matching.push l empty) &&
+      testRows M (Matching.push r empty) && recoverOpen M x == expected &&
+      recover M l == expected && recover M r == expected do
+    throw (IO.userError "mixed path failure")
+  IO.println "two distinct instantiations, identical logs PASS"
+
+def variableTest : IO Unit := do
+  let M := singleState true
+  let some x := compileLog M [] | throw (IO.userError "no short witness")
+  let some y := compileLog M [.put true,.get true] | throw (IO.userError "no long witness")
+  let z : Tm (Only M) (GoalTy M) := .var .vz
+  let l := sub (Matching.push x.term empty) z
+  let r := sub (Matching.push y.term empty) z
+  unless testRows M (Matching.push l empty) && testRows M (Matching.push r empty) &&
+      recover M l != recover M r && outcome M (evenCollect M) (sub shut z) == 3 &&
+      !testOpenRows M (Matching.push z empty) do
+    throw (IO.userError "negative stability control")
+  IO.println "two solving instances of a bare variable, different logs PASS"
+
 def main : IO Unit := do
+  mixedTest
+  variableTest
   buildTest "nonfinal" (singleState false) [] false
   buildTest "empty get" (singleState true) [.get false] false
   buildTest "unconsumed put" (singleState true) [.put true] false

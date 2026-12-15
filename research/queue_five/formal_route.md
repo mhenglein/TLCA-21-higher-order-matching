@@ -121,3 +121,22 @@ and named queues agree. The existing proof for `Fits` then supplies
 scope. Require both controller acceptance and replay from empty to
 empty. Prove that recovery returns this exact input log. Check failures
 on shifted bits, impossible gets, unconsumed puts and nonfinal states.
+
+## Dependence on the closing substitution
+
+Test whether changing the closing substitution can change the log
+of an open solution. Compare the reader on the right with an auxiliary
+reader on the left that doubles all log codes. Keep 3 for error.
+Relate numbers when the left is 3 or twice the right. A dead value
+on the left is then compatible with arbitrary values on the right.
+Prove preservation at every type and by the ports. A solving term
+gives an even answer on the left by the uniform body and the recovered
+plan, so every closure on the right must give the same log. Try a
+candidate that fails matching and can change its log as a control.
+
+Also check the converse for the chosen spare terms. A spare has the
+missing value in the existing counter model. Compare that value with
+an arbitrary interpretation of the corresponding free variable.
+If the closed term yields a numeral, the original open term must yield
+the same numeral. This makes the factor test exact for a particular
+open assignment as well.

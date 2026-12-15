@@ -1,5 +1,5 @@
 import QFMachine
-import QFDelay
+import QFStable
 
 /-! # Empty, blocked and forced-run controls
 
