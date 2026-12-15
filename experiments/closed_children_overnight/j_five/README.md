@@ -30,6 +30,7 @@ Input occurrences and equality tests are counted separately.
 | Exact agreement on Church numerals in every pure context | [Decision through input order four](unbounded.md). This covers part of [issue 8](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/8), which has no input order bound. [Program](unbounded.py) |
 | Which sets of signed differences between two outputs can be tested? | [Exact criterion for pure inputs through order four](differences.md). Test that the integer gcd argument only uses nonnegative sums when printing witnesses. [Program for periodic tails](differences.py) |
 | Two prescribed positive lengths | [All minimal positive unequal pairs](positive.md), including the exact pair (1,2). [The pair (1,3)](chains.md) on pure inputs with at most three functional slots per callback. Check the wait at an early exit and the length bound over all chain witnesses. [Step tests](chains.py) |
+| Can a test follow actual first predecessors? | [The first-entry walk](walk.md) tests every site of one chain, even with overlapping calls. [Checks](walk.py). The walk can omit other sites. |
 | Can a graph encoded at J enforce a correspondence solution? | [Three lengths](clock.md) synchronize one path if the clock positions form a line. The compiled tests fail to force it. [Exact criterion and fixed counterexample](lookahead.md). [Program](lookahead.py) |
 
 See [the longer index and initial obstruction](argument.md) for
