@@ -84,11 +84,18 @@ theorem extract (h : Solvable (equation M)) : Queue.acceptsQueue M := by
   obtain ⟨t,r⟩ := uniform_body (ports M) (σ .vz)
   exact controller_of_body (accepted_of_passes ((solves_body M σ t r).mp e))
 
+theorem script_solves {w : Program M Unit} {plan : Trace M}
+    (fit : Fits initial 1 w plan) (ok : Accepted M (script () w)) :
+    Solves (equation M)
+      (Matching.push (realizeScript w (ports_complete M)).term empty) := by
+  have e := render_closed fit (ports_complete M)
+  exact (solves_body M (Matching.push (realizeScript w (ports_complete M)).term empty)
+    (script () w) (fun o _ => e o)).mpr (passes_of_witness ok)
+
 theorem provide (h : Queue.acceptsQueue M) :
     ∃ X : Piece [] (GoalTy M), Solves (equation M) (Matching.push X.term empty) := by
   obtain ⟨w,_,fit,ok⟩ := witness_body h
-  obtain ⟨X,e⟩ := render_closed fit (ports_complete M)
-  exact ⟨X,(solves_body M (Matching.push X.term empty) (script () w) (fun o _ => e o)).mpr (passes_of_witness ok)⟩
+  exact ⟨realizeScript w (ports_complete M),script_solves M fit ok⟩
 
 theorem reduction : Queue.acceptsQueue M ↔ Solvable (equation M) :=
   ⟨fun h => by obtain ⟨_,e⟩ := provide M h; exact ⟨_,e⟩, extract M⟩

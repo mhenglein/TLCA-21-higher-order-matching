@@ -70,3 +70,40 @@ fixed closed templates. Prove agreement with the actual typed
 terms before using `Run.Compiler` and the project's tape diagonal.
 Check the output signature and occurrence counts separately.
 Record actual checks and their limits in the evidence record.
+
+## Direct extraction of the log
+
+Strengthen the controller part of the proof to preserve the actual
+list of puts and gets. State its validity using `Source.drive` and
+`Source.replay` and recover `Queue.Runs` by `Source.runs_log`.
+Use one additional **external evaluation** of a proposed replacement
+in the natural-number model. At a retained move the a field restarts
+its child and prefixes the action to the result. At a skipped move
+the result is unchanged. This uses the uniform interpretation theorem
+and does not add a row or a call to the equation. Encode the four
+actions as digits in a natural number. Decode the log and check the
+actual initial state and empty queue, even for replacements with
+extra parameters. This construction should work without a search
+for a run. Recheck the affected proofs and the complete theorem list.
+
+Make the literal script renderer return an actual typed term, while
+retaining its semantic theorem. Test the constructed witnesses by
+executing the matching checker and reading their recovered logs.
+Include a term that uses an older frame so that raw syntactic moves
+differ from the returned log.
+
+The strict normalizer in the experiment reached the 18-second CPU
+limit on both product and separate rows. On a 60-second retry with
+progress output, the older-frame checks and recovery of both logs
+finished. Normalization of the closed pair rows was still in progress.
+Keep those runs inconclusive. To avoid evaluating discarded arguments,
+delay each application argument. Prove agreement with `Matching.nf`
+on every typed term. Use the resulting checker on whole products.
+
+The delayed checker passed both products. Two additional bad terms
+(`X` itself rigid and a captured endpoint passed to the fresh g)
+reached the interpreter stack limit when trying to print the entire
+normal form. The evaluations were inconclusive. For closed terms
+`testRows_iff` proves exact equivalence with checking each factor for
+one. Use this method on the negative examples. Keep whole-product
+normalization for all the positives, including the open ones.

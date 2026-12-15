@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import re
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
@@ -42,8 +43,11 @@ def inputs(target):
             add(dep)
         if file.parent == HERE:
             require(re.findall(r"^namespace (\S+)", code, re.M) == [NAMESPACE], module)
-            names.extend(NAMESPACE + "." + n for n in
-                         re.findall(r"^theorem (\S+)", code, re.M))
+            theorem_lines = re.findall(r"^.*\b(?:theorem|lemma)\b.*$", code, re.M)
+            for line in theorem_lines:
+                match = re.match(r"^(?:@\[.*?\] )?(?:theorem|lemma) (\S+) ", line)
+                require(match, f"Review theorem declaration in {module}: {line}")
+                names.append(NAMESPACE + "." + match[1])
         visiting.remove(module)
         paths[module] = (file, file.read_bytes())
 
@@ -52,12 +56,35 @@ def inputs(target):
     return paths, names
 
 
+def check_examples(cwd, env, lean):
+    folder = HERE.parents[1] / "experiments" / "queue_five"
+    with (cwd / "recover.log").open("w+b") as stream:
+        p = subprocess.run([*lean, "--run", folder / "Recover.lean"], cwd=cwd, env=env,
+                           stdout=stream, stderr=subprocess.STDOUT)
+        stream.seek(0)
+        results = stream.read(3200).decode(errors="replace")
+        require(p.returncode == 0 and results.count(" PASS") == 12, results)
+        print(results, end="", flush=True)
+    for case in ("empty", "immediate", "unreachable", "nonzero", "wrong", "pair"):
+        path = cwd / (case + ".bits")
+        with path.open("wb") as out:
+            p = subprocess.run([*lean, "--run", folder / "Emit.lean", case],
+                               cwd=cwd, env=env, stdout=out)
+        if p.returncode:
+            raise SystemExit(path.read_text()[:1600])
+        subprocess.run([sys.executable, "-B", folder / "check_bits.py", path],
+                       cwd=cwd, env=env, check=True)
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument("target", nargs="?", default="QFControls")
     parser.add_argument("--edit", action="store_true",
                         help="Fresh compilation and axiom checks only, skip kernel replay")
+    parser.add_argument("--examples", action="store_true",
+                        help="Run the recovery controls and decode six public instances")
     args = parser.parse_args()
+    require(not args.examples or args.target == "QFControls", "Examples need QFControls")
     require(re.fullmatch(r"QF[A-Za-z]+", args.target), "Use a queue-five module name")
     paths, names = inputs(args.target)
     with tempfile.TemporaryDirectory(dir=HERE) as d:
@@ -68,7 +95,7 @@ def main():
         def run(*command, folder=cwd):
             p = subprocess.run(command, cwd=folder, env=env, text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            require(p.returncode == 0, p.stdout)
+            require(p.returncode == 0, p.stdout[:3500])
             return p.stdout.strip()
 
         binary = Path(run("lean", "--print-prefix", folder=FORMAL)) / "bin"
@@ -105,6 +132,8 @@ def main():
             print(log, flush=True)
         else:
             print("kernel replay SKIPPED", flush=True)
+        if args.examples:
+            check_examples(cwd, env, lean)
         require(inputs(args.target) == (paths, names), "Source changed")
         print(args.target, "PASS")
 

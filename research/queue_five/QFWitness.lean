@@ -80,29 +80,51 @@ theorem read_stop {s : Shelf l Γ} (h : Holds s e o) (a : End M) (ok : Port.stop
   erw [val_ap,val_give,val_label h,assignment,stopValue,invoke_pack]
   rfl
 
+def putTerm (s : Shelf l Γ) (a : Move m) (ok : Port.put a ∈ l) (f : Slot → Var Γ Un)
+    (t : Var Γ Bi) (k : Piece (TwoMore Γ) Gnd) : Piece Γ Gnd :=
+  ap (ap (give (a := Bi ⇒ TwoChild ⇒ Gnd) (label s (.put a) ok)
+    (varsAt f)) (vr t)) (twoLam k)
+
+def getTerm (s : Shelf l Γ) (a : Move m) (ok : Port.get a ∈ l) (f : Slot → Var Γ Un)
+    (x y : Var Γ Bi) (k : Piece (OneMore Γ) Gnd) : Piece Γ Gnd :=
+  ap (ap (ap (give (a := Bi ⇒ Bi ⇒ OneChild ⇒ Gnd) (label s (.get a) ok)
+    (varsAt f)) (vr x)) (vr y)) (oneLam k)
+
+def stopTerm (s : Shelf l Γ) (a : End M) (ok : Port.stop a ∈ l) (f : Slot → Var Γ Un)
+    (x : Var Γ Bi) : Piece Γ Gnd :=
+  ap (give (a := Bi ⇒ Gnd) (label s (.stop a) ok) (varsAt f)) (vr x)
+
+def renderTerm (full : Complete M l) :
+    {T : Type} → {Γ : Ctx} → Program M T → Shelf l Γ →
+    (Slot → Var Γ Un) → (T → Var Γ Bi) → Piece Γ Gnd
+  | _, _, .stop a t, ops, f, names => stopTerm ops a (full _ trivial) f (names t)
+  | _, Γ, .move a x y k, ops, f, names =>
+    if g : a.get = true then
+      getTerm ops a (full _ g) f (names x) (names y)
+        (renderTerm full k (shelfShift ops acrossOne) (bundleOne Γ) (nameOne names))
+    else
+      putTerm ops a (full _ (Bool.eq_false_iff.mpr g)) f (names x)
+        (renderTerm full k (shelfShift ops acrossTwo) (bundleTwo Γ) (nameTwo names))
+
 theorem render {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : Trace M}
     (h : Fits ρ n w plan) (full : Complete M l)
     (ops : Shelf l Γ) (f : Slot → Var Γ Un) (names : T → Var Γ Bi) :
-    ∃ t : Piece Γ Gnd, ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ)
+    ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ)
       (b : T → B Nat), Holds ops e o → NamesAt names e ρ b →
-      valP e t = exec o (bundleAt e f) b w := by
+      valP e (renderTerm full w ops f names) = exec o (bundleAt e f) b w := by
   induction h generalizing Γ with
   | @stop Y a ρ n i t used =>
-    refine ⟨ap (give (a := Bi ⇒ Gnd) (label ops (.stop a) (full _ trivial))
-      (varsAt f)) (vr (names t)),?_⟩
     intro o e b table tags
-    erw [read_stop table]
+    erw [renderTerm,stopTerm,read_stop table]
     exact congrArg (o.stop a (bundleAt e f)) (tags _ _ used)
   | @move Y a ρ n i x y k r plan st data tail ih =>
     cases g : a.get with
     | false =>
       rw [g] at ih data
       obtain ⟨_,rfl⟩ := (show r = [] ∧ x = y from data)
-      obtain ⟨t,ok⟩ := ih (shelfShift ops acrossTwo) (bundleTwo Γ) (nameTwo names)
-      refine ⟨ap (ap (give (a := Bi ⇒ TwoChild ⇒ Gnd)
-        (label ops (.put a) (full _ g)) (varsAt f)) (vr (names x))) (twoLam t),?_⟩
+      have ok := ih (shelfShift ops acrossTwo) (bundleTwo Γ) (nameTwo names)
       intro o e b table tags
-      erw [read_put table,exec]
+      erw [renderTerm,dif_neg (Bool.eq_false_iff.mp g),putTerm,read_put table,exec]
       refine congr (congrArg (o.move a (bundleAt e f)) ?_) ?_
       · funext j
         cases j <;> exact tags _ _ st
@@ -113,11 +135,9 @@ theorem render {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : Trace
     | true =>
       rw [g] at ih data
       obtain ⟨j,_,read⟩ := (show ∃ j, r = [j] ∧ ρ y = some j from data)
-      obtain ⟨t,ok⟩ := ih (shelfShift ops acrossOne) (bundleOne Γ) (nameOne names)
-      refine ⟨ap (ap (ap (give (a := Bi ⇒ Bi ⇒ OneChild ⇒ Gnd)
-        (label ops (.get a) (full _ g)) (varsAt f)) (vr (names x))) (vr (names y))) (oneLam t),?_⟩
+      have ok := ih (shelfShift ops acrossOne) (bundleOne Γ) (nameOne names)
       intro o e b table tags
-      erw [read_get table,exec]
+      erw [renderTerm,dif_pos g,getTerm,read_get table,exec]
       refine congr (congrArg (o.move a (bundleAt e f)) ?_) ?_
       · funext index
         cases index
@@ -128,13 +148,16 @@ theorem render {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : Trace
         rw [added_one] at eq
         exact eq
 
+def renderRoot (w : Program M Unit) (full : Complete M l) (ops : Shelf l Γ) :
+    Piece Γ OneChild :=
+  oneLam (renderTerm full w (shelfShift ops acrossOne) (bundleOne Γ) (fun _ => .vz))
+
 theorem render_root {w : Program M Unit} {plan : Trace M} (h : Fits initial 1 w plan)
     (full : Complete M l) (ops : Shelf l Γ) :
-    ∃ t : Piece Γ OneChild, ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ),
+    ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ),
       Holds ops e o → ∀ (p : Frame Nat) (b : B Nat),
-      invoke (valP e t) p b = exec o p (fun _ => b) w := by
-  obtain ⟨t,ok⟩ := render h full (shelfShift ops acrossOne) (bundleOne Γ) (fun _ => .vz)
-  refine ⟨oneLam t,?_⟩
+      invoke (valP e (renderRoot w full ops)) p b = exec o p (fun _ => b) w := by
+  have ok := render h full (shelfShift ops acrossOne) (bundleOne Γ) (fun _ => .vz)
   intro o e table p b
   have eq := ok o _ (fun _ => b) (shelf_one table p b) (fun _ _ _ => rfl)
   rw [added_one] at eq
@@ -153,35 +176,60 @@ theorem addPort_ok {s : Shelf l Γ} (h : Holds s e o) (a : Token M) :
   · rw [addPort,dif_neg eq]
     exact h _ _
 
+def Plenty (l rest : Alphabet M) := ∀ p, Allows M p → p ∈ l ∨ p ∈ rest
+
+theorem enough {rest : Alphabet M} {a : Token M} (full : Plenty l (a :: rest)) :
+    Plenty (a :: l) rest := by
+  intro p ok
+  rcases full p ok with x|x
+  · exact .inl (.tail _ x)
+  · rcases List.mem_cons.mp x with e|y
+    · exact .inl (List.mem_cons.mpr (.inl e))
+    · exact .inr y
+
+abbrev MakeRoot (M : Queue.Machine m) :=
+  ∀ {l : Alphabet M} {Γ : Ctx}, Complete M l → Shelf l Γ → Piece Γ OneChild
+
+def closeTerm (make : MakeRoot M) :
+    (rest : Alphabet M) → {l : Alphabet M} → {Γ : Ctx} → Shelf l Γ → Plenty l rest →
+      Piece Γ (unknown rest)
+  | [], _, _, ops, full => make (fun p a => (full p a).resolve_right List.not_mem_nil) ops
+  | a :: rest, _, _, ops, full =>
+    absP (closeTerm make rest (addPort a ops) (enough full)) (port_small a)
+
+def fromScript (w : Program M Unit) : MakeRoot M :=
+  fun {_ _} full ops => renderRoot w full ops
+
 theorem render_tail {w : Program M Unit} {plan : Trace M} (h : Fits initial 1 w plan)
-    (rest : Alphabet M) (ops : Shelf l Γ) (full : ∀ p, Allows M p → p ∈ l ∨ p ∈ rest) :
-    ∃ X : Piece Γ (unknown rest), ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ),
+    (rest : Alphabet M) (ops : Shelf l Γ) (full : Plenty l rest) :
+    ∀ (o : Ops (Move m) (End M) Nat) (e : Assignment Nats Γ),
       Holds ops e o → ∀ (p : Frame Nat) (b : B Nat),
-      answer o rest (valP e X) p b = exec o p (fun _ => b) w := by
+      answer o rest (valP e (closeTerm (fromScript w) rest ops full)) p b =
+        exec o p (fun _ => b) w := by
   induction rest generalizing Γ l with
   | nil =>
-    have covered : Complete M l := fun p a => (full p a).resolve_right (List.not_mem_nil)
-    exact render_root h covered ops
+    rw [closeTerm]
+    exact render_root h _ ops
   | cons a rest ih =>
-    have covered : ∀ p, Allows M p → p ∈ a :: l ∨ p ∈ rest := by
-      intro p ok
-      rcases full p ok with x|x
-      · exact .inl (.tail _ x)
-      · rcases List.mem_cons.mp x with e|y
-        · exact .inl (List.mem_cons.mpr (.inl e))
-        · exact .inr y
-    obtain ⟨t,eq⟩ := ih (addPort a ops) covered
-    exact ⟨absP t (port_small a),fun o e l => eq o _ (addPort_ok l a)⟩
+    rw [closeTerm]
+    exact fun o _ t => ih (addPort a ops) (enough full) o _ (addPort_ok t a)
+
+def emptyShelf (M : Queue.Machine m) : Shelf ([] : Alphabet M) [] := fun _ h => nomatch h
+
+def realizeRoot (make : MakeRoot M) (full : Complete M l) : Piece [] (unknown l) :=
+  closeTerm make l (emptyShelf M) (fun p a => .inr (full p a))
+
+def realizeScript (w : Program M Unit) (full : Complete M l) : Piece [] (unknown l) :=
+  realizeRoot (fromScript w) full
 
 theorem render_closed {w : Program M Unit} {plan : Trace M}
     (h : Fits initial 1 w plan) (full : Complete M l) :
-    ∃ X : Piece [] (unknown l),
-      ∀ (o : Ops (Move m) (End M) Nat) (p : Frame Nat) (b : B Nat),
-        answer o l (valP blank X) p b = run o (fun _ => p) (fun _ => b) void (script () w) := by
-  let emptyShelf : Shelf ([] : Alphabet M) [] := fun _ h => nomatch h
-  obtain ⟨X,e⟩ := render_tail h l emptyShelf (fun p a => .inr (full p a))
-  refine ⟨X,fun o p b => ?_⟩
+    ∀ (o : Ops (Move m) (End M) Nat) (p : Frame Nat) (b : B Nat),
+      answer o l (valP blank (realizeScript w full)) p b =
+        run o (fun _ => p) (fun _ => b) void (script () w) := by
+  intro o p b
   rw [script_exec]
-  exact e o blank (fun _ h => nomatch h) p b
+  exact render_tail h l (emptyShelf M) (fun p a => .inr (full p a))
+    o blank (fun _ h => nomatch h) p b
 
 end Matching.Adversary.Five

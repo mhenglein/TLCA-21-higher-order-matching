@@ -1,5 +1,6 @@
 import QFPrinter
 import QFOccurrences
+import QFRecover
 import AdvTape
 
 /-! # Tape-machine consequences, with the project's own queue compiler

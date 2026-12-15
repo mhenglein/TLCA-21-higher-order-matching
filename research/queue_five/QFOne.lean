@@ -104,14 +104,18 @@ theorem extend_head {p : F → Nat} {l s : List F}
   obtain ⟨f,t,rfl,a⟩ := h
   exact ⟨f,t ++ s,rfl,a⟩
 
-noncomputable def on (i : Slot) (live : F → Bool) (u : Field M E F T) : Bool := by
-  classical
-  exact decide (usable i live u)
+def on (i : Slot) (live : F → Bool) (u : Field M E F T) : Bool :=
+  match record i u with
+  | ⟨w,some none⟩ => w.all live
+  | _ => false
 
 theorem on_iff (i : Slot) (live : F → Bool) (u : Field M E F T) :
     on i live u = true ↔ usable i live u := by
-  classical
-  exact decide_eq_true_iff
+  unfold on usable clean
+  rcases record i u with ⟨w,_|(_|x)⟩
+  · simp
+  · simp [ready]
+  · cases x
 
 theorem strict_push (i : Slot) (u : Field M E F T) {p : F → U Nat} {live : F → Bool}
     (s : Strict p live) :

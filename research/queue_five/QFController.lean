@@ -1,5 +1,5 @@
 import QFColour
-import AdvQueueMachine
+import AdvRun
 
 /-! # Attach the two lists to the original finite binary controller -/
 
@@ -212,18 +212,29 @@ def value : Hue m → Bool
 
 def contents (p : TaggedWord (Hue m)) := p.map (fun x => value x.2)
 
-theorem from_lists {P : Trace M} {n r : Nat} {s : State m}
+def action (a : Move m) : Source.Action :=
+  if a.get then .get a.bit else .put a.bit
+
+def logOf : Trace M → Source.Log
+  | .stop _ _ => []
+  | .move a _ _ p => action a :: logOf p
+
+def ValidLog (M : Queue.Machine m) (l : Source.Log) :=
+  Source.accepts M l ∧ Source.replay l [] = some []
+
+theorem trace_follows {P : Trace M} {n r : Nat} {s : State m}
     {q : TaggedWord (Hue m)}
     (ok : Ok M n P) (st : States M n r s P) (d : Data M n q P)
     (alt : Alternates s.get (claim M true P)) :
-    Queue.Runs M s.q (contents q) := by
+    M.final (Source.drive M s.q (logOf P)) = true ∧
+      Source.replay (logOf P) (contents q) = some [] := by
   induction P generalizing n r s q with
   | stop e w =>
     obtain ⟨_,rfl⟩ := state_stop st
     unfold Data at d
     rw [(claim_stop _ _).2,issue_stop,List.append_nil] at d
     subst q
-    exact .stop e.property
+    exact ⟨e.property,rfl⟩
   | move a l t P ih =>
     obtain ⟨_,rfl,st'⟩ := state_step ok st
     obtain ⟨_,right,k⟩ := (ok_move _ _ _ _ _).mp ok
@@ -237,8 +248,8 @@ theorem from_lists {P : Trace M} {n r : Nat} {s : State m}
       have a' : Data M (n+width a.get) q' P := by
         simpa [Data,q',g,width] using d
       have z := ih k st' a' (by simpa [dest,g] using alt)
-      apply Queue.Runs.put a.bit
-      simpa [q',contents,tape,value,dest,g] using z
+      simpa [q',contents,tape,value,dest,g,logOf,action,Source.drive,Source.transit,
+        Source.replay] using z
     | true =>
       simp only [g,↓reduceIte,tape] at right d alt
       obtain ⟨i,rfl,ar⟩ := one_get right.1 alt
@@ -248,29 +259,45 @@ theorem from_lists {P : Trace M} {n r : Nat} {s : State m}
       obtain ⟨rest,rfl,v⟩ := first_datum h (Nat.lt_succ_of_lt lt)
       have z := ih k st' (q := rest) (by simpa [Data,g,width] using v)
         (by simpa [dest,g] using ar)
-      apply Queue.Runs.get
-      simpa [dest,g,contents,value] using z
+      simpa [dest,g,contents,value,logOf,action,Source.drive,Source.transit,
+        Source.replay] using z
 
-theorem plan_runs {P : Trace M} (ok : Ok M 1 P)
-    (h : Balanced isData (ledger (layout M) P)) : Queue.acceptsQueue M := by
+theorem from_lists {P : Trace M} {n r : Nat} {s : State m}
+    {q : TaggedWord (Hue m)}
+    (ok : Ok M n P) (st : States M n r s P) (d : Data M n q P)
+    (alt : Alternates s.get (claim M true P)) :
+    Queue.Runs M s.q (contents q) :=
+  (Source.runs_log _ _ _).mpr ⟨logOf P,trace_follows ok st d alt⟩
+
+theorem plan_log {P : Trace M} (ok : Ok M 1 P)
+    (h : Balanced isData (ledger (layout M) P)) : ValidLog M (logOf P) := by
   obtain ⟨st,d⟩ := (initial_ledger M P).mp h
   have alt : Alternates (start M).get (claim M true P) := by
     rw [d]
     exact alternating ok st
-  exact from_lists ok st d alt
+  exact trace_follows ok st d alt
+
+theorem plan_runs {P : Trace M} (ok : Ok M 1 P)
+    (h : Balanced isData (ledger (layout M) P)) : Queue.acceptsQueue M :=
+  (Source.runs_log _ _ _).mpr ⟨logOf P,plan_log ok h⟩
 
 def Accepted (M : Queue.Machine m) (t : Body (Move m) (End M) Unit Unit) :=
   Structural (layout M).get t ∧
     ∀ a, wordRow (layout M) (exam isData a) t Nat.succ 0 = 1
 
-theorem controller_of_body {t : Body (Move m) (End M) Unit Unit}
-    (h : Accepted M t) : Queue.acceptsQueue M := by
+theorem accepted_log {t : Body (Move m) (End M) Unit Unit}
+    (h : Accepted M t) : ∃ p : Trace M, Presents Move.get t () initial 1 p ∧ ValidLog M (logOf p) := by
   obtain ⟨p,e,ok⟩ := extract_plan h.1
   have b := scoped_ledger (layout M) ok
-  apply plan_runs ok
+  refine ⟨p,e,plan_log ok ?_⟩
   apply balance_of_pass b
   intro a
   rw [← Nat.zero_add (points _ _ _),← times_succ,← row_score (layout M) _ e]
   exact h.2 a
+
+theorem controller_of_body {t : Body (Move m) (End M) Unit Unit}
+    (h : Accepted M t) : Queue.acceptsQueue M := by
+  obtain ⟨p,_,e⟩ := accepted_log h
+  exact (Source.runs_log _ _ _).mpr ⟨logOf p,e⟩
 
 end Matching.Adversary.Five
