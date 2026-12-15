@@ -52,6 +52,7 @@ TARGETS = {
     "factor": ("AdvFactor", "Factor.Same.factor", "Limits of low-order encodings"),
     "register": ("AdvFactorMask", "Factor.exact_order", "Exact order of a guarded register test"),
     "selector": ("AdvSelector", "Selector.hidden_iff", "Exact order for hiding a sensitivity bit"),
+    "bypass": ("AdvSelectorQueue", "Bypass.counterexample", "Failure of the lower register interface"),
     "proof": ("AdvPackMachine", "Run.Packed.undecidable", "Continuation proof at order eight"),
 }
 

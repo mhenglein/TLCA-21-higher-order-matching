@@ -83,7 +83,7 @@ There is no external download in this command.
 
 **For the complete archive**, omit the selection flags. This also checks
 the single-occurrence theorem, word rewriting and the earlier experiments.
-It audits 1,876 local theorems across 63 queue files and builds 85
+It audits 1,908 local theorems across 64 queue files and builds 85
 foundation modules. All modes support `--jobs 1` on limited memory.
 By default at most four Lean processes run in parallel.
 
@@ -97,8 +97,9 @@ The separate [low-order encoding test](factor.md) uses eight modules.
 Run `python3 -B research/undecidability/check.py --factor` to check it.
 Use `--register` to include the exact order-four bound for the queue
 registers. The [selector theorem](selector.md) also covers codes chosen
-from scratch. Use `--selector` to check it. These results concern the
-register interface used in this proof.
+from scratch. Use `--selector` to check it. Use `--bypass` for the
+[order-six counterexample](selector.md#how-the-candidate-skips-both-games-c217).
+These results concern the register interface used in this proof.
 
 ## The order-eight proof in six steps
 

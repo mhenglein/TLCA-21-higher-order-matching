@@ -82,10 +82,91 @@ the existing registers. C216 also covers newly designed codes. It
 concerns hiding a change of sensitivity through this interface.
 It gives no lower bound on the order of matching itself.
 
+## How the candidate skips both games (C217)
+
+Consider the [board with three colours](AdvSelectorQueue.lean#L276)
+that accepts no state and allows no move. The original order-seven
+equation has no solution. With an exposed register of order three, the
+[order-six equation has a solution](AdvSelectorQueue.lean#L376)
+for **every** choice of the three transition terms.
+
+The register lists three bits. It takes the function that selects
+the first, second or third of three ground arguments. It returns the
+corresponding [bit as a selector](AdvSelectorQueue.lean#L292). The
+stop operation uses the three bits to [rebuild the guarded register](AdvSelectorQueue.lean#L311)
+in the counter model, then applies the original stop operation.
+
+Number the slots from zero. The spare colour is 0. The [candidate](AdvSelectorQueue.lean#L367)
+reads slot 1 of the first register. Its entire decision is
+
+```text
+λa b stop write1 write0 read n f x.
+    a (λu v w. v) (stop a n f x) (n f x)
+```
+
+The KILL mask enables all slots, so the candidate stops. In both
+GAME rows only slot 0 is enabled. The candidate returns the input
+unchanged. Every other row accepts either action. A separate
+[three-level check](AdvSelectorQueue.lean#L457) exercises all 44 rows.
+
+| Candidate | Rows that fail |
+| --- | --- |
+| Always return the input | KILL (row 0) |
+| Always stop | Both games (rows 3 and 4) |
+| Read slot 1 and branch | None |
+
+The register has order three. A child receiving two registers has
+order four. The transition has order five and the unknown has
+[order six](AdvSelectorQueue.lean#L273). For a concrete choice where
+the transition calls the child on both current registers, Lean checks
+[all subterms](AdvSelectorQueue.lean#L444) of the input, target and
+solution before normalization. They use one atom, no constants and
+order at most six.
+
+### What makes the failure general
+
+Keep the [same script and numerical scoring](AdvSelectorQueue.lean#L32)
+as the direct proof. Each row supplies an arbitrary list of closed
+arguments of fixed types to the same unknown. Suppose the candidate
+can compute both of these from those arguments.
+
+* A term that passes the [non-game tests](AdvSelectorQueue.lean#L61).
+  This means sending 2 to 1 in KILL, fixing 1 and 2 in HIGH, LOW and
+  MIX, and fixing 1 in SAME and GROUP. [Every original literal plan](AdvSelectorQueue.lean#L88)
+  does so, including immediate stop.
+* A constant-free tuple as in C216, with [different sensitivity](AdvSelectorQueue.lean#L195)
+  on KILL and each of the two GAME rows. The two comparisons can
+  use different decoders.
+
+[Lean constructs a solution](AdvSelectorQueue.lean#L219) regardless
+of the board. Keep the first term on rows that no binary selector
+can distinguish from KILL. On every other row use the identity.
+C216 gives a single selector for the split. Each GAME row takes the
+identity. Both choices are legal on the other rows, except KILL
+where the first term is used. The [substitution proof](AdvSelectorQueue.lean#L179)
+ends in conversion to Church two.
+
+For the direct register protocol even [one slot other than the
+spare colour](AdvSelectorQueue.lean#L238) suffices. Its answers are
+1,2 in KILL and 1,1 in both games. The full table therefore
+[always passes](AdvSelectorQueue.lean#L251) with a low-order tuple
+and the stated calibration. Changing only the transitions cannot fix
+this failure. A new encoding could change what the root can observe
+or change the scoring tests. Whether a different independent proof
+can reach order six or five remains open here.
+
 ## Check
 
 ```sh
 python3 -B research/undecidability/check.py --selector
 ```
 
-This selection is separate from the [direct proof](direct.md).
+This checks C216 in 20 modules with 351 theorem audits. For C217
+including the example and both controls, run
+
+```sh
+python3 -B research/undecidability/check.py --bypass
+```
+
+The second check includes C216 and covers 28 modules with 557 theorem
+audits. Neither selection adds imports to the [direct proof](direct.md).
