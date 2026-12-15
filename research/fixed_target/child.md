@@ -111,9 +111,9 @@ and a third color otherwise. Thus the function supplied to t
 The [case split](FixedWordTarget.lean#L303) now covers all pure,
 closed, one-atom targets. A variable body is decidable. An open
 argument at any depth gives the [hardness result](functional.md#a-test-that-works-at-every-order).
-For all remaining targets, J reduces to that target. This last
-implication has a direction. Proving hardness for J would settle
-all of these targets at once.
+For all remaining targets, matching J reduces to matching that
+target. The [source proof for J](branch.md) therefore completes
+the [classification](FixedAll.lean#L47).
 
 [The transfer theorem](FixedWordTarget.lean#L401) takes an explicit
 reduction from binary PCP to J, including the two printing programs,
@@ -123,9 +123,9 @@ order n and gives a second version at n+2 with exactly one occurrence
 are bounds on the unknown. The fixed context is pure and does not
 depend on the PCP input.
 
-These are transformations of matching problems. They do not assume
-or prove a source of undecidability for J. The
+The [unary state reduction](branch.md) supplies the typed source
+for J in a separate proof. It takes the state type from the
 [closed-children draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/8d365e98958b74a19e72a31e0de7ae7885a2bed7)
-proposes a source using Tsukada's work. See
+and uses Tsukada's work. See
 [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
 for its separate review.
