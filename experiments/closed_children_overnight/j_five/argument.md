@@ -7,8 +7,9 @@ This is a separate investigation from the earlier calibration count.
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with
-re-entry. The remaining difficulty is to control the inside
-requests that accumulate while before requests are still active.
+re-entry. [Each new return](tokens.md) can be restricted to one
+local variable. What remains is to bound the returns that
+accumulate while the original requests are still active.
 This is an ordinary proof for review, with [small checks](rows.py).
 
 **Width result.** [The permutation family](permutations.md)

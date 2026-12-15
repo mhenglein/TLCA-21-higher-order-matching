@@ -24,7 +24,8 @@ tree**. This is a reduction of the stopping problem. It is not yet
 a decision procedure. Section 5 gives a more specific sufficient and
 necessary bound to seek. The [sparse version](sparse.md)
 bounds the number of before rows by the initial number, even
-across a cut of the whole tree.
+across a cut of the whole tree. [Tracking each source](tokens.md)
+reduces all extra rows to returns to one local variable each.
 
 The main ingredients are the
 [J test](../../../research/fixed_target/child.md), the two levels in

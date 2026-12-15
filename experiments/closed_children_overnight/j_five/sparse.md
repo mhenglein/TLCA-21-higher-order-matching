@@ -259,3 +259,6 @@ of the order-four counterexample. These checks are specific to
 the displayed terms and types. The general menu proof, the
 input reduction and the bound equivalence are ordinary arguments
 awaiting review. There is no Lean verification here.
+
+[The single-source refinement](tokens.md) also tracks the old
+source of an inside request, separating it from fresh returns.
