@@ -100,8 +100,8 @@ theorem pair_oracle (j i : Slot) : Oracle j (pair M E j i) := by
     intro l
     by_cases e : l = j
     · subst l
-      simpa only [set, if_true, ↓reduceIte] using hu j
-    · simp only [set, if_neg e]
+      simpa only [set, ite_true, ↓reduceIte] using hu j
+    · simp only [set, ite_eq_right e]
       exact fun _ _ _ => predict_none _ _ _
 
 theorem predicted (j : Slot) {o : Ops M E Nat} (ok : Oracle j o)
@@ -117,7 +117,7 @@ theorem predicted (j : Slot) {o : Ops M E Nat} (ok : Oracle j o)
       simp only [place, set, ↓reduceIte]
       intro v y h i a
       exact congrArg (p r j) (h i a)
-    · simp only [place, set, if_neg a]
+    · simp only [place, set, ite_eq_right a]
       exact fun _ _ _ => predict_none _ _ _
   have a : R (record j u) (atField o p b u x) :=
     transfer (ok _ z) u e (fun _ _ _ _ _ _ _ => predict_none _ _ _)

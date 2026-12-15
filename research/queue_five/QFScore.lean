@@ -194,7 +194,7 @@ theorem plan_score (d : Layout M E C) (test : Test C) (x : Nat)
       read_word refs.1 (word_shield d test x) f p z z
     have right (g : d.get m = true) (z : Nat) : vv true z z = applyWord p s z := by
       have a := refs.2
-      rw [if_pos g] at a
+      rw [ite_eq_left g] at a
       exact read_word a (word_shield d test x) f p z z
     rw [run,reads_frame fields _ (shield_enters (word_shield d test x))]
     change body (set 3 .a (constU (atFrame (f r)

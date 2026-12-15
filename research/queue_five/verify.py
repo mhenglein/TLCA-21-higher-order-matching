@@ -13,7 +13,7 @@ FORMAL = HERE.parents[1] / "formal"
 QUEUE = HERE.parent / "undecidability"
 NAMESPACE = "Matching.Adversary.Five"
 CORE = {"propext", "Quot.sound", "Classical.choice"}
-REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
 
 def require(ok, message):
@@ -52,6 +52,10 @@ def inputs(target):
         paths[module] = (file, file.read_bytes())
 
     add(target)
+    if target == "QFControls":
+        expected = {p.stem for p in HERE.glob("QF*.lean")}
+        actual = {k for k, (p, _) in paths.items() if p.parent == HERE}
+        require(actual == expected, f"Review module coverage: {actual ^ expected}")
     require(names and len(names) == len(set(names)), "Empty or duplicate theorem list")
     return paths, names
 
@@ -84,6 +88,8 @@ def main():
     parser.add_argument("--examples", action="store_true",
                         help="Run the recovery controls and decode six public instances")
     args = parser.parse_args()
+    require(not args.examples or (__debug__ and not os.environ.get("PYTHONOPTIMIZE")),
+            "Do not disable Python assertions when checking the examples")
     require(not args.examples or args.target == "QFControls", "Examples need QFControls")
     require(re.fullmatch(r"QF[A-Za-z]+", args.target), "Use a queue-five module name")
     paths, names = inputs(args.target)
@@ -101,7 +107,7 @@ def main():
         binary = Path(run("lean", "--print-prefix", folder=FORMAL)) / "bin"
         lean = [binary / "lean", "-j1", "-DwarningAsError=true"]
         version = run(binary / "lean", "--version")
-        require(REVISION in version and "version 4.33.1," in version, version)
+        require(REVISION in version and "version 4.36.0," in version, version)
         print(version, flush=True)
         digest = sha256()
         for key, (src, data) in paths.items():
@@ -114,17 +120,18 @@ def main():
         require(not run(*lean, "-o", "Replay.olean", "Replay.lean"), "Replay compile log")
         (cwd / "Audit.lean").write_text(
             "import Replay\n" + "".join("#print axioms " + n + "\n" for n in names))
-        audited, axioms = set(), set()
+        audited, axioms = {}, set()
         for line in run(*lean, "Audit.lean").splitlines():
             match = re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|"
                                  r"depends on axioms: \[([^\]]*)\])", line)
             require(match, line)
             name, used = match.groups()
             require(name not in audited, name)
-            audited.add(name)
-            if used:
-                axioms.update(used.split(", "))
-        require(audited == set(names) and axioms <= CORE, (set(names) ^ audited, axioms))
+            audited[name] = sorted(used.split(", ")) if used else []
+            axioms.update(audited[name])
+        require(set(audited) == set(names) and axioms <= CORE, (set(names) ^ set(audited), axioms))
+        for name in sorted(audited):
+            print("AXIOMS", name, *audited[name])
         print("local theorem audits", len(audited), sorted(axioms), flush=True)
         if not args.edit:
             log = run(binary / "leanchecker", "--fresh", "-v", "Replay")

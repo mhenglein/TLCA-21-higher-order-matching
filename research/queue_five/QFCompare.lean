@@ -61,7 +61,7 @@ theorem fields_set {R : A → A' → Prop} {x : A} {y : A'} (d : R x y)
   by_cases h : j = i
   · subst j
     simpa [set] using pq
-  · simp only [set, if_neg h]
+  · simp only [set, ite_eq_right h]
     exact fun _ _ _ => d
 
 theorem tagged_black {R : A → A' → Prop} {x : A} {y : A'} (d : R x y) :

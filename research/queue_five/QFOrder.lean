@@ -66,7 +66,7 @@ theorem ordered_step {n : Nat} {xs : List Nat} (h : n ∉ xs) (w : List Nat) :
         fun b => h (List.mem_of_mem_head? b.symm)
       rw [retain_no h,retain_yes List.mem_cons_self,List.cons.injEq,retain_head h,
         factor,one_product,upto_count,List.count_cons_self,upto]
-      simp only [if_neg a,↓reduceIte,true_and]
+      simp only [ite_eq_right a,↓reduceIte,true_and]
       constructor
       · rintro ⟨⟨_,b⟩,c⟩
         exact ⟨List.count_eq_zero.mp (Nat.succ.inj b),c⟩

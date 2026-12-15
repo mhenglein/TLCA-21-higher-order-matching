@@ -39,15 +39,11 @@ def main():
         version = run("lean", "--version")
         require(f"version {VERSION}," in version and REVISION in version, version)
         print(version, flush=True)
-        warnings = 0
         for module, (src, data) in paths.items():
             (cwd / src.name).write_bytes(data)
-            log = run("lean", "-j1", "-o", module + ".olean", src.name)
-            for line in log.splitlines():
-                if "warning:" in line:
-                    require("has been deprecated: Use" in line, line)
-                    warnings += 1
-        print("compiled", len(paths), "modules, deprecation warnings", warnings, flush=True)
+            log = run("lean", "-j1", "-DwarningAsError=true", "-o", module + ".olean", src.name)
+            require(not log, log)
+        print("compiled", len(paths), "modules with warnings as errors", flush=True)
         proof = cwd / "proof.ndjson"
         with proof.open("wb") as stream:
             subprocess.run([binary / "leanexport", TARGET, "--", *names], cwd=cwd,

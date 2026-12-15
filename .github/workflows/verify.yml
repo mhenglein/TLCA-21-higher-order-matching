@@ -43,7 +43,21 @@ jobs:
       - name: Test the local build cache and dependency checks
         run: python3 -B scripts/test_lean_build.py
 
-      - name: Replay the independent queue proof and experiments
+      - name: Replay the order-five queue proof and check its printed equations
+        run: python3 -B research/queue_five/verify.py --examples
+
+      - name: Check the order-five export with Lean and Nanoda
+        run: python3 -B research/queue_five/export.py "$(lean --print-prefix)/bin"
+
+      - name: Check queue controls and the earlier closed-register obstruction
+        run: |
+          set -euo pipefail
+          python3 -B research/queue_five/check.py
+          for check in open_word queue_rows adversary sweep baseline five controls cuts; do
+            python3 -B "experiments/queue_five/$check.py"
+          done
+
+      - name: Replay the earlier independent queue proof and experiments
         run: python3 -B research/undecidability/check.py --jobs 1
 
       - name: Replay the earlier library and check all examples

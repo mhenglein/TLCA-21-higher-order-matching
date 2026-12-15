@@ -45,9 +45,9 @@ theorem presents_scoped {t : Body M E F T} {f : F} {ρ : T → Option Nat}
     refine ⟨⟨h.1.2,uses_bound h.1.1 b⟩,?_,ih (grow_bound b _)⟩
     have s := h.2
     split <;> rename_i e
-    · rw [if_pos e] at s
+    · rw [ite_eq_left e] at s
       exact ⟨s.2,uses_bound s.1 b⟩
-    · rwa [if_neg e] at s
+    · rwa [ite_eq_right e] at s
 
 def observe (get : M → Bool) (p : F → Frame Nat) (ρ : T → Option Nat) (t : Body M E F T) :=
   run (scopeOps E get) p (neutral ρ) void t

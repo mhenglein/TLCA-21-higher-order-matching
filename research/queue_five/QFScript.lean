@@ -163,10 +163,10 @@ theorem fit_presents {ρ : T → Option Nat} {n : Nat} {w : Program M T} {p : Tr
     refine .keep (fun i => literal_wire _ _) ⟨literal_addr state,?_⟩ (ih none)
     change if a.get then Reads ρ (addr t) r else r = []
     split <;> rename_i e
-    · rw [if_pos e] at other
+    · rw [ite_eq_left e] at other
       obtain ⟨j,rfl,b⟩ := other
       exact literal_addr b
-    · rw [if_neg e] at other
+    · rw [ite_eq_right e] at other
       exact other.1
 
 end Matching.Adversary.Five

@@ -115,7 +115,7 @@ theorem compile_valid {l : Log} (h : ValidLog M l) :
     ∃ X, compileLog M l = some X ∧ Solves (equation M) (Matching.push X.term empty) ∧
       recover M X.term = l := by
   obtain ⟨p,fit,e,ok⟩ := witness_of_log h
-  rw [compileLog,dif_pos h]
+  rw [compileLog,dite_eq_left h]
   exact ⟨_,rfl,script_solves M fit ok,(recover_script fit).trans e⟩
 
 theorem compile_none (M : Queue.Machine m) (l : Log) :

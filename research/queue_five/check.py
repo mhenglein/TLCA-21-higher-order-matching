@@ -8,7 +8,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 FORMAL = HERE.parents[1] / "formal"
 SOURCE = HERE / "Closed.lean"
-VERSION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+VERSION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 CORE = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -33,7 +33,7 @@ def main():
         binary = Path(run("lean", "--print-prefix", cwd=FORMAL)) / "bin"
         lean = [binary / "lean", "-j1", "-DwarningAsError=true"]
         version = run(binary / "lean", "--version")
-        require("version 4.33.1," in version and VERSION in version, version)
+        require("version 4.36.0," in version and VERSION in version, version)
         print(version, flush=True)
         (folder / SOURCE.name).write_text(source)
         (folder / "Replay.lean").write_text("import Closed\n")

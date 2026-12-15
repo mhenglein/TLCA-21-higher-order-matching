@@ -121,11 +121,11 @@ theorem fixed (n : Nat) : Small (fun _ => n) :=
 theorem weight (k n : Nat) :
     Small (fun b => if b k then n else min 1 n) := by
   constructor
-  · simp only [full,if_true]
+  · simp only [full,ite_true]
     intro h b
     split <;> omega
-  · simp only [full,if_true]
-    exact fun h => ⟨k,fun b e => by rw [if_pos e,h]⟩
+  · simp only [full,ite_true]
+    exact fun h => ⟨k,fun b e => by rw [ite_eq_left e,h]⟩
 
 theorem Small.add (a : Small u) (d : Small v) :
     Small (fun b => u b + v b) := by

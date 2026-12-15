@@ -133,7 +133,7 @@ theorem window_give (r : Test C) (c : C) (p : Nat → U A) (g : U A)
     window n p g (next r n (.give c :: l)) := by
   funext i
   by_cases a : i < n
-  · simp only [window, if_pos a, if_pos (Nat.lt_succ_of_lt a),putAt,if_neg (Nat.ne_of_lt a)]
+  · simp only [window, ite_eq_left a, ite_eq_left (Nat.lt_succ_of_lt a),putAt,ite_eq_right (Nat.ne_of_lt a)]
   · by_cases e : i = n
     · subst i
       cases b : r.ordered <;> simp [window,putAt,next,names,h,b]
@@ -146,7 +146,7 @@ theorem window_skip (r : Test C) (c : C) (p : Nat → U A) (g : U A)
     window n p g (next r n (.give c :: l)) := by
   funext i
   by_cases a : i < n
-  · simp only [window, if_pos a, if_pos (Nat.lt_succ_of_lt a),putAt,if_neg (Nat.ne_of_lt a)]
+  · simp only [window, ite_eq_left a, ite_eq_left (Nat.lt_succ_of_lt a),putAt,ite_eq_right (Nat.ne_of_lt a)]
   · by_cases e : i = n
     · subst i
       have ne : some n ≠ (names r (n+1) l).head? := by
@@ -180,7 +180,7 @@ theorem play_prefix (r : Test C) (x : A) (n : Nat) (l : List (Event C))
       simp only [play,calls,q,ih n h.2]
       split
       · rw [apply_append]
-        exact apply_eq _ (fun i m => by simp only [window,if_pos (h.1 i m)])
+        exact apply_eq _ (fun i m => by simp only [window,ite_eq_left (h.1 i m)])
       · rfl
 
 theorem window_before (r : Test C) (n : Nat) (l : List (Event C)) (s : U A)
@@ -197,13 +197,13 @@ theorem window_before (r : Test C) (n : Nat) (l : List (Event C)) (s : U A)
         split at e
         · exact names_later r _ _ _ (List.mem_of_mem_head? e.symm)
         · cases e
-      simp only [window,if_neg (Nat.not_lt.mpr g),if_pos e]
+      simp only [window,ite_eq_right (Nat.not_lt.mpr g),ite_eq_left e]
       rfl
     · by_cases v : a = n
       · subst a
-        simp only [window, Nat.lt_succ_self,↓reduceIte,putAt,if_neg e,times]
+        simp only [window, Nat.lt_succ_self,↓reduceIte,putAt,ite_eq_right e,times]
         exact congrArg s ih
-      · simp only [window,putAt,if_neg v,if_neg e,ite_self,id_eq] at *
+      · simp only [window,putAt,ite_eq_right v,ite_eq_right e,ite_self,id_eq] at *
         exact ih
 
 theorem window_both (n : Nat) (k : Option Nat) (s : U A) (y : A) (w : List Nat) :
@@ -217,7 +217,7 @@ theorem window_both (n : Nat) (k : Option Nat) (s : U A) (y : A) (w : List Nat) 
     · subst a
       simp only [window,putAt,Nat.lt_succ_self,reduceCtorEq,↓reduceIte,times]
       exact congrArg s ih
-    · simp only [window,putAt,if_neg h,reduceCtorEq,↓reduceIte,ite_self,id_eq] at *
+    · simp only [window,putAt,ite_eq_right h,reduceCtorEq,↓reduceIte,ite_self,id_eq] at *
       exact ih
 
 theorem both_times (r : Test C) (n : Nat) (l : List (Event C))

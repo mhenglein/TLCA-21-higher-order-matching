@@ -19,7 +19,7 @@ def evenPrefix (a : Source.Action) (n : Nat) :=
 
 theorem even_step (a : Source.Action) (n : Nat) :
     evenPrefix a (2 * n) = 2 * prefixAction a n := by
-  rw [evenPrefix,if_neg (by omega),show 2 * n / 2 = n by omega]
+  rw [evenPrefix,ite_eq_right (by omega),show 2 * n / 2 = n by omega]
 
 def evenCollect (M : Queue.Machine m) : Ops (Move m) (End M) Nat where
   bad := 3

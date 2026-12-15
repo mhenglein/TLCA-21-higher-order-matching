@@ -121,6 +121,6 @@ theorem port_series (h : Table s c) (out : ∀ i, Token (c i).machine → Run.Tr
     dsimp only
     by_cases e : (c j.1).machine.final j.2.q = true
     · simp only [e,↓reduceIte,stops,↓reduceDIte,cells,matchStop]
-    · rw [if_neg e,stops,dif_neg e]; rfl
+    · rw [ite_eq_right e,stops,dite_eq_right e]; rfl
 
 end Matching.Adversary.Five

@@ -124,7 +124,7 @@ theorem render {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : Trace
       obtain ⟨_,rfl⟩ := (show r = [] ∧ x = y from data)
       have ok := ih (shelfShift ops acrossTwo) (bundleTwo Γ) (nameTwo names)
       intro o e b table tags
-      erw [renderTerm,dif_neg (Bool.eq_false_iff.mp g),putTerm,read_put table,exec]
+      erw [renderTerm,dite_eq_right (Bool.eq_false_iff.mp g),putTerm,read_put table,exec]
       refine congr (congrArg (o.move a (bundleAt e f)) ?_) ?_
       · funext j
         cases j <;> exact tags _ _ st
@@ -137,7 +137,7 @@ theorem render {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : Trace
       obtain ⟨j,_,read⟩ := (show ∃ j, r = [j] ∧ ρ y = some j from data)
       have ok := ih (shelfShift ops acrossOne) (bundleOne Γ) (nameOne names)
       intro o e b table tags
-      erw [renderTerm,dif_pos g,getTerm,read_get table,exec]
+      erw [renderTerm,dite_eq_left g,getTerm,read_get table,exec]
       refine congr (congrArg (o.move a (bundleAt e f)) ?_) ?_
       · funext index
         cases index
@@ -173,7 +173,7 @@ theorem addPort_ok {s : Shelf l Γ} (h : Holds s e o) (a : Token M) :
   by_cases eq : p = a
   · subst p
     simp [addPort,bindVal,extend]
-  · rw [addPort,dif_neg eq]
+  · rw [addPort,dite_eq_right eq]
     exact h _ _
 
 def Plenty (l rest : Alphabet M) := ∀ p, Allows M p → p ∈ l ∨ p ∈ rest

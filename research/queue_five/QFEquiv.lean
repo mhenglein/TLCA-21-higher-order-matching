@@ -46,7 +46,7 @@ theorem exec_pair (j i : Slot) (ne : i ≠ j) (w : Program M T) (p : Frame Nat)
     simp only [exec,pair] at *
     rw [ih]
     simp only [ih]
-    simp only [set,if_neg ne,↓reduceIte,constU]
+    simp only [set,ite_eq_right ne,↓reduceIte,constU]
 
 theorem exec_path (i : Slot) (side : Bool) (w : Program M T) (p : Frame Nat) :
     exec (pathOps _ Move.get i side) p (fun _ => proj side) w = p i 0 + 1 := by
@@ -86,7 +86,7 @@ theorem exec_scope {ρ : T → Option Nat} {n : Nat} {w : Program M T} {plan : T
     cases h : a.get with
     | false => simp [checks,tests,proj,neutral,paint,st,mark,set]
     | true =>
-      rw [if_pos h] at other
+      rw [ite_eq_left h] at other
       obtain ⟨j,_,data⟩ := other
       simp [checks,tests,proj,neutral,paint,st,data,mark,set]
 

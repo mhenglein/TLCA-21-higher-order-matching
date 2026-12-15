@@ -111,21 +111,21 @@ theorem compare_fields (ne : i ≠ j) {t : Body M E F T} {r s : F} {x y : List B
       refine .inr (.inl ?_)
       intro p b
       rcases ih g with ⟨_,_,z⟩|z|z <;>
-        simp only [pair_move,z,push,set,if_neg ne,constU]
+        simp only [pair_move,z,push,set,ite_eq_right ne,constU]
     | keep l g =>
       rcases ih g with ⟨incl,d,z⟩|z|z
       · rcases cut_single ne ok with a|a|a
         · refine .inl ⟨⟨id,incl⟩,.keep a d,?_⟩
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_field j a]
         · refine .inr (.inl ?_)
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_burnt a,apply_nil]
         · refine .inr (.inr ?_)
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_burnt a,apply_nil,apply_cons]
       · refine .inr (.inl ?_)
         intro p b
@@ -133,15 +133,15 @@ theorem compare_fields (ne : i ≠ j) {t : Body M E F T} {r s : F} {x y : List B
       · rcases cut_single ne ok with a|a|a
         · refine .inr (.inr ?_)
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_field j a]
         · refine .inr (.inl ?_)
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_burnt a,apply_nil]
         · refine .inr (.inr ?_)
           intro p b
-          simp only [pair_move,z,push,set,if_neg ne,↓reduceIte,constU,
+          simp only [pair_move,z,push,set,ite_eq_right ne,↓reduceIte,constU,
             bothFields,left_field i l,right_burnt a,apply_nil,apply_cons]
 
 def startPair (j i : Slot) : Unit → Frame Nat :=

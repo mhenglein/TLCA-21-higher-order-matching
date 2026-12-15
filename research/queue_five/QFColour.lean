@@ -254,7 +254,7 @@ omit [DecidableEq C] in
 theorem equal_ordered (r : Test C) (ord : r.ordered = true) (scope : ScopedEvents 0 l)
     (h : choose r.pick (used l) = choose r.pick (born 0 l)) :
     points r 0 l = 1 := by
-  rw [points_one _ _ _ scope,names_born,calls_used,Correct,ord,if_pos rfl,subseq,subseq,h]
+  rw [points_one _ _ _ scope,names_born,calls_used,Correct,ord,ite_eq_left rfl,subseq,subseq,h]
   exact List.filter_eq_self.mpr (fun _ a => decide_eq_true a)
 
 theorem pass_of_balance (scope : ScopedEvents 0 l) (h : Balanced side l) : Pass side l := by
