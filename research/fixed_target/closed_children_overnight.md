@@ -127,7 +127,7 @@ the reader both have type C. Name the four unary channels O, V, U, R
 in that cyclic order, as in Tsukada. Write `Φ(k,f)` for the five
 arguments with state k and slots f. Use w for the four words given to r.
 Write `K t = λu:o. t` with u fresh, `Z = K b` and `⊥ = λp₀ p₁ p₂.b`
-at D. Every unspecified slot is Z. Positions in a state use indices 0,1,2.
+at D. Every unspecified slot in a calibration test is Z. Positions in a state use indices 0,1,2.
 Set
 
 ```text
@@ -211,7 +211,7 @@ ordinary action on any argument gives `P b` and the call gives
 deepest binder using its own slot. Independence then propagates
 out through each preceding slot and callback, since these allocators
 ignore their state arguments and the *whole callback* is then
-independent of z. The paths do not inspect r. Equivalently keep the
+independent of z. No normalized surviving path reads r. Equivalently keep the
 reader's seed y symbolic, erase every ignored state argument, and
 perform these reductions before instantiating the physical slots.
 The j word applied to this result cannot reintroduce y. Eliminating
@@ -254,7 +254,8 @@ In each Tₚ and T★ make the formal replacement
 Aₗ := λk Φ. Φ(k, (Fₗᵢ k Φ)ᵢ)
 ```
 
-with fresh rigid variables F of type `D → C → S`. This is a
+with fresh variables F of type `D → C → S`, kept rigid for the
+normalization. This is a
 placeholder for every allocator here that forwards its input state
 on the outer call. It allows slots to use k and Φ arbitrarily. The
 physical f variables remain independent. Substitute each earlier
@@ -313,18 +314,22 @@ argument pⱼ. Choosing i different from j would give the constant b
 regardless of its operand. If its root is d and the ith branch starts
 with pⱼ, then j = i. The actual outer call in Wrap forwards every
 state, so this use of Full is justified even with arbitrary tails.
+The substitution for each F in this row ignores its callback and uses the input state exactly as specified by Wrap.
 
 ### Pulling back through a substitution
 
 Suppose Full(T) forwards d at its heads, first for T★ and then
 recursively for earlier inputs. Inspect Part(T). In its outer body
 the head must be d or some active sₚ. No other head can change to d
-on full expansion. A useful further fact is that a branch whose full
-body starts with pᵢ already starts with pᵢ in Part. Its possible
+on full expansion.
+
+We also use the following fact on one argument V of that head. Write V as `λu.E`. Expand **only the free active state
+variables in V**, and normalize V in isolation, before its use by
+any parent. If the expanded body starts with pᵢ, so did E. Indeed a
 head sₚ cannot turn into pᵢ, because Full(Tₚ) has no formal argument
-at the root by Wrap. All other heads persist. Here we mean a branch
-under **only** the state's formal parameters and one fresh ground
-binder, before further arguments are substituted.
+at the root by Wrap. Its head is instead an unchanged free symbol
+such as d, r, a physical slot or F, or a rigid constant. A head other
+than an active state variable persists directly.
 
 If the root is d, this proves (1) for Part(T). If it is sₚ, write
 the body as `sₚ V₀ V₁ V₂`. Write V'ⱼ for the fully expanded Vⱼ.
@@ -449,10 +454,14 @@ duplicates preserves every two-valued test. Proposition 2.17 now
 implies that this labelled sequence with its two orders satisfies
 all the constraints.
 
-**From a satisfying structure.** Use the same allocator chain with
-the new state type, threading states literally and using the two
-orders just specified. This is a closed pure witness. Shape reaches
-the reader. Scrub and Word use only identities on the tested paths.
+**From a satisfying structure.** For the labelled sequence of length
+M, abstract d, the m allocators and r. Beginning with d, at each
+position call its label's allocator on the current state and a lambda
+binding the next state and four slots. At the end apply r to the last
+state and four terms `λz. f_{i₁}(...(f_{i_M} z)...)`, using each
+channel's slots with sites listed in its own order. This gives a
+closed pure witness by Tsukada's construction with the new state
+type. Shape reaches the reader. Scrub and Word use only identities on the tested paths.
 Ring passes by common support. Return and Depth each use a single
 state selector, Wrap gives identities and Cover re-enters at a
 retained site each time. The comparison just proved, or direct
@@ -470,3 +479,80 @@ The construction proves ordinary many-one hardness. It does not supply
 a machine-checked printer. The order-six bound concerns the unknown,
 not the internal types of arbitrary unnormalized presentations of a
 fixed target.
+
+## 6. Worked examples and bounded checks
+
+One label suffices for these examples. Write `f` for the four fields
+bound in a callback and `r k f` for the reader applied to k and those
+fields. The one-site example and a variant that skips the site are
+
+```text
+λd A r. A d (λs f. r s f)
+λd A r. A d (λs f. r d f).
+```
+
+Both expose exactly the same four words, each containing the sole site
+once. In Cover the first call starts with index 0, giving an outer g.
+Its O slot re-enters at index 1 with the V slot returning x. In the
+first term the reader therefore returns x. In the second term it
+still uses index 0. The second call has O slot Z, so it returns
+`g (λu.b)`. The entire result is `g (λx.g (λu.b))`. The skipped site
+escapes the other 19 calibration tests.
+
+**Why not require exact forwarding?** In the first example replace s
+as the reader argument by
+
+```text
+λp₀ p₁ p₂. s (λz. p₀ (r (λa₀ a₁ a₂.z) f))
+              (λz. p₁ (r (λa₀ a₁ a₂.z) f))
+              (λz. p₂ (r (λa₀ a₁ a₂.z) f)).
+```
+
+The inner occurrences of r persist in the open long form. Nevertheless
+each branch starts with the required parameter. In Depth, r applies its
+state to Jᵢ, so the inner call returns z. In Return and the translated
+queries, the arguments used to decode the state discard the extra calls.
+This passes all the calibration and structural rows. Requiring literal
+forwarding would reject it. In contrast, replacing every branch by
+`λz. s p₀ p₁ p₂` repeats the state call before reaching the parameter.
+This fails exactly the three Depth rows.
+
+### Check the examples
+
+From the repository root run
+
+```sh
+python3 -B experiments/closed_children_overnight/check.py
+```
+
+The [standalone script](../../experiments/closed_children_overnight/check.py)
+constructs simply typed terms. It reduces heads in environments with
+delayed arguments, then quotes at the declared type with fresh levels.
+The harness abstracts over X to plug in different replacements. This
+extra binder is absent from the actual matching input. The expected
+target has level 0 as head, with the two child bodies at levels 1 and 2.
+There is no call to the extraction argument in the normalizer.
+
+* **PASS** on Python 3.9.6. Eleven calibration examples gave the
+  specified failure sets. They include swapped branches with an
+  inverse swap, a hidden reader at the state root, repeated slots,
+  an inner allocation and a witness using rigid symbols at an extra
+  atom. The skipped-site and repeated-state failures are as above.
+* **PASS** on nine examples including the five adapted structural
+  queries. The empty support fails nonemptiness. Reversing only O
+  fails its physical-order test. Reversing only V fails one of the
+  two order-comparison tests. Reversing V and U together passes.
+* For each example the actual packed equation agreed with the
+  conjunction of the separate tests. Twelve more checks place
+  a bad ground result, a nested g or a discarded argument in
+  each of four positions in a join. All twelve fail as required.
+
+The checks use one label, at most two physical sites, no randomness
+and at most 200,000 head steps per normalization. Exhausting the
+budget raises an error. These tests omit the 2OLS constraint compiler,
+the machine encoding and all unbounded searches. No complete repository
+replay or independent Lean review was run. The ordinary argument above
+needs independent review before integration. The next decisive check
+is a separate verification of the three-head substitution argument in
+Section 4, with arbitrary terms inside discarded operands and re-entry
+into the same callback.
