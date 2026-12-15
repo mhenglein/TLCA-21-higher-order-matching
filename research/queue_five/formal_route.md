@@ -34,3 +34,39 @@ lemma. Keep the mathematical statement and printed rows unchanged.
    and replay from fresh objects. Keep explicit any ordinary bridges,
    especially for the effective printer and diagonal. No declared
    proof coverage follows from this plan alone.
+
+## Typed equation
+
+Steps 1-4 now have a Lean endpoint in `QFEquiv.body_equivalence`
+(module and theorem name). The reverse direction of step 5 uses
+a logical relation on variable contexts in `QFWorld`. At ground
+type it requires a **single** body working for every interpretation
+of the ports and every assignment of the named variables. At arrow
+types it permits extensions of the variable context. This opens a
+field with an extra end, a reference with two, and a child with
+fields and tags but no ends. `QFPorts.uniform_body` applies the
+result to *any* typed closed substitution. `Matching.open_iff`
+covers open ones. The forward direction (`QFWitness.render_closed`)
+types a literal script. A get only binds one tag. Agreement at the
+unused second slot is never assumed.
+
+`QFProduct` uses the existing counter model to justify the numerical
+error value and right fold. `QFTemplates` abstracts f and x on each
+fixed template and specializes them in the row. `QFCalls` passes
+the unary marker to a callback of order three. Both forms are
+finite ways of sharing the expressions in [protocol.md](protocol.md).
+`QFEquation.reduction` relates the original `Queue.acceptsQueue` to
+`Matching.Solvable`. `QFBounds` checks every subterm, including
+unreduced helper redexes.
+
+## Extending the check to effectiveness
+
+Use the existing `Run.Print.encode` and `Run.output`. Read the state
+table with the finite programs of `AdvCompute`. Print four augmented
+states per entry. For each row print the template applications at
+levels one and two, then assemble the typed left side by folding
+over the ports and over the rows. Use only finite choices between
+fixed closed templates. Prove agreement with the actual typed
+terms before using `Run.Compiler` and the project's tape diagonal.
+Check the output signature and occurrence counts separately.
+Record actual checks and their limits in the evidence record.
