@@ -298,6 +298,7 @@ priority, diagnose a particular earlier decidability proof, or treat
 the other single-equation variants, padding, fixed-type boundaries
 or height claims as consequences checked by the upstream kernel run.
 
-The remaining independent question is whether an entirely separate
-transcription of every display would yield identical trees. That question
-does not affect the checked reduction on the actual typed definitions.
+The [adversarial follow-up](follow-up.md) compares a second transcription
+of the test templates, tries to force false positives and examines the
+conflict with the earlier decidability claim. It includes a separate
+[argument for terms with one outer call](one-site.md).
