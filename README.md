@@ -1,6 +1,8 @@
 # TLCA 21. Higher-order matching with many atoms
 
-**Higher-order βη matching is undecidable.** A single equation and one unknown suffice. [Takeshi Tsukada's preprint](https://hexagonmath.org/pdf/2612.02069v1#page=4) gives the earlier negative answer and the sharp fifth-order bound. Atoms count as order one. The two proofs below reach the same answer by different routes.
+**Higher-order βη matching is undecidable.** Our [independent proof](research/undecidability/direct.md) encodes each binary queue machine as a single matching equation. The equation uses one base type, no constants and one unknown of order seven. The target is always Church two, `λf x. f (f x)`.
+
+In parallel, [Takeshi Tsukada](https://hexagonmath.org/pdf/2612.02069v1#page=4) proved undecidability at order five by reducing the binary Post correspondence problem to matching. This bound is sharp. We count base types as order one.
 
 [Read the current guide (PDF)](paper/matching.pdf) · [Standalone LaTeX](paper/matching.tex) · [Earlier papers](#earlier-results-on-bounds-and-decidable-fragments)
 
@@ -8,7 +10,7 @@ The guide compares the restrictions on the equations and explains how a queue co
 
 ## Independent proof by queues
 
-**[One atom, one order-seven unknown and the same target in every instance](research/undecidability/direct.md).** The target is Church two, `λf x. f (f x)`. Each equation contains no constants. Every solvable instance in the reduction has a pure witness. Every subterm of the equation and that witness has [order at most seven](research/undecidability/AdvDirectFragment.lean#L253). The converse covers arbitrary well-typed substitutions.
+**[From runs to solutions and back](research/undecidability/AdvDirectWitness.lean#L371).** An accepting run gives a constant-free solution. Every subterm of the equation and that solution has [order at most seven](research/undecidability/AdvDirectFragment.lean#L253). Conversely, we can recover an accepting run from any well-typed solution, even one that uses extra constants.
 
 To check the [machine theorem](research/undecidability/AdvDirectMachine.lean#L266) with Python 3.9+ and the [pinned Lean](formal/lean-toolchain), run this from the repository root.
 
@@ -40,7 +42,7 @@ The [earlier order-eight proof](research/undecidability/packed.md) uses two atom
 
 ## Tsukada's reduction and extensions
 
-The [checked transfer of Tsukada's proof](research/scans/README.md) gives one ground equation with one fifth-order unknown over one base type. It starts from binary Post correspondence. The following extensions use that proof.
+Our [Lean proof](research/scans/README.md) transfers Tsukada's reduction to our formulation of matching. It gives a single ground equation with one fifth-order unknown over one base type. The following extensions build on his reduction.
 
 * [Even if the equation passes every finite model test in this family](research/scans/limit.md#undecidable-even-with-the-promise), solvability remains undecidable. [No computable bound on width suffices](research/scans/ScanLimitEstimate.lean) under the same promise.
 * **[Every closed pure target over one atom, at every order](research/fixed_target/functional.md).** Remove the leading lambdas from the β-normal, η-long form. A variable gives a decision procedure. An application gives undecidability with one unknown. For example, `λf x. x` is decidable, while `λf x. f x` and `λh. h (λx. x)` are undecidable.
