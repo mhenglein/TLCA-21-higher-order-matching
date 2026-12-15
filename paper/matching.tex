@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2a4969aa866a13c315e75e07dfb822ea011fc362/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ccdd3b4db21958095c156bb1489cf7e31fde743c/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -15,14 +15,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-One equation and one unknown suffice. Takeshi Tsukada proved
-undecidability at order five over a single base type. We explain the
-transfer of his result to the matching problem studied here and an
-independent proof by binary queues. The queue proof uses one atom, no
-constants and the same target, Church two, on every input. The unknown
-has order seven. At order nine a single occurrence suffices for
-every fixed Church numeral from two up. Using Tsukada's reduction,
-we also classify all pure fixed targets over one atom.
+We give an independent proof that higher-order $\beta\eta$ matching is
+undecidable. We encode a binary queue machine by one equation with one
+base type, no constants and one unknown of order seven. The target is
+always Church two.
+
+Takeshi Tsukada proved undecidability at order five, the first possible
+order. We show that the boundary rises to seven when the sole unknown
+occurs once in $\beta$-normal, $\eta$-long form. We decide this case
+through order six for every closed target. Using Tsukada's reduction,
+we prove undecidability at seven for Church one and classify all
+closed pure targets over one base type.
 \end{abstract}
 
 \section{What must an algorithm decide?}
@@ -36,71 +39,40 @@ the unknown separately from that of the equation's result.
 
 \href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{Pawe\l{}
 Urzyczyn's question} allows arbitrarily many atoms. A procedure for
-all such inputs would decide the one-atom subproblem. The first row
-below already precludes this. Each row describes a family of single
-equations. The type of the unknown may vary within the family.
+all such inputs would decide the one-atom case. Each row below gives an
+undecidable family of single equations with one unknown of varying type.
 
 \begin{center}
 \begin{tabular}{@{}lcll@{}}
 \toprule
 Construction & Order & Input signature & Target \\
 \midrule
-Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
 Direct queue & 7 & One atom, no constants & Church two \\
-Adding $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
-One head call & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
-One head call & 9 & One atom, no constants & Church $N$, $N\ge 2$ \\
+Queue with $g$ & 7 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+Queue with $g$, once & 9 & 1 or 2 atoms, no constants & $g(f(f\,x))$ \\
+Queue, once & 9 & One atom, no constants & Church $N$, $N\ge 2$ \\
+\midrule
+Tsukada transfer & 5 & One atom, $a,c,p$ & Ground, varies \\
+Product & 5 & One atom, no constants & Church one \\
+Product, once & 7 & One atom, no constants & Church one \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The signature column restricts the equation. In the repository's
-\prooflink{research/problem.md}{general convention}, a closed witness
-may use extra atoms and typed constants. With spare constants we may
-close free parameters as well. All queue families admit a
-constant-free witness whenever they admit any witness.
+The signature restricts the input. A
+\prooflink{research/problem.md}{witness} may use extra atoms and
+typed constants. Spare constants also let us close free parameters.
+The queue families admit pure witnesses on positive instances.
 
-\paragraph{How to read the bounds.}
-Church $N$ means $\lambda f^{o\to o}\,x^o.\,f^N x$, of order three.
+\paragraph{Reading the table.}
+Church $N$ is $\lambda f^{o\to o}\,x^o.\,f^N x$, of order three.
 The rows with $g$ use $\lambda f\,x\,g.\,g(f(f\,x))$, where $g$ maps
-$o$ to $o$ or to a second atom. The last two rows require exactly one
-occurrence of the unknown before and after normalization.
+$o$ to $o$ or to a second atom. In rows marked \emph{once} the unknown
+occurs once in the input and once in its long normal form.
+Section~\ref{sec:single} proves the last bound is sharp.
 
 \newpage
-\section{The fifth-order boundary}
-\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
-Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
-matching. A nonempty sequence of tiles must spell the same word
-along its two edges. Each compiled row applies the same fifth-order
-unknown to closed arguments and asks for $a:o$ or $c\,a$, where
-$c:o\to o$. Corollary 1.7(iii) gives a single ground equation with
-an additional binary symbol $p:o\to o\to o$. Together with
-\href{https://doi.org/10.1017/S0960129500003108}{Padovani's
-fourth-order decision result}~\cite{padovani}, this locates the boundary.
-
-Here is why packing rows works. For a row $L=R$, compare
-$p\,L\,R$ with $p\,R\,R$. Nest these pairs using $p$, ending in
-$a$. Equality of long normal forms at a rigid head forces equality
-of corresponding children. We recover each row with the same
-substitution, even if the witness itself uses $p$.
-
-There is one further obligation. Could extra constants give an answer
-when Tsukada's original problem has none? After separating the rows,
-the \prooflink{research/scans/ScanRows.lean}{transfer proof} collapses
-types to a single atom, keeps $c$ and sends other constants to functions
-returning $a$. A logical relation preserves the required ground
-observations. Ground completeness in the source signature gives a
-single solution of the original rows. The
-\prooflink{research/scans/ScanMachine.lean}{machine theorem} also
-checks that a finite program can print the equation. It uses
-\href{https://github.com/agent-tsukada/hom-lean}{Tsukada's Lean development}.
-
-A \prooflink{research/fixed_target/README.md}{further construction}
-using this reduction removes input constants and fixes the target
-to $\lambda f.f$ with $f:o\to o$, still at order five. It permits
-repeated uses of the unknown.
-
-\section{An independent proof by queues}
+\section{An independent proof by queues}\label{sec:queues}
 A binary queue reads bits in the order in which they were written.
 For example, after writing $0$ and then $1$, the first read must return
 $0$. A substitution may refer to any earlier write. Simply exhibiting
@@ -141,8 +113,7 @@ failed probes separately. Reading out the numeral through an observer gives the 
 The \queuefile{AdvPackTarget.lean}{equivalence} is exact. A successful
 queue run yields a witness, and a witness forces acceptance.
 
-\newpage
-\section{A direct return at order seven}
+\section{A direct return at order seven}\label{sec:direct}
 A callback can remember an earlier argument. Imagine asking for the
 value of the identity at 2. A callback that always returns an older
 2 passes this test. Ask also for its value at 1 and compute
@@ -217,9 +188,8 @@ reduction} supply its hypotheses. The
 \queuefile{AdvDirectMachine.lean\#L262}{conclusion} uses no external
 undecidability theorem.
 
-\newpage
-\section{One occurrence, even after normalization}
-Use the order-seven type $Y$ from section 4. With $f,x$ in
+\section{One occurrence in the queue proof}\label{sec:avoid}
+Use the order-seven type $Y$ from section~\ref{sec:direct}. With $f,x$ in
 scope, let $q\,y$ be the left side applied to $f,x$ and let $w=f(f\,x)$.
 Bind a fresh $g:o\to o$ and ask for $Z:(Y\to o)\to o$ of order nine satisfying
 \[
@@ -241,7 +211,7 @@ The \queuefile{AdvMarkerMachine.lean\#L132}{machine theorem}
 \queuefile{AdvMarkerQueue.lean\#L389}{counts one call}
 before and after normalization. Its argument can use $f,x,g$.
 The \queuefile{AdvMarkerMachine.lean\#L139}{repeated-call version}
-keeps order seven and can use the exact two-atom target from section 3.
+keeps order seven and can use the exact two-atom target from section~\ref{sec:queues}.
 
 \paragraph{Keep the same numeral.}
 The observer $g$ can be removed for a Church target. Put $I=\lambda a.a$
@@ -286,23 +256,281 @@ An earlier test needed a prefix of length at least $n$. Its
 \queuefile{AdvNumeral.lean\#L396}{sharp bound} and
 \queuefile{numeral.md}{counterexample} apply only to that test.
 
-\newpage
-\section{Which pure fixed targets are hard?}
+\section{The fifth-order boundary}\label{sec:five}
+\href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Tsukada's
+Theorem 1.6}~\cite{tsukada} reduces binary Post correspondence to simultaneous
+matching. A nonempty sequence of tiles must spell the same word
+along its two edges. Each compiled row applies the same fifth-order
+unknown to closed arguments and asks for $a:o$ or $c\,a$, where
+$c:o\to o$. Corollary 1.7(iii) gives a single ground equation with
+an additional binary symbol $p:o\to o\to o$. Together with
+\href{https://doi.org/10.1017/S0960129500003108}{Padovani's
+fourth-order decision result}~\cite{padovani}, this locates the boundary.
 
-Here the hard cases use Tsukada's reduction. Fix a closed pure target $R$ over one atom, of any order.
-The \prooflink{research/fixed_target/FixedAll.lean\#L47}{classification}
-depends only on the body after normalization and removal of leading lambdas.
+Here is why packing rows works. For a row $L=R$, compare
+$p\,L\,R$ with $p\,R\,R$. Nest these pairs using $p$, ending in
+$a$. Equality of long normal forms at a rigid head forces equality
+of corresponding children. We recover each row with the same
+substitution, even if the witness itself uses $p$.
+
+There is one further obligation. Could extra constants give an answer
+when Tsukada's original problem has none? After separating the rows,
+the \prooflink{research/scans/ScanRows.lean}{transfer proof} collapses
+types to a single atom, keeps $c$ and sends other constants to functions
+returning $a$. A logical relation preserves the required ground
+observations. Ground completeness in the source signature gives a
+single solution of the original rows. The
+\prooflink{research/scans/ScanMachine.lean}{machine theorem} also
+checks that a finite program can print the equation. It uses
+\href{https://github.com/agent-tsukada/hom-lean}{Tsukada's Lean development}.
+
+The \prooflink{research/fixed_target/README.md}{product construction}
+removes input constants and fixes the target to Church one, still at
+order five. It uses the unknown repeatedly. What if it may occur only once?
+
+\newpage
+\section{The sharp bound for one occurrence}\label{sec:single}
+
+\textbf{Theorem.}
+Suppose the left side of one matching equation has a single unknown
+$X$, occurring once in its $\beta$-normal, $\eta$-long form.
+Matching is decidable for $\ord(X)\leq 6$ with any closed target and
+rigid input constants of any order. At order seven it is undecidable,
+even with one literal occurrence, one atom, no input constants and
+the fixed target $\lambda f^{o\to o}\,x^o.\,f\,x$.
+
+For rigid $p:o\to o\to o$ and $X\,a:o$, the term
+$(\lambda u.\,p\,u\,u)\,(X\,a)$ has one literal occurrence and two
+after reduction. The restriction concerns the input. A witness may
+copy or discard its arguments.
+
+\subsection{One test of the unknown}
+
+Normalize both sides with $X$ free. Follow its unique occurrence to
+the fully applied subterm of atomic type with head $X$. Above it every
+head is a rigid constant or a variable bound on the path. Substitution
+cannot change those heads, the enclosing abstractions or the other
+branches. Check them against the target, rejecting any mismatch.
+This leaves one test
+\[
+                 X\,A_1\cdots A_r \eqb B .
+\]
+The path supplies fresh names available in the $A_i$ and $B$ but
+forbidden to the witness. Let $H$ count all variable and constant
+heads in the long target, including those under binders. Then $B$
+has at most $H$ heads.
+
+Write a solution as $\lambda y_1\cdots y_r.\,t$. Replace its extra
+symbols by functions returning a spare constant of the result atom.
+This preserves the equation by substitution and also closes any extra
+free parameters. Write $A_i^0$ for $A_i$ with only its free path names
+replaced this way. Keep input constants and all local binders. Thus
+$\lambda k.\,k\,x$ becomes $\lambda k.\,k\,\star$, retaining the call
+to $k$.
+
+\textbf{Lemma.} At any order, a successful test has a $\beta$-normal
+solution body $t$ with at most $H$ occurrences of the $y_i$ in total.
+
+\emph{Proof.}
+Replace each $y_i$ in a prospective body by
+$D_i=(\lambda z.\,A_i^0)\,\star$, with $z$ fresh of ground type. Minimize
+the maximum length of a $\beta$-reduction from this auxiliary term over
+all successful bodies, including those with redexes. Strong normalization
+and finite branching modulo renaming make this maximum finite. A redex in
+$t$ would permit a step in the auxiliary term and lower this maximum
+while preserving success. Thus $t$ is $\beta$-normal.
+
+Give every occurrence of a $y_i$ its own label. Insert $A_i$ there with
+its free path names indexed by this label. Normalize. Forgetting indices
+preserves conversion and long form, so the result becomes $B$. At most
+$H$ labels survive. For an absent label, restore all other names and
+replace just its names by the spare functions. The answer stays $B$,
+even if evaluation copied that site. This replaces one $y_i$ in $t$
+by $A_i^0$, contracting the corresponding $D_i$ in the auxiliary term.
+Minimality excludes this step.\hfill$\square$
+
+For Church one, $H=2$. This bounds the number of occurrences in
+\emph{some} solution. With two tests the same occurrence might need two
+different replacements $A_i^0$. The
+\prooflink{research/once_five/rigid/RigidSites.lean\#L152}{formal proof}
+uses a decreasing numerical interpretation in place of reduction length.
+
+\textbf{Two calls from one occurrence.}
+Let $I=\lambda w^o.w$ and let $u,v$ have type $o\to o$. For the test
+$X\,A\eqb f\,x$ take the argument $A$ and order-six witness below.
+\[
+ \begin{aligned}
+ A&=\lambda k.\,k\,(\lambda u.\,f\,(u\,x))\,(\lambda v.\,x),\\
+ X&=\lambda h.\,h\,(\lambda p\,q.\,p\,(\lambda z^o.\,h\,(\lambda r\,s.\,q\,I))).
+ \end{aligned}
+\]
+Here $p,q,r,s:(o\to o)\to o$. The inner call returns $x$ via the outer $q$.
+The outer call applies $f$ to that $x$. A
+\prooflink{research/once_five/six/SixChecks.lean\#L39}{further example}
+uses $k$ inside an argument to $k$.
+
+\newpage
+\subsection{Why the search stops through order six}
+
+Assume $\ord(X)\leq 6$. Take the subtypes of the type of $X$ and of
+all input constants. Let $L$ be their largest arity, counting domains
+along the right-hand arrow chain. Expand the minimum body to long
+form. This preserves the occurrences of its original parameters.
+By the subformula property all subterm types belong to this finite set.
+A spare can occur only at a required atom.
+
+\textbf{Counting function binders.}
+First suppose there are no input constants. Each parameter $y_i$ has
+order at most five. Each argument has order at most four, so its
+leading lambdas bind locals of order at most three. An argument to any
+such local has order at most two and binds only ground variables.
+Thus each block that adds a function variable is either the initial
+block or lies under a parameter head. On any branch there are at most
+$(H+1)L$ function binders. Ground binders remain unrestricted.
+
+With input constants, call a head rigid if it is a constant or a
+variable introduced by the initial lambdas of an argument to a rigid
+head. Count strict rigid ancestors to define rigid depth. By the
+\prooflink{research/rigid.md}{rigid layer lemma}, some $k\leq H$ allows
+us to replace every fully applied rigid head at rigid depth $k$,
+including its arguments, by a ground spare. The answer at the actual
+tuple $A_1,\ldots,A_r$ stays the same.
+
+Here is the counting argument for that lemma. Compare the uncut
+evaluation with the family of evaluations indexed by the cut depth.
+At ground type require that at each readback depth the list of
+exceptions has length at most the uncut head count. At arrows require
+preservation on argument families satisfying the same condition.
+Reflected neutral heads reserve one unit of this budget. Applying them
+adds the exception lists of their quoted arguments and preserves that
+unit. Quoting a function supplies a fresh reflected variable. Induction
+on types therefore gives the ground bound after readback. In the
+induction over a long term a rigid head can spend its reserved unit
+on the exceptional index for its own cut. The binders in its quoted
+arguments are reflected and have their own reserve. Ordinary heads use
+only preservation. Thus at most $H$ indices can change the answer.
+
+The cut introduces no parameter sites. The surviving rigid heads add
+at most $HL$ function binders per branch. All nonrigid locals still have
+order at most three. Consequently
+\[
+                  N=(2H+1)L
+\]
+bounds the maximum number of function binders on a branch of some
+solution. The
+\prooflink{research/once_five/rigid/RigidPoint.lean\#L35}{Lean proof}
+only needs the weaker bound of $H$ distinct parameter depths. Along
+a branch each move into an argument strictly increases that depth.
+
+\textbf{Finite search.}
+Apply the \prooflink{research/fourth.md}{ground support theorem} with
+this $N$. Use the finite model whose ground tables store subtrees of the
+long target or failure at each readback depth. The theorem gives a computable context width $W$.
+Keep the function variables and a bounded list of ground variables,
+uniformly over assignments to the functions. Replacing the rest by
+spares and renaming back preserves agreement in the model. Agreement
+respects application, abstraction and successful readback of the target.
+
+List the semantic tables at judgements of width at most $W$, recording
+types, contexts and syntactic classes. Let $D$ be the list length.
+The subsets realized by terms of increasing height grow monotonically,
+so two consecutive stages $j,j+1$ agree for some $j\le D$. By induction
+on a long term, rebuild each constructor from representatives of height
+at most $j$. At height $j+1$, narrow the context as above, use the
+equal stages to return to height $j$ and rename back. Thus
+\prooflink{research/once_five/rigid/RigidSix.lean\#L61}{enumerating
+long terms} through height $D$ and testing actual conversion decides
+the equation. This bound can be very large.
+
+\newpage
+\subsection{Why the next order is different}
+
+At order seven, an argument to a parameter can bind an order-four
+local. With $U=o\to o$, take $c:(U\to o)\to o$. The term
+$c\,(\lambda u_1.\,c\,(\lambda u_2.\,\cdots))$ can introduce arbitrarily
+many function variables below one parameter occurrence. This explains
+where the bound fails. Undecidability requires a separate reduction.
+
+\textbf{The same target at orders five and seven.}
+Start with \href{https://hexagonmath.org/pdf/2612.02069v1\#page=4}{Takeshi
+Tsukada's reduction} from binary Post correspondence in
+section~\ref{sec:five}. The
+\prooflink{research/fixed_target/FixedIdentity.lean\#L51}{product}
+turns all the rows into one test for Church one. Write $X:T$ for the common
+order-five unknown, $a$ for the base and $s$ for the unary step.
+For a row with left side $M$ put
+\[
+ q=\lambda f\,x.\,(\lambda X.\,M[s:=f,a:=x])\,(Y\,f\,x),
+ \qquad Y:(o\to o)\to o\to T .
+\]
+Use $q$ as a factor if the target is $s\,a$, and its Church successor
+if the target is $a$. Form their Church product $Q[Y]$ with multiplication
+$\lambda m\,n\,g.\,m\,(n\,g)$ and unit Church one. A source
+solution can abstract $s,a$ to supply $Y$. Conversely, a closed product
+equal to Church one forces each factor to be Church one. In long form
+a closed factor either iterates its step on its own endpoint or ends
+in a rigid head. A product returning exactly one step on its endpoint
+requires every factor to pass the endpoint and the product of the
+iteration counts to be one. The
+\prooflink{research/fixed_target/FixedFactor.lean}{row proof} recovers
+the same source witness from $Y\,s\,a$ in every row, using the typed
+collapse of extra atoms and symbols.
+
+Write $S$ for the type of $Y$. It has order five. The product tests
+the same $Y$ repeatedly. Use the
+\prooflink{research/fixed_target/FixedOnce.lean\#L112}{one-call
+construction} of section~\ref{sec:avoid} with $n=1$ and $I=\lambda z^o.z$.
+\[
+ \lambda f\,x.\,Z\,(\lambda y^S.\,Q[y]\,I\,(Q[y]\,f\,x))
+             \eqb \lambda f\,x.\,f\,x .
+\]
+A successful $t$ gives $Z=\lambda k.\,k\,t$. Conversely, suppose no
+closed candidate passes the product test. The safety argument of
+section~\ref{sec:avoid} excludes one as the result of the callback.
+Indeed, for a safe argument $u$, put $v=Q[u]$. If $v\,I\,(v\,f\,x)$
+returns one, then $v\,f\,x$ is already one and $v\,I$ fixes it.
+Safety also prevents $v\,I$ from returning one on failure, forcing
+the local endpoint. No captured $f$ can remain in the long word for $v$,
+since each would add one even with the local step set to $I$.
+Closing the free names of $u$ now gives a successful
+candidate. This contradiction covers nested calls as well.
+
+\textbf{Counting orders.}
+The callback accepts an order-five candidate, so it has order six.
+Passing it to $Z:(S\to o)\to o$ gives order seven.
+Only $Z$ is unknown. It occurs once both literally and after
+normalization. The two displayed uses of $Q[y]$ involve a bound $y$.
+The printer writes $Q[y]$ once as the argument of a lambda.
+
+The \prooflink{research/once_five/boundary/PrintedOrder.lean\#L165}{joint
+theorem} checks the maximum subterm orders of the printed sides.
+The rows stay within five. Abstracting $X$ raises the bound to six,
+which suffices for the entire product. The left side reaches seven
+at $Z$ and the target reaches three. The same maxima hold
+\prooflink{research/once_five/boundary/ExactOrder.lean\#L109}{in long
+normal form}. Through six, only the unknown's order is bounded.
+Lean checks a Boolean algorithm on typed terms for the decision and
+rules out every deciding tape machine on the printed inputs.
+
+\newpage
+\section{Which pure fixed targets are hard?}\label{sec:targets}
+
+Fix a closed pure target $R$ over one atom. The
+\prooflink{research/fixed_target/FixedAll.lean\#L47}{classification}
+uses its long normal body after removal of the leading lambdas.
+Here are the first undecidable orders of the unknown for these examples.
+A dash means decidable at every order.
 
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llcc@{}}
 \toprule
-Target & Body & Matching \\
+Target & Body & Unrestricted & Once \\
 \midrule
-$\lambda f\,x.\,x$ & $x$ & Decidable \\
-$\lambda f\,x.\,(\lambda y.\,x)(f\,x)$ & $x$ & Decidable \\
-$\lambda f.\,f$, for unary $f$ & $f\,x$ & Undecidable \\
-$\lambda f\,g\,x.\,f(g\,x)$ & $f(g\,x)$ & Undecidable \\
-$\lambda b\,x\,y.\,b\,x\,y$, for binary $b$ & $b\,x\,y$ & Undecidable \\
+$\lambda f\,x.\,x$ & $x$ & -- & -- \\
+$\lambda f\,x.\,(\lambda y.\,x)(f\,x)$ & $x$ & -- & -- \\
+$\lambda f.\,f$, for unary $f$ & $f\,x$ & 5 & 7 \\
+\prooflink{research/fixed_target/FixedWordClass.lean\#L130}{Church $N$, $N\ge 1$} & $f^N x$ & 5 & 7 \\
+$\lambda b\,x\,y.\,b\,x\,y$, for binary $b$ & $b\,x\,y$ & 5 & 7 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -331,21 +559,19 @@ accidental success. On successor, a closed Church term either fails
 at every starting value or is convertible to a numeral. Here that
 numeral is one. Conversely, Church one returns $F\,X$ directly.
 
-\textbf{Two bounds.}
-Take $t$ to be the \prooflink{research/fixed_target/FixedIdentity.lean\#L51}{product}
-to get an order-five unknown. For a single occurrence, use the
-\prooflink{research/fixed_target/FixedOnce.lean\#L112}{order-seven version}
-of the test for one.
-The fixed context uses $t$ once and
+\textbf{Two sharp bounds.}
+Choose the product or the one-occurrence test of
+section~\ref{sec:single}. The fixed context uses $t$ once and
 \prooflink{research/fixed_target/FixedWord.lean\#L145}{preserves the count}
-after normalization. Both reductions print $R$ unchanged and
-admit pure witnesses on positive instances. See the
-\prooflink{research/fixed_target/functional.md}{examples} for numerals and words.
+after normalization. Both constructions print $R$ unchanged and admit
+pure witnesses on positive instances. Padovani's result rules out
+hardness below five. The decision theorem in section~\ref{sec:single}
+rules it out below seven with one occurrence.
 
 \textbf{At any target order.}
 Suppose some argument in the long form uses a variable bound outside
 that argument. The same two
-\prooflink{research/fixed_target/FixedWordEdge.lean\#L235}{hardness bounds}
+\prooflink{research/fixed_target/FixedWordEdge.lean\#L235}{sharp bounds}
 follow. In $\lambda h.\,h\,(\lambda x.h\,(\lambda y.y))$, put
 $X=h\,(\lambda y.y)$ and $F=\lambda v.h\,(\lambda x.v)$.
 Taking $h\,g=1+g(0)$ makes $X$ one and $F$ successor.
@@ -366,11 +592,13 @@ and applications} preserve the test. The next case needs a different test.
 \section{When every argument is closed}
 
 Let $I=\lambda x.x$ and $J=\lambda h.h\,I$, with $h:(o\to o)\to o$.
-Matching $J$ is \prooflink{research/fixed_target/FixedAll.lean\#L16}{undecidable}
-with one order-six unknown. The order is eight with one occurrence.
-Here and in section 6 the bounds refer to the unknown, whose type can vary.
-We use Tsukada's reduction. The unary state type and the depth test
-come from the
+For $J$ the
+\prooflink{research/fixed_target/FixedAll.lean\#L16}{reduction}
+gives undecidability at order six, or eight with one occurrence.
+These are upper bounds on the first undecidable order. This leaves
+order five unresolved with repeated uses, and seven with one occurrence.
+The proof uses Tsukada's reduction and the unary state type and depth
+test from the
 \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/8d365e98958b74a19e72a31e0de7ae7885a2bed7}{closed-children investigation}.
 
 \textbf{Combine tests.}
@@ -440,7 +668,7 @@ functions by requiring preservation on related triples of inputs.
 
 \newpage
 \section{A limit on lowering the register order}
-In section 4, test one register slot on one and two, setting all other
+In section~\ref{sec:direct}, test one register slot on one and two, setting all other
 slots to one. An enabled slot returns $(1,2)$ and a disabled slot
 returns $(1,1)$. Can a fixed encoder turn the register into a tuple
 of lower-order values before the decoder sees the varying input?
@@ -482,7 +710,7 @@ the bit is constant at each leaf. This gives one selector for the
 whole family.
 
 \paragraph{How a candidate skips both games.}
-Keep the tests of section 4. Suppose immediate stop passes the
+Keep the tests of section~\ref{sec:direct}. Suppose immediate stop passes the
 non-game tests and the first register uses a low-order code that
 preserves the two numerical tests for each slot. Take a slot different
 from the spare colour. In the closing test
@@ -525,11 +753,10 @@ also leaves special instances, such as the retraction question, to be
 studied separately.
 
 \paragraph{Verification and sources.}
-The linked files refer to
-\prooflink{README.md}{revision \texttt{2a4969a}}.
-Run the following commands from its root. The first two use Lean 4.34.1.
-The other commands use Lean 4.33.1 for the direct proof, both
-single-call proofs and the full archive, including the register test.
+The links point to
+\prooflink{README.md}{revision \texttt{ccdd3b4}}. Run the following
+commands from that revision. The first two use Lean 4.34.1.
+The others use Lean 4.33.1.
 \begin{verbatim}
 python3.12 -B research/scans/check.py
 python3.12 -B research/fixed_target/check.py
@@ -539,18 +766,26 @@ python3 -B research/undecidability/check.py --numeral
 python3 -B research/undecidability/check.py --bypass
 python3 -B research/undecidability/check.py
 \end{verbatim}
-The direct proof uses 35 modules. For local edits,
-\texttt{--direct --edit} reuses unchanged objects and checks the
-axioms of all 872 local theorems. It skips fresh replay. Use
-\texttt{--direct --reuse} for a cached build with replay.
-\queuefile{README.md}{The checking guide} also explains the
-separate Lean and Nanoda check.
+The direct proof uses 35 modules. The
+\queuefile{README.md}{checking guide} explains cached builds, fresh
+replay and the separate Lean and Nanoda check.
 
-The \prooflink{research/scans/common/README.md}{joint check} compares
-the two encodings using the earlier queue construction with a variable
-target. Each proof verifies its own printer. This guide summarizes
-the proofs and their limits. Codex produced the project text and local
-development. There has been no external peer review of this guide.
+For section~\ref{sec:single}, set \texttt{L34} and \texttt{L36} to the
+installation prefixes of Lean 4.34.1 and 4.36.0. The
+\prooflink{research/once_five/boundary/README.md\#checks}{joint check}
+replays the proof and verifies its export with both Lean and Nanoda.
+\begin{verbatim}
+python3.12 -B research/once_five/boundary/check_boundary.py \
+  --joint --compiler "$L34" --checker "$L36"
+\end{verbatim}
+The \prooflink{research/scans/common/README.md}{comparison} uses
+the earlier queue construction with a variable target. Each proof
+verifies its own printer. The
+\prooflink{research/once_five/literature.md}{literature notes} compare
+the single test with earlier results on interpolation and linearity.
+
+Codex produced the project text and local development. There has
+been no external peer review of this guide.
 \begingroup
 \small
 \begin{thebibliography}{3}
