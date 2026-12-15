@@ -5,7 +5,7 @@
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink,citecolor=ink,
  pdftitle={Why higher-order matching is undecidable},
  pdfauthor={TLCA 21 research project}]{hyperref}
-\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ccdd3b4db21958095c156bb1489cf7e31fde743c/#1}{#2}}
+\newcommand{\prooflink}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6d66524eda0447d30d6596cd1eb51c56d863e931/#1}{#2}}
 \newcommand{\queuefile}[2]{\prooflink{research/undecidability/#1}{#2}}
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -300,8 +300,8 @@ even with one literal occurrence, one atom, no input constants and
 the fixed target $\lambda f^{o\to o}\,x^o.\,f\,x$.
 
 For rigid $p:o\to o\to o$ and $X\,a:o$, the term
-$(\lambda u.\,p\,u\,u)\,(X\,a)$ has one literal occurrence and two
-after reduction. The restriction concerns the input. A witness may
+$(\lambda u.\,p\,u\,u)\,(X\,a)$ has one literal occurrence and
+\prooflink{research/once_five/six/SixChecks.lean\#L70}{two after reduction}. The restriction concerns the input. A witness may
 copy or discard its arguments.
 
 \subsection{One test of the unknown}
@@ -355,7 +355,7 @@ different replacements $A_i^0$. The
 \prooflink{research/once_five/rigid/RigidSites.lean\#L152}{formal proof}
 uses a decreasing numerical interpretation in place of reduction length.
 
-\textbf{Two calls from one occurrence.}
+\textbf{\prooflink{research/once_five/manuscript/Guide.lean\#L108}{Two calls from one occurrence.}}
 Let $I=\lambda w^o.w$ and let $u,v$ have type $o\to o$. For the test
 $X\,A\eqb f\,x$ take the argument $A$ and order-six witness below.
 \[
@@ -365,9 +365,9 @@ $X\,A\eqb f\,x$ take the argument $A$ and order-six witness below.
  \end{aligned}
 \]
 Here $p,q,r,s:(o\to o)\to o$. The inner call returns $x$ via the outer $q$.
-The outer call applies $f$ to that $x$. A
-\prooflink{research/once_five/six/SixChecks.lean\#L39}{further example}
-uses $k$ inside an argument to $k$.
+The outer call applies $f$ to that $x$. Replacing $f$ in $A$ by $I$
+makes the test \prooflink{research/once_five/manuscript/Guide.lean\#L116}{unsolvable}.
+The left side then ignores $f$ whereas the right side depends on it.
 
 \newpage
 \subsection{Why the search stops through order six}
@@ -518,8 +518,9 @@ rules out every deciding tape machine on the printed inputs.
 Fix a closed pure target $R$ over one atom. The
 \prooflink{research/fixed_target/FixedAll.lean\#L47}{classification}
 uses its long normal body after removal of the leading lambdas.
-Here are the first undecidable orders of the unknown for these examples.
-A dash means decidable at every order.
+The \prooflink{research/once_five/manuscript/Guide.lean\#L74}{table}
+gives the first undecidable orders of the unknown. A dash means
+decidable at every order.
 
 \begin{center}
 \begin{tabular}{@{}llcc@{}}
@@ -559,7 +560,7 @@ accidental success. On successor, a closed Church term either fails
 at every starting value or is convertible to a numeral. Here that
 numeral is one. Conversely, Church one returns $F\,X$ directly.
 
-\textbf{Two sharp bounds.}
+\textbf{\prooflink{research/once_five/manuscript/Guide.lean\#L58}{Two sharp bounds.}}
 Choose the product or the one-occurrence test of
 section~\ref{sec:single}. The fixed context uses $t$ once and
 \prooflink{research/fixed_target/FixedWord.lean\#L145}{preserves the count}
@@ -570,9 +571,10 @@ rules it out below seven with one occurrence.
 
 \textbf{At any target order.}
 Suppose some argument in the long form uses a variable bound outside
-that argument. The same two
-\prooflink{research/fixed_target/FixedWordEdge.lean\#L235}{sharp bounds}
-follow. In $\lambda h.\,h\,(\lambda x.h\,(\lambda y.y))$, put
+that argument. The same
+\prooflink{research/once_five/manuscript/Guide.lean\#L65}{two sharp bounds}
+follow from the
+\prooflink{research/fixed_target/FixedWordEdge.lean\#L235}{reduction}. In $\lambda h.\,h\,(\lambda x.h\,(\lambda y.y))$, put
 $X=h\,(\lambda y.y)$ and $F=\lambda v.h\,(\lambda x.v)$.
 Taking $h\,g=1+g(0)$ makes $X$ one and $F$ successor.
 
@@ -595,7 +597,8 @@ Let $I=\lambda x.x$ and $J=\lambda h.h\,I$, with $h:(o\to o)\to o$.
 For $J$ the
 \prooflink{research/fixed_target/FixedAll.lean\#L16}{reduction}
 gives undecidability at order six, or eight with one occurrence.
-These are upper bounds on the first undecidable order. This leaves
+These are \prooflink{research/once_five/manuscript/Guide.lean\#L81}{upper
+bounds} on the first undecidable order. This leaves
 order five unresolved with repeated uses, and seven with one occurrence.
 The proof uses Tsukada's reduction and the unary state type and depth
 test from the
@@ -754,7 +757,7 @@ studied separately.
 
 \paragraph{Verification and sources.}
 The links point to
-\prooflink{README.md}{revision \texttt{ccdd3b4}}. Run the following
+\prooflink{README.md}{revision \texttt{6d66524}}. Run the following
 commands from that revision. The first two use Lean 4.34.1.
 The others use Lean 4.33.1.
 \begin{verbatim}
@@ -778,6 +781,10 @@ replays the proof and verifies its export with both Lean and Nanoda.
 python3.12 -B research/once_five/boundary/check_boundary.py \
   --joint --compiler "$L34" --checker "$L36"
 \end{verbatim}
+The \prooflink{research/once_five/manuscript/README.md\#replay}{companion
+checks} also verify the worked example in section~\ref{sec:single}
+and both columns of the table in section~\ref{sec:targets}.
+
 The \prooflink{research/scans/common/README.md}{comparison} uses
 the earlier queue construction with a variable target. Each proof
 verifies its own printer. The
