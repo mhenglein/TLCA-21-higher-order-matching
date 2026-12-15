@@ -100,6 +100,40 @@ theorem recover_valid (M : Queue.Machine m) (σ : Sub (Only M) [])
   change ValidLog M (decodeLog (encodeLog (logOf p)))
   rwa [log_inverse]
 
+instance validLogDec (M : Queue.Machine m) (l : Log) : Decidable (ValidLog M l) := by
+  unfold ValidLog Source.accepts
+  infer_instance
+
+/-- A total builder from original action lists. The returned term
+carries its purity and order certificate. -/
+def compileLog (M : Queue.Machine m) (l : Log) : Option (Piece [] (GoalTy M)) :=
+  if h : ValidLog M l then
+    some (realizeScript (logProgram M l h) (ports_complete M))
+  else none
+
+theorem compile_valid {l : Log} (h : ValidLog M l) :
+    ∃ X, compileLog M l = some X ∧ Solves (equation M) (Matching.push X.term empty) ∧
+      recover M X.term = l := by
+  obtain ⟨p,fit,e,ok⟩ := witness_of_log h
+  rw [compileLog,dif_pos h]
+  exact ⟨_,rfl,script_solves M fit ok,(recover_script fit).trans e⟩
+
+theorem compile_none (M : Queue.Machine m) (l : Log) :
+    compileLog M l = none ↔ ¬ ValidLog M l := by
+  unfold compileLog
+  split <;> simp_all
+
+/-- Exact image of the solution set. There may be many syntactically
+different solutions with the same log. -/
+theorem log_image (M : Queue.Machine m) (l : Log) :
+    ValidLog M l ↔ ∃ σ : Sub (Only M) [], Solves (equation M) σ ∧ recover M (σ .vz) = l := by
+  constructor
+  · intro v
+    obtain ⟨X,_,e,r⟩ := compile_valid v
+    exact ⟨Matching.push X.term empty,e,r⟩
+  · rintro ⟨σ,e,rfl⟩
+    exact recover_valid M σ e
+
 variable {Γ : Ctx}
 
 def shut : Sub Γ [] := fun {a} _ => spare [] a

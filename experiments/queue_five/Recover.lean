@@ -1,5 +1,4 @@
 import QFControls
-import QFDelay
 
 /-! Smoke tests on concrete substitutions using both recovery and normal forms. -/
 
@@ -70,7 +69,26 @@ def reject {m : Nat} (label : String) (M : Queue.Machine m) (x : Tm [] (GoalTy M
   if testRows M (Matching.push x empty) then throw (IO.userError s!"{label} wrongly accepted")
   IO.println s!"{label} rejected PASS"
 
+def buildTest {m : Nat} (label : String) (M : Queue.Machine m) (l : Source.Log)
+    (expect : Bool) : IO Unit := do
+  match compileLog M l with
+  | some x =>
+    unless expect && recover M x.term == l && peak x.term == 5 &&
+        (symbols x.term).isEmpty && testRows M (Matching.push x.term empty) do
+      throw (IO.userError s!"{label} unsuccessful round trip")
+    IO.println s!"{label} log to solution to log PASS"
+  | none =>
+    if expect then throw (IO.userError s!"{label} unexpectedly rejected")
+    IO.println s!"{label} invalid log PASS"
+
 def main : IO Unit := do
+  buildTest "nonfinal" (singleState false) [] false
+  buildTest "empty get" (singleState true) [.get false] false
+  buildTest "unconsumed put" (singleState true) [.put true] false
+  buildTest "reversed" (singleState true) [.put false,.put true,.get true,.get false] false
+  buildTest "immediate" (islands true) [] true
+  buildTest "two actions" (forced true) [.put true,.get true] true
+  buildTest "four actions" (singleState true) [.put false,.put true,.get false,.get true] true
   reject "empty, rigid replacement" (singleState false) (.con 42)
   reject "empty, rigid result" (singleState false) (spare [] _)
   reject "unreachable" (islands false) islandX

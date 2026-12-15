@@ -107,3 +107,14 @@ normal form. The evaluations were inconclusive. For closed terms
 `testRows_iff` proves exact equivalence with checking each factor for
 one. Use this method on the negative examples. Keep whole-product
 normalization for all the positives, including the open ones.
+
+## Reconstructing a solution from an arbitrary accepting log
+
+Keep the executable result for typed scripts. Replace the existential
+construction of a script by a function of the original action list.
+Under a put, raise the pending names and append the new data name.
+Under a get, use and remove the first name. Prove that the numbered
+and named queues agree. The existing proof for `Fits` then supplies
+scope. Require both controller acceptance and replay from empty to
+empty. Prove that recovery returns this exact input log. Check failures
+on shifted bits, impossible gets, unconsumed puts and nonfinal states.

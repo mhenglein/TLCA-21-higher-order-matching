@@ -115,19 +115,29 @@ theorem witness_structure {w : Program M Unit} {plan : Trace M}
     rw [observe,script_exec,exec_scope h]
     rfl
 
+def logProgram (M : Queue.Machine m) (l : Source.Log) (ok : ValidLog M l) :
+    Program M Unit :=
+  byLog M l M.start false false () [] ok.1
+
+theorem witness_of_log {l : Source.Log} (ok : ValidLog M l) :
+    ∃ p : Trace M, Fits initial 1 (logProgram M l ok) p ∧
+      logOf p = l ∧ Accepted M (script () (logProgram M l ok)) := by
+  obtain ⟨p,fit,eq,st,d⟩ := log_plan (M := M) l M.start false false () []
+    ok.1 ok.2 .nil (ρ := initial) (i := 0) 1 rfl rfl
+  have a := (initial_ledger M p).mpr ⟨st,d⟩
+  have v := presents_scoped (fit_presents fit ()) (fun _ _ q => by cases q; decide)
+  refine ⟨p,fit,eq,witness_structure fit,?_⟩
+  intro z
+  unfold logProgram
+  rw [row_score _ _ (fit_presents fit ()),times_succ,Nat.zero_add]
+  exact pass_of_balance (scoped_ledger (layout M) v) a z
+
 theorem witness_body (h : Queue.acceptsQueue M) :
     ∃ (w : Program M Unit) (plan : Trace M),
       Fits initial 1 w plan ∧ Accepted M (script () w) := by
-  obtain ⟨p,v,s,a⟩ := accepting_lists h
-  have cover : Covered initial 1 := by
-    intro i hi
-    have e : i = 0 := by omega
-    exact ⟨(),e ▸ rfl⟩
-  obtain ⟨w,fit⟩ := fit_plan cover v s
-  refine ⟨w,p,fit,witness_structure fit,?_⟩
-  intro z
-  rw [row_score _ _ (fit_presents fit ()),times_succ,Nat.zero_add]
-  exact pass_of_balance (scoped_ledger (layout M) v) a z
+  obtain ⟨l,valid⟩ := (Source.runs_log M M.start []).mp h
+  obtain ⟨p,fit,_,ok⟩ := witness_of_log (M := M) (l := l) valid
+  exact ⟨_,p,fit,ok⟩
 
 theorem body_equivalence (M : Queue.Machine m) :
     Queue.acceptsQueue M ↔ ∃ t, Accepted M t :=

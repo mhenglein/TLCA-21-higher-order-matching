@@ -18,70 +18,6 @@ theorem enqueue {p r : Bool} {q : List Bool} {w : TaggedWord (Hue m)}
   | nil => exact .cons .nil
   | cons _ ih => exact .cons ih
 
-def Under (n : Nat) (w : TaggedWord (Hue m)) := ∀ a ∈ w, a.1 < n
-
-def Single (M : Queue.Machine m) : Trace M → Prop
-  | .stop _ w => ∃ i, w = [i]
-  | .move a l r t => (∃ i, l = [i]) ∧ (a.get = true → ∃ i, r = [i]) ∧ Single M t
-
-theorem lists_of_run {q : List Bool} {s : Fin m} (h : Queue.Runs M s q)
-    (p r : Bool) {w : TaggedWord (Hue m)} {i n : Nat}
-    (carry : QueueTags p r q w) (lt : i < n) (earlier : Under n w) :
-    ∃ t : Trace M, Ok M n t ∧ Single M t ∧ States M n i ⟨s,p,r⟩ t ∧ Data M n w t := by
-  induction h generalizing p r w i n with
-  | @stop s f =>
-    cases carry with
-    | nil =>
-      let e : End M := ⟨⟨s,p,p⟩,f⟩
-      refine ⟨.stop e [i],⟨by simp,fun x a => ?_⟩,⟨i,rfl⟩,?_,?_⟩
-      · simpa using (List.mem_singleton.mp a ▸ lt : x < n)
-      · exact (claim_stop e [i]).1
-      · exact (claim_stop e [i]).2
-  | @put s q b _ ih =>
-    have bound : Under (n+2) (w ++ [(n+1,Sum.inr (b,p))]) := by
-      intro a e
-      rcases List.mem_append.mp e with e|e
-      · exact Nat.lt_trans (earlier a e) (by omega)
-      · rw [List.mem_singleton.mp e]
-        simp
-    obtain ⟨t,v,sg,st,d⟩ := ih (!p) r (enqueue carry (n+1) b)
-      (i := n) (n := n+2) (by omega) bound
-    let a : Move m := ⟨⟨s,p,r⟩,false,b⟩
-    refine ⟨.move a [i] [] t,?_,?_,?_,?_⟩
-    · rw [ok_move]
-      exact ⟨⟨by simp,by simpa using lt⟩,rfl,v⟩
-    · exact ⟨⟨i,rfl⟩,⟨(by intro e; cases e),sg⟩⟩
-    · unfold States
-      rw [(claim_move _ _ _ _).1,(issue_move _ _ _ _ _).1]
-      exact congrArg (List.cons _) st
-    · unfold Data at d ⊢
-      rw [(claim_move _ _ _ _).2,(issue_move _ _ _ _ _).2]
-      simpa [a,tape] using d
-  | @get s q b _ ih =>
-    cases carry with
-    | @cons r j _ _ tail e =>
-      have t : j < n := earlier _ (.head _)
-      have bd : Under (n+1) tail :=
-        fun a h => Nat.lt_succ_of_lt (earlier a (.tail _ h))
-      obtain ⟨u,v,sg,st,d⟩ := ih p (!r) e (i := n) (n := n+1) (Nat.lt_succ_self _) bd
-      let a : Move m := ⟨⟨s,p,r⟩,true,b⟩
-      refine ⟨.move a [i] [j] u,?_,?_,?_,?_⟩
-      · rw [ok_move]
-        exact ⟨⟨by simp,by simpa using lt⟩,⟨by simp,by simpa using t⟩,v⟩
-      · exact ⟨⟨i,rfl⟩,⟨(fun _ => ⟨j,rfl⟩),sg⟩⟩
-      · unfold States
-        rw [(claim_move _ _ _ _).1,(issue_move _ _ _ _ _).1]
-        exact congrArg (List.cons _) st
-      · unfold Data
-        rw [(claim_move _ _ _ _).2,(issue_move _ _ _ _ _).2]
-        exact congrArg (List.cons _) d
-
-theorem accepting_lists (h : Queue.acceptsQueue M) :
-    ∃ p : Trace M, Ok M 1 p ∧ Single M p ∧ Balanced isData (ledger (layout M) p) := by
-  obtain ⟨p,ok,s,st,d⟩ := lists_of_run h false false .nil (i := 0) (n := 1)
-    (by decide) (by simp [Under])
-  exact ⟨p,ok,s,(initial_ledger M p).mpr ⟨st,d⟩⟩
-
 inductive LiteralScript (M E : Type) : Type → Type 1 where
   | stop {T : Type} (e : E) (t : T) : LiteralScript M E T
   | move {T : Type} (a : M) (s t : T) (k : LiteralScript M E (Bool ⊕ T)) :
@@ -134,45 +70,89 @@ inductive Fits : {Y : Type} → (Y → Option Nat) → Nat → Program M Y → T
       (tail : Fits (grow ρ n a.get) (n+width a.get) k p) :
       Fits ρ n (.move a s t k) (.move a [i] r p)
 
-def Covered (ρ : T → Option Nat) (n : Nat) := ∀ i, i < n → ∃ t, ρ t = some i
+/-- Build a literal term from a log. The start value x is used as a
+default in an empty get, a case excluded by the replay hypothesis. -/
+def byLog (M : Queue.Machine m) :
+    (w : Source.Log) → {T : Type} → (s : Fin m) → Bool → Bool → T → List T →
+      M.final (Source.drive M s w) = true → Program M T
+  | [], _, s, p, r, x, _, ok => .stop ⟨⟨s,p,r⟩,ok⟩ x
+  | .put b :: w, _, s, p, r, x, pending, ok =>
+    .move ⟨⟨s,p,r⟩,false,b⟩ x x
+      (byLog M w (M.put s b) (!p) r (.inl false) (pending.map Sum.inr ++ [.inl true]) ok)
+  | .get b :: w, _, s, p, r, x, pending, ok =>
+    .move ⟨⟨s,p,r⟩,true,b⟩ x (pending.headD x)
+      (byLog M w (M.get s b) p (!r) (.inl false) (pending.tail.map Sum.inr) ok)
 
-theorem grow_cover {ρ : T → Option Nat} {n : Nat} (h : Covered ρ n) (g : Bool) :
-    Covered (grow ρ n g) (n+width g) := by
-  intro i a
-  by_cases e : i = n
-  · subst i
-    exact ⟨.inl false,rfl⟩
-  by_cases c : i < n
-  · obtain ⟨t,q⟩ := h i c
-    exact ⟨.inr t,q⟩
-  cases g with
-  | true => simp [width] at a; omega
-  | false =>
-    simp [width] at a
-    have d : i = n+1 := by omega
-    exact ⟨.inl true,d ▸ rfl⟩
+def Names (ρ : T → Option Nat) (pending : List T) (tags : TaggedWord (Hue m)) :=
+  pending.map ρ = tags.map (fun i => some i.1)
 
-theorem fit_plan {n : Nat} {P : Trace M} {ρ : T → Option Nat}
-    (cover : Covered ρ n) (ok : Ok M n P) (sg : Single M P) :
-    ∃ w, Fits ρ n w P := by
-  induction P generalizing n T with
-  | stop e w =>
-    obtain ⟨i,rfl⟩ := sg
-    change Earlier n [i] at ok
-    obtain ⟨t,v⟩ := cover i (ok.2 i (.head _))
-    exact ⟨_,.stop v⟩
-  | move a l r k ih =>
-    obtain ⟨⟨i,rfl⟩,h,gs⟩ := sg
-    obtain ⟨b,bs,hk⟩ := (ok_move _ _ _ _ _).mp ok
-    obtain ⟨w,v⟩ := ih (grow_cover cover a.get) hk gs
-    obtain ⟨s,c⟩ := cover i (b.2 i (.head _))
-    by_cases g : a.get = true
-    · obtain ⟨j,rfl⟩ := h g
-      rw [if_pos g] at bs
-      obtain ⟨t,f⟩ := cover j (bs.2 j (.head _))
-      exact ⟨_,.move (t := t) c (by rw [if_pos g]; exact ⟨j,rfl,f⟩) v⟩
-    · rw [if_neg g] at bs
-      exact ⟨_,.move (t := s) c (by rw [if_neg g]; exact ⟨bs,rfl⟩) v⟩
+theorem names_shift {ρ : T → Option Nat} {pending : List T} {tags : TaggedWord (Hue m)}
+    (e : Names ρ pending tags) (n : Nat) (g : Bool) :
+    Names (grow ρ n g) (pending.map Sum.inr) tags := by
+  rw [Names,List.map_map]
+  exact e
+
+theorem log_plan (l : Source.Log) {T : Type} (s : Fin m) (p r : Bool) (x : T)
+    (pending : List T) {q : List Bool} {tags : TaggedWord (Hue m)}
+    (ok : M.final (Source.drive M s l) = true) (done : Source.replay l q = some [])
+    (carry : QueueTags p r q tags) {ρ : T → Option Nat} {i : Nat} (n : Nat)
+    (curr : ρ x = some i) (names : Names ρ pending tags) :
+    ∃ t : Trace M, Fits ρ n (byLog M l s p r x pending ok) t ∧ logOf t = l ∧
+      States M n i ⟨s,p,r⟩ t ∧ Data M n tags t := by
+  induction l generalizing T s p r q tags i n with
+  | nil =>
+    have e : q = [] := Option.some.inj done
+    subst q
+    cases carry
+    let a : End M := ⟨⟨s,p,p⟩,ok⟩
+    refine ⟨.stop a [i],?_,rfl,(claim_stop a [i]).1,(claim_stop a [i]).2⟩
+    rw [byLog]
+    exact .stop curr
+  | cons a l ih =>
+    cases a with
+    | put b =>
+      have st : Names (grow ρ n false) (pending.map Sum.inr ++ [.inl true])
+          (tags ++ [(n+1,.inr (b,p))]) := by
+        rw [Names,List.map_append,List.map_append]
+        exact congrArg (· ++ [some (n+1)]) (names_shift names n false)
+      obtain ⟨t,fit,dlog,s',d⟩ := ih (M.put s b) (!p) r (.inl false) _ ok done
+        (enqueue carry (n+1) b) (n+2) (i := n) rfl st
+      let a : Move m := ⟨⟨s,p,r⟩,false,b⟩
+      refine ⟨.move a [i] [] t,?_,congrArg (List.cons _) dlog,?_,?_⟩
+      · rw [byLog]
+        exact .move curr ⟨rfl,rfl⟩ fit
+      · unfold States
+        rw [(claim_move _ _ _ _).1,(issue_move _ _ _ _ _).1]
+        exact congrArg (List.cons _) s'
+      · unfold Data at d ⊢
+        rw [(claim_move _ _ _ _).2,(issue_move _ _ _ _ _).2]
+        simpa [a,tape] using d
+    | get b =>
+      cases carry with
+      | nil => cases done
+      | @cons r j c q tags rem =>
+        rw [Source.replay] at done
+        split at done
+        · next eq =>
+          subst c
+          cases pending with
+          | nil => cases names
+          | cons y pending =>
+            obtain ⟨front,back⟩ := List.cons.inj names
+            have st := names_shift (ρ := ρ) (pending := pending) (tags := tags) back n true
+            obtain ⟨t,fit,dlog,s',d⟩ := ih (M.get s b) p (!r) (.inl false) _ ok done
+              rem (n+1) (i := n) rfl st
+            let a : Move m := ⟨⟨s,p,r⟩,true,b⟩
+            refine ⟨.move a [i] [j] t,?_,congrArg (List.cons _) dlog,?_,?_⟩
+            · rw [byLog]
+              exact .move curr ⟨j,rfl,front⟩ fit
+            · unfold States
+              rw [(claim_move _ _ _ _).1,(issue_move _ _ _ _ _).1]
+              exact congrArg (List.cons _) s'
+            · unfold Data
+              rw [(claim_move _ _ _ _).2,(issue_move _ _ _ _ _).2]
+              exact congrArg (List.cons _) d
+        · cases done
 
 theorem fit_presents {ρ : T → Option Nat} {n : Nat} {w : Program M T} {p : Trace M}
     (h : Fits ρ n w p) (f : F) :

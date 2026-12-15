@@ -63,7 +63,7 @@ def check_examples(cwd, env, lean):
                            stdout=stream, stderr=subprocess.STDOUT)
         stream.seek(0)
         results = stream.read(3200).decode(errors="replace")
-        require(p.returncode == 0 and results.count(" PASS") == 12, results)
+        require(p.returncode == 0 and results.count(" PASS") == 19, results)
         print(results, end="", flush=True)
     for case in ("empty", "immediate", "unreachable", "nonzero", "wrong", "pair"):
         path = cwd / (case + ".bits")
