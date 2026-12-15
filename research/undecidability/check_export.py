@@ -10,7 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-from check import CORE, require, sources
+from check import CORE, lean_build, parse_options, require, sources
 
 
 VERSION = "4.36.0"
@@ -53,8 +53,9 @@ def check_inventory(proof, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bin", type=Path, help="Lean 4.36.0 bin directory")
-    binary = parser.parse_args().bin.resolve()
-    paths, names = sources()
+    args = parse_options(parser, fresh_only=True)
+    binary = args.bin.resolve()
+    paths, names = sources(args.target)
 
     def digest():
         return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}
@@ -75,17 +76,21 @@ def main():
         version = run("lean", "--version")
         require("version " + VERSION + "," in version and REVISION in version, version)
         print(version, flush=True)
-        warnings = 0
-        for module, path in paths.items():
-            log = run("lean", "-j2", "-o", folder / (module + ".olean"), path.name,
-                      cwd=path.parent, stderr=subprocess.STDOUT)
-            if log:
-                # The repository's pinned Lean uses the older conditional lemma names.
-                for line in log.splitlines():
-                    if "warning:" in line:
-                        require("has been deprecated: Use" in line, line)
-                        warnings += 1
-        print(f"Built {len(paths)} modules with {warnings} deprecation warnings", flush=True)
+        warnings = {}
+
+        def compile_one(cmd, cwd):
+            log = run(*cmd, cwd=cwd, stderr=subprocess.STDOUT)
+            # The repository's pinned Lean uses the older conditional lemma names.
+            lines = [line for line in log.splitlines() if "warning:" in line]
+            for line in lines:
+                require("has been deprecated: Use" in line, line)
+            warnings[cmd[-1]] = len(lines)
+            return ""
+
+        lean_build.compile_all(paths, folder, binary / "lean", version, compile_one, args,
+                               flags=("-j2",))
+        print(f"Built {len(paths)} modules with {sum(warnings.values())} deprecation warnings",
+              flush=True)
 
         aggregate = folder / "ExportAll.lean"
         aggregate.write_text("".join(f"import {module}\n" for module in paths))
@@ -113,7 +118,7 @@ def main():
         print(nano, flush=True)
         require(re.search(r"^Checked [1-9][0-9]* declarations with no errors$", nano, re.M),
                 "Nanoda acceptance missing")
-        require(before == digest() and sources() == (paths, names), "Sources changed")
+        require(before == digest() and sources(args.target) == (paths, names), "Sources changed")
     print("PASS")
 
 

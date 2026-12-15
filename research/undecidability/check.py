@@ -85,16 +85,20 @@ def sources(target=None):
     return paths, names
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_options(parser, *, fresh_only=False):
     group = parser.add_mutually_exclusive_group()
     for name, (_, _, description) in TARGETS.items():
         group.add_argument("--" + name, dest="target", action="store_const", const=name,
                            help=description + " and its imports")
-    lean_build.options(parser)
+    lean_build.options(parser, fresh_only=fresh_only)
     args = parser.parse_args()
-    paths, names = sources(args.target)
     print(TARGETS[args.target][2] if args.target else "All queue results and experiments", flush=True)
+    return args
+
+
+def main():
+    args = parse_options(argparse.ArgumentParser(description=__doc__))
+    paths, names = sources(args.target)
 
     def digest():
         return {k: hashlib.sha256(p.read_bytes()).digest() for k, p in paths.items()}

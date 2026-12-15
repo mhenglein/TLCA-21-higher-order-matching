@@ -139,15 +139,20 @@ unbounded length.
 
 A second check uses the Lean 4.36.0 distribution with `leanexport`,
 `leanchecker` and `nanoda_bin` in the same bin directory. Supply its
-absolute path as the only argument.
+absolute path. To check only the independent order-seven proof, run
 
 ```sh
-python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin
+python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --direct
 ```
 
-[The export checker](check_export.py) rebuilds the complete archive in a
-fresh directory. It checks that each requested theorem occurs in the
-export and that every axiom is permitted. The Lean kernel and Nanoda
-then check the same proof data. The newer compiler warns about renamed
+[The export checker](check_export.py) builds the same 47 modules as
+`check.py --direct`. All five selection flags work in both scripts.
+Omit the flag for the complete archive. The export always starts from
+a fresh directory and ignores the local cache. Up to four processes
+compile independent imports in parallel. Use `--jobs 1` to run serially.
+
+It checks that each requested theorem occurs in the export and that
+every axiom is permitted. The Lean kernel and Nanoda then check the
+same proof data. The newer compiler warns about renamed
 conditional lemmas. Use the pinned version above for the separate
-warnings-as-errors check. Neither script changes the working tree.
+warnings-as-errors check. Neither script changes tracked files.
