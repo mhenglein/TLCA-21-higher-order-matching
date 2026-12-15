@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
+import json
 import os
 import re
 import subprocess
@@ -130,9 +131,13 @@ def main():
             audited[name] = sorted(used.split(", ")) if used else []
             axioms.update(audited[name])
         require(set(audited) == set(names) and axioms <= CORE, (set(names) ^ set(audited), axioms))
-        for name in sorted(audited):
-            print("AXIOMS", name, *audited[name])
-        print("local theorem audits", len(audited), sorted(axioms), flush=True)
+        expected = json.loads((HERE / "axioms.json").read_text())
+        if args.target != "QFControls":
+            expected = {n: expected[n] for n in names}
+        drift = [n for n in sorted(expected.keys() | audited.keys())
+                 if n not in expected or n not in audited or expected[n] != audited[n]]
+        require(not drift, f"Review axiom changes for {drift}")
+        print("exact local theorem audits", len(audited), sorted(axioms), flush=True)
         if not args.edit:
             log = run(binary / "leanchecker", "--fresh", "-v", "Replay")
             require(log == "replaying Replay with --fresh", log)
