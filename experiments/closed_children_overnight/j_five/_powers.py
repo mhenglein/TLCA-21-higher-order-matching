@@ -124,7 +124,13 @@ spare = lambda env, xs: b
 
 
 def step(op, rs, costs):
+    # A scalar probe m acts by (0, m). The two-sided search passes pairs.
+    return independent_step(op, rs, ({0}, costs))
+
+
+def independent_step(op, rs, costs):
     kind, i, r, end, _ = op
+    charge = i if isinstance(i, tuple) else (0, i)
     sub = [[] for _ in range(r)]
     for t, w, leaf, xs in rs:
         if kind == 'local':
@@ -139,13 +145,13 @@ def step(op, rs, costs):
         elif kind == 'a':
             j = -3
         else:
-            k = 1 if kind == 'c' else i*t
+            k = 1 if kind == 'c' else charge[t]
             if w.count(0) < k:
                 return None
             w = w[k:]
             j = 0 if kind == 'c' else end[t]
         if j < 0:
-            if leaf != ('a' if j == -3 else 'z') or any(w) or len(w) not in costs:
+            if leaf != ('a' if j == -3 else 'z') or any(w) or len(w) not in costs[t]:
                 return None
         else:
             sub[j].append(row(t, w, leaf, xs))
@@ -198,6 +204,10 @@ def subgoals(params, ar, rs):
         if groups is not None and rs not in groups:
             yield op[4], [((), g) for g in groups]
     # On two colors there is no ordinary c head because F wants length zero.
+    yield from global_moves(params, rs)
+
+
+def global_moves(params, rs):
     for j, (cols, ts, trees) in enumerate(params):
         opts = [set(menus(cols, trees[r[0]], r)) for r in rs]
         for batch in product(*opts):
@@ -207,8 +217,8 @@ def subgoals(params, ar, rs):
             yield (lambda env, xs, args, j=j: env[j](*args)), list(zip(ts, groups))
 
 
-def solve(fs, gs, n, stats=None, cap=12000):
-    """Return a checked witness as a typed term, or None."""
+def certify(fs, gs, n, stats=None, cap=12000):
+    """Return the complete one-sided probe table with exact printers."""
     if not __debug__:
         raise RuntimeError('run without -O')
     assert isinstance(n, int) and n >= 0
@@ -310,9 +320,17 @@ def solve(fs, gs, n, stats=None, cap=12000):
         stats.update(states=len(rules), moves=count, rounds=rounds, wins=len(yes),
                      max_rows=max(len(rs) for ar, rs in rules), increments=sorted(costs),
                      large_trees=sum(len(rs) > 2 for ar, rs in by_tree))
+    assert (start in yes) == ((n, kinds[-1]) in known)
+    return known
+
+
+def solve(fs, gs, n, stats=None, cap=12000):
+    """Return a checked witness as a typed term, or None."""
+    fs, gs = tuple(fs), tuple(gs)
+    ts = tuple(t.ty for t in fs)
+    known = certify(fs, gs, n, stats, cap)
     op = known.get((n, kinds[-1]))
     if op is None:
-        assert start not in yes
         return None
     answer = close_spare(lam(ts, lambda *env: op[4](env, (), ())))
     assert normal(answer(*fs)) == normal(a)

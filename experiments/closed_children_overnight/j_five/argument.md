@@ -35,6 +35,14 @@ the outside when a two-row test certifies the increment.
 include 47 complete inputs. The same argument does not cover
 two positive powers or a binder under the constructor.
 
+**Two positive outputs.** [The minimal pairs argument](positive.md)
+computes every coordinatewise minimal positive unequal pair
+of output lengths in a given finite rectangle. In particular it
+decides the exact pair `c a, c² a`. [Controls](positive.py) cover
+91 rectangles. An exact cut can fail the local search and give a
+smaller distinguishing term at the root. A smaller pair leaves
+membership of a larger prescribed pair unresolved.
+
 **General reduction.** [Two levels of requests](rows.md)
 give an exact search for arbitrary order-five inputs at J.
 [One before request need never fork](sparse.md), even with

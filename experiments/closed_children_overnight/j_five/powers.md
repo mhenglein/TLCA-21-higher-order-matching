@@ -604,8 +604,10 @@ The [identity-child problem](argument.md) has a binder under
 its observer, so paying for an extra copy at the outside does
 not have the meaning used here.
 
-The next question is what happens for **two positive** prescribed
-powers. A common prefix may then cost something on both colors.
+[A separate argument](positive.md) handles minimal pairs of
+**two positive** powers, including the exact pair `c a, c² a`.
+General prescribed pairs need further work. A common prefix
+may then cost something on both colors.
 An enclosing argument can copy the two contributions different
 numbers of times. Closure under adding pairs does not account
 for that operation.
