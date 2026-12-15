@@ -7,10 +7,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import lean_build
+
 SPEC = importlib.util.spec_from_file_location("scans", HERE.parent / "scans" / "check.py")
 scans = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(scans)
@@ -56,7 +60,8 @@ def plan(external):
     return order
 
 
-def verify(directory, archive):
+def verify(directory, args):
+    archive = args.archive
     external, obj = directory / "src", directory / "obj"
     obj.mkdir()
     if archive is None:
@@ -71,15 +76,17 @@ def verify(directory, archive):
     version = run(["lean", "--version"], directory, env)
     scans.require("version 4.34.1," in version, version)
     print(version.strip(), flush=True)
-    for i, (name, (family, src, rel)) in enumerate(order.items(), 1):
-        dest = obj / Path(rel).with_suffix(".olean")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        opts = [] if family == "external" else ["-DwarningAsError=true"]
+    flags = {}
+    for name, (family, _, _) in order.items():
+        opts = ["-j2", "-M", "1450"]
+        if family != "external":
+            opts.append("-DwarningAsError=true")
         if family in ("formal", "queue"):
             opts.append("-Dlinter.deprecated=false")
-        run(["lean", "-j2", "-M", "1450", *opts, "-o", dest, rel], src, env)
-        if i % 25 == 0 or family == "fixed":
-            print(f"Checked {i}/{len(order)} through {name}", flush=True)
+        flags[name] = tuple(opts)
+    paths = {name: src / rel for name, (_, src, rel) in order.items()}
+    lean_build.compile_all(paths, obj, "lean", version, lambda cmd, cwd: run(cmd, cwd, env),
+                           args, flags=flags, cache_group="fixed-target")
 
     # Audit every theorem here against the scan checker's core allowlist.
     # The checks include transitive dependencies in the imported proofs.
@@ -90,24 +97,26 @@ def verify(directory, archive):
         scans.audit(audited, directory, env)
     finally:
         scans.TOP = scan_roots
-    # Import all roots together so the shared foundations are replayed once.
-    replay = obj / "FixedReplay.lean"
-    replay.write_text("".join(f"import {name}\n" for name in TOP))
-    run(["lean", "-j2", "-DwarningAsError=true", "-o", "FixedReplay.olean", replay.name], obj, env)
-    prefix = run(["lean", "--print-prefix"], directory, env).strip()
-    env["LEAN_SYSROOT"] = prefix
-    log = run([Path(prefix) / "bin/leanchecker", "--fresh", "-v", "FixedReplay"], obj, env).strip()
-    scans.require(log == "replaying FixedReplay with --fresh", log)
-    print(log, flush=True)
+    if not args.edit:
+        # Import all roots together so the shared foundations are replayed once.
+        replay = obj / "FixedReplay.lean"
+        replay.write_text("".join(f"import {name}\n" for name in TOP))
+        run(["lean", "-j2", "-DwarningAsError=true", "-o", "FixedReplay.olean", replay.name], obj, env)
+        prefix = run(["lean", "--print-prefix"], directory, env).strip()
+        env["LEAN_SYSROOT"] = prefix
+        log = run([Path(prefix) / "bin/leanchecker", "--fresh", "-v", "FixedReplay"], obj, env).strip()
+        scans.require(log == "replaying FixedReplay with --fresh", log)
+        print(log, flush=True)
     scans.require(plan(external) == order and scans.digest(scans.source_files(order)) == before,
                   "Sources changed during verification")
     print("Imported source digest", before, flush=True)
-    print("PASS")
+    print("Edit check passed. Fresh replay skipped." if args.edit else "PASS")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="offline copy of the pinned hom-lean tar.gz")
+    lean_build.options(parser)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="fixed-") as folder:
-        verify(Path(folder).resolve(), args.archive)
+        verify(Path(folder).resolve(), args)

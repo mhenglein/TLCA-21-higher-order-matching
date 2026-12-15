@@ -22,15 +22,20 @@ class BuildTest(unittest.TestCase):
         for n, dep in zip(self.paths, ["Init", "A", "B", "Init"]):
             self.paths[n].write_text("import " + dep + "\n")
 
-    def build(self, *, version="v1", reuse=True, fail=False, fresh_only=False):
+    def build(self, *, version="v1", reuse=True, fail=False, fresh_only=False,
+              flags=None, cache_group=""):
         called = set()
 
         def compile_one(cmd, folder):
-            self.assertEqual("-DwarningAsError=true" in cmd, not fresh_only)
             src = folder / cmd[-1]
-            called.add(src.stem)
+            name = ".".join(src.relative_to(folder).with_suffix("").parts)
+            if flags is None:
+                self.assertEqual("-DwarningAsError=true" in cmd, not fresh_only)
+            else:
+                self.assertEqual(tuple(cmd[1:-3]), flags[name])
+            called.add(name)
             for dep in lean_build.imports(src.read_text()):
-                self.assertTrue((folder / (dep + ".olean")).is_file())
+                self.assertTrue((folder / (dep.replace(".", "/") + ".olean")).is_file())
             if fail and src.stem == "B":
                 return "compilation failed"
             cmd[-2].write_bytes(src.read_bytes())
@@ -41,9 +46,12 @@ class BuildTest(unittest.TestCase):
             lean_build.options(parser, fresh_only=fresh_only)
             args = parser.parse_args(["-j", "2"] + (["--reuse"] if reuse and not fresh_only else []))
             kwargs = {"flags": ("-j2",)} if fresh_only else {}
-            lean_build.compile_all(self.paths, Path(tmp), "lean", version, compile_one, args, **kwargs)
+            if flags is not None:
+                kwargs["flags"] = flags
+            lean_build.compile_all(self.paths, Path(tmp), "lean", version, compile_one, args,
+                                   cache_group=cache_group, **kwargs)
             for name, path in self.paths.items():
-                self.assertEqual((Path(tmp) / (name + ".olean")).read_bytes(), path.read_bytes())
+                self.assertEqual((Path(tmp) / (name.replace(".", "/") + ".olean")).read_bytes(), path.read_bytes())
         return called
 
     def test_dependencies(self):
@@ -70,6 +78,34 @@ class BuildTest(unittest.TestCase):
         for option in ["--reuse", "--edit"]:
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
                 parser.parse_args([option])
+
+    def test_nested_modules(self):
+        self.paths["Left.A"] = self.root / "left.lean"
+        self.paths["Right.A"] = self.root / "right.lean"
+        self.paths["Left.A"].write_text("import B\n")
+        self.paths["Right.A"].write_text("import C\n")
+        self.paths["Both"] = self.root / "both.lean"
+        self.paths["Both"].write_text("import Left.A -- use both\nimport Right.A\n")
+        flags = {name: ("-j2",) for name in self.paths}
+        self.assertEqual(self.build(flags=flags), set(self.paths))
+        self.assertEqual(self.build(flags=flags), set())
+        flags["Left.A"] = ("-j1", "-M", "1450")
+        self.assertEqual(self.build(flags=flags), {"Left.A", "Both"})
+        self.assertEqual(self.build(flags=flags, cache_group="fixed-target"), set(self.paths))
+        self.assertEqual(self.build(flags=flags), set())
+        self.paths["Left.A"].write_text("import Missing.A\n")
+        with self.assertRaisesRegex(SystemExit, "imports in Left.A"):
+            self.build(flags=flags)
+
+    def test_import_format(self):
+        for line in ["import A B", "public import A", " import A", "import A."]:
+            with self.subTest(line=line), self.assertRaisesRegex(SystemExit, "Unsupported import"):
+                lean_build.imports(line)
+
+    def test_invalid_name(self):
+        self.paths["../A"] = self.paths["A"]
+        with self.assertRaisesRegex(SystemExit, "Invalid Lean module name"):
+            self.build()
 
     def test_invalid_graph(self):
         self.paths["A"].write_text("import C\n")
