@@ -86,6 +86,43 @@ must return green. Closing u with a rigid constant for h now gives
 a closed solution, a contradiction. Thus the supplied callback is
 safe. Any closed Z preserves that safety and cannot give green.
 
+## From J to any target with closed arguments
+
+Fix a pure closed target R over one atom. Suppose its long form
+contains an application and every argument is closed. For example,
+take [`λk. k J`](FixedWordTarget.lean#L426). The order of R is
+unrestricted. Inspect the last application of the ground body,
+written `F X`. Let X have type `A₁ → … → Aₖ → o`. To test an
+expression t against J, replace this body by
+
+```text
+t (λf. F (λz₁ … zₖ. f (X z₁ … zₖ))).
+```
+
+When t equals J the expression reduces to the original body.
+For the converse, give each z the constant value that returns
+pin when fully applied. The result of X on these inputs
+[must be pin](FixedWordTarget.lean#L92), since X is pure and closed.
+Make the head of F ignore the earlier arguments and test the last
+argument on these inputs. It returns green if the result is pin,
+and a third color otherwise. Thus the function supplied to t
+[recognizes exactly J](FixedWordTarget.lean#L150).
+
+The [case split](FixedWordTarget.lean#L303) now covers all pure,
+closed, one-atom targets. A variable body is decidable. An open
+argument at any depth gives the [hardness result](functional.md#a-test-that-works-at-every-order).
+For all remaining targets, J reduces to that target. This last
+implication has a direction. Proving hardness for J would settle
+all of these targets at once.
+
+[The transfer theorem](FixedWordTarget.lean#L401) takes an explicit
+reduction from binary PCP to J, including the two printing programs,
+solution equivalence and pure witnesses. It preserves the unknown
+order n and gives a second version at n+2 with exactly one occurrence
+[before and after normalization](FixedWordTarget.lean#L227). These
+are bounds on the unknown. The fixed context is pure and does not
+depend on the PCP input.
+
 These are transformations of matching problems. They do not assume
 or prove a source of undecidability for J. The
 [closed-children draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/8d365e98958b74a19e72a31e0de7ae7885a2bed7)

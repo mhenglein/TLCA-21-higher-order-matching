@@ -65,7 +65,9 @@ At any order, [one open argument suffices](functional.md#a-test-that-works-at-ev
 For example, `λh. h (λx. h (λy. y))` is hard. The same h does two
 jobs in the test. The [Lean theorem](FixedWordEdge.lean#L235)
 leaves `λh. h (λx. x)` unresolved. For that target, Lean
-[combines tests and allows just one occurrence](child.md).
+[combines tests and allows just one occurrence](child.md). A
+[reduction from that one target](child.md#from-j-to-any-target-with-closed-arguments)
+reaches all remaining cases, regardless of their order.
 
 ## One occurrence in one equation
 
