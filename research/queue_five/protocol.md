@@ -1,10 +1,11 @@
 # A queue equation with a fifth-order unknown
 
-**Proposed ordinary reduction for [issue 5](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/5).**
+**[Order-five reduction](result.md) for [issue 5](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/5).**
 There is a single unknown X, one atom, no rigid input symbols and the
-target `λf x. f (f x)`. The proposed theorem is an equivalence, for
-each finite binary [controller](../undecidability/AdvQueueMachine.lean#L331),
-between acceptance and solvability with arbitrary legal replacements.
+target `λf x. f (f x)`. For each finite binary
+[controller](../undecidability/AdvQueueMachine.lean#L331),
+[the reduction](QFEquation.lean) equates acceptance with solvability
+under arbitrary legal replacements.
 The positive witnesses are closed and pure.
 
 A write binds a name. A read uses an old name. For example, after
@@ -16,7 +17,7 @@ parts of the answer. The [closed-register obstruction](README.md)
 does not permit these calls.
 
 The unknown could put operations inside its arguments, or jump past
-some moves by referring to older variables. The [extraction](extraction.md)
+some moves by referring to older variables. The [extraction](fields.md)
 checks four unary fields separately, checks that they make the same
 jumps, then deletes the skipped moves. It also checks what the reads
 can see. No claim of syntactic uniqueness is needed.
@@ -163,8 +164,12 @@ Bind (λp g d s. X (operations) I g d s p) I I f.
 
 This last description overrides the simple initial call template.
 If the binder is expanded directly it copies that call a finite
-number of times. It is also possible to share it with a lambda
-binding a callback of type `B → D³ → o`.
+number of times. The [Lean term](QFEquation.lean) shares the call.
+It applies a closed root template to f, x and `X (operations)` of type K(1).
+Inside each [Bind](QFCalls.lean), the shared callback takes a
+unary marker p, followed by g,d,s. It supplies T(p) as the tag.
+The occurrence count refers to this printed syntax. Expanding
+the sharing redexes can copy occurrences.
 
 ## One equation and order
 
@@ -210,6 +215,6 @@ word rows the same holds for a. The first call therefore restarts
 the child with the desired arguments. The [word proof](word.md)
 gives one in all remaining rows.
 
-For the converse see [extraction](extraction.md). For the effective
+For the converse see [the proof guide](extraction.md). For the effective
 printer and the consequence for decision procedures see [the machine
 argument](machine.md).

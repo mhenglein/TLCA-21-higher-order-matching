@@ -1,5 +1,13 @@
 # Recovering one run from an arbitrary answer
 
+**Proof guide.** Read section 1, the [direct field proof](fields.md),
+then [sections 4 and 5](#4-references) below. This is the route
+checked in Lean. Sections 2 and 3 preserve the first argument
+using tandem duplication from [7b13a04](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7b13a04c49697aa4cb7250ded44876be209f317f).
+The current proof does not need that argument or its Count step.
+The passage from arbitrary terms to one ground body is explained
+[separately](result.md#why-one-body-suffices-for-arbitrary-terms).
+
 Here all rows refer to the [printed equation](protocol.md). The argument
 is ordinary mathematics. A **frame** consists of four unary fields and
 one or two binary tags. We first find out which earlier frame supplies
@@ -234,8 +242,8 @@ unusable too.
 In a Paths row the stop first charges f. Its field argument reads
 the previous active c, which reads the previous one and so on.
 The value supplied at an active move is `λz. u_c (V(v,z))`.
-The previous section applies to these fields regardless of
-what is substituted for them. Thus after the charge the computation
+The [common path result](fields.md#the-ordered-pair-result) applies
+regardless of the functions supplied. After the charge the computation
 wraps the references of all active moves and the stop around x in
 chronological order, with their actual environments. A field
 of an inactive frame can still be in scope inside a reference.

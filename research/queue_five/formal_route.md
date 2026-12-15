@@ -1,4 +1,7 @@
-# Route for checking the proposed reduction
+# Route for checking the reduction
+
+This log preserves the investigation order. The [final result](result.md)
+and [verification record](open_checks.md) give the completed scope.
 
 The first ordinary proof and finite tests are at
 [7b13a04](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7b13a04c49697aa4cb7250ded44876be209f317f).

@@ -1,8 +1,45 @@
 # Computability
 
-This is an ordinary effectiveness argument for [the equation](protocol.md).
-It uses only the project's controller diagonal as a source of
-undecidability.
+The [formal compiler](QFMachine.lean) prints the actual typed
+[equation](protocol.md). It uses the project's controller diagonal
+as the source of undecidability.
+
+## The checked compiler
+
+1. [QFTable](QFTable.lean) and [QFSelect](QFSelect.lean) build the
+   finite lists and choose the templates from a controller table.
+   A state lookup only needs the original state number. Equality
+   of augmented states also compares both bits.
+2. [QFEncode](QFEncode.lean) identifies the output tree with
+   `Run.Print.encode` applied to the typed problem, including the
+   unknown's type. The unknown has level 0. Under f and x at
+   levels 1 and 2 the closed templates start at level 3. Products
+   and the last factor start at level 1. The right side starts
+   at level 0.
+3. [print_equation](QFPrinter.lean) gives a single finite tree
+   program computing `Run.output (equation c.machine)` on every
+   `Run.controllerCode c`. It uses the shared callback form of
+   the word test, with one occurrence of X per row. Output is a
+   binary prefix word encoding the whole tree. See also the
+   existing [decoder and injectivity proof](../undecidability/AdvDecode.lean#L352).
+   The latter is separate from this build.
+4. Instantiate [Compiler](../undecidability/AdvTape.lean#L296)
+   with that program, [the promise](QFBounds.lean) and
+   [the equivalence](QFEquation.lean). For any deterministic tape
+   machine D, `Compiler.reduction` supplies a computable map on
+   input words. It simulates D reaching yes, translates the tree
+   program to a queue, preloads the encoded input, and composes
+   with the matching printer. The resulting problem is solvable
+   exactly when D reaches yes.
+5. For a decision procedure the diagonal `Compiler.self D false`
+   supplies one promised problem P with
+   `Stops D (output P) false ↔ Solvable P`. A correct total decision
+   on that P gives a contradiction. For a recognizer accepting
+   exactly the negative instances, use true instead. No behavior
+   on malformed inputs is used. The corresponding compiler instances
+   for open and pure solutions use the same printer.
+
+## Ordinary construction
 
 Read the [controller table](../undecidability/AdvLoad.lean#L234).
 Enumerate the state numbers in order, then the parity pairs in
@@ -32,7 +69,10 @@ The distinction between the syntax of the equation and the form
 of a solving term is important. The printer never searches for
 a run.
 
-For precision, use [Compiler.self](../undecidability/AdvTape.lean#L319)
+## An alternative source-only diagonal
+
+The first argument predates the formal printer. For this alternative
+use [Compiler.self](../undecidability/AdvTape.lean#L319)
 on controllers themselves. Take the identity as build, the always
 true promise, queue acceptance as yes and the word code
 `frame (bits (controllerCode c))`. The printer for this identity

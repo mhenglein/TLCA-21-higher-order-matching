@@ -1,5 +1,8 @@
 # Work plan for issue 5
 
+The first route led to a [closed-register obstruction](README.md).
+The [second route](open_route.md) led to the [order-five proof](result.md).
+
 Base [2383660](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/2383660b3492d17202fb7bb29f25ed88eeb00b0e).
 Scope is the independent queue construction and its own controller diagonal.
 

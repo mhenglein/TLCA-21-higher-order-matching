@@ -1,10 +1,21 @@
-# Closed registers need order four in the direct queue protocol
+# Order five by queues
+
+**The [new construction](result.md) reaches five.** It keeps one
+atom, one unknown, no rigid input symbols and the fixed target
+Church two. The [equation](protocol.md) passes functions that
+can mention an open answer. The [formal theorem](QFMachine.lean)
+uses the local controller diagonal. Start with [the result](result.md)
+and [verification record](open_checks.md).
+
+The rest of this file explains the earlier failed route. Its
+hypotheses exclude the calls used in the new construction.
+
+## Closed registers need order four in the direct queue protocol
 
 **A new score alone cannot get this protocol to order six or five.**
 This is an ordinary obstruction for [issue 5](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/5).
 It applies even if the transition and stop terms, interpretations, number
-of calls and entire scoring expression change. It leaves the independent
-order-five question open for other protocols.
+of calls and entire scoring expression change. Its scope is the closed interface below.
 
 Here is the smallest example behind the proof. A register stores
 `λf x. f (f x)`. If we skip the second visit to `f`, it stores
@@ -117,9 +128,8 @@ interfaces only.
 * [Checks](checks.md) separate those lemmas and their fresh replay from
   the finite tests. No shared claim number is proposed here.
 
-**Next question.** Can a write supply a function that depends on a
-still-open answer, and can the score force that dependency to carry
-the correct queue position? Forwarding a closed value defeats the global
-one-site argument but the proof at each step still applies.
-A successful alternative must also extract a run from arbitrary legal
-solutions.
+**Follow-up.** A write can supply a function that depends on a
+still-open answer. The [delimiter](word.md) keeps track of the
+queue position. [Extraction](fields.md) deals with arbitrary
+legal substitutions. This is the point at which the proof for
+closed supplies ceases to apply.

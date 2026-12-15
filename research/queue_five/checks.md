@@ -1,4 +1,7 @@
-# Evidence for issue 5
+# Closed-register evidence for issue 5
+
+This records the first route only. For the subsequent order-five
+construction use [the separate verification record](open_checks.md).
 
 The [working plan](route.md) started from
 [2383660](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/2383660b3492d17202fb7bb29f25ed88eeb00b0e).
@@ -63,11 +66,11 @@ unaltered syntax. See the [direct conversion argument](controls.md#a-concrete-fa
 [Expansion and the search](proof.md), [successive cuts](cuts.md),
 the typed reading of the local syntax and the application of the
 controller diagonal are ordinary arguments. They have no end-to-end
-Lean theorem or independent review here. No general order-five or
-order-six reduction is established.
+Lean theorem or independent review here. The obstruction concerns
+only the stated class of closed supplies.
 
-**Not run** for the full repository, the older direct and bypass
-builds, a separate proof export or Nanoda. The work uses the existing
+**Not run for the first route.** We did not run the whole repository,
+the older direct and bypass builds, a proof export or Nanoda. The work uses the existing
 source theorems at the base revision. No shared declarations, scripts,
 papers, registers or status files were edited. The base revision has
 no `scripts/reproduce.py` or `research/registry.json`.

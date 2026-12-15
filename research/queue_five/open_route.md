@@ -1,5 +1,8 @@
 # Second route for issue 5
 
+Outcome in [the result](result.md). The following records the plan
+before testing and formalization.
+
 Start at [f07834d](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/f07834dc82f506e792bfd719ee79a18a122a48bd).
 Both exposed-register controls on the empty board still admit the
 fake answer. They have no scope guarantee for a different score.
