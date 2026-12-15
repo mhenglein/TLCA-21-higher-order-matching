@@ -1,6 +1,6 @@
-# Matching a fixed pure target through order three
+# Matching a fixed pure target
 
-**Look at the body after normalization.** A single variable gives a
+**Through order three, look at the body after normalization.** A single variable gives a
 [decision procedure](../../formal/CellDecision.lean#L58) at every
 order. An application gives
 [undecidability](FixedWordClass.lean#L115) with one order-five
@@ -64,6 +64,60 @@ say i. The variables in F and X may overlap. Replacing `F X` by
 The proof also [checks purity after normalization](FixedWord.lean#L340)
 and keeps the original right side, including any redexes, in the input.
 
+## A test that works at every order
+
+In the long normal form of a pure, closed, one-atom target, check
+each application. **If even one argument uses a variable bound
+outside that argument, matching is undecidable.** The
+[Lean theorem](FixedWordEdge.lean#L235) gives the same two bounds
+on the unknown. The target can have arbitrarily high order.
+
+Consider the following two [order-four targets](FixedWordEdge.lean#L242).
+Both bind h of type `(o → o) → o`.
+
+| Target | First argument of h | Test |
+| --- | --- | --- |
+| `λh. h (λx. x)` | Closed | Inconclusive |
+| `λh. h (λx. h (λy. y))` | Uses the outer h | Hard |
+
+In the second row set `X = h (λy. y)` and `F = λv. h (λx. v)`.
+In the interpretation `h g = successor (g 0)`, X denotes one and F
+is successor. The replacement `t F X` therefore tests for Church
+one, even though the same variable h occurs in both pieces.
+
+Here is why this always works.
+
+1. [Visit every argument](FixedWordScope.lean#L25), including those
+   under lambdas. Choose a deepest occurrence of an argument that is
+   open. Write its long form as `λa₁ … aₖ. X`, allowing k to be zero.
+   All arguments supplied to the head of X are closed. Thus only
+   that head can be free in the chosen argument. It must refer to an
+   older binder. [Lift X out of all k lambdas](FixedWordScope.lean#L103).
+2. In the immediately enclosing ground application, replace X by a
+   fresh ground v and abstract v to form F. Then `F X` reduces to the
+   original ground application. Interpret its head to
+   [ignore all earlier inputs](FixedWordScope.lean#L190), apply the
+   chosen argument to fixed finite values, increment, and
+   [ignore all later inputs](FixedWordScope.lean#L245). All variables
+   send finite inputs to finite outputs. Thus [X is finite and F is
+   successor](FixedWordScope.lean#L219), including when they share a head.
+3. Put `t F X` at that ground position. Surrounding heads are bound
+   variables. They keep the changed subtree visible. The
+   [proof](FixedWordEdge.lean#L158) rebuilds the whole term through
+   each lambda and each side of an application. It checks equality
+   of long forms and tracks exactly one occurrence in the order-seven
+   version. [An example](FixedWordEdge.lean#L262) puts the test inside
+   a closed argument with another argument to its right.
+
+The remaining targets have only closed arguments at every depth.
+The variable case is decidable. The example `λh. h (λx. x)` shows
+why other cases remain. An observer that recognizes the identity
+does not directly fit the [cellular proof](../../formal/Stretch.lean).
+For instance let H return red on the identity and failure otherwise.
+Then H applied to the identity is red. H applied to the constant
+function returning red is failure. This violates the stretching
+equation used there.
+
 ## Sources and restrictions
 
 For order five, use the [product test](FixedIdentity.lean#L51)
@@ -83,8 +137,5 @@ On the easy side, the existing solver allows any number of unknowns.
 
 Run the [fixed-target checker](README.md#reproduction-and-scope).
 The [independent queue proof](../undecidability/direct.md) is separate.
-This classification uses Tsukada's reduction. It leaves open the
-order-five bound with a single occurrence and the classification of
-all higher-order targets. At order four a head can take a function as
-its final argument, as in `λh. h (λx. x)`. The ground argument used
-above is then missing.
+The hardness results on this page use Tsukada's reduction. The
+order-five bound with a single occurrence remains open.

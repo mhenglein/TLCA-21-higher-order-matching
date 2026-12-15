@@ -61,6 +61,11 @@ occurrence of the unknown before and after normalization.
 [The Lean theorem](FixedWordClass.lean#L115) includes trees with
 branching and any number of bound letters.
 
+At any order, [one open argument suffices](functional.md#a-test-that-works-at-every-order).
+For example, `λh. h (λx. h (λy. y))` is hard. The same h does two
+jobs in the test. The [Lean theorem](FixedWordEdge.lean#L235)
+leaves `λh. h (λx. x)` unresolved.
+
 ## One occurrence in one equation
 
 [Church one is enough at order seven](FixedOnce.lean#L112) even if
