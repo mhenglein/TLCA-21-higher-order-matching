@@ -71,12 +71,13 @@ There is no external download in this command.
   entry. Use only your own trusted local cache.
 * **For the complete archive**, omit the selection flags. This also checks the
   single-occurrence theorem, word rewriting and the earlier experiments.
-  It audits 1,830 local theorems across 63 queue files and builds 85
+  It audits 1,849 local theorems across 64 queue files and builds 85
   foundation modules. All modes support `--jobs 1` on limited memory.
   By default at most four Lean processes run in parallel.
 
-The [numeral version of the one-call transformation](numeral.md)
-turns a test for Church two into a single call with target Church four.
+A [single call also suffices for any fixed Church numeral at least four](numeral.md).
+Run `python3 -B research/undecidability/check.py --numeral` to check
+the order-nine proof in 53 modules.
 
 The separate [low-order encoding test](factor.md) uses eight modules.
 Run `python3 -B research/undecidability/check.py --factor` to check it.
@@ -149,7 +150,7 @@ python3 -B research/undecidability/check_export.py /path/to/lean-4.36.0/bin --di
 ```
 
 [The export checker](check_export.py) builds the same 47 modules as
-`check.py --direct`. All five selection flags work in both scripts.
+`check.py --direct`. The same selection flags work in both scripts.
 Omit the flag for the complete archive. The export always starts from
 a fresh directory and ignores the local cache. Up to four processes
 compile independent imports in parallel. Use `--jobs 1` to run serially.

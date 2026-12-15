@@ -1,5 +1,14 @@
 # One call with a numeral on the right
 
+**[Matching is undecidable](AdvNumeralMachine.lean#L221) for each
+fixed Church numeral at least four**, even with one order-nine unknown
+occurring exactly once before and after normalization. The inputs are
+pure and use one ground atom. At four the entire right side is
+`λf x. f (f (f (f x)))`. The construction below is independent of
+the [fifth-order transfer](../scans/README.md).
+
+## The transformation
+
 Start with a Church-typed expression `p[y]` and ask whether some
 closed `y` makes it Church two. The expression may use `y` many times.
 We can ask an equivalent question with **one written call** of a new
@@ -86,3 +95,36 @@ the same example with `n-r` steps in place of one. A [different example](AdvNume
 covers no prefix. Thus [the exact condition](AdvNumeral.lean#L420) for
 this transformation to work on **all** tests is `n ≤ r`. This says
 nothing about the minimum numeral for other transformations.
+
+## From queues to the fixed target
+
+Use the [order-seven queue test](direct.md) as `p[y]`. Its target
+is always two. For any fixed target `N ≥ 4`, choose `r = N-2`. The
+[general transformation](AdvNumeral.lean#L319) applies since `r ≥ 2`.
+
+* The [restrictions](AdvNumeralMachine.lean#L67) cover every subterm,
+  the absence of constants and both counts of the unique unknown.
+  The [count proof](AdvNumeralMachine.lean#L51) uses the fact that the
+  argument has only the two target binders in scope.
+* The [queue reduction](AdvNumeralMachine.lean#L87) covers arbitrary
+  well-typed substitutions. Every positive instance also has a
+  [pure witness](AdvNumeralMachine.lean#L92) within the same order bound.
+* The [printer](AdvNumeralMachine.lean#L172) produces the full typed
+  instance. Lean checks the [diagonal](AdvNumeralMachine.lean#L215),
+  the [pure](AdvNumeralMachine.lean#L225) and [open](AdvNumeralMachine.lean#L229)
+  variants and the [absence of a recognizer for negative instances](AdvNumeralMachine.lean#L237).
+
+The earlier [observer transformation](marker.md) works for an arbitrary
+right side and parameter context. This numerical argument uses the two
+binders of a Church numeral. It leaves open what happens for smaller
+numerals under the same single-occurrence restriction.
+
+From the repository root, run
+
+```sh
+python3 -B research/undecidability/check.py --numeral
+```
+
+This builds 53 modules, audits 1,275 local theorems and runs fresh
+kernel replay. The [independent export check](README.md#independent-export-check)
+accepts the same flag.
