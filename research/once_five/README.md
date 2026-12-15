@@ -1,4 +1,11 @@
-# One occurrence through order five
+# One occurrence through order six
+
+**The first undecidable order is seven for Church one.** See the
+[order-six theorem and checks](six/README.md), [ordinary proof](six/argument.md),
+[prior work](literature.md) and [review record](six/review.md).
+The earlier proof below reaches five by a different argument.
+
+## Original result through order five
 
 **Decidable.** [The Boolean algorithm](OnceFive.lean#L35) and
 [its correctness theorem](OnceFive.lean#L92) cover any pure equation
@@ -25,7 +32,7 @@ the target across instances.
   reduction. In particular, this is separate from issue 5.
   [C208](../fixed_target/FixedOnce.lean) is the order-seven upper
   bound on the first possible undecidable order in this pure family.
-  **Order six is the remaining case.**
+  [The new proof](six/README.md) settles order six.
 
 ## An example
 
@@ -142,11 +149,14 @@ python3.12 -B research/once_five/verify.py
   combined dependency closure. Lean source digest
   `a19b2ae3413f1584e1499f1585b7012326f7008fbc0220c6b5f468354159f1d9`
   using [the scoped verification script](verify.py).
-* **Not run.** Independent human review, a second kernel, the full
-  repository suite and integration. This branch has no shared register
-  updates. The base tree has no `scripts/reproduce.py` or
+* **Second kernel PASS.** Run
+  `python3.12 -B research/once_five/second_kernel.py --checker "$HOME/.local/share/lean/4.36.0"`.
+  All 364 roots were present. Lean 4.36.0 and Nanoda accepted 3,480
+  declarations. Export SHA256
+  `1bc805076a211eb551014376514c0e5519b4e4efec59a655b86736db6146b401`.
+* **Not run.** Human review, the full repository suite and integration.
+  This branch has no shared register updates. The base tree has no `scripts/reproduce.py` or
   `research/registry.json`. The scoped checks above are the evidence.
 
-The next question is whether one call at order six is decidable.
-An order-four callback can receive an order-three argument whose
-leading lambda binds a function. The proof stops at that change.
+This particular compilation stops at five. An order-four callback can
+receive an order-three argument whose leading lambda binds a function. The [minimum-price proof](six/argument.md) handles this case.
