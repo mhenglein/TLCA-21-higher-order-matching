@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Detecting a forced change of branch.** [A path test](catalogue.md)
+characterizes the agreement needed below. In the binary and
+unary case four inside applications suffice. [The closure](catalogue.py)
+gives 285 joint productive dark tables, with 170 failing
+the agreement test. A failure leaves the bound open.
+
 **One path for many readings.** [A sufficient bound](ray.md)
 allows arbitrary inside behaviour on one callback per order-four
 global, with any slot arities. The before inputs can all be
