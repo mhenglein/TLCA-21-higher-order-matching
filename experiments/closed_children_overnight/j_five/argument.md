@@ -20,6 +20,15 @@ fixed tests defeat a more restrictive compression even with
 one return color. [Checks](nested.py) include 11,825 small
 reconstructions and the sharp k-versus-one example.
 
+**One before request against many inputs.** [Transmission](transmission.md)
+gives a bound of `r+1` ordinary higher heads on its path
+if the erased before input cannot be distinguished from
+any of the r erased inside inputs by a two-hole query.
+Inside inputs may be distinguished from one another. The
+proof tests an arbitrary continuation under g. [Typed
+checks](transmission.py) include the failure of the outside
+test alone and a limit on the transfer step.
+
 **Disagreeing projections.** [One selector can route the replacements
 of every other variable](pivot.md) if its before vector has no
 miss. This gives a computable bound for any number of requests
