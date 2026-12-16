@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Shared insertions.** [A bounded-degree presentation](blocks.md)
+lets an earlier call insert a shared name at opposite ends
+or within one common block. It yields a stopping theorem
+even for many exceptional inputs under a finite test.
+[Checks](blocks.py) include an obstruction to using that
+presentation at the later of two positions.
+
 **A reverse search.** [Inserting letters](insertion.md) gives
 an exact search when the before requests have one erasure.
 There is one word per starting inside input. A proposed
