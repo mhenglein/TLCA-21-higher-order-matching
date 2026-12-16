@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**An input that cannot recover.** [Tracking which inputs read
+a name](protect.md) proves new negative answers and gives
+a decision for a family allowing opposing positions on
+a stop. A second proof uses relations at both levels.
+[Checks](protect.py) include the failure of a criterion
+that forgets all the orders.
+
 **A new name at the stop.** [Keeping the last gate](gates.md)
 gives another sufficient test for a stopping bound.
 One may use a copy just before a selected index and
