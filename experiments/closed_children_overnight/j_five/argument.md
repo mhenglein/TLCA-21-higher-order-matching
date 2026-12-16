@@ -4,6 +4,20 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Different erasures.** [Unary interfaces for recursive bodies](colours.md)
+give a decision argument under the agreement test or a weaker
+finite condition on the fresh slots. This includes any number
+of callbacks with only unary and ground slots. There is no
+condition on the number or order of inside requests. [A pair
+of words](paired.md) keeps both sides of the surviving g.
+[Typed probes](paired.py) include 16,711 comparisons and
+1,600 joins. [Checks](colours.py) include 4,736 families
+of dark words and a guarded disagreement with a miss.
+A [solved triple](silent.md) forces left, right and miss
+at a particular step with no possible global selector.
+[Checks](silent.py) cover all 45 callback values of its type.
+The general disagreement case still needs a proof.
+
 **One common erasure, arbitrary operations.** [The return
 bound](common.md) covers a prepared list at J with q ≥ 1
 before tests giving the same tuple after erasing g and any
@@ -12,7 +26,7 @@ allows conflicting passing orders and repeated stops
 together. [Checks](common.py) include 2,365 open words and
 101 packed equations. [The two directions](offers.py)
 have 40,661 prefix cases. This is a proof for review.
-The case of distinct erasures remains open here in general.
+For different erasures see the separate test above.
 
 **Two tests with arbitrary supplies.** [The two-request proof](two.md)
 decides two fixed ground tests of the same order-five unknown,
