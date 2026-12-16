@@ -10,6 +10,8 @@ for any number of callbacks with only unary and ground slots.
 conflicting projections and a miss, even with repeated restarts.
 [Comparing a return with its origin](aligned.md) removes the
 limit on how many requests can use the same restart index.
+[Combining two readings](merge.md) allows chains of restarts
+and the same index in a direct call and a restart.
 Two simultaneous tests at J have a stopping argument.
 For a different target, the two closed tests of
 [issue 7](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/7)
@@ -40,6 +42,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can a control use several restarts with different slot arities? | [A bound for chains of calls](merge.md), including [a case where the saved guard cannot work](merge.md#4-an-obstruction-to-the-previous-guard). [Checks](merge.py) include 113 chain patterns. |
 | Can several before requests use the same restart? | [A bound from the original before path](aligned.md) for arbitrary repetitions, with a finite test on other operations. [Checks](aligned.py) include a forced change of branch. |
 | Can the older binary slots help at a later disagreement? | [Use one block per record](cache.md), including [direct calls and restarts](cache.md#4-direct-calls-and-restarts). [Keeping higher-arity slots](promote.md) at a bounded number of steps. [Guard checks](cache.py) and [typed checks](promote.py). |
 | Different erasures before, many callbacks and inside requests | [Unary interfaces and a computable bound](colours.md) under the agreement test or a weaker guard test. [Word pairs](paired.md) allow re-entry. [Guard tests](colours.py) and [typed comparisons](paired.py). |
@@ -113,8 +116,9 @@ and the [use of several pieces](promote.md#5-keeping-several-pieces-in-a-word).
 [Three successful requests](silent.md) need left, right and miss
 at a step with no global selector. [Saving a slot](cache.md) handles
 this example. [The prefix lemma](aligned.md) handles further
-misses. Check returns which may [change branches](aligned.md#1-a-prefix-lemma)
-and pairs of inside assignments with no common guard.
+misses. [Combining tests](merge.md) handles a change of branch
+in the fresh block. Check [which older tests can still be used](merge.md#5-what-remains)
+and whether cycles of conflicting projections can be bounded.
 A different approach would force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients

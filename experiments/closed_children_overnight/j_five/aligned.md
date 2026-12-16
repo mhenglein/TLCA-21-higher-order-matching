@@ -454,5 +454,6 @@ a retained block can break a path comparison needed again
 in a cycle. Also the **first** line of the test in section 3
 requires a guard even for two different inside assignments
 of completely unrelated origin. Neither the prefix lemma
-nor the finite count guarantees such a guard. The decision
+nor the finite count guarantees such a guard. [Combining
+two readings](merge.md) addresses some such cases. The decision
 for unrestricted order five at J remains open here.

@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Chains of calls.** [Combining two readings](merge.md)
+gives another finite condition and bound. A new test can
+follow two different branches where a previous guard had
+to work for both. [Checks](merge.py) include 7,797 typed
+applications. The result covers overlapping choices of
+direct calls and restarts, still short of all inputs.
+
 **Repeated restarts.** [The prefix lemma](aligned.md) permits
 any multiplicity of a restart index in the family below.
 A finite directed graph counts how often other calls may
