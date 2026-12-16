@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**A new name at the stop.** [Keeping the last gate](gates.md)
+gives another sufficient test for a stopping bound.
+One may use a copy just before a selected index and
+identify it with a name generated elsewhere. The same
+name can be terminal on one input and internal on another.
+[Checks](gates.py) include 83,928 small layouts and a
+limitation of the test.
+
 **Different positions on different inputs.** [Saturating a
 finite set of point types](dense.md) handles insertions that
 can generate every pair of permutations. The test restricts
