@@ -9,7 +9,11 @@ dynamic choice of rule](duo.md) permits arbitrary
 supplies if each global binding a branching local
 takes one callback with one such slot. [Checks](duo.py)
 cover both rules on the binary and unary catalogue
-and show the two-branching-slot limit.
+and show the two-branching-slot limit. [A test on
+the fresh slot](twoslots.md) now handles that case
+when the two branching slots are the only slots in
+the callback. [Checks](twoslots.py) include both
+reading orders and repeated use of one saved pair.
 
 **Counting opposite choices at one written use.** [A
 bound on the number of promotions](sites.md) allows

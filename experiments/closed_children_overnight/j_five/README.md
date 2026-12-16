@@ -12,7 +12,9 @@ extended answer must face an actual conflict there.
 [Two before requests with arbitrary inside inputs](duo.md)
 now have a bound when each global that binds a branching
 slot takes one callback with just one such slot. The
-slot may have any arity.
+slot may have any arity. [Two branching slots](twoslots.md)
+are also covered when they are the only slots of
+that callback. The two arities may be different.
 [Opposite choices at one written use](sites.md) give a
 bound even with conflicting projections if the erased
 before inputs involved in conflicts read paths. The
@@ -70,6 +72,7 @@ Input occurrences and equality tests are counted separately.
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
 | At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
+| Two before requests, any inside requests, two branching slots alone | [A fresh test before the saved selector](twoslots.md) handles the obstruction below. [Checks](twoslots.py) include a loss on removing that test. |
 | Two before requests, arbitrary inside requests, one branching slot in a single callback | [Choosing between restarting and saving](duo.md) has no restriction on supplies. [Checks](duo.py) include a two-slot obstruction to the local alternatives. |
 | Two before requests and one inside request | [Replaying one word](outsider.md) needs no agreement assumption. At the cut with two separable inside inputs, at most 14 inside tests suffice in the template. [Checks](outsider.py) |
 | Three initial requests with no separation between dark inputs | [A common tree with at most two splits](forks.md) permits conflicting projections. [Checks](forks.py) |
