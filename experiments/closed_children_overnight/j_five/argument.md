@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two before requests and any inside inputs.** [A
+dynamic choice of rule](duo.md) permits arbitrary
+supplies if each global binding a branching local
+takes one callback with one such slot. [Checks](duo.py)
+cover both rules on the binary and unary catalogue
+and show the two-branching-slot limit.
+
 **Counting opposite choices at one written use.** [A
 bound on the number of promotions](sites.md) allows
 conflicts under a path test on the erased before
