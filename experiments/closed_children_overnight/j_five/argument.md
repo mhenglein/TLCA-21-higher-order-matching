@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Which projections matter under g?** [Restarting a
+callback](retry.md) gives a computable bound on lists
+without conflicting first uses under g, for arbitrary
+numbers of callbacks and slot arities. On general lists
+every retained branching slot in a least-price extended
+answer must have an actual conflict at its own call.
+[Checks](retry.py) include 14,218 applications on the
+joint catalogue.
+
 **A maximal family for one replacement method.** [A simpler
 formula](anchor.md) handles 229 of the 285 joint productive
 tables, including all 208 below. With the three basic supplies
