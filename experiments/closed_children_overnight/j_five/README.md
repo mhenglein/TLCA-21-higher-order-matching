@@ -9,6 +9,12 @@ handles arbitrary arities and numbers of callbacks when
 no two requests can first use a slot under g with conflicting
 projections. Every retained branching slot in a least-price
 extended answer must face an actual conflict there.
+[Testing the first slot and saving a pair](filtering.md)
+gives a bound with arbitrary request counts and two
+positive slot arities under a probe test on the supplies.
+This permits lists from **277 of 285** productive
+binary and unary tables in any combination. It
+includes all 170 with a forced change of direction.
 [Two slots and a callback starting with g](bare.md)
 give a bound with **any number of before requests**
 if one slot need never pass the bound x at this
@@ -77,6 +83,7 @@ Input occurrences and equality tests are counted separately.
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
 | At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
+| Two slots per callback, both possibly branching, one callback per higher parameter | [Test whether the second slot also works alone](filtering.md) for a bound with any number of requests. [Checks](filtering.py) include saving once for two calls in either order and three simplifications that lose hits. |
 | Two slots and any number of requests | [Using a probe after the first slot](bare.md) works if one slot is never required at a leading g. [Checks](bare.py) include two products at J and the cases lost in each orientation. |
 | Two before requests, any inside requests, two branching slots alone | [A fresh test before the saved selector](twoslots.md) handles the obstruction below. [Checks](twoslots.py) include a loss on removing that test. |
 | Two before requests, arbitrary inside requests, one branching slot in a single callback | [Choosing between restarting and saving](duo.md) has no restriction on supplies. [Checks](duo.py) include a two-slot obstruction to the local alternatives. |

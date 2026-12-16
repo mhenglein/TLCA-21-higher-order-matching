@@ -4,6 +4,16 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A bound for 277 of the 285 binary and unary tables.**
+[Testing the first slot](filtering.md) splits the
+requests or lets the same saved pair work again.
+The test on two slots of arbitrary positive arities
+permits both slots to branch. The [checks](filtering.py)
+include a case requiring a move off the quiet path
+even when that path agrees with the direct probe.
+The eight excluded tables each let the binary slot
+transmit after the unary one but fail the direct probe.
+
 **Two slots with arbitrary numbers of requests.**
 [The leading-g test](bare.md) permits a conflict
 in the first use under g if one slot is never needed
