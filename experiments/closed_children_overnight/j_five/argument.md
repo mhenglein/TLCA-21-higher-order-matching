@@ -37,6 +37,15 @@ and any number of ground slots. The before requests must
 have the same erasure. [Checks](probes.py) include an explicit
 failure of the analogous edit with two slots left after splitting.
 
+**Every proper subset.** [Replacing the first local](heads.md)
+bounds simultaneous returns with no restriction on callbacks
+if ground queries can separate the one erased before input
+from each proper subset of the other inside inputs. Separating
+the whole set is unnecessary. The reduction gives one row per
+represented inside input. A finite test also handles several
+different before inputs. [Checks](heads.py) include the
+covered-input substitution with different projections.
+
 **Two maximal words.** Even with no triple of inside inputs
 pairwise separable by ground queries, [one short prefix](zigzag.md)
 can force exactly n+3 inside tests for a fixed body's word
