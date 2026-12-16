@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**A stop against a pass.** [Copying a letter](copies.md) can
+separate readers of the same marked occurrence while preserving
+every word. The finite test accommodates the earlier reversed
+limits and an order-five family with repeated callbacks. A
+four-request example needs a higher call before the source
+and fails direct word replacement. [Checks](copies.py) include
+1,374 open readings and 4,256 conflicting layouts.
+
 **Opposite orders on stops.** [Count splits as well as losses](turns.md)
 when comparing first emissions at one placement. Passing lists
 need one common order and a pass may not reverse a pair seen
