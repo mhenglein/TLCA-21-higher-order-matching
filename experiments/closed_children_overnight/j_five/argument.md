@@ -37,6 +37,16 @@ and any number of ground slots. The before requests must
 have the same erasure. [Checks](probes.py) include an explicit
 failure of the analogous edit with two slots left after splitting.
 
+**Cost of two unary slots.** [The source can come first](joint.md)
+with first-order queries and one inside request against one
+before. Two inside requests can prevent it, and three can
+force a higher parameter whose supplies contain no pin at
+all. [Checks](joint.py) lift a three-place relation. The
+[incidence family](incidence.md) forces exactly `n²−n+1`
+simultaneous local returns from 2n requests for n ≥ 3 in the
+original single-source rules, with n higher parameters.
+[Checks](incidence.py) include 512 typed requests.
+
 **Disagreeing projections.** [One selector can route the replacements
 of every other variable](pivot.md) if its before vector has no
 miss. This gives a computable bound for any number of requests
