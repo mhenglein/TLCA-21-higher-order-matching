@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A maximal family for one replacement method.** [A simpler
+formula](anchor.md) handles 229 of the 285 joint productive
+tables, including all 208 below. With the three basic supplies
+present the other 56 prevent any common implementation with
+only unary and ground slots. The positive result extends to
+one branching slot of arbitrary arity with unary and ground
+companions. [Checks](anchor.py) include a three-request
+obstruction with a short ordinary solution.
+
 **Two unary branches.** [One replacement](arms.md) covers 208
 of the 285 joint productive tables with a binary and a unary
 slot, in arbitrary combinations. This includes 140 with a
