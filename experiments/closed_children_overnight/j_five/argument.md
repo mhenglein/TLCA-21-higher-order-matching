@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Combine membership and order.** [Remove positions on
+protected inputs](labels.md) passing a finite set test.
+The other inputs can still require opposite orders.
+A five-request example needs an earlier call even
+with arbitrary first-order operations. [Checks](labels.py)
+include the relation excluding simpler solutions.
+
 **Keep a bounded number of ordered positions.** [Mark
 transfer](marks.md) gives a decision when all but one
 inside input pass a finite test on sets of indices.
