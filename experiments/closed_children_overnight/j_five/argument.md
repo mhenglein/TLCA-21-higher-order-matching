@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two before requests and one inside request.** [Replaying
+one inside word](outsider.md) removes the projection
+restriction in this mixed case. A template at the cut
+with two separable inside inputs has at most 14 inside
+rows. [Checks](outsider.py) include opposed local choices
+and different orders of unary tests.
+
 **Three requests without a separating query.** [At most
 two branching nodes in a common tree](forks.md) suffice
 when no pair of dark inputs can be separated by a ground
