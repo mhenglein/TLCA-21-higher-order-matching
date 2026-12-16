@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Counting opposite choices at one written use.** [A
+bound on the number of promotions](sites.md) allows
+conflicts under a path test on the erased before
+inputs involved. A proper subset reaching one site
+early can move inside without the path assumption.
+[Checks](sites.py) include 39,781 comparisons of
+an application and its quiet continuation.
+
 **A bound by reading functional slots.** [Testing
 projections](samples.md) reduces the number of order-four
 sites in an extended language to at most the request count.

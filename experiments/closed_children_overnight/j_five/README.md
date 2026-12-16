@@ -9,6 +9,10 @@ handles arbitrary arities and numbers of callbacks when
 no two requests can first use a slot under g with conflicting
 projections. Every retained branching slot in a least-price
 extended answer must face an actual conflict there.
+[Opposite choices at one written use](sites.md) give a
+bound even with conflicting projections if the erased
+before inputs involved in conflicts read paths. The
+original inside inputs are unrestricted.
 [Testing the callback on projections](samples.md) gives a
 bound of n order-four sites for n requests in an
 extended language, for lists passing a
@@ -75,6 +79,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can opposite directions at many sites add up? | [Counting pairs of reading paths](sites.md) gives a bound of `q + E K²` promotions under a condition just on the before requests. [Checks](sites.py) include cutting subtrees and moving a subset of requests inside. |
 | Is there an inside-only test for a stopping bound with many slots? | [Full trees of projections](samples.md) handle arbitrary ground slots, re-entry and several callbacks. [Checks](samples.py) compare an exact larger test and a three-row obstruction. |
 | Can a newer selector replace an older one? | [One variable per conflicting pattern](registers.md) under a finite test. Bounds live slots only. [Checks](registers.py) include a lost inside test despite three successful complete applications. |
 | When can a call keep a branching slot? | [First use under g](retry.md) must force different projections between two requests in a minimum-price extended answer. The finite sufficient test allows arbitrary types through order five. [Checks](retry.py) |
