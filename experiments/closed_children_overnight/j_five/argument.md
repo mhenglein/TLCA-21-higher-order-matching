@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Bound only the last call.** [Finite argument trees](source.md)
+describe the possible sources of the final g up to words
+of earlier unary variables. They give a decision with common
+erasure before when only the possible sources pass a path
+test on the starting inside inputs. All other globals can
+re-enter arbitrarily. [Tests](source.py) check both orders
+of reading two gaps, including a case needing an earlier call.
+
 **Two maximal words.** Even with no triple of inside inputs
 pairwise separable by ground queries, [one short prefix](zigzag.md)
 can force exactly n+3 inside tests for a fixed body's word

@@ -31,6 +31,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can we restrict just the possible sources of g? | [Finite last-call test](source.md) with a bound if each possible source reads one path. Other heads unrestricted. Common erasure before. [Checks](source.py) |
 | Can two maximal words replace two inside inputs? | [A one-letter prefix can force n+3 tests](zigzag.md) for word edits. A different body uses three. [Checks](zigzag.py) |
 | How many calls are needed before the source? | [First-order queries and the first failure with two inside requests](joint.md). Even an entirely dark higher parameter can be essential. [Checks](joint.py) |
 | How many returns suffice with unary and ground slots? | [Original bound](factor.md) below `2N 2^N` for N>0 and k=2. A stronger rule gives a quadratic bound. [Checks](factor.py) |
@@ -75,7 +76,7 @@ PY
 
 ## Where to resume
 
-For J, handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
+For J, realize a common preceding context for [crossed orders](source.md#6-limit-of-the-test), handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
 when the probe test fails, extend [the routing argument](pivot.md) to a disagreement with a miss, or force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients
