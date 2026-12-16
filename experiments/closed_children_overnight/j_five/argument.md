@@ -20,6 +20,14 @@ fixed tests defeat a more restrictive compression even with
 one return color. [Checks](nested.py) include 11,825 small
 reconstructions and the sharp k-versus-one example.
 
+**Disagreeing projections.** [One selector can route the replacements
+of every other variable](pivot.md) if its before vector has no
+miss. This gives a computable bound for any number of requests
+under two finite tests on the before moves and inside inputs.
+[Typed checks](pivot.py) include one written selector used at
+different arities after the transformation. A copied argument can
+increase total term size, while preserving global depth.
+
 **Two closed tests with a literal constructor.** [A separate
 decision argument](literal.md) covers `Z F = a` and `Z G = c a`
 with unrestricted closed F,G of order four over a,c. It
