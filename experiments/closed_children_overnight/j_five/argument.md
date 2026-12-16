@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**A reverse search.** [Inserting letters](insertion.md) gives
+an exact search when the before requests have one erasure.
+There is one word per starting inside input. A proposed
+stopping point has a finite predecessor check. A stopping
+theorem allows each earlier head to have its own one
+exceptional dark input that reads across branches. [Checks](insertion.py)
+include 6,138 comparisons with open normalization.
+
 **Bound only the last call.** [Finite argument trees](source.md)
 describe the possible sources of the final g up to words
 of earlier unary variables. They give a decision with common
