@@ -31,6 +31,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can passing readers disagree at a single site? | [Opposite orders and cycles](faces.md), then [arbitrary passing lists](restore.md) including shared names with other readers. Gives a bound with a common erasure and no ordinary noninitial stops. [Gap tests](faces.py) and [restoration checks](restore.py). |
 | Can several earlier choices pull in opposite directions? | [Two scheduled copies per request](loops.md) suffice with common erasure before and compatible orders among passes. There is no condition on stopping lists. [Checks](loops.py) include typed trade-offs and nested requests at shared events. |
 | What if copying a name is blocked by another reader? | [Choose a latest earlier reading](latest.md). A single extra reading at a shared site suffices under the pass test, even in reverse order. [Finite descriptions for both directions](runs.md), [typed checks](latest.py) and [walk checks](runs.py). |
 | Can a stop and a pass read a pair in opposite orders? | [Separate readers by copying a letter](copies.md) under a finite test. Includes the earlier antichain histories and a family with re-entry. [Checks](copies.py) include a four-request example requiring a higher call before the source. |
@@ -92,8 +93,8 @@ PY
 
 ## Where to resume
 
-For J, extend [the bound for simultaneous choices](loops.md)
-to incompatible **passing** orders at a single placement, handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
+For J, combine [simultaneous stops](loops.md) and [arbitrary
+passing orders](restore.md), handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
 when the probe test fails, extend [the routing argument](pivot.md) to a disagreement with a miss, or force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients

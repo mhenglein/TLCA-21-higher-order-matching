@@ -46,6 +46,15 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Conflicting orders among passing readers.** [Use the gaps](faces.md)
+between shared positions. Then [restore a position](restore.md)
+by separate calls when outside readings block the simpler
+splitting rule. This covers arbitrary passing tables with a
+common erasure before. The bound requires no noninitial stops
+in ordinary intervals. [Checks](faces.py) include 1,662 open
+readings. [Restoration tests](restore.py) include the failure of
+5,324 incoming comparisons when the upper copy is omitted.
+
 **Several earlier choices.** [Schedule two copies](loops.md)
 inside each connected part of a finite graph of controls.
 Separate the paths enabling an activation from those giving
