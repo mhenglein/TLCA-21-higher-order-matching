@@ -6,6 +6,8 @@ computable sufficient bound against arbitrary inside inputs.
 This includes one before test. [Different erasures](colours.md)
 are covered under a finite test on the new slots, automatically
 for any number of callbacks with only unary and ground slots.
+[Saving older selectors](cache.md) also covers a family with
+conflicting projections and a miss, even with repeated restarts.
 Two simultaneous tests at J have a stopping argument.
 For a different target, the two closed tests of
 [issue 7](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/7)
@@ -36,6 +38,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can the older binary slots help at a later disagreement? | [Use one block per record](cache.md), including [direct calls and restarts](cache.md#4-direct-calls-and-restarts). [Keeping higher-arity slots](promote.md) at a bounded number of steps. [Guard checks](cache.py) and [typed checks](promote.py). |
 | Different erasures before, many callbacks and inside requests | [Unary interfaces and a computable bound](colours.md) under the agreement test or a weaker guard test. [Word pairs](paired.md) allow re-entry. [Guard tests](colours.py) and [typed comparisons](paired.py). |
 | One common erasure before with arbitrary stops and passing orders | [Computable bound](common.md). [Keep an unwanted reading until it loses](offers.md) and transfer the whole passing calculation. [Typed and projection checks](common.py), [prefix checks](offers.py). |
 | Can passing readers disagree at a single site? | [Opposite orders and cycles](faces.md), then [arbitrary passing lists](restore.md) including shared names with other readers. Gives a bound with a common erasure and no ordinary noninitial stops. [Gap tests](faces.py) and [restoration checks](restore.py). |
@@ -103,10 +106,11 @@ PY
 For J, review the transfer of whole passing calculations in
 [the prefix lemma](offers.md) and the [projection argument](common.md#4-the-projection-argument).
 For different erasures before, check the [binding of the older names](colours.md#precise-invariant-for-the-older-names)
-and remove the [selector and guard condition](colours.md#selector-and-guard).
-[Three successful requests](silent.md) show why an extra argument
-is necessary. A particular step needs left, right and miss with
-no global selector. [Checks](silent.py) cover all 45 callback values.
+and the [use of several pieces](promote.md#5-keeping-several-pieces-in-a-word).
+[Three successful requests](silent.md) need left, right and miss
+at a step with no global selector. [Saving a slot](cache.md) handles
+this example. The outstanding case is repeated disagreement when
+the saved slot can miss and no guard passes the stated finite test.
 A different approach would force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients

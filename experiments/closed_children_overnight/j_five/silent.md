@@ -109,7 +109,9 @@ continuing slot. It allows arbitrary terms as
 queries, including uses of both globals at any
 depth. It does **not** exclude carrying f itself
 as a branching parameter or changing the
-surrounding calculation.
+surrounding calculation. In fact [saving one such
+selector](cache.md#5-a-repeated-example) permits a
+family of repeated uses here.
 
 ## 4. Checks
 

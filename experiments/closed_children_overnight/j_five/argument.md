@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Saved selectors.** [A sufficient bound](cache.md) covers
+repeated disagreements with a usable older block, including
+the family of direct calls and restarts. [A bounded number
+of steps](promote.md) can keep all the slots of a callback.
+[Typed checks](promote.py) include 2,160 applications.
+[The guards](cache.py) are tested on 1,044 sets of choices
+and a repeated example through depth five. No unconditional
+bound at J follows yet.
+
 **Different erasures.** [Unary interfaces for recursive bodies](colours.md)
 give a decision argument under the agreement test or a weaker
 finite condition on the fresh slots. This includes any number
