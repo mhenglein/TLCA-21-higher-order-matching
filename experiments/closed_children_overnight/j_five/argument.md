@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Three requests without a separating query.** [At most
+two branching nodes in a common tree](forks.md) suffice
+when no pair of dark inputs can be separated by a ground
+query. This allows conflicting projections, including
+the three-request obstruction below. [Checks](forks.py)
+cover the old-variable condition and two nested splits.
+
 **Which projections matter under g?** [Restarting a
 callback](retry.md) gives a computable bound on lists
 without conflicting first uses under g, for arbitrary
