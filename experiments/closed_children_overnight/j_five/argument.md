@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A bound on available branching variables.** [Keeping
+the newest selector](registers.md) takes one variable
+per conflicting pattern between decreases of the before
+set, under a finite condition. [Checks](registers.py)
+find 106 joint tables passing that condition. Repeated
+changes of selector still need a stopping argument.
+
 **Three distinct erased inputs.** [Moving a before class
 inside](three_inputs.md) gives a computable bound, including
 for any three prepared requests. No agreement or separation
