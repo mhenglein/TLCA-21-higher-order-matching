@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A limit on keeping one pattern.** [A fixed continuation](support.md)
+can force all 2ⁿ projection vectors at n binary slots.
+This holds even with extra calls if the before source stays
+in that continuation. [Checks](support.py) include the
+alternative witness with no callbacks.
+
 **Detecting a forced change of branch.** [A path test](catalogue.md)
 characterizes the agreement needed below. In the binary and
 unary case four inside applications suffice. [The closure](catalogue.py)
