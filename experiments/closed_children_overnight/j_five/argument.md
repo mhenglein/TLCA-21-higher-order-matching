@@ -37,6 +37,13 @@ and any number of ground slots. The before requests must
 have the same erasure. [Checks](probes.py) include an explicit
 failure of the analogous edit with two slots left after splitting.
 
+**Two maximal words.** Even with no triple of inside inputs
+pairwise separable by ground queries, [one short prefix](zigzag.md)
+can force exactly n+3 inside tests for a fixed body's word
+edits. Three tests suffice with a different body. [Checks](zigzag.py)
+include 81 pairs of sizes and 63 forced omissions. The large cuts
+occur on different branches from one fixed start.
+
 **Several callbacks and unequal erasures.** [One chosen
 child](focus.md) gives a computable bound for arbitrary
 lists when each argument of every order-four parameter

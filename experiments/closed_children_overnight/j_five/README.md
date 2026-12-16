@@ -30,6 +30,7 @@ Input occurrences and equality tests are counted separately.
 | One before test, any number of inside inputs, either one arbitrary input among path inputs or separate orders of argument blocks | [Stopping by tree comparison](orders.md), also with several before requests under a menu condition. [Checks](orders.py) |
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
+| Can two maximal words replace two inside inputs? | [A one-letter prefix can force n+3 tests](zigzag.md) for word edits. A different body uses three. [Checks](zigzag.py) |
 | How many calls are needed before the source? | [First-order queries and the first failure with two inside requests](joint.md). Even an entirely dark higher parameter can be essential. [Checks](joint.py) |
 | How many returns suffice with unary and ground slots? | [Original bound](factor.md) below `2N 2^N` for N>0 and k=2. A stronger rule gives a quadratic bound. [Checks](factor.py) |
 | Can two unary slots force exponential growth? | [Exactly `2^n+2n−1` local returns](reverse.md) in the original rules with n+1 before requests and one inside. [Checks](reverse.py) |
