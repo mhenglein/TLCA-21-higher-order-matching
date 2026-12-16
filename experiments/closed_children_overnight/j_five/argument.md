@@ -46,6 +46,15 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Choosing a latest reading.** [One earlier choice](latest.md)
+can be in either direction, with the pass test and a common
+erasure. [Reading finite paths in two directions](runs.md)
+returns a finite description even when the earlier choices
+belong to a sequence of unbounded length. [Typed checks](latest.py)
+include 596 simultaneous constructions with a third reader
+that blocks copying. [Walk tests](runs.py) check the common
+path and both embeddings.
+
 **A stop against a pass.** [Copying a letter](copies.md) can
 separate readers of the same marked occurrence while preserving
 every word. The finite test accommodates the earlier reversed
