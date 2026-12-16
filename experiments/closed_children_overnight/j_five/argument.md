@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Opposite orders on stops.** [Count splits as well as losses](turns.md)
+when comparing first emissions at one placement. Passing lists
+need one common order and a pass may not reverse a pair seen
+on a stop. Orders between stops are arbitrary. [Checks](turns.py)
+include a family of typed histories where reversing one pointer
+test instead would give an infinite antichain.
+
 **Whole lists at a stop.** [A bound with several first emissions](lists.md)
 allows all lists with a common order at each placement. Earlier
 readings of one of the names may take place arbitrarily far back.
