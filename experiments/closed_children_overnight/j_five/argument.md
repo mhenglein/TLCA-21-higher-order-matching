@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Repeated stops at one input.** [Following a single
+required hit](cursor.md) gives a finite graph when
+the other inputs are protected, with two indices, one
+new name and the stated probe tests. The search keeps
+a separate supply of copies of earlier positions. A
+family with n protected inputs needs exactly n−1
+moves. [Checks](cursor.py) include omitting each move.
+
 **Combine membership and order.** [Remove positions on
 protected inputs](labels.md) passing a finite set test.
 The other inputs can still require opposite orders.
