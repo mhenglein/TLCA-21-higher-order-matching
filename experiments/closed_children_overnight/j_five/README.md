@@ -1,7 +1,10 @@
 # Order five at a fixed target
 
 **The general repeated-use case at `J = λg.g (λx.x)` is open
-in this draft.** [Two rules at one call](mixture.md) give a
+in this draft.** [One repeated call and a final binary tree](uniform.md)
+reduce the full question to the least required prefix length
+for one productive parameter with m binary slots. This gives
+an equivalent bound to seek. [Two rules at one call](mixture.md) give a
 bound that allows forced changes of branch and missed
 binary slots on different requests. [An extra outer call](ray.md) handles a single
 callback per order-four parameter with arbitrary slot arities
@@ -52,6 +55,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| How simple can the full question be made? | [One parameter and one prefix](uniform.md), including an exact family of least depths. [Checks](uniform.py) compare the encoding, normalization and terminal test. |
 | Can the inside inputs behave arbitrarily with many different before requests? | [One path and an extra outer call](ray.md) for single callbacks under a before test. [Checks](ray.py) include 3,360 typed applications and a forced disagreement. |
 | What forces a change of branch with one binary and one unary slot? | [An exact criterion with four probes](catalogue.md). The [calculation](catalogue.py) checks 285 productive dark supplies jointly at both levels. |
 | Can a forced change of branch coexist with a missing selector? | [A bound by mixing two rules](mixture.md) on different requests at one parameter. [Checks](mixture.py) include a four-request example sensitive to the order of the two unary operations. |

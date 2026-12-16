@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One prefix.** [A normal form](uniform.md) reduces the
+general simultaneous bound to a bound on the least number of
+layers of one repeated call. Only a binary tree remains after
+the last layer. The slot count m can vary. [Checks](uniform.py)
+include controls for the exact least depth of a family with
+m−1 unary inputs. No computable upper bound in m is proved.
+
 **Mixing two rules.** [A sufficient bound](mixture.md)
 allows forced changes of branch at some inputs and
 missing selectors at others, at the very same parameter.
