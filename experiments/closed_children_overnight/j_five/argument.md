@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Repeated restarts.** [The prefix lemma](aligned.md) permits
+any multiplicity of a restart index in the family below.
+A finite directed graph counts how often other calls may
+invalidate a saved choice. [Checks](aligned.py) include
+828 compatible pairs of assignments and an application
+which forces a change of branch in every sufficient move.
+
 **Saved selectors.** [A sufficient bound](cache.md) covers
 repeated disagreements with a usable older block, including
 the family of direct calls and restarts. [A bounded number

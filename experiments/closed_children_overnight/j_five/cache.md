@@ -409,6 +409,9 @@ have old f and old control j both missed. With fresh
 choice j the displayed guard would miss too. This
 exhibits a failed comparison in the finite test, not
 an impossibility of other guards or other solutions.
+[The prefix lemma](aligned.md#4-arbitrary-repetitions-of-the-same-restart)
+removes this multiplicity assumption by changing which
+comparisons are needed.
 
 ## 5. A repeated example
 
