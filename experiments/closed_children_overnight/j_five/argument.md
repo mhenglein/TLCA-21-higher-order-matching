@@ -46,6 +46,15 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Late hits after earlier guards.** [Repeat the same
+index on the other inputs](shadows.md) to use one word
+with finite labels. This extends the next result to
+arbitrary callback arity with one unary side argument,
+and to several side arguments with a list test. A family
+requires n callback ancestors and a hit on the second
+event. [Checks](shadows.py) include reversing the order
+on the last protected input.
+
 **Repeated stops at one input.** [Following a single
 required hit](cursor.md) gives a finite graph when
 the other inputs are protected, with two indices, one
