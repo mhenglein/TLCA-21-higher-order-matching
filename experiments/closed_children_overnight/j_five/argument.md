@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Several earlier choices.** [Schedule two copies](loops.md)
+inside each connected part of a finite graph of controls.
+Separate the paths enabling an activation from those giving
+its earlier positions. This removes the one-choice restriction
+for one common erasure with compatible passing lists. [Checks](loops.py)
+cover 33 typed families with opposed choices and 375 schedules
+of simultaneous requests.
+
 **Choosing a latest reading.** [One earlier choice](latest.md)
 can be in either direction, with the pass test and a common
 erasure. [Reading finite paths in two directions](runs.md)
