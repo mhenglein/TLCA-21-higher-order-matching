@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A bound by reading functional slots.** [Testing
+projections](samples.md) reduces the number of order-four
+sites in an extended language to at most the request count.
+This uses a finite inside-only condition allowing multiple
+callbacks and arbitrary arities. [Checks](samples.py) include
+the three-test limit of a larger family of replacements.
+
 **A bound on available branching variables.** [Keeping
 the newest selector](registers.md) takes one variable
 per conflicting pattern between decreases of the before
