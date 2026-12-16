@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two slots with arbitrary numbers of requests.**
+[The leading-g test](bare.md) permits a conflict
+in the first use under g if one slot is never needed
+when the callback starts at g. The slots can have
+different positive arities. There can be several
+callbacks per global. [Checks](bare.py) include
+all 285 binary and unary tables and four inputs
+where the two orientations lose different requests.
+
 **Two before requests and any inside inputs.** [A
 dynamic choice of rule](duo.md) permits arbitrary
 supplies if each global binding a branching local
