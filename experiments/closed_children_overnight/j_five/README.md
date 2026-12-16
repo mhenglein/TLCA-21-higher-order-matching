@@ -1,7 +1,9 @@
 # Order five at a fixed target
 
 **The general repeated-use case at `J = λg.g (λx.x)` is open
-in this draft.** [An extra outer call](ray.md) handles a single
+in this draft.** [Two rules at one call](mixture.md) give a
+bound that allows forced changes of branch and missed
+binary slots on different requests. [An extra outer call](ray.md) handles a single
 callback per order-four parameter with arbitrary slot arities
 and arbitrary inside inputs. It requires a finite test for
 projection disagreements within each before request.
@@ -52,6 +54,7 @@ Input occurrences and equality tests are counted separately.
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
 | Can the inside inputs behave arbitrarily with many different before requests? | [One path and an extra outer call](ray.md) for single callbacks under a before test. [Checks](ray.py) include 3,360 typed applications and a forced disagreement. |
 | What forces a change of branch with one binary and one unary slot? | [An exact criterion with four probes](catalogue.md). The [calculation](catalogue.py) checks 285 productive dark supplies jointly at both levels. |
+| Can a forced change of branch coexist with a missing selector? | [A bound by mixing two rules](mixture.md) on different requests at one parameter. [Checks](mixture.py) include a four-request example sensitive to the order of the two unary operations. |
 | Can more calls keep one pattern of projections? | [A fixed continuation can require all 2ⁿ patterns](support.md) at n binary slots, even from one inside request. [Checks](support.py) also verify a shorter solution that bypasses the continuation. |
 | Can a control use several restarts with different slot arities? | [A bound for chains of calls](merge.md), including [a case where the saved guard cannot work](merge.md#4-an-obstruction-to-the-previous-guard). [Checks](merge.py) include 113 chain patterns. |
 | Can several before requests use the same restart? | [A bound from the original before path](aligned.md) for arbitrary repetitions, with a finite test on other operations. [Checks](aligned.py) include a forced change of branch. |

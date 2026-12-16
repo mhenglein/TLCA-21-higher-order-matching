@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Mixing two rules.** [A sufficient bound](mixture.md)
+allows forced changes of branch at some inputs and
+missing selectors at others, at the very same parameter.
+[Checks](mixture.py) cover four of the 170 failing tables
+below. The path rule also admits a simpler proof with
+no extra outer call when used on a whole dark tuple.
+
 **A limit on keeping one pattern.** [A fixed continuation](support.md)
 can force all 2ⁿ projection vectors at n binary slots.
 This holds even with extra calls if the before source stays
