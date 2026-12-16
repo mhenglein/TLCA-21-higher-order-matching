@@ -31,6 +31,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can several names be emitted together through stops? | [A bound for compatible lists](lists.md) with common erasure before. [Words with pointers](pointers.md) compare earlier readings by a one-sided inequality. [List checks](lists.py) and [pointer checks](pointers.py) |
 | Can stopping and continuing inputs share a single new name at one placement? | [Follow the tied readers](centres.md). Arbitrary events, one new name per ordinary step and a common erasure before. At most `n(n−1)` changes of tied readers on n tracks per interval. [Checks](centres.py) |
 | Can several inputs need repeated stops? | [Use separate words after the cuts](tails.md) under two tests on emissions at one placement. Includes an exact count `m(n−2)+2` of callback ancestors and a false positive for splitting a shared stop. [Checks](tails.py) |
 | Can the only unprotected input need several ordered events before a hit? | [Repeat indices on earlier copies](shadows.md). Arbitrary arity for a callback with one unary side argument. Several side arguments under a list test. [Checks](shadows.py) |
@@ -87,8 +88,8 @@ PY
 
 ## Where to resume
 
-For J, extend [the bound with a shared return](centres.md)
-to several simultaneous emissions at a single placement, handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
+For J, extend [the bound for simultaneous emissions](lists.md)
+to incompatible orders at a single placement, handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
 when the probe test fails, extend [the routing argument](pivot.md) to a disagreement with a miss, or force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients

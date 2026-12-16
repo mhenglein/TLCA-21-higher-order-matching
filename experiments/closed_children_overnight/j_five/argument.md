@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Whole lists at a stop.** [A bound with several first emissions](lists.md)
+allows all lists with a common order at each placement. Earlier
+readings of one of the names may take place arbitrarily far back.
+The [comparison lemma](pointers.md) uses pointers as upper bounds
+and proves a well-quasi-order. [List checks](lists.py) include
+235 typed examples on two inputs. [Pointer checks](pointers.py)
+compare the finite operations with direct enumeration.
+
 **Shared stops and passes.** [Trace the tied readers](centres.md)
 when an ordinary step has at most one new name. A common
 erasure before suffices for the unary side argument family
