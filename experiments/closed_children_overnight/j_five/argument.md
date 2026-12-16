@@ -29,6 +29,14 @@ proof tests an arbitrary continuation under g. [Typed
 checks](transmission.py) include the failure of the outside
 test alone and a limit on the transfer step.
 
+**No test on the inside inputs.** [Two probes](probes.md)
+handle a single new usable unary variable after splitting.
+This gives a bound when each order-four parameter takes a
+single callback with two functional slots of arbitrary arity
+and any number of ground slots. The before requests must
+have the same erasure. [Checks](probes.py) include an explicit
+failure of the analogous edit with two slots left after splitting.
+
 **Disagreeing projections.** [One selector can route the replacements
 of every other variable](pivot.md) if its before vector has no
 miss. This gives a computable bound for any number of requests

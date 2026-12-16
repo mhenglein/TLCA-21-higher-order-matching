@@ -23,6 +23,7 @@ Input occurrences and equality tests are counted separately.
 | Three initial requests with compatible before projections | [A computable bound allowing either level](triple.md). Two separable inside inputs at a mixed cut with at least two before rows need at most seven inside tests. [Checks](triple.py) |
 | One before test with inside requests using at most two more global tuples | [At most three inside tests after compression](one.md). Different low-order local inputs are allowed. [Checks](one.py) and [a sharp limit on word substitution](triangle.md). [Three inputs also defeat a global comparison of cuts](lags.md) |
 | One before test with many mutually distinguishable inside inputs | [At most `r+1` ordinary higher heads on the before path](transmission.md) if no erased inside input separates from the erased before input. Covers the three tracks above. [Checks](transmission.py) |
+| One common erasure before, unrestricted inside inputs | [Two unary probes](probes.md) suffice when each order-four global takes one callback with at most two functional slots. A finite test permits other types. [Checks](probes.py) |
 | Disagreeing before projections on a common list of inside requests | [Routing at the first disagreement](pivot.md). Unrestricted projections for two before requests. For more, disagreement requires no miss. A separate finite test restricts the inside inputs. [Checks](pivot.py) |
 | Any number of before and inside tests when each relevant inside input reads a path | [Finite test on the inside inputs](paths.md). Repeated calls and distinct projections are allowed. [Checks](paths.py). The next row improves the bound. |
 | Each inside input reads a path, or the before inputs read paths through g with the compatibility test | [At most `q n` inside tests after compression](guards.md). One before input passing this path test allows arbitrary inside inputs. [Checks](guards.py) |
@@ -67,9 +68,8 @@ PY
 
 ## Where to resume
 
-For J, extend [the transmission argument](transmission.md) to
-a separating query missed on another input, extend [the routing
-argument](pivot.md) to a disagreement with a miss, or force
+For J, handle [two remaining slots](probes.md#why-the-test-on-two-remaining-slots-is-real)
+when the probe test fails, extend [the routing argument](pivot.md) to a disagreement with a miss, or force
 consistent symbols at equal remaining distances in the graph
 experiment. First recipients
 need not compose. The counterexample leaves that gap even when
