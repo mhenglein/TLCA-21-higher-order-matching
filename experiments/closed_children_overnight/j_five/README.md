@@ -1,7 +1,11 @@
 # Order five at a fixed target
 
-**The repeated-use case at `J = λg.g (λx.x)` is open in this
-draft.** [One common erasure before](common.md) gives a
+**The general repeated-use case at `J = λg.g (λx.x)` is open
+in this draft.** [An extra outer call](ray.md) handles a single
+callback per order-four parameter with arbitrary slot arities
+and arbitrary inside inputs. It requires a finite test for
+projection disagreements within each before request.
+[One common erasure before](common.md) gives a
 computable sufficient bound against arbitrary inside inputs.
 This includes one before test. [Different erasures](colours.md)
 are covered under a finite test on the new slots, automatically
@@ -42,6 +46,7 @@ Input occurrences and equality tests are counted separately.
 | Can both sides read across branches? | [At most `r` higher calls before a decrease](spine.md) under a finite test on the before supplies alone. The `r` inside requests are arbitrary. A second test permits more calls with returns. [Checks](spine.py) |
 | Several callbacks per order-four parameter, each with one functional slot and any ground slots | [Bound for arbitrary input tuples](focus.md). At most `max(0,2q−1)` order-four sites with added ground operations for q before requests. [Checks](focus.py) |
 | Can ground queries for proper subsets suffice? | [One row per inside input after reduction](heads.md). No callback restriction. Includes different before inputs under a finite test. [Checks](heads.py) |
+| Can the inside inputs behave arbitrarily with many different before requests? | [One path and an extra outer call](ray.md) for single callbacks under a before test. [Checks](ray.py) include 3,360 typed applications and a forced disagreement. |
 | Can a control use several restarts with different slot arities? | [A bound for chains of calls](merge.md), including [a case where the saved guard cannot work](merge.md#4-an-obstruction-to-the-previous-guard). [Checks](merge.py) include 113 chain patterns. |
 | Can several before requests use the same restart? | [A bound from the original before path](aligned.md) for arbitrary repetitions, with a finite test on other operations. [Checks](aligned.py) include a forced change of branch. |
 | Can the older binary slots help at a later disagreement? | [Use one block per record](cache.md), including [direct calls and restarts](cache.md#4-direct-calls-and-restarts). [Keeping higher-arity slots](promote.md) at a bounded number of steps. [Guard checks](cache.py) and [typed checks](promote.py). |

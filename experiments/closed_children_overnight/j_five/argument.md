@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One path for many readings.** [A sufficient bound](ray.md)
+allows arbitrary inside behaviour on one callback per order-four
+global, with any slot arities. The before inputs can all be
+different. A continuing projection must not conflict with a
+required shift of that same call. [Controls](ray.py) include
+all 96 productive inside tables on binary and unary slots and
+a case outside the before test.
+
 **Chains of calls.** [Combining two readings](merge.md)
 gives another finite condition and bound. A new test can
 follow two different branches where a previous guard had
