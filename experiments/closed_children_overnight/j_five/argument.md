@@ -37,6 +37,15 @@ and any number of ground slots. The before requests must
 have the same erasure. [Checks](probes.py) include an explicit
 failure of the analogous edit with two slots left after splitting.
 
+**Several callbacks and unequal erasures.** [One chosen
+child](focus.md) gives a computable bound for arbitrary
+lists when each argument of every order-four parameter
+has at most one functional slot. Other slots can be ground.
+The functional slot can have arbitrary arity. The inside
+part of the construction works for any number of functional
+slots. [Checks](focus.py) include a case where choosing
+the wrong child loses a solution.
+
 **An explicit simultaneous bound and its growth.** For a
 single callback per order-four parameter, with unary and
 ground slots, [the count](factor.md) is exponential in the
