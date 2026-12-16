@@ -46,6 +46,14 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Shared stops and passes.** [Trace the tied readers](centres.md)
+when an ordinary step has at most one new name. A common
+erasure before suffices for the unary side argument family
+at arbitrary arity. The proof counts losses of readers and
+uses a finite basis for the intervals with unchanged readers.
+[Checks](centres.py) include opposite permutations around a
+shared stop and 1,700 finite block lists.
+
 **Several inputs needing late hits.** [Several
 words after cuts](tails.md) permit arbitrarily many
 unprotected inputs. The conditions test first emissions
