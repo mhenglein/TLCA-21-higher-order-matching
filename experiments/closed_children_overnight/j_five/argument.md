@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two unary branches.** [One replacement](arms.md) covers 208
+of the 285 joint productive tables with a binary and a unary
+slot, in arbitrary combinations. This includes 140 with a
+forced change of branch. [Checks](arms.py) compare 7,109
+positive applications and show a loss beneath g.
+
 **One prefix.** [A normal form](uniform.md) reduces the
 general simultaneous bound to a bound on the least number of
 layers of one repeated call. Only a binary tree remains after
