@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Different positions on different inputs.** [Saturating a
+finite set of point types](dense.md) handles insertions that
+can generate every pair of permutations. The test restricts
+new names on stops and at a single occurrence of an index.
+[Checks](dense.py) cover clipping repeated stops and open
+normalization on all permutations through length five.
+
 **Shared insertions.** [A bounded-degree presentation](blocks.md)
 lets an earlier call insert a shared name at opposite ends
 or within one common block. It yields a stopping theorem
