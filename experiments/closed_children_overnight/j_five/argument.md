@@ -46,6 +46,15 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Several inputs needing late hits.** [Several
+words after cuts](tails.md) permit arbitrarily many
+unprotected inputs. The conditions test first emissions
+at a single placement, including separation at stops.
+A family needs exactly m(n−2)+2 callback ancestors.
+[Checks](tails.py) include 726 comparisons of the block
+algorithm with backward saturation and an example where
+splitting a shared letter would give a false positive.
+
 **Late hits after earlier guards.** [Repeat the same
 index on the other inputs](shadows.md) to use one word
 with finite labels. This extends the next result to
