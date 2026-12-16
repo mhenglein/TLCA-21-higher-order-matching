@@ -37,6 +37,18 @@ and any number of ground slots. The before requests must
 have the same erasure. [Checks](probes.py) include an explicit
 failure of the analogous edit with two slots left after splitting.
 
+**An explicit simultaneous bound and its growth.** For a
+single callback per order-four parameter, with unary and
+ground slots, [the count](factor.md) is exponential in the
+number of prepared requests at fixed slot count. The base
+two for two unary slots is sharp up to a linear factor.
+The [reverse-order construction](reverse.md) forces the
+minimum `2^n+2n−1` from n+2 starting requests. Taking
+minima on returns with the same mark gives a stronger
+search with a quadratic bound. [Upper checks](factor.py)
+and [lower checks](reverse.py) include the effect of
+changing the rules.
+
 **Cost of two unary slots.** [The source can come first](joint.md)
 with first-order queries and one inside request against one
 before. Two inside requests can prevent it, and three can
