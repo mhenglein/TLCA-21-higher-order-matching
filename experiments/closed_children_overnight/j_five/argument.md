@@ -46,6 +46,13 @@ represented inside input. A finite test also handles several
 different before inputs. [Checks](heads.py) include the
 covered-input substitution with different projections.
 
+**Keep a bounded number of ordered positions.** [Mark
+transfer](marks.md) gives a decision when all but one
+inside input pass a finite test on sets of indices.
+A dark step needs no extra marks even at a stop. Marks
+per qualifying track are bounded by `r+r²K`. [Checks](marks.py)
+include simultaneous new names in opposite orders.
+
 **An input that cannot recover.** [Tracking which inputs read
 a name](protect.md) proves new negative answers and gives
 a decision for a family allowing opposing positions on
