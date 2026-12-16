@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Three distinct erased inputs.** [Moving a before class
+inside](three_inputs.md) gives a computable bound, including
+for any three prepared requests. No agreement or separation
+hypothesis is needed. [Checks](three_inputs.py) include a
+cut with four requests on three erasures. The bound for
+arbitrarily many distinct inputs is still open here.
+
 **Two before requests and one inside request.** [Replaying
 one inside word](outsider.md) removes the projection
 restriction in this mixed case. A template at the cut

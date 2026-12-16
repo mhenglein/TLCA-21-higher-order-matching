@@ -9,10 +9,9 @@ handles arbitrary arities and numbers of callbacks when
 no two requests can first use a slot under g with conflicting
 projections. Every retained branching slot in a least-price
 extended answer must face an actual conflict there.
-[Two before requests and one inside request](outsider.md)
-have a bound with arbitrary supplies.
-[Three requests](forks.md) have a bound without any projection
-agreement when no ground query separates two erased inputs.
+[At most three different erased inputs](three_inputs.md)
+now have a computable bound. This includes any three prepared
+requests, with arbitrary supplies and conflicting projections.
 [One branching slot](anchor.md) gives
 a computable bound for lists drawn from 229 of the 285 dark
 productive tables with one binary and one unary slot. With
@@ -58,6 +57,7 @@ Input occurrences and equality tests are counted separately.
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
+| At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
 | Two before requests and one inside request | [Replaying one word](outsider.md) needs no agreement assumption. At the cut with two separable inside inputs, at most 14 inside tests suffice in the template. [Checks](outsider.py) |
 | Three initial requests with no separation between dark inputs | [A common tree with at most two splits](forks.md) permits conflicting projections. [Checks](forks.py) |
 | Three initial requests with compatible before projections | [A computable bound allowing either level](triple.md). Two separable inside inputs at a mixed cut with at least two before rows need at most seven inside tests. [Checks](triple.py) |
