@@ -4,6 +4,16 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One common erasure, arbitrary operations.** [The return
+bound](common.md) covers a prepared list at J with q ≥ 1
+before tests giving the same tuple after erasing g and any
+number of inside tests. [A prefix calculation](offers.md)
+allows conflicting passing orders and repeated stops
+together. [Checks](common.py) include 2,365 open words and
+101 packed equations. [The two directions](offers.py)
+have 40,661 prefix cases. This is a proof for review.
+The case of distinct erasures remains open here in general.
+
 **Two tests with arbitrary supplies.** [The two-request proof](two.md)
 decides two fixed ground tests of the same order-five unknown,
 including a pair of equations at J with at most one occurrence
