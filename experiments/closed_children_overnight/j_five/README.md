@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**A shortest path with opposite orders.** For the
+[parameter family in the distance argument](distance.md)
+the shortest distance d is exactly the least length
+of the chain to F. Every witness needs at least d
+simultaneous local returns. One uses at most
+`2 + r 2^d` at each node for r inside inputs.
+Four requests suffice to force arbitrarily large d
+as the arity at F grows. No readings of the witness
+are prescribed.
+
 **Checking a saved choice earlier.**
 [An earlier check](early_check.md) gives a sufficient
 return bound with two before erasures under a finite

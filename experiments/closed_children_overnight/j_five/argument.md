@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**When the input determines the length of the chain.**
+[The distance theorem](distance.md) gives an exact
+decision for a family of alternating demands, and
+lower and upper bounds on simultaneous returns
+across unrestricted witnesses. [Checks](distance.py)
+include a bounded comparison with a second search.
+
 **Checking an earlier choice before the arm.**
 [The placement test](early_check.md) handles some
 alternating requirements with two before erasures.
