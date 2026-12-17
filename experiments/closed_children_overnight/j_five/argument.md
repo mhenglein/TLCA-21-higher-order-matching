@@ -6,8 +6,8 @@ This is a separate investigation from the earlier calibration count.
 
 **A different set of inputs per reply.**
 [The dependency graph](reply_inputs.md) gives a sufficient
-bound when the earlier five-input test cycles. The
-[checks](reply_inputs.py) include 112 open readings and
+bound even after one more input defeats the common
+tree test. The [checks](reply_inputs.py) include 128 open readings and
 a harder six-input example where both arrows remain.
 
 **An order on the before inputs.** [A uniform query](choice_order.md)

@@ -13,6 +13,8 @@ from support import check_row
 
 
 def y_at(t, b):
+    if t == "V":
+        return pp.supply("E", b)
     if t in "NTBW":
         return old.data(t, b, lam([S], lambda _: b))[2]
     miss = K(b)
@@ -57,7 +59,7 @@ PROBES = {}
 
 def first_tests():
     totals = Counter()
-    for t in "NTBWAUE":
+    for t in "NTBWAUEV":
         for k in range(4):
             for u in permutations(range(3), k):
                 out = PROBES[t, u] = probes(t, u)
@@ -163,7 +165,7 @@ def pairs(tree, word):
 
 def ordinary():
     stats = Counter()
-    for t, tree in product("NTBWAUE", trees(pp.AR, inside=False)):
+    for t, tree in product("NTBWAUEV", trees(pp.AR, inside=False)):
         word = visits(t, tree)
         way = spine(word)
         stats["trees"] += 1
@@ -189,6 +191,36 @@ def sample():
         word = visits(t, tree)
         assert pairs(tree, word) == ({why} if why else set())
         print(t, word, spine(word))
+
+
+
+def extra_cycle():
+    def test(q, h, b, g):
+        here = "T" if q in "01" else q
+        y = y_at(here, b)
+        gate = lam([S], lambda k: g(k) if q in "NW" else k(b))
+
+        def body(t, f, r, s, v):
+            if q == "N":
+                return f(r(t), s(b))
+            if q == "W":
+                return r(f(b, t))
+            if q == "V":
+                return r(f(b, g(I)))
+            if q == "B":
+                return g(lam([o], lambda w: f(b, w)))
+            if int(q) == h:
+                return f(g(s), r(b))
+            return g(lam([o], lambda w: f(w, b)))
+
+        return gate(lam([o], lambda t: y(lam(pp.ST, lambda *fs: body(t, *fs)))))
+
+    for h in (0, 1):
+        rows = [read(lambda b, g, _: test(q, h, b, g), 0) for q in "01BNWV"]
+        for row in rows:
+            check_row(row, True)
+        assert normal(pack(rows)) == normal(J)
+    return 12
 
 
 def exact_prices():
@@ -229,15 +261,16 @@ def reduced_graph():
 
 if __name__ == "__main__":
     tests = first_tests()
-    assert len(PROBES) == 112
+    assert len(PROBES) == 128
     assert {(a, u, v) for (a, u), v in PROBES.items() if v} == {
         ("N", (), L), ("T", (), L), ("W", (0,), R), ("B", (), R),
-        ("A", (), L), ("A", (0,), R), ("U", (), L), ("U", (0,), R), ("E", (), R)}
+        ("A", (), L), ("A", (0,), R), ("U", (), L), ("U", (0,), R), ("E", (), R),
+        ("V", (), L), ("V", (0,), R)}
     print("successful first readings", tests)
-    print("cycle example", old.cycle(), "extra rows", trial(), trial(True))
+    print("cycle example", old.cycle(), extra_cycle(), "extra rows", trial(), trial(True))
     print("price tests", exact_prices())
     stats = ordinary()
-    for t in "BW":
+    for t in "BWV":
         assert not any(stats[t, pair] for pair in [(L, R), (R, L)])
     print("inside tests", stats)
     sample()

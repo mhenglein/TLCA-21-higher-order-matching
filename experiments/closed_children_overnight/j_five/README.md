@@ -3,7 +3,8 @@
 **Which inputs need the same reply?** [A test on earlier
 choices](reply_inputs.md) keeps only the inputs that
 need the same change of arm. It handles the five-input
-cycle below. A [six-input example](reply_inputs.md#six-inputs)
+cycle below even with [an extra input changing the
+first choice](reply_inputs.md#five-inputs). A [six-input example](reply_inputs.md#six-inputs)
 still has a cycle even though it has a solution.
 
 **An order on the before inputs.** [Recovering choices](choice_order.md)

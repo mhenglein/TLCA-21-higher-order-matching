@@ -19,16 +19,24 @@ in calls of the callback are
   for that input.
 
 A constant can depend on the enclosing call, as long
-as it ignores its own ground arguments. Only on
-inputs offering **more than one** literal direction,
-require the following. Applying that global to
+as it ignores its own ground arguments. Here D is
+the constant at b, and I is identity.
+
+Allow an exception at any number of inputs. When f
+is always literal and **each** unary at the outer
+call is I, D or constant at a terminal call with
+literal f and only I,D unaries, impose no further
+test on that input. There is no capture of the
+unary's ground argument at a terminal call.
+On the remaining inputs offering **more than
+one** literal direction, apply that global to
 
 ```text
 λf r. U (f z₁ … zₙ)
 ```
 
-with a word U on the unary slots r should select
-the **same** z whenever it selects one. Compare
+with a word U on the unary slots r. Require the
+**same** z whenever it selects one. Compare
 different U at a given input. The index may vary
 between inputs. The empty word is included. A word
 never needs to repeat a slot.
@@ -452,7 +460,38 @@ remaining pair, even though they can still
 prevent replay. The Exit condition holds by
 [option 3](paid_path.md#exits).
 
-For any input that can occur on a list,
+The case with no further exception is already
+the [single-global common tree result](common_arm.md#one-test-for-all-the-earlier-choices).
+Here is why we can allow the extra supplies
+in the introduction. At such an input, the
+outer call reads a path of the callback. It
+may jump into a terminal call from a unary.
+That unary ignores its argument, so there
+is no way back to the outer path. All other
+slots used on either path are literal projections.
+This applies to the tagged calculation too.
+
+* A jump before g to a different arm loses g
+  when cut to the single path. This is Exit.
+  A jump begun under g cannot pass its x,
+  since a terminal call has no access to that x.
+  If g survives the cut, every slot first used
+  under that g on the successful reading must
+  have transmitted directly. Hence the single
+  path also keeps x. There is no Late case.
+* Inside, a departure from γ at f requires
+  reaching both arms there. The jump has
+  then been made and no visit to a further
+  position of γ can follow it. Indeed with
+  one branching slot the two paths after f
+  have different first arm indices. So by
+  the first visit to the end of γ no off-arm
+  stop has been used. There is no contribution
+  to list 2.
+
+Consequently these inputs too may be dropped
+from the direction test. For any input that
+can occur on a list,
 every request for f at an earlier record is
 a successful reading of
 
@@ -501,9 +540,24 @@ is a condition on **all** records for this
 list. We did not infer a bound just from
 the displayed solution.
 
+Now **add** a sixth input V with
+
+```text
+d k = k b             y c = c L (K (c R I D D)) D D
+mᵢ t f r s v = r (f b (g I)) .
+```
+
+Both bodies still work. P(empty) here selects
+L but P(r) selects R. Thus the earlier common
+tree condition also fails. The extra input is
+one of the terminal-call exceptions. It can
+reach a second arm but cannot then return
+to the first. The calculation just given
+still proves the bound on this augmented list.
+
 ### Six inputs
 
-The following limit concerns the graph test
+A different list illustrates the limit of the graph test
 as stated with the enumeration of all ordinary
 trees. Let L,R be binary projections, K form
 a unary constant and D be the constant b of
@@ -641,21 +695,21 @@ calls unnecessarily.
 ## 5. Local checks
 
 Run `python3 -B reply_inputs.py`. The [checker](reply_inputs.py)
-tests the five-input example on both bodies,
-then the six-input example on both bodies
+tests the first example with and without V
+on both bodies, then the last example on both bodies
 with one and two applications of y. It checks
-all six products against J. It tests the
+all eight products against J. It tests the
 reply on six assignments to x including
 misses and reversed choices.
 
-Over seven dark supplies and all 16 unary
-prefixes it computes 112 open readings, with
-224 corresponding tests under g. On all 377
+Over eight dark supplies and all 16 unary
+prefixes it computes 128 open readings, with
+256 corresponding tests under g. On all 377
 reduced dark trees per supply it normalizes
 the typed expression with position tags
 and computes the departures before the final
-first-child position. Among 2,639 readings
-there are 1,611 paths projecting at f. All
+first-child position. Among 3,016 readings
+there are 1,892 paths projecting at f. All
 agree with the corresponding prefix probe.
 The two-vertex graphs use the indicated
 classes and relations in the proof. The
