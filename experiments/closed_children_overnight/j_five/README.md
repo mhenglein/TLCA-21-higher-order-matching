@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**An order on the before inputs.** [Recovering choices](choice_order.md)
+gives a sufficient bound without restricting the order of
+inside readings when the graph is acyclic and the Exit test
+passes. One case allows just one input to lose the bound
+variable on cutting to its successful path while keeping g.
+The [examples](choice_order.md#5-opposite-orders-and-a-cycle)
+include opposite orders and a cycle that defeats the test.
+
 **A shorter saved path when an earlier choice is missing.**
 [How far to save a path](paid_path.md) gives a sufficient
 bound with arbitrary arities under finite tests on exits

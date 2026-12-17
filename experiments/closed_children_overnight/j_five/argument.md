@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**An order on the before inputs.** [A uniform query](choice_order.md)
+handles opposite inside orders under a condition on when
+choices first occur under g and a test for exits. Its
+[checks](choice_order.py) include 60,032 preserved edges
+and a solvable instance that does not pass the condition.
+
 **Saving just part of the path.**
 [The earlier choices](paid_path.md) give a sufficient
 bound with two finite tests, even in a case where one
