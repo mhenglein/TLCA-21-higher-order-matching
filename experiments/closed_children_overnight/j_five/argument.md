@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One branching slot after a word of unary calls.**
+[The word test](prefix_unaries.md) gives a bound for
+arbitrarily many unaries when the indicated calls pass.
+It handles both three-slot controls below. [Checks](prefix_unaries.py)
+include 2,115 tests of the condition and 440 comparisons
+between two calls and a version sharing a saved block.
+
 **Many slots with different second choices.**
 [Restricting each arm separately](routes.md) gives
 a bound for one callback with any finite number of

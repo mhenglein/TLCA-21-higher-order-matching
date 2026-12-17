@@ -11,7 +11,10 @@ all 285 productive binary and unary tables together.
 extends this to arbitrarily many slots under a finite
 restriction test. [Three slots and a return under g](routes.md#6-why-the-test-matters)
 explain why the direct extension can lose the bound
-variable. The unrestricted case remains open.
+variable. [Testing the unary prefix](prefix_unaries.md)
+repairs that failure for one branching slot and any
+number of unaries under a separate word test. The
+unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
 for one productive parameter with m binary slots. This gives
@@ -102,6 +105,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| One branching slot with any number of unaries | [Test a unary by plugging a constant into the branching slot](prefix_unaries.md). Check first use under g, the two copies at a change of direction and reuse with shorter prefixes. [Checks](prefix_unaries.py) |
 | Many slots with one more slot used per first arm | [Restriction test and count](routes.md). Every arm can be essential even when only two slots are supplied on each call. [Checks](routes.py) |
 | Two slots with no probe condition | [Use the direct probe only when the saved and fresh projections differ](diagonal.md). Check the case where just one alternative needs g, the literal variant and the sufficient lists at a repeat. [Checks](diagonal.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
