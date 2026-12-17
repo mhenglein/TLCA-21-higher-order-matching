@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**When the choice itself needs a link on A.**
+[Paying for a shared choice in time](link_deadlines.md)
+gives a sufficient bound with one distinct link read
+per A projection and the stated first-order inputs.
+The [order test](ordered_events.md) compares the
+positions of tests separately from the order of calls.
+In a four-row example a unary test must run before a
+choice even though it would fail on B.
+
 **Counting positions inside the argument trees.**
 [First reads in a tree](branch_sites.md) gives a
 return bound when the final test and the links
@@ -418,6 +427,12 @@ PY
 ```
 
 ## Where to resume
+
+Check [private copies](link_deadlines.md#5-giving-each-use-a-private-opening)
+when the same link is needed on several lines. Test a single
+slot that first calls a link used only on A and then needs a
+shared choice in a different link. The [order test](ordered_events.md)
+currently keeps one place per slot test on a line.
 
 Check the comparison at [all preceding slots](simultaneous.md#4-the-comparison),
 including those used on a shift. Check the [separate

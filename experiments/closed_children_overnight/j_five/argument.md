@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Choices depending on links on both sides.**
+[Paying in time](link_deadlines.md) gives an ordinary
+proof for first-order links under a single-link condition.
+It uses a [finite order game](ordered_events.md) and
+private copies of earlier calls. The [typed controls](link_deadlines.py)
+include an example requiring two calls. The [order checks](ordered_events.py)
+compare 1,278 systems with small finite models.
+
 **Calls inside calls.** [The argument trees](branch_sites.md)
 give a sufficient bound when earlier choices can be
 needed below a common test of a functional argument.
