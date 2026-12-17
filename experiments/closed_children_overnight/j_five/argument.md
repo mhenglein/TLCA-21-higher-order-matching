@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Off-arm returns through g.** [Using a fresh
+unary](turnaround.md) removes the one-T limit of
+the visible-variable example under an additional
+test on positions in a returning arm. The
+[checks](turnaround.py) include 26 supplies in both
+orientations together and two controls. The X
+and T examples have incompatible demands on
+this particular reply.
+
 **Distinguishing requests after a cycle.** [Visible
 variables](visible.md) give a selector which remains
 usable on recently shifted rows. In the displayed
