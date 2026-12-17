@@ -1,5 +1,23 @@
 # Order five at a fixed target
 
+**The exact number of returns for two fixed readings.**
+[Counting the cut](return_count.md) gives a least total of
+k + 2^k − 1 simultaneous local rows using the single-source
+rules with equal rows identified. Discarding weaker rows
+there gives 2k. One added unary check changes the least
+total to two. This fixes the readings in the first two
+counts. The input itself has a short solution.
+
+**Limits of keeping the same readings.**
+[Two opposite orders](opposite_cut.md) give an exact minimum
+on first-order storage with prescribed readings. Five fixed
+rows force k branching functions together at a specified cut.
+Inserting one unary check per word brings the cost down to one.
+[An alternating chain](alternating.md) needs a fresh branching
+function at every step even with coordinated changes to all
+links. One moving function suffices there. Neither counts
+the least simultaneous returns for the input.
+
 **Replaying a test when its prerequisites pass.**
 [The dependency argument](forest.md) gives a
 bound with two before erasures and any inside
@@ -347,6 +365,11 @@ PY
 ```
 
 ## Where to resume
+
+Try moving the checks in [the fixed readings](opposite_cut.md#5-examples-and-scope)
+while preserving the other demands. Distinguish the number of
+[fresh functions](alternating.md#5-the-fresh-function-is-necessary)
+from the number kept together.
 
 At J with two before erasures check [the tests in a new
 arm](recheck.md#the-new-test), especially when the indices

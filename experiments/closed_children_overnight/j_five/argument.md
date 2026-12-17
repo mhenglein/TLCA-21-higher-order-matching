@@ -4,6 +4,22 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Counting single-source returns.** [A formula](return_count.md)
+counts the local rows themselves for the cut below, even
+when arbitrary first-order inputs replace the written choices.
+[Checks](return_count.py) use 192 possible moves and 3,240
+word and assignment pairs.
+
+**How many choices do fixed readings require?**
+[The cut calculation](opposite_cut.md) proves an exact minimum
+even allowing arbitrary computed first-order functions.
+[Checks](opposite_cut.py) include 609 typed rows and 512 small
+systems of sets. [The four-row chain](alternating.md) forces
+a new branching function at each link, even if all links can
+change together. [Checks](alternating.py) include 268 typed
+rows. These are obstructions for specified forms of the
+witness. Both inputs have short solutions.
+
 **Earlier choices with prerequisites.** [Replaying
 a test](forest.md) gives a sufficient condition
 and a computable bound by comparing histories.
