@@ -1,6 +1,13 @@
 # Order five at a fixed target
 
-**At `J = λg.g (λx.x)`, [two slots per branching
+**At `J = λg.g (λx.x)`, [saving only through the first
+branching slot](short_save.md) gives a return bound for two
+erased before inputs when no pair of erased initial inside
+inputs can return opposite holes.** This allows arbitrary
+callbacks, slot arities and numbers of requests. There is
+no separation test between the two sets of inputs.
+
+**At the same target, [two slots per branching
 callback](diagonal.md) now have a computable return bound
 with arbitrary supplies and request counts.** Each
 parameter binding a branching slot must take one
@@ -158,6 +165,7 @@ Input occurrences and equality tests are counted separately.
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
+| Two erased before inputs, no separation among erased initial inside inputs | [Save a longer path and reuse its first choice](short_save.md). [Checks](short_save.py) include two calls, a failed longer reuse and 33,328 reuse comparisons. |
 | Two erased before inputs with no separating query, any inside inputs | [Union of erased trees](union_probe.md) handles multiple callbacks and arbitrary slots. [Checks](union_probe.py) include 63,504 pairs and a third input needing the same variable under g. |
 | When the other arm uses a letter hidden by g | [Answer the return](turnaround.md). All 26 displayed supplies can occur together, with repetitions. [Checks](turnaround.py) include 1,672 successful applications and two controls. |
 | When the earlier test can fail in both directions | [Read a visible older variable](visible.md). A finite graph tracks which requests can still be told apart. [Checks](visible.py) include a three-call example and two failed alternatives. |

@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two before erasures with no separation among the
+initial inside erasures.** [Using just a saved prefix](short_save.md)
+removes the type tests on callbacks in this case. The
+first placement can follow a longer path than the one
+needed for later reuse. [Checks](short_save.py) include a
+two-call example, an early hit delayed through five
+unaries and 33,328 comparisons at reuse.
+
 **When a sibling needs an earlier choice.**
 [Reading one older variable](common_need.md) avoids
 a new placement if all inside rows needing branching
