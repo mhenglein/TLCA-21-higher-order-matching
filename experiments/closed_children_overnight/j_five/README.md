@@ -1,5 +1,11 @@
 # Order five at a fixed target
 
+**Several linked arguments in one call.** A [finite
+comparison](slot_graph.md) with one before input gives a
+decision and a sufficient return bound for a larger
+family. The supplied inside terms may copy their argument
+and use p. One six-row example needs three calls.
+
 **Several choices and missing calls.** [The graph of
 remaining choices](mask_graph.md) gives a decision,
 an exact least chain length and a computable return
