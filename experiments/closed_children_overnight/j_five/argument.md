@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two slots without a test on the supplies.**
+[Keeping an agreed projection](diagonal.md) gives a
+computable bound at J with arbitrary request counts.
+Each global binding a branching slot takes one callback
+with at most two slots in total. This covers all 285
+productive binary and unary tables in combination.
+[Checks](diagonal.py) include 7,109 successful typed
+applications and 224 examples of two visits.
+
 **Limit of counting at the first decrease.** [Four
 before requests](lost.md) with no earlier move lose
 one conflict at a time. [Six ordered tests](mirrors.md)

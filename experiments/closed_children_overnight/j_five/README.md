@@ -1,7 +1,13 @@
 # Order five at a fixed target
 
-**The general repeated-use case at `J = λg.g (λx.x)` is open
-in this draft.** [One repeated call and a final binary tree](uniform.md)
+**At `J = λg.g (λx.x)`, [two slots per branching
+callback](diagonal.md) now have a computable return bound
+with arbitrary supplies and request counts.** Each
+parameter binding a branching slot must take one
+callback with at most two slots in total. Both slots
+can branch and have different arities. This covers
+all 285 productive binary and unary tables together.
+The unrestricted case remains open in this draft. [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
 for one productive parameter with m binary slots. This gives
 an equivalent bound to seek. [Restarting a callback](retry.md)
@@ -91,6 +97,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| Two slots with no probe condition | [Use the direct probe only when the saved and fresh projections differ](diagonal.md). Check the case where just one alternative needs g, the literal variant and the sufficient lists at a repeat. [Checks](diagonal.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
 | At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
 | Can the extra source test below be dropped? | [A bound on older variables at the first loss](older.md) removes it by changing the witness. [Checks](older.py) cover quiet choices after pruning, two-site moves and all pairs of quiet assignments in the example through five steps. |
@@ -191,7 +198,10 @@ PY
 
 ## Where to resume
 
-For J, review the transfer of whole passing calculations in
+For J, check [using the saved pair again](diagonal.md#6-keeping-the-pair-for-later-uses)
+and the step from [records to a return bound](diagonal.md#7-the-bound).
+Try extending the agreement argument to three or more
+slots using probes on an agreed prefix. Also review the transfer of whole passing calculations in
 [the prefix lemma](offers.md) and the [projection argument](common.md#4-the-projection-argument).
 For different erasures before, check the [binding of the older names](colours.md#precise-invariant-for-the-older-names)
 and the [use of several pieces](promote.md#5-keeping-several-pieces-in-a-word).
