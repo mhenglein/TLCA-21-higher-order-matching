@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One replay in different orders.** [A simultaneous
+comparison](simultaneous.md) permits cycles among the
+preceding slots by comparing all their requirements
+together. The bound applies under two finite checks
+with at most two before erasures. [Checks](simultaneous.py)
+include 35 typed rows and 2,856 histories.
+
 **Counting single-source returns.** [A formula](return_count.md)
 counts the local rows themselves for the cut below, even
 when arbitrary first-order inputs replace the written choices.

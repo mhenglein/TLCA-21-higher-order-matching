@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Rechecking the same slots in different orders.**
+[A simultaneous comparison](simultaneous.md) gives a
+computable sufficient return bound with two before
+erasures under a finite graph test. It handles two
+opposite orders leading to the same arm. Cycles of
+precedence among the slots are allowed.
+
 **The exact number of returns for two fixed readings.**
 [Counting the cut](return_count.md) gives a least total of
 k + 2^k − 1 simultaneous local rows using the single-source
@@ -365,6 +372,10 @@ PY
 ```
 
 ## Where to resume
+
+Check the comparison at [all preceding slots](simultaneous.md#4-the-comparison),
+including those used on a shift. Try separating the
+sets of required older variables at one vertex.
 
 Try moving the checks in [the fixed readings](opposite_cut.md#5-examples-and-scope)
 while preserving the other demands. Distinguish the number of
