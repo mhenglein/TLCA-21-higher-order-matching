@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Any number of distinguishable inside inputs.** With two
+before erasures, [a choice on each subset](vectors.md)
+bounds simultaneous returns under a finite test on
+the supplies. A later branch may read an older choice
+which the first branch never consulted. The test can
+still fail on one binary and one unary slot.
+
 **A choice on some returns.** For two before erasures
 and two sets of inside inputs, [domains of earlier
 choices](domains.md) allow a unary slot to miss before.
@@ -180,6 +187,7 @@ Input occurrences and equality tests are counted separately.
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
+| Many distinguishable inside inputs and a later dependency | [Vectors of directions](vectors.md) use separate records per subset. [Checks](vectors.py) include 130,052 comparisons, five typed requests and a failed certificate. |
 | A choice that works on only some returns | [Domains](domains.md) permit missing unary identities. [Checks](domains.py) include two generations of choices and 16,900 order tests. |
 | Two sets of inside inputs with a separation between them allowed | [A choice for each set](individual.md) with two finite conditions on calls. [Checks](individual.py) cover an earlier miss, a ternary slot and 55,968 comparisons with two saved blocks. |
 | Two erased before inputs, no separation among erased initial inside inputs | [Save a longer path and reuse its first choice](short_save.md). [Checks](short_save.py) include two calls, a failed longer reuse and 33,328 reuse comparisons. |
@@ -295,7 +303,11 @@ PY
 
 ## Where to resume
 
-For J, check [using the saved pair again](diagonal.md#6-keeping-the-pair-for-later-uses)
+At J with two before erasures, check [inheritance on
+a subset](vectors.md#6-how-many-labels-are-possible).
+At the [failed scan](vectors.md#8-a-limit-and-checks)
+test a shorter prefix when an older label is unavailable.
+For more before erasures, check [using the saved pair again](diagonal.md#6-keeping-the-pair-for-later-uses)
 and the step from [records to a return bound](diagonal.md#7-the-bound).
 Try [the return through three slots](routes.md#6-why-the-test-matters)
 when the last call revisits an earlier arm. Also review the transfer of whole passing calculations in

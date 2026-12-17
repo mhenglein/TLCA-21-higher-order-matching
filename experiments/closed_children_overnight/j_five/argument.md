@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Any number of initial inside requests.**
+[A choice on each subset](vectors.md) gives a
+computable return bound for two before erasures
+under a finite test. A later branching probe may
+consult a new older variable. [Checks](vectors.py)
+include a five-request example and a failure of
+the scan test with only two slots.
+
 **When a choice is available on only some returns.**
 [Domains of earlier choices](domains.md) give a bound
 for two before erasures and two sets of initial inside
