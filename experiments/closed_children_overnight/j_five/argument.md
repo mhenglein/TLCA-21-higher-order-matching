@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Recovering a hidden branch.** [The common tree](common_arm.md)
+gives the missing reply when the first choices can
+be supplied by a common term on the relevant inputs.
+This includes both reflections of each earlier example.
+[Checks](common_arm.py) include 14,228 comparisons
+and all 12 previously missed stops in the tested shapes.
+
 **Two kinds of departure together.** [Using a previous
 arm](previous_arm.md) gives a sufficient bound with one
 branching slot under a test on the supplies and a
