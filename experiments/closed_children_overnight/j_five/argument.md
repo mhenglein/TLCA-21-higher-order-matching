@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A change of order in both directions.**
+[A test in just one arm](arm_monitor.md) treats
+alternating calls under a finite condition on paths.
+[Checks](arm_monitor.py) include a three-call term
+and a common-arm failure.
+
 **Sharing a unary slot.** [Tests for older variables](ordered_tags.md)
 handle the shared initial unary for two groups and
 allow a change of order subject to a fixed priority.

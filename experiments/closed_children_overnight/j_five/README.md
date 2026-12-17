@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Changing the order in both directions.**
+[Waiting for a particular arm](arm_monitor.md)
+gives a return bound at J with two before erasures
+and arbitrary inside count under a finite test.
+There is a three-call example with alternating
+dependencies. Sharing the same arm can defeat the test.
+
 **When two inputs need the same unary slot.**
 [Comparing older variables](ordered_tags.md) gives a
 bound for two before erasures and two groups of inside
@@ -319,7 +326,8 @@ PY
 
 ## Where to resume
 
-At J with two before erasures, check [inheritance on
+At J with two before erasures check [the same-arm failure](arm_monitor.md#5-a-remaining-obstruction) and [the priority count](ordered_tags.md#6-counting-saved-choices).
+Also check [inheritance on
 a subset](vectors.md#6-how-many-labels-are-possible).
 The [prefix version](prefix_cost.md)
 handles the previous failure. Check what happens when
