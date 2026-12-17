@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**A choice on some returns.** For two before erasures
+and two sets of inside inputs, [domains of earlier
+choices](domains.md) allow a unary slot to miss before.
+Three inside tests suffice. The argument gives a
+finite bound by keeping both earlier directions after
+the first change. It includes a case where no choice
+works on a whole set of returns.
+
 **Two distinguishable sets of inside inputs.** At J with
 two before erasures, [a choice for each set](individual.md)
 gives a return bound under two finite tests on the
@@ -172,6 +180,7 @@ Input occurrences and equality tests are counted separately.
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
+| A choice that works on only some returns | [Domains](domains.md) permit missing unary identities. [Checks](domains.py) include two generations of choices and 16,900 order tests. |
 | Two sets of inside inputs with a separation between them allowed | [A choice for each set](individual.md) with two finite conditions on calls. [Checks](individual.py) cover an earlier miss, a ternary slot and 55,968 comparisons with two saved blocks. |
 | Two erased before inputs, no separation among erased initial inside inputs | [Save a longer path and reuse its first choice](short_save.md). [Checks](short_save.py) include two calls, a failed longer reuse and 33,328 reuse comparisons. |
 | Two erased before inputs with no separating query, any inside inputs | [Union of erased trees](union_probe.md) handles multiple callbacks and arbitrary slots. [Checks](union_probe.py) include 63,504 pairs and a third input needing the same variable under g. |

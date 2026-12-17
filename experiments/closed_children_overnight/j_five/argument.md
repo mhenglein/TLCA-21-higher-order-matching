@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**When a choice is available on only some returns.**
+[Domains of earlier choices](domains.md) give a bound
+for two before erasures and two sets of initial inside
+inputs under three finite tests on calls. The quiet
+assignments can miss at unary slots. [Checks](domains.py)
+include a needed change of direction and a crossing
+of unary and branching slots where the comparison fails.
+
 **Two sets of inside inputs.** [A different choice for each set](individual.md)
 handles two before erasures under two finite conditions
 on calls. At a later step an older name can miss where
