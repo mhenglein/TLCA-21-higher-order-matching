@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A different set of inputs per reply.**
+[The dependency graph](reply_inputs.md) gives a sufficient
+bound when the earlier five-input test cycles. The
+[checks](reply_inputs.py) include 112 open readings and
+a harder six-input example where both arrows remain.
+
 **An order on the before inputs.** [A uniform query](choice_order.md)
 handles opposite inside orders under a condition on when
 choices first occur under g and a test for exits. Its
