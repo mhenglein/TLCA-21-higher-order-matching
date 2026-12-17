@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Reusing the joint call on a new return.**
+[Rechecking an earlier choice](recheck.md) removes
+the extra quiet assumption below. Two initial
+conditional choices suffice for two before erasures
+and two groups of inside inputs, allowing arbitrary
+other supplies. Their availability remains a condition.
+
 **When both groups use the same arm.**
 [Two conditional choices](anchors.md) give a bound
 for two before erasures and two groups of inside
@@ -333,7 +340,10 @@ PY
 
 ## Where to resume
 
-At J with two before erasures check [the same-arm failure](arm_monitor.md#5-a-remaining-obstruction) and [the priority count](ordered_tags.md#6-counting-saved-choices).
+At J with two before erasures check [the tests in a new
+arm](recheck.md#the-new-test), especially when the indices
+seeing a projection shrink. Try removing [the two initial
+calls](anchors.md#two-initial-calls). Check [the same-arm failure](arm_monitor.md#5-a-remaining-obstruction) and [the priority count](ordered_tags.md#6-counting-saved-choices).
 Also check [inheritance on
 a subset](vectors.md#6-how-many-labels-are-possible).
 The [prefix version](prefix_cost.md)

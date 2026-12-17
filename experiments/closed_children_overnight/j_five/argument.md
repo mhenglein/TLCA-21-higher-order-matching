@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Reusing a joint block in place of the extra call.**
+[Rechecking an earlier choice](recheck.md) removes
+the extra quiet test. [Checks](recheck.py) include
+a typed case needing a shift, 28,176 assignments
+in chains and 14,084 comparisons at reuse.
+
 **Two initial choices used at particular arms.**
 [Conditional choices](anchors.md) give a bound under
 two finite conditions without an order or late-tag
