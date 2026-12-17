@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A choice that can be lost.** [Using the earlier test](saved_test.md)
+recovers a usable answer even when the earlier slot
+itself misses. A graph counts how often an intervening
+call can spoil this. Acyclicity and the separate all-main
+test suffice. [Checks](saved_test.py) include 2,700
+positive assignments and an actual loss at a later shift.
+
 **Recovering a hidden branch.** [The common tree](common_arm.md)
 gives the missing reply when the first choices can
 be supplied by a common term on the relevant inputs.

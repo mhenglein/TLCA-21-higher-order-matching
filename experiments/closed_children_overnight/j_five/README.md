@@ -33,6 +33,10 @@ departures together under a further test. One reflected
 example prevents the required common reply. [Recovering
 the common tree](common_arm.md) handles that example
 as well when the first arm passes a probe test.
+[Remembering the earlier test](saved_test.md) handles
+supplies that can miss as well as change direction.
+It gives a bound when the dependencies between
+saved choices have no cycle and the all-main test passes.
 The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
@@ -124,6 +128,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| When an earlier branching slot can miss | [Use the test that succeeded there](saved_test.md). A graph bounds the number of replacements. [Checks](saved_test.py) include a failure after an intervening call. |
 | When a pruning hides the saved stop | [Restore the older choices](common_arm.md). The reflected examples now pass together. [Checks](common_arm.py) include retaining and dropping an older raw selector. |
 | When departures before and below g occur together | [Choose using a previous arm](previous_arm.md). One raw slot per pattern of early choices and a limit on the common reply. [Program](previous_arm.py) |
 | When another branch is taken before g | [First departure](first_exit.md). A split with arbitrarily many slots and no need to predict how far a return will go. [Checks](first_exit.py) include two returns through the first arm and five losses below g. |
