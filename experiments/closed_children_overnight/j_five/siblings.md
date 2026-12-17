@@ -27,8 +27,9 @@ a short path. If another row needs a fresh constant hit
 there, take that hit **before** consulting the saved slot.
 Section 6 gives a case where this change is necessary for
 the stated construction, and a different one where it
-does not suffice. The latter involves a projection, not
-just a hit.
+does not suffice. The latter involves a projection.
+[Changing arguments at storage](outer_siblings.md)
+handles that example and gives a further theorem.
 
 This is a mathematical draft with [bounded checks](siblings.py).
 It has no independent review or Lean verification.

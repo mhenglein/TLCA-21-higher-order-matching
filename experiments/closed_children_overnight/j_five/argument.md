@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Fixed arguments at storage.** [Using different
+outer and inner arguments](outer_siblings.md) repairs the
+miss-to-projection example. With two erased before inputs
+one callback per global can have a branching slot and
+any number of unary and ground slots, with any number
+of separate one-slot callbacks. [Checks](outer_siblings.py)
+include the simple repair and 226,366 reuse comparisons.
+
 **One active callback among several.** [Putting the
 fresh constant first](siblings.md) lets a saved block
 serve different partial applications. The probe condition
