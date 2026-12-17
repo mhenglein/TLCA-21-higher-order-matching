@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Limit of counting at the first decrease.** [Four
+before requests](lost.md) with no earlier move lose
+one conflict at a time. [Six ordered tests](mirrors.md)
+force n distinct older variables for all replacements
+of the n side terms. Changing the terminal expression
+avoids the bound. The [first checks](lost.py) and
+[second checks](mirrors.py) include the alternative
+solutions and the two track orders.
+
 **Removing the extra source condition.** [Changing
 the answer at the first loss](older.md) gives a
 computable bound with the read test alone. This

@@ -15,6 +15,10 @@ The test on reads alone gives a bound for arbitrary
 arities and callback counts. It permits **251 of 285**
 productive binary and unary tables together, including
 all eight missed by the next test.
+[Four fixed requests](lost.md) show why that proof needs
+to follow the reads. With [six ordered tests](mirrors.md),
+even changing every side term can leave an unbounded
+count when the main expression is fixed.
 [Testing the first slot and saving a pair](filtering.md)
 gives a bound with arbitrary request counts and two
 positive slot arities under a probe test on the supplies.
@@ -90,6 +94,7 @@ Input occurrences and equality tests are counted separately.
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
 | At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
 | Can the extra source test below be dropped? | [A bound on older variables at the first loss](older.md) removes it by changing the witness. [Checks](older.py) cover quiet choices after pruning, two-site moves and all pairs of quiet assignments in the example through five steps. |
+| Can every conflict be counted at the first decrease? | [Fixed requests](lost.md) lose one per call without a possible earlier move. [Forcing different names](mirrors.md) survives arbitrary changes to side terms. Moving the tests to the terminal avoids the lower bound. [Checks](lost.py) and [ordered tests](mirrors.py) |
 | Opposite choices made only under g | [Counting at the last conflict](late.md) permits 251 of the 285 productive binary and unary tables for the read test, including all eight missed by the next probe. This first proof also tests sources or paths. [Checks](late.py) include unboundedly many incomparable sites in longer solutions of one fixed list. |
 | Two slots per callback, both possibly branching, one callback per higher parameter | [Test whether the second slot also works alone](filtering.md) for a bound with any number of requests. [Checks](filtering.py) include saving once for two calls in either order and three simplifications that lose hits. |
 | Two slots and any number of requests | [Using a probe after the first slot](bare.md) works if one slot is never required at a leading g. [Checks](bare.py) include two products at J and the cases lost in each orientation. |

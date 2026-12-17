@@ -567,9 +567,15 @@ inside list. It makes no assertion that A would
 hit on later shifts from before. Use the following
 induction down the prefix.
 
-* Keep the before continuations and their trimmed
-  quiet entries at later bindings. On the new
-  unary variables use the promises. For each before
+* Keep the before continuations. At **each binding
+  trim again on the reassembled arguments**. The
+  former vectors still give met moves there by
+  reassembly, but a projection formerly used could
+  have become redundant in the new lower answer.
+  Its removal is another cut, turning applications
+  of this projection to b. It does not change the
+  quiet success or its tags. On the new unary
+  variables use the promises. For each before
   reading a replacement already made has the effect
   of a cut to b on mismatches and the old projection
   otherwise. Thus on specializing the older entries,
@@ -584,8 +590,10 @@ induction down the prefix.
   a new surviving g or change the surviving site,
   by the tag calculation. Darken the head and
   siblings as before. Apply fact 2 of section 2.
-  The same trimmed quiet choice works with **new**
-  shifted tests met by the changed arguments.
+  The trim for the reassembled application, computed
+  before the incoming cuts, still works with **new**
+  shifted tests met by the changed arguments. It
+  can only lose entries from the vector in section 4.
   On this quiet child the former result was pruned
   and still succeeds. Hence every surviving tag
   there is from the same old reading. In particular
@@ -796,7 +804,12 @@ In 468 the **former shifted list** has a lost
 test. The check verifies sufficiency against all
 45 before values after recalculating the list.
 This includes supplies failing (L), since the
-pruning fact itself needs no (L).
+pruning fact itself needs no (L). As a control,
+keeping an untrimmed quiet vector can be insufficient
+even with all the new shifted positives. There are
+80 such entries, all at supplies failing (L).
+The proof uses the trim throughout and does not
+require a converse for the untrimmed vectors.
 
 The typed checks include 36 tagged successes, 126
 deletions and 12 packed products at J for the

@@ -3,7 +3,8 @@ from collections import Counter
 from itertools import product
 
 from catalogue import BEFORE, catalogue, moves
-from late import triples
+from arms import direction
+from late import probe, triples
 from replay import G, I, J, K, S, arrow, lam, normal, o, order, pack
 from rows import C, N, P, Y, at, left, read, right
 from support import check_row
@@ -23,7 +24,10 @@ def trim(t, d):
 def trimmed():
     states = triples()
     stats = Counter()
-    for a, _, _ in catalogue():
+    stale = Counter()
+    for a, y, _ in catalogue():
+        j = direction(y)
+        lost = bool(j and a[probe(j, True)] and not a[probe(j, False)])
         win = frozenset(t for t in BEFORE if a[t])
         for t, u, _ in states:
             if t not in win or u not in win:
@@ -41,6 +45,12 @@ def trimmed():
                 assert u & at(*e) and trim(u, e) == d
                 changed = any(not u & at(*x, 1) for x in tests)
                 stats[e != d, changed] += 1
+                if e != d:
+                    strong = at(*e) | ((u >> N) << N)
+                    if any(strong & v == strong and v not in win for v in BEFORE):
+                        stale[lost, e, d] += 1
+    assert stale == {(True, (2, 2), (2, 0)): 40, (True, (3, 2), (3, 0)): 40}
+    print('insufficient untrimmed choices', sum(stale.values()))
     print('trimmed quiet choices, lost shifted list', dict(stats))
     assert stats == {(False, False): 18189, (True, False): 1589,
                      (False, True): 376, (True, True): 92}
