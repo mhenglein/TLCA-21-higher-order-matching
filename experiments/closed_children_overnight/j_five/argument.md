@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Distinguishing requests after a cycle.** [Visible
+variables](visible.md) give a selector which remains
+usable on recently shifted rows. In the displayed
+family with m A′ requests and one T, at most m
+raw placements are needed while the before set
+is fixed. [Checks](visible.py) include 75 disappearing
+tags and four versions of a three-call example.
+
 **A choice that can be lost.** [Using the earlier test](saved_test.md)
 recovers a usable answer even when the earlier slot
 itself misses. A graph counts how often an intervening

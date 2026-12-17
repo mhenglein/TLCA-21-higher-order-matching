@@ -37,6 +37,9 @@ as well when the first arm passes a probe test.
 supplies that can miss as well as change direction.
 It gives a bound when the dependencies between
 saved choices have no cycle and the all-main test passes.
+[Using a variable still read before g](visible.md)
+handles cycles as well under a new finite test. With
+one T it allows any number of A′ requests.
 The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
@@ -128,6 +131,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| When the earlier test can fail in both directions | [Read a visible older variable](visible.md). A finite graph tracks which requests can still be told apart. [Checks](visible.py) include a three-call example and two failed alternatives. |
 | When an earlier branching slot can miss | [Use the test that succeeded there](saved_test.md). A graph bounds the number of replacements. [Checks](saved_test.py) include a failure after an intervening call. |
 | When a pruning hides the saved stop | [Restore the older choices](common_arm.md). The reflected examples now pass together. [Checks](common_arm.py) include retaining and dropping an older raw selector. |
 | When departures before and below g occur together | [Choose using a previous arm](previous_arm.md). One raw slot per pattern of early choices and a limit on the common reply. [Program](previous_arm.py) |
