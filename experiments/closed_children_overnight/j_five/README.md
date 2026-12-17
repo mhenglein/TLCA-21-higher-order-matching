@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Several choices and missing calls.** [The graph of
+remaining choices](mask_graph.md) gives a decision,
+an exact least chain length and a computable return
+bound for any nonempty list of the indicated calls.
+The final tests can have arbitrary first-order trees.
+In one example four unary positions need five calls.
+
 **A shortest path with opposite orders.** For the
 [parameter family in the distance argument](distance.md)
 the shortest distance d is exactly the least length

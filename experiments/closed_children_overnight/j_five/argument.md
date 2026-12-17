@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Several earlier choices together.** The [graph
+on sets of positions](mask_graph.md) allows any
+selection of the displayed calls and arbitrary terminal
+trees with g at their before roots. [Checks](mask_graph.py)
+include two links and a terminal choice sharing one call.
+
 **When the input determines the length of the chain.**
 [The distance theorem](distance.md) gives an exact
 decision for a family of alternating demands, and
