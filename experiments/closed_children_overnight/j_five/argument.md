@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Separate costs at one arm.** [The component test](components.md)
+only needs inheritance for dependencies on cycles.
+With two before erasures it gives a computable sufficient
+return bound, including the family with one distinguished
+inside input stated there. [Checks](components.py)
+include 648 typed probes and a history where unrestricted
+use of this comparison would keep making labels.
+
 **One replay in different orders.** [A simultaneous
 comparison](simultaneous.md) permits cycles among the
 preceding slots by comparing all their requirements

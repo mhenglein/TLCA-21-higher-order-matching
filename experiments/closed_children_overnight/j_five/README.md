@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Different requirements at a shared arm.**
+[The component argument](components.md) gives a
+sufficient return bound with two before erasures
+under a finite test. It allows one input to require
+an earlier choice at an arm where another needs none.
+Only dependencies on cycles need the inheritance check.
+
 **Rechecking the same slots in different orders.**
 [A simultaneous comparison](simultaneous.md) gives a
 computable sufficient return bound with two before
@@ -374,8 +381,10 @@ PY
 ## Where to resume
 
 Check the comparison at [all preceding slots](simultaneous.md#4-the-comparison),
-including those used on a shift. Try separating the
-sets of required older variables at one vertex.
+including those used on a shift. Check the [separate
+requirements](components.md#3-why-the-comparison-works)
+and try handling the [alternating dependencies](components.md#6-a-limit-of-the-proof)
+without storing every label.
 
 Try moving the checks in [the fixed readings](opposite_cut.md#5-examples-and-scope)
 while preserving the other demands. Distinguish the number of
