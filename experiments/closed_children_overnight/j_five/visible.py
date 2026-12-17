@@ -218,6 +218,12 @@ RHS = arrow(*(TYPES*3), o)
 
 
 def source(i, b):
+    if i == 5:
+        return supply(('B', L, D), b)
+    if i == 6:
+        return supply(('V', D, (ID, D)), b)
+    if i == 7:
+        return supply(('B', R, D), b)
     if i >= 3:
         return lam([CT], lambda c: c(proj(2, i-3), K(b), K(b)))
     return supply(TURN if i == 0 else WIDE, b)
@@ -236,6 +242,12 @@ def example(i, b, g):
             return x(a[1](a[-1](b)), f(e[1](e[-1](b)), end))
         if i == 2:
             return y(d[1](f(e[1](d[-1](b)), e[-1](b))), g(d[-1]))
+        if i == 5:
+            return a[1](d[1](e[1](g(lam([o], lambda z: x(y(f(z, b), b), b))))))
+        if i == 6:
+            return g(lam([o], lambda z: a[1](d[1](e[1](z)))))
+        if i == 7:
+            return g(I)
         def body(z):
             for p in f, y, x:
                 z = p(z, b) if i == 3 else p(b, z)
@@ -269,18 +281,36 @@ def scheme(how):
 
 def examples():
     records = []
+    def probe(i, use_r, use_f):
+        def run(b, g):
+            def term(f, r, t):
+                x = g(I)
+                if use_f:
+                    x = f(x, b)
+                return r(x) if use_r else x
+            return source(i, b)(lam(TYPES, term))
+        return lam([o, G], run)
+    check_row(probe(5, True, True), True)
+    check_row(probe(5, False, True), False)
+    check_row(lam([o, G], lambda b, g: source(6, b)(
+        lam(TYPES, lambda f, r, t: g(r)))), True)
+    for s in (('V', D, (ID, D)), ('B', L, D), ('B', R, D)):
+        for k in callbacks(True):
+            if value(s, k):
+                kind, _, q, _ = route(s, k)
+                assert kind == PATH and q[0] in (D, s[1])
     for how, expected in (('plain', ()), ('marked', ()), ('old', (2,)),
                           ('swap', (0, 1))):
         m = scheme(how)
         assert order(m.ty) == 5
         def row(i):
             return lam([o, G], lambda b, g: m(source(i, b), example(i, b, g)))
-        rows = [row(i) for i in range(5)]
+        rows = [row(i) for i in range(8)]
         for i, t in enumerate(rows):
             check_row(t, i not in expected)
         assert (normal(pack(rows)) == normal(J)) == (not expected)
         records.append((how, len(rows)-len(expected)))
-    print('3 calls, 5 requests', records)
+    print('3 calls, 8 requests', records)
 
 
 if __name__ == '__main__':

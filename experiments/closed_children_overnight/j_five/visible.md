@@ -8,7 +8,8 @@ with a binary slot f and two unary slots r,t. Allow
 
 * arbitrarily many copies of the supply A′ below,
 * at most one request with supply T,
-* arbitrarily many literal requests at L and R.
+* arbitrarily many literal requests at L and R,
+* arbitrarily many copies of B, B′ and N below.
 
 The restrictions are on the erasures of the supplies.
 [Section 6](#6-a-family-with-a-cycle) specifies the other
@@ -18,7 +19,10 @@ constant b at the appropriate arity.
 
 ```text
 A′ c = c L (K (c R D (λx.c L I (K x)))) (K (c D D I))
-T  c = c L (λx.c R D (K x)) D .
+T  c = c L (λx.c R D (K x)) D
+B  c = c D (K (c L I D)) D
+B′ c = c D (K (c R I D)) D
+N  c = c D I D .
 ```
 
 In the [earlier example](saved_test.md#6-an-extra-invocation-at-a-miss)
@@ -26,6 +30,11 @@ there was at most **one** A′. With two, a choice could
 be lost in either direction, so that the earlier graph
 has a cycle. A [three-call calculation](#7-three-calls)
 shows a loss on actual terms and how to avoid it.
+
+The older [unary prefix test](prefix_unaries.md#1-conventions-and-the-word-tests)
+already handles the subfamily without B, B′ and N.
+Adding B and N defeats that test. The distinction
+is explained in section 6.
 
 The general result here is a [finite test](#5-the-finite-test-and-the-bound)
 for one branching slot and any number of unary slots.
@@ -507,11 +516,11 @@ alternatives and add bounds for simultaneous lists.
 Use one branching y with f binary and two unaries
 r,t. Call the m requests with A′ in the introduction
 the A requests. Use at most one T and any numbers
-of the literals `c L D D` and `c R D D`. Other globals
-can take a single callback with only ground and
+of B, B′, N and the literals `c L D D` and `c R D D`.
+Other globals can take a single callback with only ground and
 unary slots. Also allow globals with multiple such
 callbacks provided their erasure is constant b on
-every R literal request.
+every R literal request and every B′ request.
 
 The [all-main test](saved_test.md#6-an-extra-invocation-at-a-miss)
 holds. For both A′ and T an arm can be reached
@@ -521,7 +530,23 @@ r at D. A first t invokes the callback at f=D.
 For T, t is D and a first r again repeats at
 r=D. On R only t can take the reading back to
 L, so the common off-arm reply is the saved t
-applied to b.
+applied to b. B and B′ can read only L and only
+R respectively at f. N cannot read either arm.
+All three have Path only and none needs an
+off-arm reply.
+
+To compare with the unary prefix test, take its
+set of retained unary indices empty on A′, T
+and the two literals alone. The empty-word
+probe always selects an arm, and any possible
+first use of f under g selects exactly that arm
+as shown below. With N present the test
+excludes retaining r since N succeeds on
+`λf r t.g r`. But B selects L on the probe
+with prefix r, and misses on the empty prefix.
+Thus B requires retaining r, an incompatible
+condition. This is a failure of that sufficient
+test only.
 
 Here are the needed facts about the before paths.
 
@@ -546,9 +571,9 @@ Here are the needed facts about the before paths.
   through another g. These observations use
   the long form with repeated queries reduced.
 
-If Q contains no R literal the agreement test
-therefore suffices. Otherwise that literal is
-always Path, and a multiple-callback global as
+If Q contains neither an R literal nor B′ the
+agreement test therefore suffices. Otherwise
+one of these requests is always Path, and a multiple-callback global as
 above cannot keep Q. Thus when Q stays unchanged
 an Exit at y requires a simultaneous Late by
 rule 1. T itself can never be Exit on such a
@@ -609,9 +634,15 @@ A₁     F (a (s b)) (f (r (t b)) (g (λx.s (t x))))
 A₂     H (d (f (r (v b)) (t b))) (g v)
 L      g (λx.F (H (f x b) b) b)
 R      g (λx.F b (H b (f b x)))
+B      a (d (r (g (λx.F (H (f x b) b) b))))
+N      g (λx.a (d (r x)))
+B′     g I
 ```
 
-The R erasure of e is b. Each row gives `g I`.
+The erasure of e at R and B′ is b. Each row gives `g I`.
+In B each prefix unary calls back at L with
+that unary identity. N uses all three identities
+for the first time under g. B′ ignores the slots.
 For example at T each active layer reads L and
 transmits through t on R under g. With the A′
 supply the active switch reads L through r,
@@ -632,8 +663,8 @@ Now use section 4 on just the third call. For
 its selector at L, with outer hole u and fresh
 hole w, take a copy of the **third call** in
 which F has become `K₂ (F w u)`. This chooses
-fresh on T and outer on A₁. The two literals
-need neither answer. At the A₂ shifted test the
+fresh on T and outer on A₁. The two literals,
+B, B′ and N need neither answer. At the A₂ shifted test the
 selector returns p, since F is absent and the
 current call already gives p. This is the
 construction of section 3 on one visible slot.
@@ -672,15 +703,16 @@ for 23 supplies with one binary slot and two unaries.
   replies at an optional Exit and misses on Path.
 * For one, two and three A requests with T, it
   explores the edge updates of section 6. It
-  omits the literal coordinates, using the R
+  omits the Path-only coordinates, using the R
   literal only to force a loss with Exit and no
   Late. It checks respectively 4, 33 and 601
   reachable states and maximum costs 1, 2 and 3.
-* It checks the 20 typed rows of section 7 in four
+* It checks the conflicting prefix requirements
+  and the 32 typed rows of section 7 in four
   versions, and normalizes their four products at
-  J. In the two positive versions all five rows
-  pass. The two negative controls pass four and
-  three respectively.
+  J. In the two positive versions all eight rows
+  pass. The two negative controls pass seven and
+  six respectively.
 
 The program tests the mechanisms. It does not
 implement the general decision procedure or
