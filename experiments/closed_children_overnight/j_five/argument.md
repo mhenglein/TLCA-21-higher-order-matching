@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A projection reading several links.**
+[An ordered word of link visits](linked_trees.md)
+and [one ordered line per split](one_line.md)
+give a bound with two before inputs under the
+stated coverage and supply tests. The [checks](one_line.py)
+include common positions needing opposite orders.
+The [example family](linked_trees.py) includes
+a pair differing only in which of two links is used first.
+
 **Choices depending on links on both sides.**
 [Paying in time](link_deadlines.md) gives an ordinary
 proof for first-order links under a single-link condition.

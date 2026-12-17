@@ -1,5 +1,16 @@
 # Order five at a fixed target
 
+**Several links for a single choice.** [The linked
+trees argument](linked_trees.md) allows functional
+links and final arguments. It gives a sufficient
+return bound for two before inputs under the root,
+chain, comparison and final coverage tests.
+[One line at a time](one_line.md) handles the
+order of several links read by one projection.
+In [a four-row family](linked_trees.md#6-reversing-two-calls-changes-the-answer)
+reversing two calls changes the answer for all
+witnesses.
+
 **When the choice itself needs a link on A.**
 [Paying for a shared choice in time](link_deadlines.md)
 gives a sufficient bound with one distinct link read
@@ -428,11 +439,12 @@ PY
 
 ## Where to resume
 
-Check [private copies](link_deadlines.md#5-giving-each-use-a-private-opening)
-when the same link is needed on several lines. Test a single
-slot that first calls a link used only on A and then needs a
-shared choice in a different link. The [order test](ordered_events.md)
-currently keeps one place per slot test on a line.
+Check [combining separate schedules](one_line.md#6-combining-all-the-writings)
+and [the word extraction](linked_trees.md#4-why-arbitrary-successful-syntax-gives-these-data)
+for a choice depending on several earlier tests.
+Try admitting a final argument needed only on B.
+The [one-mark calculation](link_deadlines.md) has
+an obstruction in the [two-link example](linked_trees.md#6-reversing-two-calls-changes-the-answer).
 
 Check the comparison at [all preceding slots](simultaneous.md#4-the-comparison),
 including those used on a shift. Check the [separate
