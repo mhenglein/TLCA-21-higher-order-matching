@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One active callback among several.** [Putting the
+fresh constant first](siblings.md) lets a saved block
+serve different partial applications. The probe condition
+holds automatically with ground arguments in the other
+positions. [Checks](siblings.py) include 116,470 reuse
+comparisons and a failed change from a miss to a projection.
+
 **Two before inputs and any inside inputs.** [Union of
 erased trees](union_probe.md) forces a separating query or
 a smaller problem at the first disagreement. This gives

@@ -48,6 +48,9 @@ give a return bound with **arbitrary inside inputs**,
 callback counts and slot arities. A [three-input
 example](union_probe.md#6-two-checks-and-a-limit) shows
 where this proof needs another step.
+[Several callbacks](siblings.md) can use a common
+saved block even when the other arguments change a miss
+to a hit. A change to a projection needs more care.
 The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
@@ -139,6 +142,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
 | Two erased before inputs with no separating query, any inside inputs | [Union of erased trees](union_probe.md) handles multiple callbacks and arbitrary slots. [Checks](union_probe.py) include 63,504 pairs and a third input needing the same variable under g. |
 | When the other arm uses a letter hidden by g | [Answer the return](turnaround.md). All 26 displayed supplies can occur together, with repetitions. [Checks](turnaround.py) include 1,672 successful applications and two controls. |
 | When the earlier test can fail in both directions | [Read a visible older variable](visible.md). A finite graph tracks which requests can still be told apart. [Checks](visible.py) include a three-call example and two failed alternatives. |
