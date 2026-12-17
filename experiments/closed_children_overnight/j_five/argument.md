@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Calls inside calls.** [The argument trees](branch_sites.md)
+give a sufficient bound when earlier choices can be
+needed below a common test of a functional argument.
+The [checks](branch_sites.py) include two addresses in
+one link and repeated calls to one final argument.
+
 **Several tests in one argument.** [A single comparison
 with the before call](slot_graph.md) gives all required
 prefix tests by marking one leaf. The [checks](slot_graph.py)

@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Counting positions inside the argument trees.**
+[First reads in a tree](branch_sites.md) gives a
+return bound when the final test and the links
+can themselves take functions. It permits calls
+inside arguments to the same function. The proof
+still needs specific before forms and a comparison
+between the inside inputs and one before input.
+
 **Several linked arguments in one call.** A [finite
 comparison](slot_graph.md) with one before input gives a
 decision and a sufficient return bound for a larger
