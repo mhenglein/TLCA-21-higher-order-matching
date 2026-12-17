@@ -43,6 +43,11 @@ one T it allows any number of A′ requests.
 [Answering a return with the fresh unary](turnaround.md)
 removes the one-T limit in that family and allows both
 reflections. Two further supplies need incompatible replies.
+[Two before inputs that cannot return opposite holes](union_probe.md)
+give a return bound with **arbitrary inside inputs**,
+callback counts and slot arities. A [three-input
+example](union_probe.md#6-two-checks-and-a-limit) shows
+where this proof needs another step.
 The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
@@ -134,6 +139,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| Two erased before inputs with no separating query, any inside inputs | [Union of erased trees](union_probe.md) handles multiple callbacks and arbitrary slots. [Checks](union_probe.py) include 63,504 pairs and a third input needing the same variable under g. |
 | When the other arm uses a letter hidden by g | [Answer the return](turnaround.md). All 26 displayed supplies can occur together, with repetitions. [Checks](turnaround.py) include 1,672 successful applications and two controls. |
 | When the earlier test can fail in both directions | [Read a visible older variable](visible.md). A finite graph tracks which requests can still be told apart. [Checks](visible.py) include a three-call example and two failed alternatives. |
 | When an earlier branching slot can miss | [Use the test that succeeded there](saved_test.md). A graph bounds the number of replacements. [Checks](saved_test.py) include a failure after an intervening call. |

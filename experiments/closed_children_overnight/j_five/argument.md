@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two before inputs and any inside inputs.** [Union of
+erased trees](union_probe.md) forces a separating query or
+a smaller problem at the first disagreement. This gives
+a bound in the absence of such a query, for arbitrary
+arities and callbacks. [Checks](union_probe.py) include
+63,504 pairs and a three-input limit.
+
 **Off-arm returns through g.** [Using a fresh
 unary](turnaround.md) removes the one-T limit of
 the visible-variable example under an additional
