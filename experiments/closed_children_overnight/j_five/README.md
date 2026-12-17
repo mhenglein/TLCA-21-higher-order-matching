@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**Two distinguishable sets of inside inputs.** At J with
+two before erasures, [a choice for each set](individual.md)
+gives a return bound under two finite tests on the
+supplied functions. This allows any two inside inputs
+when those tests pass. The example needs a choice
+which no fixed global expression can give.
+
 **At `J = λg.g (λx.x)`, [saving only through the first
 branching slot](short_save.md) gives a return bound for two
 erased before inputs when no pair of erased initial inside
@@ -165,6 +172,7 @@ Input occurrences and equality tests are counted separately.
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
+| Two sets of inside inputs with a separation between them allowed | [A choice for each set](individual.md) with two finite conditions on calls. [Checks](individual.py) cover an earlier miss, a ternary slot and 55,968 comparisons with two saved blocks. |
 | Two erased before inputs, no separation among erased initial inside inputs | [Save a longer path and reuse its first choice](short_save.md). [Checks](short_save.py) include two calls, a failed longer reuse and 33,328 reuse comparisons. |
 | Two erased before inputs with no separating query, any inside inputs | [Union of erased trees](union_probe.md) handles multiple callbacks and arbitrary slots. [Checks](union_probe.py) include 63,504 pairs and a third input needing the same variable under g. |
 | When the other arm uses a letter hidden by g | [Answer the return](turnaround.md). All 26 displayed supplies can occur together, with repetitions. [Checks](turnaround.py) include 1,672 successful applications and two controls. |

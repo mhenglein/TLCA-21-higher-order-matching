@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two sets of inside inputs.** [A different choice for each set](individual.md)
+handles two before erasures under two finite conditions
+on calls. At a later step an older name can miss where
+the earlier test must be repeated. The extra expression
+works even there. [Checks](individual.py) include a
+four-request example and a later ternary slot.
+
 **Two before erasures with no separation among the
 initial inside erasures.** [Using just a saved prefix](short_save.md)
 removes the type tests on callbacks in this case. The
