@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two kinds of departure together.** [Using a previous
+arm](previous_arm.md) gives a sufficient bound with one
+branching slot under a test on the supplies and a
+common inside reply. It permits growth on returning to
+an earlier arm under g and also first departures there.
+[Checks](previous_arm.py) cover 4,275 choices after
+saving the arm, and two incompatible demands on the
+reply with one more supply.
+
 **A first departure before g.** [Taking the whole outer
 answer](first_exit.md) yields a computable sufficient bound
 under a path test for any number of slots in one callback.
