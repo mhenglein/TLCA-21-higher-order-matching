@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Many slots with different second choices.**
+[Restricting each arm separately](routes.md) gives
+a bound for one callback with any finite number of
+slots if the indicated tests pass. The [checks](routes.py)
+cover calls through seven slots. A three-slot failure
+of the direct formula and a failure of its local
+repair isolate a return under g.
+
 **Two slots without a test on the supplies.**
 [Keeping an agreed projection](diagonal.md) gives a
 computable bound at J with arbitrary request counts.
