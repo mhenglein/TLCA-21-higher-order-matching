@@ -1,5 +1,12 @@
 # Order five at a fixed target
 
+**When both groups use the same arm.**
+[Two conditional choices](anchors.md) give a bound
+for two before erasures and two groups of inside
+inputs under two finite hypotheses. They allow
+arbitrary probe orders and late use of older variables.
+A fixed global selector provably fails in one example.
+
 **Changing the order in both directions.**
 [Waiting for a particular arm](arm_monitor.md)
 gives a return bound at J with two before erasures
