@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**Several branching slots and an arbitrary number of inputs.**
+[Reading a specified branch](first_child.md) gives a computable
+sufficient bound when each global binding branching slots takes
+one callback and passes the test in section 1. Only the inputs with possible
+departures need to be distinguished at that global. In
+particular one exceptional input per global is allowed,
+with arbitrary supplies there. The [examples](first_child.md#7-two-positions-using-the-same-binary-slot)
+include two opposite uses of the same slot.
+
 **A final argument needed only on B.**
 [The endpoint test](b_only.md) gives a computable
 sufficient bound without final coverage. It keeps

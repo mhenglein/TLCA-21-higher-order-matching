@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A test at a single address.**
+[The first-child proof](first_child.md) recovers choices
+made under g using a tree on earlier variables. It gives
+a computable bound when every global binding branching
+slots takes one callback and the inputs requiring competing
+branches there can be distinguished. The [checks](first_child.py)
+include 6,140 typed traces and 347,073 comparisons of tests.
+
 **A B-only argument at the final call.**
 [Testing a stop](b_only.md) removes final coverage
 under an extra endpoint implication. The [examples](b_only.py)
