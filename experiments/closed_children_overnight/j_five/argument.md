@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Earlier choices with prerequisites.** [Replaying
+a test](forest.md) gives a sufficient condition
+and a computable bound by comparing histories.
+[Checks](forest.py) cover a typed replay across
+opposite arms, 21,760 four-event histories and
+the whole tree of a small version.
+
 **Reusing a joint block in place of the extra call.**
 [Rechecking an earlier choice](recheck.md) removes
 the extra quiet test. [Checks](recheck.py) include

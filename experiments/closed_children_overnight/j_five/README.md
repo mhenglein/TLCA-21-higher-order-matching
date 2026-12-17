@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Replaying a test when its prerequisites pass.**
+[The dependency argument](forest.md) gives a
+bound with two before erasures and any inside
+count under a finite condition. It uses no initial
+saved choices. The sets of inputs that survive
+on the two arms can overlap. A well-quasi-order
+bounds the number of choices stored.
+
 **Reusing the joint call on a new return.**
 [Rechecking an earlier choice](recheck.md) removes
 the extra quiet assumption below. Two initial
