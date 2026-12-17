@@ -1,5 +1,11 @@
 # Order five at a fixed target
 
+**Paying only through the prefix that can be read.**
+[Prefix costs](prefix_cost.md) remove the requirement
+to reach the active callback with its siblings missed.
+This also handles the previous two-slot scan failure.
+Sharing an earlier unary can still defeat the new test.
+
 **Any number of distinguishable inside inputs.** With two
 before erasures, [a choice on each subset](vectors.md)
 bounds simultaneous returns under a finite test on
@@ -187,6 +193,7 @@ Input occurrences and equality tests are counted separately.
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
+| An older choice needed on an early unary | [Paying through the reached prefix](prefix_cost.md) includes an input which misses even at a constant callback with bottom siblings. [Checks](prefix_cost.py) cover preliminary probes and changing domains. |
 | Many distinguishable inside inputs and a later dependency | [Vectors of directions](vectors.md) use separate records per subset. [Checks](vectors.py) include 130,052 comparisons, five typed requests and a failed certificate. |
 | A choice that works on only some returns | [Domains](domains.md) permit missing unary identities. [Checks](domains.py) include two generations of choices and 16,900 order tests. |
 | Two sets of inside inputs with a separation between them allowed | [A choice for each set](individual.md) with two finite conditions on calls. [Checks](individual.py) cover an earlier miss, a ternary slot and 55,968 comparisons with two saved blocks. |
@@ -305,8 +312,10 @@ PY
 
 At J with two before erasures, check [inheritance on
 a subset](vectors.md#6-how-many-labels-are-possible).
-At the [failed scan](vectors.md#8-a-limit-and-checks)
-test a shorter prefix when an older label is unavailable.
+The [prefix version](prefix_cost.md)
+handles the previous failure. Check what happens when
+two inputs need the same unary and only one needs
+a particular saved choice.
 For more before erasures, check [using the saved pair again](diagonal.md#6-keeping-the-pair-for-later-uses)
 and the step from [records to a return bound](diagonal.md#7-the-bound).
 Try [the return through three slots](routes.md#6-why-the-test-matters)
