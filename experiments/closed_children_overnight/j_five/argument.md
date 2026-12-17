@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Sharing a unary slot.** [Tests for older variables](ordered_tags.md)
+handle the shared initial unary for two groups and
+allow a change of order subject to a fixed priority.
+[Checks](ordered_tags.py) include two typed examples
+and 844,466 comparisons on three slots.
+
 **Only pay for a reachable prefix.** [Prefix costs](prefix_cost.md)
 relax the test on the other arguments. A preliminary
 call discharges earlier hits. Filter each prefix by

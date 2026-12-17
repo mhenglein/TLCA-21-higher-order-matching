@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**When two inputs need the same unary slot.**
+[Comparing older variables](ordered_tags.md) gives a
+bound for two before erasures and two groups of inside
+inputs, with at most one unary in the continuing
+callback and two finite conditions. One group can
+read a branching slot before that unary while the
+other reads it after. Opposite demands across calls
+can still defeat the priority test.
+
 **Paying only through the prefix that can be read.**
 [Prefix costs](prefix_cost.md) remove the requirement
 to reach the active callback with its siblings missed.
