@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Checking a saved choice earlier.**
+[An earlier check](early_check.md) gives a sufficient
+return bound with two before erasures under a finite
+test. On an alternating family one history rule
+creates a label at every step. Checking each input
+at its own earlier unary takes at most four labels
+and five placements.
+
 **Different requirements at a shared arm.**
 [The component argument](components.md) gives a
 sufficient return bound with two before erasures
@@ -383,8 +391,9 @@ PY
 Check the comparison at [all preceding slots](simultaneous.md#4-the-comparison),
 including those used on a shift. Check the [separate
 requirements](components.md#3-why-the-comparison-works)
-and try handling the [alternating dependencies](components.md#6-a-limit-of-the-proof)
-without storing every label.
+and the [earlier check](early_check.md#3-a-finite-test-for-placing-the-checks).
+Try [interleaved readings](alternating.md#2-the-positive-direction)
+where neither input has a slot to itself.
 
 Try moving the checks in [the fixed readings](opposite_cut.md#5-examples-and-scope)
 while preserving the other demands. Distinguish the number of
