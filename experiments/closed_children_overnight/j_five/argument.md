@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**At the first different slot.** [Reading the written
+argument](first_difference.md) supplies every opposed
+projection under a finite condition on the early paths.
+[Checks](first_difference.py) include two large callbacks,
+195,412 inside comparisons and a limit to the choice on
+comparable paths.
+
 **Fixed arguments at storage.** [Using different
 outer and inner arguments](outer_siblings.md) repairs the
 miss-to-projection example. With two erased before inputs
