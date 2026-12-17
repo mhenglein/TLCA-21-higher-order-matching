@@ -1,5 +1,9 @@
 # Following a read made only under g
 
+**Update.** [Changing the witness](older.md) removes
+the second hypothesis below. The example in section 6
+still shows why counting sites in the given answer fails.
+
 **Ordinary return bound for review.** At `J = λg.g (λx.x)`, two
 requests can force a saved local selector by using opposite arms at
 one written occurrence. An earlier use can disappear on the way to a
@@ -25,7 +29,7 @@ from, or on one of the two inputs.
 
 Here a dark supply has no g or pin. The 251 count concerns **one
 local test**, not a new classification of the decision problem.
-In particular the two hypotheses below must be checked together.
+For the proof in this note check both hypotheses together.
 Section 6 shows why just following the late reads can still leave
 unboundedly many conflicts. This is a draft for
 [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)

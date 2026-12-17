@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Removing the extra source condition.** [Changing
+the answer at the first loss](older.md) gives a
+computable bound with the read test alone. This
+allows arbitrary mixtures of the 251 passing tables,
+including the eight outside the simple selector
+probe. [Checks](older.py) include all 20,246
+successful cut comparisons and a change of
+witness in the three-request example below.
+
 **Counting when two late readers disagree.**
 [The last charged site](late.md) gives a bound with a
 test on persistence of reads under g, and one path
