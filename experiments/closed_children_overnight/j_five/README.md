@@ -59,6 +59,10 @@ callback with one branching slot.
 a separate test for any number of before and inside inputs.
 Conflicting directions may be chosen when the paths before
 g differ before either recorded word ends.
+[Reading the same older variable](common_need.md)
+gives a different bound with two erased before inputs
+when the other callbacks bind many slots. This uses a
+test of when a name can still pass on inside inputs.
 The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
@@ -150,6 +154,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| An older variable read by the other arguments | [Sharing an earlier choice](common_need.md) handles variable siblings even when the fixed sibling test fails. [Checks](common_need.py) include four inputs and a later loss. |
 | A choice made by the written argument | [The first different slot](first_difference.md) handles multiple large callbacks under a test on early paths. [Checks](first_difference.py) cover 1,994 ordered pairs of incomparable words and a limit on three inputs. |
 | A larger callback and any number of one-slot callbacks | [Fixed arguments at storage](outer_siblings.md) and [a factored projection](outer_siblings.md#2-a-projection-with-a-unary-guard). [Checks](outer_siblings.py) include 226,366 reuse comparisons. |
 | Calls with several arguments | [Test the fresh constant first](siblings.md) when other callbacks can change an inside answer. [Checks](siblings.py) include the failure when another argument enables a projection. |
