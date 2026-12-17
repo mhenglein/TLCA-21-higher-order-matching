@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Counting when two late readers disagree.**
+[The last charged site](late.md) gives a bound with a
+test on persistence of reads under g, and one path
+input per conflicting pair or no common third request
+under their sources. It allows arbitrary arities and
+numbers of callbacks. [Checks](late.py) include the
+eight tables missed by the next probe and three fixed
+requests with unbounded counts in nonminimal answers.
+
 **A bound for 277 of the 285 binary and unary tables.**
 [Testing the first slot](filtering.md) splits the
 requests or lets the same saved pair work again.

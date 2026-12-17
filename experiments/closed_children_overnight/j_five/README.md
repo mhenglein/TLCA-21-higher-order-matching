@@ -9,6 +9,11 @@ handles arbitrary arities and numbers of callbacks when
 no two requests can first use a slot under g with conflicting
 projections. Every retained branching slot in a least-price
 extended answer must face an actual conflict there.
+[Following a read under g](late.md) gives a bound
+when each pair that can disagree passes a test on
+such reads and either has one path input or lacks
+a common third request below its sources. This
+allows multiple callbacks and arbitrary arities.
 [Testing the first slot and saving a pair](filtering.md)
 gives a bound with arbitrary request counts and two
 positive slot arities under a probe test on the supplies.
@@ -83,6 +88,7 @@ Input occurrences and equality tests are counted separately.
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
 | Two ground tests at J | [Decision for fixed supplies](two.md). This includes two equations with one occurrence each under the stated normalization. Check how different local returns are merged. [Program](two.py) |
 | At most three erased inputs, any number of requests | [Moving a before class inside](three_inputs.md) allows conflicting projections and separated inside inputs. [Checks](three_inputs.py) |
+| Opposite choices made only under g | [Counting at the last conflict](late.md) permits 251 of the 285 productive binary and unary tables for the read test, including all eight missed by the next probe. A second test concerns sources or paths. [Checks](late.py) include unboundedly many incomparable sites in longer solutions of one fixed list. |
 | Two slots per callback, both possibly branching, one callback per higher parameter | [Test whether the second slot also works alone](filtering.md) for a bound with any number of requests. [Checks](filtering.py) include saving once for two calls in either order and three simplifications that lose hits. |
 | Two slots and any number of requests | [Using a probe after the first slot](bare.md) works if one slot is never required at a leading g. [Checks](bare.py) include two products at J and the cases lost in each orientation. |
 | Two before requests, any inside requests, two branching slots alone | [A fresh test before the saved selector](twoslots.md) handles the obstruction below. [Checks](twoslots.py) include a loss on removing that test. |
