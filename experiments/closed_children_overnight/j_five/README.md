@@ -13,8 +13,12 @@ restriction test. [Three slots and a return under g](routes.md#6-why-the-test-ma
 explain why the direct extension can lose the bound
 variable. [Testing the unary prefix](prefix_unaries.md)
 repairs that failure for one branching slot and any
-number of unaries under a separate word test. The
-unrestricted case remains open.
+number of unaries under a separate word test.
+[Three demands on one unary](asymmetric.md) defeat
+that particular choice of auxiliary. Saving a different
+vector gives a bound for arbitrary mixtures of the
+displayed supplies, even with opposite choices of f
+under g. The unrestricted case remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
 for one productive parameter with m binary slots. This gives
@@ -105,6 +109,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| When one unary is needed before f, after f and first under g | [Let the saved unary answer first](asymmetric.md). A family of computable bounds and a three-row obstruction to the earlier requirements. [Checks](asymmetric.py) |
 | One branching slot with any number of unaries | [Test a unary by plugging a constant into the branching slot](prefix_unaries.md). Check first use under g, the two copies at a change of direction and reuse with shorter prefixes. [Checks](prefix_unaries.py) |
 | Many slots with one more slot used per first arm | [Restriction test and count](routes.md). Every arm can be essential even when only two slots are supplied on each call. [Checks](routes.py) |
 | Two slots with no probe condition | [Use the direct probe only when the saved and fresh projections differ](diagonal.md). Check the case where just one alternative needs g, the literal variant and the sufficient lists at a repeat. [Checks](diagonal.py) |

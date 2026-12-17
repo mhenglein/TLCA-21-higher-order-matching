@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Three different demands on one unary.**
+[Letting the saved unary answer first](asymmetric.md)
+gives a sufficient bound for arbitrary mixtures of three
+forms of dark supply, with a branching slot and arbitrarily
+many unaries. The earlier auxiliary conditions are jointly
+impossible on one triple. The [checks](asymmetric.py)
+cover 9,880 applications and two visits on one saved block.
+
 **One branching slot after a word of unary calls.**
 [The word test](prefix_unaries.md) gives a bound for
 arbitrarily many unaries when the indicated calls pass.
