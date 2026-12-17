@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Saving just part of the path.**
+[The earlier choices](paid_path.md) give a sufficient
+bound with two finite tests, even in a case where one
+shared reply to the full demands provably fails. The
+[checks](paid_path.py) include 8,856 tagged readings and
+9,106 sufficient lists.
+
 **A test at a single address.**
 [The first-child proof](first_child.md) recovers choices
 made under g using a tree on earlier variables. It gives

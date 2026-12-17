@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**A shorter saved path when an earlier choice is missing.**
+[How far to save a path](paid_path.md) gives a sufficient
+bound with arbitrary arities under finite tests on exits
+and on the order of prior checks. In a [six-request example](paid_path.md#7-two-possible-lengths)
+two inputs cannot be told apart on the globals. Requiring
+the longer path on both gives two tests that no term
+can answer together. The shorter path suffices.
+
 **Several branching slots and an arbitrary number of inputs.**
 [Reading a specified branch](first_child.md) gives a computable
 sufficient bound when each global binding branching slots takes
