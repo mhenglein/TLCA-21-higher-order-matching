@@ -18,7 +18,13 @@ number of unaries under a separate word test.
 that particular choice of auxiliary. Saving a different
 vector gives a bound for arbitrary mixtures of the
 displayed supplies, even with opposite choices of f
-under g. The unrestricted case remains open.
+under g. [Replaying one arm](arm_tags.md) gives a
+separate test for arbitrary unary words, including
+answers that stop at different positions. In the
+[24-supply family](arm_tags.md#7-example-and-limit)
+the direct replay and the saved unary each cover
+cases missed by the other. The unrestricted case
+remains open.
 [One repeated call and a final binary tree](uniform.md)
 reduce the full question to the least required prefix length
 for one productive parameter with m binary slots. This gives
@@ -109,6 +115,7 @@ Input occurrences and equality tests are counted separately.
 | Question | Draft result and principal check |
 |---|---|
 | Two closed applications `Z F = a` and `Z G = cⁿ a` with supplies over a,c through order four | [Decision for every input n](powers.md), including zero and one. Check the repeated-slot accounting and the simultaneous induction on size and row count. [Program](powers.py) |
+| When the saved arm has to pass more letters on a later call | [Save through the last visited position](arm_tags.md). Check the longer tests on early stops, re-entry through a different arm and the failure with growth under g. [Program](arm_tags.py) |
 | When one unary is needed before f, after f and first under g | [Let the saved unary answer first](asymmetric.md). A family of computable bounds and a three-row obstruction to the earlier requirements. [Checks](asymmetric.py) |
 | One branching slot with any number of unaries | [Test a unary by plugging a constant into the branching slot](prefix_unaries.md). Check first use under g, the two copies at a change of direction and reuse with shorter prefixes. [Checks](prefix_unaries.py) |
 | Many slots with one more slot used per first arm | [Restriction test and count](routes.md). Every arm can be essential even when only two slots are supplied on each call. [Checks](routes.py) |
