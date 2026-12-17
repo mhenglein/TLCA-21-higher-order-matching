@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A B-only argument at the final call.**
+[Testing a stop](b_only.md) removes final coverage
+under an extra endpoint implication. The [examples](b_only.py)
+include a hit from a link and 658 guard assignments
+where retaining the longer word gives a strict lower bound.
+
 **A projection reading several links.**
 [An ordered word of link visits](linked_trees.md)
 and [one ordered line per split](one_line.md)

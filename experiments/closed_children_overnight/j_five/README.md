@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**A final argument needed only on B.**
+[The endpoint test](b_only.md) gives a computable
+sufficient bound without final coverage. It keeps
+the other linked tree conditions and checks a
+further finite implication at constant hits.
+[Two instances](b_only.md#6-three-four-row-examples)
+differ at just one inside call. One needs one
+block. The other has no solution.
+
 **Several links for a single choice.** [The linked
 trees argument](linked_trees.md) allows functional
 links and final arguments. It gives a sufficient
