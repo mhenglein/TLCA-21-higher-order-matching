@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**Arbitrary orders and emissions at stops.**
+[Selections at the end of an interval](end_calls.md)
+give a computable sufficient bound when the new
+debts pass a finite test. The test uses a saved
+piece after each placement, even one that stops.
+See the [example with opposing orders](end_calls.md#one-control-combining-the-effects)
+and the [limits](end_calls.md#7-consequence-and-limits).
+The general bound at J remains open.
+
 **One payment with different routes to its readers.**
 [Advancing prefixes](prefix_payments.md) extends
 the bound using integer positions. It allows

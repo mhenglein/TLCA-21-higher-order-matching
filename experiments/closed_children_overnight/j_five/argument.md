@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Saving positions past a stop.**
+[Passing calls at the end](end_calls.md)
+combine the prefix test with the calculation
+allowing arbitrary orders and stops. This
+gives a sufficient bound under a rank test,
+without a one-parent or first-guard test.
+The [checks](end_calls.py) cover residuals,
+lost memberships, and a stop with new names.
+
 **Earlier costs before a guard.**
 [Prefix additions](prefix_payments.md)
 give a finite sufficient test for paying
