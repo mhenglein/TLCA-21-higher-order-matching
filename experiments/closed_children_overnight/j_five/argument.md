@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Stops in ordinary intervals.**
+[Copy at the surviving piece](cut_copies.md#the-insertion-rule)
+and [count with partial readings](cut_orders.md).
+The [resulting bound](cut_bound.md) retains the Exit
+and ordinary empty-probe conditions. See [the scan](cut_copies.py),
+[ordering](cut_orders.py) and [transfer](cut_bound.py) controls.
+
 **Passing intervals through joins.**
 [The estimate from a finite diagram](diagram_readings.md)
 removes the entry-length bound with [labels introduced at

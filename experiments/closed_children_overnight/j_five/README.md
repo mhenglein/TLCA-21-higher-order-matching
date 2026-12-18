@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**Stops inside ordinary calls.**
+[The sufficient return bound](cut_bound.md) now permits
+ordinary stops with arbitrary emissions at an index.
+[A copy can replace the end](cut_copies.md) on one word
+and lose the whole region on another. [The count](cut_orders.md)
+uses a repeated gap only when it contains every relevant
+end. The Exit and empty-probe conditions remain.
+See [the exact scope](cut_bound.md#1-statement-and-hypotheses)
+and [the checks](cut_bound.md#6-checks).
+
 **Several passing intervals, with no bound on the gaps between them.**
 [The diagram estimate](diagram_readings.md) uses the
 possible orders of the input instead of its length.
