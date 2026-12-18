@@ -29,6 +29,25 @@ The proof also corrects the statement after the common-leaf lemma in
 Within one full class two quiet projections at a slot always agree,
 even under the binder. One request can still miss where another projects.
 
+**Removing order-four inputs.** Sections 23.5–23.7 give a finite
+test for removing all order-four parameters across sublists, later
+levels and extra lower parameters. This gives a direct budget using
+partitions of the requests. For two requests we can always remove dark
+order-four inputs with a common dark upper bound inside. With k the
+maximum lower arity or one, at most `Q(2k−1)` local returns then suffice.
+When the order-four shifts agree and all sources can be taken at
+order four, at most one order-four application per path is needed.
+These results allow varying order-three inputs.
+
+**Where removal fails.** Section 24.2 fixes one dark order-four
+parameter and its two supplies. They agree inside. For every k ≥ 1
+a list of k+2 before requests needs that parameter even though every
+proper sublist works without it. The exact peak is four local returns
+at a node and `3k+4` across a cut. The first example needs seven.
+The [checks](removal.py) compare two calculations on all 2,025
+ordered pairs at the example callback type and test the family
+at seven sizes. Neither this result nor removal uses the word argument.
+
 **First pass.** Sections 2–8 give a smaller count independent of
 the later word calculation. If the packed requests have r distinct
 values after shifting inside, at most `r+(r−2)2^(r−1)+1` calls per path
@@ -64,6 +83,7 @@ SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
 python3 -B origins.py
 python3 -B one_class.py
+python3 -B removal.py
 python3 -B cut_peak.py
 python3 -B closed_paths.py
 ```

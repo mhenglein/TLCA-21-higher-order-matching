@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5eafc09d4b77615c7dd90a66eaae3251a7fa63eb/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c3fcc56fc5323014e86645ee02ce63d8452f44d/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -90,6 +90,10 @@ and four agree after erasure and shifting, only
 $Q(M_A-1)$ local returns are needed. First-order
 inputs can vary freely. Proposition~\ref{prop:oneclass}
 proves this independently of the word calculation.
+Sections~\ref{sec:omit}--\ref{sec:high} give
+further direct tests for order-four inputs.
+Two requests can dispense with dark inputs of
+a common shift. Three can require them.
 
 \medskip
 \noindent
@@ -6653,7 +6657,466 @@ preparation then decides the several-unknown version.
 These implications and the encoding of the subsets
 do not depend on the combinatorial proof.
 
+
+\subsection{When all order-four parameters can be omitted}\label{sec:omit}
+
+Here are further direct bounds. The rest of this section
+and the examples in the next do not use the word calculation.
+In particular the finite test below works with arbitrary
+variation of the lower parameters, including order three.
+
+In a list of $Q$ requests for a ground body let $\vec y$
+be the parameters of order four and $\vec z$ the others.
+The lower language uses only $\vec z$ and $b$.
+We ask when we can omit \emph{all} of $\vec y$, uniformly
+for this array of supplied values. Allow the following
+variations of the list:
+\begin{enumerate}
+\item Retain any subset of the $Q$ rows. Independently
+in each retained row use its level or any later level,
+shifting the given values accordingly.
+\item Add any finite list of new parameters of order at
+most three, with arbitrary supplies on the retained rows.
+\end{enumerate}
+Uniform omission means that whenever a varied list has
+a solution with a spare, there is one using just the
+lower language and the new parameters. The variations
+do not duplicate a row.
+
+For each $y:C_1\to\cdots\to C_l\to o$ in $\vec y$
+perform the following test. Vary the rows as in step 1.
+Pick \emph{one} tuple $\vec v_t$ of values of the $C_i$
+per remaining row $t$, at its chosen level, making
+$y_t\,\vec v_t$ hit. Here $y_t$ is the supply of $y$.
+Require one term
+\[
+              D(\vec z,c_1,\ldots,c_l)
+\]
+over its indicated parameters and $b$ that hits at
+$(\vec z_t,\vec v_t)$ on all these rows. The term may
+depend on the whole choice. Require this for every
+choice and every $y$. This is a finite test by
+Lemma~\ref{lem:finite}. Abstracting the displayed
+parameters gives order at most four. Enumerate the
+before quotient and erase $g$ in its representatives
+to get all the terms over $b$ needed for the test,
+by Lemma~\ref{lem:origins}.
+
+\begin{proposition}[Uniform omission]\label{prop:omit}
+The finite test is necessary and sufficient for
+uniform omission, even allowing repeated and nested
+uses of the parameters.
+\end{proposition}
+\begin{proof}
+For necessity use the new parameters $c_i$ with
+the given supplies. The body $y\,c_1\cdots c_l$
+hits. A solution without $\vec y$ gives $D$.
+
+Conversely choose a representative $D$ for each
+required choice. In a successful long body take an
+application of a $y$ with no other order-four head
+above it. All local binders in scope there are
+ground. Keep them free and specialize the parameters
+on one row. The ground result has one of three
+behaviours:
+\begin{enumerate}
+\item a hit independently of the free ground names,
+\item one of those ground names,
+\item no hit on any assignment at this or later levels.
+\end{enumerate}
+This follows by the calculation for $B_s$ in
+\sect{sec:prep}. In the first case use the present
+level with the names all set to $b$. In the second
+use the inside level with just the indicated name
+set to $p$, all others to $b$. In the third omit
+this row from the test. Use the actual argument
+values of the application on these assignments
+as the $\vec v_t$.
+
+Replace the head by $\lambda\vec c.D(\vec z,\vec c)$,
+keeping all the written arguments. For the first
+case monotonicity gives the hit on all assignments.
+For the second case a before result passing the
+inside test must project to that very name.
+An inside result may also be constantly $p$.
+Hence the replacement dominates the old term
+under abstraction of the ground names. This
+also covers a hit of the old application on an
+inside row, even when its arguments use other
+parameters from $\vec y$. Apply
+Lemma~\ref{lem:relation} in the surrounding
+term. The same reasoning still works in the
+presence of the additional lower parameters.
+
+For termination one must allow normalization to
+duplicate other applications. Regard the names
+in $\vec y$ as constants, each with its finite
+set of possible expansions above. None of the
+right sides contains these constants. The simply
+typed calculus with these extra choices is strongly
+normalizing. Here is the reducibility argument.
+At ground use strong normalization, and at an arrow
+require reducible outputs on all reducible inputs.
+Induction on type gives closure under one step,
+strong normalization of reducible terms, and
+reducibility of a non-abstraction if all its
+immediate reducts are reducible. For the last
+property at an arrow use also induction on the
+reductions of the argument. For strong normalization
+at an arrow apply to a fresh variable. The usual
+substitution induction now makes every expansion
+reducible, treating $\vec z,b$ as variables. In
+the abstraction case the head contraction after
+application is the substituted body, and reductions
+in body and argument are handled by induction on
+their reductions. Thus the constants themselves
+are reducible by the non-abstraction property.
+The same substitution induction gives the result
+for the whole term. Use long right sides. Substitution
+into fully applied heads followed by $\beta$-normalization
+keeps long form, since a substituted binder receives
+all its arguments at every ground use. Each replacement
+contains a genuine expansion step. This proves
+termination and sufficiency.
+\end{proof}
+
+\begin{corollary}[A direct budget]\label{cor:bell}
+If the test passes, let $k\ge1$ bound the number
+of arguments of any lower head. Write $\mathop{\rm Bell}(Q)$
+for the number of partitions of $Q$ objects, including
+one partition at zero. A sufficient budget across
+any cut of the original list is
+\[
+             Q\, k^{(2Q+1)\mathop{\rm Bell}(Q)-1}.
+\]
+\end{corollary}
+\begin{proof}
+Use only the lower parameters. In a successful
+derivation all locals are ground. There is at most
+one row per original request at a node. Indeed
+with the ground locals free a hit at all misses
+must have head $g$ or $p$. Erasing the source
+leaves $b$ and prevents every local return on
+that same request. With dark globals only a
+single free ground name could be returned.
+
+Choose the initial global sources once. At a
+node each request is absent, global or local.
+For the local ones keep the partition by which
+ground name must be returned. This is the whole
+additional information needed. All other ground
+entries are misses. A repeated state along a
+path permits grafting the lower derivation at
+the earlier node, renaming live ground variables
+by the partition and sending unused ones to $b$.
+No such unused variable can be queried on a
+nonempty row list. On each path the statuses
+only change from global to local to absent,
+possibly skipping local. There are at most $2Q$
+changes and at most $\mathop{\rm Bell}(Q)$
+partitions for each fixed status vector.
+Take a smallest derivation, closing empty lists
+immediately. At most $(2Q+1)\mathop{\rm Bell}(Q)$
+nonempty nodes lie on a path. Each node has
+at most $k$ children. Count the nonempty nodes
+of an antichain and use at most $Q$ rows at each.
+For pure solutions first test inhabitation of
+the original type. Replacing the spare uses
+only empty subtrees, as before.
+\end{proof}
+
+The omission property has stronger quantifiers than
+solvability of one particular list. A failed test
+by itself gives no negative verdict on that list.
+
+
+\subsection{Two requests, with arbitrary lower arguments}\label{sec:pair}
+
+Take two rows. Suppose the order-four supplies are
+dark and that in each column the two supplies have
+a common \emph{dark upper bound inside}. This is
+a denotable dark term above both in $\le_1$.
+This condition is decidable by Lemma~\ref{lem:finite}.
+It includes equality on shifting, even if the
+two before tables differ.
+
+\begin{proposition}[Two rows]\label{prop:pair}
+All order-four parameters can then be omitted
+uniformly. For an actual list with $Q\le2$ rows,
+at most two lower heads on a path suffice apart
+from ground leaves and bound projections. For
+$k$ as in Corollary~\ref{cor:bell},
+$Q(2k-1)$ local returns suffice across any cut.
+\end{proposition}
+\begin{proof}
+Include any extra lower parameters in $\vec c$.
+Convert inside rows to before, keeping the dark
+higher supplies. Take a solution and specialize
+just its higher parameters. We have two dark
+expressions $E_0,E_1$ on $\vec c$ with
+$E_t(\vec c_t)\eqb g\,I$. There is a dark $E_*$ above
+both inside, by using the chosen upper bounds in
+the same solution. For one row just use the
+expression from that row.
+
+The sparse argument at each $E_t$ gives one
+coordinate $j_t$ and a quiet tuple $\delta_t$
+at which $c_{t,j_t}$ hits. Moreover the hit of
+$E_t$ is preserved by \emph{any} tuple with
+at least the original shifts and that quiet hit.
+Indeed the shifted tests and this one before
+test suffice by Lemma~\ref{lem:sparse}. For
+one row the literal quiet application suffices.
+
+For two rows compare the two reduced dark trees
+of each coordinate, with its slots free. If
+they ever have different slot heads at a common
+address, supply the earlier projections at
+that address and give the two heads constants
+at the respective one-row answers. Set the
+remaining slots to misses. These choices are
+consistent since no slot repeats on the path.
+The actual before trees have these same slot
+heads. The one application at this coordinate
+therefore selects the correct answer on both
+rows.
+
+Otherwise take the union $K$ of each pair of
+trees, extending at $b$ leaves. This is again
+a reduced dark tree. A nonempty part added at
+a leaf comes from the other tree with its same
+earlier path. For each $t$ follow $\delta_t$
+in $K_{j_t}$. If it stops at a missed slot,
+this slot was reached in the other tree.
+Indeed the original test hit on $t$ so
+the original outer path there ended earlier
+at the $g$ now erased. In the literal quiet
+application for $t$ replace the miss by a
+constant at the other row's one-row answer.
+This preserves the hit on $t$ by monotonicity
+and supplies it on the other row. This step
+works also at a nullary slot.
+
+It remains that each path reaches a $b$ leaf
+of its union tree. Mark that leaf in its
+coordinate by $g\,I$, keeping the rest of
+the entire tuple $K$ dark. Its shift dominates
+both old shifts and its quiet hit suffices
+for $E_t$. Put $g:=\lambda f.p$ in the
+resulting conversion. Thus $E_*$ hits inside
+with just that leaf changed to $p$. The two
+marked leaves must coincide, including their
+coordinate. Otherwise use distinct free
+ground names at them. The same dark $E_*$
+could not return $p$ both at $(p,b)$ and
+at $(b,p)$.
+
+Now test a projection at any slot by marking
+the common leaf as in Lemma~\ref{lem:coherent}.
+After $g:=\lambda f.f\,p$ every required
+projection gives its pin test on the very same
+$E_*$. Thus the required projections agree.
+The literal union of the two quiet tuples works
+in the common coordinate.
+
+In the two constructions using another answer
+as an argument, each outer application chooses
+at most one such argument on a given request.
+Before this selection a used literal projection
+requires just its one local test. At the
+selection itself use the continuation with
+all ground arguments missed. There are at
+most $k-1$ other arguments. The one-row answer
+needs at most $k$ tests of projections. A
+literal application without such a continuation
+needs at most $k$ returns in total. These
+same menus work on converting a row back to
+its initial level. More explicitly, at a
+coordinate supplying a hit the only tests
+needed are the projections on the path and
+under the successful $g$, or on the path to
+$p$ inside. At a selection the projecting
+prefix and the constant hit of the selected
+argument suffice. Erase the other sources
+as in \sect{sec:returns}. The bound follows,
+including after pure replacement at empty leaves.
+\end{proof}
+
+In particular this proof gives an elementary
+test on the lower arguments alone. It suffices
+to try literal applications, one distinguishing
+slot query or one replacement of a missed slot.
+For comparison the \pinref{two.md}{earlier
+two-request decision} allows arbitrary high
+supplies. It does not in general remove them.
+
+\paragraph{A small arity boundary.}
+Suppose one dark column takes a single callback
+$c:B_{s_1}\to\cdots\to B_{s_h}\to o$. If all
+$s_i\le1$, the fixed application of $c$ to
+identities and ground misses dominates all
+the dark supplies. Every successful quiet tuple
+is below these choices. This applies at both
+levels, using the inside continuation when
+the requested hit is $p$.
+
+Suppose instead just one slot has positive
+arity, possibly large, and the supplies of
+this column agree inside. There is again a
+common dark upper bound, now \emph{also before}.
+To see this, each supply has normal head $b$
+or $c$, the same throughout by the constant
+$p$ test. For head $c$ choose a member with
+a literal projection in the functional slot
+of this first call if one exists. All such
+projections agree by testing $c$ with just
+that slot applied to independent ground names,
+ignoring the other slots. If none exists take
+any member.
+
+For a before callback rooted at $g$, its
+argument after reduction can need at most this
+one projection. At a first call to such a
+callback a projection in that slot can only
+be literal. An application of $c$ in its
+place gives a $g$ head. This proves preservation
+of successes in this case. At any other root,
+apart from a trivial miss, cut the reduced
+callback at its $g$ leaves. After the functional
+slot has been used, the remaining slots are
+ground. Every $g$ leaf is uniformly a hit or
+a miss, and can be replaced by $g\,I$ or $b$.
+A ground slot at the root has no children.
+The resulting callback uses $g$ only through
+$g\,I$. Its hit under a dark supply is therefore
+tested exactly inside, changing $g\,I$ to $p$.
+All members agree. This proves the upper bound.
+Thus for one callback, failure of omission at
+equal shifts needs at least two positive arities,
+one at least two. The example in
+\sect{sec:seven} attains both thresholds.
+
+
+\subsection{When the source can be taken at order four}\label{sec:high}
+
+Here $\vec y$ can supply $g$ and $\vec c$ need
+not agree even after erasure. Convert the list
+to before. Suppose the order-four parameters
+$\vec y$ have common shifts column by column.
+For each lower $c:B_{s_1}\to\cdots\to B_{s_h}\to o$
+put $m(c)=\prod_i(1+s_i)$ and let $n=\sum_c m(c)$.
+Include nullary cases. Let $l$ be the maximum
+number of slots in an argument of an order-four
+parameter, or zero.
+
+\begin{proposition}[Removal of the lower sources]\label{prop:high}
+One can decide directly whether a common solution
+exists which needs a source in $\vec y$ on every
+row. This decides the original list when all
+lower supplies are dark. A spare answer for this
+test needs at most one order-four head on a path,
+and ground-head depth at most $n+l+3$. Thus
+$Q M_A^{n+l+3}$ bounds the simultaneous returns,
+also after removing the spare.
+\end{proposition}
+\begin{proof}
+Erase the lower supplies. This keeps exactly
+the possibility in question, by tagging and
+restoration. For a lower $c$ use $m(c)$
+first-order parameters indexed by partial
+assignments $\sigma$ of its slots to projections.
+The implementation of such a parameter on
+ground inputs $z_i$ is
+\[
+ q_\sigma(\vec z)=c\,a_1\cdots a_h,\qquad
+ a_i=\begin{cases}
+       \sigma(i)&i\in\mathrm{dom}(\sigma),\\
+       \lambda x_1\ldots x_{s_i}.z_i&\text{otherwise}.
+     \end{cases}
+\]
+For $s_i=0$ this just supplies $z_i$. At
+the dark inputs its result with the $z_i$
+free is $b$ or the name of the first slot still
+to be read.
+
+Recover $c$ from the parameters by abstracting
+its slots $\vec f$ and starting with empty
+$\sigma$. Call $q_\sigma$ with $b$ at each
+assigned coordinate. At an unassigned coordinate
+$i$ use $f_i$ applied to the recursive answers
+obtained by installing each of its projections
+in turn. This includes the ground term $f_i$
+itself when $s_i=0$. The recursion shortens
+the unassigned list. Each step reconstructs
+the reduced tree, by the preceding first-use
+test. Thus it agrees after shifting, and also
+before by Lemma~\ref{lem:erase}, since both
+terms are dark of order at most three.
+No test of a before source by these probes
+has been assumed.
+
+We can therefore work with just $\vec y$
+and the new first-order parameters. Both
+substitutions are available. Apply
+Proposition~\ref{prop:oneclass} and substitute
+the implementations in the result. Each
+probe application contributes one $c$ head
+on a path into a ground input. A path can
+instead end in a literal projection with
+one further ground head. Both the depth and
+the order-four count follow. Apply
+Lemma~\ref{lem:sparse} before removing the
+spare, whose leaves have no rows.
+\end{proof}
+
+\begin{corollary}[Two rows, allowing either source]\label{cor:pairhigh}
+With common shifts just in $\vec y$ and $Q\le2$,
+one order-four head on each path still suffices.
+A bound with a spare is $n+l+4$ on depth,
+hence $Q M_A^{n+l+4}$ on returns.
+\end{corollary}
+\begin{proof}
+Choose the sources of a successful term. When
+both are lower use Proposition~\ref{prop:pair}
+after erasing the higher ones. When both are
+higher use Proposition~\ref{prop:high}.
+In the mixed case call the lower-source row
+zero. If the lower trees have a distinguishing
+slot query as in Proposition~\ref{prop:pair},
+combine two one-row answers with that query.
+For the higher-source row use the preceding
+proposition. A single lower head was added
+on a path.
+
+Otherwise take the union trees $K$ as there.
+On row zero erase the high supplies and obtain
+the quiet coordinate and tuple. If it stops
+at a miss in $K$, use the same restart as in
+that proof with the one-row answer for the
+higher-source row. If it reaches a leaf of
+$K$, mark the leaf by $g\,I$. The original
+term succeeds on this modified tuple with
+the high supplies erased, by the same sparse
+implication. On row one the original term
+succeeds with the actual high supplies and
+the unmarked $K$. Indeed its lower sources
+could be erased, then raised to $K$ even
+before by Lemma~\ref{lem:erase}. The two new
+trials have exactly the same dark tuple and
+must use different source coordinates. This
+contradicts Lemma~\ref{lem:onesite}. The
+single-row and empty cases follow directly.
+\end{proof}
+
+These results isolate two different uses of
+the high parameters. A high input can itself
+give the answer. Even a dark one can also
+control how several different lower inputs
+are used, as we show next.
+
 \section{A cut can cost more than a single node}\label{sec:peak}
+
+\subsection{A family from permutations}
 
 Here is a test of what the simultaneous bound must
 count. It is independent of the decision on words.
@@ -6932,6 +7395,334 @@ $k$. By \sect{sec:real} the tests can be given
 as one pure equation, but its other possible
 preparations are not subject to this lower bound.
 
+
+\subsection{Three requests can require a dark parameter}\label{sec:seven}
+
+We give a different example. The order-four
+parameter never supplies the answer, and its
+inside value is fixed. With just two requests it
+could always be omitted, by Proposition~\ref{prop:pair}.
+Here it is necessary for every list in a family
+of sizes $3,4,\ldots$ even though \emph{every}
+proper sublist works without it. This also tests
+what can be required at a cut between many
+branches with very few returns at any one node.
+
+Write $P=B_2$, $S=B_1$, $C=P\to S\to o$,
+$Y=C\to o$. Use leading parameters
+\[
+     y:Y,\qquad t:P\to S^k\to o,\qquad k\ge1 .
+\]
+Their orders are four and three. The unknown
+abstracting them has order five. Write $L,R$
+for the binary projections, $K z$ and $K_2 z$
+for the unary and binary constants. Use
+the following two fixed supplies for $y$:
+\[
+\begin{aligned}
+ e(c)&=c\,(K_2(c\,R\,I))\,I,\\
+ q(c,x)&=c\,(K_2 x)\,(K(e(c))),\\
+ d_U\,c&=c\,(\lambda x\,z.q(c,x))\,I,&
+ d_F\,c&=c\,L\,(\lambda x.q(c,x)).
+\end{aligned}
+\]
+All are dark. Inside on an arbitrary $c$, if
+its body starts with the binary slot then
+$q(c,x)=x$ and both supplies give $c\,L\,I$.
+If it starts with the unary slot, $q(c,x)=e(c)$
+and both give $c\,R\,I$. For the last equality
+reduce the tree of $c$. After that first unary
+slot there is only a terminal or the binary
+slot. The latter returns $c\,R\,I$ when given
+$K_2(c\,R\,I)$. For a constant callback the
+two supplies agree trivially. Thus their
+shifts agree on \emph{every} callback.
+
+With $f:P$ and $u_i:S$ use the following
+$k+2$ before requests:
+\[
+\begin{array}{ccl}
+ \toprule
+ \text{row}&y&t\,f\,u_1\cdots u_k\\
+ \midrule
+ A_i\quad(1\le i\le k)&d_U&g\,(\lambda v.u_i\,v)\\
+ B&d_F&g\,(\lambda v.f\,v\,b)\\
+ W&d_U&u_1(\cdots(u_k(f\,b\,(g\,I)))\cdots)\\
+ \bottomrule
+\end{array}
+\]
+For example the following pure answer works:
+\[
+        \lambda y\,t.y\,(\lambda f\,u.
+                 t\,f\,u\,\vec I_{k-1}).
+\]
+Here $\vec I_{k-1}$ lists $k-1$ identities.
+On $A_1$ the unary is literal. On $B$ the
+binary projection is literal. On $W$ the
+callback starts with the unary and the
+restart reaches the right arm. Dropping $B$
+allows $t\,R\,I\cdots I$. Dropping $W$ allows
+the analogous term with $L$. Dropping $A_i$
+allows the latter with $u_i$ replaced by
+$K(t\,R\,I\cdots I)$. These are all pure.
+
+In contrast a solution omitting $y$ would
+have to start with $t$. Write that application
+as $t\,F\,V_1\cdots V_k$. On $A_i$ only
+$V_i=I$ can return the new binder. Because
+the supplied $t$ has rigid $g$ head on every
+application there, this requires a \emph{literal}
+identity in the long syntax. Neither $b$ nor
+a further call to $t$ can supply its ground
+variable. Likewise $B$ forces literal $L$ in
+$F$. This fails on $W$. This argument includes
+arbitrary open substitutions by closing to
+a spare. For $k=1$ it proves in particular
+that the two dark supplies have no common
+before upper bound by a dark term, even
+allowing a strictly larger shift. A proposed
+upper bound applied to the three callbacks
+would give just such a solution. To package
+the requests as a pure equation, apply
+\sect{sec:real}.
+
+\begin{proposition}[Fixed higher column]\label{prop:seven}
+In the list calculus of \sect{sec:returns}
+the exact least local budget on this family is
+$3k+4$ across cuts and four at a single node.
+The least peak for \emph{all} rows across cuts
+is also $3k+4$. In particular the first example
+costs seven returns. The order-four type and
+its two supplies do not grow with $k$.
+\end{proposition}
+
+\begin{proof}
+We give the details for arbitrary re-entry.
+The first-order variables bound by a $y$ call
+are a binary $f$ and a unary $u$. In a pair
+of entries write $D$ for a miss and $H$ for
+a local hit of the appropriate type. All
+before sources must use $t$. The supplies for
+$y$ are dark, so each row at $y$ continues
+in its one child. We first record three
+constraints on any \emph{met sufficient}
+menu there. Use the actual supplies or their
+common shift on local rows.
+\begin{enumerate}
+\item A continuation using $R$ must be $(R,I)$
+and must have the fresh return $(D,H)$.
+On a before row it also needs $(H,I)$.
+\item A continuation $(L,I)$ needs $(H,D)$.
+\item At $d_U$ before, $(L,D)$ needs some
+fresh return.
+\end{enumerate}
+
+For the first statement a continuation $(R,D)$
+cannot also meet an inside return $(D,H)$ or
+$(R,H)$. At $R$ the successful callback with
+unary input constantly missed must already
+have the hit without reading this input. On
+erasure the hit becomes a miss independently
+of the unary. For either level write $a$ for
+its hit, $g\,I$ or $p$. The callback
+$\lambda f\,u.f\,(u\,b)\,a$ now satisfies every
+remaining possible demand for $(R,D)$ and yet
+both heads miss. At $(R,I)$ use instead
+$\lambda f\,u.f\,(u\,b)\,(u\,a)$. It meets
+even the unary return with $f=R$. Only
+$(D,H)$ can exclude it. Before, the further
+callback
+\[
+                \lambda f\,u.u\,(g\,(\lambda v.f\,b\,v))
+\]
+meets the quiet test and all unary returns.
+It fails at both heads. In particular the
+inner call in $e(c)$ gives a constant in
+place of a projection under $g$. Thus a
+binary return is necessary, and the met
+$(D,H)$ forces unary root on the shift
+so only $(H,I)$ can work.
+For statement 2 use $\lambda f\,u.u\,(f\,a\,b)$.
+It meets the quiet test and all fresh ones
+except $(H,D)$ and fails at both heads.
+For statement 3 use
+$\lambda f\,u.g\,(\lambda v.f\,v\,b)$.
+
+\paragraph{One path to the first $t$.}
+Follow the global rows. At a $y$ follow
+also the indicated fresh rows of statements
+1 and 2 for every row already followed.
+If any such continuation takes $R$ and
+an $A_i$ takes $(L,D)$, follow one of its
+fresh rows from statement 3 too. Repeat
+on every new block. We can ignore all
+other rows for this lower bound. A tracked
+local return persists through each further
+$y$ by a continuation. Before $t$ it
+can finish only at its own hit variable.
+
+No binary head before $t$ can separate
+the tracked rows. Suppose $f$ in a given
+block is the first separation. Both its
+projections must have occurred as continuations
+at birth of this block. Indeed the tracked
+fresh rows of 1 and 2 have a hit or a miss
+there. An extra row of 3 with a projection
+was tracked only when both directions were
+already present. Later inheritances can
+only keep a projection or erase a hit
+to a miss.
+
+The $R$ continuation gave a return $(D,H)$,
+so $u$ must have been read before $f$.
+Otherwise the miss at $f$ would still be
+present. A surviving $L$ reading, however,
+precludes this. For $(L,I)$ its return
+$(H,D)$ persists until $f$ and prevents
+reading $u$. For $(L,D)$ the miss itself
+prevents it. More explicitly a row inherited
+from $(L,D)$ still has this miss. If the
+projection on this track came from the
+extra return of 3, the global $A_i$ itself
+has the miss and cannot have finished before
+$t$. We may use the first reading of $f$
+here, since no new projection appears after
+a reading. This is a contradiction.
+Thus all global rows reach one first $t$
+on one path. The same argument shows that
+if both projections of a block are present
+there, neither variable of that block has
+been read on this path. In particular its
+tracked fresh returns still occur.
+
+
+\paragraph{Which projections can disagree?}
+No local return of an $A_i$ or of $B$ can
+arrive at $t$. Its dark supply of $t$ is
+constantly $b$. Hence at this node no $A_i$
+has a projection opposite to \emph{any} tracked
+row. If it used $R$, statement 1 would leave
+such a local return. If it used $L$, statements
+2 and 3 would do so. Also $B$ cannot use $R$
+against an $L$.
+
+Write the present application as
+$t\,F\,V_1\cdots V_k$. The old slots on $A_i$
+and $W$ can be raised to common quiet values,
+using projections present on either. On $A_i$
+the argument $V_i$ must project. Its shift
+therefore still projects upon raising, and
+the same follows on the raised $W$ since the
+shift of $t$ has increased from the constant
+miss and that of $y$ is unchanged. All
+these shifted data are dark, so a larger
+value cannot be a constant hit. Thus $V_i$
+before on $W$ is at most the identity.
+Every $V_i$ must then be the identity, or
+the whole word on $W$ fails.
+
+If $B$ were compatible with $W$, the same
+reasoning would put $F$ at most $L$ before
+on $W$, also impossible. Fix a block with
+$B$ using $L$ and $W$ using $R$. Every
+$A_i$ must have $D$ at its binary slot.
+Both the $W$ returns
+\[
+                     r_u=(D,H),\qquad r_f=(H,I)
+\]
+of this block reach $t$, as just proved.
+They have the dark word
+$u_1(\cdots(u_k(f\,b\,b))\cdots)$.
+
+On $r_f$ none of the $V_i$ can be constantly
+$p$. To see this first erase this row's only
+pin at the chosen $f$. Raise its other quiet
+entries to common values with $A_i$, leaving
+$f$ missed on both. This is possible by the
+compatibility with \emph{tracked} rows. The
+same shift comparison from $A_i$ forces a
+projection on the raised erased row. Had
+$V_i$ been constantly $p$ on $r_f$, it
+would remain so on raising the other entries.
+Its normal form with its input free would
+be $p$. Erasing that sole pin then makes it
+constantly $b$, a contradiction.
+
+\paragraph{Cost of the $k+1$ children.}
+At the body of each $V_i$ count three local
+returns, adding a fourth at $V_1$:
+\begin{enumerate}
+\item its bound ground input on $A_i$,
+\item that input on $W$,
+\item that input on $r_f$, after erasing the
+old $f$ hit,
+\item for $i=1$, a continuation of $r_u$ here
+or another return to this input after erasing
+the old $u$ hit.
+\end{enumerate}
+The fourth is needed only at $i=1$. For the
+first three, $A_i$ must transmit under $g$,
+$W$ must transmit at every unary, and $r_f$
+can continue only at $F$. In each case absence
+of the fresh test would allow a constant
+miss at the unary in the menu implication.
+For $r_u$ the first unary either receives
+the continuation or must transmit. The
+dark $t$ separates $A_i$ from the word rows.
+In the chosen block the fresh word rows have
+respectively $(R,I),(D,I)$ and, if needed,
+$(D,D)$. The alternative continuation has
+$(D,H)$. This proves distinctness and gives
+at least $3k+1$ across these children.
+
+At $F$ the first ground variable needs a
+return on $B$. The row $r_f$ must continue
+here. If $W$ does not continue here it must
+supply a fresh return to the second ground
+variable, or the binary could miss. These
+give three distinct local rows. If $W$
+continues here, there are already three
+rows counting that continuation. For the
+local cost follow it to the last use of
+its original source. At that $t$ there is
+no continuation, so all $k$ unary transmissions
+and the right binary projection need fresh
+returns. These give $k+1\ge2$ local rows
+on separate children. The return from $B$
+to the first ground variable of $F$ must
+have separated earlier. Its source is
+ground, so it cannot finish while sharing
+the continuing path of $W$. A dark $y$
+cannot finish it either, and it cannot
+reach any $t$ with that dark $B$ input.
+Thus it supplies a further local row on
+a separate branch. We again have a cut of
+cost at least three inside $F$. This proves
+both lower bounds across cuts and the
+single-node lower bound at $V_1$.
+
+\paragraph{Attainment.}
+For the displayed solution use $(D,I)$ on the
+$A_i$, $(L,D)$ on $B$ and $(R,I)$ with the
+two fresh returns on $W$ at $y$. The first
+two quiet tests suffice by monotonicity.
+For the last menu the shifted return at
+$(D,H)$ forces unary root. The one at
+$(H,I)$ forces the binary next. The restart
+therefore takes the quiet right choice.
+At $t$ use the first three unary rows just
+listed, continuing $r_u$ at $V_1$. Use the
+three local rows at $F$ with no continuation
+of the global $W$. They suffice directly by
+the word and the two projections under $g$.
+Use long arguments $F=\lambda x\,z.f\,x\,z$,
+$V_1=\lambda x.u\,x$ and $V_i=I$ otherwise.
+They only route or finish these returns.
+The root has $k+2$ global rows and the body
+under $y$ has $k+4$ rows, two of them local.
+Thus the asserted peaks are attained.
+\end{proof}
+
 \section{Targets whose arguments are all closed}\label{sec:closed}
 
 We give a consequence for a much larger family.
@@ -7181,6 +7972,21 @@ through a scan.
 checks clearing an old flag before expanding a
 demand. These corrections are part of the rules
 here.
+\item \pinref{removal.py}{\texttt{removal.py}}
+compares the short constructions in \sect{sec:pair}
+with least closure on ground variables for all
+2,025 ordered pairs of the 45 before values
+at $B_2\to B_1\to o$. It checks 2,668 successful
+typed trials. Reconstruction in \sect{sec:high}
+passes 1,080 tests on the dark inputs. Applying
+it directly before erasure would give 42
+differences. For \sect{sec:seven} it checks
+768 candidate higher menus and 96 lower ones
+at $k=1$, five products, and the construction
+and one-row omissions at $k=1,2,3,4,5,8,12$.
+These include 480 typed trials. The cost check
+for larger $k$ uses the indicated derivation.
+It does not enumerate arbitrary histories.
 \item \pinref{cut_peak.py}{\texttt{cut\_peak.py}}
 checks the cost in Proposition~\ref{prop:peak}
 on eight families, with 376 individual typed
