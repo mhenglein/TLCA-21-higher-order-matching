@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**A bound allowing a shared gap in unrelated places.**
+[Integer positions through joins and cuts](integer_joins.md)
+give a computable sufficient bound at J under the
+Exit and local emission tests. An [order-five
+example](integer_joins.md#7-a-placement-the-selector-cannot-handle)
+has two unrelated parents and no selector.
+The result has separate limits at earlier costs
+and at stops that produce new names.
+
 **Passing calls without a selector.**
 [Integer positions](integer_points.md)
 give a decision test for one interval where a

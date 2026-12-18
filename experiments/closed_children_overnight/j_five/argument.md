@@ -4,6 +4,16 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**An order-five bound via integer positions.**
+[The transfer to J](integer_joins.md)
+covers a bounded tree with arbitrarily many
+ordinary calls and payments across joins.
+It needs the Exit condition, a restriction
+on stops and two ordering conditions.
+The [checks](integer_joins.py) include
+256,000 combinations of cuts and lists
+and an entry with no selector.
+
 **Several parents in a passing interval.**
 [Integer positions](integer_points.md)
 allow a payment to use the very gap whose
