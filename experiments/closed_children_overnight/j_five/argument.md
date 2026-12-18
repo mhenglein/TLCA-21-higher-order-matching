@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Passing intervals through joins.**
+[The estimate from a finite diagram](diagram_readings.md)
+removes the entry-length bound with [labels introduced at
+birth](successive.md#3-introducing-labels-and-computing-the-count).
+See the [diagram](diagram_readings.py) and
+[transfer](successive.py) controls.
+
 **Arbitrarily many readers of one mark.**
 [Split using the projected cut](many_readings.md#2-a-cut-that-survives-a-lift).
 The [induction](many_readings.md#6-an-effective-recurrence)

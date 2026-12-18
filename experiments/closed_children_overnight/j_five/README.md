@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**Several passing intervals, with no bound on the gaps between them.**
+[The diagram estimate](diagram_readings.md) uses the
+possible orders of the input instead of its length.
+[Carrying earlier payments](successive.md) gives a
+computable sufficient return bound through the bounded
+tree. It still requires the Exit, passing and empty-probe
+conditions. See [the exact scope](successive.md#1-scope)
+and [the comparison tests](successive.md#8-checks).
+
 **Passing intervals with any number of readings.**
 [The return bound](many_readings.md) uses the first
 position of a cut on each word, even when different
@@ -664,12 +673,12 @@ PY
 
 ## Where to resume
 
-For [the passing-interval bound](many_readings.md#7-first-payments-and-the-return-bound),
-remove the dependence on the number of individual gaps
-passed to the next interval. Can the entire earlier
-calculation supply the orders needed after a bounded
-step? For shortening, check first the case in which
-the final cut lies inside an insertion.
+For [the bound through several passing intervals](successive.md),
+check how an ordinary stop can leave a mark without
+a right reservation. Can one use the surviving
+placement order on the other words? Distinguish a
+cut through one insertion from the loss of a whole
+block.
 
 Check [combining separate schedules](one_line.md#6-combining-all-the-writings)
 and [the word extraction](linked_trees.md#4-why-arbitrary-successful-syntax-gives-these-data)
