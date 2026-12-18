@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**One payment with different routes to its readers.**
+[Advancing prefixes](prefix_payments.md) extends
+the bound using integer positions. It allows
+earlier gaps before a guard if a finite test
+can supply the payment by repeating calls.
+The [two-track control](prefix_payments.md#different-routes-to-the-same-payment)
+uses different intermediate steps to put the
+same index early on both tracks. A failed
+test gives no negative matching verdict.
+
 **A limit of making independent copies.**
 [Three tests](two_orders.md) rule out
 always separating two positions by extra

@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Earlier costs before a guard.**
+[Prefix additions](prefix_payments.md)
+give a finite sufficient test for paying
+a mark across several readers, even
+through joins. The [checks](prefix_payments.py)
+include the least-key obstruction, a
+payment needing two different routes,
+and the extra debts of the repeated calls.
+
 **Three tests, every pair possible.**
 [Opposite orders](two_orders.md) give an
 obstruction to the local test below.
