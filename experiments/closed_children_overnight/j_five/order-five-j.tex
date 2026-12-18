@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/77814c2e1ccfbc96f92138558e3b5ef55af6b473/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/bb0eba97b46bf0a0004801f4409f7f175b66000a/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -10910,6 +10910,262 @@ lost contributes eight choices at the next
 size, giving nine steps in all. Forgetting a
 reader outright at loss would count only two.
 
+\subsection{Counting whole words after the first key}\label{sec:activewords}
+
+An earlier snapshot can be large. Even on a
+single real word a gap can appear on many pieces.
+These positions have to be preserved. But they
+do not all enter the successive products in
+Theorem~\ref{thm:frozen}.
+
+Use the projection for the count in
+Proposition~\ref{prop:project}. Keep the actual
+saved tracks, including their orders, and the
+auxiliary incidences of \sect{sec:history}.
+Let $n$ now count only the active \emph{real
+words}, one per colour, and $e$ bound how many
+of them can be shortened. Let $p\ge1$ bound the
+number of pieces in any one such word. Use $r$
+as before, per piece, including divisions made
+on account of \emph{all} positions of the points
+exposed at the entrance. Retain $h,a_0$ for the
+actual entrance diagram. In particular none of
+these parameters is being recomputed by silently
+discarding saved positions.
+
+Call a gap \emph{fresh} at a start if it was
+emitted in this interval, before or at this
+start, possibly followed by subdivision.
+Use physical histories during the copying
+argument. Multiple parts intended for a common
+filling remain separate until taking firsts.
+Let $d$ bound the nonpositional labels of fresh
+gaps, counting positions and absences separately
+as below.
+
+\begin{theorem}[Count on active words]\label{thm:activewords}
+Fix a group of \sect{sec:successive} with
+$2\le k\le n$ surviving readings. In the
+calculation of Theorem~\ref{thm:frozen} make
+just the following changes.
+\begin{enumerate}
+\item Start at $z=p(r+(k-1)h\delta)$.
+\item At each dimension $i$ on the way down
+start with
+\[
+             z\gets z+p(a+2),\qquad R_i=1,\qquad g=d.
+\]
+Then run the updates on $f=n,\ldots,i$ as
+before. Keep the resulting $z$.
+\end{enumerate}
+With the unchanged upward calculation
+$(2r)^k k A_k$ still suffices for the group.
+For zero or one reading the bound remains one.
+\end{theorem}
+
+\begin{proof}
+The first key is treated separately. In a
+central problem at the start of dimension $i$
+use the top key $K$ of \sect{sec:count}
+immediately, even if there is a later occurrence
+of the starting signature. The no-return
+argument used the absence of such an occurrence
+only to decrease the signature count in the
+same-dimensional recursive calls. Here charge
+the step outright and start a new count for
+those calls. The left and right spares of $K$
+still have the full starting data, subject to
+the allowed losses. All comparisons and supplies
+of Lemma~\ref{lem:key} use the original tracks.
+For instance a position present in an old
+snapshot retains its prescribed order there.
+The cost of this first step is at most the same
+$P_i+a v$ as before if $v$ bounds the costs of
+the remaining same-dimensional branches.
+The divisions of a piece add at most $a+2$
+regions per piece. The extra $p(a+2)$ therefore
+bounds the increase per word. A branch going
+directly to a smaller dimension is also covered.
+
+Every remaining same-dimensional call starts
+at a middle gap emitted at this key, or further
+down at a fresh gap. A fresh gap has the
+following properties.
+\begin{enumerate}
+\item It has no reading on any earlier snapshot.
+The scans there consume chosen parts but emit
+nothing.
+\item It has at most one reading on \emph{each
+whole real word}. The table takes first emissions
+over the concatenation. This holds even if the
+triggering placement occurs on several pieces
+and if other words first emit at a different
+placement. No join occurs in this interval.
+A subdivision keeps the property. A prefix cut
+can only remove readings.
+\end{enumerate}
+These statements concern a single gap and
+all its readings. They do not assert that a
+payment or a common future filling has just
+one constituent.
+
+Thus at a fresh central start the central
+readers are in distinct real words. On each
+such word a counted gap must occur on the
+central piece, with no additional appearance
+in any other piece of it. Write $S'$ for this
+set of words. Its size equals the number of
+central readers. In an exterior word $W$
+one can specify absence or \emph{one} region
+on one piece, among $z_W$ regions summed over
+its pieces. Count at most
+\[
+                      d\prod_{W\notin S'}(1+z_W)
+\]
+signatures. Each region here identifies its
+piece. Counting just the largest piece would
+already fail for an exterior word with two
+one-region pieces and a possible reading in
+either.
+
+A return divides only the central region.
+The same holds for the top-key descent. Thus an
+exterior word keeps its factor until a change
+of dimension, and a still central word adds
+at most $a+5$ regions in one step. Along this
+part of a branch the same-dimensional descents
+keep or lose central readers on precisely their
+original pieces. Hence a drop in the number of
+these readers is a drop of just as many words.
+The end count can only decrease when the reader
+set is unchanged. The count of
+Theorem~\ref{thm:frozen} now applies, including
+its allowance for starting with fewer than $n$
+readers. At a decrease of dimension we have
+allowed even a return to the old entrance with
+its nonfresh positions. This explains the
+separate key at each dimension.
+
+Finally on the initial positive heights we
+charged $\delta$ per piece per refinement,
+before the first central task. Each group already
+specifies the piece of its reading on each
+of its $k$ words. The factor for assigning its
+regions therefore stays $r^k$. The combinations
+and the handling of partial readings have
+unchanged costs. No lift uses an independent
+ordering of the repeated readings of an old
+gap on the strength of this calculation.
+\end{proof}
+
+For the ordinary operations at $J$ one may take
+particularly simple bounds. Write $u$ for the
+number of before colours, $m$ for the packed
+slot count and $j$ for the number of available
+ordinary destination intervals on the path,
+including this one. With $n\ge1$ one can take
+\[
+      d=2^u,\qquad t=n4^m,\qquad a=(m+1)(5t-4).
+\]
+Indeed a fresh gap has no historical inclusion
+bits from an earlier join. Its $u$ set
+memberships suffice. Its presence as a genuine
+gap is automatic. The new labels being counted
+are not yet attached. At an ordinary operation
+the sides are the inside copy and at most $m$
+restarts of \sect{sec:first}. Repeated uses
+of a side have the same sites. For each side
+there are at most $t$ rows, using all assignments
+to its own slots for each colour, with the shift
+for a before colour. The earlier directions are
+prescribed. A later erasure of $p$ in the
+operator does not require another side.
+
+In the proof of Lemma~\ref{lem:side} collect
+uninterrupted diagonals in a group into one
+gap. Starting with $t$ rows, at most $2t-1$
+nonempty groups occur in this tree and at most
+$t-1$ splits. In fact the subgroups partition
+a subset of the rows, and a single continuing
+subgroup at a query loses at least one row.
+A split has at least two nonempty subgroups.
+Induction by summing these bounds proves both
+counts. The two private gaps and one mark per
+split add at most $3(t-1)$ sites. Empty
+groups need none.
+
+For the first payments by ordinary calls the
+number of groups at this interval is at most
+\[
+               j(1+2^n)2^u (1+p)^n .
+\]
+Use one direction vector extending the needs
+of the mark, taking the directions of its actual
+payer on the inherited colours in coverage.
+Unary and binary types give at most $1+2^n$
+possibilities. Also give the set memberships,
+one piece or absence per word and the destination.
+The earlier argument for each group works with
+the prescribed directions. All future costs
+are still propagated. Payments at bounded steps
+have their separate finite labels.
+
+Consequently for fixed $m,n$ there is a
+computable polynomial $P_{m,n}$ such that
+the total number of these first labels at this
+interval is at most
+\[
+             j\,2^{P_{m,n}(1+p+r+h+a_0)} .
+\]
+Indeed the downward calculation has boundedly
+many additions and multiplications in these
+parameters, including the $R_i$. Upwards,
+$S(a,R_i)\le(1+a)^{R_i}$ and both $a_0^h$
+and $S(a_0,h)$ are at most $2^{(a_0+1)(h+1)}$.
+Only sums and products of these bounds and
+polynomials are needed through at most $n$
+dimensions. Use the group count and take the
+maximum over $k$. This estimate is for first
+labels at one interval. It does not give this
+running time for the decision.
+
+\paragraph{Two checks on the distinction.}
+For $n=k=e=2$ and $d=a=h=a_0=r=1$ take
+two pieces per word. The new calculation gives
+$R_2=4$, $B_2=428$, $A_2=447$ and 3,576 labels.
+Counting the four pieces as separate readers
+with the same numerical data gives 25,872,752
+by Theorem~\ref{thm:frozen}. The first estimate
+does not grow with $p$ in this example. These
+are abstract parameters, as in the earlier
+comparison. One can take the better estimate
+when both sets of hypotheses hold.
+
+For a minimal order test with two copies of
+$X$ and one $Y$, consider the two lists
+\[
+           X_0\,Y\,X_1,\qquad X_1\,Y\,X_0 .
+\]
+Even with no cuts neither single copy precedes
+$Y$ on both. The identity $X$ suffices with
+different witnesses on the two words. To see
+two payments, put a guard just before each
+mark. At the guard an original payer makes
+another guard and a second mark. Let the
+resulting block at each position be $c\,n\,b\,m$
+in order, with $m$ the first mark, $n$ the
+second, $b$ the payer's right reservation
+and $c$ for the next payer. Use one index at
+both $X$ reservations $b$. Its first reading
+precedes all three $m$ on both words.
+If this added call makes another mark, that
+mark has a reference at the triggering $b$.
+The two $X$ positions $c$ suffice together
+for the $X$ second marks and these references.
+Use the $Y$ position $c$ for its own second
+mark. These are order and incidence checks
+with compatible slot data. No claim is made
+that a matching instance forces this layout.
 \section{A smaller tower height from tests on one path}\label{sec:pathheight}
 
 The height $t_{257}(x)$ of \sect{sec:tower}
@@ -11342,6 +11598,18 @@ summing the recurrence, 2,940 geometric sums
 and 1,440 calculations with an output limit.
 It tests numerical recursions, without asserting
 that any matching term realizes all those steps.
+\item \pinref{active_words.py}{\texttt{active\_words.py}}
+checks \sect{sec:activewords} on 38,376 layouts
+and 104,084 changes of readers or ends. It checks
+285 counts of groups and splits and 3,456
+recursions on two words. From 4,084 prefixes
+it samples 3,000 pairs with seed 210531 and
+adds one fixed pair. The two successive payments
+include 29 cases needing different copies for
+the comparison and 765 cuts between a reference
+and a new mark. These tests use compatible
+indices. They do not construct lifts for arbitrary
+histories.
 \item \pinref{path_height.py}{\texttt{path\_height.py}}
 tests sharing in \sect{sec:pathheight} on
 340 typed nested applications with two binary

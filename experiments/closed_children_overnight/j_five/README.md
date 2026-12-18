@@ -32,7 +32,7 @@ the pure convention. This still depends on the word argument.
 The [checks](return_bound.py) cover relative positions, sharing,
 the arithmetic and depth after substitution on small examples.
 
-**A number from the type alone.** [Theorem 31.1](order-five-j.pdf#page=116)
+**A number from the type alone.** [Theorem 31.1](order-five-j.pdf#page=118)
 gives a shorter formula. Write `t_0(x) = x` and
 `t_(i+1)(x) = 2^t_i(x)`. If A has l arrows, set x = 65 + 2l.
 The proposed budget is **t_h(x)** with **h = t_5(15l+19)**.
@@ -53,7 +53,10 @@ the current interval still needs a separate test.
 [Section 30](order-five-j.pdf#page=113) counts changes on the
 readers that leave. In one two-reader calculation the
 [upper estimate](first_label_bound.py) falls from 17,825,307,256,352
-first labels to 2,720. This compares formulas on abstract parameters.
+first labels to 2,720. [Theorem 30.2](order-five-j.pdf#page=116)
+counts [whole words after the first step](active_words.py). With
+two words of two pieces each, that changes the estimate from
+25,872,752 to 3,576. These comparisons use abstract parameters.
 All these proposed bounds rely on the proof in Sections 15–22.
 
 **A direct bound without the word argument.** Section 6.3 treats
@@ -145,6 +148,8 @@ python3 -B type_tower.py
 python3 -B prefix_origins.py
 python3 -B first_label_bound.py
 python3 -B first_label_bound.py 2 2 2 1 1 1 1 1
+python3 -B active_words.py
+python3 -B active_words.py 2 2 2 1 1 1 1 1 2
 python3 -B path_height.py
 python3 -B path_height.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o' --q 2 --r 2
 ```
