@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Moving insertions in a bounded list of gaps.**
+[An order lemma](order_copies.md) puts copies of
+a calculation in one order per line. [Replaying
+those copies](move_copies.md) can bound first
+payments even with shared marks at unrelated
+positions. See the [order checks](order_copies.py)
+and [simulation with cuts](move_copies.py).
+
 **A lower bound on first payers.**
 [Two ordered words](payment_width.md) force both
 a lower and an upper limit on how many calls remain

@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**A bound with several readers of the same obligation.**
+[Interleaving copies](order_copies.md) and
+[moving whole insertions at exit](move_copies.md)
+work when the triggers of shared marks come from
+boundedly many entry gaps. The positions in a gap
+are unbounded. The proof allows conflicting orders
+and retains the Exit and empty-probe assumptions.
+
 **Two words can require many first payers.**
 [The least count is N](payment_width.md) on growing
 starting words, even with two fixed passing tables
@@ -616,6 +624,10 @@ PY
 ```
 
 ## Where to resume
+
+Can [the movement of copies](move_copies.md#3-how-to-realize-an-interleaving)
+work recursively inside one block that supplies
+unboundedly many deadlines on different readers?
 
 Try bounding [the number of first payers](payment_roots.md#2-how-many-first-payers)
 for marks read on several words. A long payment
