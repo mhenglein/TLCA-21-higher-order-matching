@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Arbitrarily many readers of one mark.**
+[Split using the projected cut](many_readings.md#2-a-cut-that-survives-a-lift).
+The [induction](many_readings.md#6-an-effective-recurrence)
+bounds first payments under the passing and entry
+conditions, using [the supply lemma](copy_regions.md).
+See the [comparison checks](many_readings.py).
+
 **Gaps can have additional readers.**
 [Supply from the other words](copy_regions.md) and
 [a count for two readings per mark](outside_words.md)
