@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Unbounded chains with changing readers.**
+[First payers and further payments](payment_roots.md)
+give a computable sufficient return bound if every
+ordinary mark starts on at most one ordered word.
+This permits arbitrary slot orders and changes of
+reader. It retains the Exit and empty-probe conditions.
+The general bound at J remains open.
+
 **Some cyclic chains can be shortened.**
 [Two reductions](payment_cycles.md) let a later payer
 take over, sometimes after combining parts of two calls.
@@ -602,6 +610,10 @@ PY
 ```
 
 ## Where to resume
+
+Try bounding [the number of first payers](payment_roots.md#2-how-many-first-payers)
+for marks read on several words. A long payment
+chain need not require many such payers.
 
 Check [combining separate schedules](one_line.md#6-combining-all-the-writings)
 and [the word extraction](linked_trees.md#4-why-arbitrary-successful-syntax-gives-these-data)
