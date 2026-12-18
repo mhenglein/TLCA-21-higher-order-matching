@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/468ad50c14deabb076c576392cefaaa91440f873/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2b4634b169afb1d226eb47e442386230ed827242/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -78,11 +78,11 @@ even across a cut through different branches. The
 factors are respectively the number of distinct tests,
 a branching bound and a computable depth. See
 \sect{sec:returns} for the rules and \sect{sec:decide}
-for the derivation. Theorem~\ref{thm:direct}
-also gives a primitive recursive upper bound before
-testing any payment tree. We treat open and closed
-pure solutions separately. There is no bound on repetitions
-or on the number of unknowns.
+for the derivation. Theorem~\ref{thm:tower}
+gives a larger explicit bound from just the
+number of atoms and arrows in $A$. We allow open
+and closed pure solutions, any repetitions and
+any number of unknowns.
 
 \medskip
 \noindent
@@ -107,7 +107,7 @@ one repeated unknown of order five. See
 classification.
 
 \newpage
-\tableofcontents
+{\small\tableofcontents}
 \newpage
 
 \section{The problem with returning a variable}\label{sec:intro}
@@ -196,6 +196,11 @@ In general it suffices to count sets of pairwise
 incomparable values. A worked pair shows why
 the added argument list can help and where the
 new test still fails.
+\item Sections~\ref{sec:providers}--\ref{sec:tower}
+count the calls that pay for marks, then estimate
+all the parameters of Theorem~\ref{thm:direct}
+from the written type alone. The large bound
+can be specified without computing any diagrams.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -9436,6 +9441,823 @@ strict loss. We make no claim that a solution
 must incur the charge found for the first
 witness.
 
+\section{One count for all added calls}\label{sec:providers}
+
+We give two further bounds. This section reduces
+the number of payments needed in one final diagram.
+The next section gives a much larger bound using
+only the size of the type. Both use the coverage
+of \sect{sec:successive}.
+
+In \sect{sec:direct} the cost $F$ included
+$\lambda_0$ separate first payments. These
+payments had to meet prefix tests. Later
+payments had to meet strict order tests.
+One call can do both jobs. The key is a
+constraint on the saved prefixes which follows
+from the joint promise alone.
+
+\begin{lemma}[A saved prefix ends between entries]\label{lem:band}
+Fix the final diagram. On a real word at a
+snapshot keep the ordered pairs
+$(\text{piece},\text{entry})$ of \sect{sec:direct}
+which occur in at least one permitted point.
+For each saved prefix there is a single initial
+segment of these pairs with the following property.
+For every permitted point on the real word, its
+incidence in that prefix on the same piece is
+equivalent to its pair lying in the segment.
+This includes points with positions on several
+pieces.
+\end{lemma}
+\begin{proof}
+The saved prefix is an initial part of the real
+list on every joint demand. This holds when the
+snapshot is taken by \sect{sec:prefix}. Common
+subdivision and taking first readings of a
+common filling preserve the prefix relation
+on pairs of pieces and names. Saved pieces
+receive no emissions. Deleting undemanded
+names on both lists preserves the relation too.
+
+Suppose one use of a pair was excluded and
+another included. Request separate points for
+these uses. In every top entry put the first
+point's keys in a lower interval than the
+second's, carrying all its positions together.
+The two points keep their types and are
+disjoint by Lemma~\ref{lem:comparisons}.
+On the indicated piece an excluded position
+now precedes an included one, impossible.
+Likewise an excluded earlier pair and included
+later pair are impossible even without specifying
+the key order. These arguments apply to any
+two permitted points, using two copies if
+necessary. Enumerating individual types gives
+the segment. With no visible pair it is empty.
+\end{proof}
+
+A clear flag imposes no requirement on this
+word. A set flag with a full segment still
+requires at least one placement there. A set
+flag with an empty segment precludes this
+first payment. We use the lemma on the final
+diagram only. The proof does not authorize
+omitting the prefix tracks while constructing
+that diagram.
+
+\subsection{Counting what a call supplies}
+
+At an exit $T$ let $n_T$ count its real words,
+$u_T$ its sets and cost bits, and $q_T$ its
+possible slot signatures as in \sect{sec:direct}.
+Write $u_T=s_T+2h_T$ for $s_T$ sets and $h_T$
+pairs of inclusion bits. Use $e(T,W)$ for the
+number of visible pairs on $W$ from the lemma.
+Let $k_T$ bound the number of indices of a call.
+Define
+\[
+\begin{split}
+ F_* &= \sum_T q_T\,2^{s_T}3^{h_T}
+                \prod_W(1+e(T,W)),\\
+ v_* &= \max_T k_T(n_T+u_T+1).
+\end{split}
+\]
+Here the profile of a proposed \emph{ordinary}
+payer at birth need specify only its signature
+and exit. Its index will be chosen locally.
+All the uses at one label must have the same
+payer. In fact take the signature of the originally
+specified index. Birth eligibility tests only
+type and directions. The remaining tests of that
+label ask for coverage of its accumulated costs
+and a position on every flagged prefix. Any
+index at that exit meeting these conditions
+works. Bounded payers keep their designated
+indices.
+
+\begin{theorem}[Sharing across the first payments]\label{thm:provider}
+In Theorem~\ref{thm:direct} one can also take
+\[
+             L=\max\{1,F_*+C(1+v_*F_*)\}.
+\]
+In particular, after formation of the final
+diagram there is no separate additive cost
+per first label.
+\end{theorem}
+\begin{proof}
+For any passing selection at $T$ choose
+one of its indices to supply. Record
+\begin{enumerate}
+\item the exit and the exact signature of that index,
+\item its actual union of sets and cost bits, and
+\item on each real word its first visible pair
+or absence.
+\end{enumerate}
+For an inclusion the left bit implies the
+right one, leaving at most three possibilities.
+This gives at most $F_*$ records.
+
+Use the exact internal comparisons of one
+call, including all the other indices.
+Keep the first placement of each index on
+each entire real word, one witness per
+positive set or bit and one for presence.
+There are at most $v_*$ placements. These
+choices retain the actual first triggers
+and all their saved coordinates, hence every
+test for a mark introduced by the call.
+A required reading on a prefix is witnessed
+by the first on the word. Each of its
+occurrences still uses its old piece.
+We need no extra placement for every piece
+or prefix. We have not merged the chosen
+points into a new point.
+
+Use least closure on the records. Admit
+one by such a selection if every new mark
+has a legal bounded payer or a previously
+admitted record meeting its further payment
+conditions. For the latter, after all the
+propagation of \sect{sec:cert}, test the
+signature, inclusion of costs and the weak
+comparison on pairs of Lemma~\ref{lem:share}.
+Use absence only where no reading is required.
+A first label succeeds if some admitted record
+at its exit has its signature, covers its costs
+and meets all its flagged prefixes by
+Lemma~\ref{lem:band}. These are all its tests.
+
+An actual successful forest gives these admissions
+by induction from its leaves, choosing the index
+used to pay the incoming bill at each node.
+Conversely keep one first proof per required
+record, closing under its cited records. As
+in Lemma~\ref{lem:share}, in each entry order
+the disjoint intervals of keys by increasing
+admission stage. Execute the calls at one exit
+in decreasing stage order. This gives every
+required strict comparison. Moving the keys
+within entries preserves every first payment
+too, by Lemma~\ref{lem:band}. Several first
+labels and several newly generated marks can
+all use this same index. No costs beyond its
+union are needed. The reference argument of
+Lemma~\ref{lem:reference} and the joint demand
+estimate of Lemma~\ref{lem:cost} now give the
+stated bound.
+\end{proof}
+
+For instance in an abstract comparison with
+thirteen signatures numbered zero to twelve,
+let every provider at $i>0$ ask twice for a
+provider at $i-1$, at the same pairs. Let zero
+have no bills. One tree starting at twelve can
+have $8{,}191$ nodes. Thirteen calls suffice
+even when all thirteen signatures are requested
+as roots. The weak comparison is turned into
+a strict one by the order of keys. On the other
+hand a provider that covers extra costs can
+itself need an earlier provider with fewer
+costs. Keeping just the largest unions before
+taking the least closure could leave a cycle
+with no first admission. These are examples
+of the final comparison, without any claim
+of realization by matching inputs.
+
+\section{A bound from the written type alone}\label{sec:tower}
+
+Here is an explicit alternative to computing
+any of the diagrams. We bound the size of the
+objects in \sect{sec:direct}. We do \emph{not}
+bound the cost of enumerating all their possible
+construction histories. We use the existence of
+a successful final calculation when there is a
+solution, including \sect{sec:successive}.
+
+For a natural number $x$ put
+\[
+ t_0(x)=x,\qquad t_{j+1}(x)=2^{t_j(x)}.
+\]
+Count each atom occurrence and each arrow once
+in $|A|$. Thus $|o|=1$ and $|A\to B|=1+|A|+|B|$.
+
+\begin{theorem}[A tower with an elementary height]\label{thm:tower}
+For $A$ of order at most five put
+\[
+ x=64+|A|,\qquad p=t_{256}(x),\qquad h=2^p.
+\]
+A sufficient budget of simultaneous local returns
+across any cut of \sect{sec:returns} is
+\[
+                          \boxed{t_h(x)} .
+\]
+This bounds even the total rows after identifying
+duplicate initial requests. It is also a sufficient
+bound on long ground-head depth of a solution for
+the unknown. It works for both solution conventions.
+\end{theorem}
+
+The height is elementary in the type size, meaning
+bounded by a tower of \emph{fixed} height in that
+size. The displayed bound itself uses variable
+height. The constants leave room in the estimates.
+They are not proposed lower bounds. In particular,
+a short hand calculation of the height expression
+does not make enumeration to this depth practical.
+
+\subsection{How we count}
+
+Use bounds at least 64. An allowance of $j$ levels
+at $b$ gives the bound $t_j(b)$. Allowances
+compose by addition. We give details to distinguish
+two kinds of iteration. Enumerating all point types
+at each successive reader loss and paying for the
+full enumeration again at the next loss would give
+a much worse estimate. The next loss needs only
+the sizes of the paths and lists of regions.
+
+\paragraph{Elementary estimates.}
+We will use the following conventions.
+\begin{enumerate}
+\item Arrays of at most $b^{64}$ entries with
+values up to $b$ can be listed in at most $t_3(b)$
+ways, and sets of such arrays in at most $t_4(b)$
+ways. We include length and delimiter codes.
+Indeed $b^{64}\log_2(2b+2)<t_2(b)$.
+If $v\ge64$, a tree of height and branching
+at most $v$ has at most $(v+1)^{v+1}\le t_3(v)$
+vertices. Thus eight levels suffice also for
+a first proof by least closure on these records,
+with at most the number of records many premises
+at a rule. Keep one first proof, not all proofs.
+\item Set $K=b^{64}$. At most $K$ increases
+$z\mapsto z^K$, starting at $z\le K$, give at most
+\[
+                    Z(b)=K^{K^K}\le t_4(b).
+\]
+Indeed $\log_2\log_2 Z(b)=K\log_2 K+
+\log_2\log_2 K\le b^{68}\le t_2(b)$.
+Here $b$ stays fixed throughout the increases.
+\item In a finite choice take bounds on each
+alternative. We need the maximum, so do not
+multiply it by the number of branches of a
+search. At a join needing all children we count
+them all. In a finite record store the local data
+used by its rules. A proof justifying a record
+need not be part of its identifier.
+\end{enumerate}
+
+\paragraph{Fixed orders.}
+Two useful allowances are as follows.
+\begin{itemize}
+\item At order at most six, 32 levels suffice for
+the size of a long normal form of a term of size
+at most $b$ with types of size at most $b$. Count
+variables by occurrences with binder references.
+Use a long syntax even for redexes. A head is a
+variable or a whole abstraction block and is
+applied through ground type. To get that syntax,
+give each partial spine the missing arguments by
+eta expansion. At an abstraction complete its
+leading block, applying its body to the extra
+variables if necessary. Translate the written
+arguments once each. A fresh variable at type
+$B$ expands along its type tree, once per argument
+subtree. Even allowing a full type annotation
+at each new occurrence this uses at most $b^8$
+nodes in total. Indeed there are at most $b$
+written spines and blocks, each needs at most
+$b$ additional variables, and each such variable
+needs at most $4b$ nodes apart from annotations.
+
+Contract an innermost block of the greatest
+remaining order. The result type is ground,
+so only substitution at a parameter head
+can expose a new redex. That parameter has
+strictly smaller order. No redex of this
+greatest order is duplicated. At size $v$
+at the start of an order, there are at most
+$v$ contractions, each at most squaring one
+plus the current size by simultaneous copying.
+$(v+1)^{2^v}\le t_3(v)$ suffices. There are
+at most six orders. This fits in 32 levels
+even with the initial expansion.
+\item At order at most five, 40 levels suffice
+for the full table sizes, the representatives
+used in Lemma~\ref{lem:finite} and those in
+the last part of \sect{sec:primitive} for
+the projection questions, when the input
+types have size at most $b$. For the full
+model start at three. At the next order
+use $3^{s^b}$ for $s$ bounding the preceding
+order. With $s\ge b$ this is at most $t_4(s)$.
+Thus $s=t_{20}(b)$ suffices. The bound
+$c(B)$ on function variables is at most
+$|B|$ by its formula. The additional ground
+variable bound is at most $2+2s^b+2b$,
+including one new block. The context lengths,
+numbers of assignments and numbers of ground
+tables are bounded in turn by $t_{23}(b)$,
+$t_{26}(b)$ and $t_{28}(b)$, allowing all
+context types from the subtype list.
+Renaming maps, head choices, argument
+lists, both levels and closure states fit
+in $t_{32}(b)$. A first proof branches
+at most by the number of arguments or one
+for renaming. The tree estimate also bounds
+the terms it prints, with annotations. No
+recursive supply of representative terms
+as constants is necessary. The table closures
+use the fixed language of \sect{sec:prep}.
+\end{itemize}
+
+\subsection{Before any unbounded interval}
+
+We check the following allowance for the
+original construction of Sections~\ref{sec:prep}--\ref{sec:sites}.
+It suffices to bound \emph{one} successful
+choice. This calculation does not need the
+optional improvement in \sect{sec:terminal}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Successive data & Additional levels\\
+\midrule
+Packed types and operation formulas with holes & 16\\
+Values, representatives, menus and first-pass count & 48\\
+One bounded operation on one parent colour & 48\\
+Bounded tree, colours and full contexts & 16\\
+Representatives for side questions & 48\\
+Side syntax, probes and printed templates & 48\\
+Pieces, costs and fixed labels & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To check the first line, $m\le1+|A|$ by
+\sect{sec:pack}. Only the modes, tags, binary
+trees, two calls, the probes and the at most $m$
+edits of a head are needed. A tree decoding $s$
+arguments there has at most $2(s+1)$ leaves.
+The unedited displays and each single edit with
+its inputs as names fit in $x^{16}$ symbols,
+including slot lists and type annotations.
+For instance a probe uses a list over at most
+$m$ slots with two choices in each of two
+indices and copies of an argument block of
+length at most $m$. For clarity, substitute in parallel. Start
+with $Y$ as a name. Each edit wraps the preceding
+head in one new display of \sect{sec:first},
+with a separate restart hole. All names in
+a block are supplied at once. There are at
+most $m$ such rounds. The probe with its
+alternatives, the two calls and the replacement
+of $Y$ by $\mathcal G$ use a fixed number of
+further rounds. For example, assemble the
+arguments $a_j$, probe, alternatives $w_j$,
+query, inner slot, outer slot, double call
+and supply in that order. All slots and both
+arms are handled in parallel within a round.
+Retain child holes throughout. Taking one
+plus size, even $m+16$ repeated squarings
+starting at $1+x^{16}$ fit the allowance.
+The normalizations are counted separately.
+
+For the second line use the 40-level estimate
+on the original and packed types. All tests
+of a hole are tuples on its argument types,
+and the menus are subsets of these tests.
+Use at most $N_A$ requests. The numbers $M_A$,
+$r$ and $B$ of Sections~\ref{sec:number}
+and~\ref{sec:budget} are bounded by the same
+tables, products and one further power set.
+Eight more levels cover these operations.
+For the third line specialize just the operator
+of \sect{sec:joins}, keeping \emph{every}
+component using older letters a hole.
+Replace globals by their representatives.
+Normalize and count the nested calls of the
+holes. At each such call at most twice the
+slot count plus one traversals or tests there
+are needed, computing the argument words once.
+Also count the finite menus and every occurrence
+of a contributing child word. Each local word
+formula can be kept as an array of instructions
+or expanded. In an expansion a syntax node can
+repeat its children at most twice the slot count
+plus two times per traversal. The finite tree
+estimate with branching enlarged by this factor
+suffices. This uses fewer than 48 further levels,
+including the 32 for normalization.
+
+In the fourth line, write $v$ for the bound
+already obtained. We can take $v$ also to
+bound separately the operators' branching,
+tests per colour, full slots added per child,
+and $B$. Thus $(v+1)^{v+1}$ bounds the tree
+with ordinary intervals counted as edges,
+and $v(v+1)^{v+1}$ bounds colours per node.
+Full contexts add at most $v$ names per
+descent. Cutting out the single steps of
+\sect{sec:live} divides each interval at most
+once per inside colour. Even allowing all full
+assignments at a side, the number of rows there
+is bounded by multiplying the colours by
+$(v+2)^v$. These products and the sizes of
+the types including the ground holes fit the
+fourth allowance.
+
+Now use the projection estimate for these
+types. A side shape apart from its query terms
+has height at most twice its row count plus
+one after collecting diagonals. Its arity
+is bounded by the row count or two. Use
+the tree estimate, insert one representative
+at each query, and include the private gaps.
+For a scan it suffices to use the displayed
+probes on lists of distinct indices and one
+test per index under the binder. Each
+comes from the same formulas, with the
+chosen sides, using one name per site.
+For the printed templates include the
+substitution of $\mathcal G$ before computing
+$d_0$. Filling a hole or an older mark can
+be left for \sect{sec:direct}. In these
+local normalizations the globals have order
+at most four, the holes order at most three,
+and an abstraction over globals has order
+at most five. Even abstracting such an
+expression once stays within six. No
+abstraction over whole histories is used.
+The term sizes before normalization, the
+32-level allowance and the lists of local
+responses fit in the two indicated lines.
+
+Finally the number of pieces on real words
+can be multiplied at a bounded join by at
+most the number of contributing word uses
+plus the number of new sites plus one.
+A bounded scan may add an initial piece.
+Ordinary steps preserve the piece list.
+Starting with the bound $v$ now obtained,
+$(2v+2)^{v+2}$ bounds the resulting numbers
+after the bounded tree. Count all tests for
+inclusions, all slots, directions and side
+sites per operation and all products of a
+bounded birth location, payer and index
+in \sect{sec:successive}. Also count one
+ordinary first label for each bounded birth.
+These products and lists fit in the last
+allowance. The unbounded intervals' new
+first labels are still to be counted.
+
+The sum is 240 levels. In particular $p$
+bounds the number of vertices, counting
+one per ordinary interval, individual scan,
+boundary operation, join and leaf. It bounds
+the data just estimated including the number
+of indices and emissions in each ordinary
+table. We use tables for one operation and
+a particular choice of directions. There is
+no table for the length of a sequence.
+
+\subsection{One vertex with all earlier data}\label{sec:vertex}
+
+\begin{lemma}\label{lem:vertex}
+Let $y\ge p$ bound the earlier data at the
+inputs of a vertex. In particular bound the
+numbers of tracks and labels, the heights,
+entries, children per key, finite records and
+the coefficients of Lemma~\ref{lem:cost}.
+Include the identifiers needed for all earlier
+saved pieces. Then $t_{128}(y)$ suffices at
+the output, including the new coefficient.
+\end{lemma}
+\begin{proof}
+We give the estimates in detail. For a
+bounded vertex a single cut comparison, a
+selection, the filters and the product of
+the input diagrams suffice, with the bounded
+lists of new entries. One can fix all prescribed
+positions and cuts together. On a path of
+height $y$ each specified number exposes at
+most $y+2$ siblings and adjacent portions per
+level. The comparisons use the selected
+placements, cut ends and new emissions,
+at most $y^8$ positions including their
+copies on all tracks. Other points need only
+a comparison to these positions. Take products
+over at most $y$ children, keeping their
+individual tracks, and use one more array
+for the new filters and inclusion bits.
+The tree and array estimates above, even
+with one input request on each child per
+demand and all fixed positions, fit in
+32 levels. Thus we concentrate on one
+ordinary interval.
+
+\paragraph{Adding the labels.}
+At entrance take the cuts for old flags
+and the comparisons of at most $2n$ points
+in \sect{sec:entrycount}. Take $b=t_{16}(y)$
+for all the starting parameters of that
+section and \sect{sec:price}. Indeed the
+regions come from exposing paths as for
+a bounded vertex. A gap signature apart
+from its exterior regions uses its finite
+table data and incidence bits. The number
+$d$ can include all subsets of the tracks
+and bits before introducing new labels.
+These use arrays and sets as above. There
+is no dependence on an assignment of a new
+prefix to a gap here.
+
+We bound the reset parameters of the price
+recursion. At most $(n+1)(h'+1)$ increases
+of $r$ by $a_0+2$ occur on one branch for
+entrance height $h'$. There are at most
+$(n+1)^3+n+1$ resets by $w$ after entering
+the central recursion, as in \sect{sec:primitive}.
+For a reset of $k$ use the upper endpoint
+of the allowed interval of smaller arguments.
+Include one further increase to bound the last
+$s(z)$. Their total is at most $b^{64}$.
+For $z\ge b$ the functions
+\[
+   s(z)=d(z+1)^n,\qquad
+   w(z)=z+(a+5)s(z)
+\]
+and the preceding additions are each at
+most $z^{b^{64}}$. Thus $Z(b)$ bounds every
+argument, including the signature count,
+by the second elementary estimate. Use $Z=Z(b)$.
+There are fewer than $Z^{16}$ different
+argument tuples of the recursions for $A,B,T$
+at these bounds. The right sides in
+\sect{sec:price} and \sect{sec:entrycount}
+use maxima and are linear in the earlier
+values after taking these maxima. In detail,
+one plus the largest earlier value may be
+multiplied by $(Z+8)^{12(Z+8)}$ at each
+tuple. This covers $2^k$, $a^k$, the terms
+in $C,E,N$ there, and the factors for mixed
+assignments and partial readings. Even
+$Z^{16}+3$ such multiplications give at most
+$t_3(Z)$. Count the groups by type, direction
+requirements, cost bits, destinations and at
+most one piece per real word. These are lists
+of the old data, allowing subsets of the
+signature list. Multiply by their number,
+then duplicate all the needed tracks for
+the new labels. There is room in
+\[
+                          b'=t_{32}(b)
+\]
+for all these data. From here on write
+$b$ for this new $b'$. In particular the
+number of tracks including all prefix copies,
+saved data and auxiliary tracks is now fixed
+within the interval and at most $b$.
+
+\paragraph{Height and entry counts.}
+We bound the height, top entries, controls
+and lengths of the lists giving regions.
+Do this \emph{before} listing the possible
+point types and the colours on keys.
+The number of children at one expanded key
+is at most $b^4$. Indeed it is bounded by
+the old branching, a split in two, a list of
+the emissions of one operation with the
+incoming line, or a single line for a bare
+colour. Different colours are alternatives
+at a key. They are never all children at
+that key.
+
+Start a bound $z$ at $b^{64}$. We allow a
+change to $z^{b^{64}}$ for each of the following
+increases.
+\begin{enumerate}
+\item A comparison fixes at most $b^8$ points,
+including the trace points and the finite
+placement comparisons, with at most $b$
+positions each. Exposing each of their paths
+introduces at most $(b^4+2)(z+1)$ separate
+regions. Include the fresh lines at the
+centres or at an individual change. One
+increase suffices.
+\item On a stretch of $\Pass$ with the same
+readers, there are at most $z^4$ outside
+regions at the start, counting top entries
+on all readers, earlier and later intervals,
+and siblings along the path. There are at
+most $(1+z^4)^b\le z^{5b}$ labels. The
+length of the stretch is at most
+$z^{5b}(z^{10b}+1)$ by \sect{sec:passrules}.
+One increase suffices for the new height
+and outside list. Use at most $b+1$
+stretches, including the change from a
+root line. This extends a diagram downwards,
+without an increase in top entries for
+every possible colour.
+\item For one stable part the controls use only
+the entries of $R$ on the outside tracks.
+There are at most $(1+z^2)^b$ controls
+per centre. The component bound of
+\sect{sec:stop} is then at most $z^{12b}$.
+A component adds two sign entries, plus
+at most one exit production with the finite
+record of a single call. Include also the
+first production. Each such record has at
+most $b^4$ lines. Sum over at most $b$
+centres. One increase suffices for these
+permanent additions. A sign entry needs
+only its keys and their child lines.
+
+The computations of $\Pass$ to test
+productions are temporary. They supply
+a finite witness, not another whole tree
+of slots in each new record. The next
+component keeps the two lists and its
+fixed exit record. Its graph is computed
+using those entries. Thus one may use
+item 2 once on the enlarged bound for
+\emph{all} temporary heights in this part,
+as well as for the final passing operation
+on the combined entries.
+\end{enumerate}
+There are at most $n(n-1)+\max(0,n-1)$
+individual changes, alternating with stable
+parts. At an individual change the isolated
+productions have no outgoing pair and there
+is again one final passing calculation.
+Even with the temporary estimates and
+normalization of terminal lines these counts
+use fewer than $b^8$ increases. Consequently
+$Z=Z(b)$ bounds all this geometry. In
+particular component iteration did not
+iterate the passing height bound once for
+every edge or every palette stage.
+
+\paragraph{Finite records.}
+We check why a fixed number of additional
+exponentials suffices on this geometry.
+An entry, position in a list or outside region
+can have a local number at most $Z^4$.
+A control or a vertex of a restoration graph
+specifies at most one such choice or absence
+per track. Thus at most $(Z^4+1)^Z$ vertices
+are needed in one graph. Store a graph by
+its edge bits. A colour from a selection uses
+just such a graph, local indices, lists of
+names first emitted on each reader, their
+additional regions and the selected gap or
+split. The sign colours of \sect{sec:stop}
+use two controls and a list with the cases of
+Table~\ref{tab:signs}. An older entry is named
+by its number, not by another colour history.
+In particular an earlier sign key is not an
+index in this record. Original input colours
+can use their old identifiers.
+
+Thus one colour can be written in fewer than
+$t_3(Z)$ bits. For example allow $Z^{16}$
+fields besides one adjacency matrix, each
+field of at most $Z^4$ bits. The same
+description of a generated colour can be
+used along a path by recording it at its
+own level. Its slot kind is given by the
+earlier path. There is no need to store
+a whole parent path \emph{inside} every
+colour along this path.
+A point uses at most $Z$ paths of length
+at most $Z$. A rule compares at most $Z^8$
+points or offers, including the fixed
+positions, the shadows and all the selected
+placements at a single step. Orders and
+ties of keys can be stored in a square
+array on these path positions. Offer
+prefixes use the entries, routes and
+relative key comparisons already displayed.
+Even $Z^{32}$ copies of the colour size
+and the comparison arrays fit in $t_4(Z)$
+bits. The numbers of possible individual
+records, rules and their finite sets can
+therefore be bounded by $t_8(Z)$.
+This estimate applies also to the record
+sets at intermediate palette stages. A
+first justification for an edge in the
+graph or a colour is stored separately.
+
+\paragraph{Costs of the first proofs.}
+Write $v=t_8(Z)$. In one passing calculation
+there are at most $v$ stages with new items.
+A first proof has at most $(v+1)^{v+1}$
+vertices. A simple restoration path needs
+at most the number of labels many edges
+with such proofs. Count the main activation,
+at most two such paths and all positions
+on their comparisons. Thus $t_{16}(Z)$
+suffices for $a,s$ of the passing estimate
+in Lemma~\ref{lem:cost}. Its coefficient
+$a S(a,s+1)$ fits in $t_{20}(Z)$.
+This covers temporary calculations too.
+
+At a component take the first witness for
+each sign colour and for the connecting
+edges. There are at most $v$ stages of
+the palette, and a simple connecting walk
+has length at most the number of controls.
+Each production uses a bounded comparison
+of a passing calculation as above. Taking
+the product of its demand, its passing
+coefficient and the path lengths gives
+room within $t_{24}(Z)$ for the parameters
+of the component estimate in
+Lemma~\ref{lem:cost}. That estimate uses
+one geometric sum and products and fits
+in $t_{32}(Z)$. This is why we use the
+linear cost in that lemma. We do not
+need a separate exponential for each
+additional demand on a connecting path.
+
+The construction with these parts treated
+as units has fewer than $Z^{16}$ levels.
+Indeed the change and component counts,
+number of centres and fixed cuts were
+included in the geometric bounds. Multiply
+the local coefficients down this tree as
+in that lemma, including fixed requests,
+all input branches and the earlier
+coefficients at most $y$. For example, the
+local bounds, enlarged to include the number of
+input branches and the constant term, are at
+most $t_{34}(Z)$. Thus
+$(t_{34}(Z))^{Z^{16}+2}$ suffices. The result fits
+in $t_{40}(Z)$. This also bounds the data
+at output, with a saved copy of every
+required track. The allowances since $y$
+sum to $16+32+4+40=92$ levels, within
+128.
+\end{proof}
+
+\subsection{The resulting number}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tower}]
+Process the at most $p$ vertices from
+leaves towards the root, using the maxima
+over previous data at a join. The final
+data are bounded by
+\[
+                        v=t_{256+128p}(x).
+\]
+This includes the coefficient $C$ and
+the number of promised labels. In the
+original estimate of \sect{sec:direct}
+a record uses an exit, a subset of
+signatures, costs and one deadline pair
+per word. There are at most $v$ exits,
+at most $v$ signatures, cost bits and
+words at each, and at most $v^2$ pairs
+per word. Thus $F$ is at most
+$v+v 2^{2v}(1+v^2)^v$. The number of
+placements per call is bounded by the
+product of the index and track counts,
+also allowing one presence witness per
+index. Consequently $L$ of
+\eqref{eq:schedule} is at most $t_8(v)$.
+The numbers $m,d_0,M_A,N_A$ are already
+bounded by $v$.
+
+Now use $D=d_0\max(1,mL)$, $E=2^{D^L}-1$
+and $N_A M_A^E$ as in Theorem~\ref{thm:direct}.
+Successive products and powers here fit
+in $t_{32}(v)$. This includes adding the
+depth of a fixed inhabitant for the pure
+case. The proof search for such an
+inhabitant has at most $|A|2^{|A|}$
+states. Its first proofs have at most this
+height before any weakening. An empty
+list requires no rows. Finally
+\[
+                 256+128p+32\le 2^p=h .
+\]
+This proves the bound.
+\end{proof}
+
+For example $A=U_4\to o$ in
+\sect{sec:conflict} has $|A|=29$ and
+$M_A=1+4\cdot 3^3=109$. The height
+expression is $t_{257}(93)$. One can
+compute this expression directly from
+the type. This gives a uniform stopping
+rule by enumeration, conditional on the
+ordinary proof through Theorem~\ref{thm:direct}.
+It gives no lower bound of this size on
+the matching problem.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -9567,6 +10389,29 @@ the component count with binary cuts on 1,022
 subsets of 74 graphs. The check of the sum over
 minimal elements uses 2,620 combinations of graphs
 and orders with two to four vertices.
+\item \pinref{slot_profiles.py}{\texttt{slot\_profiles.py}}
+checks 5,664 possible prefix masks, 1,280 of
+them valid, and 900 tests of prefix membership.
+On 1,000 abstract systems it compares admission
+and placement of the paying slots on 36,000
+root questions. There are 9,913 successes
+and 428 uses of a record in both roles in
+the reconstructed displays. On 1,000 selections
+it removes 15,580 of 25,000 placements without
+changing the first triggers or unions. It also
+tests the thirteen-call chain of \sect{sec:providers}.
+\item \pinref{type_tower.py}{\texttt{type\_tower.py}}
+prints the symbolic expression in
+Theorem~\ref{thm:tower} for a type given as
+an argument using \texttt{o}, \texttt{->} and
+parentheses. With no argument it tests the
+counts on all 2,056 types through eight arrows.
+The 1,645 within the order bound give 3,540 fresh
+tests by direct enumeration over the heads.
+It checks forty small dependency graphs of the
+recursions and 28 examples of numerical estimates.
+These checks neither evaluate the full tower nor
+verify the general upper estimates.
 \end{itemize}
 \endgroup
 
@@ -9583,6 +10428,36 @@ experiments. The new proofs await independent
 mathematical review and formal verification.
 The Lean results cited below concern previous
 project work only.
+
+\newpage
+\subsection*{How to check the proposed bound}
+
+One can review the numerical implication separately
+from the proposed algorithm. Start at
+Theorem~\ref{thm:direct} and the head-depth
+calculation immediately before it. The three inputs
+needed there are a finite family of bases, coverage
+of every solution by some such base with successful
+payments, and sound realization of any one successful
+calculation. Section~\ref{sec:tower} needs size bounds
+only on a single such base per solution. It does not
+use the first-payment improvement of
+\sect{sec:providers}.
+
+For the realization direction check
+Lemmas~\ref{lem:make}, \ref{lem:lists}
+and~\ref{lem:reference}. An unwanted reading
+must lose to a primary position in the indicated
+prefix. Its own position can be far beyond it. For the coverage
+direction check that the representative for each
+mark is a \emph{single} identity when different
+copies give the earlier positions on different
+words. Check the step from old to new labels in
+\sect{sec:successive} with all the old reservations
+still present. The independent test of a solution
+at the end is ordinary normalization. That test
+can certify a positive example but cannot justify
+a negative answer at a proposed stopping point.
 
 \begingroup
 \small
