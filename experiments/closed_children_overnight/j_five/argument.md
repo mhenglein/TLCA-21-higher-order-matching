@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**One question per outstanding choice.**
+[Separate payments](separate_payments.md)
+gives a terminating calculation for a passing
+interval under a finite test on insertions.
+The [checks](separate_payments.py) compare
+742 two-track cases with a direct search.
+This does not yet decide the full word problem.
+
 **A direction per input, with a cost for using it.**
 [The word reduction](choice_words.md) replaces a
 previous branching choice by a unary letter and

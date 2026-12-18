@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**A decision for one interval of choices.**
+[Paying one mark at a time](separate_payments.md)
+handles arbitrarily many simultaneous debts in
+a passing interval with the stated block test.
+The proof still compares all tracks of one
+debt together. Extending it through stops
+and joins remains a separate problem.
+
 **A word problem for repeated choices.**
 [One direction per input](choice_words.md)
 replaces each long run of calls by word
