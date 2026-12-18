@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2c3fcc56fc5323014e86645ee02ce63d8452f44d/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/405c44943a2706018059795be39faf749c5e2ffd/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -78,8 +78,10 @@ even across a cut through different branches. The
 factors are respectively the number of distinct tests,
 a branching bound and a computable depth. See
 \sect{sec:returns} for the rules and \sect{sec:decide}
-for the derivation. We treat open and closed pure
-solutions separately. There is no bound on repetitions
+for the derivation. Theorem~\ref{thm:direct}
+also gives a primitive recursive upper bound before
+testing any payment tree. We treat open and closed
+pure solutions separately. There is no bound on repetitions
 or on the number of unknowns.
 
 \medskip
@@ -750,10 +752,11 @@ moves above to give the numerical bound.
 \subsection{From a decision to a number}\label{sec:number}
 
 Let $Q$ count the requests for one unknown. Compute
-$M\ge1$ bounding the \emph{total} number of children
-of a row in any of its menus. For example, for a
-global with callbacks $i$ having binders $B_{s_{ij}}$
-use the maximum over heads of
+$M\ge1$ counting room for one continuation and
+all possible fresh returns of a row, even if its
+menu has no continuation. For globals with callbacks
+$i$ having binders $B_{s_{ij}}$ use the maximum over
+heads of
 \[
                 1+\sum_i\sum_j\prod_{l\ne j}(s_{il}+1).
 \]
@@ -2667,8 +2670,9 @@ A solution cannot write the fresh $p$ or $e$.
 Any extra symbols of a solution can be mapped
 to constants ending in $b$ in the resulting
 conversions. Thus the decision covers just the
-tests needed here. On success find an expression
-by enumeration and use one fixed representative.
+tests needed here. On success use one fixed representative. One can
+take it from a bounded enumeration as explained
+in \sect{sec:primitive}.
 The query questions involve no list of unboundedly
 many older letters.
 
@@ -6660,8 +6664,9 @@ do not depend on the combinatorial proof.
 
 \subsection{When all order-four parameters can be omitted}\label{sec:omit}
 
-Here are further direct bounds. The rest of this section
-and the examples in the next do not use the word calculation.
+The direct results in Sections~\ref{sec:omit}--\ref{sec:high}
+and the examples in Section~\ref{sec:seven}
+do not use the word calculation.
 In particular the finite test below works with arbitrary
 variation of the lower parameters, including order three.
 
@@ -7112,7 +7117,627 @@ These results isolate two different uses of
 the high parameters. A high input can itself
 give the answer. Even a dark one can also
 control how several different lower inputs
-are used, as we show next.
+are used, as shown in \sect{sec:seven}.
+
+
+\subsection{A bound before testing any payment tree}\label{sec:direct}
+
+We give a second way to compute a sufficient budget. It
+does not search for the last successful subset or even
+test which payment trees exist. Instead it counts the
+resources for a possible positive calculation. This also
+gives a quantitative check on the use of the joint promise.
+We still use the word reduction and the coverage argument
+through \sect{sec:successive}.
+
+The parameters below are finite maxima, with zero for
+an empty maximum unless specified otherwise. Keep the
+finite base calculations of \sect{sec:saved}, with their
+construction records and a first proof for every item of
+each finite closure. Do this through the construction of the
+final diagram, before testing the payment trees.
+
+\paragraph{One call for each payment request.}
+Fix such a final diagram. Use \emph{entry} for one
+top-level slot of that diagram, including the line
+case. On a saved real word at exit $T$, order the
+pairs
+\[
+        (\text{piece number},\ \text{entry number on that piece})
+\]
+lexicographically. Write $e(T,W)$ for their number
+on word $W$. One pair may contain many different
+positions. Order the pairs separately on each word.
+
+Make a record for each of the $\lambda_0$ promised first
+payments by ordinary calls. Other original payments are
+by bounded steps. For a further payment at $T$ use only
+the following record.
+\begin{enumerate}
+\item Give the set of eligible slot signatures, consisting
+of types and vectors of directions. Use the requirements
+along the whole path from the birth. Give the required
+memberships and historical bits at $T$.
+\item On each real word at $T$ take the first pair among
+\emph{all} the retained references of \sect{sec:cert}
+on that word, or give no deadline there.
+\end{enumerate}
+Calculate this record \emph{after} following every
+contributing piece and updating all charges. A single
+node comparison in the final diagram suffices. Let
+$q_T$ count the possible slot signatures there and $u_T$
+the number of membership and cost bits. One bound on
+the total number of records is
+\[
+        F=\lambda_0+
+        \sum_T 2^{q_T+u_T}\prod_W(1+e(T,W)).
+\]
+All additional tests local to the new node stay in force.
+In particular its passing selection and its own unions
+are checked on its entire internal comparison.
+
+\begin{lemma}[Sharing the further payments]\label{lem:share}
+If the payment closure succeeds, at most $F$ added calls
+suffice in this diagram. For $v$ an upper bound on the
+number of placements per added call after thinning, one
+final demand of at most $vF$ points suffices.
+\end{lemma}
+\begin{proof}
+Use least closure on the records. To settle the first
+kind require exactly its saved root tests. To settle
+the second use one eligible index covering the charges.
+On each word with a deadline require a first placement
+of that index in a pair \emph{no later} than the deadline.
+Require for every new mark a checked bounded payer, or
+a choice of exit with its further record already admitted.
+Compute that record using the actual positions in this
+candidate node. Thus every rule uses a comparison of
+just one node. Any finite forest of \sect{sec:cert}
+gives admission of its root records by induction. Actual
+strict precedence implies the stated weak test on pairs.
+
+For the converse take one first proof for every needed
+record. Draw the edges to its chosen further records.
+Stages strictly decrease along these edges. Use one
+call for each of these records, even when it has
+several parents. Preserve its whole comparison but
+place its top keys as follows. In \emph{each} entry
+give the calls disjoint open intervals, in order of
+increasing stage with ties broken arbitrarily. Move
+all keys of each call there together, carrying every
+child comparison along. This is possible by
+Lemma~\ref{lem:comparisons}. Even at an expanded key
+whose children disagree in order, the keys of the
+entry increase on all its readers. The same holds
+for the two separate signs in \sect{sec:stop}.
+The result is one disjoint demand.
+
+For each edge, a strictly earlier pair already suffices.
+At equal pairs the child has strictly earlier keys than
+the parent. Hence the one index meets \emph{all} the
+strict comparisons for all incoming edges. There is
+no comparison of two parents. Its prescribed unions
+already cover the charges of each mark separately,
+so they cover the union as well. Use the one binder
+at this exit for all these payments. Its scope contains
+every indicated use. Run calls at each exit in
+\emph{decreasing} stage order, so parents there run
+first. Children at later exits already run later.
+Lemmas~\ref{lem:earlier} and~\ref{lem:reference} apply
+as before. An added call never needs an output gap
+of another one. This proves the assertion.
+\end{proof}
+
+Thus a binary tree of payments of height $s$ need
+not cost $2^s-1$ calls. For example if the two new
+marks at each call give the very same next record,
+the two branches can use the same later call.
+The use of top entries here does not allow one to
+ignore internal orders when checking \emph{one} call.
+Nor does it bound the number of labels needed to
+get the final diagram in the first place.
+
+
+\paragraph{The cost of meeting a finite demand.}
+Count calls in a schedule, before any substitution
+into lambda terms. Include the bounded operators and
+the leaves of the syntax construction. A subdivision,
+discard, minimum or change of diagram alone costs
+no call. In one part of the construction count both
+its calls and the number of points and offers it
+requests at its inputs. Charge everything consumed
+in making the display, including the witnesses
+hidden when a point is restricted to fewer tracks.
+We count a point on several tracks just once.
+Use
+\[
+                 S(a,s)=\sum_{i=0}^{s-1}a^i .
+\]
+
+\begin{lemma}[Linear cost with a constant term]\label{lem:cost}
+From the finite construction of a base diagram
+one can compute $C\ge1$ such that any joint demand
+of $p$ points there can be supplied with at most
+$C(p+1)$ calls in the base calculation.
+\end{lemma}
+\begin{proof}
+Here are local coefficients, giving the procedure
+even for an empty demand.
+
+\emph{Passing.} In a single application of $\Pass$ let
+$s$ be the largest first admission stage of a new
+expanded key colour, starting at one. Use zero with
+none. Take $a\ge1$ bounding each of the following
+two costs separately.
+\begin{itemize}
+\item Expand the first proof of one permitted point to
+the display of \sect{sec:restore}, stopping at physical
+seeds and the base. Count all base requests, passing
+activations and new expanded keys, including ancestors.
+\item For one expanded key count the same quantities
+added by its main activation and \emph{all} reserved
+edge proofs in Lemma~\ref{lem:make}. Use fixed simple
+paths for the restorations and include their calls.
+Do not count a held ancestor anew.
+\end{itemize}
+Take maxima over the finite rule proofs. The second
+cost is independent of how many bare copies are
+wanted in the children. They are produced by
+subdivision. Even the move of all bare copies on
+the right of a gap uses just the single restored
+separator. Private positions and shadows can all
+be included in these counts.
+
+There are at most $ap$ initial expanded keys to
+supply. Removing one creates at most $a$ more,
+of strictly earlier stages. A shared key costs
+at most what separate counts for it would cost.
+Hence the number removed is at most $ap S(a,s)$.
+The total of base requests and calls is at most
+\[
+                ap+a^2p S(a,s)=ap S(a,s+1).
+\]
+The same estimate applies with base offers.
+
+\emph{One component of a stable path.} Use the
+two signs of Lemma~\ref{lem:lists}. Take $s$ now
+to be the maximum palette stage, again starting
+at one. Increase $a$ to bound
+\begin{enumerate}
+\item the number of tracks, and the lengths of
+the fixed connecting walks,
+\item for one production, the requests on old
+entries and the pair, plus the calls of its
+passing script and its activation, and
+\item the number of earlier sign keys in the
+enabling display of one first witness.
+\end{enumerate}
+In item 2 count only the \emph{additional} requests
+to execute the production. Take both the first
+palette witnesses and the edges used on connecting
+walks. The previous estimate or the actual finite
+scripts give these bounds. Use the keys touched by
+the whole starting display in item 3. That display
+is fixed before allocating copies to outside users
+of the production.
+
+At most $ap$ keys of these lists are asked for
+initially. Each such key, even if shared, costs
+one event and at most $a$ earlier keys in its
+enabling path. Thus at most
+\[
+                         Z=ap S(a,s)
+\]
+events are needed apart from connecting walks.
+There is one recursive enabling path per event
+and one outside path. Allow one walk per event
+to restore its input control, including for a
+delayed negative event, and one to finish each
+path. The connecting edges use the base of the
+component and its current pair. They require no
+earlier record in these two lists. The total
+number of productions is at most $Z+a(2Z+1)$.
+
+Work backwards through that path, keeping even
+the reserved requests of the delayed events.
+The old demand is carried along once. Every
+new line can use all its requested subdivisions
+from its one production. An extra copy required
+at a cut is local to the production. Moving an
+old display within its entry, restoring a hidden
+sign at a minimum and keeping the old inequalities
+use no extra calls. By Lemma~\ref{lem:production}
+the total cost is therefore at most
+\[
+                  p+a\big((1+2a)Z+a\big).
+\]
+In particular the constant term pays for reaching
+a prescribed control with no sign keys requested.
+
+
+\emph{Composition.} Keep separately each component,
+each $\Pass$, each single production and the bounded
+comparisons, cuts and joins. A single production needs
+only its fixed script besides carrying the demand.
+The initial pair and shadows need the fixed points
+and at most one nearby input copy per requested
+shadow or offer. Several centres use the sum of
+their costs, passing the combined requests to the
+shared base. One may charge the entire demand to
+each centre. At individual changes use the fixed
+number of isolated productions and the final
+passing calculation as in \sect{sec:stop}.
+The numbers of components and changes are bounded
+there. Prefix intersections, projections, saved
+copies and cuts at fixed comparisons lift one
+witness per requested point, besides the fixed
+comparison. A join can charge each input for
+the entire demand. Repeated appearances of a
+piece have the same keys and need no repetition
+of its history.
+
+Consequently in this finite construction tree we
+can bound, at every vertex, the local calls plus
+the sum of $p_i+1$ over its inputs by $K(p+1)$,
+where $p_i$ are the respective input demands.
+Use the preceding affine estimates, add the
+number of inputs and the fixed comparisons and
+calls, and take a common maximum $K\ge1$. For
+a tree of height $h$, counting vertices, take
+$C=K^h$. Induction gives the desired bound.
+The labels used in this proof are the already
+budgeted ones. There is no charge for replaying
+the lifts of \sect{sec:lift}. They were used
+only to prove coverage by these diagrams.
+\end{proof}
+
+It follows that the number of nodes in the
+unexpanded construction of a witnessing expression
+can be bounded by
+\begin{equation}\label{eq:schedule}
+                    L=F+C(1+vF).
+\end{equation}
+Use one node for each paid call or bounded operation,
+including the fixed syntax of its sides, and one
+for each terminal expression. Include the originally
+fixed nodes in $C$ as above. Use the maximum with
+one. The bound is computable without constructing
+the closure in Lemma~\ref{lem:share}.
+
+\paragraph{Counting after substitution.}
+An unexpanded operation can use the very same
+callback inside arguments to itself. We justify a
+bound on the actual long syntax.
+
+\begin{lemma}[Filling holes of order at most three]\label{lem:fill}
+In a long expression of ground-head depth $d$
+treat the holes as free variables of order at most
+three. Substitute, without capture, long expressions
+of depths at most $h\ge1$ for them, with no such
+holes left in the fillings. If the new long depth
+is $z$, then
+\[
+                          1+z\le (1+h)^d.
+\]
+Depth ignores leading abstractions at every argument.
+\end{lemma}
+\begin{proof}
+First substitute for variables of types $B_s$ only.
+Suppose their fillings have depth at most $r\ge1$.
+An old body of depth $j$ then has depth at most $jr$.
+At a replaced head give the new ground arguments to
+the replacing expression. They substitute only for
+ground variables, changing leaf depths by at most
+the largest argument depth. Thus the result has depth
+at most $r+(j-1)r$. An unchanged head costs just one.
+
+Now induct on $d$, with $u=(1+h)^{d-1}-1$ bounding
+the processed argument depths. At an unchanged head
+use $1+u$. At a hole the arguments all have types
+$B_s$, so the first assertion gives at most
+$h\max(1,u)$. Both bounds are at most $(1+h)^d-1$.
+In the leaf case there are no argument subtrees.
+All substitutions use fresh binders and these
+calculations produce long forms.
+\end{proof}
+
+
+For example write $c_j=\lambda f\,x.f^j x$
+and iterate a hole $c$ of this type $d$ times
+on $f$, applying the result to $x$. The long depth
+of the template is $d+2$ for $d\ge1$. On inserting
+$c_j$ it becomes $j^d+1$. An additive estimate for
+this substitution would fail.
+
+\begin{theorem}[Direct budget]\label{thm:direct}
+Compute the following from the finite base calculations.
+Let $m$ be as in \sect{sec:pack}. In each node template
+use $\mathcal G(\vec y)$ for $Y$, a free unary head for
+each gap and a free head of the prescribed type for
+each split. Keep each immediate child as a hole
+abstracted over its own block. Use the actual printed
+operator, including the full slots. Let $d_0\ge1$
+bound the long depths of these finitely many templates.
+With $L$ from \eqref{eq:schedule}, put
+\[
+            D=d_0\max(1,mL),\qquad E=2^{D^L}-1 .
+\]
+Maximize $E$ over the finite choices for any given
+nonempty list of $Q$ requests. Use $E\ge1$. With
+$M$ as in \sect{sec:number}, sufficient budgets
+across any cut are
+\[
+          \boxed{\,Q(M^E-1)\ \text{local returns},\qquad
+                     QM^E\ \text{rows in all}\,}.
+\]
+For a bound depending only on $A$ identify duplicate
+initial requests, take $Q=N_A$ and use the maximum
+$E$ for all subsets of $\mathcal T_A$.
+An empty list needs zero rows.
+\end{theorem}
+\begin{proof}
+For a successful list, coverage gives one of these
+base calculations with the required payments.
+Lemmas~\ref{lem:share} and~\ref{lem:cost} give a
+witnessing schedule of the stated size. Before
+assembling its nodes, keep in each gap word only
+the first occurrence of each assigned variable.
+This is legitimate on all denotable assignments.
+A diagonal is an identity or a constant there.
+It remains legitimate under binders by
+Lemma~\ref{lem:relation}. This is a change to
+the resulting witness. We do not repeat the
+schedule tests on shortened words.
+
+A gap can use at most $mL$ distinct letters.
+Only the slots bound at the scans are available
+for this purpose. Each scan binds at most $m$ of
+them in its continuing child. Other uses within
+a printed operator are part of its fixed template.
+A split just names the assigned variable.
+Replacing a unary gap by its diagonal word adds
+at most one level per letter along a path through
+that gap. Thus each node with its children still
+free has depth at most $D$. Equivalently substitute
+the unary words into the normalized template at
+their fully applied occurrences. Each application
+is replaced by a chain of at most $\max(1,mL)$
+heads with copies of its old argument at the ends.
+
+Assemble from the leaves. Older slots of an actual
+child remain free until abstracted at the node
+introducing them. In particular an immediate child
+has type of order at most three as in
+\sect{sec:joins}, also at an ordinary call.
+Its references to still older variables are
+unchanged. Use Lemma~\ref{lem:fill} at each node.
+Starting at two as a bound on one plus the dummy
+input depth, each layer raises the bound to power
+$D$. There are at most $L$ layers. Substitution of
+$\mathcal G$ has already been included. We have a
+long solution in the original type with a spare
+of depth at most $E$.
+
+Apply Lemma~\ref{lem:sparse} there. A local row
+of remaining height $j$ costs at most $M^j$ local
+returns. A global row costs at most $M^j-1$.
+Indeed a local or first-order head continues at
+most one row, and a higher head has at most one
+continuation and at most $M-1$ fresh returns.
+The global estimate follows from
+\[
+    (M^{j-1}-1)+(M-1)M^{j-1}=M^j-1.
+\]
+Stopping at that row costs zero local returns.
+In the pure convention check inhabitation and fill
+the spare as in \sect{sec:requests}. A spare leaf
+carries no positive rows in this derivation. Its
+replacement needs no rows there and all the old
+positive tests still suffice. Thus the same
+budget works even if the pure inhabitant has
+large depth. For a pure \emph{depth} estimate
+one can add its long depth to $E$.
+\end{proof}
+
+
+\subsection{Bounds on the numerical recursions}\label{sec:primitive}
+
+\begin{corollary}\label{cor:primitive}
+With finite tree codes for the types, the sufficient
+bound of Theorem~\ref{thm:direct} can be taken primitive
+recursive in $A$. So can the least depth, the least
+cut budget for the specified rules and the size of
+a least basis in this section.
+\end{corollary}
+\begin{proof}
+We give details of the bounds on iteration. A
+terminating recursion on a variable number of
+parameters would not by itself prove the assertion.
+
+\paragraph{Operations on finite syntax.}
+Use ordinary finite lists and ordered trees.
+We can tabulate finite relations up to arities
+already bounded, take all subsets, and perform
+least closure for at most the number of possible
+items. Keep the first proof by iteration, expanding
+it afterwards through at most this number of
+levels. With at most $b$ premises per rule,
+$S(b,s)$ bounds the size of the expansion at
+stage $s$. Arbitrary bounded iteration of a
+fixed primitive recursive update is again
+primitive recursive.
+
+For normalization one can always contract a
+redex of greatest type height, innermost among
+those of that height. Measure the height of
+the function type of the abstraction, counting
+arrows on the longest path through its type.
+Any newly exposed redex has function type a
+proper subtype. No redex of this height is
+duplicated by the step, since the argument has
+none. The number of contractions at that height
+is at most the size at the start of the round.
+A single substitution on finite syntax is
+primitive recursive, as is expansion to long
+form at the subtypes after normalization. There
+are at most the original greatest type height
+many rounds. Use levels or fresh indices for
+all binders.
+
+Full function tables, the closures of
+Lemma~\ref{lem:finite} and their representatives
+therefore have primitive recursive bounds. Use
+the type tree from smaller to larger subtypes.
+For clarity we also bound the choice of side
+queries in \sect{sec:sides}, for which an
+unrestricted positive search would be inadequate
+here.
+
+\paragraph{A finite list for the queries.}
+Let $B$ be the type of the one query unknown,
+including its ground holes. By the width theorem
+\texttt{Matching.Cellular.cover} of \cite{cell}
+on exactly the exposed equation in \sect{sec:sides},
+when successful it has a long solution using at
+each subterm at most $c=c(B)$ distinct free
+function variables. Here $c(o)=0$ and at $l>0$
+arguments $B_i$ ending in $o$ the value is
+$l+\max_i c(B_i)$. Replace extraneous fully
+applied constant heads by the ground spare,
+discarding their arguments. This preserves
+the equation and does not increase width.
+We use this previous theorem only for the
+queries, whose targets have exposed ground
+arguments.
+
+Let $s$ bound the full model sizes at subtypes
+of $B$, and let $a$ bound their outer arities. For an
+open ground subterm, keep the at most $c$
+function variables actually used. On assigning
+these denotable values inside, the result uses
+at most one name of the additional ground
+variables for its hit behaviour. Thus at most
+$1+s^c$ ground variables suffice, including
+a default when needed. This is the argument
+of Lemma~\ref{lem:finite} at the inside level
+only. Compute the full ground tables there
+with at most $c+a$ function variables and
+$1+s^c+a$ ground variables. Use long head
+applications, abstracting the arguments'
+initial binders, with weakening and renaming.
+Require just the spare besides these variables.
+The closure covers every such subterm of
+the width-bounded solution up to inside
+equality. Indeed first discard unused functions
+and identify the unnecessary ground names
+as above. Each argument body then fits in
+the larger context and has smaller head depth.
+Identification of ground names did not change
+function width. Use the induction representatives,
+abstract, apply and rename back, as in
+Lemma~\ref{lem:finite}. Weakening to a context
+with more names is needed only at the semantic
+comparison when the original context was larger.
+At the root abstract the parameters, including
+the holes. One may pad the ground allowance to
+at least $a$ for them. Test these finite choices
+on the given rows and keep one on success.
+
+\paragraph{The diagrams.}
+Iterate the colour and full variable bounds
+of \sect{sec:joins} over the path bound of
+Proposition~\ref{prop:tree}. All the operator
+templates, including the side choices just
+bounded, can now be generated by bounded
+syntax constructions. The scans singled out
+in \sect{sec:live} use the already bounded
+inside colours. There are primitive recursive
+bounds on the size of the resulting finite
+trees when each ordinary interval counts as
+one vertex.
+
+For $\Pass$ first bound the possible height.
+With the reader set fixed the old label count
+$m'$ gives at most $m'((m')^2+1)$ levels.
+The branching at a key is bounded by the
+table sizes, also allowing two for a split.
+At each reader loss count the new outside
+regions from the path so far. Each level
+adds at most two intervals and the bounded
+number of siblings. Compute the new label
+bound using a region or absence per outside
+reader. For $n$ readers, iterate this update at
+most $n$ times. With that
+height bound, all slot kinds, graphs,
+colours and bounded comparisons can be
+listed by iteration from the roots. Labels
+and inherited graphs at a new level are
+bounded by the path \emph{above} that level
+and the local table. The point and edge
+closure uses only this finite universe.
+
+For a component in \sect{sec:stop} the palette
+is bounded from the current base and tables
+before iterating its colour rules. Its stages
+use the preceding passing calculation.
+The number of possible controls comes from
+the fixed outside entries in $R$ and does
+not increase with the component number.
+Iterate the component update through the
+bound in \sect{sec:stop}, then use its bounds
+on centres and individual changes. In all
+these iterations one can carry all finite
+choices as a list. In particular, choosing
+a first proof of an edge, computing simple
+connecting paths and evaluating the constants
+of Lemma~\ref{lem:cost} need no further
+unbounded operation.
+
+
+\paragraph{The resets in the count.}
+For the recursion of \sect{sec:price} take
+$n$ as there. A branch lowers $k$ at most $n$
+times. With $k$ fixed it strictly lowers $(f,\ell)$
+at most $(n+1)^2$ times. The remaining calls
+decrease $b$ without changing $z$ or simply
+enter the maximum defining $B$. In particular
+$z$ only grows to at most $w(z)$ at a strict
+drop of $k$ or $(f,\ell)$. Starting at $z_0$,
+take
+\[
+ Z_0=w^{\, (n+1)^3+(n+1)}(z_0)
+\]
+where the superscript means iteration. Throughout
+one evaluation $z\le Z_0$ and $b\le s(Z_0)$.
+One may evaluate the finite table in increasing
+order of $k,(f,\ell),b$, computing the maximum
+for $B$ at the end of each $k$. Include only
+reachable arguments, for example by first
+listing the dependencies within these bounds.
+
+In \sect{sec:entrycount} the height parameter
+can reset to $h$ only on decreasing dimension.
+Thus on a branch at most $(n+1)(h+1)$ increases
+of $r$ by $a_0+2$ need be allowed before using
+the preceding central estimate. This gives the
+required starting range for $z_0$. The count
+at each entrance uses earlier diagrams only.
+Iterate that update along the already bounded
+base tree. This proves the primitive recursive
+claim for $F,C,v,L,D,E$ and the budgets.
+For the least quantities use bounded enumeration
+to the indicated depth, adding a fixed inhabitant
+depth in the pure convention. The inhabitation
+closure has only subtype sets and subtypes as
+states. Use also the finite budget test of
+\sect{sec:least}. This proves the corollary.
+\end{proof}
+
+The resulting numbers are large even for small
+types. This estimate concerns the termination
+of a search. It is independent of the size of
+the left side and makes no claim of a practical
+implementation.
 
 \section{A cut can cost more than a single node}\label{sec:peak}
 
@@ -7994,6 +8619,24 @@ trials and 12 products. It checks 720 proposed
 menus at $y$ for $k=4,5,6$ against all unary
 values and checks the $d$ tests on 4,696
 first-occurrence words with endpoints.
+\item \pinref{return_bound.py}{\texttt{return\_bound.py}}
+compares the weak test on pairs with a search
+among 169 ways to interleave the keys of two
+entries, for 1,296 pairs of readings. It compares
+the two payment closures on 800 small abstract
+systems, seed 210522, and checks the printed
+edges on actual positions. It also checks 120
+arithmetic examples and 101 typed substitutions,
+with 38 failures of an additive depth estimate.
+For depth it interprets a neutral head by one
+plus the maximum of its argument depths, testing
+a function on a fresh such head to read it.
+This uses the usual set interpretation at ground
+$\mathbb N$ and agrees with depth by induction
+on long forms. An initial attempt at expanding
+all examples exceeded the quotation budget.
+The script compares 80 smaller cases with explicit
+long forms. It does not compute the base diagrams.
 \item \pinref{closed_paths.py}{\texttt{closed\_paths.py}}
 constructs the contexts in \sect{sec:closed}. It
 checks 15 targets and 55 tests with 1,458 comparisons
@@ -8036,6 +8679,8 @@ Hexagon 2612.02069v1, 2026, Theorem 1.6 and Corollary 1.7.
 \bibitem{cell} TLCA 21 research project.
 \projref{research/observations.md\#projection-targets-at-every-order}{Projection targets at every order},
 \projref{formal/CellDecision.lean\#L50}{cellular decision},
+\projref{formal/CellDecision.lean\#L36}{width theorem},
+\projref{formal/Mould.lean\#L11}{type allowance},
 \projref{formal/Shell.lean\#L14}{rigid shells} and
 \projref{formal/Fourth.lean\#L70}{fourth-order decision}.
 \bibitem{fixed} TLCA 21 research project.

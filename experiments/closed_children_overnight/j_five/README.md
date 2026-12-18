@@ -18,6 +18,20 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**A direct count for every list at J.** Theorem 23.14 and Corollary
+23.15 give a proposed primitive recursive bound, computed before
+testing any payment tree. In the final diagram one call can pay
+many parents. Put its keys earlier on every shared entry. A demand
+for p points costs at most C(p+1) calls in that base calculation.
+If F counts possible payment requests and v bounds placements per
+call, **L = F + C(1 + vF)** bounds the size before substitution.
+For m slots and template depth d, use D = d max(1,mL) and
+E = 2^(D^L)−1, taking maxima as in the paper. At most **Q(M^E−1)**
+local returns then suffice across any cut for Q requests, also in
+the pure convention. This still depends on the word argument.
+The [checks](return_bound.py) cover relative positions, sharing,
+the arithmetic and depth after substitution on small examples.
+
 **A direct bound without the word argument.** Section 6.3 treats
 any list of Q requests agreeing after erasure and shifting at
 parameters of orders three and four. Ground and first-order parameters
@@ -84,6 +98,7 @@ SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
 python3 -B origins.py
 python3 -B one_class.py
 python3 -B removal.py
+python3 -B return_bound.py
 python3 -B cut_peak.py
 python3 -B closed_paths.py
 ```
