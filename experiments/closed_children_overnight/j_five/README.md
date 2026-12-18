@@ -1,27 +1,58 @@
 # Order five at a fixed target
 
-**Proposed proof for review, for J only.**
-[Two passes](two_pass.md) would give a computable sufficient
-bound on simultaneous local returns for the identity child
-`J = λg.g (λv.v)`, with arbitrary uses of unknowns of order
-at most five. First count the [failed address queries](path_query.md)
-and [split the remaining disagreements](path_split.md).
-This needs at most `q + (q+1) 5^q` bounded joins on a path
-for q packed requests. Then use the
-[word decision with stops](cut_bound.md) on the resulting
-expression. The join count alone does not bound the returns.
-See [the numerical bound](two_pass.md#6-decision-and-the-numerical-bound)
-and [the tests and open review questions](two_pass.md#7-checks-and-review-questions).
-The argument, including the word decision, needs independent
-review. There is no Lean verification here.
+[Working paper (PDF)](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
 
-[Testing closed arguments against J](closed_paths.md) proves the
-previously proposed transfer in the other direction from C212.
-It preserves every substitution and every unknown type. Applying
-the proposed bound would cover all pure one-atom targets in
-which every argument at every depth is closed. The transfer itself
-is independent of the word proof. [Typed checks](closed_paths.py)
-include a family needing each marker in the proposed list.
+**Question.** With one ground type of order one, can we decide
+positive βη matching at `J = λg.g (λv.v)` for unknowns of order
+at most five? The target itself has order four. Use one simultaneous
+substitution. Occurrences can repeat and nest.
+
+**Proposed ordinary proof for review.** Sections 2–14 of the
+paper reduce the problem to finite choices and repetitions on
+ordered lists. Sections 15–22 propose a decision for the lists.
+Section 23 gives the requested bound. For each unknown type A,
+compute the finite set of requests, decide its subsets and take a
+least-depth body for each maximal successful subset. With N tests,
+branching at most M and maximum chosen depth H, **N M^H** rows
+suffice across any cut. The proof must decide the subsets before
+searching for successful bodies. The depth bound and the basis
+size would both be sharp. This covers open and closed pure solutions.
+
+**Separate results.** Section 24 gives a family with exactly
+`k³−1` local returns across a cut for `2k−1` initial requests,
+under the specified list rules. See [cut checks](cut_peak.py)
+and the [earlier one-node count](sharp.md). Section 25 reduces every
+pure one-atom target with closed arguments at every depth to tests at J.
+See [marked paths](closed_paths.md) and [typed tests](closed_paths.py).
+Both arguments are independent of the proposed decision on words.
+Their use to locate the first hard order for these targets depends
+on the decision.
+
+**Status.** Review is pending. No Lean verification of this draft.
+The main questions are replay with changed callback entries, supplying
+positions together across stops, and keeping earlier comparisons
+while copying histories. The draft uses the project's
+[projection decision](../../../formal/CellDecision.lean#L50) based on
+Vincent Padovani's work. It does not use Stirling's size argument.
+Takeshi Tsukada proved general fifth-order undecidability. These
+fixed-target results would leave that theorem unchanged.
+
+Use Tectonic 0.17.0 in this directory. The source includes its
+bibliography and needs no other local files.
+
+```sh
+SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
+  tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B cut_peak.py
+python3 -B closed_paths.py
+```
+
+The experiments test parts of the proof. Section 26 gives the scope.
+They do not implement the entire decision. For the original derivation
+see [the two passes](two_pass.md), [stopping words](cut_bound.md)
+and the [three corrections](two_pass.md#7-checks-and-review-questions).
+The paper consolidates these steps and takes precedence over the
+earlier notes where their hypotheses differ.
 
 ## Earlier steps
 

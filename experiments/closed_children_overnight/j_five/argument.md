@@ -4,7 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
-**Proposed general bound at J, for review.**
+**Current argument.** [Read the working paper](order-five-j.pdf)
+or [edit the LaTeX](order-five-j.tex). See section 23 for a
+type-dependent bound, section 24 for [exact cut costs](cut_peak.py)
+and section 25 for the [transfer to closed arguments](closed_paths.md).
+[Build and scope](README.md). The decision proof is a draft for review.
+
+**Earlier proposed general bound at J.**
 [A blocked query gives a common path that can be read again](path_query.md).
 [Separate by the first wrong child](path_split.md) when the
 queries succeed. [Use actual entries first, then words](two_pass.md).
