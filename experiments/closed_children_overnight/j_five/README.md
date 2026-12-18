@@ -59,6 +59,27 @@ two words of two pieces each, that changes the estimate from
 25,872,752 to 3,576. These comparisons use abstract parameters.
 All these proposed bounds rely on the proof in Sections 15–22.
 
+**Two arbitrary requests.** [Theorem 32.1](order-five-j.pdf#page=121)
+gives a short independent proof. A solution with a spare needs
+at most **two parameter calls per path**. At most **4(M−1)** local
+returns suffice across a cut, including after pure replacement.
+The [examples](order-five-j.pdf#page=124) include one parameter
+that needs two calls. A directed edge from t to u means one term
+answers t and passes a fresh variable through on the erased u.
+When the erased tuples cannot be told apart, one literal call
+suffices for any such edge. If there are no edges at all, one
+call suffices for any solvable list. The [finite checks](two_calls.py)
+include 47,458 reduced endings for two nested calls and test
+where a separate selector is needed.
+
+**More requests.** [Theorem 32.9](order-five-j.pdf#page=125)
+treats Q pairwise inseparable dark tuples with at most one
+incoming edge per request. The search uses at most **(2Q−1)M**
+rows at a node with a replacement step. Page 126 converts this
+to an explicit bound in the original rules. The [replacement
+checks](mixed_gate.py) include a failure with two incoming edges.
+Neither short proof needs the calculation on words.
+
 **A direct bound without the word argument.** Section 6.3 treats
 any list of Q requests agreeing after erasure and shifting at
 parameters of orders three and four. Ground and first-order parameters
@@ -150,6 +171,8 @@ python3 -B first_label_bound.py
 python3 -B first_label_bound.py 2 2 2 1 1 1 1 1
 python3 -B active_words.py
 python3 -B active_words.py 2 2 2 1 1 1 1 1 2
+python3 -B two_calls.py
+python3 -B mixed_gate.py
 python3 -B path_height.py
 python3 -B path_height.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o' --q 2 --r 2
 ```
@@ -158,7 +181,7 @@ The last command gives order 5, size 29, five packed slots and
 the uniform expression `t_h(93)` for `h = t_5(79)`. Here M = 109.
 The extra list calculation assumes two packed requests with two
 distinct shifts. It gives height 124,517,422,463,295,971,616.
-The experiments test parts of the proof. Section 32 gives the scope.
+The experiments test parts of the proof. [Section 33](order-five-j.pdf#page=127) gives the scope.
 They do not implement the entire decision. For the original derivation
 see [the two passes](two_pass.md), [stopping words](cut_bound.md)
 and the [three corrections](two_pass.md#7-checks-and-review-questions).

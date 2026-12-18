@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/bb0eba97b46bf0a0004801f4409f7f175b66000a/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/31a7854951f2a6f5c88fe061f7cd3b9fbb10a1b6/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -88,16 +88,15 @@ repetitions and any number of unknowns.
 
 \medskip
 \noindent
-\textbf{Direct bound for a subclass.}
-For $Q$ requests whose parameters of orders three
-and four agree after erasure and shifting, only
-$Q(M_A-1)$ local returns are needed. First-order
-inputs can vary freely. Proposition~\ref{prop:oneclass}
-proves this independently of the word calculation.
-Sections~\ref{sec:omit}--\ref{sec:high} give
-further direct tests for order-four inputs.
-Two requests can dispense with dark inputs of
-a common shift. Three can require them.
+\textbf{Short proofs for particular lists.}
+For two arbitrary requests, $4(M_A-1)$ local
+returns suffice. Section~\ref{sec:opposed} proves
+this using two calls per path and gives a test
+for longer lists. For $Q$ requests agreeing
+after erasure and shifting at orders three and
+four, $Q(M_A-1)$ suffice by
+Proposition~\ref{prop:oneclass}. Both proofs are
+independent of the word calculation.
 
 \medskip
 \noindent
@@ -11422,6 +11421,709 @@ and $h=124{,}517{,}422{,}463{,}295{,}971{,}616$.
 Even this much smaller height is too large
 for direct enumeration.
 
+\section{A short bound for two arbitrary requests}\label{sec:opposed}
+
+Here we give a different proof for short lists and
+a test that applies to some longer ones. Only the
+preparation, the erasure lemmas and the sparse rule
+are needed. There is no restriction on the number
+of uses of a parameter in the given solution.
+A \emph{call} in this section is one fully applied
+occurrence of a global, even a ground one. Local
+heads under it do not count as calls.
+
+\begin{theorem}\label{thm:twocalls}
+For any two requests of \sect{sec:requests} for an
+unknown of order at most five, if a solution with a
+spare exists, one exists with at most two calls on
+each path. Each argument of the first call uses only
+its own binders, the spare and ground answers with
+at most one call. These answers do not use the
+binders of the first call. In the rules of
+\sect{sec:returns} at most $4(M_A-1)$ local returns
+suffice across any cut, also in the pure convention.
+\end{theorem}
+
+The two requests can have different supplies of order
+four, with different shifts and with sources.
+For a single request one call suffices.
+We will obtain both results by finite tests, including
+a negative decision. The earlier
+\pinref{two.md}{two-request argument} needed a
+finite closure of lists of bounded width.
+
+\subsection{Separating two dark inputs}\label{sec:disjoint}
+
+Use the original types. Convert inside requests to
+before ones by first erasing $g$ and then setting
+$p:=g\,I$, as in \sect{sec:pack}. For request $t$
+write $a_t$ for the whole supplied tuple and
+$d_t=a_t^-$ for its dark tuple. Use representatives
+throughout. The test of the body $M$ is
+$M(a_t)\eqb g\,I$. Only the globals and $b$ may
+be free in $M$. Intermediate expressions may also
+have named variables as specified.
+
+Define a binary relation $\perp$ on terms inside.
+At ground, $u\perp v$ means that they do not both
+return $p$. At arrows require related results on
+every pair of related denotable inputs. Apply it
+componentwise to tuples. This relation is symmetric.
+It is preserved by the same pure expression on
+both sides in related environments, allowing $b$.
+Use induction on the expression, extending the
+assignments by any related inputs at an abstraction.
+It is downward closed in both arguments for
+$\le_1$, directly by testing to ground. At $B_s$
+a pair is related precisely when one is a miss
+or both are the same projection. Indeed different
+projections can receive a hit on different inputs.
+A constant hit can be paired with any non-miss
+to make both results hit, giving misses to the
+unused side of each input.
+
+At $C=B_{s_1}\to\cdots\to B_{s_k}\to o$ represent
+the inside value by a tree with leaves $b,p$ and
+heads the $k$ slots. Include nullary heads. Erase
+$g$, normalize and remove a repeated slot along
+a branch by selecting the arm used above. Only
+this projection can ever reach the repetition.
+This gives a finite set of reduced trees, also
+when $k=0$.
+
+\begin{lemma}\label{lem:opposed}
+Two such trees are related precisely when the
+following comparison succeeds. Stop with success
+at $b$ on either side. Otherwise require the same
+slot on both sides and compare corresponding
+arms. In particular $p$ opposite $p$ fails.
+\end{lemma}
+\begin{proof}
+To get two hits through a common slot the two
+values there must be the same projection. This
+proves sufficiency by descent. For necessity follow
+a shortest failure, setting the earlier slots to
+the same successive projections on both sides.
+At the failure, either side has $p$ or a slot
+head. Give each such head a constant hit on its
+side and a miss on the other. These heads are
+distinct if both present, and neither was used
+earlier on the path. Thus related inputs give
+two hits.
+\end{proof}
+
+Hence related trees can be enlarged to two
+instances of one literal tree with leaves
+$b,z_0,z_1$. Use $(z_0,z_1)=(p,b)$ on the first
+side and $(b,p)$ on the second. Where one tree
+ends in $b$, copy the other, replacing each of
+its $p$ leaves by its own $z_i$. This only extends
+old $b$ leaves. Likewise any finite nonempty
+pairwise related family of \emph{dark} trees
+has a single dark union $K$. At every address
+keep the head present in any member, or $b$ when
+there is none. Every head in $K$ has its whole
+earlier path in a single member. Thus no slot
+repeats along a path.
+
+Call a pair of dark tuples \emph{separable} if a
+ground term over the globals, $b,z_0,z_1$ returns
+$z_0$ on the first tuple and $z_1$ on the second.
+These are fresh ground variables.
+
+\begin{proposition}\label{prop:separate}
+Separation is equivalent to $d_t\not\perp d_u$.
+When possible it needs just one call with literal
+trees as arguments.
+\end{proposition}
+\begin{proof}
+Related tuples rule it out by the two assignments
+to the holes just given. Conversely some coordinate
+fails the relation. It therefore has related
+argument pairs making both applications hit inside.
+All arguments have order at most three. Enlarge
+each pair by the literal tree construction.
+The hits persist by Lemma~\ref{lem:relation}. In
+the dark application with both holes free the
+result is $b,z_0$ or $z_1$. The two hits force
+the prescribed answers. A selected hole on a
+dark input remains selected before restoring the
+sources and after restoration. Indeed a before
+normal form headed by $g$ would erase to $b$.
+\end{proof}
+
+\subsection{Answering one request and passing a variable}\label{sec:gate}
+
+Write $t\to u$ for the following property. Some
+ground expression $F$ over the globals, $b$ and
+a fresh $z:o$ satisfies
+\[
+         F(a_t,b)\eqb g\,I,\qquad F(d_u,z)\eqb z.
+\]
+Call this a directed edge. The first result still
+holds with $z$ free. Substituting $b$ for a ground
+variable in a long form cannot remove an occurrence
+of that variable without leaving $b$ in the result.
+The second result persists on $a_u$ by erasure.
+There is no edge from a request to itself.
+
+Call an application \emph{literal} when its argument
+bodies are reduced trees over their own slots and
+$b$, also allowing the indicated ground holes.
+These include empty argument lists. We use the
+following consequence of the sparse rule.
+
+\begin{lemma}[Extracting a call]\label{lem:extractcall}
+Suppose a term succeeds on $t$ with its optional
+ground hole $z$ set to $b$. Mark its one written
+source by Lemma~\ref{lem:onesite}. Write $T$ for
+the entire application at that position, abstracted
+over all local variables $\vec x$ then in scope.
+Replace this application in the outer expression
+$E$ by $Z\,\vec x$ using a fresh parameter $Z$.
+Use $d_t$ at all other written positions, even
+those in the arguments of the marked call, and
+set $z=b$. Write $T_t^+$ for this extracted
+function with the marked supply intact, $T_t^-$
+for its erasure, and $E_t$ for the dark outer
+expression. There exists a quiet vector $\xi_t$
+of projections and misses such that
+\[
+  T_t^+\,\xi_t\eqb g\,I,\qquad
+  E_t(V)\eqb g\,I
+  \quad\text{if}\quad T_t^-\le_1 V
+             \ \text{and}\ V\,\xi_t\eqb g\,I
+\]
+for every before $V$ of the same type.
+\end{lemma}
+\begin{proof}
+Use fresh names throughout. The type of $Z$ has
+order at most three, since the locals have types
+$B_s$. The dark function $\lambda Z.E_t(Z)$ has
+order at most four. Its application to $T_t^+$
+succeeds, so Lemma~\ref{lem:sparse} gives one
+quiet continuation. It is required since the
+function is dark. All fresh return tests on
+$T_t^-$ are covered by the comparison inside.
+With no locals, the continuation just tests a
+ground argument. This use of the lemma permits
+copies of the marked position after substitution.
+\end{proof}
+
+For one request, specialize $\vec x$ in $T$ to
+$\xi_t$. Use as arguments of its head the dark
+argument trees obtained by substituting $d_t$
+and reducing at their respective slot types.
+These are literal. Their shifts agree with the
+dark arguments, so Lemma~\ref{lem:erase} preserves
+the before hit. Thus a successful single request
+always has a literal answer.
+
+
+\begin{proposition}[One call for a directed edge]\label{prop:gate}
+If $d_t\perp d_u$ and $t\to u$, a literal call
+suffices. More generally suppose a single expression
+answers $t$ and transmits $z$ on every member of
+a set $U$, with all dark tuples in $\{t\}\cup U$
+pairwise related. One literal call does this
+simultaneously.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:extractcall} to the expression
+on $t$. Fix $u\in U$. Form the union $K$ of
+the dark trees of $T_t^-$ and $T(d_u,z)$.
+Treat $z$ as one more nullary slot, ignored
+on the first side. These trees are related by
+the substitution property applied to $T$, with
+$b$ related to any value at $z$.
+
+Follow $\xi_t$ in $K$. If the path reaches $z$,
+it does so in the tree of $u$. If it stops at a
+missed slot, this slot too must be reached in
+the tree of $u$. Indeed $T_t^-$ returns $b$ on
+$\xi_t$ by erasure, and cannot stop at a missed
+slot. A slot reached in the erasure is also
+reached in $T_t^+$ along those projections, which
+would contradict its hit. This argument is valid
+for reduced trees since the removed repetitions
+have a forced choice. In either case, replacing
+every missed slot of $\xi_t$ by a constant at
+$z$ makes $T(d_u,z)$ return $z$.
+
+It remains to exclude arrival at a $b$ leaf.
+Make two trees from $K$. In the first set every
+$z$ to $b$ and mark just this leaf with $g\,I$.
+Its shift dominates $T_t^-$ and it passes
+$\xi_t$, so the application of $E_t$ hits.
+Put $g:=\lambda f.p$ in this conversion.
+In the second set $z=p$ and leave that leaf
+unchanged. Use this tree at $u$ in the outer
+expression with $d_u$ and $z=p$. This also
+gives $p$, by the original transmission of $z$
+and the enlargement of the tree. But these
+two inside arguments for $Z$ are related by
+Lemma~\ref{lem:opposed}. Their $p$ leaves are
+disjoint. The outer expression has related
+inputs at the globals and at $z$, giving a
+contradiction.
+
+The replacement of all misses by constants at
+$z$ is the same for all $u$. Use it in $T$,
+now with $z$ free. For each argument of its
+head, specialize the globals in that argument
+to the dark tuples in turn. Keep $z$ as a
+nullary slot in addition to the argument's
+own slots. The resulting trees are pairwise
+related. Use their dark union as that literal
+argument. At $t$ with $z=b$ this preserves the
+hit by Lemma~\ref{lem:erase} on each dark
+argument. At every $u$ with $z=p$ it preserves
+the inside hit by monotonicity. With $z$ free,
+the dark result there can only be $b$ or $z$,
+so it is $z$.
+\end{proof}
+
+If the tuples are separable, $t\to u$ holds
+exactly when $t$ is individually solvable.
+Fill the two holes of a separator with that
+answer and $z$. Thus all directed edges are
+decidable, using only finite literal tests.
+In general a separator followed by a call need
+not reduce to one literal call. For instance,
+give a first global of type $B_2$ the left
+and right projections and a ground global the
+values $g\,I,b$. An expression at the first
+head needs the second global to answer, while
+the second head alone cannot transmit $z$.
+
+\subsection{When no directed edge is available}\label{sec:noedge}
+
+\begin{proposition}\label{prop:noedge}
+Suppose a nonempty list has no directed edge
+between any two requests. If it has a solution,
+one literal call answers the entire list.
+\end{proposition}
+\begin{proof}
+Take a successful long body. The dark tuples
+are pairwise related, since a separator and an
+individual answer would give an edge. Mark
+the written source for each request.
+
+Suppose two marked positions differ. Choose
+the one for $t$ so that the one for $u$ lies
+outside its subtree. This is possible also
+for nested positions. Extract $T,E,\xi_t$ as
+in Lemma~\ref{lem:extractcall}. There is no
+$z$ in the given expression. Form the dark
+union of $T_t^-$ and $T(d_u)$.
+
+If $\xi_t$ stops at a missed slot in the union,
+that slot is reached in $T(d_u)$. Use the
+written $T$ with the misses replaced by
+constants at a fresh $z$. This gives $t\to u$,
+restoring any erased sources on $t$. Otherwise
+$\xi_t$ reaches a $b$ leaf. Put $z$ at that
+leaf of the union and give the resulting literal
+function to $E$ as $Z$. This gives $u\to t$.
+Indeed at $u$ with $z=b$ the argument of $E$
+dominates $T(d_u)$ before by Lemma~\ref{lem:erase}.
+The marked position for $u$ is still present
+outside it. Keep that position and then restore
+the other sources. At $d_t$, putting $g\,I$ at
+the chosen leaf gives a hit by the extraction
+lemma. With $z$ free the dark expression must
+therefore return $z$. Both cases contradict
+the hypothesis.
+
+All requests thus use the same written call.
+Take the union $K$ of the dark trees of that
+$T$ over all requests. For each $t$ follow its
+quiet vector $\xi_t$ there. A stop at a missed
+slot would again give an edge to a member
+containing that slot with its earlier path.
+Thus each vector reaches a $b$ leaf. The leaves
+must agree. Otherwise put $g\,I$ at the chosen
+leaf separately for each of two different choices.
+Both outer expressions hit by extraction. Setting
+$g:=\lambda f.p$ would give two hits from
+related inputs, as in Proposition~\ref{prop:gate}.
+
+Finally the vectors must agree wherever both
+specify projections, even at a slot used only
+under $g$. For a conflicting pair at a slot
+$x:B_n$ put at the common leaf, separately for
+each chosen direction $i$,
+\[
+          g\,(\lambda v.x\,w_1\cdots w_n),
+          \qquad w_i=v,\quad w_j=b\ (j\ne i).
+\]
+Both quiet tests still pass, and both shifts
+are unchanged. Extraction followed by the
+substitution $g:=\lambda f.f\,p$ gives two
+inside hits. The new trees are related. At the
+common leaf the two copies of $x$ have $p$ on
+different arms, so related choices cannot make
+both hit. Above that leaf the same slot heads
+preserve the relation. This is impossible for
+the related outer environments.
+
+Unite the compatible projections, leaving all
+other entries misses. This improves each quiet
+vector. Specialize $T$ to it. The dark arguments
+of its head now have literal unions over the
+whole list as in Proposition~\ref{prop:gate}.
+Those arguments preserve every hit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twocalls}]
+Test both requests separately, rejecting if
+either fails. If separable, use one separator
+with the two individual answers in its holes.
+Otherwise, if $t\to u$ in either direction,
+use the corresponding literal call with the
+individual answer of $u$ at $z$. The two
+conversions in \sect{sec:gate} prove success.
+If neither direction works, test for a common
+literal answer by Proposition~\ref{prop:noedge}.
+All the searches are finite. A repeated occurrence
+of a hole is filled with a fresh copy, renaming
+all binders to avoid capture.
+
+For the count, a fresh return launched by the
+first call cannot enter a substituted answer.
+All globals on the return are dark and that
+answer has no access to the returning variable.
+On its way through the literal tree each row
+either finishes or chooses a unique child.
+Only one quiet continuation per request can
+enter a second call. There are thus at most
+two sets of $M_A-1$ fresh returns per request,
+even across a cut. The same calculation gives
+$Q(M_A-1)$ for Proposition~\ref{prop:noedge}.
+For pure solutions use the inhabitation test
+and replace spare leaves as in \sect{sec:requests}.
+No successful row in the chosen derivation ever
+reaches one of those leaves. The return bound
+persists, though the inserted inhabitant need
+not satisfy the call bound.
+\end{proof}
+
+\begin{example}[Depth two can be necessary]\label{ex:depthtwo}
+Let $C=B_2\to B_1\to o$ and $Y=C\to o$. Use
+two globals $y,w:Y$ and a ground parameter $a$
+supplied with $b$. Write $H_s,D_s$ for constants
+at $g\,I,b$ of type $B_s$, and $L$ for the
+first binary projection. The rows supply
+\[
+\begin{array}{c|cc}
+ &y&w\\ \hline
+ 0 &\lambda c.c\,H_2\,D_1 &\lambda c.c\,D_2\,D_1\\
+ 1 &\lambda c.c\,L\,D_1 &\lambda c.c\,D_2\,H_1 .
+\end{array}
+\]
+The order-five answer has body
+\[
+     y\,(\lambda f\,v.f\,(w\,(\lambda h\,u.u\,a))\,a).
+\]
+On row zero $f$ gives the hit immediately.
+On row one it passes control to $w$ and $u$
+gives the hit. Any answer must contain both
+$y$ and $w$ since each is the only possible
+source on its row. At the root only $y$ or
+$w$ can succeed. Thus some path uses both.
+
+Even a single higher global $y$ can need two
+uses. Supply it at the two requests with
+\[
+       \lambda c.c\,D_2\,H_1,\qquad
+       \lambda c.c\,L\,(\lambda a.c\,H_2\,(\lambda w.a)).
+\]
+Use the answer
+\[
+       y\,(\lambda f\,v.v\,(y\,(\lambda r\,s.r\,(s\,b)\,b))).
+\]
+The first input stops immediately. On the second
+the outer $v$ transmits its argument because
+the outer callback begins with $v$. Inside,
+$r=L$ selects $s\,b$ and the repeated callback
+at $H_2$ now gives the hit. For one call, a
+callback hitting on the first request must start
+with $v$. On the second, if the callback starts
+with $v$, the supplied $v$ is the identity.
+Its remaining tree on $L,I,b$ cannot hit.
+A ground argument supplied with $b$ allows
+the same example with a pure answer.
+\end{example}
+
+
+\subsection{Exactly when two rows can omit dark higher inputs}
+
+Split the parameters into the order-four tuple $y$
+and the lower tuple $c$ as in \sect{sec:omit}.
+Suppose both supplies of $y$ are dark. Write
+$d_t^y,d_t^c$ for the two parts of $d_t$.
+
+\begin{corollary}\label{cor:exactomit}
+For two rows uniform omission in \sect{sec:omit}
+is equivalent to
+\[
+                  d_0^y\perp d_1^y
+           \quad\text{or}\quad
+                  d_0^c\not\perp d_1^c .
+\]
+\end{corollary}
+\begin{proof}
+Take any allowed variation. On a single row a
+literal answer cannot use a dark higher head.
+With two rows, if the lower tuples including the
+added parameters are separable, use a lower
+separator and the individual lower answers.
+This covers the second disjunct since the given
+dark tuples do not change on shifting. In the
+remaining positive case the full dark tuples
+are related. A literal call answering even
+one row with its hole at $b$ must have a lower
+head. The directed edge and common-call tests
+therefore give lower answers whenever a solution
+exists.
+
+If both disjuncts fail, shift both rows inside
+and add two ground parameters taking $(p,b)$
+and $(b,p)$ respectively on the two rows.
+A higher separator with these arguments works.
+All lower inputs are related, including both
+added parameters. The substitution property
+forbids two hits using only them.
+\end{proof}
+
+A common dark upper bound in Proposition~\ref{prop:pair}
+implies relatedness by downward closure. The
+corollary concerns two rows only. Its positive
+direction for a pair does not assert that the
+same lower answer works for several pairs.
+
+
+\subsection{Many requests with at most one incoming edge}\label{sec:mixedgate}
+
+Here is a use of the same tests that concerns
+the actual growth of a list of returns. It
+extends the one-variable replacement in the
+\pinref{two.md}{two-request argument}. The
+hypothesis only concerns the original requests,
+before any local variables are introduced.
+
+\begin{theorem}\label{thm:incoming}
+Suppose the $Q\ge1$ dark tuples are pairwise
+related and each request $u$ has at most one
+$t$ with $t\to u$. Put $B=2Q-1$. It suffices
+to close a finite system with at most $BM_A$
+rows at a node, allowing the extra steps below.
+In particular one can compute a bound on
+simultaneous local returns in the original rules.
+\end{theorem}
+\begin{proof}
+Choose sources and use the ordinary rules of
+\sect{sec:returns}. Keep each request's initial
+index as its colour. At a node there are at most
+$Q$ active rows with a global source, each with
+a different index. Every local return has the dark
+globals of its colour. We describe extra operations
+on the list at one node. Each is sound for
+reconstructing a solution and complete in the
+sense specified below.
+
+\begin{enumerate}
+\item A list of returns alone needs just a
+first-order tree on the locals and $b$.
+Indeed, given a solution $M$, specialize it to
+the dark global tuples leaving the locals free.
+The reduced trees of the resulting expressions
+are pairwise related. Their union gives all
+the required hits. Conversely such a tree is
+an answer. This is a finite test.
+
+\item If some local has no misses, use its
+head to discharge the constant hits there and
+send the projections to their selected children.
+Do this when a row is discharged or there are
+at least two nonempty groups. A common answer
+works unchanged on each smaller list. If all
+rows have the same projection, substitute it
+and remove the column. This never increases
+the number of ground heads of a long answer,
+since each use just selects a child.
+
+\item Consider a successful mixed list after
+these simplifications. Write $U$ for the
+nonempty set of colours of its local returns.
+Let $M$ be a successful body. Take the union
+$K$ of the dark reduced trees of $M$ for $u\in U$
+with the old locals free. All these trees have
+the same local root $x:B_s$. None can have root
+$b$ since each has a successful return, and
+relatedness forces the heads to coincide.
+No return misses at $x$. Some active $t$ misses
+there, since the previous step does not apply.
+
+On any active $v$, follow its quiet projections
+in $K$. A first miss at a slot yields $v\to u$
+for some $u\in U$. In fact take a tree containing
+that whole path and put the active projections
+in $M$, replacing all active misses by constants
+at a fresh $z$. At $v$ with $z=b$ we have the
+old answer, restoring any erased global sources.
+On the chosen dark tuple the path gives $z$.
+At the root this proves $t\to u$ for
+\emph{every} $u\in U$. In particular $t\notin U$.
+Every other active $v$ must therefore project
+at $x$ and reach a $b$ leaf of $K$ without a
+miss. Otherwise one colour has two incoming
+edges.
+
+Construct a term $P:B_s$ on the old locals.
+Use $K$ with each $b$ below the $j$th arm of
+the root changed to the $j$th formal ground
+argument of $P$. For $s=0$ use $x$ itself.
+On every active row $P$ has exactly the value
+of $x$, including the miss on $t$. On every
+return it gives a constant hit. The old path
+to the hit was already present in the union.
+
+Guess $x$ and test for such a $P$ by enumerating
+reduced trees with leaves $b$ and the formal
+arguments. This requires no knowledge of $M$.
+Add a fresh $w:B_s$. Keep all active rows
+giving $w$ the same entry as $x$. Replace all
+returns by one per $u\in U$, giving $w$ the
+constant hit and every old local a miss.
+The resulting list has at most $Q+|U|\le B$
+rows. It is solved by the old $M$ with $x$
+renamed to $w$. On the dark inputs the root
+already was $x$. Conversely in any answer to
+the new list put $P$ for $w$. This preserves
+the active rows and improves all the other
+local entries on the returns. Substitution
+is simultaneous and capture-free.
+\end{enumerate}
+
+Use ordinary moves at lists of size at most
+$B$, so each immediate child has at most $BM_A$
+rows. At larger lists use the extra steps, taking
+a replacement only if it reduces the list to
+size at most $B$. Empty lists use $b$. Identify
+equal columns of each type after each step as
+in \sect{sec:number}. There are finitely many
+states. Even for a newly added $w$ the type is
+one of the old types. Take the least closure
+starting from successful terminal tests.
+For completeness induct lexicographically on
+the number of ground heads in a successful
+body, the number of rows and the number of
+columns. Ordinary moves use proper subterms.
+The other steps either finish, decrease the
+row count without increasing body size or
+remove a column without increasing body size.
+Column identification is just renaming.
+The inverse constructions prove soundness.
+
+To convert the finite decision to a budget in
+the original rules one can reconstruct an
+answer and use \sect{sec:number}. Here is also
+an estimate fixed before solving. Let $S_0$
+count the possible canonical states just
+described. Set
+\[
+       n=\sum_s(s+2)^{BM_A},\qquad
+       h=(n+2)^{S_0+1},
+\]
+summing over the distinct local arities.
+There are at most $n$ old columns. A terminal
+tree has depth at most $n+1$ including a spare.
+One replacement for $w$ replaces each use by
+at most $n$ old local heads on a path, followed
+by at most one of the original arguments or
+$b$. Other rules add at most one head to the
+maximum child depth. Thus the height of the
+reconstructed long body is at most $h$ by
+using first admission to the closure, with
+at most $S_0$ stages. Across a cut the number
+of local returns in the ordinary derivation
+is at most $Q(M_A^h-1)$. Indeed a single initial
+row has at most one continuing active row and
+at most $M_A-1$ fresh returns per step, each
+of which can multiply by at most $M_A$ later.
+If there is no continuing active row the same
+estimate holds. Spare removal is as before.
+\end{proof}
+
+\paragraph{A family with many different shifts.}
+For $Q\ge2$ take $C=B_1^Q\to o$ and $y,w:C\to o$.
+Number the requests $0,\ldots,Q-1$. On request
+zero give $y$ the function applying its argument
+to $H_1$ at slot zero and $D_1$ elsewhere.
+Give $w$ the constant at $b$. On $i>0$ give
+$y$ the function applying its argument to $I$
+at slots zero and $i$, and $D_1$ elsewhere.
+Give $w$ the constant at $g\,I$. All dark
+tuples are below the one using identities
+everywhere and $w$ constantly $b$. They have
+different shifts, detected by applying a single
+slot to $p$ inside. There are edges $0\to i$
+using $y\,(\lambda\vec f.f_0\,z)$. There are
+no others. A literal call answering on $i>0$
+would have to use $w$, which cannot transmit
+$z$ on any dark tuple. One answer is
+\[
+          y\,(\lambda\vec f.f_0\,
+                     (w\,(\lambda\vec h.b))).
+\]
+
+\paragraph{Why the incoming-edge check matters.}
+Take $S=B_1$, $G=S\to o$ and
+\[
+ W\,d=d\,(\lambda a.d\,I),\qquad E\,d=d\,I,\qquad
+ O\,d=d\,D_1 .
+\]
+Here $W,E,O:G\to o$. Use globals $l,r:G\to o$,
+$h,k:S$ and $a:o$. Supply the three rows
+\[
+\begin{array}{c|ccccc}
+ &l&r&h&k&a\\\hline
+ u&W&W&I&I&g\,I\\
+ t&O&E&H_1&I&b\\
+ v&E&O&I&H_1&b .
+\end{array}
+\]
+Both $t$ and $v$ have an edge to $u$, witnessed
+by $h\,z$ and $k\,z$. The dark tuples are
+pairwise related. Inside, $W$ and $E$ agree
+since after erasure $d$ has body $s^i b$ or
+$s^i p$ on its unary argument $s$. Also $O$
+is below $E$. The order-five body
+\[
+       l\,(\lambda x.r\,(\lambda y.h\,(x\,(k\,(y\,a)))))
+\]
+works. At the inner body the active $(x,y)$
+are $(I,I),(D_1,I),(I,D_1)$. Two returns of
+$u$ there have $(\lambda a.p,D_1)$ and
+$(I,\lambda a.p)$. These are ordinary moves.
+At $W$ require the callback at $I$ and its
+erasure at the constant hit. A callback
+already hitting at $D_1$ needs only that
+continuation. At $E,O$ take the indicated
+quiet tests.
+
+The common root on the returns is $x$. No unary
+replacement over $x,y,b$ can hit both returns
+while keeping the projection at $x$ on $v$.
+Indeed a word with that projection must end
+in its input and cannot use $y$, but $y$ is
+the only source of the second return. This
+illustrates the later miss on $v$. The failure
+concerns this exact replacement only. The
+\pinref{nested.md}{earlier argument with weakened
+projections} treats related examples.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -11623,6 +12325,23 @@ With a type argument it prints the smaller
 symbolic bound. Optional counts are taken
 as supplied. The shared tests concern the
 dark traversal.
+\item \pinref{two_calls.py}{\texttt{two\_calls.py}}
+compares the relation and literal trees on 576
+callback pairs and 1,936 pairs of dark shifts.
+It checks 1,311 typed applications of 19 supplies
+and 47,458 reduced tails of two nested calls
+including access to the earlier slots. One
+unordered pair gains a common answer over a
+literal call. Two directed pairs need the
+separator exception. There are 69 further typed
+trials, including witnesses of the strict differences.
+\item \pinref{mixed_gate.py}{\texttt{mixed\_gate.py}}
+tests the replacement of \sect{sec:mixedgate}
+on 2,097 pairs of nonempty related trees,
+26,670 return evaluations and 9,447 later misses.
+It checks the products with three and six requests
+and the example with two incoming edges. Saturating
+the latter unary test gives nine different profiles.
 \end{itemize}
 \endgroup
 
