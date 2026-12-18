@@ -70,6 +70,18 @@ and 8. Even equal shifts can need different tests under the binder.
 See the [source and replay checks](origins.py). This count alone
 does not bound the length of the intervening sequences.
 
+**Counting only incomparable values.** Section 26 changes the test to
+read the outer and fresh arguments together. If the dark values form
+a chain, there are no failed tests. In general, on top of r strict
+losses it suffices to count `|B|−1` failures for each set B of two or
+more pairwise incomparable values. A graph on B can reduce this count.
+The [terminal slot tests](terminal.py) identify exactly where omitting
+the query loses a return under the binder. A [four-slot pair](address_budget.py)
+needs the fresh arguments for the given split. After changing one
+return, even the [two-vector test](paired_query.py) fails. Both lists
+have a different solution. Recompute later costs for this variant
+before choosing a smaller final budget.
+
 **Separate results.** Section 24 gives a family with exactly
 `k³−1` local returns across a cut for `2k−1` initial requests,
 under the specified list rules. See [cut checks](cut_peak.py)
@@ -101,9 +113,12 @@ python3 -B removal.py
 python3 -B return_bound.py
 python3 -B cut_peak.py
 python3 -B closed_paths.py
+python3 -B terminal.py
+python3 -B paired_query.py
+python3 -B address_budget.py
 ```
 
-The experiments test parts of the proof. Section 26 gives the scope.
+The experiments test parts of the proof. Section 27 gives the scope.
 They do not implement the entire decision. For the original derivation
 see [the two passes](two_pass.md), [stopping words](cut_bound.md)
 and the [three corrections](two_pass.md#7-checks-and-review-questions).

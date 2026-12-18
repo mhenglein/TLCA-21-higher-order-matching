@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/405c44943a2706018059795be39faf749c5e2ffd/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/468ad50c14deabb076c576392cefaaa91440f873/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -188,6 +188,14 @@ decision to other targets. The marked path
 reduction can be read independently, using only
 the conventions in \sect{sec:prep} and the
 product in \sect{sec:real}.
+\item \sect{sec:terminal} gives an optional
+refinement of the first pass. Ask about two
+argument lists at once. If the dark values
+are totally ordered, every such query succeeds.
+In general it suffices to count sets of pairwise
+incomparable values. A worked pair shows why
+the added argument list can help and where the
+new test still fails.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -8547,6 +8555,887 @@ survives. Substitute a closed pure inhabitant
 for each $K_X$ in that conversion. This argument
 does not use the observer for $J$.
 
+\section{A smaller count for the first pass}\label{sec:terminal}
+
+Here is a refinement of the return bound and a check
+on the application step. In Lemma~\ref{lem:failure}
+we counted all the classes in an upward closed set.
+With a different query it suffices to count its
+\emph{minimal} classes. In particular, on a chain
+there are no charges. We still need the ordinary
+intervals, the strict losses and the later coverage
+proof. We give the application results separately,
+so they can be checked without using the decision
+on words.
+
+\subsection{Two orders of evaluation}
+
+Fix one application $y\,M$ after supplying the
+older names. Take the reduced callback trees of
+\sect{sec:visit}. Inside, write $\gamma$ for the
+first-child path. Before, use a dark $y$ and a
+successful application. Recall that $\rho$ leads to
+the surviving $g$, and $\tau$ leads to its variable
+under that $g$. The path $\gamma$ is now taken
+on the erasure. It ends at a leaf exactly when
+$\gamma=\rho$. Indeed the only leaf visited in
+the erased calculation is the one replacing
+the surviving $g$. Otherwise $\gamma$ ends at a
+slot position $a$ at which no child is visited
+before $g$. Different positions of the same
+slot must be kept distinct.
+
+Compare the following operations. Write $H$ here
+for an outer callback, with a subscript indicating
+priority. The constant hit in a test will still
+be denoted by $H$ without a subscript.
+\[
+\begin{aligned}
+ H_{\nu}(F)&=y\,(\lambda f.N\,X^\nu),\\
+ X^0_s(\vec z)&=F_s\,(v_1 z_1)\cdots(v_n z_n),&
+ X^1_s(\vec z)&=\Delta f_s\,(X^0_s(\vec z)),\\
+ v_i z&=f_s\,w_1\cdots w_n,&
+ w_i&=z,\qquad w_l=P_s(F,A,\vec b')\quad(l\ne i),\\
+ b'_i&=A\,f,& b'_l&=D_{si}\,F\quad(l\ne i).
+\end{aligned}
+\]
+The final answer is $y\,H_\nu$. The probe is that
+of \sect{sec:probe}. At a unary slot no probe is
+needed. With all holes filled by $M$, priority 1
+is the full operation of \sect{sec:aligned}.
+Priority 0 is \sect{sec:split} with every disagreement
+using the probe directly. For either operation we
+can also retain $g$ just in $N$ or in one $D_{si}$,
+erasing it in the other holes. Use the label of
+\sect{sec:split} for this choice. We do not erase
+individual copies after reduction.
+
+\begin{lemma}[Exact inside result]\label{lem:swap}
+Inside, with $M$ in all holes, both operations
+have the same result as $y\,M$. This holds also
+for the weaker action of \sect{sec:aligned} in
+$N$ with directions following $\gamma$.
+\end{lemma}
+\begin{proof}
+The inside part of Lemma~\ref{lem:aligned} gives
+preservation of hits. It works with either priority.
+At an actual stop the other input has a projection
+or a hit until the first disagreement. At the one
+synthetic endpoint the disagreement is earlier.
+Interchanging the priorities therefore costs no
+required hit. A constant head is immediate.
+
+Now interchange $p$ and $b$ in both inputs,
+after erasing any $g$. The full operations contain
+neither name themselves. If the original answer
+was $b$, it is now $p$, so the full answer was
+also $b$ before the interchange. The weaker
+answer lies between the original and the full
+one. This works with any assignments of extra
+unary names when their prescribed directions
+still follow the first children. In particular it
+works on the prunings of \sect{sec:prune}.
+\end{proof}
+
+There is a corresponding test before. At an
+aligned hit use the original $N=M$, erased sides
+and the weaker action with directions extending
+$\delta$. Compare the old and new pairs of words
+on the older unary letters, as in \sect{sec:read}.
+They have identical first readings of the outer
+word $W$ and also of the concatenation $WU$.
+For $W$ use the inside equality after shifting.
+For the concatenation substitute $g:=\lambda k.k\,p$
+in the two conversions. Raising all erased sides
+to copies of this same new main input and restoring
+the full action can only improve the new answer
+inside. By Lemma~\ref{lem:swap} this gives the
+old $WU\,p$. The first readings of $WU$ must be
+a prefix of those of the new concatenation.
+Indeed a first difference can be tested with
+opposite constants, and a missing next letter
+with a miss. Lemma~\ref{lem:aligned} bounds the
+new combined support by the old one. This gives
+equality. This comparison is for the original
+fillings, before replacing a side by a stronger
+expression.
+
+\begin{lemma}[The terminal slot]\label{lem:terminal}
+Let $y$ be dark and start with its callback.
+Let $T$ be a dark reduced callback and use it
+in all holes. Compute $\gamma$ in $y\,T$.
+As inside values the two outer callbacks are
+as follows.
+\begin{itemize}
+\item If $\gamma$ ends at a leaf, both are $T$.
+\item If it ends at a slot position $a$, then
+$H_0$ replaces the children at $a$ by $b$.
+$H_1$ replaces the whole subtree at $a$ by $b$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Fix $F$ and call the inner callback $K_F$, so
+$H_\nu F=y\,K_F$. For a test $f$ follow the
+common address in $T$. A constant answers in
+the prescribed priority. At a first disagreement
+with outer arm $i$, Lemma~\ref{lem:probe} gives
+$T f$ if $i$ was the first visited child, $T F$
+if another was first, and $b$ if no child was
+visited. The last case uses $y\,T=b$.
+
+If $T F=b$, this gives $K_F\le_1 T$. Thus
+$H_\nu F=b$. Otherwise $F$ projects to a slot
+and hits there. Suppose first it leaves $\gamma$
+at an edge, taking $i$ where the first child was
+$h\ne i$. Use the cut list of
+Lemma~\ref{lem:visit} through that first visit
+to $h$. Each earlier stop projects only as far
+as visited positions. It cannot project through
+this fork to a child. Before the fork an earlier
+disagreement gives the positive $T f$ and a
+fresh stop wins. At the new endpoint the fork
+gives $T F=p$. Thus both priorities succeed.
+
+Suppose $F$ hits on $\gamma$. For priority 0
+use the cut list at the stop position itself.
+Even the synthetic test with a miss there wins,
+since $F$ answers first. For priority 1, if
+a child was visited, cut at the first such
+child instead. The fresh endpoint then projects
+at the stop, and a fresh stop there wins too.
+Earlier disagreements work as above.
+
+The remaining cases are a hit strictly below
+$a$, or at $a$ with priority 1. In both,
+$K_F$ is bounded above by $T$ with all children
+at $a$ changed to $p$. In fact, if $f$ departs
+before $a$ the probe gives $T f$. At a constant
+of $f$ up to and including $a$ that constant
+answers. Here priority matters in the case of
+a hit at $a$ itself. Finally if $f$ projects
+at $a$, the upper tree already gives $p$.
+No child there was visited, so applying $y$
+to this upper tree still gives $b$. This proves
+all cases.
+\end{proof}
+
+\subsection{When a side is needed}
+
+\begin{proposition}[Keeping the source in the main]\label{prop:onlymain}
+Suppose $y\,M$ hits before. With the full
+operation of priority 1 and $g$ retained only
+in $N$, the answer is a hit exactly in the
+aligned case. With the weaker action the
+necessary and sufficient conditions are alignment
+and agreement with every projection of $\delta$.
+\end{proposition}
+\begin{proof}
+Sufficiency is Lemma~\ref{lem:aligned}.
+For necessity, first consider a hit of the
+full operation. Substitute $g:=\lambda k.p$.
+Now $N$ has its $g$ leaves replaced by $p$,
+and $A,D_{si}$ have those leaves replaced by
+$b$. Only the ground names differ between
+these trees.
+
+Choose any directions following $\gamma$. We
+can mask the other arms even on these unequal
+data. To see this insert a fresh unary $w$
+around each argument $z_j$ that the masking
+would discard. Change every ground leaf $b,p$
+in the supplied data to $p$, leaving bound
+variables alone. Now all the callbacks agree,
+the first-child path is unchanged, and the
+old answer is $p$. Lemma~\ref{lem:swap} says
+that even $w:=\lambda x.b$ gives $p$. With
+$w$ free no $w$ can therefore survive. Give
+the leaves independent ground names before
+identifying them with $p$. Identification
+cannot remove a surviving $w$. Hence masking
+also preserves the answer with the stated
+differences between the leaves.
+
+If the call was unaligned, the directions
+disagree with $\rho$ on one of its edges.
+In $N$ change the $p$ at the end of $\rho$
+to $b$. Masking discards it, so we still get
+$p$. Raise the other copies to this same tree
+and restore the full action. Lemma~\ref{lem:swap}
+gives an original inside hit with the sole visited
+leaf changed to $b$, impossible.
+
+Finally, if any specified direction in the
+weaker action differs from $\delta$, replace the
+selected occurrence of the bound variable in
+$M$ by $b$. The weaker operation cannot see
+this change. The path in the main was cut at
+the differing direction, and all other copies
+erase the enclosing $g$. The original application
+now gives $g\,(\lambda x.b)$ by the occurrence
+marking of Lemma~\ref{lem:endpoints}. Put
+$g:=\lambda k.k\,p$. A hit of the weaker
+operation would give $p$. Restore the full
+action and raise the sides to this altered
+callback. By Lemma~\ref{lem:swap} the result
+is $b$, a contradiction.
+\end{proof}
+
+Call a before hit \emph{exposed} if $\gamma$
+ends at a slot $a$ and some slot position
+strictly below $a$ in the erased tree is
+visited under $g$ in the result. This refers
+to visits in $V'$ of \sect{sec:visits} to
+positions \emph{outside} $g$ in the callback.
+No such position could have been visited
+before $g$.
+
+\begin{proposition}[Splitting without an address query]\label{prop:exposed}
+With priority 0 and the original fillings,
+$y\,H_0$ hits before exactly when the old hit
+is not exposed. The same criterion holds when
+retaining $g$ only in the labelled hole.
+\end{proposition}
+\begin{proof}
+In the aligned case the original quiet tests
+for $F,f$ agree, the fresh shifted departures
+at $F=\delta$ get $A f$ and the shifted tests
+on $H_0$ follow from Lemma~\ref{lem:terminal}.
+Thus the designated answer hits.
+
+Otherwise let $s$ be at the first disagreement
+on $\rho$, let $j$ be the prescribed arm and
+$h\ne j$ the first visited child there. With
+just $D_{sj}$ active the outer callback has
+the form
+\[
+                     H_0(F)=B(F,M F)
+\]
+for a dark $B$ with one ground parameter in
+addition to $F$. Every designated occurrence
+uses exactly that same $F$. At $F=\delta$
+we have $B(F,z)=z$. This also holds at the
+tuple projecting only along $\rho$, with
+misses elsewhere. Indeed put $p$ for $z$
+and use the cut list at the first visit
+to the $h$-child. Earlier departures give
+$A f$, earlier stops win, and at the synthetic
+endpoint the probe gives $p$. The open result
+was $b$ or $z$.
+
+Thus the designated callback passes $\delta$.
+Its shift retains all stops at positions visited
+before $g$ by Lemma~\ref{lem:terminal}. In
+the absence of exposure it retains also all
+stops visited under $g$. Lemma~\ref{lem:visit}
+gives the hit. Even with exposure, putting
+$g:=\lambda k.p$ gives $p$, by the inside list
+through $\rho$ just using visits before $g$.
+In particular if the restored operation hits
+before then its surviving $g$ belongs to the
+designated hole. Tagging the different copies
+as in Lemma~\ref{lem:onesite} proves that the
+designated operation then hits too.
+
+Suppose the designated operation hits before.
+Take its sufficient menu with a quiet tuple
+$\xi$. Since $B$ is dark, $B(\xi,z)=z$ and
+$M\xi=g\,I$. Form $M'$ from $M$ by replacing
+each child of $a$ which starts with another
+slot by $b$. Keep immediate $g$ leaves there.
+Its shift is precisely the shift of $H_0$.
+
+The path of $\xi$ to $g$ in $M$ cannot use a
+slot $t$ strictly below $a$. Otherwise take
+the first such position and change $\xi$ only
+at $t$ to the inside hit, obtaining $\xi'$.
+There is no earlier read of $t$ on that path.
+Now $M^-\xi'=p$ and $B(\xi',p)=p$ by inside
+monotonicity. This contradicts the erased
+calculation of $H_0$ in Lemma~\ref{lem:terminal},
+which gives $b$ there. Thus $M'$ still passes
+$\xi$ and the whole menu. The result $y\,M'$
+must hit. But if there had been exposure, one
+of the cuts would have been used on $V'$,
+giving a miss. This proves necessity.
+\end{proof}
+
+With at most two slots there can be no exposure.
+On a path to such a visit there would be the
+fork away from $\rho$, the terminal slot $a$
+and a further slot. All three are distinct
+on the reduced path. For another construction
+at two slots see the
+\pinref{diagonal.md}{earlier two-slot argument}.
+
+\begin{example}[Three slots suffice for the obstruction]\label{ex:protect}
+Use one binary and two unary slots. Write $Kx$
+for a unary constant, $D=K b$ and set
+\[
+\begin{aligned}
+ y\,c &= c\,L\,(K(c\,R\,(\lambda x.c\,L\,I\,(Kx))\,D))\,D,\\
+ M\,f\,r\,t &= f\,(r\,(t b))\,(g\,r).
+\end{aligned}
+\]
+This is the return example $X$ of the
+\pinref{first_exit.md}{first-exit notes}.
+The first $L$ enters $r$ and restarts at $R$.
+Under the resulting $g$ the calculation comes
+back through $L$ with $r$ now the identity.
+It needs $t$, a strict descendant of the old
+terminal $r$. With all copies filled by $M$
+the normal forms are
+\[
+\begin{aligned}
+ y\,M &= g\,I,\\
+ y\,H_0 &=g\,(\lambda x.g\,(\lambda z.x)),\\
+ y\,H_1 &=g\,(\lambda x.g\,(\lambda z.g\,I)).
+\end{aligned}
+\]
+For example put $B_c=c\,R\,(\lambda x.c\,L\,I\,(Kx))\,D$.
+At $F=(L,K B_{H_\nu},D)$ the two $L$ choices
+reach $r$. Priority 0 takes the outer restart,
+giving $B_{H_0}=g\,(\lambda x.H_0(L,I,Kx))$.
+In that last call the fresh restart disagrees
+with $L$ and the probe gives $g\,(\lambda z.x)$.
+Priority 1 takes the fresh restart first,
+giving $g\,(\lambda x.B_{H_1})$ with
+$B_{H_1}=g\,(\lambda z.H_1(L,I,Kz))$.
+The fresh stop in the last call gives
+$H_1(L,I,Kz)=g\,I$. These examples concern
+the displayed operations, not arbitrary terms.
+\end{example}
+
+\subsection{A query on both tuples}\label{sec:paired}
+
+We now change the query in the first pass.
+At a proposed split use priority 0 and change
+only one entry of each disagreement probe:
+\[
+       b'_i=R_{si}(F,f), \qquad b'_l=D_{si}F
+                               \quad(l\ne i).
+\]
+Here $R_{si}$ may use $Y,b$ and all older variables.
+It has no ground answer holes. After abstracting
+both tuples it has order at most three. There is
+one such query per binary slot and possible outer
+direction, with the same written answer on every
+row. Calls of $R_{si}$ in the comparisons will
+require only inside hits. In describing these
+calls write $T$ for the callback body with the
+global dark, leaving all older variables and
+formal slots free. We supply the older variables
+of the row in writing $T F,T f$. On an inside
+row this retains any earlier pins.
+
+Here and below use only the first disagreement
+of the two vectors along the actual common
+address. At that position let the outer choice
+be $i$. If the probe returns its $i$th argument,
+require $p$ at $R_{si}(F,f)$. If it returns
+a different argument, use $D_{si}F$. In the
+inside calculation an unconditional $p$ from
+the probe also suffices. These are requirements
+on the original successful fillings, with the
+following lists.
+\begin{enumerate}
+\item On an existing inside row use the actual
+list twice. Both $T F$ and $T f$ hit. A probe
+with no child visited gives the old hit.
+\item On a quiet comparison use $F=\delta$.
+With label $\main$ use the old list for $f$.
+With label $(s,j)$ cut through the first
+visit to the other child at that fork, as
+in Proposition~\ref{prop:exposed}. The new
+endpoint there uses the designated $D_{sj}F$,
+not $R_{sj}$. Every required $R$ occurs on
+a fresh shifted stop, at an agreeing first
+edge of $\rho$ from which that stop departs.
+Here $T f$ hits and $T F$ ends at the erased
+leaf of $\rho$. Two quiet copies never disagree.
+\item On a shifted outer stop $F$ use the
+priority 0 cut list of Lemma~\ref{lem:terminal}
+if the stop is on $\gamma$ or departs at an
+edge of $\gamma$. On the path the new endpoint
+meets the outer stop. At a departure the new
+endpoint takes the other child and the probe
+gives $D_{si}F$. At every required $R$ both
+$T F$ and $T f$ hit.
+\item It remains to treat a shifted outer stop
+strictly below the terminal slot of $\gamma$.
+Use the cut list at the erased leaf of $\rho$.
+Against an earlier fresh stop both $T F,T f$
+hit. At any disagreement with such a stop
+the fresh path goes to a position visited
+before $g$, so a child at the disagreement
+was visited. Against the new endpoint the
+disagreement is precisely the first fork
+between $\rho$ and $\gamma$. The outer choice
+$i$ here is the first visited child. We need
+$R_{si}$ with $T F$ a hit and $T f$ ending at
+the erased leaf of $\rho$.
+\end{enumerate}
+
+If the queries exist these lists give the split
+of Lemma~\ref{lem:split}. In particular, whenever
+an answer $D_{si}F$ is used on a shifted stop
+it is positive. The quiet synthetic use has the
+original whole $\delta$ and is justified by putting
+$p$ for the designated answer as in that lemma.
+No query must produce $g$. The four cases show
+the following property of every requirement on
+$R_{si}$:
+\begin{equation}\label{eq:twoends}
+ \begin{gathered}
+ \text{Each of the two readings hits or reaches
+ a literal $b$ leaf.}\\
+ \text{At least one hits. Neither stops at a
+ missing local argument.}
+ \end{gathered}
+\end{equation}
+This concerns the tree with \emph{all} older
+variables still free. In the two one-sided cases
+the non-hitting path is a quiet path to $g$
+before erasure. Hence no miss was used on that
+path. Reduction of repeated variables preserves
+the assertion.
+
+\paragraph{A direct solution on a chain.}
+For $d\in\mathcal D$ let $T_d$ have the same
+meaning as in Lemma~\ref{lem:commonleaf}, using
+the current written body. It is a finite tree
+on the older and formal slots with $b$ leaves.
+In order of increasing $d$ read
+\[
+                          T_d F,\qquad T_d f .
+\]
+At every literal $b$ continue with the next
+reading, using $b$ at the very end. This is
+an actual term on the local variables. Its
+syntax uses the precomputed trees without
+asking which class supplied the input. For a
+row of class $e$, each earlier tree is obtained
+by cutting $T_e$ at subtrees. Thus by
+\eqref{eq:twoends} it either hits or reaches a
+literal continuation. At $e$ one of the two
+readings hits. The size of these trees need
+not be estimated at this step. The query is
+an inside-only hole handled by \sect{sec:sides}.
+
+\subsection{Counting incomparable classes}\label{sec:antichain}
+
+A nonempty set of pairwise incomparable classes
+is an \emph{antichain}. We use this term for
+the order on dark values here, separately from
+cuts in a syntax tree. For a finite set of
+vertices $B$ let $c(B)$ count connected components
+of the graph specified below on $B$, counting
+isolated vertices.
+
+\begin{theorem}[A smaller first pass]\label{thm:antichain}
+The conclusion of Proposition~\ref{prop:tree}
+holds with the new splitting operation and
+at most
+\[
+ r+ \sum_{B}\bigl(|B|-c(B)\bigr)
+       \ \le\ r+\sum_{\substack{B\text{ antichain}\\ |B|\ge 2}}
+                        (|B|-1)
+\]
+bounded operations on each path. One can simply
+use the second bound. In the first sum use
+antichains of size at least two. One may omit
+those admitting a total split by a term on $Y,b$
+and two ground holes as in Lemma~\ref{lem:block}.
+The graph is computable from the input.
+\end{theorem}
+
+\paragraph{Graph.}
+Include an undirected edge if the following
+local possibilities exist in either order.
+Choose the same sequence of common-label edits
+at a single head, possibly empty, and the same
+binary slot $s$ at the same address of formal
+slots. Allow separate dark restarts and separate
+successful before callbacks. At the first class
+the path $\rho$ uses $i$ at $s$, following the
+first children up to and including that edge.
+At the second class the hit is exposed, with
+its first departure from the first children at
+that position. There the first child is $i$
+but $\rho$ uses the other arm.
+
+One may overestimate this graph. To compute it,
+try the actual darkened before supplies in each
+class. There are at most $m$ edits. Supply
+arbitrary dark values at their restart holes.
+Try all before values for the callbacks. These
+lists are finite by Lemma~\ref{lem:finite}.
+For clarity, the needed data are invariant on
+the tested values. The reduced erased tree is
+fixed by its shift. A met sufficient quiet test
+with all shifted positives is determined up to
+unused entries on its two paths. Indeed take
+one such test on both representatives. Trimming
+at a used projection is impossible since changing
+it to a miss loses the hit. By
+Lemma~\ref{lem:endpoints}, trimming the unused
+entries gives the same least tuple among the
+quiet tests sufficient with those positives.
+Equivalently, if $\delta$ is a trimmed test
+from one representative, a trimming of it in
+another would still be sufficient and met on
+the first, where it cannot lose a projection.
+The erased tree and this tuple give $\rho$.
+First-child choices along $\rho$ are given
+by Lemma~\ref{lem:probe} with distinct ground
+tests, and exposure is detected by
+Proposition~\ref{prop:exposed} on the restored
+operation. The graph therefore needs no search
+over term sizes. In particular we keep distinct
+before supplies even when their shifts agree.
+The optional total split is decidable by
+\sect{sec:sides}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:antichain}]
+If some query cannot be filled, take a nonempty
+sublist $S$ of its requirements as in
+Lemma~\ref{lem:block}. Here the local columns
+are the older variables and \emph{both} vectors.
+Each column either has a miss or consists of one
+common projection. No term on $Y,b$ and two
+ground holes splits the represented classes
+totally. The proof is the same recursion on
+proper sublists, with no answer holes among the
+local columns this time.
+
+Read the $F$ path in each free tree $T_d$ for
+the rows of $S$, up to the first time that
+\emph{any} row reaches a literal $b$. All first
+uses strictly before this end are common and
+all rows take the same projections. To see
+this, whenever every row still has a next slot,
+install the preceding projections and assign
+each other variable a constant at its own fresh
+name in the written body. The results must
+name the same next variable, or identifying
+names in two groups gives a total split. No
+row can miss there by \eqref{eq:twoends}.
+The column property thus forces one common
+projection. This argument includes any repeated
+uses of installed variables. Since there are
+only finitely many variables, some row must
+reach a literal leaf. Repeat independently for
+$f$.
+
+In both readings all rows reach the specified
+disagreement at $s$. Their common prefix up to
+that position is the same in both readings.
+Indeed in each row the two tests project along
+the same address up to the fork. No leaf can
+intervene before that fork. The paths up to
+the two first literal ends are allowed to
+differ \emph{after} the fork.
+
+Let $C$ be the upward closure of the represented
+classes and let $B$ be its minimal elements.
+Every member of $B$ is represented. We claim
+that a first literal end on $F$ occurs already
+at some member of $B$. If it occurs at $d$, take
+any $e\in B$ below $d$. The tree $T_d$ extends
+$T_e$ at leaves. The row at $e$ took the same
+projections to this first end, so its tree
+also ends there. The same argument works on
+$f$. The two resulting minimal classes differ
+since no row ends literally on both sides.
+At a given class, the common preceding choices
+ensure that a first literal end there applies
+to \emph{every} row of that class in $S$.
+
+By the lists above, the $F$ end is from a quiet
+comparison, the $f$ end from an exposed stop.
+Both come from still active requests. Their
+old quiet choices at $s$ are opposite. In the
+first, $\rho$ follows the first child there.
+In the second, $\rho$ first differs there.
+Removing the common older reads gives the same
+formal address. These two classes therefore
+give an edge in the stated graph. Nor can $B$
+have a total split. On dark inputs a selected
+ground name stays selected on every larger
+dark input, by monotonicity at its single-pin
+test. A total split on $B$ would extend to $C$
+and split the represented classes.
+
+Charge the failure and retain the full block
+as in \sect{sec:query}. The common path through
+$s$ is available in every tree of $C$. Use
+the old replay expression $R_1$ of
+Lemma~\ref{lem:failure} along this path, not
+the failed query. It gives different answers
+on the two active classes just identified.
+It gives a hole or $p$ on every inherited
+row of $C$, by the very same argument about
+departures, quiet tuples and old inside hits.
+On any later blocked list with this same $B$,
+and hence the same $C$, each earlier replay
+therefore selects just one hole throughout.
+Indeed each reached column must be a unanimous
+projection as in Lemma~\ref{lem:failure}.
+
+For each $B$ start with its graph components
+as parts. Refine by every replay for this $B$,
+assigning arbitrary choices on now inactive
+classes. Each time an edge still in one part
+is separated. Its endpoints are active now
+and were active at every earlier charge on
+the path. Hence there are at most $|B|-c(B)$
+charges for $B$. Strict losses still contribute
+at most $r$. At a successful split the extra
+holes have only inside requirements. The
+common-source, enclosing-expression and
+stability arguments of \sect{sec:first} are
+unchanged. In particular the count is made
+before any new second-pass tests.
+\end{proof}
+
+For width two, meaning that no three classes are
+pairwise incomparable, at most one charge per
+incomparable edge remains. For width $w$ the
+sum is at most $\sum_{j=2}^{w}(j-1)\binom{r}{j}$.
+With no exposed possibility the graph has no
+edges. This includes every two-slot instance.
+
+To use this estimate in Theorem~\ref{thm:direct},
+recompute the finite maxima with the new library
+of splits and its new hole types. The query uses
+two vectors, so a smaller first-pass count alone
+does not promise a smaller final number. One can
+take the smaller of the two resulting budgets.
+All the new enumerations have primitive recursive
+bounds as in \sect{sec:primitive}. This refinement
+does not bound the ordinary intervals by itself.
+
+\subsection{An actual failed query and a repair}\label{sec:conflict}
+
+It is important to test the use of both tuples.
+One example below can be repaired by allowing
+$f$ as well as $F$. Changing one return route
+makes even that repair impossible. The obstruction
+is to the indicated split on the given witness.
+Both lists have another solution avoiding the
+split altogether.
+
+Use four binary slots, $Kx=\lambda a\,b'.x$,
+$D=K b$ and $H=K p$. The two requests concern
+one unknown of type $U_4\to o$, of order five.
+Choose $j=0$ or $1$ for the example, with
+$\pi_0=L$ and $\pi_1=D$. For $c:C_4$ write
+\[
+\begin{array}{ll}
+ r_c x=c\,R\,R\,L\,(Kx), & u_c x=c\,R\,R\,R\,(Kx),\\
+ d_c=c\,R\,R\,L\,L, & B_c(x,z)=c\,R\,L\,(Kx)\,(Kz),\\
+ Z_c=\lambda x\,z.c\,L\,L\,(Kx)\,D,&
+ W_c=\lambda x\,z.c\,R\,D\,D\,(Kx).
+\end{array}
+\]
+The two productive supplies $Y_A,Y_B$ are
+\[
+\begin{aligned}
+ z_0(c)&=u_c(g\,r_c),& z_1(c)&=g\,r_c,\\
+ V_A(c)&=B_c(d_c,z_j(c)),& V_B(c)&=B_c(g\,u_c,u_c b),\\
+ Y_i\,c&=c\,L\,\bigl(K(c\,R\,Z_c\,D\,\pi_j)\bigr)
+                  \bigl(K(V_i(c))\bigr)\,W_c
+                 &&(i=A,B).
+\end{aligned}
+\]
+Use the same uniform two-call body $Y\,M(Y)$
+on both requests, where
+\[
+\begin{aligned}
+ M(Y)\,f\,r\,t\,u &= Y\,(\lambda d\,a\,v\,w.
+                    d\,(v b b)\,(a\,P\,Q)),\\
+ P&=f\,(v b b)\,(w b b),\\
+ Q&=v\,\bigl(r\,(w\,(t b b)\,b)\,b\bigr)
+                   \bigl(u\,(w b b)\,b\bigr).
+\end{aligned}
+\]
+Put $\hat r=\lambda x.r\,x\,b$ and
+$\hat u=\lambda x.u\,x\,b$. Dispatch at
+$d=L$ reads $V_i$ and its internal calls use
+$d=R$. Thus $M_A=M(Y_A)$ and $M_B=M(Y_B)$
+reduce to
+\[
+\begin{aligned}
+ M_A\,f\,r\,t\,u &= f\,\bigl(r\,(t b b)\,b\bigr)
+ \begin{cases}
+    \bigl(u\,(g\,\hat r)\,b\bigr)&j=0,\\
+    (g\,\hat r)&j=1,
+ \end{cases}\\
+ M_B\,f\,r\,t\,u &= f\,(g\,\hat u)\,(u b b).
+\end{aligned}
+\]
+At $A$ the initial $L$ enters $r$. The $R$
+call gives $g$ with $Z_{M_A}$ taking its first
+argument. Indeed $M_A(L,L,Kx,D)=x$. The label
+is $(f,R)$, where $f$ here names the first
+formal slot. It is exposed at $r$ with a visit
+to $t$ under $g$. At $B$ the $L$ arm gives $g$
+immediately, with $M_B(R,D,D,Kx)=x$ in its
+argument. The label is $\main$. In both trials
+the outer occurrence of $Y$ can be darkened.
+
+For $j=0$ we have $\bar Y_B\le_1\bar Y_A$,
+by the formulas for $V_i$. For $j=1$ both
+dark inputs lie below the common dark supply
+obtained using $B_c(d_c,u_c b)$ in place of
+$V_i(c)$. They are incomparable. Test $M(Y)$
+on $(L,L,H,D)$ and $(R,D,D,H)$ respectively
+to get opposite answers. The first of these
+tests also shows strictness for $j=0$.
+
+\paragraph{The two-vector requirements.}
+Take the disagreement at the first formal
+slot with outer direction $L$. At $A$ use
+the hidden stop at $t$ against the fresh
+endpoint of $\rho$. At $B$ use the quiet
+test against the shifted stop at $u$.
+The requirements of \sect{sec:paired} include
+\[
+\begin{array}{c|cc|cc}
+ & F & f & T F & T f\\ \hline
+ A &(L,L,H,D)&(R,D,D,\pi_j)&p&b\\
+ B &(L,D,D,L)&(R,D,D,H)&b&p .
+\end{array}
+\]
+Here $f$ denotes the entire fresh tuple.
+At $j=0$ the chain construction succeeds.
+At $j=1$ no term on the indicated data
+can succeed. Raise both dark globals to the
+common upper supply. A successful expression
+would still succeed. Normalize it leaving
+the tuples free. A slot head must avoid
+a miss in both rows. Only the two first
+coordinates can do this and each projects
+the same way on both. Following these
+projections gives no possible hit.
+This produces a charge for the refined rule
+on a genuine prefix with two classes.
+
+\paragraph{Even with the actual arguments.}
+One might suspect this failure was introduced
+by testing at smaller inputs. We check a more
+permissive local choice. In the priority 0
+operation with just the labelled hole active,
+at a disagreement allow an arbitrary query on
+the dark global, $F$, optionally $f$, the
+original probe reply and the ground reply $A F$
+with $A$ the erased auxiliary. The query may
+depend on the slot and the outer arm. The same
+syntax must work on both requests. For the
+outer arm $L$ at the first slot, success forces
+the following tests, also if we allow every
+other query to change:
+\[
+\begin{array}{c|cc|cc}
+ & F & f & \text{probe} & \text{saved}\\ \hline
+ A &(L,L,H,D)&(R,H,D,\pi_j)&b&p\\
+ B &(L,D,D,L)&(R,D,D,H)&p&b .
+\end{array}
+\]
+The probe of this first slot selects $L$
+since the erased main starts at that slot
+and the head always supplies $L$ there.
+
+To verify the table, write $C(F)=\bar Y_i(c_F)$
+for the outer callback, $c_F(f)=N\,X^0$ for
+the inner one including the queries. At $A$
+the initial two $L$ choices reach the outer
+restart, giving $C(R,Z_C,D,\pi_j)$. All $g$'s
+in this last expression apart from any in
+$Z_C$ are in copies of the one ground answer
+$M_A(R,Z_C,D,\pi_j)=g\,(\lambda x.Z_C\,x\,b)$.
+For $Z_C\,x\,b=C(L,L,Kx,D)$ the two $L$
+choices and the fresh restart call
+\[
+          c_{(L,L,Kx,D)}(R,Z_{c_{(L,L,Kx,D)}},D,\pi_j).
+\]
+Here $Z_{c_{(L,L,Kx,D)}}=Kx$ because the outer
+$t$ answers. The two possible ground arguments
+to the query are $b,x$. Only the $L$ query
+is used at this disagreement. Its result is
+$b$ or $x$ with $x$ free. If it is $b$, then
+$Z_C=D$ and the only available source above
+is the whole ground term $g\,(\lambda x.b)$.
+It cannot give $g\,I$. Hence $x$ is required,
+which gives the first row.
+
+At $B$ write $F_0$ for the initial outer arguments
+and $w(x)=C(R,D,D,Kx)$. With the first outer
+slot fixed at $R$, the first argument of that
+slot in the main is discarded, including its
+only $g$. All other copies are dark. Therefore
+$w(x)$ is $x$ or $b$. Expanding the two $L$
+choices in the main and then the fourth slot
+gives
+\[
+         g\,(\lambda x.w(c_{F_0}(R,D,D,Kx))).
+\]
+A hit forces $w(x)=x$. On shift, $F_0$ is then
+$(L,D,D,L)$ since the middle entries are before
+constants. The probe in the inner disagreement
+gives $x$ and the saved reply gives $b$,
+proving the second row. This argument does
+not require the supplied queries to be simple
+selectors.
+
+With $F$ alone both examples fail this table.
+Indeed the two ground columns too have a miss
+somewhere. The same common-upper argument works
+with both tuples at $j=1$. At $j=0$ adding
+the fresh tuple repairs the split. At this
+query apply the fresh fourth slot to two
+copies of the saved answer. Use the original
+probe at every other disagreement. The fresh
+fourth slot takes the saved answer at $A$
+and supplies the hit itself at $B$. In the
+expansions just given the other first-slot
+query returns the designated $M_A F$ at $A$
+and makes $w(x)=x$ at $B$, as required.
+
+\paragraph{What is forced on all solutions?}
+In either example no single-call solution
+exists. After reduction its callback would
+be a tree on four slots and $b$. On both
+requests the only available source lies in
+$V_i$. To obtain it the tree at the call of
+$B_c$ must meet a constant in the fourth slot
+first at $A$ and in the third first at $B$.
+The first two slots give $R,L$ throughout,
+so this is impossible. This includes open
+solutions by the spare convention.
+
+But a different two-call witness avoids the
+failed split. Use
+\[
+ \begin{aligned}
+ C_1&=\lambda f\,r\,t\,u.f\,(t b b)\,(u b b),\\
+ E(Y)&=Y\,\bigl(\lambda f\,r\,t\,u.
+      f\,(t b b)\,(r\,(t b b)\,(t\,(Y\,C_1)\,(u b b)))\bigr).
+ \end{aligned}
+\]
+Write $c$ for the argument of the outer $Y$.
+In both requests $c$ reads $V_i$ and then
+the first argument of $B_c$. At $A$ this is
+$d_c=Y_A\,C_1$. Now $C_1$ takes the fourth
+slot at $B_{C_1}$, so the answer is $z_j(C_1)$.
+Both $r_{C_1}$ and $u_{C_1}$ are $I$, giving
+$g\,I$ in both variants. At $B$ the first
+argument is $g\,u_c$ with $u_c=I$. The outer
+head itself supplies $g$ on this second request.
+Thus a different witness has an immediate
+strict loss. We make no claim that a solution
+must incur the charge found for the first
+witness.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -8555,6 +9444,8 @@ The following controls are reproducible with
 \texttt{python3 -B} and the indicated file from
 that directory. They implement particular tests,
 neither a full matcher nor a proof checker.
+\begingroup
+\small
 \begin{itemize}
 \item \pinref{origins.py}{\texttt{origins.py}}
 checks all eight erasures on 828 tuples at the
@@ -8642,7 +9533,42 @@ constructs the contexts in \sect{sec:closed}. It
 checks 15 targets and 55 tests with 1,458 comparisons
 by normalization. All 21 predicted single failures
 for the towers through six are present.
+\item \pinref{terminal.py}{\texttt{terminal.py}}
+checks 2,791 applications to erased trees under
+both priorities. The reduced trees give 123,336
+assignments by counting, not by separate runs.
+It compares first readings on a catalogue of
+285 heads with one binary and one unary slot.
+Some negative trials exceed the recursion limit
+of full quotation. The script uses typed head
+reduction with a limit of 200,000 steps per trace.
+A second rigid $g$ suffices to reject. It checks
+the three-slot normal forms of Example~\ref{ex:protect}
+and separately tests 60 before cases and 220
+shifted stops on a family with longer paths.
+\item \pinref{paired_query.py}{\texttt{paired\_query.py}}
+checks 605,952 two-tuple readings for 857 ordered
+pairs of trees. In 125,120 the lower tree alone
+does not supply the hit. It checks 3,660 blocked
+triples on two lists of unary slots under relaxed
+conditions and twelve typed cases with the
+four-slot supplies of \sect{sec:conflict}.
+\item \pinref{address_budget.py}{\texttt{address\_budget.py}}
+tests 81 pairs of queries seeing only the outer
+tuple and the two replies in the comparable
+example. There are 12 and 15 individual successes
+but none together. With the fresh tuple too,
+two of 169 pairs work together on the comparable
+example and none on the incomparable one. These
+finite query sets do not prove impossibility.
+The script also checks a three-binary-slot control
+on all 244 reduced single-call trees, and compares
+the component count with binary cuts on 1,022
+subsets of 74 graphs. The check of the sum over
+minimal elements uses 2,620 combinations of graphs
+and orders with two to four vertices.
 \end{itemize}
+\endgroup
 
 The main review questions concern replay after
 changing callback entries, the joint supply of
