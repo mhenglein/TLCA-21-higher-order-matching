@@ -32,17 +32,26 @@ the pure convention. This still depends on the word argument.
 The [checks](return_bound.py) cover relative positions, sharing,
 the arithmetic and depth after substitution on small examples.
 
-**A number from the type alone.** [Theorem 31.1](order-five-j.pdf#page=118)
+**A number from the type alone.** [Theorem 33.1](order-five-j.pdf#page=128)
 gives a shorter formula. Write `t_0(x) = x` and
 `t_(i+1)(x) = 2^t_i(x)`. If A has l arrows, set x = 65 + 2l.
-The proposed budget is **t_h(x)** with **h = t_5(15l+19)**.
-With the m packed slots of Section 4, use **h = t_5(15m+4)**
-instead. This also bounds all rows after identifying duplicate
-initial requests. The [calculator](path_height.py) prints the
-packed formula. It shares tests on a path, keeping every use of
-a word. [Theorem 28.1](order-five-j.pdf#page=103) gives an
-[earlier estimate](type_tower.py) without that sharing. Both
-budgets are too large for practical enumeration.
+The proposed budget is **t_h(x)** with **h = t_4(l+1)**.
+With m packed slots one can use **h = t_4(1 + min(l,2m))**.
+This also bounds all rows after identifying duplicate initial
+requests. The [calculator and checks](end_tokens.py) include a
+smaller height depending only on the number of distinct shifts.
+
+**What changed.** Record a successful stop at the end of its
+own word. Keep that position when checking if an obligation
+disappeared. A separate protected list distinguishes these
+positions from usable gaps. This lets all calls between two
+joins count as one interval. It replaces the separate scans
+of [Section 13.3](order-five-j.pdf#page=33) in this version.
+[Theorem 31.1](order-five-j.pdf#page=118) gives the earlier
+[path estimate](path_height.py) using shared tests, and
+[Theorem 28.1](order-five-j.pdf#page=103) an
+[estimate](type_tower.py) without sharing. All three are too
+large for practical enumeration.
 
 **Inside the count.** In [Section 27](order-five-j.pdf#page=101)
 each saved prefix ends between entries. A call can serve both
@@ -175,13 +184,15 @@ python3 -B two_calls.py
 python3 -B mixed_gate.py
 python3 -B path_height.py
 python3 -B path_height.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o' --q 2 --r 2
+python3 -B end_tokens.py
+python3 -B end_tokens.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o' --r 2
 ```
 
 The last command gives order 5, size 29, five packed slots and
-the uniform expression `t_h(93)` for `h = t_5(79)`. Here M = 109.
-The extra list calculation assumes two packed requests with two
-distinct shifts. It gives height 124,517,422,463,295,971,616.
-The experiments test parts of the proof. [Section 33](order-five-j.pdf#page=127) gives the scope.
+the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
+For two distinct shifts the height is 8,480. With just two
+requests the much shorter bound of Section 32 applies.
+The experiments test parts of the proof. [Section 34](order-five-j.pdf#page=132) gives the scope.
 They do not implement the entire decision. For the original derivation
 see [the two passes](two_pass.md), [stopping words](cut_bound.md)
 and the [three corrections](two_pass.md#7-checks-and-review-questions).

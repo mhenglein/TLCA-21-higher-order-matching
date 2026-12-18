@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/31a7854951f2a6f5c88fe061f7cd3b9fbb10a1b6/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3ae2493a76180c657962477aff4443ef1d3f0bde/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -78,11 +78,11 @@ even across a cut through different branches. The
 factors are respectively the number of distinct tests,
 a branching bound and a computable depth. See
 \sect{sec:returns} for the rules and \sect{sec:decide}
-for the derivation. Theorem~\ref{thm:pathheight}
+for the derivation. Theorem~\ref{thm:batch}
 gives an explicit bound from the type alone.
 Write $t_0(x)=x$, $t_{i+1}(x)=2^{t_i(x)}$.
-For $m$ packed slots it suffices to use
-$t_h(64+|A|)$ with $h=t_5(15m+4)$.
+For $l$ arrows it suffices to use
+$t_h(65+2l)$ with $h=t_4(l+1)$.
 We allow open and closed pure solutions, any
 repetitions and any number of unknowns.
 
@@ -108,7 +108,7 @@ one repeated unknown of order five. See
 classification.
 
 \newpage
-{\linespread{0.86}\small\tableofcontents}
+{\linespread{0.83}\small\tableofcontents}
 \newpage
 
 \section{The problem with returning a variable}\label{sec:intro}
@@ -203,10 +203,11 @@ all the parameters of Theorem~\ref{thm:direct}
 from the written type alone. The large bound
 can be specified without computing any diagrams.
 \item Sections~\ref{sec:transport}--\ref{sec:pathheight}
-give refinements. The first two concern the number
-of first payments. The last reduces the tower height
-by sharing tests of the same written child. It
-does not need the preceding two refinements.
+refine the count of first payments and share
+tests. After the short proofs in \sect{sec:opposed},
+\sect{sec:batch} lowers the height by tracking
+all final returns together. It uses none of
+the preceding refinements.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -12124,6 +12125,454 @@ concerns this exact replacement only. The
 \pinref{nested.md}{earlier argument with weakened
 projections} treats related examples.
 
+\newpage
+\section{Keeping all the final returns in one interval}\label{sec:batch}
+
+An inside word can end at the pin $p$ in
+two ways. It can pass an earlier $p$ all the
+way, or a call can supply it at a stop. The
+construction of \sect{sec:live} sets apart
+one scan per required supply. Here we give
+a variant with \emph{no} such separate scans.
+There is one ordinary interval between joins.
+This reduces the height bound even if the
+tests of a child are left separate.
+
+\begin{theorem}[One interval between joins]\label{thm:batch}
+In Theorem~\ref{thm:tower}, for a nonempty
+prepared list let $r$ count the distinct inside
+shifts of its packed supplies and put
+\[
+ B=r+(r-2)2^{r-1}+1.
+\]
+One can take
+\[
+                 h_{\rm list}=288+2048(B+1).
+\]
+For all lists at a type $A$ with $l$ arrows
+and $m$ packed slots one can take
+\[
+        \boxed{\displaystyle h_{\rm type}
+                  =t_4(1+\min\{l,2m\})} .
+\]
+In particular $t_{t_4(l+1)}(65+2l)$ suffices
+without computing any lists or the packing.
+These bounds include the use of a spare or
+its removal as in \sect{sec:direct}.
+\end{theorem}
+
+Here and below a pin is a ground endpoint
+in the \emph{inside} calculation. Its record
+on a word is not itself a local variable
+of the term.
+
+\subsection{One more protected track}
+
+Keep the original inside tables of the scans.
+The $p$ of a stop is the pin in that particular
+comparison. No such $p$ is written in a solution.
+The empty probe is still a pass with no emissions
+by Lemma~\ref{lem:scan}. Protect all before
+words. For each inside word $W$ choose one of
+the following conditions for the interval.
+\begin{enumerate}
+\item Retain an input $p$ by protecting the word
+and requiring it to pass.
+\item Start with a miss, allowing weakening to
+a miss. Allow prefix cuts. At exit require
+evidence of a $p$ supplied in this interval.
+\item As in the second case but require only
+a miss at exit, weakening there if necessary.
+\end{enumerate}
+Use the original directions, memberships,
+costs and requirements on the before words.
+In particular the calculation under $g$ uses
+its complete protected word.
+
+In the second and third cases append a fresh
+name $\tau_W$ \emph{last} in the emissions
+of a stop at $p$. Call this a token. It comes
+after all gaps and marks of that stop and
+before the discarded suffix. It occurs on
+the triggering piece. Use the same rule and
+the same name on the prefix copies of this
+word. If the copy stops at a new mark in
+this block, it does not get the token. Use
+distinct names at different calls and for
+different words. There are no tokens from
+the entrance.
+
+Write $D$ for the protected track of all
+genuine gaps in \sect{sec:prefix}. Add one
+protected track $T$ for the tokens. The
+special name $d$ also reads $T$. At its
+special placement add one token there for
+\emph{every} word in cases 2 and 3, in any
+fixed order, whether or not the stop occurs.
+Add none on $D$ for these names. A genuine
+gap has no $T$ reading. These prescriptions
+are independent of all cuts. In particular a
+token can remain on $T$ with no other reading.
+
+Require a real placement to include $D$ and
+omit $T$ and the special track. Keep the
+separate support test for the special placement,
+now including $T$ but no real or prefix piece.
+All these tests use only the permitted selection
+data of \sect{sec:diagram}. Dropping a suffix
+on a shortenable track cannot affect the
+protected tests or the emissions up to the
+drop. A stop still has just its old effect on
+the rest of the computation. All the ordered
+emissions have their parent placement.
+
+At exit choose \emph{one joint comparison} with
+one distinct point for each word of case 2.
+Require its readings on $T$, one real piece
+of that word and possibly corresponding prefix
+pieces there. Allow no other readings, in
+particular none on $D$. Subject a new label
+to the boundary filter of Lemma~\ref{lem:filter}
+including these fixed points. Thus clearing
+its flag on such a word requires that the
+point occur on the corresponding piece of its
+copy. For old labels use Lemma~\ref{lem:early}
+as before. Use Lemma~\ref{lem:fix} to fix
+the comparison, retain the allowed genuine
+points with $D$ and without $T$ or the special
+track, and discard the extra device. The
+checks of the filter on the remaining points
+are still required. Keep the chosen endpoints
+as finite data.
+
+\begin{lemma}[Surviving evidence]\label{lem:token}
+These operations give the joint promise with
+the prescribed endpoints and label conditions.
+They cover a concrete interval with tokens
+supplied by its actual stops.
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{thm:interval} on the enlarged
+lists. We verify the meaning of the output.
+On a physical realization keep the constituents
+of each common filling. Splitting repeats the
+indicated protected readings. Taking firsts
+of a common filling takes their union. Neither
+protected track can be shortened. A mixture
+of a genuine gap and a token therefore passes
+neither test, for a real placement or for
+evidence. It cannot lose either tag while
+remaining available. A constituent with the
+special reading excludes both uses too.
+A special placement with any extra constituents
+still has no ordered reading on a word or
+copy and gives no new real position. Thus the
+real selections use only genuine positions.
+One can leave all unused parts empty.
+
+On an individual real word a token reading
+must physically descend from a $p$-stop
+on that word. At birth all later positions
+were discarded. Any copies from a split
+occupy that same end. Further ordinary
+emissions require a real placement and
+so cannot occur after any of these surviving
+copies. A new stop before them discards them
+all. This is induction on the physical scans
+and cuts, before projecting to the firsts of
+common fillings. A minimum does not create a
+reading on a track with none of its constituents.
+In particular the evidence point requires an
+actual surviving end on this word, even when
+some token parts read only $T$. A clip retaining
+any of that end can be realized with the same
+$p$ since it discarded no later real material.
+A clip losing the whole end may use a miss.
+Erase the token parts. This gives the required
+endpoint. All unwanted readings of offers
+have already lost at a minimum before using
+an exact point.
+
+For the labels apply the proof of
+Lemma~\ref{lem:filter} to the lists including
+these extra names. A surviving real mark on
+a word of case 2 lies strictly before its
+surviving end. The copy for that mark's label
+has no token reading there. Indeed it is a
+prefix before the mark, and a token cannot
+occur before any surviving mark. This also
+holds after taking firsts. For a new label the filter therefore
+forbids clearing the flag at the fixed
+point. For an old label use the earlier
+clearance rule, with no clearing at exit. Hence the clearing cut of the
+lemma cannot discard a required $p$. In case
+1 there is no clearing cut. In case 3 it is
+allowed. After erasing the tokens the safe
+prefix comparisons still hold on each piece.
+These statements apply to the whole demand
+with the fixed points, including positions
+needed for later payments.
+
+Conversely keep exact copies through a
+concrete interval. Supply the $T$ lists by
+the special placements. In case 2 the actual
+final stop supplies a point on precisely
+that word, its still reaching copies and $T$.
+On every copy with no surviving mark of
+its label, use the exact full prefix. The
+point is then present there too. All these
+points can be requested together and satisfy
+the stated filters. This proves coverage for
+the interval with labels given.
+\end{proof}
+
+For example, let a stop emit $a,\#$ and
+return $p$, where $a$ is a gap and $\#$ a
+new mark. The real gaps alone and the prefix
+both give $a$. A cut to clear the flag could
+lose the required $p$. With the token the
+comparison is $a\,\tau$ against $a$. If a
+later scan stops at $a$ with just a new
+$p$, the comparison becomes $\tau'$ on
+both sides. Clearing is now justified.
+There is another danger with two words.
+A genuine gap on the first and a token
+on the second have a minimum on both.
+Checking presence on $T$ alone could give
+a false return on the first. Checking $D$
+alone for a placement could use the end
+of the second as a gap.
+
+\subsection{Choosing the labels only once}
+
+\begin{lemma}[Payments across stops]\label{lem:tokenpay}
+The count of \sect{sec:count} and the coverage
+induction of \sect{sec:successive} apply once
+to the entire interval in this variant. Count
+one possible extra mark per inside word per
+call in the lifting argument. No payment
+is due for this extra mark.
+\end{lemma}
+\begin{proof}
+Start with the concrete history before
+separating any single scans. If a required
+$p$ is inherited, use case 1. For every
+other required $p$ use case 2. In coverage
+make the early clearances of old flags.
+When a cleared separator would have been
+removed by a $p$-stop, the trigger of the
+stop lay strictly before it. All its emissions
+are still obtained. An unchanged inherited
+$p$ did not permit an old separator to be
+lost.
+
+During copying, record the extra last reading
+at a $p$-stop as an inert mark. Keep all its
+surviving occurrences in the exit requirements,
+with the pieces of any old copies. Do this
+before adding new prefix tracks. As with
+ordinary marks this mark cannot be a gap
+used for a later placement. It has no direction,
+cost or payment test. The protected $T$ track
+is only for the diagram calculation and is
+not needed in the copying argument.
+
+Here are details of this use of
+Definition~\ref{def:lift}. The mark is emitted
+at the trigger and can be the very last
+position traced in a prefix restriction. It
+is either kept there or lost with the suffix.
+At a key in \sect{sec:key} it can be a direct
+terminal mark. The clip through that mark has
+no further end in a middle gap on this reader.
+If instead a later operation produces the
+final mark in a middle region, it is in the
+required output of the suffix lift on that
+region. At an insertion in \sect{sec:insert},
+if the inserted calculation replaces an end
+then it supplies that end's firsts. If the
+insertion is absent, the former calculation
+supplies them. The same rule applies at
+the nested insertions in \sect{sec:return}.
+There is no demand for a spare \emph{inside}
+the mark. Every comparison with a spare is
+at its parent or an earlier ancestor gap.
+These are exactly the cases for a passive
+mark in the lift. None of the three supply
+arguments needs a payer to place the mark.
+The numerical count applies to the groups of
+real debts only, carrying these additional
+exit requirements at every further lift.
+
+In particular a final mark on a word of case 2
+has a surviving physical copy on that very
+piece after all the lifts. The first positions
+still have their prescribed order. We never
+use just the fact that a copy of the call
+occurred. It might have used a shorter index
+list on that reader. A copy actually emitting
+the mark used the stopping prefix there.
+This is why we record the extra position.
+
+Regard every call in this interval as an
+ordinary potential payer. At its placements
+take the right reservations of Lemma~\ref{lem:end}.
+At any stop the reservation at the stopping
+placement itself is lost on that word, also
+when the endpoint is $p$. The exiting list
+of first indices at the reservations therefore
+passes. On a word of case 1 it is unchanged.
+On each remaining word it is a prefix of
+the original list. For occurrences of the
+same family these are prefixes of a common
+list. Taking the union as in \sect{sec:families}
+again gives a passing selection on all words.
+In particular an added payment at exit keeps
+the final $p$, even if the original paying
+call supplied it by stopping. No added call
+needs a placement at a token.
+
+Assign the first labels and the further
+payments as in \sect{sec:successive}, with
+this one birth interval. This uses the same
+old comparisons on real and saved pieces,
+now with the extra end positions carried
+through the copying. The old chronology for
+further payments still precedes any reassignment
+of first labels. Introduce all the new prefix
+copies with their exact stops on the concrete
+lift. Now use the ordinary names of
+Lemma~\ref{lem:token} for the end positions
+and add the protected auxiliary lists. These
+can be supplied afresh at every call since
+no test during the lift used them. Include
+every required end in the joint demand with
+all the reservations. This realizes the
+coverage assertion with the new labels.
+The certificates used above the interval
+have the same real, prefix and saved data
+after the device is removed. The reference
+tests of \sect{sec:cert} still concern only
+the genuine positions. This completes the
+induction.
+\end{proof}
+
+\subsection{The height}
+
+\begin{proof}[Proof of Theorem~\ref{thm:batch}]
+Use Proposition~\ref{prop:tree}, with the
+original query. Apply the preceding two
+lemmas at every interval. For soundness the
+steps with their chosen stops use the true
+inside tables or weaken the resulting endpoint.
+The proof of Proposition~\ref{prop:words}
+with these tables applies directly. Added
+payments are passing calls on genuine gaps.
+The construction of \sect{sec:direct} uses
+the same templates and one snapshot for
+each interval exit. It does not require
+an extra bounded vertex per internal stop.
+
+For the estimates in \sect{sec:tower} the
+preliminary data add one protected track and
+at most the colour count in extra names per
+call. They require no extra normalization or
+new types. These sums and the three choices
+per inside word fit the last 16 preliminary
+levels there, with the original allowance
+of 256 levels. In Lemma~\ref{lem:vertex}
+take the increased birth bound before the
+resets. After the labels are introduced
+include the extra track and the copies'
+possible end emissions. These are bounded
+lists in the very same selection table.
+The one joint comparison at exit uses at
+most one point per real word. Charge it
+as a bounded comparison with fixed requests
+in Lemma~\ref{lem:cost}, even if the remaining
+demand is empty.
+
+On a path there are at most $B$ joins, one
+leaf and $B+1$ intervals. As in
+\sect{sec:pathheight} use the maximum of the
+input bounds, with eight applications of
+Lemma~\ref{lem:vertex} per unit. For an
+interval one can save the inputs, make the
+old clearances, set up the protected tracks,
+perform the entire interval computation,
+fix the evidence, apply the filters, remove
+the auxiliary device and save the output.
+All words at a boundary use one comparison
+together. This gives
+\[
+                  256+128\cdot8\cdot2(B+1)+32
+                    = h_{\rm list}.
+\]
+This calculation uses neither the estimate
+on shared tests nor the reduction of old
+prefix tracks.
+
+We bound the number of \emph{shifts} directly
+in the denotable quotient. At level 1 there
+are four binary values and two ground values.
+Thus $C_m$ has at most $2^{4^m}$ values and
+$U_m$ at most $2^{2^{4^m}}=t_3(2m)$, by
+Lemma~\ref{lem:relation}.
+
+For another estimate work before packing.
+Use the parameters $y_i$ and their argument
+types $C_{ij}$ in \sect{sec:pack}. For each
+$C_{ij}$ let its slots have arities $s$,
+with repetitions. Put
+\[
+   d_{ij}=1+\sum_s(1+s),\qquad
+   l_i=\sum_j d_{ij},\qquad
+   z_i=\sum_j\prod_s(s+2).
+\]
+Here $l_i$ counts the arrows in the type
+of $y_i$. An empty product
+is one. At level 1 each slot has $s+2$ values.
+The number of tuples of callback values for
+$y_i$ is at most $2^{z_i}$, so its number of
+inside values is at most $2^{2^{z_i}}$.
+We have $l=\sum_i(1+l_i)$ and
+\[
+ z_i\le\sum_j 2^{d_{ij}-1}\le 2^{l_i}.
+\]
+For the last inequality combine positive
+parts by $2^a+2^b\le 2^{a+b}$ for $a,b\ge1$.
+Equal inside tuples give the same packed
+shift by substitution. For $l\ge1$ it follows that
+\[
+  \log_2 r\le\sum_i 2^{z_i}
+       \le l\,2^{2^{l-1}}\le 2^{2^l},
+       \qquad r\le t_3(l).
+\]
+This counts the shifts after the initial
+conversion of inside requests in \sect{sec:pack}.
+
+Put $j=\min\{l,2m\}$. For $j\ge1$ write
+$v=t_3(j)\ge16$. Then $B\le2^{2r}$ and
+\[
+ \log_2 h_{\rm list}<2r+14
+             \le v^2\le t_3(j+1).
+\]
+When $l=0$ there is at most one shift and
+$h_{\rm list}\le 4384<t_4(1)$. The empty
+list needs no rows, and a depth bound follows
+from the spare or the same inhabitation test
+as before. This proves the result.
+\end{proof}
+
+For $A=U_4\to o$ we have $l=14$ and $m=5$.
+The resulting expression is $t_h(93)$ with
+$h=t_4(11)$. With just two distinct shifts
+the estimate gives $h=8480$ for \emph{any}
+number of before requests. This is still an
+upper estimate far beyond practical search.
+A list of two requests itself has the quite
+different direct bound in \sect{sec:opposed}.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -12342,6 +12791,15 @@ on 2,097 pairs of nonempty related trees,
 It checks the products with three and six requests
 and the example with two incoming edges. Saturating
 the latter unary test gives nine different profiles.
+\item \pinref{end_tokens.py}{\texttt{end\_tokens.py}}
+compares the actual endpoint with the extra
+position in \sect{sec:batch} on 2,500 histories
+of five steps, seed 210033. It checks 97,859
+prefix comparisons, 4,913 minima of triples
+and 1,645 types through eight arrows and
+order five. This tests local scans, merging
+and the arithmetic. It does not test the
+whole lifting or interval construction.
 \end{itemize}
 \endgroup
 
@@ -12371,10 +12829,13 @@ payments, and sound realization of any one successful
 calculation. Section~\ref{sec:tower} needs size bounds
 only on a single such base per solution. It does not
 use the first-payment improvement of
-\sect{sec:providers}. For the smaller
-height check Lemma~\ref{lem:sharedtest}.
-Only the tests are shared. The same supplied
-word can still appear many times in a result.
+\sect{sec:providers}. For the height in
+Theorem~\ref{thm:pathheight} check the shared
+tests in Lemma~\ref{lem:sharedtest}. For the
+height in Theorem~\ref{thm:batch} check the
+presence of the final position through every
+lift and at every flag test. Both proofs
+retain repeated uses of a supplied word.
 
 For the realization direction check
 Lemmas~\ref{lem:make}, \ref{lem:lists}
@@ -12391,6 +12852,7 @@ at the end is ordinary normalization. That test
 can certify a positive example but cannot justify
 a negative answer at a proposed stopping point.
 
+\newpage
 \begingroup
 \small
 \begin{thebibliography}{9}
