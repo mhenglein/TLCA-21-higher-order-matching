@@ -32,18 +32,29 @@ the pure convention. This still depends on the word argument.
 The [checks](return_bound.py) cover relative positions, sharing,
 the arithmetic and depth after substitution on small examples.
 
-**A number from the type alone.** [Theorem 28.1](order-five-j.pdf#page=103)
-estimates the full calculation. Write `t_0(x) = x` and
-`t_(i+1)(x) = 2^t_i(x)`. Take x equal to 64 plus the number of
-atom and arrow occurrences in A. The proposed budget is **t_h(x)**
-where **h = t_257(x)**. This also bounds all rows after duplicate
-initial requests are identified. It is much too large for practical
-enumeration. The [calculator](type_tower.py) prints the expression.
-[Section 27](order-five-j.pdf#page=101) gives a separate improvement
-after computing a diagram. Each saved prefix ends between entries,
-so one call can serve both first and later payments. See the
-[comparison tests](slot_profiles.py). Both results use the proposed
-coverage proof in Sections 15–22.
+**A number from the type alone.** [Theorem 31.1](order-five-j.pdf#page=116)
+gives a shorter formula. Write `t_0(x) = x` and
+`t_(i+1)(x) = 2^t_i(x)`. If A has l arrows, set x = 65 + 2l.
+The proposed budget is **t_h(x)** with **h = t_5(15l+19)**.
+With the m packed slots of Section 4, use **h = t_5(15m+4)**
+instead. This also bounds all rows after identifying duplicate
+initial requests. The [calculator](path_height.py) prints the
+packed formula. It shares tests on a path, keeping every use of
+a word. [Theorem 28.1](order-five-j.pdf#page=103) gives an
+[earlier estimate](type_tower.py) without that sharing. Both
+budgets are too large for practical enumeration.
+
+**Inside the count.** In [Section 27](order-five-j.pdf#page=101)
+each saved prefix ends between entries. A call can serve both
+first and later payments. See the [comparison tests](slot_profiles.py).
+[Section 29](order-five-j.pdf#page=109) tracks old prefixes by
+[where each reading started](prefix_origins.py). A mark born in
+the current interval still needs a separate test.
+[Section 30](order-five-j.pdf#page=113) counts changes on the
+readers that leave. In one two-reader calculation the
+[upper estimate](first_label_bound.py) falls from 17,825,307,256,352
+first labels to 2,720. This compares formulas on abstract parameters.
+All these proposed bounds rely on the proof in Sections 15–22.
 
 **A direct bound without the word argument.** Section 6.3 treats
 any list of Q requests agreeing after erasure and shifting at
@@ -131,11 +142,18 @@ python3 -B paired_query.py
 python3 -B address_budget.py
 python3 -B slot_profiles.py
 python3 -B type_tower.py
-python3 -B type_tower.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o'
+python3 -B prefix_origins.py
+python3 -B first_label_bound.py
+python3 -B first_label_bound.py 2 2 2 1 1 1 1 1
+python3 -B path_height.py
+python3 -B path_height.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o' --q 2 --r 2
 ```
 
-The last command gives order 5, size 29, five packed slots and M = 109.
-The experiments test parts of the proof. Section 29 gives the scope.
+The last command gives order 5, size 29, five packed slots and
+the uniform expression `t_h(93)` for `h = t_5(79)`. Here M = 109.
+The extra list calculation assumes two packed requests with two
+distinct shifts. It gives height 124,517,422,463,295,971,616.
+The experiments test parts of the proof. Section 32 gives the scope.
 They do not implement the entire decision. For the original derivation
 see [the two passes](two_pass.md), [stopping words](cut_bound.md)
 and the [three corrections](two_pass.md#7-checks-and-review-questions).

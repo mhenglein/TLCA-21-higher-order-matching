@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2b4634b169afb1d226eb47e442386230ed827242/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/77814c2e1ccfbc96f92138558e3b5ef55af6b473/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -78,11 +78,13 @@ even across a cut through different branches. The
 factors are respectively the number of distinct tests,
 a branching bound and a computable depth. See
 \sect{sec:returns} for the rules and \sect{sec:decide}
-for the derivation. Theorem~\ref{thm:tower}
-gives a larger explicit bound from just the
-number of atoms and arrows in $A$. We allow open
-and closed pure solutions, any repetitions and
-any number of unknowns.
+for the derivation. Theorem~\ref{thm:pathheight}
+gives an explicit bound from the type alone.
+Write $t_0(x)=x$, $t_{i+1}(x)=2^{t_i(x)}$.
+For $m$ packed slots it suffices to use
+$t_h(64+|A|)$ with $h=t_5(15m+4)$.
+We allow open and closed pure solutions, any
+repetitions and any number of unknowns.
 
 \medskip
 \noindent
@@ -107,7 +109,7 @@ one repeated unknown of order five. See
 classification.
 
 \newpage
-{\small\tableofcontents}
+{\linespread{0.86}\small\tableofcontents}
 \newpage
 
 \section{The problem with returning a variable}\label{sec:intro}
@@ -201,6 +203,11 @@ count the calls that pay for marks, then estimate
 all the parameters of Theorem~\ref{thm:direct}
 from the written type alone. The large bound
 can be specified without computing any diagrams.
+\item Sections~\ref{sec:transport}--\ref{sec:pathheight}
+give refinements. The first two concern the number
+of first payments. The last reduces the tower height
+by sharing tests of the same written child. It
+does not need the preceding two refinements.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -10258,6 +10265,907 @@ ordinary proof through Theorem~\ref{thm:direct}.
 It gives no lower bound of this size on
 the matching problem.
 
+\section{Carrying old prefixes without extra tracks}\label{sec:transport}
+
+Here is a separate check on the induction in
+\sect{sec:successive}. It also reduces the number
+of readers needed in the count of
+\sect{sec:entrycount}. An earlier payment can ask
+for the first placement in a prefix of a word.
+A different test may require a position \emph{outside}
+that prefix. Thus it is important to preserve the
+exact incidences, even on positions kept just for
+an earlier certificate.
+
+Fix one ordinary interval $H$. Use the early
+clearances of Lemma~\ref{lem:early} first.
+Call a label \emph{old} if its birth location
+is strictly below $H$. No new mark of that label
+is born in $H$. In particular a mark destined
+for the very same bounded index but born here
+uses a different label. Keep all flags, payer
+data and the estimates of charges.
+
+\subsection{A tag on a reading}
+
+At this entrance use the initial segments of
+Lemma~\ref{lem:band}, also on the active words.
+Indeed the proof of that lemma uses only the
+prefix invariant on every joint demand and
+the disjoint intervals of top keys. Both hold
+here after the early intersections. A visible
+pair now means one used on this entrance
+diagram. Tag a reading in piece $i$ of a
+real word $W$ by
+\[
+              (i,\text{entrance entry on this piece}).
+\]
+There is a separate map to tags on each
+active and saved word. Order the tags by
+piece and then by the order there. They
+give all its old prefixes at once. An empty
+word has no tags. On a shared slot even the
+same key can have different tags on different
+readers.
+
+\begin{lemma}[Transport over one history]\label{lem:tag}
+Copy a tag at a subdivision. At a common filling
+take the tag of the first reading in the piece.
+An emission on a real word gets the tag of the
+first placement responsible for it there.
+Delete tags with the suffix at a cut. On
+saved pieces give no new emissions.
+Then on every remaining reading the original
+segment test gives exactly the prefix obtained
+by scanning the old copy through $H$ and
+intersecting it with its real word. Here the
+old copy takes the same table stops and is
+never cut separately short.
+\end{lemma}
+\begin{proof}
+The tags in a word remain nondecreasing. No
+ordered output can be born at an empty probe.
+At a common filling, a given pair of piece and
+resulting name occurs in the old copy precisely
+when some constituent occurs there. This is
+equivalent to the first constituent on that piece
+being there. Different pieces are separate tests.
+
+For a scan the indices seen up to any placement
+in the prefix agree, even when a previous piece
+already had that index. The two scans thus emit
+the same first names up through these placements.
+There is no stop at a fresh birth of this old
+label. If a table stop occurs within the prefix,
+both scans keep the same emissions there and end.
+A stop later cannot add a reading to the copy.
+Intersecting with a shorter real word is just
+restriction to its remaining positions. If
+intersection was deferred at an earlier step,
+scanning a longer prefix copy cannot affect any
+retained earlier reading. This proves the assertion
+by induction. On saved pieces only common changes
+and loss of consumed parts are needed.
+\end{proof}
+
+The lemma uses the choice of the unshortened
+old copy. For coverage this choice is available.
+Use the formal separators of Lemma~\ref{lem:early}
+immediately after the recorded prefixes. There
+is no further birth of this label that would
+move the separator earlier in this interval. The copy up to a separator
+stays exactly the indicated prefix, restricted
+to what remains if the separator is lost.
+An upper flag can stay set. For soundness this
+choice is allowed by Lemma~\ref{lem:filter}.
+A surviving actual mark is still after this
+prefix. A clear copy is always the full word.
+
+\begin{example}[What must be preserved]
+Let the word have one piece $x\,\#\,y$, with
+one entrance entry on each side of the old
+separator $\#$. A call at $x$ emitting $z$,
+followed by dropping $y$, leaves just $z$ as
+a gap. A call at $y$ emitting $z$, followed by
+dropping $x$, also leaves just $z$. Only the
+first $z$ is in the old prefix. Orders and
+supports of the gaps alone would not justify
+this replacement. The two tags distinguish it.
+
+Conversely one selected position can emit
+$a\,\#'\,b$ in one block with a \emph{new} mark
+$\#'$. Both new gaps have the same entrance
+tag. Its membership cannot describe the new
+prefix ending just after $a$. Lemma~\ref{lem:band}
+can be applied to that prefix only at a boundary
+where the new invariant has been established,
+using the entries \emph{there}.
+\end{example}
+
+\subsection{Counting without old prefix tracks}
+
+Let $j$ range over the active data and all
+earlier snapshots at this entrance. Let $p_j$
+be their numbers of real pieces, counted
+separately even when a join copied a piece,
+and $u_j$ the numbers of membership sets and
+individual cost bits. Put
+\[
+                \nu=1+\sum_j(p_j+u_j+1).
+\]
+Allow the track of genuine gaps at each
+boundary and one special track. This count
+can be fixed from the bounded tree of
+\sect{sec:sites}, without the earlier estimates
+on the numbers of first labels.
+
+\begin{proposition}[Fewer readers in the count]\label{prop:project}
+In the calculation of how many new first labels
+are needed in $H$, one can use $n=\nu$ and
+the entrance diagram projected off every old
+prefix track. This applies even if the full
+prefix calculation is used in every interval.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:fix} to project. Keep the
+entry identities on each remaining track.
+A point cannot lose its last reading by this
+projection. Every removed reading also occurs
+on the corresponding real piece. Each
+finite demand in the projected diagram extends
+to a joint demand in the full entrance diagram.
+One may extend the hidden coordinates with
+fresh bare keys off the shown ones, keeping
+all required ties inside each point. Regardless
+of the chosen extension, membership in each old
+prefix is forced by the entrance tag. Each hidden piece
+uses the order on the corresponding real
+piece. The orders on different real pieces
+may of course disagree.
+
+Apply Sections~\ref{sec:lift} and~\ref{sec:count}
+to the projected history with the \emph{entire}
+specified demand. In particular keep positions
+used only in earlier snapshots. At the first
+division into regions every region on a given
+reader lies in a single entrance entry there.
+An exposed sibling, an open interval and a
+distinguished part inherit that entry. At
+a distinguished point the entry can depend
+on the reader. Further subdivisions refine
+these regions.
+
+By Definition~\ref{def:lift} the first positions
+of every old demanded name still have their
+original incidences and regions, hence their tags.
+In particular if a common future filling is used,
+compare its \emph{first} position on the given
+piece, independently on every other piece.
+The internal insertions and the return at an
+interior gap have to preserve the entrance
+regions for precisely this reason. When using
+a further lift, take those firsts again.
+Lemma~\ref{lem:tag} gives the same incidence
+in every old copy at exit. No test of the
+presence of an old name solely in a prefix
+has been discarded.
+
+To use the smaller count for coverage,
+extend the enlarged entrance demand as above,
+run these actual scans with the old copies and
+apply Lemma~\ref{lem:tag} also to the newly
+reserved positions. No selection inside $H$
+uses the old copies for eligibility, unions or
+a stop on its real word. There is no outstanding
+clearance of an old flag to check at exit. Thus
+these added positions impose no further restriction
+on the lifts. Now introduce all the \emph{new}
+prefixes as before. The old certificates still
+use their same positions and the new ones are
+checked on the enlarged demand. This supplies
+the induction step of \sect{sec:successive}
+with the stated reader count.
+\end{proof}
+
+For example if an active and a saved word each
+have two pieces and there are no set or cost
+tracks, $\nu=7$ suffices for this count even
+with a hundred different earlier prefixes.
+The entries, the path heights and the numbers
+of regions can still depend on earlier calculations.
+There is no assertion that seven alone bounds
+the number of new labels in this example.
+
+\begin{corollary}[Unordered data during copying]\label{cor:bitsonly}
+For the count alone one may even use
+$n=\max\{1,\sum_j p_j\}$. Include all auxiliary
+incidences in the finite gap labels counted by $d$.
+\end{corollary}
+\begin{proof}
+In the copying argument keep the bits for membership,
+cost and presence in every snapshot in addition to
+the active data. There is no order test on any of
+these auxiliary tracks. They are never shortened.
+A subdivision preserves these bits, a common
+filling takes their union, and a new gap born in
+$H$ has no readings in an earlier snapshot. At
+an insertion require the same bits in the starting
+signature, including for each participating copy
+of a spare. Thus a common filling of the copies
+has precisely its old data. The tests of the old
+continuation use just these bits in addition to
+the orders already retained.
+
+Project the entrance types, with the bits as
+annotations. For a permitted point with no
+remaining real reading keep just its annotation.
+One can ask for arbitrarily many such points
+of each permitted kind as well. Indeed each can
+be restored from its original type with fresh
+keys avoiding the whole finite display, by
+Lemma~\ref{lem:comparisons}. Such points have no
+region task. When making copies use separate
+copies of them with the requested data.
+This also covers a point which loses its
+last real reading only at a later cut. If a
+suffix needs such an invisible input at an
+insertion, take fresh subdivisions of that
+very input in one complete supplying copy at
+the start of the suffix. This works even when
+it was born after the entrance. Subdivision
+preserves its bits, and joining the copies
+takes the union of identical bits. The suffix
+uses no ordered position for this input.
+For example an invisible placement still
+counts towards its slot's presence.
+
+At the end of the copying argument restore the
+input demand in the full entrance diagram. Use
+the actual auxiliary tracks of this realization,
+choosing their orders at a new birth as in
+\sect{sec:prefix}. Their incidences suffice for
+all earlier and new reservations. This reduction
+does not discard the auxiliary tracks from the
+proof of Theorem~\ref{thm:interval}.
+\end{proof}
+
+\subsection{Omitting the copies during the interval}
+
+In fact the earlier copies can be left out
+of the interval calculation as well. This
+uses a property of the construction in
+Sections~\ref{sec:diagram}--\ref{sec:stop}
+beyond its untagged statement. We spell it
+out separately so that the preceding
+proposition does not need this stronger use.
+
+\begin{lemma}[Origin of an entry]\label{lem:originentry}
+Assign each input entry a tag separately on
+each of its readers. For the calculation of
+Theorem~\ref{thm:interval} one may label every
+output entry on each reader by a single input
+tag there. The joint promise realizes every
+display with those tags on its exact readings.
+Coverage of a concrete history preserves
+the tag of each represented reading. Transport
+tags through actual steps as in Lemma~\ref{lem:tag}.
+\end{lemma}
+\begin{proof}
+A cut or subdivision gives all exposed portions
+the original tag on that reader. If an input
+site is used by several readers this rule is
+applied separately on each. Keep the assertion
+also on the primary readings of offers, with
+no tag requirement on a possible unwanted
+reading. Such a reading must lose at the
+minimum before the point can be used.
+
+For $\Pass$ keep the tag down the entire
+input route. A minimum uses the winning
+coordinate, and a single output inherits
+the coordinate of its trigger. At an expansion
+each child remains under the same root line
+on its readers. In Lemma~\ref{lem:make}
+the main activation uses that line. The
+distinguished position of an edge proof
+is moved only within this line, even for an
+edge from an ancestor with the same readers.
+On the additional readers use the winning
+positions in the reserved comparison. The
+bare positions moved at a gap are replaced
+from a separator in that same slot. Thus
+every displayed primary retains its input
+route on the indicated reader. For coverage
+the splits, upper copies for shadows and
+positions for returning names are all in
+the neighbourhood of the corresponding
+old key. At a name supplied on several sites
+only the winning site on each reader matters.
+This gives the assertion through passing steps.
+
+In a stable part give a centre the tag of
+its traced site on each of $S$. Both initial
+halves carry it wherever present. At a
+production every new primary at this centre
+comes through the current $B$ there, so
+the same tag holds on every new line of
+that record on that reader. It holds on
+the next pair, including the new $H$ on
+$F$. No primary at a centre is requested
+on a track outside $S$. Consequently all
+records of either sign in a component have
+the same tag on a given reader there. This
+explains why changing the path to supply
+one of the signs preserves the assertion.
+When restoring an unsplit offer at a minimum
+its hidden extra readings lose. An earlier
+winner from another entry uses its own tag.
+
+For several centres, suppression on $L$ only
+removes positions. On $F$ the entire region
+moved to $H_0$ in the coverage proof comes
+from the same traced site. Showing or hiding
+a trace there uses the same tag. When several
+centres contribute to one name, each reader
+uses its own winning emission, just as in
+\sect{sec:centres}. The isolated insertions at
+an individual change inherit the tag of the
+corresponding consumed site by the same
+argument. These steps and the final passing
+steps exhaust the construction. Composing
+the per-reader maps gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:omitold}
+In an ordinary interval keep only the
+prefix tracks of labels born there, besides
+the real, auxiliary and saved nonprefix tracks.
+Recover the earlier copies at exit. In the
+restored copies one can use the very same
+keys as on their real pieces. This preserves
+the proposed decision and requires no extra
+calls in the cost estimate.
+\end{corollary}
+\begin{proof}
+Start with the projection in
+Proposition~\ref{prop:project}. For new labels
+use the original interval rules, including
+their new stops and their exit filters. In
+parallel assign the input tags of each
+\emph{real} reader as above, including each
+saved real reader. On the other tracks one
+can take a single dummy tag. The inheritance
+rule concerns only positions where a reading
+actually exists. Shortening a different track
+does not assign a new tag to a surviving
+real reading.
+
+By Lemmas~\ref{lem:tag} and~\ref{lem:originentry}
+membership of an output reading in every
+old copy is now a test on its output entry.
+For realization, extend the input demand with
+the old coordinates and carry the real scans
+through these copies, as in the proposition.
+For coverage, project the old coordinates out
+of the concrete history. The same tag tests
+reconstruct their final incidences in the
+covering display. The labels in a saved word
+still use their own real pieces.
+
+Duplicate the appropriate portions of the
+output pieces on the same keys, with empty
+tails as needed. A duplicated reading of a
+point uses the same bare key as its real
+reading, so two disjoint points stay disjoint.
+The displayed firsts on a restored copy have
+exactly the prescribed order. One no longer
+needs its original hidden coordinates. No
+test compares keys across two tracks.
+This last assertion concerns the actual
+tests on words. Internal diagram comparisons
+must still keep every tie on the new display.
+All subsequent steps can therefore use these
+copies just as at any other boundary. The
+projection, the tag calculation and duplicating
+a list add no call.
+\end{proof}
+
+For this variant, in computing the cost $C$
+use the actual finite diagrams just constructed.
+Pay for all input points including their hidden
+positions as before. The tags are entry indices
+and the saved segments are cut indices. No
+change is needed in the allowances of
+\sect{sec:tower}. In particular the count of
+\emph{new} prefixes has not been dropped
+from the interval construction.
+
+\section{A shorter calculation for the first labels}\label{sec:frozen}
+
+This section replaces the numerical recursion in
+\sect{sec:price} and the estimate in
+\sect{sec:entrycount}. It uses the same copying
+arguments. The new calculation needs no loop
+of length equal to the number of signatures or
+the height of an entrance diagram. Its main
+point is that once a reader leaves the central
+region, one can stop increasing that reader's
+contribution to the number of signatures.
+
+\subsection{Data and formula}
+
+Keep $n,a,d,h,a_0,r$ as in \sect{sec:count}.
+Thus $n$ bounds the tracks, $a$ bounds both gaps
+and marks born in one call, and $d$ counts the
+possible finite gap labels including their
+incidences. The height is at most $h$, with
+at most $a_0$ children at a key, and $r$ bounds
+the regions per track after isolating the ends.
+Use $a,d,n,a_0,r\ge1$ and $h\ge0$. Let
+$0\le e\le n$ bound the number of tracks that
+can have an end task. Take $e=n$ if necessary.
+One may use the preceding reductions of $n$
+with the corresponding gap labels.
+
+Fix one group with $k$ ordered readings. Zero
+or one reading needs just one representative
+for a nonempty group. Suppose $2\le k\le n$.
+Put $\delta=a_0+2$. The following are two
+finite calculations, first down the dimensions
+and then up again. Use $S(a,j)=\sum_{t<j}a^t$
+as in \sect{sec:direct}.
+
+\paragraph{Count the possible steps at one dimension.}
+Initialize $z=r+(k-1)h\delta$. For $i$ decreasing
+from $k$ to 2, put $g=d$ and $R_i=0$. For $f$
+decreasing from $n$ to $i$ perform the following
+updates in the indicated order.
+\begin{align*}
+   u &=(1+\min\{e,f\})g,\\
+   R_i &\gets R_i+u,\\
+   z &\gets z+(a+5)u,\\
+   g &\gets g(z+1).
+\end{align*}
+In the last line use the \emph{new} $z$.
+The last multiplication for $f=i$ can be
+omitted. Carry $z$ into the next dimension,
+but start $g$ afresh.
+
+\paragraph{Count the representatives.}
+Start with $B_1=A_1=1$. For $i$ increasing from
+2 to $k$, put
+\begin{align*}
+ D_i &=2^i B_{i-1},\qquad
+ C_i=2+2(2^i-2)D_i,\qquad E_i=(2^i-1)D_i,\\
+ P_i &=4C_i+2+a+(a+1)E_i+a^i i D_i,\\
+ B_i &=P_i S(a,R_i),\\
+ A_i &=a_0^h B_i+
+             S(a_0,h)(1+\delta^i i A_{i-1}).
+\end{align*}
+Here $A_i,B_i$ are new upper bounds, not the
+values of the previous recursions.
+
+\begin{theorem}[Count using the readers that leave]\label{thm:frozen}
+For this group one may use the following number
+of first labels in \sect{sec:successive}.
+\[
+                       \boxed{(2r)^k k A_k}.
+\]
+For a symbolic expression with common parts
+shared, the calculation uses $O(nk)$ arithmetic
+operations if each power and each geometric
+sum counts as one. This is not a bound in bit
+operations. It counts neither the possible
+groups nor the cost of finding the input
+parameters from the diagrams.
+\end{theorem}
+
+\subsection{Proof of the estimate}
+
+\begin{proof}
+Fix a central problem at dimension $i$. Along
+a branch of same-dimensional calls in
+\sect{sec:count}, the central set $S$ can only
+shrink. At the return its readers and end tasks
+are unchanged. At a top key one descends to a
+middle gap and keeps just the end tasks there.
+No new end task is introduced on another track.
+Thus while $f=|S|$ is fixed, $S$ itself is fixed
+and $\ell=|L|$ never increases. When both are
+fixed, each same-dimensional descent strictly
+reduces the remaining number of counted
+signatures. One use of the no-return argument,
+possibly preceded by a counted return, is one
+step. This convention includes the last use
+with no further call at that dimension.
+
+\paragraph{Why the outside product suffices.}
+At a start with reader set $S$ an exterior
+reader $j\notin S$ contributes at most $1+z_j$
+choices, for absence or one of its $z_j$ regions.
+On $S$ the counted gap itself is required to
+occur in the central region. Thus
+\[
+                 d\prod_{j\notin S}(1+z_j)
+\]
+bounds the number of possible signatures. On
+every exterior reader the divisions into regions
+at successive starts are unchanged. Indeed
+the three parts at a return divide only the
+old central region. The sides and middle parts
+at a key do the same. An additional reading of
+one of the middle gaps is still in its original
+exterior region there. Supplying several input
+blocks inside that region does not make new
+regions in the recursive problem.
+
+Consequently this very same product is an
+upper bound even after a decrease of $\ell$
+with $f$ unchanged. Allow the full number
+again for the new end tasks. There are at most
+$1+\min(e,f)$ different values of $\ell$ to
+consider. With product bound $g$ this gives at
+most $u$ steps. Each step can increase the
+number of regions on any still central reader
+by at most $3+(a+2)$. This includes both a
+return and a key start. This proves the update
+of $z$, also for any smaller-dimensional task
+invoked during these steps.
+
+If one reader leaves, its number of regions is
+now at most the new $z$. Multiply the product
+bound by $1+z$ just once for that reader.
+For a loss of several readers use successive
+iterations of the displayed calculation. Each
+factor is at least as large as needed, since
+$z$ only increases. In the same way one can
+start the calculation at $n$ when the initial
+central set is already smaller. One may regard
+missing readers up to $n$ as absent everywhere.
+It follows by induction down the visited sizes
+that $R_i$ bounds the length of every such branch.
+On changing dimension we permit all readers
+again at the final bound on regions. This
+explains the reset of $g$.
+
+\paragraph{Central costs.}
+By induction the smaller-dimensional central
+problems cost at most $B_{i-1}$, using the
+starting value of $z$ for dimension $i-1$
+just obtained. Jumps in dimension are safe,
+since the region bounds and the costs in their
+respective directions only increase. In fact
+$B_i\ge B_{i-1}$ since $R_i\ge1$ and $P_i$
+already includes $D_i$ with a positive factor.
+At one step, if the largest same-dimensional
+child cost is $v$, use zero for no such child.
+The two splits, return, direct births, omitted
+rows and mixed assignments cost at most
+\[
+  2C_i+1+a+a(v+E_i)+a^i iD_i+E_i+2C_i+1
+                = P_i+a v .
+\]
+These are the very terms of \sect{sec:price}.
+Inducting on the remaining branch length gives
+$B_i=P_i S(a,R_i)$. This pays for all branches,
+including up to $a$ independent middle tasks
+in a single step.
+
+\paragraph{The entrance.}
+Before entering a central problem, a branch
+in \sect{sec:entrycount} increases the number of
+regions by $\delta$ at each positive height step.
+It can do so at most $h$ times in each dimension
+from $k$ down to 2. Dimension one is immediate.
+This justifies the initial $z$ used above, even
+if smaller dimensions reset the height. Once
+a central problem is reached its own recursion
+uses only central problems.
+
+For an entrance task at dimension $i$ and
+remaining height $j$, start at cost $B_i$ for
+$j=0$. At a positive height replace a bound
+$v\ge B_i$ at the preceding height by
+\[
+                1+a_0 v+\delta^i i A_{i-1}.
+\]
+The smaller dimensions fit in $A_{i-1}$.
+Indeed $A_i\ge B_i$, and the $A_i$ increase
+by the last term if $h>0$, or by monotonicity
+of the $B_i$ if $h=0$. Iterating $h$ times
+gives exactly the displayed formula for $A_i$.
+There are at most $r^k$ assignments of
+coordinates to regions. Allow the $2^k$ subsets
+of remaining readings and up to $k$ projections
+as in \sect{sec:entrycount}. This yields the
+boxed estimate.
+\end{proof}
+
+\subsection{A numerical comparison}
+
+Consider just the arithmetic of two readers with
+$k=n=e=2$, $h=r=a_0=a=d=1$. Then $z=4$
+initially and $R_2=3$. No reader is outside
+the central region at dimension two. Thus
+\[
+ D_2=4,\quad C_2=18,\quad E_2=12,\quad P_2=107,
+ \qquad B_2=321,\quad A_2=340.
+\]
+The new estimate is $8\cdot340=2{,}720$.
+The old estimate first uses $s(z)=(z+1)^2$
+and $w(z)=z+6s(z)$. At $z=4$, $154$ and $144{,}304$
+it pays for $25+24{,}025+20{,}823{,}933{,}025$
+steps. It gives $17{,}825{,}307{,}256{,}352$
+labels. With both readers passing one can even
+use $e=0$, giving $1{,}008$ by the new calculation.
+These are upper estimates for numerical parameters.
+No matching input is asserted to require these
+numbers or to have just these parameters.
+
+For a check with an outside reader, take $n=3$,
+$k=2$, $e=0$, $a=d=1$ and start the central
+calculation at $z=1$. The three-reader step
+raises the region bound to seven. The reader
+lost contributes eight choices at the next
+size, giving nine steps in all. Forgetting a
+reader outright at loss would count only two.
+
+\section{A smaller tower height from tests on one path}\label{sec:pathheight}
+
+The height $t_{257}(x)$ of \sect{sec:tower}
+counts every vertex in an entire tree by the
+same estimate as the largest side template.
+There are two savings. The data needed at
+a join depend on the \emph{maximum} estimate
+over the children. Also many calls of a child
+can use exactly the same test. This makes it
+possible to estimate the lengths of the paths
+without a bound on the size of any normalized
+operator. We still need the size estimate to
+bound the data at each vertex.
+
+Take the original two passes of Sections~\ref{sec:query}--\ref{sec:sites}.
+Use a nonempty list. After packing identify
+equal before values at $U_m$ and take $q$ to
+count the values left. This is harmless for
+the existence of a common answer by
+Lemma~\ref{lem:relation}. Let $r$ be the number
+of their distinct shifts inside. Take
+\[
+ B=r+(r-2)2^{r-1}+1,\qquad
+ c=1+3\cdot 4^{m+3},\qquad
+ K=q c^B .
+\]
+
+\begin{theorem}[Path estimate]\label{thm:pathheight}
+With $x=64+|A|$ as before, the conclusion of
+Theorem~\ref{thm:tower} holds with either
+of the following heights.
+\[
+ \begin{aligned}
+ h_{\rm list}&=288+2048(B+1)(K+1),\\
+ h_{\rm type}&=t_5(15m+4).
+ \end{aligned}
+\]
+The first choice is for the given packed list.
+The second works for all lists at the original
+type $A$, including the empty list. The bound
+on rows still identifies only duplicates of
+the \emph{original} requests. In particular
+we have not counted all the different requests
+recoverable from one supply as a single row.
+\end{theorem}
+
+\subsection{Occurrences and tests at a join}
+
+\begin{lemma}\label{lem:sharedtest}
+In the second pass, on each edge into one
+written child of a bounded operation, a
+single parent colour need give rise to at most
+$c$ child colours. Along ordinary calls use
+the existing colours. This remains so when
+one of those calls is distinguished to retain
+a pin in \sect{sec:live}.
+\end{lemma}
+\begin{proof}
+The child in \sect{sec:joins} is a written
+hole, before its repeated applications in
+the operator. Its new full slots consist of
+at most $m$ unary or binary slots with possibly
+three more ground slots. Indeed a main
+callback, a copy or a restart has at most
+one block. An edit removes a binary slot
+or changes it to a unary one. Its separate
+restart abstracts just the remaining slots.
+The other case is the query $Q_s$ with
+$F,z_{\out},z_1,z_2$. Inherited variables
+remain free in the child. They are not
+members of this block. Every new slot has
+at most four values at either level.
+
+Fix the parent colour, including its old
+directions. Keep its one possible quiet test.
+For inside tests distinguish these three roles.
+\begin{enumerate}
+\item A reading $B_\sigma b$ at the dark
+globals in the traversal of \sect{sec:darkjoin}.
+\item A reading $V p$ in that traversal, at
+the indicated newly raised slot.
+\item A positive inside test from the sufficient
+menu, with the prescribed globals or their
+shifts.
+\end{enumerate}
+In a fixed role the parent determines the
+old globals and the inherited directions.
+A tuple at the new slots now specifies one
+specialization of the same child. For the
+traversal this tuple consists of literals,
+including the misses at unassigned slots.
+The argument words $A_j$ of a particular
+call of the hole need not agree at other
+calls. Those are computed in the surrounding
+operator. They are not part of the request
+for $B_\sigma$ or $V$. In the third role
+retain the same test when a tuple repeats.
+
+To see that one colour suffices for all
+uses in a role at a tuple, first take the
+written expression in the proof of
+Lemma~\ref{lem:join}. Its exact reduced
+display is identical at all these uses.
+Use that display once as the requirement
+on this child. In the first role, after
+strengthening cut the common extension
+back to that one required prefix. This
+works in \emph{each} concatenation, even
+inside a further call. In the second role
+a stronger positive display has support
+included in the original one and hence
+meets every required inclusion there.
+The same inclusion of supports works in
+all uses for the third role.
+
+More explicitly, at every call of a hole
+first process its argument expressions.
+Use the same selected sequence of slots
+in the traversal. The first role supplies
+the original word, and the second role
+supplies each auxiliary inclusion. Induction
+on the operator syntax and the remaining
+slot choices gives the original dark
+calculation. Its nested calls need no
+further distinctions among these colours.
+The menu tests apply at the same assignments.
+If several uses feed different inclusion bits,
+keep \emph{all} the bits. If a whole word
+is copied several times, keep the separate
+appearances with the same keys. Thus this
+sharing makes no identification of positions
+in two different pieces. Conversely repeating
+an established promise is sound at every use.
+
+We have used at most $4^{m+3}$ tuples in
+each role. There is no sharing across
+different parent colours in this argument.
+For example, when an older binary head $f$
+is used in $f\,(u\,b)\,(v\,b)$, the two
+directions give different words even with
+no new slot at all. Finally the ordinary
+calculation uses the same colours on the
+continuing child. Singling out one scan
+changes its pin test and leaves this inheritance intact.
+\end{proof}
+
+\subsection{Counting the path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pathheight}]
+There are at most $B$ joins on the path by
+Proposition~\ref{prop:tree}. At each of at
+most $B+1$ stretches between these, including
+the ends, there are at most $K$ colours by
+Lemma~\ref{lem:sharedtest}. The shift of an
+active colour is part of its pair. Its
+endpoint is the spare $b$ of \sect{sec:read}. At most
+one scan per inside colour needs separate
+treatment on this stretch. Consequently the
+stretch has at most $K$ individual scans
+and $K+1$ ordinary intervals. Count empty
+intervals if convenient. Including the joins
+and the leaf gives at most
+\[
+           B+1+(B+1)(2K+1)=2(B+1)(K+1)
+\]
+units on a path. Internal side syntax is
+part of its operator, as in \sect{sec:tower}.
+
+For clarity about boundary costs, allow eight
+applications of Lemma~\ref{lem:vertex} per unit.
+One may save its inputs, apply the entrance
+cuts, make the current choices of placements,
+perform the operation, impose the output cuts,
+filter the labels and save its output.
+Selections and any comparison needed for
+their emissions can always be kept together.
+All cuts of a given kind at a bounded join
+can use one joint comparison on the child
+inputs. There is at most one needed cut per
+shared first-role test before copying, and
+the subsequent instructions on the resulting
+pieces merely copy, concatenate or collect
+unions. At a single scan use its one selection
+and the output prefixes. Even with the
+prefix pieces for every label the bounded
+comparisons fit the estimate there. For an
+ordinary interval Lemma~\ref{lem:vertex} already
+includes the interval calculation with all
+its internal changes. There is no step here
+per key or per member of a menu.
+
+Starting at $p=t_{256}(x)$, use the larger
+of the heights already obtained at a join,
+then the per-vertex allowance. This is valid
+because Lemma~\ref{lem:vertex} takes the
+product of the child diagrams and includes
+the cost of all their demands. One needs the
+maximum numerical bound covering each input,
+even when all the inputs are required. The
+additional 32 levels at the end give exactly
+the allowance $h_{\rm list}$. Apply
+Theorem~\ref{thm:direct} back at the original
+type on the original requests, as before.
+
+It remains to eliminate the list parameters.
+Use the full model sizes of Lemma~\ref{lem:finite}.
+Write $s=15m+2$ and $v=t_3(s)$. Then
+\[
+ |P|_{\rm model}=3^{3^2}<2^{15},\qquad
+ |C_m|_{\rm model}=3^{|P|_{\rm model}^m}
+       \le t_2(15m+1),\qquad
+ |U_m|_{\rm model}=3^{|C_m|_{\rm model}}\le v .
+\]
+Thus $1\le r\le q\le v$. In particular the
+large numbers of possible \emph{unpacked}
+requests do not enter this part of the count.
+Writing $w=t_4(s+1)$ gives
+\[
+  B\le 2^{2r}\le w,\qquad
+  c\le 2^{2m+8}\le 2^v,\qquad
+  \log_2 K\le w+w^2.
+\]
+Hence
+\[
+  h_{\rm list}\le 2^{4w^2}
+      \le 2^{t_4(s+2)}=h_{\rm type},
+\]
+using $w^4\le t_4(s+2)$. For the empty
+list a spare suffices, or use the inhabitation
+bound of \sect{sec:tower} in the pure case.
+\end{proof}
+
+One can avoid even the packing calculation.
+If $A$ contains $l$ arrows then $|A|=2l+1$
+and $m\le l+1$. Indeed $n\le l$. For each
+global the tag width is at most its number
+of arguments. Charge each digit of a slot
+of arity $s$ against the arrow introducing
+that slot and its $s$ internal arrows, since
+$e(s)\le1+s$. These charges are disjoint within
+the callback, and disjoint from the global's
+argument arrows. Taking the maximum in
+\sect{sec:pack} gives the inequality. Hence
+$h=t_5(15l+19)$ is also sufficient. The type
+$o^l\to o$ attains $m=l+1$ in this encoding.
+That says nothing about its least return budget.
+
+For example, with $A=U_4\to o$ the prescribed
+packing of \sect{sec:pack} uses $m=5$.
+The new uniform expression is $t_h(93)$
+with $h=t_5(79)$. For a packed list with
+$q=r=2$ one can take $B=3$, $c=196{,}609$
+and $h=124{,}517{,}422{,}463{,}295{,}971{,}616$.
+Even this much smaller height is too large
+for direct enumeration.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -10412,6 +11320,41 @@ It checks forty small dependency graphs of the
 recursions and 28 examples of numerical estimates.
 These checks neither evaluate the full tower nor
 verify the general upper estimates.
+\item \pinref{prefix_origins.py}{\texttt{prefix\_origins.py}}
+compares explicit separators with tags on
+entrance entries. It checks 1,296 two-piece
+scans, 9,200 cuts, 8,400 active and 8,400
+saved steps, and 2,592 projections after
+giving different copies priority. The total
+is 220,792 prefix tests, including 1,657
+cases of taking a first from different entries
+in the histories. It tests both limits in
+\sect{sec:transport}. These are tests of
+transport on given words.
+\item \pinref{first_label_bound.py}{\texttt{first\_label\_bound.py}}
+compares the count of \sect{sec:frozen} with
+paths specifying the actual readers lost for
+5,752 starts on two to five tracks. It uses
+the longest allowed stay at fixed readers
+and end tasks. It checks 48 comparisons with
+the old two-reader formula, 864 tests before
+summing the recurrence, 2,940 geometric sums
+and 1,440 calculations with an output limit.
+It tests numerical recursions, without asserting
+that any matching term realizes all those steps.
+\item \pinref{path_height.py}{\texttt{path\_height.py}}
+tests sharing in \sect{sec:pathheight} on
+340 typed nested applications with two binary
+slots and one ground slot. It compares 7,512
+individual probes with 3,680 after sharing,
+keeping all inclusions, and checks the resulting
+words against direct normalization. It also
+checks why directions of the parent matter,
+363 lists of slot arities and 147 path estimates.
+With a type argument it prints the smaller
+symbolic bound. Optional counts are taken
+as supplied. The shared tests concern the
+dark traversal.
 \end{itemize}
 \endgroup
 
@@ -10429,7 +11372,6 @@ mathematical review and formal verification.
 The Lean results cited below concern previous
 project work only.
 
-\newpage
 \subsection*{How to check the proposed bound}
 
 One can review the numerical implication separately
@@ -10442,7 +11384,10 @@ payments, and sound realization of any one successful
 calculation. Section~\ref{sec:tower} needs size bounds
 only on a single such base per solution. It does not
 use the first-payment improvement of
-\sect{sec:providers}.
+\sect{sec:providers}. For the smaller
+height check Lemma~\ref{lem:sharedtest}.
+Only the tests are shared. The same supplied
+word can still appear many times in a result.
 
 For the realization direction check
 Lemmas~\ref{lem:make}, \ref{lem:lists}
