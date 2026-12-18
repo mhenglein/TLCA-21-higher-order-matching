@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two reductions for cyclic payments.**
+[Shortening chains](payment_cycles.md)
+uses end selections on a common layout. Some
+cycles pass the finite test, including one
+fixed reader of the new marks with compatible
+index orders. The [checks](payment_cycles.py)
+include a family of exact least heights.
+
 **Payment chains.**
 [Prefix copies](payment_tracks.md) handle a bounded
 number of payers, with [tests of independent cuts](payment_tracks.py).

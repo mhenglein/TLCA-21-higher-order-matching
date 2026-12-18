@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Some cyclic chains can be shortened.**
+[Two reductions](payment_cycles.md) let a later payer
+take over, sometimes after combining parts of two calls.
+They give a finite sufficient test allowing cycles.
+[Two fixed tables](payment_cycles.md#6-how-far-the-positions-can-matter)
+need exactly n−1 links on growing input words. This
+lower bound concerns the word problem.
+
 **A bound from the length of payment chains.**
 [One prefix per paying slot](payment_tracks.md)
 tests any number of debts together. [Counting chains](payment_depth.md)
