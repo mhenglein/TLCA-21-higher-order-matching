@@ -72,6 +72,11 @@ its required slot.
 
 ## 2. Preparing a finite diagram at the start
 
+First use the [entrance cut for old labels](early_cut.md)
+after earlier snapshots and before counting positions.
+This step handles extra reservations not yet chosen at
+the time of the old comparisons.
+
 Use [the diagram promise](diagram_readings.md#1-the-input-promise)
 for the processed part of the tree, **before** testing
 the pending payment trees. We have one simultaneous
@@ -440,10 +445,12 @@ them.
   P temporarily, or the copy can stop
   earlier. On the projected positions at
   exit the two [presence tests per piece](piece_filter.md) are exactly
-  as in the old calculation. The original
-  upper flags can be retained, using the
-  clearing rule on a shortened word where
-  necessary. Protected real words have
+  as in the old calculation. Use the
+  [revised rule for earlier labels](early_cut.md#cut-at-the-entrance)
+  on the enlarged demand. Clear the old flags
+  chosen to disappear at entry. For remaining
+  set flags intersect the copies with the real
+  words at exit. Protected real words have
   had no cuts.
 * For marks born here with a designated
   bounded payment use the label for this

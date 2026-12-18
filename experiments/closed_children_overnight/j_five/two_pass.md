@@ -790,6 +790,8 @@ in the prefix filter](piece_filter.md). A name alone
 can hide the loss of a later requested occurrence.
 Keep one [reference piece through a scan](reference_piece.md).
 The first reading can move earlier across a placement.
+For [successive intervals](early_cut.md) clear disappearing
+old flags at entry, before the lifts and added reservations.
 
 From the repository root, with Python 3.9 or later, run
 

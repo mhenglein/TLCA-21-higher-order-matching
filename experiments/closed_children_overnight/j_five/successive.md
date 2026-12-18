@@ -339,6 +339,11 @@ would remain valid on every demand.
 
 ## 5. Lifting H
 
+For the application with cuts, [clear disappearing old
+flags at entry](early_cut.md) before the count. A test
+on old positions alone need not hold on a later enlarged
+demand. The correction leaves protected words intact.
+
 Apply the diagram order argument of section 3
 to the births in H. It considers **all** the
 following tracks.

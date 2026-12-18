@@ -243,6 +243,12 @@ that an arbitrary cut on P match a cut on W.
 
 ### Boundary filter
 
+For an old flag in a succession of intervals use
+[the earlier cut](early_cut.md) when further
+reservations will be added after a lift. The
+following filter itself is on one fixed joint
+demand.
+
 Use the orders and supports of the finite family
 of gap names that will be kept. For each pair use
 these tests on **each kept point type**.
