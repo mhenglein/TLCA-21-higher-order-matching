@@ -12,8 +12,9 @@ The example is not the proof of termination.
 This result for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9)
 is an ordinary mathematical argument for review.
 The test applies to a whole input when it succeeds
-on all the required entries. We do not know that it
-always succeeds.
+on all the required entries. [Three tests](two_orders.md) show that
+the local division can fail, even with an
+unbounded number of extra calls.
 
 ## 1. The bound
 

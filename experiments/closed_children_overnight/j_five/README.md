@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**A limit of making independent copies.**
+[Three tests](two_orders.md) rule out
+always separating two positions by extra
+calls. Every pair has a short witness.
+The proof uses an inclusion between the sets
+of letters read in opposite orders. It
+leaves open other ways to keep a shared gap.
+
 **When one call cannot locate a gap.**
 [A local problem on the selected positions](local_calls.md)
 tests whether extra calls can supply independent copies
