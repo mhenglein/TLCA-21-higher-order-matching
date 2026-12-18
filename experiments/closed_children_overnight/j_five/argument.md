@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Payment chains.**
+[Prefix copies](payment_tracks.md) handle a bounded
+number of payers, with [tests of independent cuts](payment_tracks.py).
+[Combining plans](payment_depth.md) then needs only
+a bound on the length of payment chains in one interval.
+The [checks](payment_depth.py) include a control for
+a failure of merging calls with different plans.
+
 **Saving positions past a stop.**
 [Passing calls at the end](end_calls.md)
 combine the prefix test with the calculation

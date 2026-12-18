@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**A bound from the length of payment chains.**
+[One prefix per paying slot](payment_tracks.md)
+tests any number of debts together. [Counting chains](payment_depth.md)
+reduces the remaining payment question to a bound
+on chains *within* an interval. The acyclic test
+suffices even when a needed position lies outside
+the call that created the debt. [Two equal profiles](payment_depth.md#example-requiring-different-plans)
+can still need distinct later payers. The unrestricted
+bound remains open.
+
 **Arbitrary orders and emissions at stops.**
 [Selections at the end of an interval](end_calls.md)
 give a computable sufficient bound when the new
