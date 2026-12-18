@@ -1,5 +1,11 @@
 # Order five at a fixed target
 
+**Two words can require many first payers.**
+[The least count is N](payment_width.md) on growing
+starting words, even with two fixed passing tables
+and one initial mark. This leaves a bound depending
+on the input open.
+
 **Unbounded chains with changing readers.**
 [First payers and further payments](payment_roots.md)
 give a computable sufficient return bound if every

@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A lower bound on first payers.**
+[Two ordered words](payment_width.md) force both
+a lower and an upper limit on how many calls remain
+after each birth. This forces N separate first
+payments, even with the completion trees below.
+See the [finite checks](payment_width.py).
+
 **Bounding the first payers.**
 [A finite closure](payment_roots.md) handles
 arbitrarily long payment chains after the original
