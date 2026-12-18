@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A local decision using extra calls.**
+[Abstracting the selected positions](local_calls.md)
+gives another sufficient test for the order-five
+bound. It uses the unary-interface procedure
+on a fixed finite problem. The [checks](local_calls.py)
+include paid choices, repeated placements of a slot
+and the example with no selector below.
+
 **An order-five bound via integer positions.**
 [The transfer to J](integer_joins.md)
 covers a bounded tree with arbitrarily many

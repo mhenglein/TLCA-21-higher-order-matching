@@ -1,5 +1,14 @@
 # Order five at a fixed target
 
+**When one call cannot locate a gap.**
+[A local problem on the selected positions](local_calls.md)
+tests whether extra calls can supply independent copies
+of a gap. This gives a sufficient return bound with
+arbitrary stops on the stated class. The
+[mixed example](local_calls.md#5-several-positions-at-one-slot)
+can be handled with two extra calls despite the
+absence of a selector. The general question remains.
+
 **A bound allowing a shared gap in unrelated places.**
 [Integer positions through joins and cuts](integer_joins.md)
 give a computable sufficient bound at J under the
