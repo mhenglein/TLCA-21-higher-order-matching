@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Common choices after repeated stops.**
+[The backwards test](shared_positions.md)
+handles common final positions if new gaps
+have one parent or come from the front.
+Its [checks](shared_positions.py) include
+3,136 runs where one move cannot work.
+The calculation uses the separate questions
+below between changes of the traced positions.
+
 **One question per outstanding choice.**
 [Separate payments](separate_payments.md)
 gives a terminating calculation for a passing

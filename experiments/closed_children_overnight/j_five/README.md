@@ -1,12 +1,20 @@
 # Order five at a fixed target
 
+**One final tuple for every outstanding debt.**
+[Shared positions](shared_positions.md) gives
+a backwards test through arbitrarily many stops
+under a condition on where new gaps are made.
+It lets one final test use the same positions
+for every unpaid debt. That condition on gaps
+still needs to be checked on the word operations.
+
 **A decision for one interval of choices.**
 [Paying one mark at a time](separate_payments.md)
 handles arbitrarily many simultaneous debts in
 a passing interval with the stated block test.
 The proof still compares all tracks of one
-debt together. Extending it through stops
-and joins remains a separate problem.
+debt together. The next problem is how
+to combine the tests across children.
 
 **A word problem for repeated choices.**
 [One direction per input](choice_words.md)
