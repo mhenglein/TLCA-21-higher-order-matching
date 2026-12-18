@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Arbitrary nesting on two ordered words.**
+[Replaying a suffix](suffix_copies.md) removes the
+width hypothesis for passing intervals with two
+ordered words, or [the stated reader restrictions](suffix_copies.md#1-scope).
+The bound depends on the starting gaps. The Exit
+and empty-probe conditions still apply. See the
+[checks and the extra-reader obstruction](suffix_copies.md#7-checks-and-an-extra-reader).
+
 **Unboundedly many demands inside one insertion.**
 [Combining payments across copies](early_axes.md)
 allows arbitrary depth when different readings of
@@ -636,18 +644,12 @@ PY
 
 ## Where to resume
 
-Try reducing [the width inside one key](early_axes.md#1-scope-and-ties)
-when all conflicting readers are tied at that placement.
-Consider where a common placement can be restored on
-the same subset of readers.
-
-Can [the movement of copies](move_copies.md#3-how-to-realize-an-interleaving)
-work recursively inside one block that supplies
-unboundedly many deadlines on different readers?
-
-Try bounding [the number of first payers](payment_roots.md#2-how-many-first-payers)
-for marks read on several words. A long payment
-chain need not require many such payers.
+Extend [the suffix argument](suffix_copies.md#4-inside-one-gap)
+to the other readers where a repeated gap lies
+outside the old one. Can a simultaneous earlier
+copy on those words restore their input orders?
+Then address shortening and the number of entry
+gaps at the next interval.
 
 Check [combining separate schedules](one_line.md#6-combining-all-the-writings)
 and [the word extraction](linked_trees.md#4-why-arbitrary-successful-syntax-gives-these-data)

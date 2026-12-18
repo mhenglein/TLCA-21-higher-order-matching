@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two ordered words with unbounded opposition.**
+[Replaying from a later start](suffix_copies.md)
+bounds the first payments inside one placement
+with arbitrarily deep descendants. See the
+[conditions](suffix_copies.md#1-scope) on readers,
+passing and entry gaps, and [checks](suffix_copies.py).
+
 **Combining families of payments.**
 [Saved words](saved_words.md) allow further
 payment trees to cross interval boundaries.
