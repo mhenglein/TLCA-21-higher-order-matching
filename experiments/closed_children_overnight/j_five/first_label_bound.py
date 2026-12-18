@@ -43,12 +43,19 @@ def bound(n, k, ends, a, d, h, a0, r, cap):
             and min(a, d, a0, r) > 0 and cap >= 2):
         raise ValueError("need 1 <= k <= n, 0 <= ends <= n, h >= 0, a,d,a0,r >= 1, cap >= 2")
     clip = lambda x: min(cap, x)
-    power = lambda x, y: powers(x, y, cap)[0]
     delta = a0+2
     z = clip(r+(k-1)*h*delta)
     steps = {}
     for i in range(k, 1, -1):
         steps[i], z = stretch(n, i, ends, a, d, z, cap)
+    return assemble(k, a, h, a0, r, steps, cap)
+
+
+def assemble(k, a, h, a0, r, steps, cap):
+    """The upward part of the recurrence, for given branch lengths."""
+    clip = lambda x: min(cap, x)
+    power = lambda x, y: powers(x, y, cap)[0]
+    delta = a0+2
     b = entrance = 1
     raised, rep = powers(a0, h, cap)
     trace = {}
