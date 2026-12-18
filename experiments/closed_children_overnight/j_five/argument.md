@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A computable bound on the simultaneous returns.**
+[The input tests and proof](bounded_choices.md)
+use the Exit test and one parent per new gap
+on the ordered words. This is conditional.
+[Typed probes](bounded_choices.py) include
+512 tests of side use and a crossing despite
+identical orders of the indices.
+
 **Combining the decisions.**
 [Joining the words](word_joins.md)
 allows one name on several lists of a child,

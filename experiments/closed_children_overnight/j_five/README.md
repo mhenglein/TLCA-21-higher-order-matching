@@ -1,20 +1,29 @@
 # Order five at a fixed target
 
+**A return bound for simultaneous choices.**
+[The order-five argument](bounded_choices.md)
+gives a sufficient computable bound under the
+Exit and single-parent tests. It allows repeated
+stops and an unbounded number of debts, with
+one binder meeting all readings of a required
+choice. [Two equal lists of indices](bounded_choices.md#one-site-from-different-places)
+can still fail the second test. The unrestricted
+bound at J remains open in this work.
+
 **From one interval to several children.**
 [Joining the words](word_joins.md) gives
 a decision for a finite tree of the intervals
 below, with support checks after shared fillings.
-Some lists can be kept as sets. Transferring
-the tests to the order-five input still needs
-a proof.
+Some lists can be kept as sets.
+The transfer to order five is given above.
 
 **One final tuple for every outstanding debt.**
 [Shared positions](shared_positions.md) gives
 a backwards test through arbitrarily many stops
 under a condition on where new gaps are made.
 It lets one final test use the same positions
-for every unpaid debt. That condition on gaps
-still needs to be checked on the word operations.
+for every unpaid debt. The condition on gaps applies
+to the ordered tracks of an ordinary operation.
 
 **A decision for one interval of choices.**
 [Paying one mark at a time](separate_payments.md)
