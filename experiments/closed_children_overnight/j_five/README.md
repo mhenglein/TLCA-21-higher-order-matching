@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**From one interval to several children.**
+[Joining the words](word_joins.md) gives
+a decision for a finite tree of the intervals
+below, with support checks after shared fillings.
+Some lists can be kept as sets. Transferring
+the tests to the order-five input still needs
+a proof.
+
 **One final tuple for every outstanding debt.**
 [Shared positions](shared_positions.md) gives
 a backwards test through arbitrarily many stops
@@ -13,8 +21,8 @@ still needs to be checked on the word operations.
 handles arbitrarily many simultaneous debts in
 a passing interval with the stated block test.
 The proof still compares all tracks of one
-debt together. The next problem is how
-to combine the tests across children.
+debt together. The new calculation above
+handles a bounded tree of joins.
 
 **A word problem for repeated choices.**
 [One direction per input](choice_words.md)

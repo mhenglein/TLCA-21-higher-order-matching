@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Combining the decisions.**
+[Joining the words](word_joins.md)
+allows one name on several lists of a child,
+shared fillings and new memberships under g.
+Its [checks](word_joins.py) include 76,832
+support cases and 4,650 typed readings.
+The result is on the stated word operations.
+
 **Common choices after repeated stops.**
 [The backwards test](shared_positions.md)
 handles common final positions if new gaps
