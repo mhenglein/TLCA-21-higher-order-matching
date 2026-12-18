@@ -1,5 +1,16 @@
 # Order five at a fixed target
 
+**Unboundedly many demands inside one insertion.**
+[Combining payments across copies](early_axes.md)
+allows arbitrary depth when different readings of
+a single shared mark come from separate placements
+in a bounded list of entry gaps. The proof also
+allows a width bound on just the readings tied
+in one placement. It uses [word orders saved at
+interval exits](saved_words.md) to follow further
+payments across intervals. See the [hypotheses](early_axes.md#1-scope-and-ties)
+and [remaining cases](early_axes.md#6-controls-and-limit).
+
 **A bound with several readers of the same obligation.**
 [Interleaving copies](order_copies.md) and
 [moving whole insertions at exit](move_copies.md)
@@ -624,6 +635,11 @@ PY
 ```
 
 ## Where to resume
+
+Try reducing [the width inside one key](early_axes.md#1-scope-and-ties)
+when all conflicting readers are tied at that placement.
+Consider where a common placement can be restored on
+the same subset of readers.
 
 Can [the movement of copies](move_copies.md#3-how-to-realize-an-interleaving)
 work recursively inside one block that supplies

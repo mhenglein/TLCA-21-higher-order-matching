@@ -4,6 +4,15 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Combining families of payments.**
+[Saved words](saved_words.md) allow further
+payment trees to cross interval boundaries.
+[The earliest positions on different readers](early_axes.md)
+can now come from several copies of one plan.
+For internal ties we use just their own width.
+The [saved position controls](saved_words.py)
+and [order checks](early_axes.py) are separate.
+
 **Moving insertions in a bounded list of gaps.**
 [An order lemma](order_copies.md) puts copies of
 a calculation in one order per line. [Replaying
