@@ -18,6 +18,17 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**A direct bound without the word argument.** Section 6.3 treats
+any list of Q requests agreeing after erasure and shifting at
+parameters of orders three and four. Ground and first-order parameters
+can vary freely. A solution needs at most one higher head along
+each path with a spare. At most `Q(M−1)` local returns suffice across
+any cut, also after removing the spare. See the [tests](one_class.py).
+The proof also corrects the statement after the common-leaf lemma in
+[the earlier draft](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d91c4f6df4905858108d53cbf877e630227fefcb/experiments/closed_children_overnight/j_five/order-five-j.tex#L1451-L1454).
+Within one full class two quiet projections at a slot always agree,
+even under the binder. One request can still miss where another projects.
+
 **First pass.** Sections 2–8 give a smaller count independent of
 the later word calculation. If the packed requests have r distinct
 values after shifting inside, at most `r+(r−2)2^(r−1)+1` calls per path
@@ -52,6 +63,7 @@ bibliography and needs no other local files.
 SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
 python3 -B origins.py
+python3 -B one_class.py
 python3 -B cut_peak.py
 python3 -B closed_paths.py
 ```

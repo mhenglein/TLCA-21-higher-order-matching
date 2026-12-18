@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/23e968196bf91c75d4a7c7681c596d085da0b116/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5eafc09d4b77615c7dd90a66eaae3251a7fa63eb/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -81,6 +81,15 @@ a branching bound and a computable depth. See
 for the derivation. We treat open and closed pure
 solutions separately. There is no bound on repetitions
 or on the number of unknowns.
+
+\medskip
+\noindent
+\textbf{Direct bound for a subclass.}
+For $Q$ requests whose parameters of orders three
+and four agree after erasure and shifting, only
+$Q(M_A-1)$ local returns are needed. First-order
+inputs can vary freely. Proposition~\ref{prop:oneclass}
+proves this independently of the word calculation.
 
 \medskip
 \noindent
@@ -1448,10 +1457,257 @@ of the names. It cannot give $p$ on both
 $(p,b)$ and $(b,p)$. This proves the claim.
 \end{proof}
 
-Only the projections leading to the common leaf
-are shared. Older slots off that path can even
-have opposite projections. The lemma gives no
-sharing requirement on the path inside $g$.
+\begin{lemma}[Compatible directions]\label{lem:coherent}
+Under the same hypotheses, if two quiet tuples
+of the same class give projections at a slot,
+these projections agree. This applies even to
+slots used only under $g$.
+\end{lemma}
+\begin{proof}
+Fix a slot $s:B_n$, $n>0$. At the common leaf
+in $T_d$ put
+\[
+             g\,(\lambda v.s\,u_1\cdots u_n),
+             \qquad u_i=v,\quad u_j=b\ (j\ne i).
+\]
+The abstracted tree has the old shift. Whenever
+$\xi_t$ uses projection $i$ at $s$ it passes
+that quiet test, so \eqref{eq:enclosing} gives
+a hit. Substitute $g:=\lambda f.f\,p$. Thus $E$
+on $d$, with the common leaf now $s\,z_1\cdots z_n$,
+returns $p$ when only $z_i$ is $p$ and the
+other names are $b$. With these names free
+there is at most one such index. This proves
+compatibility.
+\end{proof}
+
+This corrects the sentence after the common-leaf
+lemma in \href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d91c4f6df4905858108d53cbf877e630227fefcb/experiments/closed_children_overnight/j_five/order-five-j.tex\#L1451-L1454}{revision \texttt{d91c4f6}}.
+A miss on one request and a projection on another
+remain possible, as in \sect{sec:returns}.
+
+\subsection{A direct decision with varying first-order inputs}\label{sec:oneclass}
+
+There is a short application to the original lists.
+It uses neither pass of the construction, nor the
+decision on words. Keep the original parameters
+without packing. Turn inside requests into before
+requests as in \sect{sec:pack}. Their shifts are
+their previous dark values. Write $\vec h$ for the
+parameters of types $B_s$, including $o$, and
+$\vec y$ for the rest.
+
+\begin{proposition}[One higher head on a path]\label{prop:oneclass}
+Suppose the requests agree on the dark values
+of $\vec y$ in the inside quotients. There is
+\emph{no} restriction on $\vec h$. With a spare
+it suffices to search the following finite list.
+\begin{enumerate}
+\item Use a tree on $\vec h$ with leaves $b$ or
+applications $y\,(\lambda\vec f_1.R_1)\cdots
+               (\lambda\vec f_k.R_k)$.
+\item In each $R_i$ use only $b$, $\vec h$ and
+the slots $\vec f_i$ of that callback.
+No first-order name need repeat on a path, including
+the descent from the root to the application.
+\end{enumerate}
+A nullary head takes no children. With $Q$ initial
+requests a budget of
+\[
+                           Q(M_A-1)
+\]
+simultaneous local returns across any cut suffices.
+Here $M_A$ is the branching bound of
+\sect{sec:number} for the type in question.
+The budget holds also for closed pure solutions
+after testing inhabitation.
+\end{proposition}
+\begin{proof}
+Allow an empty list, solved by $b$. Otherwise
+take any successful long body. Use literal
+projections and constants for the first-order
+supplies. For trial $t$ write $a_t$ for the
+tuple at $\vec y$, $\bar a_t$ for its erasure,
+and $u_t,\bar u_t$ for the two tuples at $\vec h$.
+Use one fixed dark representative $d$ of the
+common inside value of $\bar a_t$.
+
+\paragraph{Expose the low heads.}
+Supply just $d$ and normalize with $\vec h$
+free, pruning repeated reads. The resulting
+tree is the same as for each $\bar a_t$, by
+the root test in Lemma~\ref{lem:commonleaf}.
+The test works also for a nullary slot, which
+has no projections to consider. This tree
+is obtained on each trial from the corresponding
+before tree over $\vec h,b,g$ by cutting at $g$
+and pruning.
+
+If the root is $h$, it was $h$ on every before
+trial. No trial can miss at $h$. A constant hit
+there suffices by itself. Recurse on the trials
+using each projection, deleting $h$ from their
+parameters. They still have a solution, by
+putting that literal projection for $h$ throughout
+the old solution. This decreases the number of
+first-order parameters. Put the new answers
+in the corresponding arms of $h$. At a ground
+head every trial must have a constant hit.
+
+\paragraph{Identify a source.}
+It remains to handle a common $b$ root. The
+before normal form with just $\vec h$ free
+must have head $g$ on every trial, since $b$
+would fail. All uses of $\vec h$ occur under
+this $g$, so we may use $\bar u_t$ throughout.
+Indeed the inside comparison there is unchanged.
+
+The surviving $g$ comes from the same written
+occurrence of a parameter $y$ on all trials.
+To see this, give all $\vec h$ constant misses
+and send $g$ in the higher supplies to
+$\lambda v.p$. The head alone ensures the
+inside hit with the original tag, even though
+the old argument need no longer be an identity.
+These inside trials have equal dark tuples.
+Apply Lemma~\ref{lem:onesite}. In the original
+successes keep $a_t$ only at this one occurrence,
+using $\bar a_t$ elsewhere, including throughout
+its arguments.
+
+\paragraph{Recover earlier choices.}
+Abstract this entire source application over
+the list $\vec x$ of all local slots in scope
+there. Call the result after the indicated
+assignments $T_t$. The surrounding expression
+$E$ now has a hole $Z$ applied to those slots.
+Thus $E(\bar a_t,\bar u_t,T_t)\eqb g\,I$.
+The hole has order at most three. Apply
+Lemma~\ref{lem:sparse} to the dark head
+$\lambda Z.E(\bar a_t,\bar u_t,Z)$.
+There is a quiet tuple $\xi_t$ at $\vec x$ with
+$T_t\,\xi_t\eqb g\,I$. With all shifted positives
+this gives
+\[
+ Z\,\xi_t\eqb g\,I,\quad Z=_{1}T_t
+  \quad\Longrightarrow\quad
+ E(\bar a_t,\bar u_t,Z)\eqb g\,I .
+\]
+The empty tuple works for a ground hole.
+The context may use its hole repeatedly.
+
+We need literal choices or expressions in $\vec h$
+alone that dominate these tuples. Take the source
+application with $d$ at \emph{all} higher occurrences
+and $\vec h,\vec x$ free. Normalize to a tree $R$
+over these slots and $b$. At $\bar u_t$ it gives
+the shift of $T_t$. In particular on $\bar u_t,\xi_t$
+it reaches a literal $b$ leaf, with no miss at
+an intervening slot. Indeed the tree with $\bar a_t$
+instead of $d$ is the very same reduced tree
+with \emph{both} lists free. Before cutting at $g$
+this assignment reached the successful $g$.
+
+For $s:B_n$ in $\vec x$ with $n>0$ put
+\[
+ q_s(\vec h)=\lambda z_1\ldots z_n.
+ E\bigl(d,\vec h,\lambda\vec x.
+                  R[b:=s\,z_1\cdots z_n]\bigr).
+\]
+Replace every literal $b$ leaf of the normalized
+tree. The occurrence of $s$ here is bound by
+the displayed abstraction. This is the test of
+Lemma~\ref{lem:coherent} at all leaves at once.
+If $\xi_t$ projects to $i$ at $s$, use instead
+at those leaves $g\,(\lambda v.s\,w_1\cdots w_n)$
+with $w_i=v$, $w_j=b$ otherwise. At $\bar u_t$
+the new abstraction has the required shift and
+passes $\xi_t$. The implication above gives a hit.
+Put $g:=\lambda f.f\,p$ in this conversion and
+use equality of $\bar a_t,d$ inside. Hence
+$q_s(\bar u_t)$ gives $p$ when only $z_i$ is $p$.
+It is a dark first-order term, so it gives precisely
+projection $i$ also before. This one expression
+works on every trial needing a projection there.
+For a quiet miss there is nothing to show. Use
+$b$ at nullary slots. Thus the resulting tuple
+$q(\bar u_t)$ dominates $\xi_t$ before.
+
+\paragraph{Remove the context.}
+The isolated application on $q(\bar u_t)$ now
+hits by monotonicity. Throughout its callbacks
+replace $\bar a_t$ by $d$. At $\bar u_t$ the
+callbacks are dark, of order at most three,
+and agree after shifting. They therefore agree
+before too by Lemma~\ref{lem:erase} in both
+directions. Normalize each callback with $\vec h$
+and its own slots free. This gives exactly the
+$R_i$ in the statement. Restore $u_t$ for
+$\bar u_t$ by monotonicity. Repeated reads are
+pruned on each path. The converse follows by
+testing the resulting terms.
+
+Return to the original levels. In the constructed
+term, each initial request follows a single path
+of first-order heads, either finishing at a
+constant or reaching just one higher head.
+In the latter case it succeeds with only that
+source, including on converting a request back
+to the inside level. Hence it needs only the
+fresh local returns of Lemma~\ref{lem:sparse}
+there, with no quiet continuation. Thereafter
+each row reaches at most one child and creates
+no more rows. A $b$ leaf receives none. This
+proves the budget. The pure replacement of
+\sect{sec:requests} changes only such empty
+subtrees.
+\end{proof}
+
+With $n$ first-order parameters and at most $l$
+slots in one callback, the spare witness has
+ground-head depth at most $n+l+2$. In the pure
+version replace the last unit by the depth of
+the chosen inhabitant. With no first-order
+parameters a nonempty successful list has its
+source at the root. The two tuples $(M,g)$ and
+$(N,\lambda s.g\,I)$ of \sect{sec:returns} work
+with the body $y\,h$. The common source is $h$.
+The quiet tests give identity and miss. Their
+upper assignment gives the shorter answer $h\,I$.
+
+\begin{example}[A genuine conflict]
+Use $c:B_2\to B_1\to o$ and one parameter $y$
+taking $c$ to ground. Use $Kz$ for a unary
+constant and $K_2(z)$ for a binary constant.
+Supply $y$ in two requests by
+\[
+ \lambda c.g\,(\lambda z.c\,(K_2(z))\,(K b)),
+ \qquad
+ \lambda c.g\,(\lambda z.c\,(K_2(b))\,(K z)).
+\]
+Each alone succeeds. Their shifts agree, so
+a common answer would use $y$ at the root with
+a tree on the two slots and $b$. Each possible
+slot at the root of that tree misses in one test,
+and $b$ misses in both. This rules out \emph{all}
+answers, including arbitrary open substitutions
+with repeated calls.
+\end{example}
+
+More generally, split the initial list by any
+term over the globals, $b$ and two ground holes
+selecting a hole on every dark tuple and both
+holes among them. Each sublist is necessary.
+Conversely put the corresponding solution in each
+hole. At the dark before supplies the selector
+normalizes to the chosen hole, as witnessed by
+the inside tests with $p$ in that hole and $b$
+in the other. Restore the actual selector supplies
+by monotonicity. Such splits are effective by
+\sect{sec:sides}. Whenever repeated total splits
+leave lists satisfying the proposition, the direct
+test suffices for them. A separating term itself
+can use more calls.
 
 \subsection{Replaying the old test}
 
@@ -1868,7 +2124,7 @@ common-label edits preserve the tests at their
 call, as proved above. No updated call is assumed
 equal to the old one on untested data.
 
-In particular at a charged call use this construction
+At an ordinary or a charged call use this construction
 with the main body under its new slots as the hole.
 A filling equal after shift passes every required
 inside test, so this is \eqref{eq:enclosing}.
@@ -2189,7 +2445,12 @@ head no edge is needed. Complete unspecified
 directions arbitrarily.
 \end{itemize}
 Within a colour these choices remain fixed even
-when some older letters become constant.
+when some older letters become constant. Among
+active requests from one dark class we may use
+common directions. Indeed the first-pass projections
+are compatible by Lemma~\ref{lem:coherent} and the
+second pass needs only a subset of them. We do
+not impose this convention on other inside colours.
 
 Use another copy $A$ of $M$ as an inside-only
 argument with its own full slots. Write
@@ -6889,6 +7150,15 @@ replay on 84,450 inherited assignments, including
 classes the relaxed partition count gives five
 charges for an antichain and three for a chain.
 This does not assert that terms attain either count.
+\item \pinref{one_class.py}{\texttt{one\_class.py}}
+checks compatible directions on 30 contexts, grouped
+into 11 inside classes. In five of those classes
+the before tables differ. For one varying binary
+parameter it checks 3,348 pin tests and 384 cases
+where the required directions change between inputs.
+It includes 42 typed checks of extracting a source
+and both trials on all seven trees of the conflict
+example in \sect{sec:oneclass}.
 \item \pinref{path_query.py}{\texttt{path\_query.py}}
 checks a common path in 16,447 blocked families
 from a sample of 53,347. Among the replay tests
