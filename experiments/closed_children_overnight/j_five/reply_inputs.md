@@ -48,6 +48,12 @@ inputs can require a change of arm under g, in
 opposite directions and at different times.
 Section 4 checks the example and gives a
 six-input limit of the more general test.
+**Correction.** The records include [aligned
+Exits](paid_path.md#exits) as well as Late
+successes. The proof uses the first visits
+for both. The five-input calculation below
+already checks all such records.
+
 These are ordinary arguments for review. No Lean
 check or unrestricted decision is claimed.
 
@@ -111,9 +117,10 @@ following facts used there.
   each continuing class admits its new shifts.
   The number of groups has the [earlier bound](paid_path.md#6-counting-the-blocks).
 * At the remaining calls let Y be the current dark
-  y. There is no Exit. For a fresh name z the
-  callback following ρ to z with b elsewhere
-  gives z under Y. Use as saved shifts the
+  y. On each path ρ all first visits to a
+  child agree with ρ. There may be departures
+  before the final arrival at g. Use as
+  saved shifts the
   [visited stops](first_child.md#what-a-list-of-visits-gives),
   taking the union within a class. At Path use
   just the stops of ρ. A stop projects down to
@@ -287,7 +294,9 @@ of the resulting tree. A child visited on c
 along the first-child path is still the first
 child visited there. On a required before class
 the path ρ is present in the erasure and at x
-the walk selects that direction. The walk
+the walk selects that direction. Before visits
+up to that child are unchanged since all the
+older variables used in them projected. The walk
 does not require any projection on classes
 or groups outside this support. Thus the
 smaller induction hypothesis suffices.
@@ -309,7 +318,11 @@ the whole tree marked at this syntactic node
 to select the first visited child. At the b
 leaf of an erased g, mark it instead with x
 applied to the holes. This selects the direction
-first needed under g by the cited lemma. An
+first needed under g by the cited lemma.
+For its earlier steps on ρ use the actual
+first visits, as for rule 1. The marking at
+the final leaf uses the quiet direction and
+the unchanged shifts. An
 ordinary projection is used only at an actual
 visited child, so a cut at an older constant
 outside this path does not invalidate the
@@ -502,8 +515,9 @@ P(U) = Y (λf r. U (f z₁ … zₙ)) .
 Indeed an ordinary edge comes after a unary
 prefix U. Replacing the arms by the z's
 selects the first child visited. A before
-edge on ρ works by the single-path test up
-to g. For first use under g, the callback
+edge on ρ works by the first visit at f,
+even if a departure occurs later. For
+first use under g, the callback
 with that U then `g (λw.f b … w … b)` still
 passes, with w in the required arm. Its quiet
 test and shifted stops up to g are unchanged.

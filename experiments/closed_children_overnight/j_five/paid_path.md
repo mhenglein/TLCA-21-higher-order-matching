@@ -44,7 +44,14 @@ The new point is that a **later part of a path**
 can need a different saved block for each set
 of earlier choices. We only have to remember one
 reference block per record to describe those
-choices. This avoids a circular count. No Lean
+choices. This avoids a circular count.
+
+**Correction to the treatment of Exit.** A
+departure and a different **first** arm are
+distinct tests. [A typed example](choice_words.md#6-reproduction-and-scope)
+shows the difference. Section 2 now uses the
+first-child test and section 5 includes visits
+before g that return to the chosen arm. No Lean
 verification or unrestricted bound is claimed.
 
 ## 1. Notation and earlier steps
@@ -138,9 +145,21 @@ Keep the same representatives throughout.
 
 ### Exits
 
-At a continuing tuple with an Exit use any of
-the following options that applies. Require
-at least one on each such tuple.
+At each continuing class read the visits in
+the erased callback through the leaf of ρ.
+Call it aligned if, at every position of ρ,
+the first child visited there is on ρ.
+This holds whenever there is no Exit, by
+[the first-child comparison](choice_words.md#2-a-comparison-at-one-application).
+A failure of alignment implies Exit. The
+converse fails. Where the first visits do
+align, the shifts can still depart because
+Y may use other children before reaching g.
+
+At a continuing tuple with any failure of
+alignment use one of these options. Require
+at least one on each such tuple. These tests
+use the original Path and Exit definitions.
 
 1. All first uses under g of any one branching
    slot agree in direction. Apply [restart](retry.md#3-restarting-on-a-mismatch)
@@ -168,9 +187,12 @@ at least one on each such tuple.
    There is no mismatch at a one-direction
    input. The [split calculation](previous_arm.md#4-splitting-with-o)
    uses actual inside positives. Its labels are
-   main and one side per early Exit direction.
-   If all labels are the same side, option 1
-   applies. At least one label is a side here.
+   main and one side per early direction
+   different from the first arm. At least
+   one label is a side by failure of
+   alignment, since f is the only branching
+   slot. If all labels are the same side,
+   option 1 applies.
 
 If only one class remains, restart always suffices.
 In option 3 retain the key up to the next loss of
@@ -180,7 +202,7 @@ is separate from the reference block below.
 
 ### The path to be saved
 
-At a call with no Exit fix the before data. For
+At an aligned call fix the before data. For
 each ordinary inside group we will have a common
 tree C₀ over the formal slots with leaves b.
 Members may cut subtrees to b or p. The actual
@@ -220,7 +242,11 @@ all before and ordinary data in it. Require that
    On each ordinary tree and every k from k₀ to a,
    use the saved list V(k). On an active class
    use the saved shifts, the quiet δ shifted
-   inside and the stops and endpoint of Bρ(p).
+   inside and the list V⁺ of visits in the
+   erasure through the leaf of ρ, cut there
+   to p. These are stops already among the
+   shifts, plus the endpoint of ρ. For Path
+   just use the stops and endpoint of ρ.
    On ordinary entries check along γ. On active
    entries check along ρ. At successive edges
    whose slots belong to P, in their path order,
@@ -272,7 +298,7 @@ replace calls with f literal i by calls to a
 separate formal argument for i, applying the
 sparse move there. Thus the earlier stops can
 be covered with f always projecting. In the
-Bρ(p) list use the same restriction. A shifted
+V⁺ list use the same restriction. A shifted
 δ already projects if f occurs on ρ.
 
 All of this is finite. In particular the replay
@@ -575,45 +601,91 @@ comparisons hold on shifting the old quiet
 values too. We are working with y dark during
 this calculation.
 
-With F quiet use the actual fresh shifts. Along
-ρ the first stop wins. At a fresh departure the
-position probe selects the direction on ρ and
-`M f` hits at the actual shift. At placement
-with a shifted F stop use the fresh stops and
-endpoint of Bρ(p), sufficient by the non-Exit
-test. A saved or fresh stop on ρ wins on reaching
-it. At a saved departure against fresh h the
-probe selects h and `M* F` hits by section 3.
-The pair is required by definition. There is
-no use of E on either type of immediate shift.
-On a later use the old O has its shifted quiet
-assignment, so no replay on the passed part of
-ρ can miss, disagree or stop.
+With F quiet use the actual fresh shifts
+(just those on ρ at Path). Along ρ the
+first stop wins. At a fresh departure the
+probe selects the direction on ρ by alignment
+and `M f` hits at the actual shift.
 
-For existing rows in a reserved group the written
-c ends in p on or before the erased g on ρ.
-Indeed its earlier choices agree when they
-project, and a b cut there would contradict
-`Y(Bρ(z)) = z` even with p everywhere off the
-path. Use the stops and endpoint of Bρ(p) at
-both calls, with permitted extensions at a
-new placement. A previously placed F or O
-may also come from its actual shifted stops
-or from δ, according to when the row arose.
-At a saved departure E can answer. The probe
-selects the indicated child of ρ or gives p,
-since giving just that child p dominates
-Bρ(p) when there was no earlier cut. Replays
-are safe by the active check in section 2.
-The first stop or disagreement in O ends in
-p, and no replay later on that path is needed.
+At a new placement with F a shifted stop
+on ρ take V⁺ as the fresh list. It suffices
+by cutting at the visited leaf, or directly
+by the path test at Path. Its earlier stops
+are actual shifts. Fresh departures still
+get `M f`. A fresh endpoint projects through
+the outer stop. When F first departs at w
+take the fresh list through the first
+visit in the erasure to the chosen child
+of w, cutting there to p. This is possible
+even when the departure itself was under
+g in the result. Any earlier fresh departure
+gets `M f`. At w a fresh projection must
+follow ρ. The probe selects that child
+and `M* F` hits by section 3. The pair is
+required by definition. There is no use
+of E on either type of immediate shift.
+On a later use the old O has its shifted
+quiet assignment, so no replay on the
+passed part of ρ can miss, disagree or stop.
 
-Thus the preceding argument for the designation
-property applies here as well. All new projections
-in a reserved group are among the choices of δ.
-The before classes use their common moves. The
-sparse rule and restoration of the other supplies
-by monotonicity give the required successes.
+### Existing reserved rows
+
+For a new placement take V⁺ on F. At a
+reuse the saved F, and at a replay O, can
+also have the old shifted assignments
+or δ, according to when this row arose.
+It is important that a reserved callback
+c need no longer reach p **on** ρ. It
+may have reached p in a side arm first.
+
+The visits on such a c stop by the leaf
+of ρ in the erasure, with the last position
+possibly changed to a leaf earlier. To prove
+this, normalize with the older variables
+free before specializing. At every position
+visited in the erasure up to its terminal
+leaf, every older variable needed to reach
+that position projected in the quiet
+assignment. A miss at such a variable
+would already have ended the visits. At
+the leaf itself we head into the erased
+g, not into a missing older variable.
+Equivalently take the group's common
+tree as for an ordinary group including
+the quiet assignment. The erasure does
+not cut that tree at any earlier visited
+position and has the same terminal b from
+g. Now c is a pruning of this tree. It
+must end on a cut to p no later than
+that terminal visit, since it is required
+to hit. This argument includes changes
+off ρ in an aligned Exit.
+
+Use the [ordinary comparison](#existing-ordinary-rows)
+with this visit prefix and the entire path
+ρ in place of γ. If F follows ρ use the
+actual fresh tests. They cannot require
+an agreement beyond ρ. At a first fresh
+departure `M f` hits or the probe already
+hits. When F first departs at w use the
+fresh list through the first visit to the
+chosen child of w if visited, otherwise
+the actual fresh tests. At a disagreement
+against that chosen child E suffices since
+this is an existing inside row. In both
+cases all transmitted projections are
+on ρ. At a replay the earlier O passes
+the initial checks there, or a hit or
+disagreement ends the test at p. These
+are exactly the lists checked in section
+2. This proves compatibility in the
+reserved groups. Thus the designation
+argument applies here as well. All new
+projections in a reserved group are among
+the choices of δ. The before classes use
+their common moves. The sparse rule and
+restoration of the other supplies by
+monotonicity give the required successes.
 
 ## 6. Counting the blocks
 

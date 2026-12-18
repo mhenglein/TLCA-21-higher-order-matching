@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**A word problem for repeated choices.**
+[One direction per input](choice_words.md)
+replaces each long run of calls by word
+operations under the stated Exit condition.
+One binding can meet several deadlines. The
+number of bindings is still unbounded. This
+also [corrects the Exit split](paid_path.md#exits).
+A visit to the other arm can come after
+the first visit to the winning arm.
+
 **Which inputs need the same reply?** [A test on earlier
 choices](reply_inputs.md) keeps only the inputs that
 need the same change of arm. It handles the five-input
@@ -10,10 +20,9 @@ still has a cycle even though it has a solution.
 **An order on the before inputs.** [Recovering choices](choice_order.md)
 gives a sufficient bound without restricting the order of
 inside readings when the graph is acyclic and the Exit test
-passes. One case allows just one input to lose the bound
-variable on cutting to its successful path while keeping g.
-The [examples](choice_order.md#5-opposite-orders-and-a-cycle)
-include opposite orders and a cycle that defeats the test.
+passes. The [examples](choice_order.md#5-opposite-orders-and-a-cycle)
+include opposite orders handled by the more precise reply
+test, and a cycle that defeats the order test.
 
 **A shorter saved path when an earlier choice is missing.**
 [How far to save a path](paid_path.md) gives a sufficient

@@ -4,6 +4,16 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**A direction per input, with a cost for using it.**
+[The word reduction](choice_words.md) replaces a
+previous branching choice by a unary letter and
+its intended direction. A split must be supplied
+by one earlier binder on all the tracks reading
+it. Deciding all these obligations remains open.
+The [checks](choice_words.py) include an Exit that
+returns to its first arm. This corrects the earlier
+Exit criterion in the next three notes.
+
 **A different set of inputs per reply.**
 [The dependency graph](reply_inputs.md) gives a sufficient
 bound even after one more input defeats the common
@@ -11,8 +21,8 @@ tree test. The [checks](reply_inputs.py) include 128 open readings and
 a harder six-input example where both arrows remain.
 
 **An order on the before inputs.** [A uniform query](choice_order.md)
-handles opposite inside orders under a condition on when
-choices first occur under g and a test for exits. Its
+gives a sufficient condition on first visits, uses
+under g and departures. Its
 [checks](choice_order.py) include 60,032 preserved edges
 and a solvable instance that does not pass the condition.
 

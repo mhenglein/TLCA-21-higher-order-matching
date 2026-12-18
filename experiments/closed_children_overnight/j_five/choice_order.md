@@ -19,16 +19,23 @@ and all other counts may vary. Assume
   or each ignores its arguments or is a projection
   in one fixed direction for the input, and
 * across all these globals at most one erased
-  before input permits a **Late** success.
+  before input permits a **non-Path success
+  aligned with its first visits**.
 
 Then there is a computable sufficient bound on
-simultaneous local returns. A Late success keeps
-the g on cutting down to its own single path,
-but loses the variable bound by that g. Multiple
-other inputs can still reach g after changing
-branch. No query distinguishing these inputs is
-assumed. In section 5 the old unary order test
-fails even on a record from the given solution.
+simultaneous local returns. Alignment means
+that every first child on the path to the
+surviving g agrees with the required child.
+The single path need not succeed by itself.
+Multiple other inputs may reach g after a
+different first choice.
+
+**Correction.** Checking only Late successes
+in this example condition would miss an
+[aligned Exit](choice_words.md#6-reproduction-and-scope).
+That broader sufficient condition is withdrawn.
+Section 5 still has a bound by the more precise
+[reply test](reply_inputs.md).
 
 This is an ordinary proof using [the shorter
 path construction](paid_path.md). The full test
@@ -59,8 +66,8 @@ one callback, with slots of types `oⁿ → o`,
 positive n after padding. Branching means n ≥ 2.
 Other globals can take several callbacks.
 Use the [Exit test only](paid_path.md#exits)
-from the previous result at all steps with an
-Exit. As there, if one choice per slot agrees
+from the previous result at all steps with a
+failure of alignment. If one choice per slot agrees
 with all first uses under g, [restart](retry.md#3-restarting-on-a-mismatch)
 on the whole block suffices. One may always
 take this option, including on calls without
@@ -68,7 +75,7 @@ Exit. A first use means first on the quiet
 path in the specialized callback. Reduce
 repeats even through g.
 
-For the other calls without Exit test every
+For the other aligned calls test every
 simultaneous before case that stays in one
 child. Use the quiet choices, early paths ρ
 and shifted stops from [the same setup](first_child.md#what-a-list-of-visits-gives).
@@ -80,7 +87,9 @@ At a Path use just the shifts on ρ. Form
   is first needed under g in the quiet test
   for at least one member.
 
-Each member of A permits a Late success.
+Each member of A permits a non-Path aligned
+success. It could visit a side branch before
+g and still return to the first arm.
 These sets concern the same occurrence with
 the same remaining classes. They need not
 be equal for two calls of y.
@@ -168,9 +177,8 @@ selecting its direction on all the following
 rows, using Y (the current dark y), M′ and b.
 
 1. Before on a dark quiet assignment where s
-   occurs on ρ and `Y(Bρ(z)) = z` on a fresh
-   name z. Here Bρ follows the path to z and
-   has b on all other arms.
+   occurs on ρ and all first visits to a
+   child on this path agree with ρ.
 2. Inside where the position of s and the
    required child occur on the path following
    first visited children, with this child
@@ -178,7 +186,7 @@ rows, using Y (the current dark y), M′ and b.
    an occurrence in the [word of position
    tags](first_child.md#2-visits-and-the-first-child-at-each-position).
 
-In (2) the positions followed up to and
+In both cases the positions followed up to and
 including the specified child of s are the
 successive first children in the tree of M′
 as well. Visits in c are a prefix up to its
@@ -224,11 +232,11 @@ disagreement it gives the whole original
 M′ on the fresh slots. At r it makes the
 fresh r select among the v's. Thus an
 occurrence of r outside the chosen position
-is unchanged. The position proof gives (2)
-because a child was actually visited. It
-gives (1) because assigning p at the required
-child dominates Bρ(p) and all other data
-are dark. Therefore at s it selects exactly
+is unchanged. The position proof applies
+in both cases because the indicated child
+was actually visited first there. Extending
+unvisited cuts cannot change its first
+visit. Therefore at s it selects exactly
 the required hole. All other preceding choices
 continue along the specified path. This proves
 the uniform claim. A slot first needed under
@@ -546,34 +554,59 @@ with W using the other direction. There is
 no sufficient permitted replay on this record
 with f mandatory.
 
-**Why the order test works.** At z all supplies
-use at most one direction per input. At y only
-T can have a Late success. Indeed in every
-other row any slot ignoring its own arguments
-is a constant at b or a call with no access to
-an enclosing ground argument. Once the output
-g has been reached, such a call cannot transmit
-its fresh x. The path through g to x can then
-use only ordinary projections after g. Any
-change of arm before g would instead be Exit.
-Equivalently, tag the callback positions.
-A return into a different arm after g would
-have to come through such a constant, which
-could not supply x. Hence keeping the single
-path suffices in the non-Exit case on those
-rows. All Exit cases fall under option 3.
-Take level 1 on T, 2 elsewhere and P empty.
+**Checking all steps of this example.** At
+z all supplies use at most one direction
+per input. At y only T can have a Late
+success. On every other input a return
+through another arm under g would have
+to use a slot ignoring its own argument,
+with no access to the new x. However N
+can reach g by L, R, L before that g.
+For example take `f (r (g I)) (s b)`.
+The resulting aligned Exit contributes
+a departure too. So the previous argument
+for giving level 1 solely to T was
+insufficient.
 
-At the displayed step the small expression
-of section 2 selects L on N,T and R on W,E.
-It still does so when the argument x of m
-is any projection or D. At A,B it returns b
-on the erasures. Their first f is under g
-and those classes are at level 2. They can
-use F for this choice since the call is at
-level 1. The inside choices and the projection
-needed at T were recovered **together**, without
-a test of the old r.
+Use instead the [test with a separate support
+per reply](reply_inputs.md#2-which-earlier-choices-to-recover).
+There is no pair to pay for at z. Thus a
+dependency from a z record cannot be in a
+cycle. For y, only T and N can contribute
+to the two lists for a reply. At A,B,W
+at most one direction occurs. At E a change
+can only jump from L to a final R, with
+no access to the earlier argument. This
+cannot give a departure followed by a
+return to the first arm. In an aligned
+before success there is therefore no
+departure there. In an ordinary group no
+such departure occurs by the last first
+visit on the first arm. This is the
+[terminal-call argument](reply_inputs.md#4-one-branch-a-cycle-removed-and-a-cycle-left).
+
+At T and N every successful probe
+`y (λf r s v.U (f l h))` on a unary prefix
+U selects l. Only the empty U succeeds.
+At N a first r invokes another call with
+r missed. At T a first s invokes one
+with s missed. Every other first unary
+misses. So the empty probe recovers all
+the required projections at any earlier
+y record, by the [first-arm argument](reply_inputs.md#4-one-branch-a-cycle-removed-and-a-cycle-left).
+This removes every possible y to y
+dependency. The previous-arm split covers
+a different first arm on these supplies.
+This proves the bound by the finer test.
+
+On the displayed call alone the small
+expression of section 2 selects L on N,T
+and R on W,E. It still does so when the
+argument x of m is any projection or D.
+At A,B it returns b on the erasures.
+Their first f is under g. The local
+calculation does not test other possible
+records.
 
 ### Why a cycle is possible
 
