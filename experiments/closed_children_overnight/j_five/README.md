@@ -15,6 +15,14 @@ and [the tests and open review questions](two_pass.md#7-checks-and-review-questi
 The argument, including the word decision, needs independent
 review. There is no Lean verification here.
 
+[Testing closed arguments against J](closed_paths.md) proves the
+previously proposed transfer in the other direction from C212.
+It preserves every substitution and every unknown type. Applying
+the proposed bound would cover all pure one-atom targets in
+which every argument at every depth is closed. The transfer itself
+is independent of the word proof. [Typed checks](closed_paths.py)
+include a family needing each marker in the proposed list.
+
 ## Earlier steps
 
 The scope and open questions below refer to each earlier step.
