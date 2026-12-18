@@ -4,6 +4,12 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Packed heads and restart.**
+[The initial hole can be chosen on all continuing
+requests](packed_heads.md) when they use one restart
+state. This leaves a sufficient syntax test for the
+return bound. See [the typed checks](packed_heads.py).
+
 **Stops in ordinary intervals.**
 [Copy at the surviving piece](cut_copies.md#the-insertion-rule)
 and [count with partial readings](cut_orders.md).

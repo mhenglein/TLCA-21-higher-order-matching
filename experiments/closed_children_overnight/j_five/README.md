@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**A test on the packed input alone.**
+[The first probe](packed_heads.md) is empty on all
+unbounded heads needed after taking the single prefix
+and choosing the restart preferences. This removes
+the separate empty-probe assumption in this form.
+[One compatible slot](packed_heads.md#2-restart-and-the-designated-copy)
+can also separate before requests. The [remaining
+Exit case](packed_heads.md#4-a-remaining-pattern)
+is still open in this argument.
+
 **Stops inside ordinary calls.**
 [The sufficient return bound](cut_bound.md) now permits
 ordinary stops with arbitrary emissions at an index.
