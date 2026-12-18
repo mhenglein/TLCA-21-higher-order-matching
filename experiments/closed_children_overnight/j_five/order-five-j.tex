@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3ae2493a76180c657962477aff4443ef1d3f0bde/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/82a84bcc04e2eb70720284f53256c4dd1a60d7fb/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -50,8 +50,10 @@ for these lists, including tests that discard a suffix.
 The resulting bound on simultaneous local returns depends
 only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
-arguments are closed at every depth. This is an ordinary
-proof draft awaiting independent review. The new decision
+arguments are closed at every depth. For one request we also give the exact cost, and
+for one family of order-five types the exact budget
+at each list size. This is an ordinary proof draft
+awaiting independent review. The new decision
 and its bounds have no Lean verification.
 \end{abstract}
 
@@ -108,7 +110,10 @@ one repeated unknown of order five. See
 classification.
 
 \newpage
-{\linespread{0.83}\small\tableofcontents}
+{\linespread{0.94}\small
+\let\oldaddvspace\addvspace
+\renewcommand{\addvspace}[1]{\oldaddvspace{0.6em}}
+\tableofcontents}
 \newpage
 
 \section{The problem with returning a variable}\label{sec:intro}
@@ -208,6 +213,9 @@ tests. After the short proofs in \sect{sec:opposed},
 \sect{sec:batch} lowers the height by tracking
 all final returns together. It uses none of
 the preceding refinements.
+\item Sections~\ref{sec:arity}--\ref{sec:kernel}
+give sharp counts and a program for checking a list
+at a specified budget, independent of the word calculation.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -12573,6 +12581,799 @@ upper estimate far beyond practical search.
 A list of two requests itself has the quite
 different direct bound in \sect{sec:opposed}.
 
+\section{The exact cost for one request}\label{sec:arity}
+
+This section, \sect{sec:weight} and \sect{sec:kernel}
+use the list rules directly. They are independent of
+the argument on words in Sections~15--22. A cost is
+the least number of local returns sufficient across
+any cut. Take the maximum cost over successful lists
+to obtain a uniform budget. Keep the original request
+index in a row, as in \sect{sec:returns}, identifying
+duplicate initial requests first. We discuss a change
+of this convention in \sect{sec:weight}.
+
+For a callback $C=B_{s_1}\to\cdots\to B_{s_a}\to o$
+sort the arities in decreasing order, allowing ties,
+and set
+\[
+ F(C)=\sum_{j=1}^a\prod_{h<j}s_h,\qquad
+ F_A=\max_{y:C_1\to\cdots\to C_m\to o}
+                                      \sum_{i=1}^m F(C_i).
+\]
+The maximum is over the leading parameters of the
+unknown of type $A$. Use zero for an empty maximum.
+Write $f=F_A$. Include ground slots
+($s_j=0$), but a ground argument $C=o$ has no slots.
+
+\begin{theorem}\label{thm:arity}
+On each successful written application with the sources
+fixed, each incoming row needs at most $f$ new returns
+in total, besides its possible continuation.
+The exact uniform cost of lists of at most one request
+is $f$ with a spare, and also for pure solutions if $A$
+is inhabited. If $l$ counts arrows of $A$, then
+\[
+                         (1+f)^5\le 4^l .
+\]
+The exponential rate $4^{1/5}$ cannot be lowered,
+even with a constant factor outside the power.
+\end{theorem}
+
+\subsection{Counting nodes instead of assignments}
+
+Normalize each erased callback $D_i$ of
+Lemma~\ref{lem:sparse} inside with its slots free.
+This gives a tree on those slots with $b$ leaves.
+As in \sect{sec:disjoint}, remove repeated reads
+on each path. Consider every remaining slot node,
+including a nullary one. Require just the inside hit
+with its ancestors projecting along this path, this
+slot constantly $p$ and all other slots constantly $b$.
+These are legal fresh returns. They imply every inside
+hit of $D_i$. Indeed any such hit reaches a first
+constant hit after some projections. Its assignment
+extends the corresponding test by increasing some
+misses. Use monotonicity inside. The rest of the
+proof of Lemma~\ref{lem:sparse}, including its one
+quiet test, is unchanged.
+
+The maximum number of slot nodes is $F(C)$. After
+choosing a root of arity $s$ we can use a maximum
+tree on the remaining slots in each of its $s$ arms.
+Thus we can choose a fixed order of slots on every
+path and take every arm up to the first nullary slot
+or exhaustion. In this calculation interchanging
+adjacent arities to put the larger first increases
+or preserves the sum. This proves the formula and
+the assertion about one step.
+
+For a single successful request take one literal call
+as in \sect{sec:gate}. Local heads below it never
+produce another return. Thus $f$ suffices. In symbols,
+the bounds for one class in Proposition~\ref{prop:oneclass}
+and for two requests in Theorem~\ref{thm:twocalls}
+also improve to $Qf$ and $4f$ respectively. Their
+arguments count applications on the paths of the
+original requests. They use no particular choice of
+the fresh tests. As before, a spare in a successful
+proof is used only on empty obligations.
+
+More generally, at ground-head depth $e$ at most
+$Q((1+f)^e-1)$ local returns suffice across a cut.
+For one initial row keep at most one original
+continuation, and at most $f$ new rows with at most
+$(1+f)^{e-1}$ descendants each across a cut below them.
+Induction gives the estimate, including when there
+is no continuation. Hence we may use $1+f$ for $M$
+in Theorem~\ref{thm:direct} with unchanged $E$.
+That application still requires the proof on words.
+For four binary slots in one callback, this replaces
+$M=109$ by $16$.
+
+\subsection{A supply forcing every node}\label{sec:force}
+
+Choose a maximizing $y$. Assume $f>0$, the only case
+needing a lower bound. Give every other parameter
+a constant miss. For each argument $c_i:C_i$ of $y$
+build the full tree just described, using the original
+slot names in the sorted order. Its children at any
+one slot node are identical. For each of its nodes $a$
+form a unary function $P_a$ of $z$. Apply $c_i$ to
+the test for $a$, using a constant at $z$ for its hit.
+Give $y$ the before supply
+\[
+      \lambda c_1\cdots c_m.\,
+         g\,(\lambda v.P_{a_1}(\cdots(P_{a_f}\,v)\cdots)),
+\]
+where the enumeration takes every node once over
+all arguments. Use fresh names in every abstraction.
+Applying $y$ to the full trees works.
+
+Any successful answer must have head $y$.
+For its actual arguments each $P_a$ must give the
+identity. Normalize the body on a fresh ground variable.
+A head $b$ or $g$ cannot become that variable by
+composition, and a projection here is the identity.
+Equivalently all the listed inside tests of the
+erased arguments hold. A result with head $g$ cannot
+give an inside hit, and conversely a fresh variable
+surviving after erasure was already present as head.
+
+The tests force each reduced erased tree exactly.
+At the root, with all other slots missed, only the
+designated slot can work. After fixing any path
+by its projections, the same reasoning forces the
+next slot. After all slots are used only $b$ remains.
+In particular a \emph{met} quiet continuation can only
+be at a callback where every slot is projected. Indeed
+in a long form before erasure, cutting at a $g$ gives
+a $b$ leaf. Up to such a cut the same slot heads and
+forced repetitions are read. A miss there would
+prevent the before hit. A nullary slot ending the full
+tree precludes that continuation.
+
+Suppose a sufficient met menu uses fewer than $f$
+fresh tests. Each one reaches just one slot node
+of its full tree as its first hit. Choose a node
+$a$ never reached this way. In a new tuple of literal
+trees delete $a$, using one of its identical arms,
+or $b$ at a nullary node. Fill the $b$ leaves of the
+tuple with $g\,I$. Every selected fresh test still
+passes. It either avoided $a$ or followed a projection
+there into one of the identical arms. The possible
+quiet test still passes, since it uses only projections.
+But the test $P_a$ now fails. After the earlier path
+its other slots all miss and a leaf $g\,I$ cannot
+return $v$. This contradicts sufficiency. The $f$
+necessary tests are distinct within each argument,
+so the cut at the immediate children costs at least $f$.
+Pure replacement of the spare, when available, does
+not change the lower bound.
+
+The factor $Q$ in the one-class estimate is also
+attainable. Add a parameter $B_Q$, giving it the
+$Q$ different projections in $Q$ copies of the request.
+If needed add a ground parameter supplied with $b$ for
+a pure answer. Before the first $y$ on each path, only
+projection steps can work. The first $y$ nodes form
+an antichain. The preceding argument applies on every
+row there. Even after shifting, the extra projections
+distinguish the rows. The immediate child cuts therefore
+cost at least $Qf$ together.
+
+\subsection{The exponential rate}
+
+Put $\rho=4^{1/5}$. For a single callback with $n$
+arrows, $F(C)+1/2\le\rho^{n+1}$. To check this by
+induction, at a root of arity $s$ let $a=n-s-1$
+be the remaining cost. We need
+\[
+                3/2+s F(\text{rest})\le\rho^{a+s+2}.
+\]
+The empty tree, $s=0$, or $a=0$ is immediate.
+For $s\ge3$, use $s\le\rho^{s+1}$. This holds at
+three and four, then follows by the ratio
+$(s+1)/s\le5/4$ from four on. For $s=1,2$ use
+$(\rho^{s+1}-s)\rho^2\ge(3-s)/2$, since $a\ge1$.
+These two inequalities follow for instance from
+$1.319<\rho<1.320$.
+
+Ignore zero contributions. For one remaining callback
+the extra leading arrow suffices since
+$(\rho-1)\rho^2>1/2$. For $r\ge2$ callbacks of costs
+$n_i\ge1$ put $u_i=n_i+1$. Then
+\[
+   1+\sum_i F(C_i)
+       \le \sum_i \rho^{u_i}
+       \le r\rho^{\sum_i u_i-2(r-1)}
+       \le \rho^{1+\sum_i u_i}.
+\]
+Here $r\le\rho^{2r-1}$ starts at $r=2$ and
+$\rho^2>3/2$. The exponent on the right is at most $l$.
+
+Conversely take a single callback with $k$ slots of arity
+four followed by one ground slot. The unknown takes
+only $y$ and has $5k+3$ arrows. The full tree itself
+gives a pure answer on the forcing supply, using the
+ground slot at the end. Its cost is $(4^{k+1}-1)/3$.
+This proves the stated rate and finishes
+Theorem~\ref{thm:arity}.
+\section{An exact budget for every list size}\label{sec:weight}
+
+Take $m\ge1$ and any \emph{positive} arities $s_i$.
+Use the types
+\[
+ C_i=B_{s_i}\to o,\qquad
+ Y=C_1\to\cdots\to C_m\to o,\qquad A=Y\to o.
+\]
+They have orders three, four and five. Only one
+leading parameter $y:Y$ is available besides $b$.
+It may be called arbitrarily often, including under
+previous calls. For equal $s_i$ the project already proves decidability
+with one operation per callback \cite{operation},
+even at arbitrary targets.
+Here we determine an exact cost for the particular
+menus and target of this paper.
+
+An injective word $w$ is a list of distinct indices
+in $[m]=\{1,\ldots,m\}$, possibly empty. Write
+$[w]$ for its set of letters. Make the following
+finite list of integers, keeping multiplicities.
+\[
+\begin{array}{lll}
+\toprule
+\text{level}&\text{one entry for each}&\text{weight}\\
+\midrule
+\text{before}& w,\ T\subseteq[m]\setminus[w]& |w|+|T|\\
+\text{inside}& w & \max(0,|w|-1)\\
+\bottomrule
+\end{array}
+\]
+\begin{theorem}\label{thm:weights}
+For at most $q$ requests the least uniform budget
+with a spare is the sum of the $q$ largest weights,
+padding by zeros. The same holds for pure solutions
+at $Y\to o\to o$ on lists giving the last parameter
+a constant miss throughout. The unpadded $A$ has
+no closed pure inhabitant.
+\end{theorem}
+
+For example with two callbacks the weights are five
+twos, six ones and four zeros. The budget rises by
+two up to five requests, then by one up to eleven
+requests. Thereafter it stays at $16$. For $m$
+equal to $1,2,3,4$ the uniform budgets over all list
+sizes are respectively $2,16,102,652$. To compute the
+answer without listing the words, put $P(m,k)=m!/(m-k)!$.
+For each $0\le k\le m$ add $P(m,k)$ copies of
+$\max(0,k-1)$ and $P(m,k)\binom{m-k}{j}$ copies of
+$k+j$ for $0\le j\le m-k$.
+
+\subsection{All individually successful requests}
+
+Write $K_s z=\lambda x_1\cdots x_s.z$, with ground
+arguments, and
+\[
+   \tau_i=\lambda f:B_{s_i}.f\,b\cdots b,\qquad
+   L_i(z)=c_i(K_{s_i}z).
+\]
+For a word $w$ write $L_w$ for the composition
+in the indicated order, first letter outermost.
+We claim that the following supplies, abstracted over
+the $c_i$, give exactly the distinct successful
+single requests:
+\[
+    L_w\bigl(g(\lambda v.L_T(v))\bigr)
+          \quad\text{before},\qquad
+    L_w(p)\quad\text{inside}.
+\]
+Order $T$ in any fixed way in this display.
+
+Indeed one literal call suffices for an individual
+success. Its argument at $i$ after reduction is
+either constantly $b$ or $\tau_i$. Increasing the
+first to the second is safe. Thus testing $y$
+on all the $\tau_i$ is exact, also for an inside
+input by the conversion of \sect{sec:pack}.
+All successful requests have that same answer.
+
+A long supply has a body that is a chain of
+$c_i$ and $g$ applications ending at one ground
+variable, $b$, or inside $p$. First erase $g$ inside.
+Each $c_i$ binds a block of ground variables in
+its sole argument. The test $\tau_i$ deletes this
+step and gives them all $b$. Before, there must
+therefore be exactly one $g$ and the terminal
+variable must be its binder. Inside, the end
+must be $p$. No variables of the $c_i$ blocks
+are used. This gives the displayed shapes before
+removing repetitions.
+
+For arbitrary denotable arguments $L_i$ is a unary
+map, an identity or a constant in the quotient.
+In the outer word the first constant decides.
+Keep only first occurrences. Before, if all
+these maps are identities then success asks that
+every inner map also be an identity. Indeed a
+constant cannot pass the new binder, even a
+constant at $g\,I$. The shift of the before map
+keeps exactly the identity case. We can remove
+outer letters from the inner test and forget
+order and repetitions there. In a later test of
+the shifted supply the entire $g$ part misses.
+These arguments prove equality in the quotients,
+including on all later tests.
+
+The words are distinct even as dark values.
+Test with $L_i$ identity, constant miss or
+constant hit as desired, realized by $\tau_i$
+and constant callbacks. With a dark endpoint
+$b$ one hit among identities tests membership.
+A hit and a miss in opposite orders test the
+order of two members. For an inside supply with
+endpoint $p$ use one miss to test membership.
+To distinguish different $T$ on the same before
+word, give just one of their differing letters
+a constant miss. This proves the claim.
+
+\subsection{Why the weights are necessary}
+
+For $q>0$ choose a set of largest weights including
+the before record $(\varnothing,[m])$. If there
+are fewer than $q$ records take them all. The
+first head must be $y$. On this distinguished
+input, each actual callback must return the
+binder when given the constant function at that
+binder. Thus it must start literally with its own
+$f_i$. A new call of $y$ there would give head
+$g$, and the spare would fail. This reasoning
+uses only the heads, so permits arbitrary nesting
+elsewhere. In particular no quiet continuation can
+be at a missed slot.
+
+For a before record every index in $[w]\cup T$
+requires its own fresh test. Suppose the test for
+$i$ is missing. To defeat sufficiency, give every
+other callback the term $\lambda f.f\,(g\,I)\cdots(g\,I)$,
+so that its $L$ is the identity and even a quiet
+test at any projection succeeds. At $i$ take a
+constant miss, unless a quiet projection is required
+there. In that case use
+\[
+                   \lambda f.g(\lambda v.f\,v\cdots v).
+\]
+This meets the projection test. Its $L$ produces
+$g(\lambda v.z)$ with $v$ fresh for $z$. It misses
+before and cannot transmit the binder inside.
+In either case the application fails, proving necessity.
+
+For an inside record each letter of $w$ needs a
+test, since an untested letter can give a constant
+miss while all the others use $\lambda f.f\,p\cdots p$.
+These other maps are identities and their callbacks
+pass every possible demanded projection or hit.
+At most one test can be quiet. This explains the
+subtraction of one. For instance at $w=12$ it is
+incorrect to test only a projection at letter one.
+The second map could still lose the argument.
+
+Keeping original indices, the cut of the immediate
+children costs at least the sum of the weights.
+This establishes the proposed lower bound for
+each $q$. No condition on the choice of a smaller
+body has been used.
+
+\subsection{Fitting the deferred tests below that cut}
+
+For any list of distinct successful requests put
+\[
+  E=y\,\tau_1\cdots\tau_m,\qquad
+  E'=y\,(\lambda f_1.f_1\,E\,b\cdots b)\cdots
+         (\lambda f_m.f_m\,E\,b\cdots b).
+\]
+Each $f_i$ has $s_i$ arguments, so the first place
+exists. All these copies of $E$ are written separately.
+At the outer call for a before record use every
+fresh test indexed by $[w]\cup T$. For an inside
+record use all fresh tests in $w$ or defer the
+first letter $i$ when $w$ is nonempty. Deferral
+replaces just its fresh test by the quiet first
+projection.
+
+These menus are sufficient. Before, a shifted
+hit at the constant pin forces $L_i$ to be the
+identity. Inside, a hit on the first projection
+also gives a hit on the constant pin by
+monotonicity. Either inside test thus makes
+$L_i$ preserve $p$. All the other letters of
+$w$ have been tested as well. At the $i$th child
+the local head $f_i$ discharges all new returns.
+Each deferred request there goes to $E$.
+Use all $|w|$ fresh tests in that copy, now
+discharged by the slots of the $\tau_j$.
+
+Here is the numerical choice of deferrals. Write
+$N_m$ for the number of injective words on $m$
+letters, with $N_0=1$, so
+\[
+             h=N_{m-1}\ge m,\qquad N_m=mh+1.
+\]
+There are $N_m$ before records of weight $m$,
+one for each $w$ with its full complement.
+Let $r$ of these be absent from the given list.
+In each group of nonempty inside words starting
+with $i$, set aside the $d=\lfloor r/m\rfloor$
+longest or the whole group if smaller.
+Test those entirely at the first call.
+Defer all others, breaking ties arbitrarily.
+
+The sum of lengths of \emph{all} words starting
+with $i$ is $N_m-h$. Mark one letter in such
+a word and rotate to start at the mark. The
+result is an arbitrary word containing $i$, with
+a unique inverse rotation back to $i$. Therefore
+when any words remain to defer at $i$, their
+total length is at most
+\[
+      \frac{(h-d)(N_m-h)}{h}
+                 \ \le\ N_m-r+d .
+\]
+For the first inequality implicit in this bound,
+the largest possible remaining sum is obtained on
+the full group, after dropping its $d$ longest.
+For the second use $r-md<m\le h$ and $N_m=mh+1$.
+At least $N_m-r+d$ returns are present at this
+child, counting only the full-weight before
+records and the $d$ set aside here. The deeper
+cost therefore fits under the first one on
+\emph{each} branch.
+
+In total we pay the given weights plus at most
+$md\le r$ extra units, at most one per lower-weight
+record. Replace each such charged record in the
+count by a different absent weight-$m$ record.
+The sum of the largest weights for the list size
+covers the cost. An empty list needs nothing.
+The formulas apply to pure solutions with the extra
+miss supplied, using that parameter for $b$.
+Without it, each $B_{s_i}$ has a projection.
+Thus no $C_i$ has a closed inhabitant, and $Y$
+has one by applying a $c_i$ to such a projection.
+A closed inhabitant of $Y\to o$ would give one
+of $o$. This proves Theorem~\ref{thm:weights}.
+
+\paragraph{What changes if the initial index is forgotten?}
+If local returns with equal current assignments
+are merged even across original requests, the exact
+answer here becomes $m\min(q,N_m)$. Use $E$ alone.
+Every fresh row at child $i$ has just one local pin,
+and the globals after erasure depend only on $w$.
+Conversely take up to $N_m$ distinct full-weight
+before records, including the forcing one whenever
+nonempty. Their shifts are distinct. Hence none
+of their mandatory rows at a given child merge.
+This is a different way of counting the same rules.
+\section{An executable check at a given budget}\label{sec:kernel}
+
+Here is a converse size estimate. It gives a finite
+search whose depth, given a return budget, does not
+depend on the arities, the number of globals or the
+denotations of the requests. Those data still affect
+the choices at a node. Keep original request indices.
+
+\begin{theorem}\label{thm:capheight}
+Suppose a list of $q$ distinct requests has a proof
+of cut cost at most $k$ under \sect{sec:returns}.
+Set $r=q+k$, $c=k+\max(0,r-1)$ and
+\[
+                 U=(2q+1)^r(r+2)^{rc}.
+\]
+There is such a proof with at most $U$ nonempty
+nodes on a path, and at most $rU$ nonempty nodes
+altogether. A body of ground-head depth at most
+$U+2$ suffices, also in the pure convention for an
+inhabited type.
+\end{theorem}
+
+\subsection{Rows keep distinct histories}
+
+Choose a source for each initial request. At a
+given node erase sources and look inside. This
+gives the dark tuple of globals and the columns
+of old local values, with a hit replaced by a
+miss. If two rows with the same initial index
+have the same data after this operation, a common
+successful answer forces the same source coordinate,
+by Lemma~\ref{lem:onesite}. This includes comparing
+an original row with a local return. At a given
+index there is at most one original row. Two local
+returns of that index with the same erased data
+and the same pin are identical.
+
+In fact no two separately generated rows need to
+merge in a successful derivation. Start with distinct
+indices. A distinction in erased local entries
+persists for every pair of descendants at a common
+node. For two sons of one row at one child, a
+continuation preserves the old source, while a new
+return has a new source. Two new returns with the
+same pin and the same erasure would be repetitions
+of one test within a set. All other ties in erased
+data with different sources are impossible by the
+preceding argument. This proves the assertion by
+induction.
+
+Hence we can count separate occurrences, even if
+we later forget some columns that used to distinguish
+them. For completeness keep the occurrences of the
+successful proof. Conversely after restoring the
+variables one can always keep only one proof choice
+for any genuinely duplicate row and restrict the
+child proofs. Deleting demands cannot increase a
+cut cost. The argument needs the initial index for
+the exact reverse comparison of costs.
+
+\subsection{Columns needed in one proof}
+
+Keep just the nodes with rows. They form a tree
+unless the list is empty. Its leaves are a cut, with
+at most $k$ local returns and at most $q$ other
+rows. Indeed each original row has at most one
+continuation. Thus there are at most $r$ leaves
+and at most $r-1$ forks in the nonempty case.
+Here a fork has at least two children with rows.
+
+At any one node we need at most $k$ local names
+carrying a hit, since each return has exactly one.
+Consider another local name. It can never carry a
+hit further down. Using it as a head is redundant
+if it just sends every row to the same child.
+Its arguments are ground. Erase such uses by
+keeping that child. After this edit every use in
+the remaining nonempty proof has to be at a fork.
+In particular at most $r-1$ such names in the
+current context can still be needed. Ignore all
+other columns. Choices can be made separately
+in separate subtrees.
+
+Furthermore the only information needed about a
+retained column is which rows miss, which hit and
+which of the rest select the same argument. Give
+its used directions numbers from $1$ through at
+most $r$. On descent old entries are inherited or
+a hit becomes a miss. No new direction is acquired.
+When the head is used, put the subproofs on the
+corresponding actual arms. Fill the rest freely.
+This works because a local can occur in long syntax
+only as a fully applied head with ground arguments.
+No move needs a test of its written arity. It also
+justifies using the same name for any two columns
+with equal profiles, even at different arities.
+The renaming here includes a change of arm numbers
+and omission or addition of empty arms.
+
+For fixed initial source choices, store up to $r$
+rows by their initial index and whether they are local.
+Store up to $c$ of the columns just described. Order
+the rows and columns, pad unused rows with a separate
+symbol and columns with misses, and discard entirely
+missed columns. This gives at most $U$ records.
+One can guess which columns to retain, forgetting
+them only when no longer needed. On a repetition
+along a path replace the earlier subtree by the
+later one, matching retained columns and directions.
+Every new block of slots under a global comes from
+the same type on both sides. Restricting, reordering
+and restoring the old columns works throughout that
+subtree by the inheritance observation. Original
+levels and sources are fixed by the row labels.
+There is no increase in cost, since the later cuts
+were already available. Choose a proof with fewest
+nonempty nodes to exclude any such repetition.
+
+This proves the two counts of Theorem~\ref{thm:capheight}.
+Use $b$ on empty children. For pure answers, a type
+over one atom has a closed inhabitant exactly when
+one of its domains has none. Induct on type. If all
+domains have inhabitants, applying any inhabitant
+would give a closed term of type $o$. Otherwise apply
+the corresponding parameter to closed inhabitants
+of its domains, which exist by induction. This
+construction reduces order by at least two when
+calling for those inhabitants. Since order one has
+none, at order at most five it uses at most two
+ground heads on a path. Its body under the leading
+parameters fills any empty position, ignoring all
+locals. This finishes the proof.
+
+\subsection{A finite program on typed requests}\label{sec:program}
+
+The program \pinref{bounded_returns.py}{\texttt{bounded\_returns.py}}
+takes the leading types, requests given by actual
+terms, and $k$. It checks the bounded implication
+of \sect{sec:least}. It needs no diagrams from the
+unbounded decision. It keeps all distinct profiles
+after discarding hit-free columns with at most
+one used direction. It does not guess the smaller
+set of future forks in the preceding proof. This
+still leaves finitely many states, since at most
+$(r+2)^r$ profiles are possible. Keeping all also
+allows a switch to the maximum at a single node,
+where the leaf bound need not hold.
+
+\paragraph{Testing the menus.}
+Enumerate the argument values at orders at most
+three by trees on the slots. Inside use $b,p$
+as leaves. Before use $b$ or $g(\lambda v.N)$
+for $N$ an inside tree with pin $v$. A further
+$g$ under this one can be erased for the inside
+test. A slot already projected can be removed
+in that arm even below $g$, since the projection
+survives shifting. Record all hits on slot tuples,
+including the later tests before. Evaluate supplied
+globals on these representatives in the three-element
+model. This gives exactly the implication tables of
+\sect{sec:returns}.
+
+For each failing tuple list the permitted tests
+it fails. A menu must intersect every such set.
+For a dark head add a set requiring a quiet test.
+Keep at most one quiet test. After each constraint
+retain inclusion-minimal choices. A superset can
+always be recovered if a further constraint needs
+it. Also discard choices that cannot be met by
+\emph{any} successful tuple with the old source
+erased on the fresh tests. This test is necessary
+on the actual callbacks. Before use their shift.
+Inside use Lemma~\ref{lem:origins} to test their
+erasure. These checks only constrain feasibility.
+The sufficiency implication still quantifies over
+all tuples on the original tests.
+
+\paragraph{Replacing more demanding choices.}
+A menu can be dropped if another sufficient one
+maps its demands injectively into the old ones,
+at the same children and with the same pin or
+continuation, changing only some old misses to
+projections. Indeed in the restricted proof the
+new projections cannot be needed in place of the
+old misses. A row reaching a head missed there
+would already have failed. Each old projection
+or hit used by the proof survives. This argument
+continues through erasure. The injection avoids
+charging one old row twice. Strict improvements
+terminate by first decreasing the number of tests
+and then the number of misses.
+
+The program intersects the possible heads at a
+child as tests are added. A zero application table
+at the current level, or a missed local, rules out
+the corresponding head. At a node a local with
+no misses, some hits and at most one projected
+direction can always be used first. Discharge the
+hits and restrict the old proof to the surviving
+rows in the sole nonempty child, if any. There is
+no copying across a cut in this step.
+
+When all rows continue to the same child, try
+omitting the call. On just these continuations
+each new column is quiet. A column is dispensable
+if it has just one direction or none. We can also
+use an old column if on the rows projecting at
+the new column the old one projects, with the same
+partition into directions up to a bijection.
+Use the corresponding arms once each, filling
+others freely. On the other rows the new column
+was a miss, so could never be used in the restricted
+proof. If every new column can be treated this way,
+the continuation proof alone suffices. We do not
+identify two different directions of the old head
+when doing this, since this could require duplicating
+a nonempty branch.
+
+These reductions are compatible. For completeness
+start from a proof in the full context, counting
+only nonempty nodes. Restricting menus preserves
+or reduces the number of global heads. Omitting a
+global call decreases it. Putting a one-direction
+local discharge first reduces the rows in the
+remaining problem without increasing its global
+head count. Ordinary local steps go to subtrees.
+Thus one can induct on global head count, row
+count and remaining size, in that order. At each
+stage columns are represented as above. A step
+with the same state in a child can also be omitted
+by taking that child.
+
+\paragraph{A check on conflicting rows.}
+Use the relation $\perp$ from \sect{sec:disjoint}.
+For a before original replace the remaining $g$ by
+$\lambda f.p$ to obtain a necessary inside hit.
+The raised source is related to its own dark value,
+by substitution from $p\perp b$. The same holds
+for an inside source. In particular if dark globals
+agree and sources are on different global coordinates
+or at least one is local, related local entries
+on every column preclude two hits. The global
+coordinates would then be related as well.
+
+There is a second check. Suppose any two local
+rows have dark globals comparable in each coordinate,
+allowing different directions of comparison.
+They are pairwise related since each dark term
+is related to itself. Mark an original row as
+required if it has such coordinatewise comparison
+with a local row $u$ and, at its chosen source,
+the dark value of $u$ is below its own dark value.
+Then even the raised globals of the original row
+are related to the dark ones of $u$.
+
+In any common solution with local returns, the
+dark specializations for the local rows have
+a common local root. Use the reduced tree argument
+of Theorem~\ref{thm:incoming}. At that root all
+local rows must have non-misses. Every required
+original must also project there. Otherwise give
+its related local row a constant hit at this root,
+with the other slots as on the original. This
+makes both results hit at related inputs. The
+same reasoning works along any common prefix of
+projections, assigning those projections on both
+sides. Thus there must be a column with no misses
+on this group and with a hit or differing directions.
+A common projection throughout could never supply
+any local hit.
+
+Choose any such column and test each projected
+sublist recursively, recalculating which originals
+are required and keeping only those still required.
+This is a necessary test. A common solution
+restricts to every sublist, even if it would
+not have used the chosen column first. A discharge
+or a split makes the sublists smaller. With no
+local rows the check ends.
+
+\paragraph{Looking ahead to the first different head.}
+The last shortcut concerns cuts only. Suppose every
+old local has a miss somewhere. Consider a higher
+head dark on every row with a single callback.
+Check its remaining menus on the present row labels
+and their possible future local versions. Require
+that whenever two quiet entries project differently
+at some slot, their two menus together include a
+miss at \emph{every} slot, allowing different tests
+for the different misses. Call a head passing this
+test a barrier for this state.
+
+A barrier call preserves every row at its sole
+child. Unless two quiet projections disagree it
+can be omitted as above. With a disagreement all
+new locals are missed somewhere. At least one
+new return is needed, since a miss in the very
+slot of disagreement cannot be on either of
+those two quiet entries. The same old and new
+misses persist as long as only barriers are used.
+In particular a local cannot be the first other
+head. A finite proof must eventually have another
+global head. For each possible such head, sum the
+minimum immediate numbers of continuing or new
+local rows from the present rows. Disallow a head
+with a row lacking a move. Every additional local
+row born on the way must also continue when this
+head is used, since all its globals are dark.
+Thus we may reject any proposed first barrier
+step whose new rows plus even the smallest exit
+sum exceed the cap. This explains the check in
+the program without requiring the examples of
+\sect{sec:seven} as special inputs.
+
+\paragraph{Closing a partial graph.}
+Use $\max(n,\sum_i k_i)$ for a state with $n$
+local returns and children of costs $k_i$. For
+the node variant replace the sum by a maximum.
+In the graph explored so far admit finite trees
+twice. First allow an unexplored state to finish
+at its current count. Then require a genuine
+finish on empty demands or a discharging move.
+In each calculation start without any other
+evidence and propagate a cost only from known
+child proofs, improving by smaller cost. Ignore
+costs above $k$. The first minimum is a lower
+bound and the second an upper bound, with infinity
+for no tree under the cap. On disagreement expand
+the unproved leaves of a first minimizing tree.
+At least one exists, and a finite graph permits
+only finitely many expansions. Ties may favour
+shorter trees without changing the minimum cost.
+
+The implementation checks each returned witness
+by separate long normalization on the original
+inputs. \texttt{EMPTY\_AT\_CAP} excludes just the
+specified budgets through $k$. On a work or recursion
+limit the answer is \texttt{UNKNOWN}. None of these
+checks supplies a stopping value for unrestricted
+$k$ by itself.
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -12800,6 +13601,38 @@ and 1,645 types through eight arrows and
 order five. This tests local scans, merging
 and the arithmetic. It does not test the
 whole lifting or interval construction.
+\item \pinref{sharp_returns.py}{\texttt{sharp\_returns.py}}
+checks the slot count on 3,906 lists of arities
+and the growth estimate on 100 arrow budgets.
+It checks both sides of the cut threshold when
+positive on 49 examples and compares node and
+cut costs on five further lists. It compares all
+the 45 before and 24 inside callback values for
+$B_2\to B_1\to o$ with the independent closure
+of \pinref{rows.py}{\texttt{rows.py}}.
+\item \pinref{listed_weights.py}{\texttt{listed\_weights.py}}
+checks the deferrals on all subsets of the five
+and fifteen records for one and two callbacks.
+It checks 3,390 raw supplies against the predicted
+individual successes. It tests both sides of the
+positive thresholds on top-weight lists for
+arities $(1),(2),(1,1),(1,2)$, with 270 original
+witness trials. At three and four callbacks it
+checks the two displayed terms on all 54 and 233
+records respectively, without a lower-bound search.
+\item \pinref{bounded_returns.py}{\texttt{bounded\_returns.py}}
+finds cut cost two in the repeated-call example
+of \sect{sec:opposed}. For the first member of
+Proposition~\ref{prop:seven} it finds four at one
+node and seven across cuts. The original work
+allowance did not settle these tests. With the
+filters in \sect{sec:program} and allowance
+$2{,}500{,}000$, the last positive search expanded
+284 states. \pinref{budget_reference.py}{\texttt{budget\_reference.py}}
+compares the optimized search with explicit subsets
+of probes and exact column identification in 59
+smaller cases. The two agree, including 19 rejections
+at the given cap. They share the argument tables.
 \end{itemize}
 \endgroup
 
@@ -12883,6 +13716,9 @@ Hexagon 2612.02069v1, 2026, Theorem 1.6 and Corollary 1.7.
 \projref{research/fixed_target/FixedAll.lean\#L47}{classification},
 \projref{research/fixed_target/FixedWordChild.lean\#L152}{product at $J$}
 and \projref{research/fixed_target/FixedWordTarget.lean\#L303}{transfer from $J$}.
+\bibitem{operation} TLCA 21 research project.
+\projref{research/stretch-operations.md}{One operation per callback}
+and \projref{formal/StretchWidthBound.lean}{the Lean width result}.
 \bibitem{queue} TLCA 21 research project.
 \projref{paper/queue-five.pdf}{Fifth-order matching by binary queues}
 and \projref{research/queue_five/QFMachine.lean\#L46}{the Lean machine theorem}.

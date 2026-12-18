@@ -18,6 +18,37 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**Sharp counts independent of the word proof.** [Theorem 34.1](order-five-j.pdf#page=132)
+gives the exact worst cost f for one request. In a callback,
+sort the slot arities from largest to smallest. Count one node,
+then all arms, then all pairs of successive arms, down to the
+last slot. Add the counts per global and take the maximum.
+With l arrows in A, **(1+f)⁵ ≤ 4ˡ**, with sharp exponential rate.
+The [tests](sharp_returns.py) include the forcing input. In the
+general depth estimate one can replace M by 1+f. A callback with
+four binary slots changes M from 109 to 16.
+
+**An exact budget for every list size.** [Theorem 35.1](order-five-j.pdf#page=134)
+takes one parameter with m callbacks, each receiving one operation
+of any positive arity. With a spare, add the q largest weights
+in the theorem. For m = 1, 2, 3, 4 the worst budgets over all q
+are **2, 16, 102, 652**. These count the original request index.
+The paper also gives the answer with indices forgotten, and the
+pure variant with one extra ground argument always supplied
+a miss. See the [weight calculator](listed_weights.py).
+
+**Checking a budget.** [Theorem 36.1](order-five-j.pdf#page=137)
+bounds the depth from q and a given k independently of all
+arities. Each proof has at most q+k leaves carrying tests. After
+redundant reads are removed, a local variable without a hit is
+needed only at a fork. [The program](bounded_returns.py) searches
+prepared lists at a chosen cap. It gives a term and its least
+budget through the cap, `EMPTY_AT_CAP` or `UNKNOWN`. A separate
+normalizer checks successes. A [direct implementation](budget_reference.py)
+agrees on 59 small cases using the same input tables. The program
+finds the exact costs four at one node and seven across branches
+on the three-request example below. It does not set a general cap.
+
 **A direct count for every list at J.** Theorem 23.14 and Corollary
 23.15 give a proposed primitive recursive bound, computed before
 testing any payment tree. In the final diagram one call can pay
@@ -164,6 +195,10 @@ bibliography and needs no other local files.
 ```sh
 SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B bounded_returns.py
+python3 -B budget_reference.py
+python3 -B sharp_returns.py
+python3 -B listed_weights.py
 python3 -B origins.py
 python3 -B one_class.py
 python3 -B removal.py
@@ -192,8 +227,24 @@ The last command gives order 5, size 29, five packed slots and
 the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
 For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
-The experiments test parts of the proof. [Section 34](order-five-j.pdf#page=132) gives the scope.
-They do not implement the entire decision. For the original derivation
+The experiments test parts of the proof.
+[Section 37](order-five-j.pdf#page=140) gives the scope.
+
+For a prepared list, run this example from the same directory.
+Here `g` is the free observer and the unknown takes one parameter
+of its type. A cap of zero excludes the list. At one the program
+builds a pure witness. The Python files need [the typed normalizer](../check.py).
+
+```sh
+python3 -B - <<'PY'
+from bounded_returns import BEFORE, G, g, run
+for k in (0, 1):
+    r = run([G], [(BEFORE, [g])], k, pure=True)
+    print(k, r.status, r.minimum)
+PY
+```
+
+This does not implement preparation of general equations. For the original derivation
 see [the two passes](two_pass.md), [stopping words](cut_bound.md)
 and the [three corrections](two_pass.md#7-checks-and-review-questions).
 The paper consolidates these steps and takes precedence over the
