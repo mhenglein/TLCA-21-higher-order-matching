@@ -18,6 +18,16 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**Why the choice of answer matters.** [Theorem 37.1](order-five-j.pdf#page=141)
+gives six fixed requests and **one branch** with a successful answer
+at every depth. From depth three on, no single substitution for
+the locals of the displayed answer takes it to any other such cut.
+Even independent replacements at each written use fail. Changing
+one arm gives answers that do shorten this way. This rules out
+one stopping rule. The starting list itself has a short solution.
+See [typed checks](one_branch.py) and the earlier [different-branch
+example](lags.md). The proof does not use the interval calculation.
+
 **Sharp counts independent of the word proof.** [Theorem 34.1](order-five-j.pdf#page=132)
 gives the exact worst cost f for one request. In a callback,
 sort the slot arities from largest to smallest. Count one node,
@@ -197,6 +207,7 @@ SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
 python3 -B bounded_returns.py
 python3 -B budget_reference.py
+python3 -B one_branch.py
 python3 -B sharp_returns.py
 python3 -B listed_weights.py
 python3 -B origins.py
@@ -228,7 +239,7 @@ the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
 For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
-[Section 37](order-five-j.pdf#page=140) gives the scope.
+[Section 38](order-five-j.pdf#page=144) gives the scope.
 
 For a prepared list, run this example from the same directory.
 Here `g` is the free observer and the unknown takes one parameter

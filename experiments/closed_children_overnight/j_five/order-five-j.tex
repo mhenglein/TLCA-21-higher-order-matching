@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/82a84bcc04e2eb70720284f53256c4dd1a60d7fb/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/f83a68765c4b941ace99019bc2b816c175684f7d/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -213,9 +213,9 @@ tests. After the short proofs in \sect{sec:opposed},
 \sect{sec:batch} lowers the height by tracking
 all final returns together. It uses none of
 the preceding refinements.
-\item Sections~\ref{sec:arity}--\ref{sec:kernel}
-give sharp counts and a program for checking a list
-at a specified budget, independent of the word calculation.
+\item Sections~\ref{sec:arity}--\ref{sec:onebranch}
+give sharp counts, a search at a specified budget and
+a limit on shortening a solution, independently of the word proof.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -13374,6 +13374,356 @@ specified budgets through $k$. On a work or recursion
 limit the answer is \texttt{UNKNOWN}. None of these
 checks supplies a stopping value for unrestricted
 $k$ by itself.
+\newpage
+\section{A limit on shortening one branch}\label{sec:onebranch}
+
+At successive nodes of a proof one can try to delete
+the intervening calls. Keep the globals. For each
+local of the later body choose one term of its type
+over the earlier locals, globals and spare. Substitute
+these terms simultaneously, avoiding capture. Is
+there always some pair of cuts far enough down a
+single branch where this works for every later
+answer? The next example rules this out. It builds
+on the \pinref{lags.md}{comparison of three words}
+which gave incomparable cuts on different branches.
+
+\begin{theorem}\label{thm:onebranch}
+Six fixed before requests for one unknown of order
+five admit a sequence of moves of \sect{sec:returns}
+along one branch, with cuts $L_n$ after $n$ calls.
+Every menu is inclusion-minimal. At every cut there
+is a specific successful body $M_n$. For $n,m\ge3$
+substituting for the locals of $M_m$ can give a
+solution of $L_n$ only if $m=n$. This holds even
+with arbitrary higher calls in the replacements.
+Each local of $M_m$ can have just one written use.
+
+Every finite prefix extends to a successful proof.
+If we change one arm of the final operation in
+the family of bodies, all the cuts still succeed
+and substitution then works for every $m\ge n$.
+\end{theorem}
+
+Thus no well-quasi-order along all such branches
+can justify deletion by this test on arbitrary
+continuations. In fact the initial list has an
+answer without any of the repeated calls. The
+example gives no lower bound on a shortest answer.
+It is independent of the decision on words.
+
+\subsection{Six supplies}
+
+Use $S=B_1$, $F=B_4$ and
+\[
+ C=F\to S\to S\to S\to o,\qquad Y=C\to o,\qquad
+ E=(B_6\to o\to o)\to o .
+\]
+Write $\pi_0,\pi_x,\pi_a,\pi_d$ for the four
+projections in order, $D$ for a miss of the
+indicated arity and $Kz=\lambda w.z$ with fresh $w$.
+The globals are $y:Y$, $e:E$, a relay
+$r:F\to S\to S\to S\to C\to o$, and $z,b:o$.
+The relay always gives $r\,f\,x\,a\,d\,c=c\,f\,x\,a\,d$.
+The argument $b$ always supplies the spare.
+The orders of $C,Y,E,r$ are $3,4,4,4$, respectively.
+
+Name the requests $U,T,A,B,C',V$ and use $q_t:B_6$
+for selection of the arm of $t$ in this order.
+On $U,T$ take $e\,c=g\,(\lambda v.c\,q_t\,v)$
+and $z=b$. On the other four take $e\,c=c\,q_t\,b$
+and $z=g\,I$. These are the sole sources on their
+respective requests. Use the following dark values
+of $y$. In the second line $P_j$ depends on $c$.
+\[
+\begin{aligned}
+ y_U\,c &=c\,D\,I\,I\,I,& y_T\,c&=c\,\pi_0\,D\,D\,D,\\
+ y_A\,c=y_B\,c=y_{C'}\,c&=c\,\pi_0\,P_x\,P_a\,P_d,&
+ P_j&=\lambda w.c\,\pi_j\,u_x\,u_a\,u_d,\\
+ y_V\,c&=c\,D\,(K(c\,\pi_x\,I\,I\,I))\,I\,I,&
+ u_i&=\begin{cases}K w&i=j,\\I&i\ne j.\end{cases}
+\end{aligned}
+\]
+In the formula for $P_j$ the $u_i$ are inside the
+scope of $\lambda w$. All the terms to be tested use
+only the formal parameters. The product of \cite{fixed}
+can conjoin the tests into one equation at $J$.
+
+\subsection{An expanding list with a fixed past}
+
+Each call of $y$ introduces four locals $f_i,x_i,a_i,d_i$.
+Number the newest block $1$, the oldest $n$. Thus
+an existing subscript increases by one at each step.
+Define four words on the unary locals. Use composition
+with the first letter outermost.
+\[
+\begin{array}{c|l}
+ A& x_1 a_1\ x_2 a_2\ \cdots\ x_n a_n\\
+ B& x_1 d_1\ x_2 d_2\ \cdots\ x_n d_n\\
+ C'& a_1 d_1\ a_2 d_2\ \cdots\ a_n d_n
+               \quad\text{with insertions below}\\
+ V& x_1 x_2 \cdots x_n
+\end{array}
+\]
+On $C'$ put $x_i$ immediately after pair $i+\delta_i$
+with ties settled by increasing $i$, where
+\[
+ \delta_i=2\text{ if }i=n-2,\qquad
+ \delta_n=0,\qquad \delta_i=1\text{ otherwise}.
+\]
+For instance $C'$ at $n=4$ is
+$a_1d_1\,a_2d_2\,x_1\,a_3d_3\,a_4d_4\,x_2x_3x_4$.
+Deleting block 1 gives the preceding four words
+after renumbering. In particular the unique delay
+of two stays attached to the same old block once
+it exists.
+
+The following moves start at the six global rows.
+Call the current source of a return its index,
+the unary letter supplying $p$. Give the row with
+global source $z$ the index at the end of its word.
+For $U,T$ always use just the quiet tuple in their
+displayed application. For $A,B,C'$ list in order
+those unary letters of the new block which precede
+the row's index in the new word. Use the following
+menu for this list $J_0$.
+\begin{enumerate}
+\item Continue at $\pi_0$ with $I$ on $J_0$ and
+$D$ elsewhere on the three unary slots.
+\item For each $j$ in $J_0$ take a fresh return
+with $\pi_j$, a constant hit at $j$, identities
+on the earlier members of $J_0$ and misses on
+the other unary slots.
+\end{enumerate}
+For $V$ always continue at $(\pi_x,I,D,D)$
+and take a fresh return at $(D,Kp,D,D)$.
+On every fresh return erase the old source.
+
+\paragraph{Sufficiency and minimality.}
+For $A,B,C'$ the fresh test makes $P_j$ transmit
+or give a hit inside. For a before callback its
+shift at $w=p$ hits. Hence $P_j$ is literally the
+identity before. In fact a normal form on $w$
+whose erasure returns $w$ can only have head $w$.
+We used monotonicity to give the other slots $I$.
+Thus all the slots dominate those of the continuation.
+For $V$, the fresh test makes the shifted callback
+start at $x$ or be constantly $p$. The latter case
+is possible only inside. The former forces the
+same root before erasure, so the constant supplied
+at $x$ gives the result on $\pi_x,I,I,I$.
+
+To omit the continuation, put $b$ at the main arm
+of $f$ and $j\,b$ in each guard arm $j$ for $A,B,C'$.
+Here $j$ denotes the corresponding unary formal.
+For $V$ take $x\,b$. To omit a fresh test at $j$,
+put $j\,s$ in the main arm and $b$ in guard arm
+$j$, keeping the other guard arms as above.
+Use $s=g\,I$ before and $s=p$ inside. The guard
+at $j$ misses. For $V$ take $f\,b\,s\,b\,b$.
+These countertests meet every remaining condition
+and fail the application. The sole quiet tests on
+$U,T$ are necessary by the constant miss.
+This minimality tests the implication on all
+denotable callbacks, independently of later syntax.
+
+\paragraph{Exact rows.}
+Every return has $I$ at every earlier letter of
+its word. The global row has $I$ throughout that
+word. On $V$ each such earlier $x_i$ also has
+$f_i=\pi_x$. These properties persist under the
+moves. For each letter there is at least one
+\emph{exact} return with every other unary outside
+its preceding letters and its own hit missed.
+Old exact rows continue exactly. To get the exact
+row at a new letter, start with the exact row
+at the first old index following it, allowing the
+global endpoint. That old hit is erased and the
+new tuple supplies exactly the preceding new letters.
+On $V$ the newest exact row can have every $f_i$
+missed. Use the preceding newest such row or the
+initial global row at the first step. We will
+use just these exact rows and the $U,T$ rows
+for the impossibility.
+
+\subsection{The two bodies}
+
+At cut $L_n$ use $e\,(\lambda q\,v.q\,N_U\,N_T\,
+ N_A\,N_B\,N_{C'}\,N_V)$. The arms are as follows.
+\begin{itemize}
+\item $N_U$ applies all the unary letters to $v$
+in one composition. $N_T$ applies the $f_i$ in
+order to $v$ by composing $\lambda w.f_i\,w\,b\,b\,b$.
+\item $N_A,N_B,N_{C'}$ are the three words applied
+to $z$.
+\item $N_V$ applies the composition of
+$\lambda w.x_i\,(f_i\,b\,w\,b\,b)$ for $i=1,\ldots,n$
+to $z$. In the second family simply apply the
+word on $V$ to $z$.
+\end{itemize}
+Use the empty compositions for $n=0$. For a single
+written use first bind aliases of the blocks in
+turn with $r$, passing each of the four old names
+once in long form. Use only the aliases in the arms.
+This defines $M_n$ with the first choice at $V$.
+The relay reduces to these formulas at every
+assignment. Each block passed to $r$ can use
+the previously bound aliases after replacement.
+Inlining them successively still gives one term
+per local, independent of every binder in $e$.
+
+Both versions work by the row properties. On the
+first two requests the respective compositions
+return $v$, on every other row the first hit or
+the endpoint suffices. This proves extendibility.
+In the second family, to go back from $m$ to $n$
+put $I$ at the unary letters of the $m-n$ newest
+blocks, $\pi_0$ at their selectors, and use the
+old variables with subscripts shifted down on
+the other blocks. This works by restriction of
+the words. It remains to exclude every replacement
+in the first family.
+
+\subsection{Why the first letter cannot slide}
+
+Consider any replacement taking $M_m$ to a
+solution of $L_n$. Collapse extra open names
+to functions ending in the spare if needed.
+It suffices to consider terms on precisely the
+old locals and the globals. Use capital letters
+$X_j,A_j,D_j$ for the unary letters of $M_m$.
+Here $D_j$ is a letter, distinct from a miss $D$.
+
+\begin{lemma}\label{lem:printone}
+Every capital letter implements one word on the
+old unary letters, common to all the exact returns.
+On each of $A,B,C'$ the first occurrences after
+printing those words must start with the entire
+corresponding word at size $n$. The word for
+$X_1$ must start with $x_1$.
+\end{lemma}
+\begin{proof}
+The arm at $U$ forces every unary implementation
+to transmit. The arm at $T$ forces each selector
+implementation to be $\pi_0$. Indeed a term on
+fresh ground arguments either projects or has a
+fixed head which cannot return the fresh $v$.
+These continuations are independent of that
+binder. Both conclusions persist on erasure.
+
+The erased global tuple at $U$ is below the
+erased tuples of $A,B,C',V$ inside. For $y$,
+a hit at $D,I,I,I$ implies a word of the unary
+slots ending at $p$, since a reached $f$ would
+miss. In each $P_j$ such a word returns the
+argument at any used $j$. The constant used by
+$y_V$ at $x$ gives $p$. Thus the other applications
+also hit. The remaining globals satisfy the
+comparison directly.
+
+Normalize each unary implementation with the
+erased globals at $U$, leaving the old locals
+and its ground input free. The result must be a
+word of unary locals ending at that input.
+Indeed all $f_i$ are missed on $U$ and every
+unary is $I$. By tree extension as in
+Lemma~\ref{lem:commonleaf}, this same word up
+to firsts holds on each other indicated dark tuple.
+Treat the ground input as an additional nullary
+slot. There is no $b$ leaf to extend on this path.
+Each exact return on the three words now forces
+the required next letter. It alone hits, with
+only the preceding letters transmitting. This
+proves the prefix assertions.
+
+Compare the erased $T$ with the newest exact
+return of $V$ having all $f_i$ missed. Their
+environments are related by $\perp$ of
+\sect{sec:disjoint}. For $y$ a hit at $T$ needs
+a callback with root $f$ or $p$. A related
+callback giving a hit at $V$ is impossible by
+Lemma~\ref{lem:opposed}, since the initial $f$
+at $V$ is missed. At $e$ the first side is dark
+constant $b$, the relay is the same pure term,
+and at every old local at least one side misses.
+Consequently the first selector of $M_m$ cannot
+give a hit on the second arm at this return,
+even giving that arm $p$ and the others $b$.
+On $T$ it selects the first arm, so give just
+that arm $p$ there. Corresponding arguments are
+related. Hence $X_1$ must itself supply the
+hit on this return. Only $x_1$ hits there and
+every other unary misses.
+\end{proof}
+
+\subsection{Why the last delay fixes the length}
+
+Use $\Delta_j$ for the delays at size $m$.
+Consider printing on $A$ and $B$ in rounds, with
+shared $X_j$ first and then the separate letters
+$A_j,D_j$. For each $i$ the first printing of
+$x_i$ on either word must be in a shared $X_j$.
+Indeed until that printing neither word can have
+printed $a_i$ or $d_i$. Each requires $x_i$
+first and forbids the other word's private letter
+until finished. A first printing in $A_j$ or
+$D_j$ would already print $x_i$ on $C'$ before
+$a_i$ could be present. All earlier letters on
+$C'$ come from earlier rounds or the current pair,
+with $X_j$ only later. This also applies to any
+earlier part of the same implementation. Order
+$A_j$ before $D_j$ when comparing the two private
+parts.
+
+Denote that shared round by $r_i$. We have
+\[
+ r_1=1,\qquad r_1<r_2<\cdots<r_n,\qquad
+ r_{i+\delta_i}\le r_i+\Delta_{r_i}.
+\]
+The first equality is Lemma~\ref{lem:printone}.
+Consecutive first printings require the two
+different private letters in between. A common
+word cannot provide them. For the inequality
+consider $X_{r_i}$ on $C'$. By this occurrence
+of $x_i$ that word must already have printed
+$a_{i+\delta_i}$. It can only have come from
+rounds through $r_i+\Delta_{r_i}$. If the
+corresponding shared round were later, neither
+of the first two words could yet have printed
+that private letter. This proves the inequality.
+
+At $i=n-2$ a difference of at least two is
+required. Thus $r_{n-2}=m-2$, the sole double
+delay. Every earlier increase from $r_1$ to
+$r_{n-2}$ is at most one by the same inequality.
+Hence $m=n$. This proves Theorem~\ref{thm:onebranch}.
+
+For example at $n=3,m=4$ the first shared round
+has to be 1 by $V$ but 2 by the delay. With
+only the three word comparisons one could just
+skip round 1. In this construction the fourth
+comparison comes from an actual before requirement
+and a return. It is not an extra condition on the
+syntax of substitutions.
+
+\paragraph{No free split at the cuts.}
+Even a preliminary ground query on all the old
+locals and globals cannot bypass this example by
+selecting different holes on the dark rows.
+Suppose a query on two holes selects a hole on
+all erased active assignments and gives a hole
+or $p$ on the returns. Normalize at the six dark
+global tuples with the locals and holes free.
+None of the six roots is $b$. Those at $T,U$
+must agree by relatedness, since $y_T,y_U$
+demand incompatible roots for two hits of
+related callbacks. Those at $U,A,B,C',V$
+agree by the comparison in
+Lemma~\ref{lem:printone}. A local root fails
+on $T$ or $U$. Thus one common hole is selected
+everywhere. This argument still permits changing
+the continuation, as the second family does.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -13633,6 +13983,19 @@ compares the optimized search with explicit subsets
 of probes and exact column identification in 59
 smaller cases. The two agree, including 19 rejections
 at the given cap. They share the argument tables.
+\item \pinref{one_branch.py}{\texttt{one\_branch.py}}
+checks the example of \sect{sec:onebranch} by
+long normalization and a separate ground model.
+There are 60 initial tests through four calls and
+3,117 tests at cuts through five calls. For the
+initial tests the model uses a 600,000-step limit,
+since $C'$ at four calls exceeded 200,000.
+The ten products use normalization only.
+There are 128 tests for deletions of individual
+menu entries. The \pinref{lags.py}{word comparison}
+with the additional first-position requirement
+admits just the diagonal on the 100 ordered
+pairs of sizes from three through twelve.
 \end{itemize}
 \endgroup
 
