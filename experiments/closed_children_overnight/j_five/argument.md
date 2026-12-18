@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Several parents in a passing interval.**
+[Integer positions](integer_points.md)
+allow a payment to use the very gap whose
+creation requires the payment. The [checks](integer_points.py)
+include 26,244 pairs of orders and deadlines.
+See the conditions on guards and emissions.
+
 **Two probes for one site.**
 [Finding the placement](locate_site.md)
 weakens the one-parent restriction below.

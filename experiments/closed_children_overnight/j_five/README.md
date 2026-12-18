@@ -1,5 +1,13 @@
 # Order five at a fixed target
 
+**Passing calls without a selector.**
+[Integer positions](integer_points.md)
+give a decision test for one interval where a
+gap can come from several unrelated places.
+Coverage uses the stated order and guard
+conditions. The proof uses the tree automata
+of Demri and Quaas.
+
 **Locating a shared site.**
 [Two copies of a call](locate_site.md)
 can distinguish the first uses of one slot
