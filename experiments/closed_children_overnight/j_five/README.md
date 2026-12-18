@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**Two readings per mark with any number of other words.**
+[The count](outside_words.md) now allows a gap to be
+read also on words where a direct replay would change
+the order. [Supplying the other words](copy_regions.md)
+uses independently ordered copies of whole regions.
+This requires passing and a bound on all entry gaps,
+besides the conditions on the syntax reduction.
+See [the ordering checks](copy_regions.md#7-checks)
+and [the counting checks](outside_words.md#5-checks).
+
 **Arbitrary nesting on two ordered words.**
 [Replaying a suffix](suffix_copies.md) removes the
 width hypothesis for passing intervals with two
@@ -644,11 +654,11 @@ PY
 
 ## Where to resume
 
-Extend [the suffix argument](suffix_copies.md#4-inside-one-gap)
-to the other readers where a repeated gap lies
-outside the old one. Can a simultaneous earlier
-copy on those words restore their input orders?
-Then address shortening and the number of entry
+A mark with three readings may have two on
+one side of the [return cut](outside_words.md#with-a-return).
+Can that group be covered on those two readings
+while preserving the comparison on the other?
+Also address shortening and the number of entry
 gaps at the next interval.
 
 Check [combining separate schedules](one_line.md#6-combining-all-the-writings)

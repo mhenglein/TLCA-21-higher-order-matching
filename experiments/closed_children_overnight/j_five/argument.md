@@ -4,6 +4,13 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Gaps can have additional readers.**
+[Supply from the other words](copy_regions.md) and
+[a count for two readings per mark](outside_words.md)
+handle a return that would change a slot order
+elsewhere. See the [supply checks](copy_regions.py)
+and [counting tests](outside_words.py).
+
 **Two ordered words with unbounded opposition.**
 [Replaying from a later start](suffix_copies.md)
 bounds the first payments inside one placement
