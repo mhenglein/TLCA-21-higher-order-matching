@@ -788,6 +788,8 @@ is intended.
 In using the word calculation keep [the piece number
 in the prefix filter](piece_filter.md). A name alone
 can hide the loss of a later requested occurrence.
+Keep one [reference piece through a scan](reference_piece.md).
+The first reading can move earlier across a placement.
 
 From the repository root, with Python 3.9 or later, run
 

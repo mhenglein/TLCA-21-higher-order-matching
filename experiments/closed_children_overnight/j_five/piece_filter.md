@@ -64,8 +64,8 @@ strictly before the first such mark.
   piece starting with a repeat of x is not silently
   made empty. Once an index has already been used
   there is no second emission at this repeated x.
-* Between intervals use the corresponding piece for
-  each part split at a bounded selection. Prefix
+* Between intervals keep the [corresponding piece](reference_piece.md)
+  through all parts of a bounded scan. Prefix
   copies scan through the common part. In a join,
   use whole pieces up to the first set flag or new
   mark of this label. At a set flag append the

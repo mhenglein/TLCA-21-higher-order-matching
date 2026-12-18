@@ -204,10 +204,11 @@ Do **not** discard a later occurrence just
 because the same gap occurs on an earlier
 piece. Through an ordinary interval keep
 each unselected old occurrence on its piece
-up to its cut. Through a bounded scan we
-can partition at the selected positions,
-retaining all pieces between them, each with
-its input piece indicated. The orders within
+up to its cut. For the J calculation, through
+a bounded scan [keep one track per input
+piece](reference_piece.md). Refine entries
+at the selected positions inside that track.
+The orders within
 a final word are compared in the order of
 its pieces. A gap has at most one first
 reading per piece. A piece can have copies,
@@ -373,9 +374,11 @@ trigger. If that reading survives a scan
 then so does its reference in the same
 piece. Use a fresh position with no
 other cut or bounded selection inside
-the new block. If a scan partitions an
-old piece, the reference and this new
-block are on the same side. At a join
+the new block. The displayed first reference
+may have moved earlier across a selection.
+The [corrected piece rule](reference_piece.md)
+keeps all the intervals from one scanned
+piece together for this comparison. At a join
 follow the contributing piece with its
 own order on every copy. Thus every
 surviving physical reading of the mark
