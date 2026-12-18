@@ -213,6 +213,9 @@ its pieces. A gap has at most one first
 reading per piece. A piece can have copies,
 but two unrelated input pieces never need
 to be mixed inside one output piece.
+In particular apply the [prefix filter](piece_filter.md)
+on the corresponding pieces, even for a name
+also seen on an earlier one.
 Record the finite ancestry relation on
 pieces through these operations. Within
 an ordinary interval it just follows the

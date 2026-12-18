@@ -439,7 +439,7 @@ them.
   demand. A real clip can leave more of
   P temporarily, or the copy can stop
   earlier. On the projected positions at
-  exit the two presence tests are exactly
+  exit the two [presence tests per piece](piece_filter.md) are exactly
   as in the old calculation. The original
   upper flags can be retained, using the
   clearing rule on a shortened word where

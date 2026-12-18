@@ -247,9 +247,15 @@ Use the orders and supports of the finite family
 of gap names that will be kept. For each pair use
 these tests on **each kept point type**.
 
-1. A position in P must have a position in W.
+1. A position in P must have a position in W
+   in the **same piece**.
 2. To clear a flag on a real word permitted to
-   shorten, require also the converse.
+   shorten, require also the converse per piece.
+
+Use [the piece and name together](piece_filter.md)
+throughout these comparisons. Keep repeated names
+on separate pieces and pad missing final pieces of P
+with empty lists.
 
 For 1, comparability implies P is a prefix of W
 on that family. For 2 they have the same gap list.

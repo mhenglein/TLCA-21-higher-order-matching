@@ -785,6 +785,10 @@ is intended.
 
 ## 7. Checks and review questions
 
+In using the word calculation keep [the piece number
+in the prefix filter](piece_filter.md). A name alone
+can hide the loss of a later requested occurrence.
+
 From the repository root, with Python 3.9 or later, run
 
 ```sh
