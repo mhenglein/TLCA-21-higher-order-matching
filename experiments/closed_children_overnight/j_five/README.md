@@ -1,5 +1,15 @@
 # Order five at a fixed target
 
+**Locating a shared site.**
+[Two copies of a call](locate_site.md)
+can distinguish the first uses of one slot
+at different positions. The return bound
+now permits crossing sites with no readings
+confined to U, or with the stated selector.
+An [earlier slot](locate_site.md#a-miss-under-g-and-an-earlier-answer)
+can answer even when that slot is missed
+under g. Exit and some mixed cases remain.
+
 **A return bound for simultaneous choices.**
 [The order-five argument](bounded_choices.md)
 gives a sufficient computable bound under the

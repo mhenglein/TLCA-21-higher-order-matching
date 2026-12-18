@@ -4,6 +4,14 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Two probes for one site.**
+[Finding the placement](locate_site.md)
+weakens the one-parent restriction below.
+The [examples](locate_site.py) include
+two first readings of one index in opposite
+orders. Some U-only readings can still
+defeat the test. The Exit condition remains.
+
 **A computable bound on the simultaneous returns.**
 [The input tests and proof](bounded_choices.md)
 use the Exit test and one parent per new gap
