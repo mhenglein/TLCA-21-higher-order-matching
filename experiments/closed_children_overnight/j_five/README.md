@@ -18,6 +18,14 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**First pass.** Sections 2–8 give a smaller count independent of
+the later word calculation. If the packed requests have r distinct
+values after shifting inside, at most `r+(r−2)2^(r−1)+1` calls per path
+need separate treatment for r ≥ 1. The first three bounds are 1, 3
+and 8. Even equal shifts can need different tests under the binder.
+See the [source and replay checks](origins.py). This count alone
+does not bound the length of the intervening sequences.
+
 **Separate results.** Section 24 gives a family with exactly
 `k³−1` local returns across a cut for `2k−1` initial requests,
 under the specified list rules. See [cut checks](cut_peak.py)
@@ -43,6 +51,7 @@ bibliography and needs no other local files.
 ```sh
 SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B origins.py
 python3 -B cut_peak.py
 python3 -B closed_paths.py
 ```
