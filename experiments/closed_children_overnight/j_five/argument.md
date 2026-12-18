@@ -4,6 +4,16 @@ Draft for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/i
 based on [947cac0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/947cac02b4c1243a24502b100711f39eeb9ccf7e).
 This is a separate investigation from the earlier calibration count.
 
+**Proposed general bound at J, for review.**
+[A blocked query gives a common path that can be read again](path_query.md).
+[Separate by the first wrong child](path_split.md) when the
+queries succeed. [Use actual entries first, then words](two_pass.md).
+This is a proposed ordinary proof, including the earlier
+decision on words with stops. It has no Lean verification.
+See the [checks and review questions](two_pass.md#7-checks-and-review-questions).
+
+## Earlier arguments
+
 **Packed heads and restart.**
 [The initial hole can be chosen on all continuing
 requests](packed_heads.md) when they use one restart

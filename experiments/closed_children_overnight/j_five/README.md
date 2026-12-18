@@ -1,5 +1,24 @@
 # Order five at a fixed target
 
+**Proposed proof for review, for J only.**
+[Two passes](two_pass.md) would give a computable sufficient
+bound on simultaneous local returns for the identity child
+`J = λg.g (λv.v)`, with arbitrary uses of unknowns of order
+at most five. First count the [failed address queries](path_query.md)
+and [split the remaining disagreements](path_split.md).
+This needs at most `q + (q+1) 5^q` bounded joins on a path
+for q packed requests. Then use the
+[word decision with stops](cut_bound.md) on the resulting
+expression. The join count alone does not bound the returns.
+See [the numerical bound](two_pass.md#6-decision-and-the-numerical-bound)
+and [the tests and open review questions](two_pass.md#7-checks-and-review-questions).
+The argument, including the word decision, needs independent
+review. There is no Lean verification here.
+
+## Earlier steps
+
+The scope and open questions below refer to each earlier step.
+
 **A test on the packed input alone.**
 [The first probe](packed_heads.md) is empty on all
 unbounded heads needed after taking the single prefix
