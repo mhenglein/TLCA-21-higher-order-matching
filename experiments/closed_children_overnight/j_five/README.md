@@ -18,6 +18,30 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**A proposed fixed height.** For a type A with l arrows,
+[Theorem 41.1](order-five-j.pdf#page=154) gives **t₅₁₂(65 + 2l)**,
+where t₀(x) = x and tᵢ₊₁(x) = 2^tᵢ(x). This bounds simultaneous
+local returns across a cut, even across branches. The number of
+exponentials now stays fixed as the type grows. The estimate is
+far too large for enumeration. This is an ordinary proof draft.
+It has no independent review or Lean verification.
+
+The new count starts with one successful history. It keeps the
+first position of each obligation on every word and traces later
+cuts back to their source. [Lemma 43.1](order-five-j.pdf#page=160)
+is the main new step to check. It must supply all the requested
+copies together, even where two words put them in different orders.
+[Section 44](order-five-j.pdf#page=164) uses those orders to count
+the obligations before building any diagrams. [Section 45](order-five-j.pdf#page=166)
+gives the arithmetic and a worked example. Earlier bounds stand
+separately if this improvement fails.
+
+The [test with two stops](phase_blocks.py) includes legal individual
+choices that give the wrong result on four of five words. The
+[return test](return_blocks.py) checks 225 orders and 2,025 comparisons
+after a join. The [counter and comparison checks](one_count.py) include
+480 small displays. These programs check parts of the argument.
+
 **Two requests can require exactly 4f.** Here f is the worst cost
 for one request at the given type. Taking the worst case over
 types with that value of f, [Corollary 39.2](order-five-j.pdf#page=150)
@@ -231,6 +255,10 @@ bibliography and needs no other local files.
 ```sh
 SOURCE_DATE_EPOCH=1797638400 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B one_count.py
+python3 -B one_count.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o'
+python3 -B phase_blocks.py
+python3 -B return_blocks.py
 python3 -B bounded_returns.py
 python3 -B budget_reference.py
 python3 -B one_branch.py
@@ -269,7 +297,9 @@ the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
 For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
-[Section 41](order-five-j.pdf#page=154) gives the scope.
+On the same type the proposed fixed-height count gives `t_512(93)`.
+[Section 45.3](order-five-j.pdf#page=168) and [Section 46](order-five-j.pdf#page=169)
+give the scope.
 
 For a prepared list, run this example from the same directory.
 Here `g` is the free observer and the unknown takes one parameter
@@ -950,7 +980,7 @@ Input occurrences and equality tests are counted separately.
 | Can two unary slots force exponential growth? | [Exactly `2^n+2n−1` local returns](reverse.md) in the original rules with n+1 before requests and one inside. [Checks](reverse.py) |
 | Can two unary slots force a quadratic peak with one before request? | [An exact quadratic minimum](incidence.md) of `n²−n+1` simultaneous returns from 2n requests for n ≥ 3. [Checks](incidence.py) |
 | Can the original search bound local returns using only the starting row count and order? | [No. Seven rows can force a peak of exactly `6k−1` returns](sharp.md) as callback arity k grows. [Checks](sharp.py) |
-| Arbitrary occurrences at J | [Two levels of tests](rows.md), [one continuing source](tokens.md), [two sufficient criteria](nested.md). The general number of local returns still lacks a bound. |
+| Arbitrary occurrences at J | [Two levels of tests](rows.md), [one continuing source](tokens.md), [two sufficient criteria](nested.md). The earlier notes left the general count open. See the [subsequent draft](order-five-j.pdf#page=154). |
 | Exact agreement on Church numerals in every pure context | [Decision through input order four](unbounded.md). This covers part of [issue 8](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/8), which has no input order bound. [Program](unbounded.py) |
 | Which sets of signed differences between two outputs can be tested? | [Exact criterion for pure inputs through order four](differences.md). Test that the integer gcd argument only uses nonnegative sums when printing witnesses. [Program for periodic tails](differences.py) |
 | Two prescribed positive lengths | [All minimal positive unequal pairs](positive.md), including the exact pair (1,2). [The pair (1,3)](chains.md) on pure inputs with at most three functional slots per callback. Check the wait at an early exit and the length bound over all chain witnesses. [Step tests](chains.py) |
@@ -987,6 +1017,13 @@ PY
 ```
 
 ## Where to resume
+
+Check [the new supply argument](order-five-j.pdf#page=160).
+At a return check that every requested block on both sides comes
+before the blocks supplying the restart. At a join check the same
+reserved parts on the older and newer words. In a smaller task,
+check which earlier comparisons must survive a new choice of copies.
+The calculator alone cannot establish any of those steps.
 
 For [the bound through several passing intervals](successive.md),
 check how an ordinary stop can leave a mark without
