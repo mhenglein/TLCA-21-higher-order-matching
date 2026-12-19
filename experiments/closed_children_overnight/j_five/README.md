@@ -18,29 +18,49 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
-**A proposed fixed height.** For a type A with l arrows,
-[Theorem 41.1](order-five-j.pdf#page=154) gives **t₅₁₂(65 + 2l)**,
+**Proposed sufficient bound for J.** For a type A with l arrows,
+[Theorem 46.1](order-five-j.pdf#page=169) gives **t₃₈₄(65 + 2l)**,
 where t₀(x) = x and tᵢ₊₁(x) = 2^tᵢ(x). This bounds simultaneous
-local returns across a cut, even across branches. The number of
-exponentials now stays fixed as the type grows. The estimate is
-far too large for enumeration. This is an ordinary proof draft.
-It has no independent review or Lean verification.
+local returns across a cut, even across branches. It also bounds
+total rows after identifying duplicate requests and the required
+depth of a solution. The height stays fixed as the type grows.
+The estimate is too large for practical search. The proof awaits
+independent review and has no Lean verification.
 
-The new count starts with one successful history. It keeps the
-first position of each obligation on every word and traces later
-cuts back to their source. [Lemma 43.1](order-five-j.pdf#page=160)
-is the main new step to check. It must supply all the requested
-copies together, even where two words put them in different orders.
-[Section 44](order-five-j.pdf#page=164) uses those orders to count
-the obligations before building any diagrams. [Section 45](order-five-j.pdf#page=166)
-gives the arithmetic and a worked example. Earlier bounds stand
-separately if this improvement fails.
+**How the new count works.** Track each obligation at its first
+position on each piece of a word. Split the pieces into regions.
+If different copies come first on different pieces, one comparison
+can already be settled before working on the remaining pieces.
+For a group read on k ≥ 1 pieces and a uniform bound r on final
+regions per task, [Proposition 47.2](order-five-j.pdf#page=172)
+uses at most **k! (2r)ᵏ⁻¹** representatives. This is a count of
+representatives in the proof, separate from the total return budget.
 
+The main steps to check are [simultaneous supply](order-five-j.pdf#page=160)
+and [separation of fresh copies](order-five-j.pdf#page=170).
+One fresh occurrence can come early in only one region. This needs
+the order of the actual runs at a split. Keeping just the old order
+of first positions would be insufficient. See the [two orders of
+three names](order-five-j.pdf#page=171) and [why a representative
+can need a different name](order-five-j.pdf#page=172).
+
+The [first-position test](physical_firsts.py) checks 1,920 scans
+on 640 displays, including saved pieces, stops and invisible costs.
+The [comparison test](threshold_rows.py) checks 818,828 choices
+on 382 groups. Of 252 cases from the two physical examples, 48
+needed finer regions for the comparison. The finite checks cannot
+prove the uniform supply of those regions. [Section 47.4](order-five-j.pdf#page=173)
+gives the examples and the limits of the tests.
+
+**Earlier arguments.** [Theorem 41.1](order-five-j.pdf#page=154)
+gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=160).
+The [earlier last phase](order-five-j.pdf#page=164) uses a different
+recursion. [Section 45](order-five-j.pdf#page=166) gives the arithmetic.
 The [test with two stops](phase_blocks.py) includes legal individual
 choices that give the wrong result on four of five words. The
 [return test](return_blocks.py) checks 225 orders and 2,025 comparisons
-after a join. The [counter and comparison checks](one_count.py) include
-480 small displays. These programs check parts of the argument.
+after a join. The [earlier comparison checks](one_count.py) include
+480 small displays. The variable-height proof in Section 33 is separate.
 
 **Two requests can require exactly 4f.** Here f is the worst cost
 for one request at the given type. Taking the worst case over
@@ -255,6 +275,9 @@ bibliography and needs no other local files.
 ```sh
 SOURCE_DATE_EPOCH=1797638400 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B physical_firsts.py
+python3 -B threshold_rows.py
+python3 -B threshold_rows.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o'
 python3 -B one_count.py
 python3 -B one_count.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o'
 python3 -B phase_blocks.py
@@ -297,8 +320,9 @@ the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
 For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
-On the same type the proposed fixed-height count gives `t_512(93)`.
-[Section 45.3](order-five-j.pdf#page=168) and [Section 46](order-five-j.pdf#page=169)
+For the same type, `threshold_rows.py` gives `t_384(93)` and
+`one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=168),
+[Section 47.4](order-five-j.pdf#page=173) and [Section 48](order-five-j.pdf#page=174)
 give the scope.
 
 For a prepared list, run this example from the same directory.

@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/68c9702e0446d0c04bde6e2d7787b3eb98cea0b6/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/8e3ff4114c61cb4e05a6b964dbfcb2a0a4508e75/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -86,8 +86,8 @@ gives an explicit bound from the type alone.
 Write $t_0(x)=x$, $t_{i+1}(x)=2^{t_i(x)}$.
 For $l$ arrows it suffices to use
 $t_h(65+2l)$ with $h=t_4(l+1)$.
-The new argument in Theorem~\ref{thm:once}
-proposes a fixed $h=512$ instead.
+Theorem~\ref{thm:threshold} proposes
+the fixed height $h=384$.
 We allow open and closed pure solutions, any
 repetitions and any number of unknowns.
 
@@ -115,7 +115,7 @@ classification.
 \newpage
 {\linespread{0.87}\small
 \let\oldaddvspace\addvspace
-\renewcommand{\addvspace}[1]{\oldaddvspace{0.28em}}
+\renewcommand{\addvspace}[1]{\oldaddvspace{0.22em}}
 \tableofcontents}
 \newpage
 
@@ -214,10 +214,10 @@ together.
 \item Sections~\ref{sec:arity}--\ref{sec:shared}
 give sharp counts, a search at a specified budget,
 a limit on shortening and exact decision tree costs.
-\item Sections~\ref{sec:once}--\ref{sec:fixedcost}
-count labels in a given history before forming
-diagrams. The main new step is simultaneous
-supply in Lemma~\ref{lem:phase}.
+\item Sections~\ref{sec:once}--\ref{sec:threshold}
+count labels before forming diagrams. Check
+simultaneous supply in Lemma~\ref{lem:phase}
+and separation in Lemma~\ref{lem:earlyleaf}.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -16162,6 +16162,520 @@ use abstract lists. They do not show that a
 matching instance forces any of these tables
 or verify the general induction.
 
+\section{First positions and the last phase}\label{sec:physical}
+
+We can do the last count by eliminating a single
+coordinate at each step. This avoids the central
+numerical recursion of \sect{sec:price}. The new
+argument uses the construction in Lemma~\ref{lem:phase}
+through the \emph{exit} of the phase under study.
+It needs a fact about which actual calls supply the
+positions. The statement of the repetition promise
+alone would be insufficient.
+
+\begin{theorem}[Proposed bound by deleting a coordinate]\label{thm:threshold}
+Under the conventions of Theorem~\ref{thm:tower}
+a sufficient budget at $J$ is
+\[
+                        \boxed{t_{384}(64+|A|)} .
+\]
+It bounds the total rows after the initial
+identifications, hence the simultaneous local
+returns across any cut. It also suffices for the
+ground-head depth. The bound applies separately
+to each unknown type $A$ of order at most five.
+\end{theorem}
+
+We give the proof in this section and the next.
+First we spell out which information about
+physical positions survives the repeated changes.
+
+\subsection{A common filling with extra occurrences}
+
+Temporarily give one name to a disjoint family
+of actual gap parts that must receive the same
+future filling. Do the same for copies of a
+passive identity for the purpose of recording
+its firsts only. Retain the actual parts and
+marks. In particular a passive family gives
+no permission to put an index there.
+Keep the types, directions and tables fixed.
+The following observation concerns the list
+of firsts and the aggregate data only.
+
+\begin{lemma}[Reading the firsts]\label{lem:parts}
+On each piece keep the first of each name
+separately. For a family keep its genuine
+presence, memberships and cost bits by union,
+separately at each relevant layer. These data
+suffice to continue with common subdivisions,
+placements, the prescribed prefix restrictions
+and joins, recording the firsts and unions of
+the result. Keep all individual passive
+obligations for the payment test. A real end
+token is required wherever the result depends
+on that end.
+\end{lemma}
+
+\begin{proof}
+At a subdivision put the same ordered subparts
+at every constituent. Each subpart has its
+first in the first constituent of that piece.
+All inherit the unions. Giving several disjoint
+families one filling takes the minimum of the
+firsts and the union of the unions.
+
+For a placement put its index at every
+constituent, even those with no ordered reading.
+On each whole word, the first of an index is
+the earliest among the piece firsts of the
+selected names for that index. Repeated
+placements of this index have no response.
+The same first probes therefore occur, in
+the same pieces and order. They give the
+same first emissions and the same stops.
+Unselected positions remain in order.
+The union at an index counts every placement,
+including those with no response. At a saved
+layer the selected parts are consumed without
+any emission. Use precisely the constituents
+present at that layer. No later birth can
+supply an earlier position.
+
+For an allowed prefix retain the earlier
+pieces and cut through the first of the last
+required name in the last retained piece.
+For an empty requirement use the empty prefix.
+A cut inside a subsequent insertion follows
+its leading trigger until the required child
+exists. This uses the prefix rule of
+\sect{sec:history}. A discarded first loses
+every later occurrence on that piece. A
+required end at $p$ must come from the actual
+token of Lemma~\ref{lem:tokenpay}. An indication
+of a later copy cannot establish such an end.
+
+At a join each chosen piece contributes its
+own firsts. In the concatenation an index
+is again read from its first on the whole
+word. The support of each contributing list
+is given by its firsts. Take the corresponding
+unions to add the new bits and memberships.
+Already charged bits survive even after all
+ordered readings disappear. A reservation uses
+the same physical parts at every saved layer
+where they occur, including unused surplus
+parts. This proves the assertion by induction.
+\end{proof}
+
+For instance take pieces $x_1\,q\,x_2$ and
+$x_2$, where $x_1,x_2$ have a common filling.
+Their lists are $x\,q$ and $x$. Keeping one
+first for the whole word would lose the
+second piece's evidence. Give $x_1$ just the
+left bit and $x_2$ just the right bit of an
+inclusion. Keeping the winner's bits on the
+first piece would miss the right bit there.
+A cut to keep just $x$ in the first piece
+must be made before $q$.
+
+In particular a redundant constituent can
+lie beyond the region of a promised first.
+Whenever a new position is used at a restart,
+its winning constituent must have the promised
+place. Any surplus on that piece is later and
+cannot fire. If its winner is cut away it
+cannot survive there. If the history is used
+again for a new counting task, first expand
+to the actual placements and give individual
+occurrences their own identities. This retains
+all comparisons already made, by taking firsts
+twice. No disjointness of the physical spans
+between first and last copies is assumed.
+
+\subsection{One early region per actual birth}
+
+Take a nonempty group $X$ of marks born in
+the phase $H_*$, with $k$ designated pieces
+of its exit. All of $X$ are read on all $k$
+pieces before changing the history. Use the
+minimal rows of $X$ on these pieces. Carry
+out \sect{sec:tracing} through $H_*$ itself.
+Ask for just \emph{one} copy of the final
+display. In particular, at every division
+use a separate leading calculation for each
+portion even if some of the orders happen
+to agree. Different projections use distinct
+calls. They may put placements in disjoint
+parts of the same gap.
+
+For $x\in X$ write $L_i(x)$ for the leaf of
+its original reading on piece $i$ in this
+exit forest. Write $f_i(x)$ for the first
+actual occurrence over its copies after the
+construction. These positions exist in exactly
+the old order on each piece. For each occupied
+pair of a piece and a leaf define the position
+\[
+       T(i,B)=\max_{x\in X,\ L_i(x)=B} f_i(x).
+\]
+Thus $T(i,B)$ is a real first. For an actual
+copy $a$ of $x$, write $a_i$ for its reading
+when present. Say it is early on $i$ if it
+is present and $a_i\le T(i,L_i(x))$.
+
+\begin{lemma}[Separation of fresh occurrences]\label{lem:earlyleaf}
+In this construction all early readings of any
+one actual $a$ belong to the same original
+leaf. There need not be any early reading.
+\end{lemma}
+\begin{proof}
+Suppose two assigned leaves differ. Follow
+their paths down to the first separation,
+including divisions whose common parent was
+suppressed because of an end. We verify that
+a call with both readings cannot be early on
+both sides. At each division use the whole
+leading supply on a side, including the firsts
+of every member of $X$ assigned there on the
+reader in question.
+
+\paragraph{A list of regions.}
+The priority construction of \sect{sec:combineblocks}
+uses disjoint runs. A fresh mark comes from
+one run. In every other region a reading
+from that run is removed on a terminal
+projection or follows the whole leading
+supply there. This follows from the order
+of the input groups and the fact that every
+ordered emission stays in its trigger's
+insertion. On a passing parent with children
+we use the same rule inside its block.
+An exterior copy already loses at the
+earlier division. This treats the top list
+and the old nested lists. An unopened leaf
+gives no further separation.
+
+\paragraph{Open intervals and distinguished keys.}
+At the division in \sect{sec:exposeall} the
+extra gap puts the leading projected group
+first at each portion. Own positions on the
+central readers are later or removed. On
+the exterior readers they win over the extra
+gap. These assertions apply to firsts by
+Lemma~\ref{lem:parts}. In particular if two
+keys were placements of the same original
+call, the two leading projections execute
+separate copies of that \emph{entire} call.
+No one actual birth can belong to both.
+A surviving reading from a different
+projection is after the complete leading
+group in the portion.
+
+\paragraph{Inside one distinguished activation.}
+A mark emitted directly there occupies its
+own single region on the readers that see
+it there. It cannot also have been born in
+a later use of a child gap. A mark assigned
+to two different child gaps was born strictly
+after the activation. In each such gap the
+suffix construction uses the initial spare
+of copy zero before all the old uses. Hence
+in these gaps the complete supplying runs
+can have only late or omitted readings of
+that mark. For the new suffix runs priority
+at the different children gives the first
+case of the proof. A surviving reading in
+another portion again loses at the separation
+of the portions.
+
+\paragraph{At a return.}
+In \sect{sec:manyreturn} keep $0<c<e$
+when both sides are needed. For one output
+block the leading runs in $A,C$ are $0,e$
+respectively. A complete run can lead on at
+most one of these two sides. Every reading
+of origin $M$ in the complete runs is lost
+or follows the supply put first in $M_c$.
+A mark in the interior of the returning gap
+was born after that gap. The added suffix
+uses further blocks on both sides, strictly
+behind the respective leading blocks. Thus
+it can be early only in $M$. Empty sides
+and omissions on ending readers need no
+comparison. Inside $M$ continue with the
+new central problem.
+
+These are all the separations. The descents
+within one portion terminate by the induction
+in Lemma~\ref{lem:phase}. The argument uses
+fresh births in $H_*$. A passive indication
+already present at its entrance need not be
+supplied by a separate birth in each projected
+run.
+\end{proof}
+
+Here is a reason to check the construction
+itself. Put $a\,b\,c$ in one leaf on the first
+piece and $c\,b\,a$ in a different leaf on the
+second. With one physical copy the old first
+orders hold, but $b$ is early in both leaves.
+With two whole copies, lead with copy zero
+on the first piece and copy one on the second.
+Each copy now has one late coordinate. Both
+first orders are still the old ones.
+
+\section{Paying for one fewer coordinate}\label{sec:threshold}
+
+The point of the preceding lemma is that
+one original comparison can be kept while
+the remaining comparisons are solved on a
+new history. This works even if the
+representative used for those comparisons
+has to be changed afterwards.
+
+\subsection{A position between two readings}
+
+Use the notation of \sect{sec:physical}.
+Write $w\preceq x$ if the original row of
+$w$ is no later than that of $x$ on every
+chosen piece. Equivalently $f_j(w)\le f_j(x)$
+for every $j$. Let $k\ge2$.
+
+\begin{lemma}[One comparison]\label{lem:between}
+For every actual copy $a$ of an $x$ in $X$
+we can choose a coordinate $i$, a leaf $B$
+and an original $w(a)\in X$ with
+\[
+ w(a)\preceq x,\qquad
+ f_i(w(a))\le T(i,B),\qquad
+ T(i,B)\le a_i\ \text{whenever $a_i$ is present}.
+\]
+\end{lemma}
+\begin{proof}
+If some $a_i$ is absent, choose that $i$,
+$B=L_i(x)$ and $w(a)=x$. If the assigned
+leaves differ and all readings are present,
+Lemma~\ref{lem:earlyleaf} gives a late
+coordinate. Use it with the same choices
+of $B,w(a)$.
+
+It remains to treat a row wholly assigned to
+one leaf $D$. If a minimal original row is
+wholly there, the isolation requirement makes
+it a single position of one name. Hence
+$T(i,D)=f_i(x)$ on each chosen reader.
+Use any $i$ and $w(a)=x$. Otherwise choose a
+minimal original $w\preceq x$, which exists
+by finiteness. It has some coordinate $i$
+in a different leaf $B$. On that reader $B$
+precedes $D$, since the leaves are intervals
+in the original order and $w\preceq x$.
+Every first used in $T(i,B)$ therefore
+precedes $f_i(x)$. Take $w(a)=w$.
+\end{proof}
+
+For example on the two pieces
+\[
+             x\mid z\,y,\qquad x\mid y\,z
+\]
+the first region contains just $x$. The
+second contains no minimal row. Dropping
+the first coordinate leaves $y$ before $z$.
+Using $y$ unchanged would fail on the dropped
+coordinate. Its predecessor $x$ works on both.
+
+\subsection{The induction on pieces}
+
+Let $r\ge1$ bound the number of leaves at the
+exit of the phase in any one task. Use the
+same bound for any history reached during
+the proof, including at smaller dimensions.
+The estimate below depends only on the
+static parameters.
+
+Here is the exact interface needed for the
+count. Each new task may change the current
+history, keeping the first-position requirements
+of \sect{sec:once}. On the resulting occurrences
+we require the choices in Lemma~\ref{lem:between}
+with at most $kr$ pairs. No common division of
+the pieces across different tasks is required.
+
+\begin{proposition}[Representatives per group]\label{prop:drop}
+Take $D_0=D_1=1$ and for $k\ge2$ put
+\[
+      D_k=kr\sum_{j=0}^{k-1}\binom{k-1}{j}D_j.
+\]
+A task on $k$ pieces can be solved with at
+most $D_k$ original identities. For $k\ge1$,
+\[
+                         D_k\le k!(2r)^{k-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+For no readings choose one identity if the
+group is nonempty. For one reading choose
+the earliest. An empty group costs nothing.
+
+For the induction step make the change of
+\sect{sec:physical}. Continue the history to
+the root using Lemma~\ref{lem:parts}, with
+the old certificates of Lemma~\ref{lem:oldroots}.
+Divide the actual occurrences by their
+chosen pair $(i,B)$ in Lemma~\ref{lem:between}.
+There are at most $kr$ such classes. Retain
+the association $a\mapsto w(a)$ for each class.
+
+Fix one class. For two members $u,a$ we have
+already secured
+\[
+              f_i(w(u))\le T(i,B)\le a_i
+              \quad\text{if $a_i$ is present}.
+\]
+This is a comparison in the current history.
+After any further change, taking firsts of
+the descendants preserves it against every
+surviving descendant of $a$. A missing
+reading cannot be gained. No further task
+needs to preserve the old regions or even
+know where this threshold was.
+
+On the other $k-1$ coordinates use the
+induction hypothesis on \emph{current actual
+occurrences}. Work through their exact
+visible subsets in decreasing order of size.
+At each subset take all still uncovered
+descendants in this class having exactly
+that subset there. A covered occurrence
+stays covered. Any uncovered one can only
+lose coordinates during the work on another
+subset. Thus each subset needs at most one
+task. The empty subset is included.
+
+A representative chosen in one such task
+descends from a definite member $u$ of the
+class, itself a copy of some original $z$.
+Use $w(u)$ as the final identity for this
+representative. On a retained coordinate
+$j\ne i$, the first of $w(u)$ was no later
+than the first of $z$. This inequality
+persists after taking firsts again. In
+particular that first is no later than
+\emph{any} witness from descendants of $u$
+on $j$. On $i$ use the comparison already
+secured for the class. This gives a single
+original identity for all the coordinates.
+Its witnessing copies can differ between
+pieces. The argument also covers a class
+processed after other classes have changed
+the entire history. Every current
+occurrence has a unique ancestor at the time
+of division into classes. Use that ancestor
+to recover both its class and its replacement.
+
+There are $\binom{k-1}{j}$ subsets of size
+$j$. Summing gives the recurrence. For the
+numerical bound put $m=k-1\ge1$. Inductively
+\[
+ \frac{\sum_{j=0}^m\binom mj D_j}{m!(2r)^{m-1}}
+ \ \le\
+ \frac1{m!(2r)^{m-1}}+
+ \sum_{d=0}^{m-1}\frac1{d!(2r)^d}
+ \ \le\ 2^{1-m}+\sum_{d=0}^{m-1}2^{-d}=2 .
+\]
+Multiplication by $kr$ proves the assertion.
+\end{proof}
+
+\subsection{Cost through the whole tree}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold}]
+Use the forest estimate of \sect{sec:fixedcost}
+through $H_*$ inclusive. It already allowed
+every phase in the bounded tree. Thus $r=u$
+works at each use of Proposition~\ref{prop:drop},
+including after working on other groups.
+The parameter $b$ bounds $k$. The number of
+actual positions and the number of original
+payment certificates never enter $r$.
+
+Apply the final grouping and diagram argument
+of Proposition~\ref{prop:globalcount} with
+these new per-task bounds. Only the grouping
+\emph{after} the induction in that proof is
+used here. In particular use
+the additional visible subsets when starting
+a later group and include the bounded births.
+Every final identity uses its own original
+root. Reassigning copies does not create a
+cycle in the further payments. Only now run
+the finite calculation with the labels fixed.
+
+In the arithmetic of \sect{sec:fixedcost}
+use $c=u$ and $b_1=t_{24}(u)$. Indeed for
+$1\le k\le b\le u$ the new cost per task is
+at most $(2bu)^b$, below the allowance
+$(u+8)^{16(u+8)^2}$ there. The previous
+extra 64 levels for the central count are
+unnecessary. The geometry, realization and
+conversion to rows use exactly the same
+estimates. The sum of the allowances is
+\[
+               256+16+4+8+24+4+40+32=384 .
+\]
+Finally $64+|A|=65+2l$ for $l$ arrows over
+one atom. This proves the proposed bound.
+\end{proof}
+
+\subsection{Checks of the two new steps}
+
+\pinref{physical_firsts.py}{\texttt{physical\_firsts.py}}
+compares actual placements with minima on
+640 finite displays. It checks 1,917 saved
+pieces and 1,920 later scans, including 996
+with a real final token. A position with no
+ordered reading still contributes its costs.
+The example in \sect{sec:physical} rejects
+three shortcuts concerning pieces, costs
+and the location of a cut.
+
+\pinref{threshold_rows.py}{\texttt{threshold\_rows.py}}
+takes the actual mark orders in the two tests
+of \sect{sec:fixedcost}. On 252 choices of
+displays and readers no single copy is early
+in two leaves. In 48 of these choices the
+coarse regions fail the isolation test for
+the selected rows. For instance take the
+ending and left passing readers in the
+return test. Restrict to the common marks.
+Their orders are
+\[
+               A\mid N\mid Q,\qquad N\,A\mid Q.
+\]
+The first portion has the common minimal
+row $A$ and also a reading of $N$. It cannot
+serve as an isolated leaf. In these 48 cases
+the program separates the names locally and
+retests the comparison on the very same
+positions. Such refinement in a finite test
+gives no uniform bound on its own. In the
+proof the divisions must come from the traced
+minimal rows in Lemma~\ref{lem:phase}.
+
+Together with 128 further displays and the
+two positive examples the program checks
+382 groups after a further change of copies,
+including coordinate losses. It tests 818,828
+choices satisfying the projected comparisons.
+In 664 the representative's original name
+would fail on the omitted coordinate and its
+chosen predecessor succeeds. The counts include
+vacuous comparisons. These are bounded tests of
+word orders and arithmetic. They do not certify
+the construction for arbitrary histories or
+the earlier decision on lists.
+
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -16506,6 +17020,10 @@ tests. Check the order of all requested blocks
 at a return, the effect of an intervening cut on
 a saved placement and the use of earlier firsts
 at a restart in smaller dimension.
+For Theorem~\ref{thm:threshold} check the
+first separation of two readings in
+Lemma~\ref{lem:earlyleaf}, then the replacement
+of the chosen identity in Proposition~\ref{prop:drop}.
 
 For the realization direction check
 Lemmas~\ref{lem:make}, \ref{lem:lists}
