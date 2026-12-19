@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/8e3ff4114c61cb4e05a6b964dbfcb2a0a4508e75/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e76283d8bf85b6fa4c712242a633121a3bc75f88/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -16588,6 +16588,69 @@ numerical bound put $m=k-1\ge1$. Inductively
 Multiplication by $kr$ proves the assertion.
 \end{proof}
 
+\begin{lemma}[From a piece to a paying slot]\label{lem:carry}
+At a birth exit let $X'$ be the family of
+one chosen identity and $Y'$ the occurrences
+assigned to it. Keep both passive to their
+common destination. Suppose that on each
+piece reading $Y'$ the first of $X'$ is
+present and no later than the first of $Y'$.
+Suppose the marks have the common eligibility
+and birth charges of \sect{sec:successive}.
+Then the old root for $X'$ passes the tests
+for $Y'$ at that destination.
+\end{lemma}
+\begin{proof}
+The hypothesis holds after the preceding
+induction, since it holds for each assigned
+occurrence separately. On a single piece a
+prefix retaining any $Y'$ retains an earlier
+or equal $X'$. Subdivisions and insertions
+cannot reverse these two passive positions.
+On a change of history, the descendants of
+their firsts still have their firsts in this
+order. At a join use the comparison on each
+contributing piece before concatenating.
+Thus every new support contribution of $Y'$
+is also a contribution of $X'$. The same
+inclusion holds on unions with earlier
+memberships. Historical charges already
+recorded are retained on a later loss of
+both readings. This proves the comparison
+and the inclusion of charges up to payment.
+
+Now consider one \emph{whole} word $W$ at
+the paying exit. Let $R$ denote all placements
+of the chosen slot in the old root carried
+forward by Lemma~\ref{lem:oldroots}. If $Y'$
+is still read, the positions on $W$ satisfy
+\[
+            \min R < \min X' \le \min Y'.
+\]
+Here the first inequality uses the old
+certificate for $X'$ before any reassignment.
+The winning $R$ can be on an earlier piece.
+No placement of $R$ on the birth display
+was assumed. The prefix before the first
+assigned mark contains a genuine placement
+of the slot. If there is no such mark on
+$W$, this word imposes no order test. In
+either case all charges and eligibility
+tests still apply. They are met by the same
+slot, even if the copies of $X'$ themselves
+are assigned elsewhere at this exit.
+\end{proof}
+
+For example two readers can start with
+$x_0\,y\,x_1$ and $x_1\,y\,x_0$. On both
+one may cut after $y$. The surviving witnesses
+are different. Conversely $x\mid y$ puts
+$x$ before $y$ on the whole word but gives
+no witness on the second piece for a separate
+use of it. The first inequality in the display
+above is needed only after the pieces for
+payment have been joined.
+
 \subsection{Cost through the whole tree}
 
 \begin{proof}[Proof of Theorem~\ref{thm:threshold}]
@@ -16607,9 +16670,10 @@ these new per-task bounds. Only the grouping
 used here. In particular use
 the additional visible subsets when starting
 a later group and include the bounded births.
-Every final identity uses its own original
-root. Reassigning copies does not create a
-cycle in the further payments. Only now run
+Each chosen identity supplies its original
+root as in Lemma~\ref{lem:carry}. Reassigning
+copies leaves the further payments acyclic.
+Only now run
 the finite calculation with the labels fixed.
 
 In the arithmetic of \sect{sec:fixedcost}
@@ -16675,6 +16739,24 @@ vacuous comparisons. These are bounded tests of
 word orders and arithmetic. They do not certify
 the construction for arbitrary histories or
 the earlier decision on lists.
+
+For Lemma~\ref{lem:carry},
+\pinref{witness_cuts.py}{\texttt{witness\_cuts.py}}
+takes all 3,600 pairs of orders on two copies
+each of $x,y$ and one other position with
+first $x$ before first $y$ on both readers.
+In 1,800 pairs different copies of $x$ lead.
+Use two changes of copies, with a join between
+them, and introduce the reservation only after
+recording the supports of the contributing
+lists. The test checks all 150,011 final
+prefixes of the resulting examples. In 56,244
+a payment is witnessed on a piece before the
+first assigned mark's piece. In 36,712 the
+assigned marks disappear after contributing
+a charge. The changes and intermediate cuts
+are sampled. The test assumes an eligible
+reservation for $x$.
 
 \section{Evidence and limits of verification}\label{sec:evidence}
 

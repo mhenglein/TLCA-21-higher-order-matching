@@ -49,8 +49,14 @@ on 640 displays, including saved pieces, stops and invisible costs.
 The [comparison test](threshold_rows.py) checks 818,828 choices
 on 382 groups. Of 252 cases from the two physical examples, 48
 needed finer regions for the comparison. The finite checks cannot
-prove the uniform supply of those regions. [Section 47.4](order-five-j.pdf#page=173)
-gives the examples and the limits of the tests.
+prove the uniform supply of those regions.
+
+[Proof of payment](order-five-j.pdf#page=173) distinguishes two orders.
+Each piece needs an earlier or equal mark to carry the comparison
+through a join. At payment an earlier slot anywhere in the whole
+word suffices. The [test through two changes](witness_cuts.py) checks
+150,011 final prefixes from 3,600 original pairs of orders.
+[Section 47.4](order-five-j.pdf#page=174) gives the limits of the tests.
 
 **Earlier arguments.** [Theorem 41.1](order-five-j.pdf#page=154)
 gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=160).
@@ -276,6 +282,7 @@ bibliography and needs no other local files.
 SOURCE_DATE_EPOCH=1797638400 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
 python3 -B physical_firsts.py
+python3 -B witness_cuts.py
 python3 -B threshold_rows.py
 python3 -B threshold_rows.py '(((o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> (o -> o -> o) -> o) -> o) -> o'
 python3 -B one_count.py
@@ -322,7 +329,7 @@ requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
 For the same type, `threshold_rows.py` gives `t_384(93)` and
 `one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=168),
-[Section 47.4](order-five-j.pdf#page=173) and [Section 48](order-five-j.pdf#page=174)
+[Section 47.4](order-five-j.pdf#page=174) and [Section 48](order-five-j.pdf#page=175)
 give the scope.
 
 For a prepared list, run this example from the same directory.
