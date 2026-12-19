@@ -15040,605 +15040,1108 @@ also at each prescribed cut before doing
 this, omitting the suffix separately on the
 affected readers.
 
-\subsection{How to combine orders}\label{sec:combineblocks}
+\subsection{One filling on all the readers}\label{sec:combineblocks}
 
-Here are details of the use of repetitions.
-They will also specify the supply conditions
-in the induction below. Consider one phase
-with a promised forest at entrance. Cut through
-each required last input position on the
-corresponding word. In an isolated active entry
-keep all its requested copies for now. At an
-isolated passive position one can cut at its
-first occurrence. Omit a word with empty
-requirement. Save the data from the preceding
-stage before the clips. A region from which
-some readers are thus removed still has its
-original repetition rule on the rest. Make
-the repetitions before clipping.
+We give the rules for constructing the promised
+calculation. We work before forming the prefix
+tracks for the new labels. There are no new
+payments during this construction. The old
+certificates have to work at the saved exits.
 
-\paragraph{Priority in a list of regions.}
-Suppose first there is just a flat list of
-regions per reader. Each region can supply
-arbitrarily many whole input blocks, with
-a common order of the blocks on its readers.
-Only an end region can have further cuts on
-that track. For the contribution at one
-region $B$ omit the whole of each \emph{other}
-terminal region on the readers ending there,
-keeping the preceding regions. This is the
-prefix restriction. An end on $B$ is still
-processed there. Outside $B$ the remaining
-regions pass.
+\paragraph{Four different indices.}
+Fix the present finite history, expanded to
+physical positions as in \sect{sec:once}. A
+source mark $x=(h,s)$ records an actual call
+number $h$ of this history and a site $s$ of
+that call. Copies of a side at that call use
+the same site. A new execution of $h$ gets a
+fresh number $b$ and a map $\pi(b)=h$.
+It creates an individual mark $a=(b,s)$ with
+$\pi(a)=x$. This identity is the same on all
+readers, including those that never see the
+mark. Distinguish also
+\begin{enumerate}
+\item an input block number $d$, used to supply
+the active positions of one copy of the input,
+and
+\item a requested output index $j$ of
+Definition~\ref{def:repeat}.
+\end{enumerate}
+Neither is a birth number. One call can take
+positions from several input blocks. One
+output copy of a gap can use several births.
+We never identify two individual marks in the
+execution. We compare their firsts under $\pi$
+only when specifying what was supplied. A real
+stop has the additional identity of its word.
 
-For each region take a calculation on this
-projection, using its own finite block orders.
-Give its whole input group priority there,
-putting all the others afterwards. At each
-end region clip on the ending readers just
-after its own input group. This removes
-exactly the other groups' readings omitted
-on these readers. On a passing reader there
-is no such removal. Use the same group
-orders on all readers of each region. The
-calculations can run in succession. They
-use unselected disjoint parts of their input,
-so intervening emissions do not enter another
-calculation's first-index list. The only
-further cuts at a particular end are in the
-leading group and no other group needs the
-omitted suffix there.
+\paragraph{Physical positions for one use.}
+Call a nonempty finite set of distinct genuine
+gap parts a \emph{packet}. Give different uses
+disjoint packets. One filling of a packet puts
+the identical list in \emph{every} constituent,
+also where there is no ordered reading. Write
+$P_t$ for the constituents present at layer $t$.
+At that layer use
+\[
+ \begin{split}
+  p_{ti}(P)&=\min\{\operatorname{pos}_{ti}(z)
+                         \mid z\in P_t,\ z\text{ read on piece }i\},\\
+  u_t(P)&=\bigvee_{z\in P_t} u_t(z).
+ \end{split}
+\]
+The empty minimum is $\infty$. The vector $u$
+contains genuine presence, set memberships and
+each historical bit separately. The empty union
+has no bits. The disjunction is taken before
+testing a support implication at a slot. Track
+an earlier reservation on exactly the same
+parts at every layer, using only those present
+at the layer in question.
 
-It suffices for the calculation for $B$ to
-supply the requested positions \emph{in $B$}.
-On another region its contributions must have
-at most their original readings there, in that
-region, with their original unordered data.
-This holds for whole projected copies, and
-will be checked also for insertions. To see
-why this suffices, use all the designated
-parts of a given copy of a gap, one contribution
-from each of its regions, with a common filling.
-Each leading contribution wins at every one
-of its prescribed readings there. Every other
-contribution is absent or later than the
-\emph{whole} leading supply in that region.
-The union gives exactly the prescribed
-support. On bits and sets it is a union of
-identical data. An invisible part can use
-unused subdivisions of a copy with its data.
-All the parts for different requests are
-disjoint. A passive position has its first
-where prescribed, and all other occurrences
-there are later. Keep the full calculation
-even for an empty output if needed for
-invisible births. With no ordered input at
-all one whole calculation and subdivisions
-suffice.
+In a requested list each active pair $(z,j)$
+has a packet. For passive positions take just
+the first indication of each source on each
+piece as in the promise. Its place must be
+the first of \emph{all} its actual occurrences
+there. Compare active and passive firsts in
+one list. Equality of lists means equality
+of their orders and incidences, including
+absence. It does not mean equality of offsets
+in a longer word. Extra active space can be
+left empty. Extra passive occurrences remain
+obligations.
 
-\paragraph{Nested orders.}
-The same construction works inside a passing
-region with a list of children. For each part
-of its ordered partition take a separate
-calculation using the children. In the
-parent order give it a whole block, in which
-it can ask for independent block orders at
-the children. The exterior of this region
-is the other top regions and the siblings on
-the path, each used as a whole block. In the
-local calculation the exterior inputs are
-available in any orders of whole copies. Their
-unwanted output readings are late in the
-exterior by the preceding rule at the first
-separation. One need not expose their children.
-If the passing region is itself a leaf with no
-further task, take one entire projected
-calculation for each requested copy there.
+\begin{lemma}[Executing a list of firsts]\label{lem:execute}
+Suppose these firsts give the specified input
+lists, and the packet vectors are the specified
+ones. A finite sequence of common subdivisions,
+unions of disjoint packets, permitted prefix
+cuts and ordinary calls on these lists can
+be executed on the physical positions. The
+new calls are in bijection with the calls of
+the sequence. Their fresh readings have the
+same triggering pieces and the same positions
+relative to the retained firsts and one another.
+This holds with inert positions between inputs.
+A specified $p$-end must be inherited on a
+protected word or supplied by a real stopping
+probe.
+\end{lemma}
+\begin{proof}
+Induct on the sequence. An ordered subdivision
+at every constituent puts \emph{all} the new
+firsts consecutively in place of the old first
+in the list. Every later constituent loses on
+all these parts. For a union take minima and
+disjunctions again. These operations also work
+at each saved layer.
 
-For precision about the indices in this
-construction, give each elementary input
-copy in each calculation a separate number.
-Use the union of these finite sets for the
-entrance repetition. Within a node put first,
-in order, the groups of numbers required
-by the calculations leading at that node.
-Keep a part together while its children are
-being used. At a child put the leading
-subgroup there first and the other subgroups
-thereafter in their own orders. When a
-calculation wants just whole copies in an
-exterior region, use singleton parts in its
-prescribed order there. Number the inputs,
-not the possibly very different numbers of
-outputs. This recursively describes one
-legal entrance repetition by
-Definition~\ref{def:repeat}. A cut inside
-a child would obstruct repetition of the
-entire parent. This is why all actual ends
-at entrance are at the top.
+For a call replace each placement at a packet
+by the same index at all its constituents.
+The first of an index on a whole word is the
+lexicographic minimum of the piece number and
+position over these placements. Hence the
+sequence of new indices, their positions and
+the first emission of each site are as in
+\sect{sec:scan}. Each repeated index has
+empty response. The placements test the same
+unions. In particular the protected lists
+and the inner tests agree, so fresh sites have
+the prescribed data. Execute the call just
+once. Keep every fresh mark separately and
+use its actual trigger for its parent on
+each reading. Unselected positions stay in
+order. A saved piece merely loses the selected
+parts, without emissions.
 
-\paragraph{What happens to the old firsts.}
-Use an input part that was already a collection
-by placing on all its constituents. This
-includes ones still needed just for incidence.
-At the first part on a piece the prescribed
-index takes effect. All later constituents
-there lose, including any beyond a cut.
-No additional reading is obtained on that
-piece. The same principle applies to repeated
-indices on a whole word. An old passive
-indication has no influence on any probe.
-At an unrefined passing leaf the first block
-provides the old order of all firsts. If a
-leaf is opened for a further task it is a
-single position. In particular no earlier
-passive mark can be inside a newly opened
-active part. This is the only case in which
-the following construction will interleave
-the top keys of one region.
+On a shortenable word retain the preceding
+pieces and cut through the last required
+first on the last retained piece. For no
+required position take the empty prefix.
+A removed first loses all later constituents
+on that piece and all later pieces are gone.
+A prescribed child of an insertion is obtained
+by retaining its leading trigger until the
+child exists. On stopping, discard everything
+after the response. A surviving terminal token
+is actually emitted last at the stop. No
+subsequent insertion is possible after it.
+A later cut can remove it, in which case a
+required new $p$ needs its own real stop.
+This proves the induction.
+\end{proof}
 
-More explicitly, the first indication of an
-old mark is at its first actual occurrence.
-Insertions at earlier parts remain before it,
-and insertions at later parts remain after it.
-A cut losing this indication loses all its
-later copies. At an end on an old passive
-position keep through its first occurrence.
-An old unused reservation continues on the
-same physical parts, even in calculations
-in which it is not requested for an insertion.
-In an ordered region keep all such extra parts
-after the leading supply of that reservation.
-On a saved piece no subsequent emission is
-made. Taking the union of all its remaining
-parts thus gives exactly its earlier firsts
-and data. At a later join, a reading charged
-to a support is present if and only if there
-is a first one on a contributing piece.
-Subdivisions copy the earlier bits. A common
-filling takes their union. Hence for each
-new requested active part the old bit and set
-unions remain correct as well, provided that
-the leading contributions give every requested
-reading and the late ones stay within the
-permitted readings. This explains the use
-of firsts even when a late physical copy has
-lost a bit at a preceding join.
+In particular, a part other than the winner
+of its packet need not lie in the same region
+as that winner. For example in
+$x_1\,q\,x_2\,z$ the parts $x_1,x_2$ can
+share one filling. Requiring $x_2$ to follow
+the entire displayed list $x\,q\,z$ would be
+false. Instead it cannot trigger a new reading
+at all. The stronger order condition below
+concerns the readings made by competing runs.
+We keep all such fresh readings, even late
+ones, when applying Lemma~\ref{lem:execute}.
+
+\subsection{Local construction and its invariant}\label{sec:localinvariant}
+
+To state the induction, take any of the
+starts in a phase, including a start just
+after an activation. The source for the
+remaining calls is always the corresponding
+part of the given history, with the indicated
+prefix restrictions. The ordered positions
+of a portion on a piece form an interval in
+that source. The portion owns all descendants
+of those positions on that piece. Distinct
+portions have disjoint intervals but can
+contain readings of the same name on different
+pieces.
+
+For a calculation responsible for one portion
+$B$, project off every other terminal portion
+on the readers ending there, retaining the
+preceding portions. First omit everything
+beyond the original terminal portion, including
+all later pieces on that word. Thus a projection
+is a prefix on the \emph{whole} word. The only
+remaining cuts to implement are in $B$. The
+other surviving portions are called exterior.
+We can use a whole exterior subtree as one
+portion only where its input offers whole
+blocks. Retain the distinct exterior portions
+at a start.
+
+Here is the induction assertion for such a
+calculation. For each finite request in $B$
+it gives a finite request at its input and
+a schedule on that input. These are produced
+before asking the preceding phase for anything.
+The input request uses a common finite set
+of block numbers. It specifies legal repetitions
+inside $B$ and a permutation of whole blocks
+at each exterior portion. Each order is common
+to that portion's readers. There can be a
+different number of input and output blocks.
+Allow a whole copy even when its ordered
+input is empty.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Execution.} Use every source
+call in the projected history at least once.
+Keep its operation, type and directions, its
+site births even when invisible, the protected
+index lists, placement flags and unions.
+On a shortenable word use a prefix of the
+source index list. Every fresh reading has
+one source reading on the same piece, in
+the same source portion, or the reading is
+absent. Cuts implement the required ends,
+including actual tokens.
+
+\item \textbf{Supply.} In $B$ give all the
+requested active pairs their firsts and the
+passive sources their first indications, in
+the prescribed order. A packet offered here
+has the full prescribed vector. On other
+pieces it has at most its source readings.
+The fresh occurrences in an exterior portion
+and the winning positions there of packets
+offered by this run stay within this run's
+input group in that portion, including
+insertions at that group. No exterior order
+of its \emph{outputs} is requested.
+
+\item \textbf{Order at a division.} In one
+visit to a list of portions let the leading
+list on a reader of a portion be \emph{all}
+its requested firsts there, active and passive.
+For a nonempty list write $b_i$ for the last
+of these positions on piece $i$. A fresh
+reading from a competing run assigned to this
+portion is absent or strictly after $b_i$.
+The same holds for any competing offer of
+an active pair at its first there. This is
+an assertion about one visit, within the
+current part of an ordered partition. If
+there are several visits in succession, the
+comparison need not cross into the next
+visit. In the final use with one index each
+such list is visited just once.
+
+\item \textbf{Earlier layers.} Carry along
+the unselected parts of old reservations.
+They are unavailable as placements. Fresh
+spares are disjoint from them. When a spare
+is needed at one of their gaps, split off
+separate space before allocating the reserved
+part, keeping the same subdivision at earlier
+layers. A slot already set aside has no
+further use in the base. We check the whole
+family of these parts at the end of the
+phase.
+\end{enumerate}
+
+For (i) and (ii) the location of a new reading
+means its location in the reduced list of
+Lemma~\ref{lem:execute}, with individual new
+births still separate. A projection in which
+a source reading is absent cannot give that
+reading back. In (iii) keep the identity of
+the producing run. In particular two runs of
+the same source call are different. At a
+restart an old occurrence of a future source
+output can remain in a supplying copy. It
+too must satisfy (iii) when the restart
+supplies that portion. This extra condition
+will be checked explicitly.
+
+\begin{lemma}[Combining the portions]\label{lem:assemble}
+Given the local constructions for the portions
+of a list and independent input orders there,
+one schedule supplies their combined request.
+It satisfies (i)--(iv). The same rule can be
+iterated under a passing parent with the
+nested orders of Definition~\ref{def:repeat}.
+\end{lemma}
+\begin{proof}
+Use disjoint sets of input numbers for the
+different runs, including different numbers
+for two copies that would agree on all their
+inputs. Take their union. At each portion
+put its own run's requested input first.
+Follow by the other runs, each in its requested
+order of whole blocks there. On a reader
+ending here clip just after the own input
+group. All other runs on that word had
+precisely this terminal portion removed.
+A cut through a passive indication uses its
+actual first when needed. A later indication
+with no corresponding physical position
+requires no cut point. Use the last retained
+actual first or the empty prefix.
+
+Execute the runs successively. For each run,
+read just its input numbers and the insertions
+made from them. The stream of its selected
+indices on each word is unchanged. Indeed,
+at one step the other runs' parts are
+unselected. Every emission is at a selected
+first, by the empty-probe property. Thus,
+inductively, its insertions in an exterior
+portion stay inside its own group there.
+No foreign cut reaches that group if it
+is needed. On a word ending in a different
+run, all this run needs is the passing
+prefix strictly before that terminal portion.
+A stop on this prefix in the source would
+have lost the traced end. The prefix rule
+excludes it in the projection as well. On
+its own terminal portion only this run has
+ordered input there. This proves execution
+and (iii) at this division. A late physical
+constituent of an active packet outside the
+group has no effect by Lemma~\ref{lem:execute}.
+
+For each active pair $(z,j)$ take the union
+of its offers from the portions where it
+has requested readings. Do this \emph{once},
+independently of the reader. On any one piece
+where it is wanted, one portion is responsible.
+Its offer gives the prescribed place. Every
+other offer is absent or after that portion's
+entire leading list. Where no reading is
+wanted there is none. This proves exact
+incidence and order for every $j$. The
+vectors combine by $u\vee u=u$. Offers for
+different pairs are disjoint within a run
+by induction and across runs by the disjoint
+inputs and fresh births. Splitting an offer
+later splits all its constituents in one
+order. No choice of a filling per reader
+has occurred.
+
+For a wholly invisible unused part, one
+can add a complete copy last in every
+portion, projecting off every terminal
+portion on its ending readers. It passes
+and can only lose readings. Take disjoint
+subdivisions of the corresponding unused
+part in that copy. Its presence, sets and
+historical bits remain available even without
+a reading. The same construction covers an
+entirely empty ordered display. For passive
+births keep all the individual occurrences.
+Their firsts come from the leading groups.
+Old passive indications never cause a probe.
+On an unopened leaf the first whole block
+puts the actual old first in its required
+order. A leaf to be opened at an active key
+is isolated, so it contains no old passive
+position. At a retained passive end the
+actual first is enough. These observations
+also give (iv) by retaining all old unused
+parts, with no new selection at them.
+
+For a passing parent, take a disjoint
+construction for each part of its ordered
+partition. Give each construction one part
+at the input parent, containing \emph{all}
+its input numbers. Use the preceding rule
+inside that part at the children, independently.
+The parts follow each other in the prescribed
+order. At a sibling used as an exterior,
+use singleton parts in the specified order
+of whole copies. Concatenating legal
+partitions on disjoint sets gives a legal
+partition on their union. This is an induction
+on the old forest and implements every request
+with a single set of input numbers. A parent
+with a cut inside it is never repeated by
+this rule.
+\end{proof}
 
 \section{Tracing the ends and one set of rows}\label{sec:tracing}
 
-We prove the following supply statement. This
-is the main extra step for the fixed height.
-The orders we realize are those of the particular
-given history. In particular the reader of a
-name does not get to choose its location from
-an arbitrary set of earlier positions.
-
-\begin{lemma}[Supply through one phase]\label{lem:phase}
-Given the promised entrance forest with the
-specified isolations, one can give the same
-promise at exit with the required new isolations.
-Only regions with an end or a specified boundary
-position need lose the ability to repeat a
-whole parent block. A branch to a new leaf uses
-the central descents below. The bounds on the
-forest are given in \sect{sec:fixedcost}.
+\begin{lemma}[Simultaneous supply through one phase]\label{lem:phase}
+Fix the projected ends, boundary specifications
+and traced rows of \sect{sec:blocks}. Given the
+promised entrance forest, there is an exit
+forest for the given history with the two
+required isolations. For every repetition of
+that forest the promised supply is simultaneous.
+It satisfies (i)--(iv) of \sect{sec:localinvariant}
+at each division, using separate runs even for
+equal requests. The construction preserves
+earlier comparisons, including through a join.
+The size estimates are in \sect{sec:fixedcost}.
 \end{lemma}
+
+We give the induction, then check the earlier
+layers and joins. There are two directions.
+To decide which portions to expose, trace
+positions in the \emph{original} history.
+To execute a demand, first compute the whole
+finite request on the input. Then run forward,
+using Lemma~\ref{lem:execute} each time the
+requested positions stand for physical parts.
 
 \subsection{The central problem}
 
-Keep the old nested orders on all regions
-without an end or boundary position, down to
-the leaves. Use \sect{sec:combineblocks} there.
-On a leaf with no task just take whole copies.
-Every other leaf to be treated is isolated.
-If its one key is unused this is enough.
-For a consumed key we use the following more
-general central problem, also at later starts
-within this same phase.
+Initially clip ending words through their
+isolated last input positions, or to empty.
+At an active end allow all needed subdivisions
+of that position before the cut. At a passive
+end use its first. Make the entrance repetition
+before restricting it. Apply Lemma~\ref{lem:assemble}
+to the top list and recursively to passing
+parents. On a leaf with no task take a complete
+projected execution per requested whole block.
+It gives its full original list in that block.
+There is no cut within it. On its exterior it
+uses whole input blocks. An isolated unselected
+entry can simply be repeated by the entrance
+rule, retaining only the actual first if
+passive. By the entrance isolations every other
+leaf requiring work consists of one active key.
+A demanded end traced back to that key may
+still end deep inside its insertion.
 
-As in \sect{sec:insert}, let $B$ be one input
-gap on $S$, with a common order there. It
-may have been split into parts with any further
-placements and unused portions. Its other
-readings are in fixed exterior regions. A
-central calculation must supply the indicated
-repetitions in $B$. It uses only repeated
-whole inputs in the exterior. Contributions
-there, which must have at most the old readings
-in their old regions, will be placed late by
-the priority rule. All cuts still to be made
-are on a subset $L$ of $S$ in $B$. The other
-readers there form $F=S\setminus L$.
-The input at a restart need only have the
-flat block promise of \sect{sec:combineblocks}.
-There are three tasks.
+Here and at a restart consider a single input
+gap in a central portion $B$ on readers $S$.
+On $S$ all its direct keys occur in a common
+order before clipping. There can be many
+placements and unused parts. At the initial
+isolated entry use just that one part. The
+other readings of the gap lie in specified
+exterior portions. The local problem can ask
+for orders of whole input copies in these
+portions, independently for each portion.
+Only a subset $L\subseteq S$ can end in $B$.
+Put $F=S\setminus L$. Keep the following tasks.
 \begin{itemize}
-\item Keep all the prescribed ends on $L$.
-\item Expose each of the specified boundary
-positions $P$ here as an isolated top region.
-Count individual specifications, including
-their readers.
-\item Take all the traced minimal rows wholly
-inside $B$ on the $k$ tracks of interest.
-Call this list $X$. Require isolation at a
-leaf for any of them still wholly together.
+\item Keep the actual ends on $L$.
+\item Isolate as top entries the specified
+boundary readings $P$ here. Count individual
+specifications even when they coincide.
+\item Let $X$ be the traced minimal rows
+whose $k$ coordinates are \emph{all} here.
+Isolate any such row still wholly in a leaf.
 \end{itemize}
-Rows not wholly inside can never again be
-wholly together in a refinement. In particular
-when $X$ is empty no condition on rows is
-needed here.
+A row that separates can never again be
+wholly in one leaf. Every division below
+refines the source intervals on each piece.
 
-If $L,P$ are empty keep the entire region as a
-node, using independent runs of its construction
-for successive blocks. All readers here pass.
-If $X$ is empty as well a single leaf suffices.
-If $L$ or $P$ is nonempty, use the list of
-regions constructed below directly, without
-a common parent. No arbitrary repetition
-around a compulsory end is asserted.
+If $L,P$ are empty enclose the result in a
+node. It can use a separate calculation for
+each successive part of a repetition, since
+all readers pass here. If $X$ is empty as
+well one leaf suffices. With an end or
+specification use the resulting list of
+portions directly. We do not enclose it in
+a repeated parent.
 
-A signature here gives the unordered data
-of a gap and for each reader outside $S$
-the exterior region of its reading or absence.
-Use the signature of the starting gap as
-one counted signature. Also count a later
-gap when at birth it is read here throughout
-$S$, and its intervals have all three properties
-below.
-\begin{enumerate}
-\item Every remaining end on $L$ is traced
-through it at its birth.
-\item Every specification in $P$ is traced
-through it there as well.
-\item If $X$ is nonempty, it contains the
-$k$ coordinates of at least one row of $X$.
-\end{enumerate}
-The tests concern descendants. The gap can
-have arisen at different keys on different
-readers. Count distinct signatures.
+Use as signature the gap's vector of current
+unordered data and, for each track outside
+$S$, the exterior portion of its reading or
+absence. This includes all the membership
+and historical data for a placement. It does
+not authorize substituting a new gap for a
+reservation at an older layer. Count the
+starting signature and the distinct signatures
+of later gaps read in $B$ on all of $S$ at
+birth which satisfy the following tests.
+Every remaining end and every specification
+is traced through that gap. If $X$ is nonempty,
+the gap contains the entire trace of at least
+one row of $X$. The tests refer to descendants
+in the given history. The gap can have arisen
+at different keys on different readers.
 
-We first give a construction when no later
-counted gap has the starting signature. Then
-we remove this hypothesis. The induction
-uses the lexicographic order of
+Use lexicographic induction on
 \[
-           (|S|,\ |L|+|P|,\ \mathbf 1_{X\ne\varnothing},\quad
-                    \text{number of counted signatures}).
+  (|S|,\ |L|+|P|,\ \mathbf 1_{X\ne\varnothing},
+    \ \text{number of counted signatures}).
 \]
-Only the last parameter needs special care
-at a return.
+We give first a direct construction under
+the condition that the starting signature
+does not return among these later gaps.
+It uses the induction hypothesis only at
+smaller tuples. With a return we apply this
+direct construction to a suffix, just once
+before a strict decrease.
 
 \subsection{Exposing keys when there is no return}\label{sec:exposeall}
 
-In the common order of direct keys of $B$
-distinguish the keys to which the ends in
-$L$ and the specifications in $P$ trace.
-For $X$ nonempty also distinguish one key
-$K$. For each row take the latest of its
-$k$ direct keys, and take the earliest of
-these latest keys as $K$. No row is wholly
-earlier. Any wholly later row would have
-all coordinates strictly later than those
-of an attaining row. This contradicts the
-minimality condition, also when some other
-rows have tied ancestors. Thus no open
-interval between or outside the distinguished
-keys needs any of the three tasks.
+Distinguish the direct keys of $B$ to which
+the ends and specifications trace. If $X$
+is nonempty, distinguish also the earliest
+of the latest keys of its rows in the common
+order. No row of $X$ is wholly earlier. A
+wholly later row would have all coordinates
+strictly later than an attaining row, contrary
+to the traced minimality condition. Thus open
+intervals between and outside these keys have
+none of the three tasks. Take whole copies
+there. A distinguished unused key is a
+singleton.
 
-Split the list into these open intervals
-and the distinguished keys. On each end
-reader clip initially just through its key.
-Keep all readings in earlier intervals and
-at earlier keys. The operation at the key
-will implement the end inside it. A direct
-unused key is just its own isolated region.
-Use whole repetitions in an open interval.
+\paragraph{Giving the portions independent orders.}
+Use one extra input copy first in $B$ and
+last in every exterior portion. In its gap
+put by subdivision the direct keys of all
+the required copies, portion by portion.
+Inside each portion use the order of whole
+blocks requested there. A particular copy's
+own keys still have their old order. For
+each direct key take as a packet its position
+in this extra gap and its position in its
+own input copy. These packets are disjoint.
+The extra part wins on $S$, the own part on
+every other reader. Both have the same
+vector. A clip through the extra gap on
+$S$ removes the later own readings there
+as well. There is no call for the otherwise
+unused space of the extra copy.
 
-\paragraph{Why the divisions are available.}
-We explain how to order input copies independently
-in these portions. This uses the top interleaving
-of \sect{sec:insert}. Reserve one extra block
-first in $B$ and last in every exterior region.
-For every requested input copy keep its own
-top positions in its own block. Also put
-all the positions in the extra gap in the
-required order, by common subdivisions.
-All positions of any one calculation still
-occur in their own order. Use the extra and
-own positions with a common filling. The
-extra ones win in $B$ and the own ones on
-all the additional readers. The other readings
-of the gap have the same exterior regions in
-the extra block. Their late copies thus lose
-even when the exterior orders differ. Any clip
-through the extra gap also removes the later
-own positions there. On a reader without
-this clip they still lose. Leave unused
-material of the extra block empty. If the
-input was an isolated key rather than a
-new gap with many uses, this subdivision
-needs only copies of that one part.
+Apply Lemma~\ref{lem:assemble} to the list
+of open intervals and distinguished keys.
+On an ending reader initially retain through
+its terminal key, there through the input
+group leading at that key. All other runs
+omit that key on this reader. A later key
+can already be entirely absent. The
+individual calls still use their whole
+prescribed input subject to these prefix
+restrictions, even when two of the keys
+were placements of one call.
 
-Apply priority separately to each of the
-displayed portions. In working on one
-portion omit on their ending readers the
-other terminal portions, after the initial
-clips. On such a reader precisely a suffix
-is omitted. In particular a key earlier
-than the chosen one can have removed that
-chosen key altogether on this reader.
-Other readers on which the chosen portion
-was needed still have it. The interleaving
-puts each leading group first at its own
-portion, so each terminal portion can
-indeed be clipped just after that group.
-There need be no independence assumption
-about the positions of any two keys of
-the same call. Each projected calculation
-uses that entire call, with the indicated
-prefix restrictions only.
+\paragraph{Do not recombine portions.}
+In the run for a distinguished key $V$, keep
+\emph{each} other open interval and distinguished
+key as a separate exterior portion, in addition
+to the old exterior. This corrects the
+instruction to order copies of previously
+divided portions together in the
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/32751915243c402a3760c4dde0e1c0ef07b04991/experiments/closed_children_overnight/j_five/order-five-j.tex#L15382}{previous draft}.
+For adjacent portions $x$ and $y$ the order
+$0,1$ in both gives $x_0\,x_1\,y_0\,y_1$.
+It does not give $x_0\,y_0\,x_1\,y_1$.
+An index at $x_1$ and another at $y_0$
+distinguish the lists. We never request
+the latter order from such a division.
+The extra gap above gives exactly the
+independent orders on the separate portions.
+The number of portions added is included
+in the cost of this division.
 
-\paragraph{One of the distinguished activations.}
-In its projection let $V$ be the one key and
-regard the earlier and later direct keys
-as exterior blocks as well. If they already
-have divisions it suffices to order whole
-copies across all of them together. Only
-the readers ending at $V$ still have cuts.
-Run through the activating call and on these
-readers clip immediately through the child
-of the trace. If it ends at a direct passive
-position, retain through that position. Use
-the actual order of the first emissions.
-A gap emitted here gives one new middle region
-on exactly the readers seeing it at $V$.
-A direct passive position is a singleton.
-Its first suffices for every repetition.
-If there is no remaining position on a reader
-no more is required there. Use the order
-of these regions on each reader. A gap can
-have additional readings in the exterior,
-even at another placement of this call.
+\paragraph{A distinguished activation.}
+Let $V$ be consumed at the source call $h$.
+Only readers ending at $V$ now have a cut.
+At $h$ on each such reader clip through the
+immediate child of the required end. For a
+direct passive end keep through that actual
+entry. For an end in a fresh gap keep the
+gap provisionally whole, putting the further
+cut inside it. The list at $V$ consists of
+the actual first emissions on that reader.
+Use one singleton per direct passive site,
+and one middle portion per fresh gap $z$
+on just the readers seeing $z$ at $V$.
+A different reader may see $z$ in the
+exterior, even at another placement of $h$.
+No one piece sees the same $z$ at both.
 
-Pass each task down precisely when it lies
-in a middle gap, for a row only when all
-$k$ coordinates do. Direct passive positions
-are already isolated. Distinct middle regions
-cannot coalesce. For each middle region project
-away the other terminal regions on their
-end readers, just as in \sect{sec:combineblocks}.
-A central problem on a middle gap has a
-smaller or equal reader set. Ends and
-specifications only decrease. If both sizes
-are unchanged, the exterior on tracks outside
-$S$ is unchanged. Every counted later gap
-in this problem was counted before, since
-all the ends and specifications are the same.
-When $X$ was nonempty and the new list is
-nonempty the row condition is also inherited.
+Consider the suffix starting at this time.
+Earlier marks are inert. For each middle gap
+pass down the ends and specifications tracing
+through it and just the rows wholly there.
+Use priority among the middle gaps, omitting
+other terminal gaps on their ending readers.
+Direct passive positions stay between the
+same gaps and are never selected. A reader
+ending at one of them now passes through
+the preceding gaps. Such a reader no longer
+has a cut to make.
 
-If $X$ changes from nonempty to empty when the
-readers, ends and specifications do not change,
-the third parameter drops. This permits one
-restart of the signature count. With no such
-change and equal earlier parameters, the middle
-gap itself was counted, and the starting signature
-is gone by the no-return assumption. This proves
-strict descent in every recursive call.
+A middle problem has no more readers, ends
+or specifications. At equality of the first
+two parameters all those readers and traces
+are the same. The new exterior portions are
+on $S$ only. The exterior on tracks outside
+$S$ has not changed. The row indicator can
+drop, but cannot increase. At equality also
+of the indicator, every counted later gap
+was counted before. The middle gap itself
+was counted and the starting signature
+is absent by the no-return condition. This
+proves strict descent at every recursive
+call, even when the particular row meeting
+the test changes.
 
-\paragraph{Installing the new calculations.}
-Use the supply at a key of Lemma~\ref{lem:key}.
-We detail why the same construction supplies
-\emph{all requested blocks}, including their
-orders about passive positions. Immediately
-after activation the middle gaps in one copy,
-called zero, can be subdivided independently.
-Order the required input blocks of the suffix
-calculations there, keeping the whole earlier
-part on each end reader through its terminal
-middle region. In each such middle gap use the
-initial spare of copy zero, before all its old
-uses. Clip at birth as above and at later cuts
-keep this spare. Use complete projected copies
-to supply exterior positions of the suffix
-at this time, one copy per required block,
-in the chosen orders. They have their own
-$V$ positions later, or absent on a reader
-ending here. Each exterior source uses an
-initial spare part before its later uses.
-No further cut can remove it in the exterior.
-Put copy zero last on these exterior regions.
+\begin{lemma}[Supplying the suffix at a key]\label{lem:keyorders}
+The schedules obtained at the middle gaps can
+be installed together in the run for $V$.
+Every old reading made in a middle gap by
+the supplying runs is absent or follows
+its whole requested supply there.
+\end{lemma}
+\begin{proof}
+Combine the smaller schedules in the suffix
+by Lemma~\ref{lem:assemble}. Their input
+request gives a finite set $D$ of block
+numbers. For each middle gap it gives an
+order of its own copies. On each exterior
+portion $R$ at this time it gives a permutation
+$\sigma_R$ of $D$. Here $R$ contains the
+current descendants of just \emph{one}
+exterior portion at entry to the run for
+$V$. Each is used whole. This is possible
+because no earlier position from another
+portion can become a descendant in $R$.
 
-For a suffix input gap use together the selected
-parts at all its regions. The appropriate exterior
-copy wins throughout its own region. Its readings
-in the middle are later than the spare in copy
-zero or absent. Only one of the middle regions
-comes from this particular gap at $V$. Thus
-the order of suffix blocks in every middle
-gap is available, with the required additional
-readings. Earlier direct marks are passive and
-are not inputs to the suffix calculation.
-They stay between the same middle regions.
-Cuts within the new terminal calculation
-cannot remove a needed earlier middle region.
-They can remove the old contents of its gap
-in copy zero. They do not remove a needed
-direct mark, since there is no retained direct
-mark after that gap on an ending reader.
+Use distinct complete copies $0$ and $s_d$
+for $d\in D$ of the projected source run
+for $V$. Give the following input orders.
+\[
+\begin{array}{c|l}
+ V & 0\ \text{then all }s_d\\
+ R & s_{\sigma_R(1)},\ldots,s_{\sigma_R(|D|)},\ 0 .
+\end{array}
+\]
+Here and below a permutation is written as
+the ordered list of its values. On the
+readers ending at $V$ clip just after copy
+zero in $V$ before execution. The $s_d$
+there omit $V$ but keep the earlier portions.
+Reserve at time $h$ in each copy a separate
+initial part of every required gap before
+all its subsequent uses. This is a subdivision,
+including when a later placement consumes
+the rest. In copy zero retain the front of
+each middle gap that has a further end. It
+precedes every use on the path to that end.
+A suffix that stops at the first use still
+leaves this part. Run all the complete copies
+before executing the new suffix.
 
-Now run the suffix calculations. The leading
-group for a middle gap provides its complete
-prescribed output, before all old contents
-of that origin in the supplying copies. In
-another middle region the contribution loses
-to that region's leading group. On readers
-where it is absent the projected copy cannot
-add a reading. Finally the exterior positions
-of this construction are in its own late
-input groups there. This is why they can be
-combined with the independently supplied parts
-in the open intervals and at other keys.
-It proves the required supply at this division.
+For each suffix input key $z$ and $d\in D$
+use the following \emph{one} packet.
+\begin{itemize}
+\item Take its front from $s_d$.
+\item If $z$ is a middle gap take also its
+$d$-part from the front of that gap in copy
+zero, subdivided in the requested order for
+that middle gap.
+\end{itemize}
+Use separate subparts for separate direct
+keys of a gap. The fronts in $s_d$ are at
+the source positions within their blocks
+on $R$, since the exterior passes. They
+beat all the exterior readings from zero,
+including those for different $d$. At $V$
+the zero parts occupy the indicated middle
+gap before all its old contents. All $s_d$
+readings in $V$ are later or clipped. These
+are all possibilities on a piece. Thus
+every $z,d$ has exactly its prescribed
+support, first position and vector, also
+if it occurs at $V$ on one piece and at
+a different trigger on another. A gap
+with no ordered reading still has its
+actual part in $s_d$. Middle subparts for
+different $d$ and all parts from different
+$s_d$ are disjoint.
+
+Use Lemma~\ref{lem:execute} to run the suffix
+on these packets. At a child end retain the
+front through the required leading group
+and make the new cuts there. This can discard
+the old contents of that child in zero.
+No needed direct mark follows that child
+on this reader. At a direct end keep the
+actual passive entry of zero. In particular
+a direct terminal token is still the end
+after the passing earlier insertions.
+No new call of the suffix can create another
+copy of a site born through $h$.
+
+Every actual reading of the new suffix inside
+a middle gap comes from its front in zero.
+A complete copy's old contents in that gap
+therefore follow \emph{all} the new firsts
+there or are absent. Two competing new
+suffix runs satisfy (iii) by the induction
+and the priority at the middle gaps. All
+their exterior readings are inside the
+group of the run for $V$ in the appropriate
+separate exterior portions. This verifies
+the two orders required for the next use of
+Lemma~\ref{lem:assemble}.
+\end{proof}
 
 \subsection{A return with several specified positions}\label{sec:manyreturn}
 
-If a later counted gap has the starting
-signature choose the latest such birth $v$.
-Use its intervals on $S$ to divide the original
-output into $A,M,C$, respectively before it,
-in it and after it. Only $F$ can have $C$.
-All ends and all specifications are in $M$.
-If there are rows of $X$, an entire such
-row is inside $M$. A row wholly in $A$ or
-wholly in $C$ would give strict comparisons
-in all $k$ coordinates, which is impossible.
-Thus $A,C$ are both free of tasks. Unlike
-a division at a direct key, this one can
-follow different chains of parents on
-different readers.
+Suppose a later counted gap has the starting
+signature. Choose its \emph{last} such birth
+$v$. At that time divide the part of $B$ on
+each reader of $S$ into $A,M,C$, respectively
+before $v$, the gap $v$, and after it. Keep
+the original exterior portions separate.
+Use the same letters for their intervals of
+descendants. At an ending reader retain
+through $v$, with any finer clip to be
+made in it. Thus $C$ occurs only on $F$.
+All end and boundary traces here are in
+$M$. If $X$ is nonempty there is a whole
+row there. A row wholly in $A$ or wholly
+in $C$ would give a strict comparison on
+every coordinate with that row. Neither
+side has a remaining task.
 
-Start the suffix calculation at the birth of
-$v$, using the gap $v$ for $M$ and the regions
-of \sect{sec:return} for the remainder. The
-reader set is unchanged, the same ends and
-specifications are used, and a nonempty list
-of rows remains nonempty. The exterior on
-tracks outside $S$ is unchanged. Every further
-counted signature was counted before. There
-is no later counted occurrence of the starting
-signature. Hence the no-return construction
-just proved applies, using only smaller
-recursive calls.
+Start the suffix at this time, in $M$, with
+$A,C$ and the old exterior portions as its
+separate exteriors. On the tracks outside
+$S$ nothing has changed. Every counted
+later gap in the suffix met the old tests,
+since all the traces are still present and
+a nonempty row list stays nonempty. There
+is no later counted gap of the starting
+signature. Apply the direct construction
+of \sect{sec:exposeall}. It invokes only
+strictly smaller central problems. This
+does not recurse at the same tuple.
 
-\paragraph{Providing both sides with arbitrary orders.}
-Use the nesting of Lemma~\ref{lem:return}.
-Make the left insertions first through copy
-$c$, then the right insertions through copy
-$e$. On the end readers the right insertions
-are absent. On each passing reader the order
-is
+\begin{lemma}[Guards and restart]\label{lem:guards}
+All the orders in $A,M,C$ can be provided at
+once. For a single requested copy the leading
+runs on the two sides can always be chosen
+as different complete executions, numbered
+$0,e$, with the new calculation in $M_c$
+and $0<c<e$. A mark born in that new
+calculation can lead on neither side.
+\end{lemma}
+\begin{proof}
+Let $u,w$ be the numbers of output blocks
+requested on the two sides. Allow one guard
+block even for an empty side. The suffix in
+$M$ asks for $n\ge1$ input blocks with numbers
+$d\in D$, in orders $\sigma_A,\sigma_M,\sigma_C$
+and $\sigma_R$ for each old exterior $R$.
+Use arbitrary orders for unused lists.
+Choose
 \[
- A_0\cdots A_c\, M_c\,
- (A_{c+1}M_{c+1})\cdots(A_eM_e)\,
- C_e\cdots C_c\,
- (M_{c-1}C_{c-1})\cdots(M_0C_0).
+                c=u+n,\qquad e=c+n+w
 \]
-On each end reader the part through $M_c$
-suffices. These are complete copies of the
-original calculation in the central problem,
-using the indicated omissions. To recall the
-reason, the left spare of the new gap has the
-starting signature on all $S$ and the right
-spare has it on $F$ only in $B$. The own
-input of each inserted calculation is later
-there and earlier on the exterior. At the
-spare it wins on exactly the indicated readers,
-and in the exterior its own input wins.
-Successive insertion on the left replaces the
-end. Insertion on the right leaves it alone.
+with $u,w\ge1$ under the guard convention.
+Use complete runs of the source central
+calculation. At the birth of $v$ in each
+run leave a left part before all intended
+uses and a right part after them. Keep any
+additional front used for the restart
+between the left part and those uses.
 
-For $u$ requested copies of the list in $A$
-give them the first $u$ left blocks in whatever
-copy order was prescribed there. For $w$ copies
-of $C$ give them the first $w$ right blocks
-in the descending order starting at $e$.
-Use \emph{further} left and right blocks for
-the inputs needed at the restart, leaving the
-turning copy $c$ between the two supplies.
-Choose $c,e$ this large before performing the
-insertions. When one side is empty no output
-from it is needed. Keep all blocks needed for
-the input to the restart even on a side with
-empty final demand. Exterior regions have their
-own groups ahead of these nested insertions,
-with the corresponding $B$ blocks late or
-omitted. Choose their orders as in
-Lemma~\ref{lem:return}.
+\paragraph{Building the order.}
+Start with run zero. Insert $1,\ldots,c$
+successively at the left part of $v$ of
+the preceding run. Next insert $c+1,\ldots,e$
+successively at the right part of $v$ of
+the preceding run. The input of each
+inserted run has its own block \emph{after}
+the previous blocks in $B$ and \emph{before}
+them in every old exterior portion. At each
+direct key of the inserted run use the packet
+consisting of its own position and the
+corresponding subdivision of the indicated
+part. Take the same subdivision in every
+constituent. Equality of signatures gives
+the same vector and the same exterior
+portion on each additional reader. Thus
+the own block wins on these exterior readers.
 
-The restart uses initial spare parts from
-these further blocks. In $M_c$ it uses the
-initial spare part of $v$. On each side the
-appropriate blocks precede the readings from
-the other side and copy $c$. This holds also
-for a name read on opposite sides on different
-readers. Run the new calculation in $M_c$
-before its old contents in the order of
-positions. The execution is after the supplying
-calls. It can replace the old end there.
-No direct earlier mark lies in the interior of
-the gap at the restart. Every reading of the
-new calculation outside $M_c$ is in a later
-block than the prescribed output there. Every
-old reading of origin $M$ still present is
-after the new $M$ supply. Thus common filling
-works for \emph{each} requested output copy,
-including a gap with readings in two or three
-of $A,M,C$. Giving only one block priority
-while putting an input for the restart before
-a second requested output block would not have
-proved this assertion. This completes the
-return argument.
+On $F$ the insertion part wins over the own
+block in $B$. On $L$ initially clip after
+the input of zero in $B$. The own readings
+of all later runs there are absent. The
+left part is retained on all of $L$, since
+the end goes through $v$. The right part
+is absent there, by the clip inside $v$
+or just after its last required part. Hence
+a left insertion supplies $B$ on $L$ and
+takes over the end, whereas a right insertion
+uses the projection omitting $B$ there.
+This proves the claimed input order of each
+inserted execution by Lemma~\ref{lem:execute}.
+In particular it still uses the full vector
+on a packet even when both readings in $B$
+are lost on one reader.
 
-\subsection{End of the supply proof}
+Replacing the left part at stage $i$ inserts
+$A_i M_i C_i$ before the previous middle
+contents. Replacing the right part inserts
+it after them and before the previous right
+side. Induction gives the following order
+on $F$, suppressing empty parts and redundant
+active constituents.
+\[
+ A_0\cdots A_c\,M_c\,
+ (A_{c+1}M_{c+1})\cdots(A_eM_e)\,
+ C_e\cdots C_c\,(M_{c-1}C_{c-1})\cdots(M_0C_0).
+\]
+On $L$ keep through $M_c$ only. These are
+orders of positions, independent of the
+chronological order in which a later use of
+a spare is executed.
+
+\paragraph{Which blocks supply which positions.}
+Use $A_0,\ldots,A_{u-1}$ for the requested
+outputs in their prescribed order. Use
+$C_e,\ldots,C_{e-w+1}$ for the other outputs,
+also in their prescribed order. Do not take
+any restart input from those blocks. Give
+$\sigma_A$ in order to the remaining $A$
+blocks up to $c-1$ and $\sigma_C$ in order
+to the remaining $C$ blocks down to $c+1$.
+In formulas put
+\[
+      \lambda(\sigma_A(j))=u+j-1,\qquad
+      \rho(\sigma_C(j))=e-w-j+1
+             \quad(1\le j\le n).
+\]
+Thus $\lambda(d)<c<\rho(d)$. In $M_c$
+subdivide the front of $v$ in order $\sigma_M$.
+For every $d$ also take an uninserted
+complete run $\epsilon_d$, after the entire
+nested group in $B$ and omitting $B$ on
+$L$. In every old exterior $R$ put all
+$\epsilon_d$ in order $\sigma_R$ before
+the nested group. Keep the reverse order
+of the nested numbers there. The outer
+priority construction places this entire
+group, including the $\epsilon_d$, after
+the leading supply of $R$.
+
+At the restart time take the initial spare
+of each needed gap in each indicated run,
+before its subsequent uses. The sides and
+old exteriors pass from that time, so their
+spares remain. The $M_c$ front remains
+even on the ending readers. Here is the
+assignment for \emph{one} suffix input
+$(z,d)$. Include the front for $z$ from
+$\epsilon_d$. For $z\ne v$ include its
+fronts from $\lambda(d)$ and $\rho(d)$
+when $z$ has respective $A$ and $C$ readings.
+For $z=v$ include its $d$-part in $M_c$.
+Use the union as one packet on every reader.
+\[
+\begin{array}{c|l|l}
+ \text{source of }z\text{ here}
+    &\text{winner}&\text{reason other readings lose}\\ \hline
+ A&A_{\lambda(d)}
+    & A_{\rho(d)},\,A_{\epsilon_d}
+          \text{ later on }F,\ \text{absent on }L\\
+ C&C_{\rho(d)}
+    & C_{\lambda(d)},\,C_{\epsilon_d}
+          \text{ later on }F,\ C\text{ absent on }L\\
+ M&M_c\text{ front}
+    & M_{\epsilon_d}\text{ later on }F,\ \text{absent on }L\\
+ R&R_{\epsilon_d}
+    & \text{every nested block later in }R
+\end{array}
+\]
+If an indicated competitor was not needed
+it is simply absent. On $S$ the only input
+in $M$ is $v$ and it has no side reading
+there. A name read in $A$ on one piece
+and $C$ on another has both side fronts
+in the packet. Neither choice depends on
+which reader is being evaluated. Each
+front packet has the specified union vector
+at this time and only projected readings
+can be missing. The table proves presence
+and order on each required piece. The
+$\epsilon_d$ supplies genuine presence even
+for a gap with no ordered readings anywhere.
+Distinct $d$ use distinct supplying blocks
+or disjoint subdivisions. Distinct $z$
+use separate physical parts.
+
+\paragraph{Fresh and old readings.}
+Execute the suffix on these inputs. On any
+piece of $A$ or $C$ all of its emissions
+are within the further blocks of the table,
+after \emph{every} requested block on that
+side. Indeed the first trigger is there,
+every later insertion follows its trigger,
+and redundant constituents do not emit.
+In $M$ all the new output occurs in the
+front of $M_c$. No mark born through the
+birth of $v$ lies inside that gap. Every
+old $M$ reading from a complete run, even
+in run $c$, is erased or follows this entire
+front. On an old exterior the new readings
+are inside its allotted $\epsilon$ blocks.
+This gives (iii) also for fresh births of
+the restarted suffix.
+
+\paragraph{Ends on the guards.}
+An end already kept in a different portion
+has no $B$ input in this projection on its
+ending piece. All retained earlier probes
+pass. If an end in $B$ is at a side position
+or at a direct mark immediately next to $v$,
+its trace does not enter $v$. Such a $v$
+cannot be this counted return. That end is
+handled by its own terminal portion in the
+direct construction or by another counted
+return through which it does trace.
+For an end at the first or last required
+subpart \emph{of} $v$, put the left and right
+parts strictly outside the required uses by
+subdivision. The left part survives and the
+right part does not. If the end is a real
+token inside $v$, the stop producing it is
+strictly later than the birth of $v$.
+The left runs replace earlier ends. The
+right guard $e$ and the exterior suppliers
+have no $B$ reading on this piece. The
+final suffix supplies the actual token in
+the front of $M_c$, removing any intervening
+old end. For a miss use the prescribed clip.
+An empty end was removed at entry. With
+$F$ empty the right runs are still legitimate
+projected executions with no $B$ readings.
+With $L$ empty neither clip is needed.
+This verifies (i)--(iv) for the return.
+\end{proof}
+
+\subsection{What crosses a phase boundary}\label{sec:jointlayers}
 
 \begin{proof}[Proof of Lemma~\ref{lem:phase}]
-Use the central constructions at isolated
-entrance leaves as described above. The
-central induction with the binary row
-indicator terminates. The two constructions
-preserve the regional conditions of
-\sect{sec:combineblocks}. In particular even
-a call supplying parts only for a restart
-has all its own sites. Its passive readings
-are late or omitted outside the region for
-which it has priority. On that region its
-firsts are the required ones or are supplied
-earlier by the new calculation. All copies
-of a key whose unordered data matter are
-genuine placements with the same unions as
-in the original call. A complete projected
-copy is available even for a call whose
-output had no ordered position. Empty spare
-parts carry no further charges. For invisible
-positions which do carry data take the stated
-unused parts, also on earlier snapshots.
+We first close the local induction. At an
+open interval use its whole copies. At a
+distinguished activation use
+Lemma~\ref{lem:keyorders} on the smaller
+middle problems. Combine the portions by the
+extra subdivision and Lemma~\ref{lem:assemble}.
+This is the no-return step. After the last
+counted return the same step applies and
+Lemma~\ref{lem:guards} installs it. The four
+induction parameters decrease at each further
+central problem as shown above. There are
+finitely many direct keys and every request
+is finite. In a passing parent with several
+parts we do the construction separately on
+each part, combining input requests as in
+Lemma~\ref{lem:assemble}. We have therefore
+constructed a finite schedule and one legal
+entrance request. The two isolation conditions
+hold since a boundary trace goes to one
+child or stops at its own singleton, and
+a row requires a further division only if
+all its coordinates still lie together.
+Omit the enclosing node at every division
+carrying an end or specification.
 
-The arms without end or specified position
-can be given a parent with arbitrary repeated
-blocks. If there is an end or specification
-keep their lists separate until reaching the
-isolated position or the specified last
-reading. This preserves the two isolation
-conditions. At an actual stop with a required
-end marker the leading calculation must supply
-its first physical occurrence. It cannot be
-followed by further old material on its word.
-There is just one ending group and the
-later projections omit this region there.
-The marker can occur directly at the key,
-or the end may be supplied inside a middle
-gap or at a return. This exhausts the ways
-of retaining it. A passing input pin has no
-such cuts.
+\paragraph{One execution.}
+In a repetition the firsts over all indices
+have the original order. At a leaf the first
+whole block gives it. At a parent apply the
+same argument to each child in the first
+part of its partition. Every child occurs
+there and the parts are nonempty. This
+also proves the assertion for passive first
+indications. Compute requests backwards to
+the bounded leaves. Run forward only after assigning
+disjoint input numbers and subdivisions
+to every invocation. At a start inside a
+phase, the initial parts for a future run
+are set aside when their gaps are available,
+before any of the later uses of those gaps.
+They are still empty in the intervening
+calls. Execute the complete supplying runs
+before a suffix that uses their parts. In
+a nesting a later insertion uses a spare
+of a run already finished. Thus this order
+has no cyclic dependency. At each start
+Lemma~\ref{lem:execute} realizes the entire
+new instruction list by taking the union
+of the preimages of each of its packets.
+Preimages of different parts are disjoint.
+The order comparisons proved locally hold
+between the physical firsts and all the
+fresh births after composition. In particular
+the location of a later unused constituent
+cannot furnish an earlier new trigger.
 
-Finally take the product of the supplies of
-the children at a join. Keep all the used
-pieces in the prescribed order. Project
-away any readings not used, taking the same
-order requests on the remaining regions
-before projection. Membership and cost for
-a common filling at the join are unions over
-contributing appearances. They therefore
-have precisely the specified values by the
-support condition proved above. Use the
-separate firsts of the old passive positions.
-There is no new test of the order on two
-different tracks. If necessary start the
-new sites of a bounded operation as for the
-leaves. This proves the induction through
-the earlier phases.
+\paragraph{Old and new reservations.}
+Use the elementary subdivision of
+\sect{sec:once} at the earliest layer where
+the positions are needed. Separate every
+base use from every old reservation there.
+An input part unselected throughout this
+phase has no new descendant other than
+itself and its subdivisions. It cannot be
+an opened active entrance key. On a passing
+leaf the complete projected copies leave it
+alone. At an unselected singleton the rule
+does the same. At a restart such an inherited
+part is exterior to the newly opened gaps.
+If an exterior position is never used in
+the suffix, no front of it need be selected.
+In particular the construction never uses
+a reserved part as a spare for another key.
+At all the internal restarts the central
+gap being opened is newly born within the
+phase. There is no saved layer inside it.
+
+It follows by induction from the layer of
+reservation that every older reserved part
+keeps its entire family, including the
+unused parts of nonleading input blocks.
+A new cut can remove readings but never
+removes the physical part at an earlier
+snapshot. On any retained piece the first
+of the family is in the leading supply.
+Indeed, this is the entrance order on an
+unselected singleton and the first complete
+block on an unopened leaf. A removed first
+loses all later readings there. The aggregate
+vector is unchanged through the phase.
+At a layer where a reservation is first
+required, allocate its disjoint packets
+from that layer's output. Carry their union
+onward as above. No later-born gap is used
+to account for any earlier-layer demand.
+The same bookkeeping applies to the small
+reference parts of \sect{sec:cert}. A later
+base placement consumes its own parts on
+saved layers with no emissions. It cannot
+consume the kept reference. Thus the
+saved comparisons use one family per
+reservation on all layers, with no choice
+of separate witnesses to be assembled
+after the fact.
+
+\paragraph{Joining.}
+For each actual child take one joint request
+on \emph{all} of its tests. Several uses of
+that child can require separate real pieces
+as in \sect{sec:once}. They receive the same
+physical fillings. Only different written
+children have separate executions here.
+Request the orders on the retained pieces
+before forgetting any unused readers.
+An omitted child reader can retain its
+prescribed order within the same forest.
+Each cut for a use was made at its own
+boundary. At an active boundary retain
+through all requested parts there. At a
+passive boundary retain through its actual
+first. No later indication is needed.
+
+For clarity, on $W=i_1\cdots i_m$, a
+concatenation of pieces at the join,
+the first of a retained packet is
+\[
+ \min_{\mathrm{lex}}\{(a,p_{t i_a}(P))
+                \mid 1\le a\le m,\ p_{t i_a}(P)<\infty\}.
+\]
+It exists exactly when the packet contributes
+to the support. The formula applies to
+each indexed packet, not just to the union
+over all its indices. On each contributing
+piece the minima are already in the required
+order. A union for a common use takes the
+minimum of these same pairs. It cannot add
+an earlier pair by using different constituents
+on different pieces. Retain the separate
+piece firsts for subsequent comparisons.
+
+For a new support bit on a list $W$, its
+value on the union is the disjunction of
+the tests $p_{t i_a}(P)<\infty$. This follows
+by interchanging the finite disjunctions over
+constituents and appearances. For a set it
+is the disjunction over contributing sets
+and supports. Retain the old bits as separate
+coordinates, including after loss of all
+ordered readings. Apply the same calculation
+to the family of occurrences of each passive
+identity. It proves equality of the aggregates,
+without asserting equality of the bits of
+two individual copies. Directions are the
+fixed restrictions on the corresponding
+child tests. Keep genuine presence for
+invisible positions.
+
+Check the endpoint on the actual child word
+\emph{before} dropping the token. At a direct
+end the leading execution emitted it. At a
+child or return end the replacing run
+emitted it or retained the direct end as
+shown above. A competing run has no later
+input on that word. A token is never a
+constituent of a gap packet. A join uses
+the resulting endpoint data and whole
+contributing lists of \sect{sec:joins}.
+It does not concatenate the token into
+a list of usable positions. Protect a
+required inherited $p$ in the next phase.
+There is no inference of a new $p$ from
+a membership union.
+
+The new forest is obtained by keeping the
+contributing piece lists in order, projecting
+their reader sets, and adding bounded sites
+as at the initial leaves. Neither a deletion
+nor a concatenation can interleave two
+original intervals of a piece. In particular
+a previously separated pair of traces cannot
+be put into one leaf by this construction.
+This completes the induction through the tree.
 \end{proof}
 
 \section{One count across the earlier phases}\label{sec:onecount}
@@ -15946,7 +16449,13 @@ two extra sides at a return. Even counting
 the top splits, direct marks and intervening
 levels separately, $b^6$ bounds the additions
 to depth, siblings and regions on a single
-descent. Repetitions use no additional level
+descent. In particular keep the at most
+$2(2b+1)+1$ separate direct portions of
+\sect{sec:exposeall}. These add no new
+exterior region outside the current $S$.
+On losing a reader count them in the
+enlarged exterior before starting the next
+stretch. Repetitions use no additional level
 per copy. Allow one increase for the whole
 stretch, including its last division.
 
@@ -16296,139 +16805,248 @@ between first and last copies is assumed.
 \subsection{One early region per actual birth}
 
 Take a nonempty group $X$ of marks born in
-the phase $H_*$, with $k$ designated pieces
-of its exit. All of $X$ are read on all $k$
-pieces before changing the history. Use the
-minimal rows of $X$ on these pieces. Carry
-out \sect{sec:tracing} through $H_*$ itself.
-Ask for just \emph{one} copy of the final
-display. In particular, at every division
-use a separate leading calculation for each
-portion even if some of the orders happen
-to agree. Different projections use distinct
-calls. They may put placements in disjoint
-parts of the same gap.
+the phase $H_*$ with $k$ designated exit
+pieces. Before the change every member is
+read on every designated piece. Use the
+minimal rows of $X$ on those pieces. Apply
+Lemma~\ref{lem:phase} through $H_*$ itself
+with just \emph{one} output index there.
+The requests reaching earlier phases can
+have many indices.
 
-For $x\in X$ write $L_i(x)$ for the leaf of
-its original reading on piece $i$ in this
-exit forest. Write $f_i(x)$ for the first
-actual occurrence over its copies after the
-construction. These positions exist in exactly
-the old order on each piece. For each occupied
-pair of a piece and a leaf define the position
+\paragraph{Intervals and the two ancestries.}
+Fix first the source history. On a piece,
+at a subdivision replace one position by
+a consecutive list. At a scan replace each
+selected position by its list of first
+emissions, possibly empty. Suppressing a
+repeat deletes an entry, and stopping or
+clipping deletes a suffix. Therefore the
+surviving descendants of any one original
+interval are an interval, by induction on
+steps. Each new reading has a unique parent
+on that piece at that step, even if another
+piece has a different trigger for the same
+site. At a join keep the contributing piece
+number. The real uses were separated in
+\sect{sec:once}. The divisions at direct
+keys, child gaps and the three intervals
+at a return are all divisions of such
+intervals. Thus each leaf $B$ occupies
+one interval on each of its readers in the
+original exit order. There is no such claim
+about the span of all physical copies in a
+later history.
+
+Next consider a changed history. Each actual
+mark $a=(b,s)$ has the unique source
+$\pi(a)=(\pi(b),s)$ of \sect{sec:combineblocks}.
+The complete runs use separate $b$'s, as do
+all the new suffix executions. When a suffix
+restarts inside a complete run its calls map
+to the corresponding calls of the \emph{source
+suffix}. They do not become sites of the
+supplying run. A packet may have many
+constituents but one execution of an instruction
+has just one birth number. In particular the
+map on marks is a function, also for an
+invisible birth. It composes through further
+changes by ordinary function composition.
+This ancestry of marks and the ancestry of
+a reading on a piece serve different purposes.
+
+For $x\in X$ write $L_i(x)$ for the original
+leaf of its reading on $i$, and $f_i(x)$ for
+the first over $\pi^{-1}(x)$ after the change.
+These firsts exist in the old order. For each
+occupied piece and leaf put
 \[
        T(i,B)=\max_{x\in X,\ L_i(x)=B} f_i(x).
 \]
-Thus $T(i,B)$ is a real first. For an actual
-copy $a$ of $x$, write $a_i$ for its reading
-when present. Say it is early on $i$ if it
-is present and $a_i\le T(i,L_i(x))$.
+The threshold is an actual first position.
+For $a$ over $x$ call its reading $a_i$
+early if it exists and $a_i\le T(i,L_i(x))$.
 
 \begin{lemma}[Separation of fresh occurrences]\label{lem:earlyleaf}
-In this construction all early readings of any
-one actual $a$ belong to the same original
-leaf. There need not be any early reading.
+For any one actual birth $a$ over $x\in X$
+there is at most one original leaf among
+the $L_i(x)$ on which $a$ is early.
 \end{lemma}
+
 \begin{proof}
-Suppose two assigned leaves differ. Follow
-their paths down to the first separation,
-including divisions whose common parent was
-suppressed because of an end. We verify that
-a call with both readings cannot be early on
-both sides. At each division use the whole
-leading supply on a side, including the firsts
-of every member of $X$ assigned there on the
-reader in question.
+We give each actual birth at most one path
+through the divisions, recording the run
+where it could lead. Include divisions even
+if the enclosing parent was suppressed.
+At a division, for every remaining reading
+whose assigned path departs from that of
+$a$, the reading is absent or later than
+the \emph{last} requested first in the
+departing portion on that reader. This
+implies strict lateness relative to the
+threshold for the assigned leaf, since
+all its firsts are in that portion.
+Prove the assertion by induction down the
+construction of Lemma~\ref{lem:phase}.
 
-\paragraph{A list of regions.}
-The priority construction of \sect{sec:combineblocks}
-uses disjoint runs. A fresh mark comes from
-one run. In every other region a reading
-from that run is removed on a terminal
-projection or follows the whole leading
-supply there. This follows from the order
-of the input groups and the fact that every
-ordered emission stays in its trigger's
-insertion. On a passing parent with children
-we use the same rule inside its block.
-An exterior copy already loses at the
-earlier division. This treats the top list
-and the old nested lists. An unopened leaf
-gives no further separation.
+\begin{enumerate}
+\item At a list of regions or nested children,
+use the child of the run making $b$. A run
+added merely to supply invisible positions
+has no leading child. The comparison on
+all other children is (iii) of
+\sect{sec:localinvariant}, proved in
+Lemma~\ref{lem:assemble}. There is one
+requested visit here. It includes the
+whole leading group, even if that group
+needed many input numbers. A passing
+leaf ends the path.
 
-\paragraph{Open intervals and distinguished keys.}
-At the division in \sect{sec:exposeall} the
-extra gap puts the leading projected group
-first at each portion. Own positions on the
-central readers are later or removed. On
-the exterior readers they win over the extra
-gap. These assertions apply to firsts by
-Lemma~\ref{lem:parts}. In particular if two
-keys were placements of the same original
-call, the two leading projections execute
-separate copies of that \emph{entire} call.
-No one actual birth can belong to both.
-A surviving reading from a different
-projection is after the complete leading
-group in the portion.
+\item At a list of open intervals and direct
+keys use the portion of the projection making
+$b$. The extra subdivision of
+\sect{sec:exposeall} realizes the list
+order. In particular two leading projections
+of different keys of the same source call
+have \emph{different} physical births.
+The same comparison applies. An open
+interval ends the path.
 
-\paragraph{Inside one distinguished activation.}
-A mark emitted directly there occupies its
-own single region on the readers that see
-it there. It cannot also have been born in
-a later use of a child gap. A mark assigned
-to two different child gaps was born strictly
-after the activation. In each such gap the
-suffix construction uses the initial spare
-of copy zero before all the old uses. Hence
-in these gaps the complete supplying runs
-can have only late or omitted readings of
-that mark. For the new suffix runs priority
-at the different children gives the first
-case of the proof. A surviving reading in
-another portion again loses at the separation
-of the portions.
+\item Inside a distinguished activation $h$
+at $V$, a site of $h$ itself at $V$ is a
+direct singleton. Only its birth in zero
+can lead there. An earlier call cannot
+supply a site inside an insertion at $V$.
+For $\pi(b)$ strictly later than $h$,
+a reading assigned to a child of $V$ lies
+in a fresh gap. If $b$ is in a complete
+supplying run, including the old suffix
+of zero, it has no leading child here.
+Lemma~\ref{lem:keyorders} puts the entire
+new supply before every such reading or
+removes the reading. If $b$ is in the new
+suffix, use its child projection, returning
+to case 1. On a reader ending at a direct
+entry no later child is retained. An
+emission at an earlier child cannot move
+past the direct entry.
 
-\paragraph{At a return.}
-In \sect{sec:manyreturn} keep $0<c<e$
-when both sides are needed. For one output
-block the leading runs in $A,C$ are $0,e$
-respectively. A complete run can lead on at
-most one of these two sides. Every reading
-of origin $M$ in the complete runs is lost
-or follows the supply put first in $M_c$.
-A mark in the interior of the returning gap
-was born after that gap. The added suffix
-uses further blocks on both sides, strictly
-behind the respective leading blocks. Thus
-it can be early only in $M$. Empty sides
-and omissions on ending readers need no
-comparison. Inside $M$ continue with the
-new central problem.
+\item At a return the two output guards
+are $0,e$ with $0<c<e$. Give a birth in
+guard zero the path into $A$ and a birth
+in guard $e$ the path into $C$ if that
+side is present. The other complete runs
+have no leading path here. On $F$ the
+first side blocks are $A_0,C_e$ and all
+old middle readings follow the front of
+$M_c$. On $L$ only the $A$ blocks through
+$c$ and the new end in $M_c$ can be needed.
+The right guard has no $B$ reading there.
+Thus all competing complete readings lose
+the whole comparison by Lemma~\ref{lem:guards}.
+There is no old mark in $v$ at its birth.
+A new suffix birth can continue only in
+$M$, since its side readings come from
+strictly later blocks on their respective
+sides. Continue inside $M$ by the direct
+construction. A reader ending outside $v$
+cannot impose an end at this return.
+\end{enumerate}
 
-These are all the separations. The descents
-within one portion terminate by the induction
-in Lemma~\ref{lem:phase}. The argument uses
-fresh births in $H_*$. A passive indication
-already present at its entrance need not be
-supplied by a separate birth in each projected
-run.
+At each step apply the comparison only on
+pieces still following the same path. An
+earlier departure already settled every
+other piece. Earlier phases and joins supply
+input positions, never a second birth of
+$a$ in $H_*$. Lemma~\ref{lem:execute} keeps
+all these fresh occurrences individually
+visible for the comparisons. The paths
+terminate by the same descent as the supply
+proof. If two assigned leaves differ, at
+their first separation the path just given
+can follow at most one. This proves the
+assertion.
 \end{proof}
 
-Here is a reason to check the construction
-itself. Put $a\,b\,c$ in one leaf on the first
-piece and $c\,b\,a$ in a different leaf on the
-second. With one physical copy the old first
-orders hold, but $b$ is early in both leaves.
-With two whole copies, lead with copy zero
-on the first piece and copy one on the second.
-Each copy now has one late coordinate. Both
-first orders are still the old ones.
+Here is a reason to require distinct leading
+runs even if two input orders agree. Put
+$a\,b\,c$ in one region on the first piece
+and $c\,b\,a$ in another on the second.
+One shared execution gives the right lists
+of firsts, but the same physical $b$ is
+early in both. With two whole executions,
+lead with zero on the first piece and one
+on the second. Each physical $b$ is now
+late on one of them. An inherited passive
+entry at the entrance to $H_*$ need not
+have different physical births in the two
+executions. The lemma concerns only fresh
+marks.
+
+\begin{lemma}[Transport of the comparison]\label{lem:transport}
+Suppose that at an exit a family $E$ has
+a first on each piece reading a family $G$,
+no later than the first of $G$ there. Keep
+both families passive to the same destination.
+This comparison holds for their descendants
+through further changes and on every piece
+contributing to that destination. If the
+birth charges of $G$ are included in those
+of $E$, the same holds for the aggregate
+charges. A reservation strictly preceding
+$E$ on a whole word at the destination
+strictly precedes all surviving $G$ there.
+\end{lemma}
+\begin{proof}
+In a change take each current physical
+occurrence as a separate source. For a
+piece $i$ let $q_i(S)$ be the first of
+the members of a family $S$, with empty
+minimum $\infty$. The comparison map
+$\phi_i$ from old positions to the firsts
+of their preimages is strictly increasing
+on the displayed positions. Put
+$\phi_i(\infty)=\infty$. Then
+\[
+      q_i(\pi^{-1}(S))=\phi_i(q_i(S)).
+\]
+Indeed the preimages are disjoint, have the
+same incidences by (i)--(iii) and the promise,
+and taking the first over their union takes
+the minimum of the firsts. Thus every
+inequality of firsts is transported. It is
+not necessary to retain a particular winning
+copy on two different pieces.
+
+During subsequent phases a prefix retaining
+any $G$ retains the preceding or equal $E$
+on that piece. The two positions cannot
+exchange order under insertion. At a join
+use the comparison on each contributing
+piece before concatenation. Thus every new
+contribution of $G$ to a set or support
+bit is also a contribution of $E$.
+Inclusion persists by union, including
+charges retained after loss. At the
+destination take the lexicographic minimum
+over pieces as in \sect{sec:jointlayers}.
+For every word $W$ reading $G$ and a
+strictly earlier reservation $R$ for $E$
+this gives
+\[
+                    q_W(R)<q_W(E)\le q_W(G).
+\]
+The first inequality is only a whole-word
+test at that exit. An earlier piece can
+supply $R$. Changes of the saved display
+preserve this strict inequality by the same
+firsts calculation on the reserved parts.
+\end{proof}
 
 \section{Paying for one fewer coordinate}\label{sec:threshold}
 
-The point of the preceding lemma is that
-one original comparison can be kept while
+The separation and transport lemmas let us
+keep one original comparison while
 the remaining comparisons are solved on a
 new history. This works even if the
 representative used for those comparisons
@@ -16520,60 +17138,73 @@ group is nonempty. For one reading choose
 the earliest. An empty group costs nothing.
 
 For the induction step make the change of
-\sect{sec:physical}. Continue the history to
-the root using Lemma~\ref{lem:parts}, with
-the old certificates of Lemma~\ref{lem:oldroots}.
-Divide the actual occurrences by their
-chosen pair $(i,B)$ in Lemma~\ref{lem:between}.
-There are at most $kr$ such classes. Retain
-the association $a\mapsto w(a)$ for each class.
+\sect{sec:physical}. Continue to the root
+using Lemmas~\ref{lem:parts} and~\ref{lem:oldroots}.
+Write $\pi_0$ for the source map of this
+change. Assign each actual occurrence $a$
+over $X$ to one pair $(i,B)$ and keep the
+identity $w(a)$ of Lemma~\ref{lem:between}.
+There are at most $kr$ classes. Membership
+of a descendant in one class is determined
+by its unique ancestor at this division.
+No later task needs the old forest.
 
-Fix one class. For two members $u,a$ we have
-already secured
+Fix a class. Let $u,a$ be any two members.
+For \emph{any} composite $\psi$ of further
+changes back to the time of division, use
+$[a]=\psi^{-1}(a)$ and
+$[x]_0=(\pi_0\psi)^{-1}(x)$ for a source
+identity $x$. By Lemma~\ref{lem:transport}
+on the saved birth display,
 \[
-              f_i(w(u))\le T(i,B)\le a_i
-              \quad\text{if $a_i$ is present}.
+   q_i([w(u)]_0)\le q_i([a]).
 \]
-This is a comparison in the current history.
-After any further change, taking firsts of
-the descendants preserves it against every
-surviving descendant of $a$. A missing
-reading cannot be gained. No further task
-needs to preserve the old regions or even
-know where this threshold was.
+Indeed $f_i(w(u))\le T(i,B)\le a_i$ held
+at division when $a_i$ was present. When
+absent, all its descendants lack that
+reading. The inequality is secured for
+the whole class before solving any further
+task.
 
-On the other $k-1$ coordinates use the
-induction hypothesis on \emph{current actual
-occurrences}. Work through their exact
-visible subsets in decreasing order of size.
-At each subset take all still uncovered
-descendants in this class having exactly
-that subset there. A covered occurrence
-stays covered. Any uncovered one can only
-lose coordinates during the work on another
-subset. Thus each subset needs at most one
-task. The empty subset is included.
+On the remaining $k-1$ coordinates use the
+induction hypothesis on \emph{current physical
+occurrences}. Work through the subsets of
+these coordinates in decreasing order of
+size. At each subset take the still uncovered
+descendants in the class whose exact visible
+subset is this one. Each covered occurrence
+stays covered by the minimum formula in
+Lemma~\ref{lem:transport}. An uncovered one
+can only lose coordinates. Thus a subset
+that has been processed cannot acquire an
+uncovered occurrence later, including from
+another subset of equal size. One task per
+subset suffices. Include the empty subset.
 
-A representative chosen in one such task
-descends from a definite member $u$ of the
-class, itself a copy of some original $z$.
-Use $w(u)$ as the final identity for this
-representative. On a retained coordinate
-$j\ne i$, the first of $w(u)$ was no later
-than the first of $z$. This inequality
-persists after taking firsts again. In
-particular that first is no later than
-\emph{any} witness from descendants of $u$
-on $j$. On $i$ use the comparison already
-secured for the class. This gives a single
-original identity for all the coordinates.
-Its witnessing copies can differ between
-pieces. The argument also covers a class
-processed after other classes have changed
-the entire history. Every current
-occurrence has a unique ancestor at the time
-of division into classes. Use that ancestor
-to recover both its class and its replacement.
+Consider a target occurrence $v$ in the new
+history after such a task. Its representative
+chosen by the smaller induction is an
+identity in the input of that task. It has
+one ancestor $u$ at division. Set $z=\pi_0(u)$.
+Every witness for this representative is
+in $[u]$. On a surviving coordinate $j\ne i$
+of $v$ the smaller task and
+$w(u)\preceq z$ give
+\[
+ q_j([w(u)]_0)\le q_j([z]_0)
+              \le q_j([u])\le v_j .
+\]
+The first inequality uses the original
+firsts transported to the new history.
+The second uses $[u]\subseteq[z]_0$.
+On $i$ use the class comparison with
+$a=\psi(v)$. Thus the single original
+identity $w(u)$ covers $v$ on every
+required piece. Its actual witnesses can
+differ. The same proof applies when earlier
+classes have already altered the history.
+This proves the representative assertion
+without selecting a new identity per reader.
 
 There are $\binom{k-1}{j}$ subsets of size
 $j$. Summing gives the recurrence. For the
@@ -16601,44 +17232,44 @@ Then the old root for $X'$ passes the tests
 for $Y'$ at that destination.
 \end{lemma}
 \begin{proof}
-The hypothesis holds after the preceding
-induction, since it holds for each assigned
-occurrence separately. On a single piece a
-prefix retaining any $Y'$ retains an earlier
-or equal $X'$. Subdivisions and insertions
-cannot reverse these two passive positions.
-On a change of history, the descendants of
-their firsts still have their firsts in this
-order. At a join use the comparison on each
-contributing piece before concatenating.
-Thus every new support contribution of $Y'$
-is also a contribution of $X'$. The same
-inclusion holds on unions with earlier
-memberships. Historical charges already
-recorded are retained on a later loss of
-both readings. This proves the comparison
-and the inclusion of charges up to payment.
+Use the saved display \emph{before} removing
+any marks at the common destination. Apply
+Lemma~\ref{lem:transport} with $E=X'$ and
+$G=Y'$. The root for the original identity
+of $X'$ is an old certificate, even when
+some or all of $X'$ have been assigned a
+different root. Its selected index has a
+fixed family $R$ of reservations, and the
+old firsts and unions of that selection are
+preserved by \sect{sec:jointlayers}.
 
-Now consider one \emph{whole} word $W$ at
-the paying exit. Let $R$ denote all placements
-of the chosen slot in the old root carried
-forward by Lemma~\ref{lem:oldroots}. If $Y'$
-is still read, the positions on $W$ satisfy
+On a whole word $W$ reading $Y'$ we obtain
 \[
-            \min R < \min X' \le \min Y'.
+               q_W(R)<q_W(X')\le q_W(Y').
 \]
-Here the first inequality uses the old
-certificate for $X'$ before any reassignment.
-The winning $R$ can be on an earlier piece.
-No placement of $R$ on the birth display
-was assumed. The prefix before the first
-assigned mark contains a genuine placement
-of the slot. If there is no such mark on
-$W$, this word imposes no order test. In
-either case all charges and eligibility
-tests still apply. They are met by the same
-slot, even if the copies of $X'$ themselves
-are assigned elsewhere at this exit.
+The first inequality was strict in the
+original certificate. Every required
+reading of $X'$ at this exit is over an
+original reading there. No placement of
+$R$ at the birth exit was assumed. The
+winning reservation can lie on an earlier
+piece of $W$. A genuine placement of this
+very index is therefore present in the
+exact prefix before the first assigned mark.
+On a word without $Y'$ there is no order
+obligation. Eligibility, presence and the
+set and bit tests still apply, even in the
+wholly invisible case. The aggregate
+inclusion of Lemma~\ref{lem:transport}
+and the fixed direction tests give them.
+
+Use the same index for the entire assignment.
+The original further nodes follow the
+references of the saved selection, which
+were preserved on all layers. There is
+no edge from this root to the newly chosen
+payer of $X'$. Thus the original finite
+payment forest still suffices.
 \end{proof}
 
 For example two readers can start with
