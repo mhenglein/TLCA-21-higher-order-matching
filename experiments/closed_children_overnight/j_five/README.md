@@ -18,6 +18,32 @@ suffice across any cut. The proof must decide the subsets before
 searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
+**Two requests can require exactly 4f.** Here f is the worst cost
+for one request at the given type. Taking the worst case over
+types with that value of f, [Corollary 39.2](order-five-j.pdf#page=150)
+matches the general upper bound for pairs. The sharp example
+forces one call to split the requests into two branches. Each
+branch still needs an answer. This and the next results are
+ordinary arguments independent of the decision on words.
+
+**When is a series of calls enough?** [Theorem 38.1](order-five-j.pdf#page=145)
+gives a greedy test when no selector separates the erased inputs
+and different groups use distinct written sources. Disjoint
+sets of possible answering parameters force this last condition.
+Otherwise two groups can need the very same occurrence.
+See the [test and examples](gate_order.py).
+
+**Exact costs for any number q of requests.** In the table of
+[Section 39](order-five-j.pdf#page=148) each callback takes one
+operation. A decision tree computes the optimum even when the
+solution can nest calls. The worst finite cost is **f q(q+1)/2**
+with [one exit](triangular_cost.py) and **f (q²+3q−2)/2** with
+[several exits](route_cost.py). With several operations on one
+callback, [Section 40](order-five-j.pdf#page=151) gives an exact
+cost when the order is forced. In a second family nesting saves
+an unbounded amount. The [smallest example](shared_slots.py)
+lowers four to three.
+
 **Why the choice of answer matters.** [Theorem 37.1](order-five-j.pdf#page=141)
 gives six fixed requests and **one branch** with a successful answer
 at every depth. From depth three on, no single substitution for
@@ -203,11 +229,15 @@ Use Tectonic 0.17.0 in this directory. The source includes its
 bibliography and needs no other local files.
 
 ```sh
-SOURCE_DATE_EPOCH=1797552000 TZ=UTC RAYON_NUM_THREADS=1 \
+SOURCE_DATE_EPOCH=1797638400 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
 python3 -B bounded_returns.py
 python3 -B budget_reference.py
 python3 -B one_branch.py
+python3 -B gate_order.py
+python3 -B triangular_cost.py
+python3 -B route_cost.py
+python3 -B shared_slots.py
 python3 -B sharp_returns.py
 python3 -B listed_weights.py
 python3 -B origins.py
@@ -239,7 +269,7 @@ the uniform expression `t_h(93)` for `h = t_4(11)`. Here M = 109.
 For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
-[Section 38](order-five-j.pdf#page=144) gives the scope.
+[Section 41](order-five-j.pdf#page=154) gives the scope.
 
 For a prepared list, run this example from the same directory.
 Here `g` is the free observer and the unknown takes one parameter

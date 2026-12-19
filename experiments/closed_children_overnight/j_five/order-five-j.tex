@@ -26,13 +26,13 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/f83a68765c4b941ace99019bc2b816c175684f7d/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/01eeaa0a037867d71070cc49a804c26eab13a54f/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
   \large A proposed computable bound on simultaneous local returns}
 \author{TLCA 21 research project}
-\date{18 December 2026 \quad Working draft for review}
+\date{19 December 2026 \quad Working draft for review}
 \begin{document}
 
 \maketitle
@@ -50,11 +50,11 @@ for these lists, including tests that discard a suffix.
 The resulting bound on simultaneous local returns depends
 only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
-arguments are closed at every depth. For one request we also give the exact cost, and
-for one family of order-five types the exact budget
-at each list size. This is an ordinary proof draft
-awaiting independent review. The new decision
-and its bounds have no Lean verification.
+arguments are closed at every depth. We also give
+sharp costs for one and two requests, and exact
+budgets on families of any list size. This is an
+ordinary proof draft awaiting independent review.
+The new decision and its bounds have no Lean verification.
 \end{abstract}
 
 \noindent
@@ -91,14 +91,14 @@ repetitions and any number of unknowns.
 \medskip
 \noindent
 \textbf{Short proofs for particular lists.}
-For two arbitrary requests, $4(M_A-1)$ local
-returns suffice. Section~\ref{sec:opposed} proves
-this using two calls per path and gives a test
-for longer lists. For $Q$ requests agreeing
-after erasure and shifting at orders three and
-four, $Q(M_A-1)$ suffice by
-Proposition~\ref{prop:oneclass}. Both proofs are
-independent of the word calculation.
+Let $f$ be the sharp one-request cost of
+\sect{sec:arity}. For two arbitrary requests
+the sharp budget is $4f$ by
+Corollary~\ref{cor:fourf}. For $Q$ requests
+agreeing after erasure and shifting at orders
+three and four, $Qf$ suffice by
+Proposition~\ref{prop:oneclass}. These proofs
+are independent of the word calculation.
 
 \medskip
 \noindent
@@ -112,7 +112,7 @@ classification.
 \newpage
 {\linespread{0.94}\small
 \let\oldaddvspace\addvspace
-\renewcommand{\addvspace}[1]{\oldaddvspace{0.6em}}
+\renewcommand{\addvspace}[1]{\oldaddvspace{0.42em}}
 \tableofcontents}
 \newpage
 
@@ -213,9 +213,9 @@ tests. After the short proofs in \sect{sec:opposed},
 \sect{sec:batch} lowers the height by tracking
 all final returns together. It uses none of
 the preceding refinements.
-\item Sections~\ref{sec:arity}--\ref{sec:onebranch}
-give sharp counts, a search at a specified budget and
-a limit on shortening a solution, independently of the word proof.
+\item Sections~\ref{sec:arity}--\ref{sec:shared}
+give sharp counts, a search at a specified budget,
+a limit on shortening and exact decision tree costs.
 \end{enumerate}
 
 \subsection{Prior work and limits}
@@ -13724,6 +13724,893 @@ on $T$ or $U$. Thus one common hole is selected
 everywhere. This argument still permits changing
 the continuation, as the second family does.
 
+\newpage
+\section{When literal calls in series suffice}\label{sec:order}
+
+We next allow the whole continuation to change. We give
+a finite criterion for removing all enclosing calls of a
+specified kind. It applies to lists of any size. The
+calculations through \sect{sec:shared} are independent of
+the two passes and the decision on words. We use
+Sections~\ref{sec:prep}, \ref{sec:returns}, \ref{sec:opposed}
+and \ref{sec:arity}. As there, count distinct request indices
+separately throughout. A budget counts local returns only.
+
+\subsection{The criterion}
+
+Use the original globals, a spare and $q$ requests. Turn
+inside requests into before ones by erasing $g$ and
+setting $p:=g\,I$. Write $a_t$ for the resulting
+tuple, $e_t$ for its erasure as a \emph{before} tuple
+and $d_t$ for its shift inside. Group requests with
+equal $e_t$ in the before quotients. This can distinguish
+groups even when their shifts agree.
+
+Assume $d_t\perp d_u$ for every pair, in the sense
+of \sect{sec:disjoint}. Equivalently no expression
+selects opposite ground holes on two dark tuples.
+This is a finite test by Proposition~\ref{prop:separate}.
+A solution uses one written source on each group by
+Lemma~\ref{lem:onesite}. We ask whether a solution
+can use \emph{different written sources for different
+groups}. These positions can have the same head name.
+The restriction concerns the source of the result,
+not how many times it is evaluated.
+
+A literal call $F(z)$ applies one global to trees
+in the respective callback slots with leaves $b,z$.
+Use no repeated slot along a path. A call answers
+a group $G$ if $F(b)$ gives $g\,I$ on each of its
+requests. It passes another group if it gives $z$
+on that group's erasure with $z$ free. A passing
+result persists on restoration. These tests are
+finite by normalization. Let $L_G$ consist of the head
+coordinates of literal calls answering $G$, without
+a passing condition.
+
+\begin{theorem}[Separate written sources]\label{thm:order}
+Under the pairwise hypothesis, such a solution exists
+if and only if the groups have an ordering
+$G_1,\ldots,G_r$ with literal calls $F_i$ answering
+$G_i$ and passing every later group. If so one can
+use the body $F_1(F_2(\cdots F_r(b)))$. With $f=F_A$
+as in \sect{sec:arity}, a sufficient budget is
+\[
+          f\sum_{i=1}^r i\,|G_i|
+                        \ \le\ f q(q+1)/2 .
+\]
+If the $L_G$ are pairwise disjoint, this decides the
+original list without a restriction on its solution.
+The last bound is sharp as a function of $q,f$ even
+under this last hypothesis.
+\end{theorem}
+
+An empty list uses the spare. At any stage take
+any group with a call passing all others still
+present. Deleting a group from a successful order
+preserves the tests on the remaining order.
+Thus this greedy algorithm decides existence.
+It need not optimize the cost. A negative answer
+without disjointness can mean that a shared
+position is necessary.
+
+\subsection{Making one source available outside its binders}
+
+The following detail about \sect{sec:gate} will be useful.
+Suppose several trials use the same marked application
+and have equal before erasures. Erase the other written
+positions, including those in the arguments of the
+application. Use the common erased representatives
+there. Any extra first-order parameters with common
+quiet assignments can also be fixed. Then the quiet
+tuple $\xi$ in Lemma~\ref{lem:extractcall} can be
+chosen the same for the trials. Here and below a
+quiet tuple uses projections and constant misses.
+
+Indeed the outer dark expression $E(Z)$ can be taken
+literally the same. Its hole takes just the local slots
+in scope. All supplies for $Z$ have the same shift.
+In the long form of $E$ give every applied occurrence
+of $Z$ a different name. The same one supplies the
+result throughout the group, by Lemma~\ref{lem:onesite}.
+Use one common dark value at all the other occurrences.
+This is legitimate before by Lemma~\ref{lem:erase},
+since $Z$ has order at most three. The argument tuple
+at the selected occurrence, with its surrounding
+ground binders set to $b$, is now fixed. This is the
+quiet test in the proof of Lemma~\ref{lem:sparse}.
+That proof gives both its necessity for the actual
+supplies and its sufficiency together with the
+shifted positives. This reasoning uses equality of
+the outer erasures before.
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+Suppose the marked positions of distinct groups
+are different. Keep the marks and use dark supplies
+at the other occurrences on each trial. We remove
+groups one at a time in an auxiliary construction.
+The order of removal need not be the final order.
+
+For a removed group $G$ introduce a new free unary
+$h_G$. On its own trials give it the constant at
+$p$ and test inside, with dark globals. On each
+other group give it either $I$ or the constant at $b$,
+uniformly on that group. Keep the other removed
+groups inside. Unremoved groups are still tested
+before with the original marked site retained,
+all other globals dark. The invariant is success
+of the modified expression on all these tests.
+We will also have a literal call for $G$ which
+answers it and passes every group on which $h_G=I$.
+
+Choose an innermost remaining marked position.
+It serves just one group $G$. Let $T$ be the
+application there, with free local slots $\vec x$
+and the unaries $\vec h$ already introduced.
+Keep all these names free for the next construction.
+For each group $U$ let $K_U$ be the reduced tree
+of $T$ on its dark globals in these slots, treating
+$\vec h$ also as slots. Use only the dark versions
+of the original globals, even at the marked head.
+These trees are pairwise related by substitution.
+They have a dark union $K$ as in \sect{sec:disjoint}.
+
+Use the common quiet test for $G$, fixing the
+present assignments to $\vec h$ in the extraction.
+Write $\alpha$ for that vector together with
+$\xi$ on $\vec x$. The marked application answers
+$G$ on $\alpha$. In $K_G$ this path ends at a $b$
+leaf. A missed slot on the path would have
+prevented the before hit. Follow the same $\alpha$
+in the union $K$ to the first missed slot or a
+$b$ leaf, at address $v$. Two constructions use
+this address.
+
+\paragraph{Change the expression.}
+In $K$ replace the subtree $K_v$ by $h_G\,K_v$.
+Use the resulting expression in place of $T$,
+with the old local names bound exactly as before.
+If $v$ is a slot, give $h_G=I$ on all other
+groups $U$ whose $K_U$ contains that slot at
+$v$. Give $h_G$ a miss on all other groups,
+except for $G$ itself. If $v$ is a leaf there
+are no identity assignments.
+
+On each other group this change dominates $K_U$
+inside on all the old slots. Where the new unary
+misses we have changed only an extension of a $b$
+leaf of $K_U$. The comparison also holds before
+on dark applications by Lemma~\ref{lem:erase}.
+There was no other remaining marked site inside
+$T$, so all those tests persist, including those
+on which an old $h_U$ is the source.
+
+Temporarily put $h_G=\lambda w.g\,I$ on $G$.
+The replacement still dominates $K_G$ on shift,
+since $K_G$ cannot have the missed slot at $v$.
+It gives $g\,I$ at $\alpha$. The common extraction
+therefore preserves the whole before result. All
+other original supplies there were dark. Substituting
+$g:=\lambda f.p$ proves the new inside test with
+$h_G$ constantly $p$. This proves the invariant.
+
+\paragraph{Save a literal call.}
+In the old $T$ replace all slots in $\vec x,\vec h$
+by their projections from $\alpha$, and all misses
+by constants at a free $z$. On $G$ with $z=b$
+the marked head answers. On every $U$ assigned
+$h_G=I$, the path in $K_U$ reaches the slot at
+$v$, now constantly $z$. Thus $T$ passes $U$.
+To obtain a literal call, specialize the arguments
+of the head to the various dark global tuples,
+leaving their own slots and $z$ free. Take the
+dark union separately for each argument, with $z$
+an extra nullary slot. Relatedness follows from
+substitution as before. Setting $z=b$ preserves
+the before answers by Lemma~\ref{lem:erase}.
+Setting $z=p$ preserves the transmissions inside.
+With the hole free they must be transmissions of
+$z$ since the global tuples are dark. Prune
+repeated slots. This is the required literal call
+with the original marked head.
+
+\paragraph{Read the order.}
+After all removals, supply the dark globals for each
+group, leaving just the unaries free. The union of
+the related trees is one word of distinct unaries
+ending in $b$. It hits on all the inside trials.
+The only possible source for a group $G$ is its
+own unary, so the word contains every unary. All
+unaries earlier than $h_G$ must be identities on
+$G$. The saved calls therefore meet exactly the
+requirements of an order.
+
+\paragraph{Print and count.}
+Conversely compose the indicated literal calls.
+On each trial the calls before its own pass the
+hole. Its own answers even at $b$, so the
+suffix may replace $b$ there. Alternatively the
+answer with a free ground hole is already $g\,I$,
+since substitution of $b$ cannot remove a visible
+hole from a long form. Distinct groups use distinct
+answering calls, even if the expansion duplicates
+a later call into several branches. Within a group
+the surviving position agrees by the one-source
+lemma.
+
+Each trial in $G_i$ needs at most $i$ calls on
+its original continuation. Take their fresh
+tests as in Theorem~\ref{thm:arity}, with the
+suffix erased for each such test. A fresh return
+ends in the local tree. It cannot enter a
+substituted suffix, which has no access to its
+pin. Thus these returns never multiply further.
+Only one quiet test can proceed to the next call.
+This gives the stated sum. The last inequality
+follows by numbering the individual trials in
+group order. The calculation also works at the
+original levels. On converting back, a marked
+answer that came from an inside request returns
+$p$ there. All earlier dark transmissions are
+unchanged. Restoring other occurrences of the
+chosen global only improves the tests.
+
+Finally, for any successful solution even without
+the separation of marks, each group's source
+coordinate belongs to $L_G$. Restrict to the group,
+use the common quiet tuple and take the literal
+union of the arguments as above with all holes
+missed. Thus disjointness forces distinct
+positions. The sharpness example is in
+\sect{sec:triangle}. As usual for a closed pure
+solution, test inhabitation as well and remove
+the spare on unused branches.
+\end{proof}
+
+\subsection{Two ways in which sharing matters}
+
+Use $S=B_1$, $Kz=\lambda w.z$ and $D=K b$.
+Take $C=S\to S\to o$, globals $y:C\to o$
+and $e:C$, and these three before inputs:
+\[
+\begin{array}{c|ll}
+ & y\,c & e\,x\,u\\ \hline
+ 1 & c\,I\,(K(c\,D\,I)) & g\,x\\
+ 2 & c\,(K(c\,I\,D))\,I & g\,u\\
+ 3 & g\,(\lambda v.c\,(K(c\,I\,(K v)))\,D) & x\,(u\,b).
+\end{array}
+\]
+The answer $y\,e$ works. The first two shifts
+agree. Indeed on an inside callback, a word
+of $x,u$ on $b$ or $p$, both return the endpoint
+if at most one distinct letter occurs, and $b$
+otherwise. The third shift is related to each
+of them since one side is bottom at each
+coordinate. But the first two dark inputs differ
+before. On $c=\lambda x\,u.g\,x$ the first
+$y$ succeeds and the second fails.
+
+Even if one tried grouping the first two
+together there would be no such order. For
+$e$ to answer both, the two literal unary
+arguments must both be identities. Then $e$
+cannot pass the third input. For $y$ to answer
+the third input, its literal callback with
+$z=b$ must use both letters, starting with $x$.
+The outer test under $g$ must return the inner
+result, and the inner test must return $v$.
+With the hole free such a word cannot pass the
+first input. No other heads can answer these
+trials. The first two requests must share a
+position. In this example the criterion uses
+three groups and correctly allows that possibility
+to be left open.
+
+\goodbreak
+There is a second example with three different
+shifts. It is the example from the
+\pinref{union_probe.md}{earlier union test}.
+Now take $C=B_2\to S\to o$, $L,R$ the binary
+projections and $D_2$ the binary miss. Use
+the following inputs:
+\[
+\begin{array}{c|ll}
+ & y\,c & e\,f\,u\\ \hline
+ 1 & c\,L\,D & g\,(\lambda v.f\,v\,b)\\
+ 2 & c\,D_2\,(K(c\,R\,I)) & u\,(g\,(\lambda v.f\,b\,v))\\
+ 3 & c\,D_2\,I & g\,u .
+\end{array}
+\]
+Again $y\,e$ works. At $y$ the first dark
+input is related to each other input by the
+related pairs of initial arguments. The third
+is below the second inside. A hit on $D_2,I$
+must use only the unary slot on the way to
+$p$, so the second also hits. At $e$ only
+the second dark value can differ from bottom.
+The three shifts differ, as seen at $e$ and
+by testing the first and third $y$ on
+$\lambda f\,u.f\,p\,b$. Only $e$ can answer.
+No literal call of it passes either the first
+or third group, so no order exists. Thus even
+with different shifts, some requests can be
+forced to share a written source.
+\section{An exact cost from a decision tree}\label{sec:routeprice}
+
+We now let a call pass different requests to
+different ground arguments. The dark inputs
+may be separable and any number of requests
+may use the same written source. In the family
+below a finite calculation gives the \emph{least}
+possible budget in the original rules. In
+particular the bound $4f$ for two arbitrary
+requests cannot be decreased.
+
+\subsection{A table of supplies}
+
+There are $q$ distinct before requests. For each
+global $y$ fix a list of $m=m_y\ge1$ callbacks,
+one slot per callback, of types $C_i=B_{s_i}\to o$
+with $s_i\ge0$. Give $y$ also $a=a_y\ge0$
+ground arguments, called exits. Write $K_s v$
+for the constant at $v$ on $s$ ground inputs,
+including $K_0 v=v$. Use
+\[
+ \begin{aligned}
+ Y &= C_1\to\cdots\to C_m\to o^a\to o,\\
+ L_i(v)&=c_i(K_{s_i}v),\qquad
+ W(v)=L_1(L_2(\cdots L_m(v)\cdots)).
+ \end{aligned}
+\]
+At each request the table entry at $y$ is one
+of the following supplies, written on arguments
+$\vec c,\vec z$:
+\[
+ \begin{array}{c|ll}
+ A & g\,(\lambda v.W(v)) & \text{answer}\\
+ P_j & W(z_j),\quad 1\le j\le a &\text{pass to exit }j\\
+ D & b &\text{miss.}
+ \end{array}
+\]
+Thus $A$ becomes $D$ on erasure. A ground
+parameter supplied with $b$ throughout can
+also be included. With a positive slot arity
+the callback has order three, the global order
+four and the unknown order five. The local
+count of \sect{sec:arity} is $f=\max_y m_y$.
+In particular these supplies may call several
+callbacks and a body may use arbitrarily many
+copies of any global. The order of the list
+in $W$ is fixed at each head.
+
+On a nonempty set $R$ of requests one can
+query a column $y$ that has no $D$ there.
+Discharge the $A$ rows and group the others
+by exit. Charge $m_y |R|$ for the query.
+Write $R_j$ for the group taking exit $j$.
+Set
+\[
+ B(\varnothing)=0,\qquad
+ B(R)=\min_y\left(m_y|R|+\sum_{j=1}^{a_y}B(R_j)\right)
+\]
+where all $R_j$ must be strictly smaller than
+$R$, and an empty minimum is infinity.
+
+\begin{theorem}\label{thm:routeprice}
+The least cut budget on this table equals
+$B([q])$, with infinity denoting impossibility.
+The largest finite value for given $q,f\ge1$ is
+\[
+                     f\,\frac{q^2+3q-2}{2}.
+\]
+If every column has at most one exit it is
+$fq(q+1)/2$. Both statements hold with a spare
+and for pure solutions at inhabited types.
+\end{theorem}
+
+\subsection{Why one can optimize over trees}
+
+\begin{proof}[Proof of the cost recurrence]
+We first print a decision tree as a solution.
+At a query use $y$ with the literal callbacks
+$\lambda x:B_{s_i}.x\,b\cdots b$, and put the
+child answers at the exits. An empty group
+uses $b$. All $L_i$ transmit. On a request
+choose the global of its answering node as
+source. Earlier queries had passing entries,
+so erasing the other sources does no harm.
+Each row there needs one fresh return on
+each callback and, for a passing entry, a
+continuation at its exit. The fresh returns
+are discharged immediately. A cut can take
+all these local heads together. This proves
+the upper bound.
+
+\paragraph{Necessary moves.}
+Conversely fix any successful proof in the
+rules of \sect{sec:returns}. Keep the chosen
+sources, so an $A$ not available on a row is
+a miss. Any met sufficient menu can be thinned
+to one of the following:
+\begin{enumerate}
+\item At $A$, send a fresh test to each callback,
+giving its one slot the constant hit $H$.
+\item At $P_j$, do the same and continue at $z_j$.
+Alternatively, for $1\le i\le m$, send fresh
+tests just to $c_1,\ldots,c_{i-1}$ and continue
+at $c_i$ with its slot missed.
+\end{enumerate}
+At $A$ every $L_i$ must transmit a fresh ground
+variable. If a fresh test is absent, change that
+callback to be constantly $g\,I$. This meets any
+quiet requirement there and destroys transmission.
+The fresh tests suffice since a before $L_i$
+whose shift returns $p$ at $p$ is the identity.
+
+At $P_j$ there must be one continuation. If on
+an exit, it must be $z_j$. If on $c_i$, its test
+cannot be at a projection. Indeed use the literal
+callbacks from the printing construction, filling
+the arguments of the selected slot with the desired
+hit, $g\,I$ before or $p$ inside. This passes that
+projection and every fresh test, yet all $L_i$
+transmit and $z_j$ may be $b$. The same transmitting
+callbacks exclude a different exit by giving only
+that exit a hit. Each callback before the continuation
+must have a fresh test. Otherwise give it the constant
+miss, preserving all other requirements of the
+met menu. Conversely each required fresh test
+forces transmission or, inside, an unconditional
+hit. On reaching a callback tested at a miss use
+monotonicity. This proves the list of moves at
+both levels. A nullary slot has no projections.
+
+\paragraph{How to count the pruned proof.}
+All locals now have entries $D,H$ only. A local
+head on a nonempty list must discharge its whole
+list. Every local return reaching a global has
+one continuation, since its supplies are dark.
+Each incoming row sends at most one row to each
+written child. Thus even after identifying equal
+rows there is never a loss of multiplicity at a
+given original index. Follow each newly made return
+by its continuations to a discharge. The first
+local heads on all paths form one cut, and these
+discharges count all fresh tests exactly once.
+Any earlier cut counts at most as many since
+each of its returns has its own discharge.
+Consequently the root cost is the total number
+of fresh tests made by the pruned proof.
+
+\paragraph{Removing a stop in the middle of the list.}
+The issue is that a passing request need not
+reach its exit in the given body. We show by
+induction on subproofs that a decision tree
+costing at most the number of fresh tests
+\emph{made in that subproof} suffices. Allow a
+row that already has a local source. It has
+only $P_j,D$ in the table. It must reach a
+leaf for its particular local. Such a leaf
+costs nothing, and may serve any number of
+rows requiring that local. The local and empty
+cases are immediate.
+
+At a global call make the trees for its children
+by induction. Use the callback trees in order
+$c_1,\ldots,c_m$. The rows arriving at the
+$i$th tree are exactly those that have not
+continued at an earlier callback. They are
+of two kinds:
+\begin{itemize}
+\item Those continuing at $c_i$ keep their
+old source and miss its new slot. In its tree
+they cannot finish at the new local.
+\item All the others arrive there as fresh tests
+with just that new local as source. They must
+reach leaves for it. Along the way they took
+only $P_j$ entries, which stay unchanged on
+restoring their old source.
+\end{itemize}
+Replace each leaf for the new local by the next
+tree, restricted to the rows reaching the leaf.
+Use $b$ for empty parts. These are disjoint
+restrictions. A row visits just one copy, so
+summed charges do not increase. The same rule
+applies to the first callback tree with no
+restriction. In this construction an arriving
+row uses its original table until it finishes.
+Its temporary erasure in a child proof is
+justified by the passing property above.
+
+After the last callback insert the original query
+$y$ at the remaining leaves, with the exit
+trees restricted in the same way. Each row
+still present was either answered at the original
+head or continued at an exit. It paid all $m$
+fresh tests there. These pay exactly for the
+inserted queries. No cost is needed for the
+shorter prefixes. All child charges were already
+covered by induction. This proves the assertion
+even when a tree has many leaves for the same
+local in different branches.
+
+At the root no local leaves are needed. Restoring
+the table before the choice of sources changes
+only misses, never queried on an arriving row.
+Delete any query passing every arriving row
+unchanged to the same child. This gives just
+the trees of the recurrence and proves the lower
+bound. In the pure convention apply the usual
+inhabitation test. The printed witnesses use
+the spare only on branches with no rows.
+\end{proof}
+
+\subsection{Sharpness for every list size}\label{sec:triangle}
+
+For the maximum in Theorem~\ref{thm:routeprice}
+charge $f$ per row at each query. With at most
+one exit, at least one row leaves at each step.
+The bound is $f\sum_{i=1}^q i$. For sharpness
+use $q$ columns with one exit and $f$ separate
+callbacks each with a unary slot. Put
+\[
+         y_i(t)=
+         \begin{cases}
+         D & t<i,\\
+         A & t=i,\\
+         P_1 & t>i .
+         \end{cases}
+\]
+The only possible order is $1,\ldots,q$. The
+dark tuples are linearly ordered and $L_{\{t\}}$
+contains just $y_t$. This also proves the
+sharpness asserted in Theorem~\ref{thm:order}.
+The peak at a single node is just $q$. The
+printed proof attains it. In any solution the
+first head must be $y_1$. On its first request
+all other globals are missed and $y_1$ is missed
+on shift. For each fresh slot test the argument
+body must therefore have that slot as literal
+head. Hence none of the other requests can
+continue on a callback at a miss. All contribute
+a fresh test at the same first child.
+
+With several exits put $C(0)=0$, $C(1)=1$
+and $C(q)=q+C(q-1)+C(1)$ for $q\ge2$.
+Its successive differences are nondecreasing.
+Among partitions of at most $q$ into strictly
+smaller sizes the largest sum of $C$ on the
+parts is $C(q-1)+C(1)$. Move units into a largest
+part until it has size $q-1$, adding missing
+units if needed. Thus $fC(q)$ suffices. Summing
+gives the displayed quadratic formula.
+
+For equality allow one answering column per
+request with $A$ there and $D$ everywhere else.
+For $1\le i<q$ add a column with $D$ on earlier
+rows, $P_1$ on $i$ and $P_2$ on later rows. Give
+all columns $f$ separate unary-slot callbacks.
+The only first division of each nonsingleton
+suffix isolates its first member. Each singleton
+still needs its own answer. The cost is $fC(q)$.
+A ground parameter always missed supplies a
+pure filler in both examples.
+
+\begin{corollary}\label{cor:fourf}
+Over \emph{all} prepared lists of two requests
+through order five the sharp worst cut budget
+at given $f\ge1$ is $4f$.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:twocalls}
+with Theorem~\ref{thm:arity}. Take $q=2$ in
+the last example for equality. The first query
+costs $2f$. Its two singleton branches cost
+$f$ each. The lower bound permits arbitrary
+repetition and nesting.
+\end{proof}
+\section{Several returns on the same callback}\label{sec:shared}
+
+The number and placement of callbacks both matter.
+Here a call of weight $m$ sends up to $m$ returns
+to the \emph{same} child. We give one family
+where the full cost of the decision tree remains
+necessary. A second family, with just two requests,
+allows an unbounded saving over the best such tree.
+We give the exact price in both families.
+
+\subsection{The supplies and a prefix test}
+
+Write $S=B_1$, $K v=\lambda w.v$, $D=K b$,
+$H=K p$ and let $m\ge1$. Use one higher callback
+and one exit,
+\[
+ C_m'=S^m\to o,\quad Y_m=C_m'\to o\to o,\qquad
+ L_j(v)=c\,I^{j-1}\,(K v)\,D^{m-j}.
+\]
+Here a power in the argument list means that many
+copies of an argument. Take $W$ to compose $L_1,\ldots,L_m$ with $L_1$
+outermost. Again use $A\,c\,z=g\,(\lambda v.W(v))$,
+$P\,c\,z=W(z)$ and a constantly missed column
+entry, denoted by $\bot$. Column $i$ can have
+its own length $m_i$. All have order four and
+the unknown has order five. Allow also a ground
+global always supplied with $b$ for pure terms.
+
+On any such table the same one-exit ordering
+test decides existence. To see necessity, first
+replace every column supplied with $P$ everywhere
+by that actual term over $b$ and normalize.
+The result uses just the remaining parameters
+and the spare. A successful root must avoid
+$\bot$ and hence answer at least one row.
+Restrict to its passing rows, which still have
+a common solution. Repeating this argument
+gives the order. Conversely use the literal
+callback $\lambda x_1\ldots x_m.x_1(\cdots(x_m b)\cdots)$.
+This makes every $L_j$ the identity. Thus
+the series cost from \sect{sec:triangle} still
+suffices. We ask if it can be decreased.
+
+\begin{lemma}\label{lem:sharedprefix}
+At $A$ all $m$ slots require distinct fresh
+returns. At $P$ on a successful row there are
+the following possibilities.
+\begin{enumerate}
+\item All $L_j$ transmit the ground variable.
+The continuation is on $z$. Every slot needs
+a fresh return.
+\item The first $k<m$ transmit and $L_{k+1}$
+gives the hit independently of its argument.
+The continuation is at $c$ with at least
+the first $k$ slots set to $I$. Before, all
+others must be missed and each of the first
+$k$ slots needs a fresh return.
+\end{enumerate}
+A required fresh return at slot $i$ gives
+$I$ to all earlier slots. A transmitted prefix
+of length $k$ is witnessed by the first $k$
+slot heads in order in the reduced erased
+callback. The same holds on an inside row
+with the old source erased.
+\end{lemma}
+
+\begin{proof}
+After supplying the old assignments normalize
+$c$ with the $m$ unary slots free. Its outer
+part is a word with repetitions removable for
+these tests. Before, it ends at $b$ or a
+$g$-application. Inside it ends at $b$ or $p$.
+For $L_1$ to transmit, the first slot read
+must be 1. Having read $1,\ldots,i-1$, the
+next new slot must be $i$ for $L_i$ to transmit.
+Erasing a source does not change those heads.
+At $A$ the fresh binder requires every
+transmission. At $P$ the first nontransmission,
+if any, must hit. Its position $k+1$ has
+no further outer slot after the first $k$.
+That slot would either transmit or miss.
+Before, in the argument of $g$ only the first
+$k$ slots can be used on the path to the
+binder. A constant at any other slot cannot
+return that fresh variable.
+
+In the full transmitting case at $P$, setting
+$z=b$ defeats any menu without a continuation
+there. To require every fresh return, note that
+a fresh test on a word must reach the first
+occurrence of its hit slot through identities.
+If a slot is omitted from the tests, delete it
+from the full word and use endpoint $b$. Its
+own $L_i$ now misses. This leaves the other fresh
+tests unchanged and suffices for the contradiction
+at $P$. At $A$ one may instead put $g\,I$ at
+the end of the shortened word. This also passes
+a possible quiet test, which could only have
+given identities to all slots of the original
+word. A $g$-head cannot pass the binder at $A$.
+
+In the remaining case $k<m$, erasing the callback
+keeps all met fresh tests but loses the hit at
+$L_{k+1}$. The continuation must therefore be on
+that callback, with identities on $1,\ldots,k$.
+Before it cannot include a further identity
+at $j>k$. Replace the endpoint by
+$g\,(\lambda v.x_j v)$. The quiet and fresh tests
+would still hold, but at $L_{k+1}$ the slot
+$x_j$ is constant and the result fails.
+For a missing fresh test at $i\le k$, delete $i$
+from the prefix and put $g\,(\lambda v.x_i v)$
+at the end. The quiet test still holds. At
+$L_i$ the next slot misses or the new $g$ fails.
+This proves the before claims. Inside we allow
+the quiet test its extra identities.
+\end{proof}
+
+All specified before menus are sufficient with
+just the canonical fresh tests, using misses
+after the hit. This follows by transmission up
+to the quiet test, as in \sect{sec:routeprice}.
+For a full passing menu inside, each canonical
+test forces transmission or an unconditional
+hit. At $A$ a possible additional continuation
+can be dropped.
+
+\subsection{Exact budgets when the order is forced}
+
+\begin{theorem}\label{thm:forcedprice}
+Give request $t$ the supply $P$ at $y_i$ for
+$i<t$, $A$ for $i=t$ and $\bot$ for $i>t$.
+Set $w_i=m_i(q-i+1)$. Then the least peak
+on a node is $\max_i w_i$ and the least peak
+across a cut is $\sum_i w_i$.
+\end{theorem}
+
+\begin{proof}
+The series construction attains both. For
+necessity take any proof. The erased global
+tuples increase componentwise with the request
+index. Along the original continuation of $t$
+all older slots are quiet, so the path must
+end at an answering occurrence $v_t$ of $y_t$.
+At a local it must project. Use the actual
+menus up to that occurrence.
+
+For every $u>t$ follow this same path with a
+row of index $u$, possibly a local return.
+Keep every identity on $t$ also an identity
+on that row. This holds initially. At a
+local head the two rows then continue together.
+At a global $y_i$ with $i<t$, both see $P$.
+Erase the sources, including the old pin
+of the second row if present. The assignment
+on $u$ dominates that on $t$ inside. Every
+transmitted prefix of $t$ therefore persists
+on $u$. Indeed test each successive slot
+with its canonical $H$ after the identities.
+These hits on the erased callback force that
+prefix also on the unerased one.
+
+If $t$ goes to $z$, so must $u$. If $t$
+continues at $c$ with $k<m_i$ identities, use
+the continuation of $u$ there whenever it has
+one. This keeps the required identities by
+Lemma~\ref{lem:sharedprefix}. If $u$ goes to
+$z$ instead, use its fresh return at $k+1$
+in $c$. Erasing an old hit there cannot lose a
+required identity. This proves the invariant.
+
+At $v_t$ the answering row requires all $m_t$
+transmissions. The same comparison forces them
+on each accompanying row. Thus the callback
+child has at least $w_t$ distinct returns.
+These children for all $t$ form a cut. Indeed
+$v_u$ cannot be above $v_t$ for $u>t$, since
+that head is missed on $t$. If $v_t$ is above
+$v_u$, the original path of $u$ reached $v_t$
+as a continuation throughout. Our construction
+always chose that continuation when available
+on the path. It must go to $z$ at $v_t$.
+So $v_u$ lies outside the charged child. This
+proves both lower bounds.
+\end{proof}
+
+For example one callback of three unary slots
+at each of three globals gives peaks $9$ and
+$18$. The proof also explains why one cannot
+justify the lower bound merely by counting
+uses on a single continuation. A later index
+may reach the earlier answering call as a
+local return.
+
+\subsection{The exact saving from nesting two calls}
+
+Take two globals $y:Y_m$, $h:Y_n$ and the two
+rows
+\[
+                 (A,P),\qquad (P,A).
+\]
+Let $C(m,n)$ be the minimum of the following
+numbers and those with $m,n$ exchanged:
+\[
+  2m+n,\qquad
+  \max\{m+k,\ n+(m-k)(n+1)\}
+                   \quad (0\le k<m).
+\]
+Define $N(m,n)$ by using $\max(2m,n)$ for
+the first alternative and $n+(m-k)n$ in place
+of $n+(m-k)(n+1)$ in the others.
+
+\begin{theorem}\label{thm:crossedprice}
+The least cut budget is $C(m,n)$. The least
+node budget is $N(m,n)$. In particular for
+$m=n+1$ the cut price is $2m-1$, while the
+best series in \sect{sec:triangle} costs
+$3m-2$.
+\end{theorem}
+
+\begin{proof}
+Consider first a root $y$. Its first row
+requires $m$ fresh returns. If the second
+passes to the exit, the first child costs
+$2m$ and an answer on the second row alone
+requires at least $n$ more in the other
+child. Indeed that row must eventually reach
+its only source $h$. The literal series
+attains the two costs.
+
+Otherwise the second row continues in the
+first child with $k$ identities. There are
+at least $m+k$ fresh returns there. In
+particular for each $i>k$ there is a first-row
+return hitting at $x_i$ with identities on
+$x_1,\ldots,x_k$. Follow the second row down
+to an $h$-head. No $y$ is possible on this
+part of the path. It is erased on the first-row
+returns, and every local that the second
+row can use there carries an identity on
+\emph{all} these $m-k$ returns. Thus they
+all reach that $h$.
+
+The second row now forces all $n$ slot heads
+in order in its dark callback at $h$. Compare
+each accompanying return. Its older entries
+are related by $\perp$ to those of the second
+row. The constant hit is at a second-row miss,
+and the only other entries are identities and
+misses. The two dark global tuples are related,
+since one entry of each pair is bottom.
+Hence the actual callback on the return is
+related to the second row's dark callback.
+It must transmit all $n$ times. An earlier
+stop with $p$ would put a $p$ leaf opposite
+a required slot, contrary to
+Lemma~\ref{lem:opposed}, and a miss fails.
+The callback child of $h$ therefore costs
+at least $n(1+m-k)$, and its exit child
+retains at least $m-k$ local returns. The
+two children give a cut. These counts give
+the lower bounds in the formula.
+
+To attain each alternative with $k<m$, write
+$[i,j]\,z=x_i(\cdots(x_j z)\cdots)$, with the
+empty interval acting as identity. Put
+$T=\lambda u_1\ldots u_n.u_1(\cdots(u_n b)\cdots)$
+and take
+\[
+ y\,\bigl(\lambda x_1\ldots x_m.
+       [1,k]\,\bigl(h\,T\,([k+1,m]\,b)\bigr)\bigr)\,b .
+\]
+On the first row $h$ passes to its exit. On
+the second it answers, so the first $k$
+slots transmit before the stop. Use the
+canonical tests. At the first child the $k$
+early first-row returns and the $k$ second-row
+returns discharge on the prefix. The remaining
+$m-k$ first-row returns reach $h$ with the
+second continuation. The fresh returns in $T$
+and the old returns in its exit only use local
+heads. Thus all maxima are attained as claimed.
+The other orientation exhausts the possible
+roots. A ground filler supplied with $b$ gives
+the same calculation for pure terms.
+
+For $m=n+1$ choose $k=m-1$. Smaller $k$ only
+raises the second entry of the maximum above
+$2m-1$. In the opposite orientation even one
+surviving return makes that entry at least
+$2m+1$. The two series alternatives cost
+$2m+n$ and $2n+m$.
+\end{proof}
+
+For $(m,n)=(2,1)$ the body is
+$y\,(\lambda x_1\,x_2.x_1(h\,(\lambda u.u\,b)\,
+(x_2 b)))\,b$. The optimum falls from four
+to three. The two charges at different depths
+on a common branch cannot both be taken on one
+cut. This is why the exact decision tree cost
+of \sect{sec:routeprice} does not extend just by
+putting several slots in the same callback.
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
@@ -13996,6 +14883,37 @@ menu entries. The \pinref{lags.py}{word comparison}
 with the additional first-position requirement
 admits just the diagonal on the 100 ordered
 pairs of sizes from three through twelve.
+\item \pinref{gate_order.py}{\texttt{gate\_order.py}}
+computes literal orders for small inputs, including
+the examples in \sect{sec:order}. Of 816 triples of
+two unary operations and a ground parameter, 107
+give orders, 564 give rejections and 145 need a
+further test. Word enumeration and the budget
+search agree on all of them, including 130 successes
+in the last group.
+\item \pinref{triangular_cost.py}{\texttt{triangular\_cost.py}}
+tests both thresholds in 18 cases in
+\sect{sec:triangle}, with 63 typed rows and 18
+products. Among the 64 choices of passes or misses
+off the diagonal at three requests and $f=1$,
+25 give orders. Each needs six returns.
+\pinref{route_cost.py}{\texttt{route\_cost.py}}
+compares the recurrence with the budget search on
+1,120 triples over two columns, including 60
+successes. It checks both sides of 12 cut thresholds
+in the several-exit example, up to $q=4$ at $f=1$.
+\item \pinref{shared_slots.py}{\texttt{shared\_slots.py}}
+checks the node and cut prices of \sect{sec:shared}
+on 15 ordered lists and ten pairs. It tests 56
+proposed witnesses and their products. Among 30
+met minimal menu choices for the passing case
+inside through three slots, eight quiet tests
+have extra projections. Some larger exploratory
+searches reached their work limits. For instance
+the lower trial with five requests at $f=1$
+in the several-exit example returned
+\texttt{UNKNOWN} at one million work units.
+No threshold claim here relies on such a run.
 \end{itemize}
 \endgroup
 
@@ -14048,7 +14966,6 @@ at the end is ordinary normalization. That test
 can certify a positive example but cannot justify
 a negative answer at a proposed stopping point.
 
-\newpage
 \begingroup
 \small
 \begin{thebibliography}{9}
