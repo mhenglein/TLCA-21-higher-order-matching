@@ -154,6 +154,12 @@ def install(m, rng, defect=""):
         groups = outer[t] + [z for z in outer[OUT.replace(t, "")] if z not in outer[t]]
         orders[t] = (groups + [ext[j] for j in perm(rng, g_jobs)+["main"]]
                      + list(reversed(turns)))
+        if defect == "outer" and t == "e":
+            # Move the return's exterior suppliers to the front of the
+            # entire piece rather than its own later group.
+            ordered = orders[t]
+            k = len(groups)
+            orders[t] = ordered[k:k+n] + groups + ordered[k+n:]
         assert set(orders[t]) == set(full)
     run = Run(orders)
     for j in full:
@@ -309,6 +315,25 @@ def check(m, rng, defect=""):
     return stats
 
 
+def inherited_exterior():
+    # Only W matters for separation. A fresh suffix birth in the middle
+    # of t also produces the earliest W in the restarted group on e.
+    # It must still lose to the *whole* independent e group there.
+    def sample(defect):
+        run, _, _, _ = install(1, Random(521), defect)
+        w = ("newW0", "W", None)
+        first = lambda t: next(p for p in run.words[t] if p[1] == "W")
+        assert first("t") == w
+        e = run.words["e"]
+        local = next(p for p in e if p[1] == "W" and p[0] not in ("e0", "f0"))
+        assert local == w
+        last = max(i for i, p in enumerate(e) if p[0] == "e0")
+        return first("e") == w, e.index(w) > last
+
+    assert sample("") == (False, True)
+    assert sample("outer") == (True, False)
+
+
 def test():
     assert len(set("".join(SITES))) == sum(map(len, SITES))
     stats = Counter()
@@ -318,7 +343,8 @@ def test():
             stats.update(check(m, rng))
     assert check(1, rng, "share") == "separation"
     assert check(3, rng, "steal") == "order"
-    print("32 joint orders,", dict(sorted(stats.items())), "two incorrect schedules rejected")
+    inherited_exterior()
+    print("32 joint orders,", dict(sorted(stats.items())), "three incorrect schedules rejected")
 
 
 if __name__ == "__main__":
