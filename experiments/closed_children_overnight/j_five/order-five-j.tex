@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e76283d8bf85b6fa4c712242a633121a3bc75f88/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/174d1a7f6fdc66a79b3a75628afc062e4597bee1/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -15234,11 +15234,14 @@ Keep its operation, type and directions, its
 site births even when invisible, the protected
 index lists, placement flags and unions.
 On a shortenable word use a prefix of the
-source index list. Every fresh reading has
-one source reading on the same piece, in
-the same source portion, or the reading is
-absent. Cuts implement the required ends,
-including actual tokens.
+source index list. At exit, each surviving
+fresh reading
+has a source reading on the same piece
+in the projected history. Label it by
+the portion of that source reading.
+No absent incidence is created. Cuts
+implement the required ends, including
+actual tokens.
 
 \item \textbf{Supply.} In $B$ give all the
 requested active pairs their firsts and the
@@ -15258,9 +15261,10 @@ visit to a list of portions let the leading
 list on a reader of a portion be \emph{all}
 its requested firsts there, active and passive.
 For a nonempty list write $b_i$ for the last
-of these positions on piece $i$. A fresh
-reading from a competing run assigned to this
-portion is absent or strictly after $b_i$.
+of these positions on piece $i$. Count an
+inherited passive position only at its
+first indication. A fresh reading from
+a competing run assigned to this portion is absent or strictly after $b_i$.
 The same holds for any competing offer of
 an active pair at its first there. This is
 an assertion about one visit, within the
@@ -15283,19 +15287,36 @@ family of these parts at the end of the
 phase.
 \end{enumerate}
 
-For (i) and (ii) the location of a new reading
-means its location in the reduced list of
-Lemma~\ref{lem:execute}, with individual new
-births still separate. A projection in which
-a source reading is absent cannot give that
-reading back. In (iii) keep the identity of
-the producing run. In particular two runs of
-the same source call are different. At a
-restart an old occurrence of a future source
-output can remain in a supplying copy. It
-too must satisfy (iii) when the restart
-supplies that portion. This extra condition
-will be checked explicitly.
+There are two orders here. The source
+label in (i) tells us which requested
+portion to compare with. For (ii) take
+the ordered list of requested pairs and
+first indications on each piece. Send each
+entry to the minimum of its own physical
+readings there. These minima must exist and
+the map must be strictly increasing. The
+comparison in (iii) is in the physical order
+against the \emph{last image} of this map
+in the indicated portion. Keep the producing
+run of every fresh occurrence in this test.
+In particular include old suffix outputs
+remaining in a supplying copy. Their source
+label need not describe their eventual
+physical location. For example an old middle
+reading can lie beyond a new right block.
+
+All divisions are local to a specified input
+group. On each exterior portion its winning
+inputs lie in one interval of that portion's
+block order. Following actual triggers keeps
+its fresh outputs there, even with inert
+parts from other packets in between. Apply
+this assertion again at the enclosing group.
+Inside the group, finer divisions can change
+the order of the nonleading readings. They
+cannot weaken an enclosing comparison, since
+the enclosing leading group precedes the
+entire competing group there.
 
 \begin{lemma}[Combining the portions]\label{lem:assemble}
 Given the local constructions for the portions
@@ -15564,7 +15585,7 @@ key as a separate exterior portion, in addition
 to the old exterior. This corrects the
 instruction to order copies of previously
 divided portions together in the
-\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/32751915243c402a3760c4dde0e1c0ef07b04991/experiments/closed_children_overnight/j_five/order-five-j.tex#L15382}{previous draft}.
+\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/32751915243c402a3760c4dde0e1c0ef07b04991/experiments/closed_children_overnight/j_five/order-five-j.tex\#L15382-L15387}{previous draft}.
 For adjacent portions $x$ and $y$ the order
 $0,1$ in both gives $x_0\,x_1\,y_0\,y_1$.
 It does not give $x_0\,y_0\,x_1\,y_1$.
@@ -15956,6 +15977,109 @@ projected executions with no $B$ readings.
 With $L$ empty neither clip is needed.
 This verifies (i)--(iv) for the return.
 \end{proof}
+
+\paragraph{How an exterior gets its order.}
+We record an extra invariant of the recursion.
+A portion called exterior in a smaller problem
+has already been dealt with at a larger one.
+This includes a portion on a reader that also
+sees the new central gap. On each piece retain
+the comparison from the step at which the
+portion became exterior. In detail, for each
+nonempty leading list there is a cut in the
+\emph{order} just after its last required
+first. This is a point of comparison, never
+an instruction to shorten the word. On that
+piece the remaining problem has either
+\begin{enumerate}
+\item no reading in this portion, or
+\item input positions for this portion strictly
+to the right of that point, counting the
+firsts of active packets.
+\end{enumerate}
+Every fresh occurrence in the remaining problem
+with that exterior source label is absent or
+strictly to the right as well. The position
+of the comparison is specified on the completed
+display. A leading group may be executed later
+in time.
+
+Here is the induction establishing this rule,
+including the origin of every exterior.
+\begin{itemize}
+\item There is none before the top list. At a
+list of regions, children or direct portions,
+each sibling becomes exterior to the others.
+Lemma~\ref{lem:assemble} puts the sibling's
+entire leading group before their input groups
+there. This uses the extra subdivision in
+\sect{sec:exposeall} for direct portions.
+If the reader ends in the sibling the other
+groups have no input in it. A direct passive
+site is never an input of a remaining call.
+\item In Lemma~\ref{lem:keyorders} the blocks
+$s_d$ can lead zero on an inherited exterior.
+All of them, including zero, are in the group
+already allotted to the run for $V$ there.
+Thus the first positions for the suffix are
+still after the previous comparison. At a
+middle child the complete runs' old outputs
+lose to the whole new front. Priority between
+the new children is the list rule again.
+\item In Lemma~\ref{lem:guards} the only new
+exteriors for the suffix in $M$ are $A,C$.
+The comparison points lie in their output
+blocks. All the indicated $\lambda,\rho$
+blocks follow those blocks on their respective
+sides. On an old exterior $R$ the order has
+the following form after suppressing unselected
+space.
+\[
+ \underbrace{\text{leading supply of }R}_{\text{earlier division}}
+ \quad\cdots\quad
+ \underbrace{\epsilon_{\sigma_R(1)}\ \cdots\
+ \epsilon_{\sigma_R(n)}\quad e\ \cdots\ 0}
+             _{\text{inside the competing group on }R}.
+\]
+The order within the second group is local
+to it. If $R$ arose as a side of an earlier
+return, the second group lies in the later
+side blocks of that return. A projected
+terminal reader can lose this entire group.
+\end{itemize}
+For the induction step within any such group,
+an ordinary emission on an exterior piece is
+at the first trigger in that portion. This
+follows from the projected input stream of
+the individual call. A repeated index cannot
+fire elsewhere. Subdivision and insertion
+replace positions in order. In a nested
+insertion an outside reading of the inserted
+central key uses its own earlier input block
+in the \emph{same} exterior, by equality of
+signatures. It is still inside the allotted
+group. For other keys the two front rules
+above give the winning inputs. Unions take
+the minimum of the indicated offers at this
+step. All offers for a use inside the group
+are from that group or lose to these inputs.
+No reader takes an input from the exterior's
+own leading supply to make a new suffix.
+Cuts only delete readings. This proves the
+induction for arbitrarily nested restarts.
+
+For example let a single site of the new
+suffix be read in $M$ and also in $R$. It
+may be the very first reading of this site
+among the $\epsilon$ blocks. The earlier
+division also supplies this site in the
+leading group of $R$, with a different
+physical birth. Even the last requested
+first in that group precedes the reading
+in the $\epsilon$ blocks. The assertion
+would fail for a central invocation in
+isolation with no enclosing order on $R$.
+We use it only for the assembled history.
 
 \subsection{What crosses a phase boundary}\label{sec:jointlayers}
 
@@ -16956,7 +17080,20 @@ cannot impose an end at this return.
 At each step apply the comparison only on
 pieces still following the same path. An
 earlier departure already settled every
-other piece. Earlier phases and joins supply
+other piece. In particular if a reading
+is assigned to an old exterior $R$ at
+a key or return, go back to the division
+where $R$ first became exterior. The
+exterior invariant of \sect{sec:manyreturn}
+puts this reading after the last required
+first of the departing portion there,
+even when the same birth wins in $M$ and
+within the competing block on $R$. Its
+assigned leaf on $R$ lies inside that
+departing portion, so its threshold is no
+later than the comparison point. There is
+no need to restrict $X$ to a single central
+portion. Earlier phases and joins supply
 input positions, never a second birth of
 $a$ in $H_*$. Lemma~\ref{lem:execute} keeps
 all these fresh occurrences individually
@@ -17075,14 +17212,15 @@ If some $a_i$ is absent, choose that $i$,
 $B=L_i(x)$ and $w(a)=x$. If the assigned
 leaves differ and all readings are present,
 Lemma~\ref{lem:earlyleaf} gives a late
-coordinate. Use it with the same choices
-of $B,w(a)$.
+coordinate $i$. Take $B=L_i(x)$ and $w(a)=x$.
 
 It remains to treat a row wholly assigned to
 one leaf $D$. If a minimal original row is
 wholly there, the isolation requirement makes
-it a single position of one name. Hence
-$T(i,D)=f_i(x)$ on each chosen reader.
+it a single position of one name. This
+must be $x$ and no other row of $X$ can
+have a reading in $D$. Hence $T(i,D)=f_i(x)$
+on each chosen reader.
 Use any $i$ and $w(a)=x$. Otherwise choose a
 minimal original $w\preceq x$, which exists
 by finiteness. It has some coordinate $i$
@@ -17323,7 +17461,79 @@ Finally $64+|A|=65+2l$ for $l$ arrows over
 one atom. This proves the proposed bound.
 \end{proof}
 
-\subsection{Checks of the two new steps}
+\subsection{Checks on finite histories}
+
+The three programs below test different
+parts of the argument. They take finite
+word tables or lists as data. They do not
+derive those data from matching equations.
+
+\paragraph{Three stages of a restart.}
+\pinref{supply_restart.py}{\texttt{supply\_restart.py}}
+uses nine readers, with opposite orders on
+the sides of a return. Three readers end
+in the middle. One keeps the direct stop of
+the next activation and the other two replace
+it at different children. A single site
+can be triggered at different keys on
+different readers. The simulation selects
+positions by actual identities. It does
+not use a leaf label to decide who fires.
+The comparison list comes from repeating
+the output of the original single run.
+
+For 32 requests the test checks 288 lists,
+29,952 index sequences and 96 actual terminal
+tokens. All 53,192 competing mark readings
+tested come after the last required first
+in their respective portions. Sharing the
+two exterior leading runs in one example
+preserves the first lists but lets one
+birth lead twice. Reusing the right output
+guard as a restart input changes a requested
+list in another example. For a third check
+take one block and seed 521. The same new
+$W$ leads in the middle on $t$ and within
+the restarting group on the exterior $e$.
+The separate leading block on $e$ puts
+its own $W$ first. Moving the suppliers
+ahead of that block makes this one birth
+lead twice, already for the group $\{W\}$.
+
+\paragraph{A later join.}
+\pinref{supply_layers.py}{\texttt{supply\_layers.py}}
+first checks the two-portion example in
+\sect{sec:exposeall}. On 32 further orders
+it saves the readers as separate pieces,
+then joins and uses them with repeated
+indices, a common emitted site and further
+cuts. The reference selects the minima on
+the requested whole words before inserting
+anything. The tests compare 736 packets on
+288 pieces in total and check 63 new stops.
+Recomputing the earlier charges from the
+survivors changes 704 packet records and
+gives wrong answers to 123 of 475 sample
+implication tests.
+
+\paragraph{Changing the other classes.}
+\pinref{supply_classes.py}{\texttt{supply\_classes.py}}
+tests Proposition~\ref{prop:drop} with
+explicit ancestry. A later task can split
+a position outside its own group, even
+one that was already assigned. Starting
+from 72 tasks on two to four pieces, the
+test makes 681 changes. At each return
+it reads the physical lists again and
+tests one identity for each target across
+all the relevant pieces. There are 19,130
+visible comparisons. In eight cases keeping
+the smaller task's ancestor in place of
+$w(u)$ would fail on the omitted piece.
+This test assumes changes with the required
+firsts and separation.
+
+\paragraph{Earlier controls.}
 
 \pinref{physical_firsts.py}{\texttt{physical\_firsts.py}}
 compares actual placements with minima on
