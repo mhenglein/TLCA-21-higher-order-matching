@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/232bfe82a4cb19bb54aedcf1887bc894a3972b45/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a3e90c6195f926b065109a0732d42a35a2019999/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9261,7 +9261,12 @@ remains sharp if we also allow immediate
 hits and misses. Fixing just one first direction
 also gives five, with arbitrary literal
 fields and no restriction on the other
-reading. This case has $208$ maximal sets. Deleting the fourth row of (B6)
+reading. This case has $208$ maximal sets.
+With an immediate mate on one side
+and no leading guard with a turn into the
+other side, six is exact and there are
+$15808$ maximal sets for the indicated
+choice of slots and directions. Deleting the fourth row of (B6)
 leaves three maximal solvable extensions
 of minima four, six and six.
 The unrestricted maximum with
@@ -14173,8 +14178,8 @@ and the upper bound. The seven requests in
 \end{proof}
 
 \paragraph{Probing the other direction.}
-Here are two immediate consequences for
-lists with no prescribed direction. Choose
+Consider lists with no prescribed
+direction. Choose
 $x$ as the first slot, and suppose a tree
 starting on that side exists. No $X$ is
 a bare dash. If none of $!l,!r,!lr$ occurs
@@ -14186,57 +14191,231 @@ immediately. Otherwise the selected arm
 solves its list by (F5). An unused arm
 can be filled with $b$.
 
-Now suppose the first slot is $x_i$, with
-$y_i$ its immediate right child. Suppose
-also that there is no $X={!l},{!lr}$.
-Then seven calls suffice, with either
-literal field allowed. For rows with $X$
-starting right, the first mate in case U
-is at $i$. Thus use one of the $1+75$
-maximal sets from that case, reflected,
-for this group. Indeed in the containment
-calculation for (F5) each U set is covered
-by a retained U set or the set without
-$X=d$. A Z set could not contain a U set
-since the latter includes $(h,\text{-})$.
-For the right group the tree starts
-$x_i\,D\,E$ with $E$ headed by $y_i$.
-Consequently it also serves $X={!r}$,
-whatever the other reading, since the
-mate then returns the pin. For an empty
-right group of ordinary rows use the
-reflected tree of the first line of (F5).
+\subsubsection*{Joining the two arms with an immediate mate}
+\label{sec:joining}
 
-Pad to six blocks and on the five indices
-other than $i$ place a tree $C$ for the
-left group by (F5), using their induced
-order. Write $C$ for just its terminal
-tree. Replace $D$ by the open reading
+\paragraph{Theorem.}
+Consider solvable lists admitting a tree with first
+slot $x_i$ and immediate right child $y_i$.
+Exclude $X={!l},{!lr}$ as whole readings.
+There are exactly $15808$ maximal sets for
+this condition. The exact maximum of the
+minimum cost is six, with arbitrary literal
+fields and saves. In particular this applies
+if $({!r},\text{-})$ is required and the
+two exclusions hold.
+
+\begin{proof}
+On a row $({!r},\text{-})$ no fresh test
+can intervene between these two heads.
+A first $y$ loses the dash and another
+first $x$ gives a second guard. Conversely
+the stated two heads already suffice for
+every $X={!r}$ and for $X={!}$, giving
+$2(39+34)=146$ rows. No bare dash for $X$
+is possible.
+
+The ordinary rows starting left are covered
+by any applicable one of the $208$ maximal
+sets of (F5). Those starting right are
+covered by one of the $76$ retained sets
+from the first two lines, reflecting both
+directions in the readings, including the
+projection indices. Indeed the first mate
+there has orientation $X$. Every candidate
+set from these lines contains $(h,\text{-})$,
+excluded by the last line. For an empty
+group any choice works.
+
+We prove that \emph{all} $208\cdot76$ pairs
+can be combined on just six blocks.
+Using a separate probe and two separate
+constructions would give only seven.
+Here we arrange that each part of the tree
+uses some of the same slots for different
+purposes. The first index $i$ may be $0$ or
+$1$. Write $x_j(A,B)$ for the head $x_j$
+with left child $A$ and right child $B$.
+Retain $x_j(A)$ for two copies. Define
+$[a;A,B]$ to have head $y_3$, placing
+$A$ in direction $a$ and $B$ in the other.
+The combined tree has the form
 \[
-             F_X(\lambda t.C,\lambda t.D)
+        x_i\big(x_4(C,x_5([a;D,E],F)),G\big).
+                                                          \tag{M6}
 \]
-with fresh $t$. It costs one extra call.
-On an ordinary row its two constant arms
-give $C$ or $D$ by reduction, even with
-all block names still free. Thus for
-right rows we get exactly the right tree.
-For left rows use the exchange identity
-of Lemma~\ref{lem:uniform} in reverse for
-each younger block. It gives the same
-observations as applying $x_i$ to the
-two branches with their own younger
-prefixes, on all denotable assignments
-at both levels. In the first branch
-$y_i$ is unused. Thus the left arm of
-the $X$ reading at $i$ is constant,
-restoring exactly the five-block answer.
-This also covers an older index before
-$i$. For $X={!r}$ or $X={!}$ the left
-branch never matters. Exchange at $i$
-again gives the selected mate or an
-immediate hit. The same construction
-costs at most six when the left group
-already has a four-block answer.
+The head of $G$ is $y_i$. The left group
+supplies $C,D$ and a choice of $a$ independent
+of $i$. The right group supplies $E,F,G$
+and a choice of $i$ independent of $a$.
+For the left group we check the tree with
+$E,F,G$ all $b$, for both $i$. For the right
+group we put $b$ for $C,D$ and check both
+$a$. Include the $146$ rows in the latter
+test.
+
+\paragraph{Filling preserves an existing hit.}
+Here we use a fact at both observation
+levels. For each blank leaf introduce a
+different fresh rigid variable $q$ of type
+$P^{12}\to o$. Replace that leaf by $q$
+applied to the twelve binary slots in scope,
+using their long forms. Plug in the supply
+and normalize, keeping these names rigid.
+For the original test substitute for each
+$q$ the constant function returning $b$.
+In the long normal form each occurrence
+of $q$ is fully applied with \emph{ground}
+result. This substitution replaces that
+whole ground subtree by $b$. It cannot
+make a redex at the parent or remove any
+surrounding head. Nested occurrences cause
+no problem: take the outermost ones.
+
+A hit has normal form $g(\lambda p.p)$
+before or the fresh variable $p$ inside.
+Neither contains $b$. Thus no $q$ can occur
+in the rigid normal form of a test already
+hitting with blank leaves. Substitution of
+the intended fillings abstracted over all
+slots preserves that hit by congruence.
+In particular the argument covers every
+copy in a saved expression or a restart.
+The reductions below check the factors.
+The conclusion for their joint tree uses
+this lemma and the structural check of
+the common heads.
+
+\paragraph{Recipes for the factors.}
+Here are details to reproduce the construction
+in \pinref{both_merge.py}{the finite check}.
+Number the five blocks of (F5) starting at
+zero in increasing binder order. In a direct
+cell test in S denote the reverse order
+by adding four to its index, so index seven
+means $P_3(Z,X)$. Apply the following rules
+in order. They concern the $208$ retained
+trees before reflection.
+\begin{enumerate}
+\item If at most four indices occur,
+pack them in order. This covers $137$ sets.
+\item If no direct index is three or seven,
+identify block four with three. This gives
+$24$ more.
+\item For two R arms use indices
+$(0,1,0,2,3)$ and prune the repeated
+$y_0$ tests in the direction already taken.
+This gives five.
+\item Use the four-block trees below for
+the $16$ sets with a direct index seven or
+the two arms $\mathrm S_4,\mathrm R_3$ in
+either order. Subscripts here denote
+direct indices.
+\item The $26$ remaining sets each have
+one direct index three. For these use
+the split described below.
+\end{enumerate}
+
+For the four-block exceptions put the
+indicated index seven or $\mathrm R_3$
+on the right. If necessary afterwards
+exchange the two children at every $y$
+head. For $(\mathrm S_4,\mathrm R_3)$
+use $y_0(L,R)$ with
+\[
+\begin{aligned}
+ L&=x_1\big(y_2(x_2([y_1]),y_3(x_2([y_1]),[x_0])),[y_1]\big),\\
+ R&=x_1\big(y_1([x_0]),y_2(W_X(3,[x_2]),x_2([y_1]))\big).
+\end{aligned}
+\]
+For index seven take $L$ according to
+$\mathrm I,\mathrm J,\mathrm K$ respectively
+from
+\[
+ x_0(W_X(1)),\quad x_1(y_1([x_0]),x_0([y_1])),\quad W_X(1,[x_0]).
+\]
+With arrival index $f$, put $V=W_Z(3,[y_2])$ and
+\[
+\begin{aligned}
+ D_0&=y_3(x_0([x_1]),y_2([x_1])),&
+ D_3&=y_2(y_3([x_0],[x_1])),\\
+ D_1&=W_X(1,[x_0]),&
+ D_2&=x_1(y_1([x_0]),x_0([y_1])).
+\end{aligned}
+\]
+Use
+\[
+ R=\begin{cases}
+ y_1\big(x_2(D_f,V),x_1(x_0(W_X(2)))\big)& f=0,3,\\
+ x_2\big(y_3(D_f,y_1(y_2([x_1]),x_1([y_2]))),
+                   y_1(V,[y_2])\big)& f=1,2.
+ \end{cases}
+\]
+
+\paragraph{Placing the left group.}
+For a four-block tree put it in $C$ on
+indices $(1-i,2,3,5)$ and set $D=b$,
+$a=l$. Otherwise let $d$ be the direction
+of the arm with direct index three and
+put $a=\bar d$. In U replace
+$W_X(4,[x_1])$ by $W_X(3,[x_1])$.
+In Z replace $W_Z(4,[y_1])$ by
+$W_Z(3,[y_1])$. Each replacement here
+and below acts on all matching subtrees
+if present. Place the five indices at
+$(1-i,2,5,3,4)$ except for an S arm
+of index three in Z, when the placement
+is $(1-i,5,2,3,4)$. Set $D=y_4([x_3])$
+and take for $C$ this placed tree with
+$x_4(D)$ replaced by $D$. In particular a
+change of the initial $x_4$ turn may now
+take this group through the \emph{other}
+branch to the second copy of $D$.
+
+\paragraph{Placing the right group.}
+Reflect the tree by exchanging children
+at all heads. For $66$ sets the four-block
+rule suffices. Take the resulting
+$x_i(F,G)$ and put $E=b$. In the other
+ten sets let $d$ be the direction of the
+direct index three \emph{after} reflection.
+Put $(h,z)=(2,3)$ if $d=a$ and $(3,2)$
+otherwise. Place the reflected tree at
+$(0,1,h,z,5)$. Replace $W_X(5,[x_1])$
+by $W_X(z,[x_1])$. Set $E=y_5([x_z])$
+and replace $x_5(E)$ by $E$. Use the
+resulting $x_i(F,G)$. Thus the same
+$y_3$ test can record either a first
+direction or a changed direction.
+The placement ensures the required side
+for each return. This use of the last
+two $x$ tests is why a separate seventh
+block is unnecessary.
+
+\paragraph{Check.}
+The recipes give the following counts by
+direct substitution in the typed terms.
+All the indicated tests give hits.
+\[
+\begin{array}{c|r|r|r}
+\text{group}&\text{sets}&\text{trees}&
+                                 \text{reductions}\\\hline
+\text{left}&208&416&2\cdot113744=227488\\
+\text{right}&76&152&2(41602+76\cdot146)=105396
+\end{array}
+\]
+For each of the $15808$ pairs combine the
+two trees at all common heads, using the
+other tree at each blank. They agree at
+every common head and have no repeated
+slot on a path. Thus each pair gives the
+required witness. Distinct pairs are
+incomparable since their two sets refer
+to disjoint first directions and (F5)
+gives antichains in each. This proves the
+count. Example (B6) belongs to this class
+and needs six calls.
+\end{proof}
 
 \subsubsection*{A larger lower bound at every arity}
 \label{sec:orderedlast}

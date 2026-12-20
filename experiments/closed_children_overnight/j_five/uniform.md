@@ -3,7 +3,7 @@
 **Later draft result.** [Section 23.3](order-five-j.pdf#page=99) uses
 the proposed list decision to make the search below effective. It also
 gives a family needing exactly 2 · m! calls for m ≥ 2 and the
-[sharp maximum](order-five-j.pdf#page=154) for supplies that ignore
+[sharp maximum](order-five-j.pdf#page=156) for supplies that ignore
 every right argument. See the [four-call example](remaining_review.md#four-calls-for-two-slots)
 and [cost by list size](remaining_review.md#exact-cost-when-every-right-argument-is-ignored).
 A [later two-slot argument](both_review.md) forces six calls.

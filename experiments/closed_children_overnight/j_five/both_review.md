@@ -14,7 +14,9 @@ With [both initial directions](order-five-j.pdf#page=130), **five**
 is sharp, or **three** if these directions are fixed.
 Fix just one direction and **five** stays sharp, allowing
 literal fields and an arbitrary other reading. The 700 classes
-then have **208** maximal solvable sets.
+then have **208** maximal solvable sets. With [an immediate mate](order-five-j.pdf#page=146)
+on the right and no leading guard turning left, **six** is
+sharp. There are **15,808** maximal sets for this case.
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
@@ -189,10 +191,38 @@ by the proof for arbitrary length.
 
 The argument for [probing the other direction](order-five-j.pdf#page=146)
 gives six if a solution starts on a side with no leading guard
-followed by a turn. It also gives seven when a branch with a leading
-guard goes directly to the mate and the other branch has no
-such guard. These two deductions use the exchange rule on
-observations at both levels.
+followed by a turn.
+
+## Joining two arms
+
+Start at `x_i` with right child `y_i`. Exclude whole first readings
+`!l` and `!lr`. In particular the request `!r,-` forces these two
+heads on the right. With [an immediate mate](order-five-j.pdf#page=146),
+the 208 choices for the left group are independent of the 76
+choices from case U and the no-d case for the right group.
+The other 146 rows all start with `!` or `!r` as their whole
+first reading.
+
+Using a separate call to pick a group would give seven.
+Instead, the last two blocks sometimes finish the left group
+and sometimes finish the right. A third slot records either
+an initial turn or a changed turn. Its two branches separate
+the two groups when they both need to use those last blocks.
+
+[The check](both_merge.py) tests each part of this six-block
+tree with the other part blank. It checks the common heads
+and the slot condition for every pair. The proof that
+[filling preserves a hit](order-five-j.pdf#page=147) then
+gives every joint answer. A fresh rigid function at each
+blank must disappear from the normal form. Otherwise the
+blank would leave a miss where a hit was required. This
+works with all 12 slots in scope. It allows duplication,
+literal fields, saves and calls under the observer.
+
+The 15,808 pairs give incomparable sets by (F5). The example
+(B6) still requires six. The condition concerns the existence
+of a tree with the stated first two heads. The lower bound
+allows all answers.
 
 ## Removing the fourth request of (B6)
 
@@ -251,7 +281,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=165)
+[same call minima in pure equations](order-five-j.pdf#page=167)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -268,7 +298,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=147), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=148), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -276,7 +306,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=161) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=162) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -308,16 +338,18 @@ python3 -B both_extension.py
 python3 -B both_directions.py
 python3 -B both_covers.py
 python3 -B both_fixed.py
+python3 -B both_merge.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 232bfe8](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/232bfe82a4cb19bb54aedcf1887bc894a3972b45) use the existing term constructors, type checker,
+[Checks at a3e90c6](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/a3e90c6195f926b065109a0732d42a35a2019999) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
 | Check | Result |
 | --- | --- |
+| [Joining two arms](both_merge.py) | 227,488 left and 105,396 right typed hits on the separate parts. All 15,808 pairs agree on common heads and have no repeated slot on a path. |
 | [One fixed direction](both_fixed.py) | 208 trees times 700 typed tests. Exactly 113,744 hits among 145,600 cases. All membership predictions agree with direct normalization. |
 | [K5, K6 and Q3](both_covers.py) | 49 deletion tests. Seven and nine requests pass with open and closed equation witnesses. The three cover trees pass exactly the advertised tests in 12,531 typed comparisons. |
 | [Ordered groups](both_ordered.py) | Lengths 6, 10, 14 and 50. Every guard source checked. On 254 altered trees and rows, the scan agrees with typed evaluation. Nine incomplete tags survive a change and nine reset. |
@@ -398,6 +430,12 @@ mate must be younger, how first turns are restored after a
 reset and where the comparison of the two supplies applies
 only at the inside level.
 
+An independent reading of (M6) checked the placement rules
+and the use of (F5). It asked for the exact role of the
+filling argument. The paper now proves it on rigid normal
+forms and separates it from the 332,884 typed reductions
+of individual parts.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -417,5 +455,7 @@ six calls? In the absence of literal fields, close the gap
 between six and seven. A higher lower bound must change
 at least one of the six requests in (Q3). With literal fields
 it suffices to investigate witnesses whose first reading can
-enter a guard before its initial turn. The four-row example
+enter a guard before its initial turn. By (M6), focus on
+an arm with such a guard that first tests a different block.
+The four-row example
 rules out simply dropping those fields.
