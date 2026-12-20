@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e34c5dd1f92b99afc2e94f57b123888278d832a8/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5e10edb07ade17c26834f282b1a9a319737a4b90/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -4333,10 +4333,19 @@ there to get the outside regions of $x$. A whole finite comparison
 can be displaced later within each such region by
 Lemma~\ref{lem:comparisons}, retaining the held keys and all
 orders. A region shared with a reader of the slot is entirely
-to one side of it on that reader.
+to one side of it on that reader. Indeed at the first
+divergence one compares distinct entries, a key against
+an open interval to one side, or distinct children
+at the same key. The last comparison can be reversed
+on another reader but is fixed on this one.
 
-Let $S$ be the readers of a generated slot. A position used
-throughout $S$ by one point is \emph{full}. Label such a point
+Let $S$ be the readers of a generated slot. A point is
+\emph{full at a bare key} if it uses that very key in
+this slot on every reader of $S$. Full support alone
+would not suffice. A minimum of a point on the first
+reader at $x$ and a point on the second at $y\ne x$
+has both readings but neither key is full.
+Label a full point
 on each track outside $S$ by absence or by the outside region
 of its reading. When descending without losing readers the label
 alphabet does not change. The extra regions introduced then
@@ -4423,7 +4432,12 @@ Use the recorded additional readings. For any reading of the
 same name in a different gap of this site, use the earlier or
 later interval of the parent according as that gap is earlier
 or later. A child retaining all of $S$ has a seed label $d$
-outside $U$ and inherits $G$.
+and inherits $G$. Such a child is one name first
+emitted at this trigger on \emph{all} of $S$.
+Consequently $t\to c$ and $c\to d$ are in $G$.
+It is in a gap, so it is not a separator.
+Thus $d$ is reachable from $t$ in $G$ and cannot
+return to $t$. This inference uses both edges.
 \end{enumerate}
 
 \paragraph{Using a child.}
@@ -4440,7 +4454,10 @@ take all its gap keys with the same list data and graph,
 in increasing gap order. Replace the tie on the combined group
 by a bare tie on each of the indicated children. All additional
 readings must be in their recorded regions relative to every
-selected key. The shadow key is later than all the selected keys.
+selected key. On another chosen gap's readers compare
+the corresponding child positions. Elsewhere use
+the shadow's additional positions. The shadow key
+is later than all the selected keys.
 \item At a split use a shadow tied throughout $S$ with exactly
 the prescribed outside label $c$. Replace the tie by a bare tie
 on each of the two children.
@@ -4483,6 +4500,44 @@ offers at bare root positions and one physical seed for each
 required bare position of a generated slot. Count its position
 on all readers of that slot. Include all the ancestors of
 requested coordinates.
+
+\paragraph{One source of a bare key.}
+In the expansion of \emph{one} point proof,
+fix any bare key $r$ used by the conclusion,
+including its full path of slot instances.
+All winning coordinates at $r$ descend from
+one resource at $r$. Prove this by induction
+on the admission proof, before carrying out
+any selection. A minimum inherits each
+winning coordinate from one input. A single
+output of a selection inherits it from
+the placement giving its first emission.
+In either case two different inputs cannot
+supply the same bare key, even on disjoint
+sets of readers. Thus all these coordinates
+pass to one premise. The same holds for a
+corrected offer, whose direct offer positions
+are on root lines only.
+
+In a child rule an inherited coordinate
+continues into the shadow. A replaced one
+starts at the physical child. The shadow's
+replaced tie is at a different key, and
+distinct children are in distinct slot
+instances. Hence the two possibilities cannot
+divide the winners at $r$. This completes
+the induction, with an original input at a
+bare root as the other base case. In particular
+at a \emph{generated} key a full conclusion
+uses just one physical seed there, on all
+its readers. When several proofs are needed,
+take fresh copies of their premises in the
+expansion. Hidden bare positions can avoid
+one another and all visible positions except
+for their prescribed inheritance. Sharing
+an expanded ancestor still needs only one
+activation and ordered subdivisions of its
+outputs.
 
 If this display is available with all its late inequalities,
 the point proofs work. At an ordinary block take the minimum
@@ -4550,8 +4605,13 @@ for the held path. Thus replacing $r$ by a position within
 the main activation preserves the order against all other
 inputs of this proof on $S$.
 
-On tracks outside $S$ the regions coincide for all these
-slots. In each region choose disjoint portions beyond the
+On tracks outside $S$ the region partitions coincide
+for all these slots. Indeed along the descent with
+constant readers all newly exposed intervals and
+siblings are read only within $S$. A change of
+label can change the occupied region. Reserve space
+in \emph{each} region separately. In each choose
+disjoint portions beyond the
 remaining original demands. In increasing order give them
 to the edge proofs in \emph{reverse order of use}, and
 last to the main activation. Realize all the required
@@ -4578,10 +4638,13 @@ the separate edge resources unused.
 \paragraph{Performing restorations.}
 At each edge the current physical name occupies the desired
 place throughout $S$, has exactly the extra readers of the
-source label, and there its readings are later than the
-edge's reserved positions in their respective regions.
-This holds initially by the choice of portions. We verify
-it for each step.
+source label, and there its readings are later
+than this edge's reserved positions in the region
+of the source label. This holds initially by the
+choice of portions. The next edge uses the
+region of the new label on this reader, if any.
+It need not be the old one. We verify the assertion
+for each step.
 
 For the second graph rule produce the reserved selection.
 Identify its trigger with the current name by a minimum.
@@ -4596,12 +4659,9 @@ edge's portions in those regions.
 
 For the first graph rule transfer the entire point proof
 at $r$. The full conclusion there descends from a
-\emph{single} physical seed at $r$. Indeed each rule
-inherits its winning coordinates from its premises or the
-specified physical child, and distinct inputs of the
-expanded proof cannot share a bare key. Direct base offers
-are permitted only on root keys. The distinguished slot
-is generated. Replace that one seed by the current name.
+\emph{single} physical seed at $r$. This is the bare-key
+induction above, since the distinguished slot is
+generated. Replace that one seed by the current name.
 The old and new seed labels agree. Its first use combines
 it with a shadow and possibly other children. On every
 additional reader its unwanted reading must lose to a
@@ -4689,6 +4749,30 @@ readings, since only one site first emits the name on each
 track. Distinct names have distinct child positions or
 returning keys. This includes the extra readings of a
 returning output away from its restoring site.
+
+To check the guard for several gaps explicitly,
+let $T_i$ be the readers first seeing this
+name in gap $i$ at the old bare site.
+They are pairwise disjoint. Choose the new keys
+$x_i$ in gap order within a neighbourhood
+of that site disjoint from all other old
+bare positions being used. On $\bigcup_i T_i$
+put the shadow at one common later key in
+that neighbourhood. A reader of $T_h$ uses
+the child at $x_h$. For any $i\ne h$ this
+child is in exactly the earlier or later
+interval of $x_i$ specified for that reader.
+On any remaining track the name is absent or
+was first emitted at a \emph{different} site.
+That site's upper choice is in the same
+outside region relative to every $x_i$ as
+its old position was relative to the original
+site. In particular an additional position
+in this very slot is on a fixed side of the
+whole neighbourhood. This gives the required
+single shadow and all its comparisons. It
+never prescribes two incompatible readings of
+one outside coordinate.
 
 This proves both assertions for $\Pass$. In particular a
 script can be transferred by moving its \emph{starting}
@@ -5266,8 +5350,11 @@ of a shortenable word. Ignore the special index for the real
 tests. No real placement can read the special track. Thus a
 minimum containing $d$ is never a real placement, and if used
 for the special index its other constituents grant no extra
-real resource. Strip off the special points at the exit.
-The track of all genuine gaps is retained. At entrance and
+real resource. At exit discard every point with the
+special reading \emph{before} removing its track.
+A mixture with $d$ cannot have lost that protected
+reading. Retain the genuine points with a
+reading on the track of all gaps. At entrance and
 exit the extra construction lifts directly by separate
 copies of $d$. This gives every fresh reading a parent,
 even a membership without a real word reading.
@@ -5279,6 +5366,88 @@ the additional tracks. A deleted redundant placement can
 leave its two adjacent parts separate by free subdivision.
 Precise supports, selected orders and all these extra bits
 are retained in the passing and restoration proofs.
+
+\paragraph{Expanding a common filling.}\label{sec:expandparts}
+There are two distinct uses of minima. In realization
+they are editing operations on names. In coverage we
+shall copy histories and ask for some gaps to be filled
+alike. We explain why this second use still gives an
+input to the coverage assertion of
+Theorem~\ref{thm:interval}, which starts with
+\emph{no} identifications in the history.
+
+Fix a finite request, including every later use and
+every cut. At the entrance take the supplied points
+as the input names. Within the interval represent
+a common gap $x$ by a nonempty set $C_x$ of separate
+available parts. Sets for different gaps are disjoint.
+On each piece $i$ its place and its data are
+\[
+ p_i(x)=\min_{c\in C_x}p_i(c),\qquad
+                 u(x)=\bigvee_{c\in C_x}u(c).
+\]
+Use $\infty$ for absence. The vector $u$ includes
+genuine presence, each set and both bits of each
+old inclusion. Keep the analogous data separately
+on each snapshot, using just the parts then present.
+Marks are individual obligations and never belong
+to $C_x$.
+
+We can do all the work inside the interval on
+separate parts, taking the stated minima on the
+unused outputs at exit. Here is the induction.
+\begin{enumerate}
+\item On a subdivision put the same row of new
+parts in each constituent. The earliest constituent
+on a piece gives the entire row of firsts there.
+A union of disjoint groups of parts just flattens
+this description, by associativity of minimum and
+disjunction. Allocate disjoint uses before doing
+any thinning.
+\item At a placement put the same index of the
+\emph{one receiving scan} at every constituent,
+including those on no word. Each has to be in its
+continuing child. A diagonal gap admits any such
+positive slot. No choice of arm is made there.
+On each piece the earliest reading of every index
+is unchanged. Taking the earliest across pieces
+therefore gives the same whole list of first
+indices. Induct along this list. Each response
+and each first emission, with its triggering piece,
+agrees through the stop. Give each new site its
+own identity. A redundant placement in another
+constituent adds no response. The slot receives
+the same union and presence even when some of its
+parts are invisible.
+\item For a physical prefix, projecting to firsts
+gives a prefix of the projected word. Conversely
+cut through the first occurrence of the last
+requested pair, or take the empty prefix.
+Include passive positions in the comparison
+when they are required. If the cut is inside a
+block, subdivide a gap first or retain the
+indicated initial list of emissions. A compulsory
+stop has already lost the suffix on both sides.
+These choices work independently on the words
+and their permitted copies. The subdivisions
+are common. On a saved piece there is no cut
+or emission.
+\end{enumerate}
+For the induction one may keep unneeded later
+occurrences. Whenever read they lose to their
+own first. An earlier unused part cannot be lost
+by a prefix cut while a later one on the same
+piece survives. For every use requiring a
+separate order comparison, keep its own spare.
+The bounded thinning above now applies to these
+physical scans. Removing a redundant placement
+keeps the spare parts and can leave the unused
+space empty. At exit take the requested minima
+by the ordinary point rules. Use the boundary
+filter on the resulting \emph{whole} request.
+In particular this argument does not require
+the projected pieces to have the same number
+of physical occurrences.
 
 \subsection{Labels and prefix copies}\label{sec:labels}
 
@@ -5548,6 +5717,42 @@ an actual prefix loss, without making any intervening
 selection in it.
 \end{proof}
 
+\paragraph{Which child is in scope?}\label{sec:wherepaid}
+Name an exit by its occurrence in the bounded
+tree. Two occurrences of the same library in
+different children are different exits. Write
+$S\preceq T$ when $S=T$ or the unique upward
+path from $S$ meets $T$. At $S$ insert calls
+\emph{above} all original calls of that interval,
+below the next bounded operation. Each new call
+takes the subtree already formed there as its
+continuing child. At equal exits insert a paying
+child of the proof tree after its parent. Thus
+a site of that parent is in scope for the child.
+For a bounded payer the path must enter the
+particular scan on its continuing edge, and the
+site must already exist before that scan. Use
+the same requirements for a first payment of
+an original label, starting at its birth location.
+
+Let $G_S$ be the saved track of genuine gaps at
+$S$. A final point used for a placement at $S$
+must read $G_S$. Its interpretation at $S$ is
+the restriction to the parts then in this
+subtree. Indeed a split copies that reading,
+a minimum takes its union, a join retains the
+track from this child, and no new site writes
+on it. These are all the ways to inherit the
+reading. Thus the test certifies a nonempty
+restriction. The same induction on each saved
+piece and auxiliary track gives precisely the
+firsts and charges of that restriction.
+A point can later include parts of a sibling.
+Those parts give it no reading or charge at $S$.
+They can contribute together at an exit above
+the join. No record of an unbounded path of
+individual calls is needed.
+
 \subsection{One edge of a payment tree}
 
 A node at $S$ is a passing selection of an ordinary
@@ -5629,44 +5834,145 @@ It was important to keep the whole scanned piece as one
 track. The displayed reference need no longer be adjacent
 to the mark.
 
-\subsection{Finite least closure}
+\subsection{Finite least closure}\label{sec:wordclosure}
 
-At each saved exit take all node types, each giving the
-whole comparison of its placements in $D$ and the table
-data. Keep at most one first placement per index per
-piece used in this selection, including union and
-presence witnesses. Include the prefix pieces needed
-for any root test. This retains the first triggers on
-all real words. A point includes its other saved readings
-as part of its type.
+\paragraph{The finite data.}
+An ordinary node type specifies
+\begin{enumerate}
+\item one exit $S$, one operation of its library
+with the side sites, and one complete choice of
+its table, types and directions,
+\item a list of placements, each giving a local
+slot and a point of $D$ reading $G_S$, with the
+whole comparison of the list in $D$, and
+\item the resulting first lists, flags, unions,
+responses and births. Include every mark, even
+one with no reading.
+\end{enumerate}
+Use only legal passing selections on the saved
+data. All placements of a slot go to the same
+receiver. Take unions at that slot before testing
+the implications. Use one first per index per
+piece, including the needed prefix pieces, with
+witnesses for unions and presence. A slot with
+no placements has empty unions. A mark with no
+reading or charge can use such a slot if eligible.
+It still needs a payer. No operation can pay its
+own new mark. This description uses bounded
+comparisons and finite tables. It describes a
+\emph{place for a fresh call}, with no serial
+number in the type.
 
-Starting with none, admit a type if each new mark has
-a bounded payment as above or a child of an earlier
-admitted type. For an ordinary edge try all comparisons
-of the two node types with disjoint points. All tests
-are finite. Iterate to stability. Require admitted
-root types for all the announced first payments, and
-check that no original label is left unpaid.
+Put $E_0=\varnothing$. Include in $E_{h+1}$ the
+types in $E_h$ and each legal type for which
+\emph{every} new mark has one of these witnesses.
+\begin{itemize}
+\item There is a checked bounded payment as above.
+\item There is one type in $E_h$ at $T$ with
+$S\preceq T$, one eligible slot of that type
+and one disjoint comparison of both nodes
+extending their internal comparisons. Apply
+the ordinary child tests above, including
+the directions along the path and every
+retained reference on each word.
+\end{itemize}
+Iterate to stability. For each label due to
+an ordinary payment require an admitted type
+at its indicated exit with one slot meeting
+all its first-payment tests. Require the
+bounded payments for all other labels. This
+is a finite test. In particular a cycle with
+no first proof never justifies a node.
 
-To see soundness choose the roots and unfold their
-first proofs. Fix each parent comparison and extend
-it to each child, avoiding all previously allocated
-bare coordinates by Lemma~\ref{lem:comparisons}. A
-prescribed expanded key has all its children available.
-There is no sibling test. Proof stages strictly decrease.
-Use the resulting single disjoint demand from $D$ and
-Lemma~\ref{lem:earlier}. At each exit run the added
-nodes there in parent-before-child order. A child at
-a higher exit occurs later in the base calculation.
-These operations pass, using only their designated
-points. New marks remain passive until paid and do
-not affect the other selections. Lemma~\ref{lem:reference}
-gives the comparisons. The payments restore occurrences
-of indices already present with all required unions.
-This constructs the legal paid schedule. Conversely
-any finite forest with the checked comparisons on
-one concrete demand supplies admitted types by ordinary
-induction. It remains to bound the roots needed for
+\paragraph{One demand for the forest.}
+For each required root unfold a proof of
+\emph{first} admission. At every ordinary
+edge the stage decreases. Make a separate
+child occurrence for each use, even of the
+same proof. The forest is finite by induction
+on the stage. Give each occurrence a fresh
+call name $v$. All uses of local slot $j$ of
+that occurrence now have index $(v,j)$.
+Equal types at two occurrences give different
+binders.
+
+List the nodes with parents first. Inductively
+keep one comparison realizing the internal
+comparisons and edges already listed. For a
+root extend over the empty subcomparison.
+For a child hold its parent's points fixed
+and realize the chosen edge comparison by
+Lemma~\ref{lem:comparisons}. At a shared
+expanded key keep the same ancestor and all
+its child slots. Inside each slot choose
+fresh numbers in the prescribed open intervals,
+respecting the equalities of this comparison.
+A bare equality to an old point of a different
+placement is never required. Indeed the edge
+was tested with disjoint points and there is
+no sibling or cross-root test. Avoid every
+other allocated bare position. The extension
+retains the old comparisons, including ties
+within each point. This proves the induction
+also for a child with no placements. The
+joint promise gives one base history for this
+one demand.
+
+\paragraph{Execution in time order.}
+Apply Lemma~\ref{lem:earlier} simultaneously.
+In the base history split off the requested
+parts in advance. For an added placement keep
+the reference \emph{before} the block it will
+insert. At every constituent present there
+put the same $(v,j)$. The saved tracks and
+the scope test above certify exactly the
+input of $v$. Run the tree upwards, inserting
+at each exit in the indicated parent-before-child
+order. Two different orders are involved here.
+Stage decreases in a proof. Actual payments
+take place strictly later than their births.
+
+Induct on this execution. For the next base
+selection or added node, ignore the extra
+unused space and the still passive marks.
+The designated positions have the prescribed
+order, incidences and charges. In fact an
+earlier node used separate parts, passed on
+every real word and left each old endpoint
+unchanged. Its fresh gaps can be empty and
+no later selection needs them. No search
+for a position beyond a protected end is
+permitted. In this calculation any required
+last supply of $p$ is already protected or
+singled out as in \sect{sec:live}. No token
+from the later variant of the argument is
+needed here.
+
+Preserve the reference inequality of
+Lemma~\ref{lem:reference} and the upper
+bounds of \sect{sec:prefix} through each
+base cut, scan and join. For a bounded
+reference the added mark starts beyond the
+certified prefix. For an ordinary reference,
+whenever the added mark survives, the spare
+before it still has a first on its contributing
+piece. Intervening unselected marks are
+irrelevant to a probe. Thus at a payment
+all actual readings have the required
+strictly earlier placement of this receiver,
+and the unions cover the charges. Restoring
+the paid uses at this scan changes no response
+or cost test by \sect{sec:sites}. This proves
+the induction. All obligations are paid,
+including those surviving only as site records.
+
+Conversely a finite forest with these tests
+on one display gives admitted types by
+induction from its leaves. Take the actual
+comparison on each edge and a stage one
+greater than the greatest stage needed for
+its children, starting with stage one.
+It remains to bound the roots needed for
 coverage.
 
 \section{Copying a history with cuts}\label{sec:lift}
@@ -5790,6 +6096,61 @@ representative of that position is before \emph{every}
 surviving copy of the mark there. The representatives
 on different tracks need not coincide.
 
+\paragraph{Induction for the copies.}
+For clarity, associate a map $\pi$ to every
+construction below. A physical call $b$ has one
+source $\pi(b)$, even if its placements use parts
+from several input blocks. Its birth at site $s$
+has source $(\pi(b),s)$. This map is independent
+of the reader. Two different $b$'s create distinct
+debts. For each requested unused position keep
+the set of parts realizing it, disjoint from
+all other uses. Keep the first of \emph{all}
+readings of each passive source and the first
+of each such set in the same comparison. Record
+absence as well. This is the comparison in
+condition 2, with the unions of
+\sect{sec:prefix}.
+
+Here and in a projected subproblem the induction
+is for \emph{every} prescribed finite output
+request. Compute the finite input blocks needed
+by the inner construction first. Reserve the
+parts for these blocks in the outer construction
+before executing it. A block giving no ordered
+reading can still supply a part with its bits.
+Put every use of one position at all its
+designated parts. By the expansion argument
+of \sect{sec:prefix}, firsts in each piece
+and unions suffice to run the next call.
+On each word the firsts across its pieces
+are now determined. All its fresh emissions
+stay at their triggering positions. A prefix
+of a projection is still a prefix of the source.
+Use a separate actual later payer in the run
+in which an internal payment is due, with its
+source index. Only the births in that run
+need such payments. At a restart the complete
+supplying copies have already provided for
+their earlier births.
+
+In particular, when a run is supplied first
+in a region, every other run with later input
+blocks there has its fresh readings later
+than the \emph{entire} leading group there,
+or loses them. Induct on its steps. Unselected
+parts stay in place and each first emission
+is at an input of that run or its descendant.
+A redundant part used elsewhere under a common
+filling cannot emit past the actual first.
+Do this separately on each region of the
+current division. An enclosing comparison
+survives further divisions within the group.
+There is no assertion about the relative
+order of two losing readings. In the insertions
+below we specify the corresponding firsts
+directly when the runs are nested.
+
 \subsection{Giving different regions priority}
 
 For each region to receive priority, including every
@@ -5819,6 +6180,20 @@ whole block of calculations suffices. This proves
 the lift properties. It also explains why a reader
 passing through a region on its way to another
 end need not reverse its order of blocks.
+
+This rule is applied to the input \emph{before}
+the run's own initial cuts, also when lifting a
+lift. For example one cannot clip $ab\,ab$ to
+$aa$ by retaining a separate prefix of each
+block. On a reader ending here, only the leading
+run keeps an end task here. It can clip through
+its own $a$ after the trailing group has been
+removed. Every other run uses the projection
+omitting the entire terminal region on that
+reader. If the leading run itself used the
+rule, apply the same argument inside its
+group. No intermediate suffix is removed
+while keeping a later block on that reader.
 
 \subsection{Inserting one lift inside another}\label{sec:insert}
 
@@ -5861,7 +6236,10 @@ reading of a top position causes no conflict.
 Let $c$ be an unused position in $B$ of the starting
 signature except for possible loss on $L$. Write
 $S_0$ for its surviving readers in $B$. For two
-lifts $A,D$ of $H$ include $c$ in the demand for $A$.
+lifts $A,D$ of $H$ keep $c$ in the demand for $A$.
+If its position is required in the result, include
+it in the common output request for \emph{both}
+lifts.
 One may insert $D$ in the first $c$ of $A$ on $S_0$,
 omitting its $B$ region on $S\setminus S_0$.
 A cut of $D$ there can replace the end of $A$.
@@ -5876,8 +6254,10 @@ representing $c$. Use also its own position in $D$'s
 input. On $S_0$ the first $c$ wins, including on
 $F$ since $D$ follows $A$ in $B$. On missing readers
 both contributions are absent in $B$. On exterior
-readers $D$'s own block wins. Leave a further part
-for $c$ if needed.
+readers $D$'s own block wins. If $c$ is still
+needed, leave a further part just before the
+insertion at each of its representatives in $A$.
+Retain the representatives of $c$ in $D$ too.
 
 Run the actual $D$ on this input. Where $c$ was
 absent it uses the prefix restriction. Elsewhere
@@ -5888,13 +6268,28 @@ $A$ were already made, and those of $D$ remain
 valid. On $S_0$ we retain an initial part of the
 old first order in $A$ and the whole order in $D$
 at the insertion. Their firsts give the original
-order, even when the end was replaced. On missing
+order, even when the end was replaced. Indeed
+each first before $c$ is already in the retained
+part of $A$. Next comes the spare for $c$ if
+requested. Among the remaining names the firsts
+in $D$ occur in the prescribed order. On missing
 readers $A$ supplies the old order. Outside, the
-leading blocks supply it. The output still has
-representatives of the original demand, including
-$c$, although its first positions may now have
-different origins. This proves the lemma.
+leading blocks of $D$ supply it, including $c$
+where requested. Use one common filling on all
+representing parts of each demanded gap.
 \end{proof}
+
+Here is why the exterior needs the full request.
+If the exterior order is $cx$, the list $x$ in
+$D$ would answer the request for $x$ alone.
+Following it by $cx$ in $A$ gives $xcx$, with
+firsts $xc$. Keeping $c$ in $D$ gives $cxcx$,
+with firsts $cx$. The argument uses arbitrary
+finite requests. In the two splits below include
+both boundaries before constructing either lift.
+For a private insertion spare that will be
+consumed and forgotten, no output comparison
+at that spare is needed.
 
 \subsection{Starting again at a top key}\label{sec:key}
 
@@ -5956,7 +6351,10 @@ First install it in $P$. Take complete copies of
 $P$ with copy zero first in $V$. Give every other
 region its own leading group, with one undisturbed
 copy followed by enough copies for all input blocks
-needed there by the lift of $P_0$. Put copy zero
+needed there by the lift of $P_0$. Use a
+whole additional copy if a gap has no
+ordered reading and is needed for its data.
+Put copy zero
 last in these other regions. On $L_1$ clip $V$
 at entry after the input of copy zero. The other
 copies omit $V$ there, retaining $U$. Their $Z$
@@ -6050,12 +6448,18 @@ of that origin in the supplying calculations, on
 each reader of $S$.
 \end{lemma}
 \begin{proof}
+Choose $0<c<e$ with $c-1$ and $e-c-1$ at
+least the requested numbers of $A$ and $C$ blocks.
+Leave unused blocks empty of extra requests.
 Run copy zero of $H$. Insert a complete copy at
 the left edge of $v$, then at the left edge in
 the inserted copy, and so on up to copy $c$.
-Use Lemma~\ref{lem:insert} with the indicated
-part of the current copy. It has the requisite
-signature and all $S$ readings. On $L$ each
+Use Lemma~\ref{lem:insert} with a fresh private
+spare at the indicated edge of the current copy.
+This spare has the requisite signature and all
+$S$ readings. It is consumed there. It is
+separate from any position promised as output
+and from the next copy's own spare. On $L$ each
 new copy supplies the end. Keep copy zero as an
 undisturbed leading copy for $A$ and use copies
 $1,\ldots,c-1$ for the needed $A$ blocks.
@@ -6087,7 +6491,9 @@ to $c$, then $M_iC_i$ from $c-1$ down to zero.
 These statements follow by replacing the indicated
 left or right spare at each insertion. Reserve room
 for the new $M$ calculation before the old contents
-of $M_c$, on all $S$.
+of $M_c$, on all $S$. Keep its parts separate
+from both insertion spares. If a side has no
+required readings its block order is vacuous.
 
 For each exterior region give a further group of
 whole copies priority there, an undisturbed leading
@@ -6199,7 +6605,9 @@ this pattern. In $A'$ solve on $J$. Only identities
 of this pattern may be chosen for these projections.
 Use the classification of the \emph{original} rows,
 even for copies which have crossed the first $c$.
-Carry the demand for $c$ through $A$.
+Carry the demand for $c$ through both lifts
+when retaining it. This merely enlarges their
+finite requests, with no new row to cover.
 
 Insert $A'$ in the first $c$ of $A$. For an occurrence
 in $A$ use its $I$ representative. On $J$ the old $c$
@@ -6652,6 +7060,51 @@ ordered globally by this chronology. They have
 their own actual internal payments as in
 Definition~\ref{def:lift}.
 
+\paragraph{Which reservation is used?}
+There are two constructions with opposite
+orders. Write $\alpha$ for the first placement
+of an index, $m$ for a mark first emitted at
+that placement and $q$ for the point used
+to replay it. Suppress unrelated positions.
+\[
+\begin{array}{c@{\qquad}l}
+ \text{coverage in the old execution}
+     & \alpha\ \cdots\ m\ \cdots\ q\\
+ \text{realization of the new execution}
+     & q^{-}\ \alpha'\ \cdots\ m'
+\end{array}
+\]
+The first row uses the right residual of
+Lemma~\ref{lem:end}. If $\alpha$ stops, its
+$q$ disappears, even when $m$ is kept.
+The second row splits off the left spare
+of Lemma~\ref{lem:earlier} at $q$. A cut
+keeping $m'$ must keep this spare.
+Reversing either choice would give a false
+implication. A left residual at a stopping
+placement can survive and would repeat a
+stop in a supposedly passing selection.
+In the second row a cut just after $m'$
+could lose a right spare.
+
+In the union selection, if $q$ first supplies
+an index on a word, it also first supplies
+that index among the surviving reservations
+of its own member. Any earlier placement
+of that index in the member would still
+have its separate right residual, by prefix
+retention. Thus the placement at the source
+of $q$ was first in that member. Every
+preceding index and response agrees with
+the union list up to this index. In particular
+a site first emitted here in the union was
+first emitted here in this member even when
+the same site occurs in several probe lists.
+A different member can supply the trigger on
+another word. They still have the same next
+family or bounded step, and the same local
+slot for this site, under the hypothesis above.
+
 \begin{lemma}[Further payments]\label{lem:family}
 The passing selections just constructed give the
 further nodes of a payment forest on one joint
@@ -6659,11 +7112,10 @@ demand. For a bounded reference use a common label
 for this birth interval, step and index.
 \end{lemma}
 \begin{proof}
-A new mark read on a word in the union selection
-is triggered by the reservation of a particular
-member. In that member this was a first placement
-on this word. Its original mark was made there
-\emph{before} the reservation. It survived at
+Take the member supplying the trigger on
+the word in question. Its original mark
+was made \emph{before} the reservation.
+It survived at
 exit since the reservation survived. Other words
 may use other members. At a bounded reference
 the common bounded label therefore has its flag
@@ -6831,20 +7283,72 @@ finite. Give each bounded birth, including one
 at a leaf, at most one additional first label
 for an ordinary payer.
 
-For an ordinary interval $H$ group its new marks
-needing ordinary payment by their type and required directions, set and bit data
-at birth, destination interval and the surviving
-ordered readings by real piece at this exit.
-An original mark made in $H$ has at most one
-such reading on a real word. It retains all its
-membership charges even when no ordered reading
-survives. Each group has a computable bound from
-\sect{sec:entrycount} on the representatives
-in some lift. Process the groups successively.
-In a previously lifted history separate by the
-remaining subsets, using the indicated $2^k$
-factor, and always return identities of the
-original group. Sum over the finite possibilities.
+Fix \emph{one occurrence} $H$ of an ordinary
+interval in this tree. Group its births needing
+ordinary payment by
+\[
+      (T,\sigma,u,(i_W)_W).
+\]
+Here $T$ is the occurrence of the paying interval
+with $H\preceq T$. The unique route is fixed.
+The entry $\sigma$ records the type and the
+allowed direction vectors at birth. Equivalently,
+in coverage choose one such vector from the
+actual payer, including the restrictions
+required on inherited and shifted tests.
+Only merge marks admitting the chosen vector.
+Use the same convention throughout the count.
+The entry $u$ gives the set memberships and
+historical bits at birth. Finally $i_W$ is
+the real piece of the surviving reading at
+the exit of $H$, or zero for absence. An original
+mark born here has at most one such reading
+per word, by whole-word first emission and the
+absence of a join inside $H$.
+
+If there are $j$ possible destination exits,
+$s$ possible type and direction records, $u_0$
+membership and cost bits, and $p_W$ pieces on
+$W$, this gives at most
+\[
+               j\,s\,2^{u_0}\prod_W(1+p_W)
+\]
+groups here. The empty record of readings
+and charges still describes a mark. The flag
+for having a placement belongs to a receiving
+slot and is preserved for each copied call.
+It is not an additional cost of a mark.
+Use \sect{sec:entrycount} for each group in
+turn, separating the remaining subsets in a
+previously lifted history with the indicated
+$2^k$ factor. Always take identities in the
+original group. Sum the bounds over these
+finite choices.
+
+\paragraph{Scope on reassignment.}
+Use the representative's payer to specify a
+\emph{new} passing call at the exit of $T$,
+with the indicated slot. Each assigned birth
+in $H$ is now in that call's continuing child.
+For $H=T$ this uses the fact that the call
+is above \emph{all} of $H$. For $H\ne T$
+the whole contributing subtree has already
+been formed there. The common $\sigma$ and
+the fixed inheritance along this path give
+eligibility. The choice of a slot is made
+once for the representative. Other members
+of the group can have used different slots
+in their old payments.
+
+For example let $x$ be born in call 1 of $H$
+and paid in call 2. A mark $y$ born in call 3
+cannot use the binder of call 2, even if the
+order comparisons would pass. A fresh copy
+at the exit can bind both. A mark in a sibling
+is excluded from this group altogether.
+Thus the argument neither moves a birth below
+an old binder nor pools two calls with the
+same local slot number.
 
 Give each representative one first label, using
 the family of its original payer and the indicated
@@ -6906,6 +7410,39 @@ nodes. The invariant is that their tests hold on
 this combined display. They need not hold on
 arbitrary new demands of the entrance diagram.
 
+\paragraph{What it means to keep an earlier test.}
+For each placement of an earlier forest keep
+one distinct requested point, with the
+restriction to the layers where it contributes.
+On every saved piece, including prefix pieces,
+the list of these positions and of the uses
+in the continuation is the same up to renaming
+each point by its new firsts. Include genuine
+presence, memberships, charges, flags and
+the contributing piece maps. In particular
+the order between two placements used to
+check an edge is part of the request.
+For every later position not yet born keep
+its prescription in the continuation.
+
+This is sufficient even if a new diagram
+has different keys. Taking firsts again at
+an index gives the same whole-word list.
+For an ordinary edge, following the piece
+map and testing presence of the reference
+uses exactly these incidences. Strict order
+against the child's first and every union
+test is preserved. For a bounded reference
+the trigger is outside the same prefix and
+the upper data still cover it. For a root
+the paying slot still meets each required
+prefix. No test requires the old colours
+of internal keys. One will form node types
+anew from the resulting comparison. There
+is no requirement that the old proof work
+after adding arbitrary positions to it.
+
+\paragraph{Extending the processed part.}
 At a bounded operation use the indicated
 comparisons, cuts, unions and copies. A new
 bounded birth with an ordinary payment uses
@@ -6993,10 +7530,21 @@ payments, adding the new prefix copies. Use exact prefixes for the new labels on
 whole enlarged demand. These copies may stop
 at first marks. They are
 covered by the interval theorem without having
-been counted in the entrance budget. The
-coverage direction gives an exit diagram with
-this combined finite demand. It includes the
-new reservations as well as all older tests.
+been counted in the entrance budget. Apply the interval theorem to the separate
+parts as in \sect{sec:prefix}. In detail,
+put all the placements of a common filling
+at their individual constituents with the same
+index. Keep their new right reservations
+separate. On the new prefix tracks stop before
+the first assigned mark of the indicated label.
+The projection to firsts preserves the comparison
+with that mark on each piece. Thus the required
+minima on unused positions can be taken at
+exit, before the filters. The diagram covers
+the new reservations together with all older
+tests. No interval coverage for histories
+with arbitrary intermediate identifications
+has been assumed.
 This restores the invariant. The realization
 of an expanded entrance demand may use a
 different earlier history. The old certificates
@@ -7013,24 +7561,72 @@ and the actual bounded tests suffice by
 independently of the counting proof.
 
 \begin{theorem}[Decision for the word calculation]\label{thm:word}
-For the bounded trees of whole-word joins,
-individual scans and ordinary intervals above,
-with only the allowed prefix cuts and no initial
-ordered emission in ordinary steps, a legal
-paid schedule is decidable. This allows arbitrary
-lists at a stopping placement. The calculation
-is sound with common future fillings and covers
-concrete schedules before optional identifications.
+Fix the bounded tree, choices of tests and
+finite libraries of \sect{sec:sites}, with
+the endpoint convention of \sect{sec:live}.
+Use whole-word joins and individual scans.
+In ordinary intervals allow only the specified
+prefix cuts, no initial ordered emission, and
+arbitrary finite lists at a stopping placement
+as supplied by the tables. It is decidable
+whether there is a finite legal paid schedule.
+More precisely, there is such a schedule if
+and only if some computed base diagram passes
+the finite root test of \sect{sec:wordclosure}.
+Realization uses common future fillings.
+Coverage starts before optional identifications.
 \end{theorem}
 \begin{proof}
-Traverse the bounded tree as above. Its finite
-choices, the component and height bounds of the
-interval calculation and the numerical recursion
-at each entrance give finitely many final
-diagrams. Test each by the finite least closure.
-There is no unbounded search for the length
-of an interval or a payment tree. The preceding
-two directions give the assertion.
+\emph{Termination.} Work from leaves towards
+the root. At a bounded step enumerate its finite
+comparisons and data. At an ordinary interval
+first enumerate the entrance choices of
+Lemma~\ref{lem:early}. For each resulting
+diagram compute the first-label budget of
+\sect{sec:entrycount} and the grouping above.
+The recursion first decreases dimension and,
+within a dimension, uses the separate height
+and central descents of \sect{sec:count}.
+It takes no bound on history length as input.
+Only now add the new label copies. For this
+fixed set of tracks compute the interval
+diagrams by Theorem~\ref{thm:interval} and
+apply the exit rules. This is finite at every
+node of the bounded tree. At the root enforce
+the required hits and all bounded tests.
+For each resulting $D$ compute the increasing
+sets $E_h$ of \sect{sec:wordclosure}. A strict
+increase adds a type of its finite list.
+Return yes exactly on acceptance of some $D$.
+
+\emph{Acceptance implies a schedule.}
+Unfold the admitted roots and realize the
+joint comparison of \sect{sec:wordclosure}
+in one base calculation. Its interval histories
+and its payment forest are finite. Insert the
+fresh receivers in execution order. The
+boundary filter, the saved-piece comparison
+and the scope check give an actual legal payment
+of every original and added mark. Upper flags
+may require extra checks, but no actual reading
+escapes them. Leave other gaps empty. The
+endpoint tests remain true.
+
+\emph{A schedule implies acceptance.}
+Keep a concrete successful continuation, starting
+with the given schedule. The preceding induction
+produces, over each processed part, a computed
+base and one simultaneous request preserving
+this continuation and the payment tests already
+promised. In particular the bound counts only
+the new roots. Lemma~\ref{lem:family} uses
+the original assignments to justify their
+finite subtrees. The representative of a mark
+may change its first payment without determining
+any edge below that payment. At the root
+the request supplies a finite forest on one
+diagram. Induction from its leaves admits all
+its roots. This gives the claimed equivalence.
 \end{proof}
 
 \section{From the decision to uniform bounds}\label{sec:decide}
@@ -18712,6 +19308,48 @@ through a scan.
 checks clearing an old flag before expanding a
 demand. These corrections are part of the rules
 here.
+\item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
+checks the rank decrease for 29,160 choices
+with three labels and both required edges.
+It checks the shadow comparisons for 5,964
+patterns of a name in two or three gaps.
+The test uses the late positions prescribed
+by the restoration argument.
+\item \pinref{decision_trees.py}{\texttt{decision\_trees.py}}
+uses two protected words, three ordered regions,
+an invisible gap class and one slot per call.
+Over 8,192 questions it compares the proof
+closure with direct search on outstanding
+debts. In this fragment the next call can put
+its positions earlier in each common region.
+Pay all eligible old debts before adding the
+new ones. Equal debts with the same deadlines
+can share a payment. This gives a finite
+search on sets, without an assumed limit on
+the number of calls. The two tests agreed.
+The program replayed both schedules in every
+one of the 4,528 positive cases. An edge to
+itself cannot supply a first proof.
+\item \pinref{decision_parts.py}{\texttt{decision\_parts.py}}
+checks common fillings against separate
+placements in 8,640 scans and 64,032 physical
+prefix cuts. In 316 comparisons ignoring the
+piece would wrongly permit clearance.
+\pinref{decision_exits.py}{\texttt{decision\_exits.py}}
+checks 8,548 family prefixes and 28,472 cuts
+after copying whole words. Among 504 choices
+with both births in one interval, 50 are too
+late to use the old payer for the second
+birth. A fresh receiver at the exit is in
+scope in all 504 cases.
+\item \pinref{decision_insert.py}{\texttt{decision\_insert.py}}
+checks firsts in the insertion comparison.
+It preserves all 6,144 exterior orders when
+the spare is requested in both calculations.
+Omitting it from the leading exterior request
+loses the comparison in 4,096 cases. The test
+assumes the component orders. It does not
+construct the lifts of arbitrary histories.
 \item \pinref{removal.py}{\texttt{removal.py}}
 compares the short constructions in \sect{sec:pair}
 with least closure on ground variables for all
@@ -18976,8 +19614,12 @@ The revision tracks individual births, receiving
 binders and the order on inherited exteriors.
 The accompanying records detail separate
 Codex reviews of these steps and of the two
-directions of Proposition~\ref{prop:words},
-including the scope of retained sites.
+directions of Proposition~\ref{prop:words}.
+For Theorem~\ref{thm:word} the checks concern
+the interval arguments, one actual receiver
+per payment, the finite joint demand and
+the preservation of earlier comparisons.
+They are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
 The Lean citations concern earlier work.
