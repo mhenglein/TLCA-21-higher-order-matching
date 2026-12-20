@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7cfad0978c589b4be0b48fb1531747ec66cae315/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7079f48c45b93ff563c5e227210c65139f2f23f7/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8889,23 +8889,616 @@ for different menus.
 
 \subsection{How many calls in the uniform prefix?}\label{sec:depth}
 
-Another computable function is the least sufficient
-$d$ of Lemma~\ref{lem:uniform} as a function of $m$
-alone. List $D(0,U_m)$ and retain the productive
-values. Productivity is decidable on them by the
-constant tests and shift. In particular normalization
-of $Y\,(\lambda\vec f.z)$ with $z$ fresh gives $z$
-for any representative of such a value. Substitution
-of $p$ for $z$ must give $p$ after shifting. A
-different open head would be $g$ or $b$ and still
-have that head. Decide each subset, viewed as a
-before list for $U_m\to o$ with a spare. On the
-accepted ones search at increasing $d$, using just
-the finite trees on $md$ slots with no repeated
-query on a path. The lemma guarantees success.
-Take the maximum of the least answers. Unused
-productive calls allow padding. No particular
-choice of supply syntax figures in this bound.
+Fix $m\ge1$. Take one $Y:U_m$ and the spare $b$ of
+\sect{sec:pack}. Write $\omega=g\,I$, $D=K_2 b$ and
+$E=K_2\omega$. Every request here is a \emph{before}
+supply $u:U_m$ over $b,g$ and asks for $\omega$.
+Require productivity, including after shift. The
+answer has access to $Y,b$ alone. We measure calls in
+its long form. For a list $S$ put
+\[
+ \delta_m(S)=\min\{d:\text{a length-$d$ prefix with
+ one tree serves $S$}\},
+ \qquad \min\varnothing=\infty .
+\]
+Write $\Delta_m$ for the maximum of the finite minima.
+We will show
+\[
+ \Delta_1=1,\qquad
+ \tfrac32\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
+ \quad(m\ge2).
+\]
+The computation of the exact maximum uses
+Theorem~\ref{thm:lists}. The examples and the
+restricted decisions below are independent of
+the decision on words.
+
+\paragraph{Recovering the exact minimum.}
+In Lemma~\ref{lem:uniform} one can take the
+maximum number of $Y$-heads along a branch of the
+original body. In detail, under every assignment
+of older slots at both levels, the induction takes
+one plus the child's count at $Y$, the larger
+of the two counts at a binary slot, and zero at $b$.
+In the binary case pad the shorter side by calls
+ignoring their fresh arguments. Pair the new blocks
+in order, freshening both sides before identifying
+corresponding binders. The displayed exchange in
+that lemma uses the same projection on both sides
+or a callback constant on \emph{all} tests, including
+later tests. In the constant case its value at
+each level is the corresponding constant of the
+older slot. Lemma~\ref{lem:relation} and productivity
+justify the exchange under the remaining binders.
+Pruning remembers the earlier arm on this path
+for the pair (block, slot). A restart evaluates the
+tree afresh. No direction is recorded across
+different assignments or different blocks.
+
+Conversely the prefix is itself a body with exactly
+$d$ such heads on every branch. Thus $\delta_m(S)$
+is also the least possible maximum along a branch.
+It counts neither the sum over branches nor the
+number of visits during reduction. At zero the
+only tree is $b$, serving precisely the empty list.
+Padding makes every greater length possible after
+the first success.
+
+Let $\mathcal P_m$ be the productive part of
+$D(0,U_m)$. There is even a single test for
+membership. Use $u$ inside on $\lambda\vec f.p$.
+Indeed normalize $u\,(\lambda\vec f.z)$ for fresh
+$z:o$. A head $b$ or $g$ remains that head on
+putting $p$ for $z$ and cannot hit inside. Hence an
+inside hit forces the open normal form to be $z$.
+Substitution gives the full constant law at both
+levels. The converse is immediate. Just testing
+a hit before would admit $\lambda c.\omega$, which
+changes $b$ on padding.
+
+By Lemmas~\ref{lem:finite} and~\ref{lem:relation}
+we can list $\mathcal P_m$ with representatives.
+Changing representatives, permuting the list or
+repeating entries preserves the successful trees
+at \emph{each} length. For every subset decide the
+representative list at $U_m\to o$ with a spare
+by Theorem~\ref{thm:lists}. This decision uses the
+existence of a prefix, without searching over its
+length. Only for accepted sets search from zero up.
+Each step is finite since pruning bounds the tree
+depth in binary nodes by $md$. Lemma~\ref{lem:uniform}
+guarantees termination on each accepted set. Thus
+\[
+ \Delta_m=\max\{\delta_m(S): S\subseteq\mathcal P_m,\
+                         S\text{ accepted}\}
+\]
+is computable and least. Each list gets its own
+tree. Even two individually possible lists need
+not combine. For $m=2$ take $\lambda c.c\,E\,D$
+and $\lambda c.c\,D\,E$. Any first query loses
+one of them. By Corollary~\ref{cor:basis} we can
+also stop at $H(U_m\to o)-1$, since a branch must
+end in $b$ after its last call. The packed type has
+no closed pure inhabitant. The test for an original
+pure unknown stays at its original type.
+
+At $m=1$ apply Proposition~\ref{prop:oneclass}
+to each singleton. Only $Y$ is available besides
+$b$. After pruning the one-call callback is either
+constant at $b$ or $\lambda f.f\,b\,b$. Productivity
+rules out the former for a hit. The latter therefore
+works for the entire list whenever its singletons
+succeed. It succeeds, for instance, on $\lambda c.c\,E$.
+
+\subsubsection*{Three calls for two slots}
+
+Here is the basic obstruction to a general $m!$
+ceiling. In a pair of slots named $x,y$ use $c[u,v]$
+for the callback supplied at $x,y$ by $u,v$. At
+$m=2$ this is just $c\,u\,v$. Put
+\[
+ G_d(c)=K_2\bigl(g(\lambda p.c[d,K_2p])\bigr)
+                 \quad(d=L,R).
+\]
+Use the three supplies
+\[
+\begin{aligned}
+ A(c)&=c[G_L(c),D],\\
+ B(c)&=c[K_2(c[R,D]),E],\\
+ C(c)&=c[K_2(c[L,G_R(c)]),D].
+\end{aligned}
+\]
+These are productive since a constant callback
+immediately returns its value. Put $[y]=y\,b\,b$.
+Take $i,j,k$ in that binder order and use
+\[
+              x_i\,[y_i]\,
+                   \bigl(x_j\,[y_i]\,[y_k]\bigr).
+\]
+On $A$, $x_i$ enters $g$ and takes the left arm
+with $y_i$ constantly its pin $p$. On $B$ the
+first two $x$'s each restart on the right and
+$y_k$ answers. On $C$, $x_i$ first takes the left
+arm on a restart. Now $y_i$ enters $g$ and restarts
+on the right with $y_i$ constantly $p$. The restart
+at $x_j$ takes the left arm there, retaining this
+$p$ because $j$ is later than $i$.
+
+\paragraph{Why fewer calls fail.}
+Prune first. The root must be some $x_i$ since
+$A$ loses at every initial $y$. Its left child must
+query $y_i$. In the test under $g$ on $A$ any other
+block there gives $b$ or a second $g$. Thus $C$
+also reaches that $y_i$ and restarts on the right
+under its own $g$. On this right arm $B$ would
+lose at $y_i$ and $C$ would lose at every other
+$y$. Therefore some $x_j$ comes next. On $B$ each
+block whose $x$ comes first on the rightmost path
+has its $y$ disabled. Even a fresh copy starts on
+that same path and meets its $x$ first. Some third
+block must have its $y$ first.
+
+Every pair succeeds with at most two blocks.
+For $A,C$ use $x_i\,[y_i]\,[y_i]$. For $A,B$ use
+$x_i\,[y_i]\,[y_j]$. For $B,C$ use
+$x_i\,(x_j\,[y_j]\,[y_j])\,[y_j]$ with $i<j$.
+In particular this obstruction concerns a common
+term for three requests.
+
+\subsubsection*{Forcing three blocks per ordered prefix}
+
+For $m\ge2$ take each repetition-free word $\tau$
+of length $m-2$ on $[m]$ and write $x<y$ for its
+two omitted indices. Use three requests per word.
+We adapt the
+\pinref{permutations.md}{project's earlier permutation test}
+to a single productive parameter. Here the count
+concerns calls on a branch. The earlier example
+concerns free variables at a reader.
+
+In $c[u,v]$ give $R$ to all indices in $\tau$.
+After matching $\tau$ use the indicated tuple
+of $A,B$ or $C$ above. Before that use the following
+finite recursion. Write $F_s$ for the tuple after
+a proper initial segment $s$ of $\tau$, and $F_\tau$
+for the indicated tuple. Supply $\lambda c.c\,F_\varnothing$,
+with the tuples built using this same $c$. Juxtaposition
+with a tuple means application to all its entries.
+If $sa$ is the next segment then
+\[
+ (F_s)_j=
+ \begin{cases}
+ R&j\in s,\\
+ K_2(c\,F_{sa})& j=a,\\
+ K_2(c\,R^m)&\text{otherwise}.
+ \end{cases}
+\]
+For the empty word start directly at $F_\tau$.
+These terms still have type $U_m$ and are productive.
+We claim that the list of $3m!/2$ requests has
+$\delta_m=3m!/2$.
+
+\paragraph{Restart rule.}
+Number the binders in prefix order. At block $r$
+the actual callback $h_r$ is the abstraction of
+the remaining \emph{original} prefix and tree,
+with previously bound tuples substituted. At first
+entry its tuple is built with $c=h_r$. A constant
+field returning $c\,F$ discards both its arguments
+and applies $h_r$ to $F$, also built with $h_r$.
+Thus it restarts the terminal search with the
+same older tuples, the indicated tuple at $r$
+and all later blocks initialized afresh. A field
+entering $g$ does this under the fresh binder of
+$g$. This description follows by induction on the
+number of remaining prefix applications, performing
+the head substitutions and leaving the arguments
+unevaluated. It applies again at each restart.
+In particular a restart of an older block discards
+a pin first introduced at $r$. Its callback has
+no free occurrence of that pin. The original tree
+and the fresh supplies cannot restore it. These
+head computations terminate by typed normalization.
+
+\paragraph{One path shared by all the counts.}
+In the pruned tree follow right children throughout.
+Write $w_r$ for the subsequence of slot indices
+of block $r$ on this one path. We show that for
+each $\tau$ at least two distinct $w_r$ begin
+with $\tau x$ and at least one begins with $\tau y$.
+
+While the search stays on this path a test at a
+proper segment can only advance one letter or
+make the whole block project right. More precisely,
+since the last initialization of a block the
+matched letters are an initial segment of its $w_r$.
+When a scan reaches this block, the matched
+letters project right up to the first unseen one. Other restarts either retain this stage or
+initialize the block again. This proves the assertion
+by induction on the restarts, however often a block
+is copied. Until the first query of $x$ or $y$ in
+a completed tuple $F_\tau$ the three runs therefore
+agree. Such a query is necessary for a hit. It must
+be $x_i$ for some $i$, since $A$ fails at $y$.
+Hence $w_i$ begins with $\tau x$.
+
+Now compare $A$ with $C$. Both restart at $i$
+with $x_i=L$, retaining the older states and
+rebuilding every later block. On $A$ we are under
+$g$ and the only possible answer is the pin at
+$y_i$. Until it is queried, tests of proper
+segments and projections agree in the two runs.
+A query of either remaining field in another
+completed tuple on $A$ gives $b$ or a second $g$.
+A restart of a block older than $i$ loses the pin.
+So on success both runs reach this very $y_i$
+without either event. It follows that $C$ now
+enters $g$ and restarts via the same $h_i$ with
+$x_i=R$ and $y_i=K_2p$.
+
+Compare this restart on $C$ with the one at
+$x_i$ on $B$. They have the same older stages
+and fresh later stages. All activity on the left
+of $x_i$ in the intervening run on $C$ has been
+discarded. Until the next query of a remaining
+field the two searches follow the rightmost path
+together. No older restart can discard the pin
+on a successful $C$. The next such query cannot
+be $y_i$ since $B$ would fail, or any other $y$
+since $C$ would fail. It must be $x_j$ for a
+distinct $j$. In particular $w_j$ begins with
+$\tau x$. Finally $B$ stays on the rightmost
+path throughout and can hit only at an initial
+$y$ of a completed tuple. If its $x$ had come
+first it would have reset this $y$ to $D$.
+So $w_k$ begins with $\tau y$ for some $k$.
+The three charges are disjoint for different
+$\tau$ because they use prefixes of the same length
+on the same path. This proves the lower bound.
+
+\paragraph{Attainment.}
+Use disjoint successive triples of blocks, one per
+$\tau$. At each first query of a new block in
+the displayed three-block tree, precede it by that
+block's $\tau$ in order, continuing on the right
+with spare left leaves. At the right leaf of $y_k$
+continue with the next tree, ending at $b$.
+A different word encounters a mismatch in each
+of these blocks and passes through on the right.
+Earlier skipped blocks keep projecting right.
+At the matching word the three reductions already
+given apply, with the extra initial tests on fresh
+blocks. In particular on $C$ the tests at $j$
+all keep the pin at $i$. This proves equality.
+Keeping any number of complete triples and, if
+needed, one more group $A,B$ or just $B$ gives
+examples of least length $q$ for every
+$0\le q\le3m!/2$. For $A,B$ the first $\tau x$
+and the eventual $\tau y$ are necessary, and for
+$B$ alone use one block ending in $y$.
+
+\subsubsection*{When the slots ignore their right arguments}
+
+Call a productive supply \emph{left} here if in
+its long form every slot passed to $c$, also in
+nested calls, has the form $\lambda a\,a'.N$ with
+$a'$ unused. There is no restriction on uses of
+$a$, older available names or $g$. We prove the
+following bounds without using Theorem~\ref{thm:word}.
+In the table $q$ counts
+requests, and a bound is for accepted lists.
+\[
+\begin{array}{ll}
+\toprule
+\text{left supplies}&\text{sufficient number of calls}\\
+\midrule
+\text{arbitrary}&
+ \min\bigl(q,\ \sum_{k=1}^m m!/(m-k)!\bigr)\\
+m=2 & \min(q,2)\quad\text{(sharp)}\\
+\text{stable responses, defined below}&
+ \min(q,m!)\quad\text{(sharp)}\\
+\bottomrule
+\end{array}
+\]
+The sum is less than $e\,m!$. These bounds and
+the finite test at each length give decisions in
+their respective domains.
+
+\paragraph{Retain just the left path.}
+In a call of a left supply we may replace its callback
+$h$ by $\lambda\vec f.h\,\vec f^{\,\prime}$ where
+$f'_j=\lambda a\,a'.f_j\,a\,b$. Indeed on each actual
+argument the replacement is convertible to the
+argument. Induct on the supply syntax, doing the
+same for the nested occurrences of $c$ in arguments.
+Apply this replacement at every prefix block.
+In the terminal tree only the path following left
+children is now needed. Use $b$ on the right.
+Prune as before. We have a sequence of distinct
+pairs (block, slot), possibly interleaved. Its
+order need not be the binder order.
+
+For a word $v$ of distinct slots within one block,
+let $P_v(z)$ be the callback following that chain
+with right children $b$ and final leaf $z$. For fresh
+$z:o$ classify the open normal form of $u\,P_v(z)$
+by
+\[
+     \mathsf P\quad(z),\qquad
+     \mathsf H\quad(\omega),\qquad
+     \mathsf M\quad(\text{all other cases}).
+\]
+A pass $\mathsf P$ returns any substituted endpoint.
+A hit $\mathsf H$ or miss $\mathsf M$ is independent
+of that endpoint as a before observation, and
+both miss inside. Indeed a $g$-head tests for its
+own fresh binder, unavailable to the endpoint.
+In the dark supply $u^-$ a pass remains a pass
+and both other cases give $b$.
+
+The empty word passes. Along extensions these
+responses have the form $\mathsf P^*\mathsf M^*
+\mathsf H^*$. A hit persists by taking $z=b$
+and replacing $b$ by the additional chain, using
+Lemma~\ref{lem:relation}. A pass on an extension
+implies a pass on every prefix by taking $z=p$
+inside and increasing the additional chain to $p$.
+These comparisons hold for every assignment of
+the slots, hence under the callback abstraction.
+
+For one row, read block $r$ in isolation on its
+subsequence. Write $a_r$ for the \emph{absolute}
+position where its response first ceases to pass
+and $h_r$ for the position of its first hit.
+Use $\infty$ for an absent event. We shall need
+the following rule.
+
+\paragraph{First positions.}
+If the row hits with written source $r$ in
+Lemma~\ref{lem:onesite}, then
+\[
+         h_r<\infty,\qquad h_r<a_s\quad(s\ne r).
+         \tag{*}
+\]
+Conversely $(*)$ suffices if $r$ is the oldest block
+or if $a_r=h_r$. Here oldest means outermost.
+In addition one can delete any blocks unused as
+sources by all rows.
+
+\begin{proof}
+Put $Q=\lambda c.c\,L^m$. We first show
+$u^-\le_0 Q$. At either level fix any denotable
+$c$ missing on $L^m$. After erasing $g$ and
+normalizing, every ground subexpression of the
+supply body misses when its free ground variables
+are given $b$. Induct on the expression. The
+ground variable case is clear. At a call, each
+slot applied to $b,b$ misses by induction. Its
+second argument is unused, so it is a miss or
+$L$ in the quotient, hence below $L$. The call
+misses by monotonicity. This works also when the
+chosen $c$ itself uses the observer. It proves
+the comparison. On a hit erase all occurrences
+except the source and then increase unwanted
+dark occurrences to $Q$. This preserves the hit.
+We can restore retained occurrences by monotonicity.
+Applying $Q$ simply deletes the corresponding
+queries on the left path. This proves the simultaneous
+deletion assertion.
+
+Here is an elimination calculation. Use $u^-$
+at the innermost block, with all other slots
+temporarily given projections or constants.
+On the path the first \emph{other} slot differing
+from $L$ stops the chain at a ground endpoint
+($b$ for $R$). Use the final leaf if none stops it.
+The callback for the innermost block is thus
+$P_v$ at that endpoint for the subsequence $v$
+before the stop. The dark call passes the endpoint
+exactly up to its first non-pass and otherwise
+returns $b$. Consequently we can replace the whole
+block by $L$ in every slot except a constant $D$
+at the slot at $a_r$, if present. If the block
+is live and $a_r=h_r<\infty$, the same calculation
+uses $E$ there. It works at both levels, since $E$
+shifts to a miss. These are equalities on tests
+of the older slots and therefore valid under their
+binders. Repetition of the calculation treats each
+already fixed tuple as external slots. Absolute
+positions of the remaining slots stay unchanged.
+
+Keep just $r$ by deletion. Its isolated response
+must hit. For necessity compare it with any one
+other block $s$, retaining $s$ dark and deleting
+all the rest. When $s$ is younger, eliminate it
+by the calculation. Block $r$ must hit on the
+part strictly before $a_s$. When $s$ is older,
+the callback it receives is bounded above by
+\[
+                P_v(\omega),\qquad
+ v=\text{the slots of $s$ strictly before $h_r$}.
+\]
+To check this, fix its slots at either level.
+If the first non-$L$ occurs before $h_r$, the
+intervening $r$ passes that endpoint or misses,
+so its result is below the endpoint. Otherwise
+$r$ has reached its hit, which misses inside.
+This proves the comparison including the case
+without a stop. Since $s$ is dark it must pass
+on $v$ for a hit to remain possible. Again
+$h_r<a_s$.
+
+For sufficiency erase every other block. If $r$
+is oldest, eliminate all younger dark blocks.
+The chain for $r$ extends at least to its first
+hit. If $a_r=h_r$ we can eliminate \emph{all}
+blocks in reverse binder order. The first stop
+is $E$. Restore the erased occurrences in either
+case. This proves the rule.
+\end{proof}
+
+Charge each block used as source to the nonempty
+prefix of its subsequence ending at $a_r$ for one
+of its rows. Two such blocks cannot use the same
+word. The earlier completion of the word would
+already stop the later block's row before its
+hit, by $(*)$. Deleting unused blocks gives the
+first bound in the table.
+
+\paragraph{The two-slot case.}
+Group the nonempty subsequences by first letter.
+Within each group take the earliest first position
+and, if any, the earliest second position. They
+are in increasing order, even if contributed by
+different blocks. Use these positions for one
+block per group and keep the overall read order.
+For a row, the two thresholds of a new block are
+the respective minima within its group. Thus $(*)$
+continues to hold for the winning group. If its
+source originally had $a_r=h_r$, this equality
+still holds by $(*)$.
+
+For a source with $a_r<h_r$ in a successful row,
+the first slot must already stop and the second
+must hit. No other member of that group can even
+start before this second slot, by $(*)$. The two
+minima of positions are therefore from this very
+block. If just one group ever wins with such a
+delay, put that group outermost. The two sufficient
+cases give every required hit. If neither does,
+either binder order works. If both do, each group
+has a single block attaining both positions.
+Every winning row in the group uses that block
+by $(*)$. Simply delete all others, keeping the
+original binder order.
+
+Delay really can matter. Take
+$u\,c=c\,G_L(c)\,(K_2(c\,L\,L))$ with $x,y$
+as above. The word $x$ misses and $xy$ hits.
+Use the left path $x_i,y_j,y_i$. At $x_i$ the
+pin is installed at $y_i$. If $j$ is younger
+its restart preserves this pin. If $j$ is older
+its restart loses the pin and the row fails.
+Thus $(*)$ alone would give a false positive.
+
+\subsubsection*{A finite test using permutations}
+
+Call the responses \emph{stable} if a miss never
+changes to a hit on extension. This is a finite
+test for each left supply. Now the first non-pass
+on the whole left path decides the row, by $(*)$
+and its converse. Without any stop the row fails.
+A pass here is a response in isolation. It may
+involve many re-entries into the callback.
+
+Choose a set $\Pi$ of permutations of $[m]$.
+For a nonempty set $V$ of rows call a prefix
+\emph{safe for $V$} if it hits at least one of
+them and misses none, allowing passes. Then
+\[
+ \delta_m(S)=\min_\Pi\bigl\{|\Pi|:
+ \ \text{each nonempty $V\subseteq S$ has a safe
+ prefix of some $\pi\in\Pi$}\bigr\}.
+\]
+Indeed extend the subsequence of each block in a
+solution to a permutation, ignoring duplicates.
+For $V$ stop at the earliest non-pass in any of
+its rows. That block's prefix is safe.
+
+Conversely use a block per chosen permutation.
+While rows remain choose any safe prefix for
+them in the set. Extend its block up to this
+prefix, appending the new queries to the path.
+This must be a strict extension. A hit at an
+already used prefix would have removed its row.
+No intermediate step can miss a remaining row by
+stability. Remove the new hits and continue.
+A failure to find a step exhibits a subset
+violating the condition. This proves the formula,
+including the empty case, and gives a test without
+enumerating sublists. At most $q$ steps use at most
+$q$ blocks. Put the constructed path on the left
+of a tree with all other children $b$.
+
+\paragraph{Sharpness and rejection.}
+Any table on distinct-letter words starting with
+a pass and preserving a hit or miss on extension
+can be realized. At a passing prefix call $c$
+with $L$ at the seen indices. At an unseen index
+use $E$ for a hit on appending it, $D$ for a miss
+and $K_2$ of the recursive call for another pass.
+At a full passing prefix use $c\,L^m$. On an
+isolated chain the first unseen slot is tested
+each time. An exhausted chain returns the endpoint.
+This proves the table by induction.
+
+Give each request its own permutation as sole
+hit and let it pass everywhere else. Each needs
+a different block and one block per request
+suffices. Taking $\min(q,m!)$ permutations proves
+both sharp claims, with repetitions if required.
+
+Even a rejected list has a rejected sublist of
+size at most $m!$ in the stable case. Take a
+nonempty set without a safe prefix for the full
+permutation set. In each permutation with any
+stop, keep one row missing at the earliest stop.
+Such a miss is necessary for lack of safety.
+If there is no stop anywhere keep any one row.
+The retained rows still have no safe prefix.
+The bound is sharp. Arrange the permutations
+in a cycle, one row hitting at each permutation
+and missing at the next, passing elsewhere.
+With the full cycle every final hit is blocked.
+With a row missing, use the next row's permutation
+and continue cyclically, skipping absent rows.
+For $m=1$ use one row that always passes.
+
+\paragraph{Why allow interleaving?}
+For $m=2$ realize these tables with $\mathsf P$
+at the empty prefix.
+\[
+\begin{array}{c|cccc}
+ &x&xy&y&yx\\\hline
+ 1&\mathsf H&\mathsf H&\mathsf M&\mathsf M\\
+ 2&\mathsf P&\mathsf M&\mathsf H&\mathsf H\\
+ 3&\mathsf P&\mathsf H&\mathsf P&\mathsf P
+\end{array}
+\]
+Use $x_1,y_2,y_1$. The three rows finish in
+order. A single block cannot work. If each
+block must be finished before the next begins,
+the first useful block must read just $x$.
+Only $y$ can then serve row 2 without losing it.
+Row 3 still needs $xy$. Thus the serial minimum
+is three.
+
+\paragraph{Counting repeated evaluations.}
+In the sole-hit examples above use the realization
+which goes straight to $c\,L^m$ on the first wrong
+letter. Read the full permutations in consecutive
+blocks in a fixed order. Mark every re-entry into
+$c$ by applying a fresh $a:o\to o$ to its result.
+For the request matching the last block let $k_i$
+be the one-based first mismatch position in block
+$i$, or $m-1$ in the matching block. Index the
+blocks by read order. With binders in that order
+the marked normal form is $a^n\omega$ for
+$n=\sum_i k_i$. Each mismatch passes to the next
+block with the preceding blocks projecting left.
+Reversing binder order gives
+\[
+                       n+1=\prod_i(1+k_i).
+\]
+Indeed the next block has all previous read
+blocks inside its callback. Each of its $k_i+1$
+entries starts those blocks afresh, adding their
+entire previous count to the $k_i$ new markers
+over the run. Thus for $m=3$ in lexicographic
+read order the same six written calls give 8
+or 143 markers. The markers are for this count
+only. The unmarked solutions already have least
+possible prefix length.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
@@ -20474,6 +21067,20 @@ pairs stops at depth five.
 checks source agreement, empty lists at 186 types
 and 32 callback tables. It compares 2,208 joint
 searches with all chains through depth three.
+\item In \sect{sec:depth} we use
+\pinref{prefix_move.py}{\texttt{prefix\_move.py}}
+to test 928 exchanges and paddings. The script
+\pinref{prefix_three.py}{\texttt{prefix\_three.py}}
+tests all 576 full two-block trees at two slots
+on the triple, all 512 sublists at three slots
+and the example with 36 blocks at four slots.
+\pinref{prefix_boundary.py}{\texttt{prefix\_boundary.py}}
+checks the source and deletion on 3,693 hits.
+\pinref{prefix_orders.py}{\texttt{prefix\_orders.py}}
+implements the stable test.
+\pinref{prefix_checks.py}{\texttt{prefix\_checks.py}}
+compares 10,224 typed path tests, including
+restarts, with three calculations of the outcome.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
