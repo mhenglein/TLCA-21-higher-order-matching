@@ -12,6 +12,8 @@ arbitrary saving and reuse of arguments. Without literal
 projections, **seven** suffice for arbitrary saved arguments.
 With [both initial directions](order-five-j.pdf#page=130), **five**
 is sharp, or **three** if these directions are fixed.
+Fix just one direction and exclude literal projections.
+Then **five** is sharp with no condition on the other reading.
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
@@ -90,7 +92,7 @@ before the callback is supplied.
 [Twenty tests](order-five-j.pdf#page=121) distinguish **4,177**
 classes. The counts are 1,521 with no literal projection,
 2,652 with one, and four with two. Exactly **1,708** can succeed
-on their own. A [four-row example](order-five-j.pdf#page=121)
+on their own. A [four-row example](order-five-j.pdf#page=122)
 works in two calls. Removing just one literal projection while
 keeping both readings makes every answer fail.
 
@@ -143,6 +145,36 @@ keeps the exact maximum five. This covers 1,279 classes.
 The remaining 429 have a reading that starts with a guard
 and continues with at least one direction.
 
+## If one direction is fixed
+
+With [one fixed direction](order-five-j.pdf#page=134) and neither
+initial field literal, start the fixed side at stage three.
+This gives 2 + 4 − 1 = **five**. The seven rows of (K5) need
+all five. A repeated call that keeps the same direction still
+matters. It makes a later block strictly younger than the first.
+Every deletion has a four-block answer.
+
+Adding two rows forces a sixth call in (K6). One block can
+do both the first test and the last change. The final comparison
+in the proof takes place after replay restores any earlier turn
+erased on the way.
+
+## Removing the fourth request of (B6)
+
+The [three extensions](order-five-j.pdf#page=136) in (Q3) give
+a test for every list containing the other six requests.
+The test allows all literal fields and saved arguments. The
+maximal sets contain **1,414, 1,356 and 1,344** classes. All
+three contain the same 1,323 classes in common. Their union
+has 1,423. Their minima in order are **four, six and six**.
+
+After the common first tests, the right arm must either use its
+mate or test a new block. A second test there excludes all
+the leading guards in group N. The first demand on a changed
+mate then separates the other groups. These two arguments give
+necessity for trees of any length. The script checks sufficiency
+on canonical supplies by exact typed reduction.
+
 ## Five are sometimes necessary
 
 The [seven requests](order-five-j.pdf#page=106) and tree (B5)
@@ -184,7 +216,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=152)
+[same call minima in pure equations](order-five-j.pdf#page=158)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -201,7 +233,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=134), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=139), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -209,7 +241,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=148) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=153) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -239,16 +271,18 @@ python3 -B both_chains.py
 python3 -B both_stages.py
 python3 -B both_extension.py
 python3 -B both_directions.py
+python3 -B both_covers.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at de5e108](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/de5e108e3a2ab03116db8833a75366f67d5e9751) use the existing term constructors, type checker,
+[Checks at 09142f8](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/09142f83562c872825f6eef9a7ba4f0e55c0765c) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
 | Check | Result |
 | --- | --- |
+| [K5, K6 and Q3](both_covers.py) | 49 deletion tests. Seven and nine requests pass with open and closed equation witnesses. The three cover trees pass exactly the advertised tests in 12,531 typed comparisons. |
 | [Ordered groups](both_ordered.py) | Lengths 6, 10, 14 and 50. Every guard source checked. On 254 altered trees and rows, the scan agrees with typed evaluation. Nine incomplete tags survive a change and nine reset. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
 | [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
@@ -313,6 +347,13 @@ four-block search. The text states exactly when a pending
 call can return. It also distinguishes a recorded projection
 from a still fresh unstarred field in the joint trace.
 
+The separate checks of (K5), (K6) and (Q3) prompted explicit
+comparisons after reset, including restoration of the third
+first turn, the source of the final dash and the case of a
+literal projection. Several changes may precede the first test
+of the other reading. The proof replays the trace from the
+last creation of that block.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -330,6 +371,6 @@ replay or Nanoda audit here.
 both fresh-variable tests and saved arguments be solved with
 six calls? In the absence of literal fields, close the gap
 between six and seven. A higher lower bound must change
-at least one of the seven core requests. With literal fields
+at least one of the six requests in (Q3). With literal fields
 also check interactions under the observer. The four-row
 example rules out simply dropping those fields.

@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/de5e108e3a2ab03116db8833a75366f67d5e9751/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/09142f83562c872825f6eef9a7ba4f0e55c0765c/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9258,7 +9258,12 @@ If both readings start with a direction, five
 is exact, dropping to three if the directions
 are fixed throughout the list. The bound five
 remains sharp if we also allow immediate
-hits and misses.
+hits and misses. With no literal field,
+fixing just one first direction also gives
+five, with no restriction on the other
+reading. Deleting the fourth row of (B6)
+leaves three maximal solvable extensions
+of minima four, six and six.
 The unrestricted maximum with
 both arguments available has no closed formula
 here. Its computability uses Theorem~\ref{thm:lists}. The examples and the
@@ -12812,6 +12817,600 @@ two columns. The resulting costs, including
 the initial probe of $X$, are bounded by
 $1+1+1+2=5$. This bound uses the same lower
 example (D5).
+
+\subsubsection*{Only one initial direction is fixed}
+\label{sec:fixedone}
+
+Suppose neither initial field is literal.
+If one specified reading starts with the
+same direction on every row, the sharp
+maximum is five. The other reading can be
+arbitrary, including an initial guard.
+Here we count $+ai$ and $@ai$ as starting
+with $a$, but exclude an initial guard
+followed by $a$ on the fixed side.
+
+\paragraph{Upper bound.}
+Call the fixed side $X$. Apply (E) for its
+known direction to every occurrence of $X$
+in the witness, as in the seven-call proof.
+It preserves hits on all the given rows and
+their shifts. This starts $X$ at stage three.
+Use all four stages for the other reading.
+As before at most one of the two fourth
+stages is needed on a path. This gives
+$2+4-1=5$. We expand the whole witness
+before the induction. Its intermediate cost
+does not enter the bound.
+
+\paragraph{Seven requests.}
+In order $u<k<h<z<w$ take
+\[
+\begin{array}{c|cc}
+ &X& Z\\\hline
+ A&l!&\text{-}\\
+ B&l!r&r+rl\\
+ C&lr\text{-}&!l\\
+ D&lr\text{-}&l!r\\
+ E&lr\text{-}&r!\\
+ F&lr!&rl\text{-}\\
+ G&lr+rr&r!l
+\end{array}
+\quad
+\begin{aligned}
+ T&=x_u\,[y_u]\,(y_k\,[x_k]\,Q),\\
+ Q&=y_h\,[x_k]\,(y_z\,H\,(x_z\,[y_u]\,b)),\\
+ H&=x_w\,[y_w]\,(y_w\,b\,[x_z]).
+\end{aligned}                                                   \tag{K5}
+\]
+Here $X,Z$ use the orientations $x,y$,
+respectively. On $A$ the first mate wins.
+On all the other rows it changes $x_u$
+to right. Row $C$ finishes at the left
+$x_k$. Row $D$ changes $y_k$ to right and
+finishes at the other $x_k$. Row $E$
+finishes at $x_z$. On $B$ that slot calls
+again with $y_z=R$ and $x_z=L$, giving
+$y_u$. Rows $F,G$ change $y_z$ to left.
+In $H$ they change $x_w$ to right. The
+new $y_w$ answers on $F$. On $G$ it calls
+with both projections right, so the answer
+comes from $x_z$.
+
+\paragraph{Why four are insufficient.}
+Use new letters for the indices of any
+pruned tree. Use the replay rule of
+Section~\ref{sec:fullsix}. No row of (K5)
+saves a ground argument. Call a demand on a
+mate a \emph{change} if the turn of its
+block changes, and a \emph{final demand}
+if that turn has already changed and is
+still in force. These descriptions refer to
+the current record, not to a previous one
+erased by a restart.
+
+Row $A$ forces all first tests to be $x$'s
+until the first mate $y_u$. Rows $B$ through
+$G$ all switch to right there. Until a first
+fresh $y_k$ they take the same path. Indeed
+$B$ forbids any further $x$-first change and
+$C$ forbids $y_u$. We must have $k>u$ on
+account of the pin on $B$.
+
+Compare $C,D$ on the left at $y_k$. Row
+$C$ must reach $x_k$. A fresh $y$ would
+repeat its guard. The $x$-first instructions
+are identical. All changes on the way are
+younger than $k$, so the switch at $k$ on
+$D$ discards them. Compare its new right
+turn at $k$ with the right turns there
+of $B,E,F,G$. All have the same first
+turns up to $k$. Retained turns persist
+and reset first tests repeat in order.
+
+Follow $B,E,F,G$ to the first $y$-first
+mate $x_z$. This event is necessary on $E$.
+Until then $B$ forbids an $x$-first change,
+$E$ forbids $y_u$, and fresh $y$'s all
+turn right. On $B$ the event actually
+calls the continuation even though it
+restores the same direction. Hence $z>u$.
+
+We cannot have $z=k$. On $F$ this would
+restore the left turn at $k$ with $x_k$
+disabled. Compare $C$ there. The indices
+above $k$ have been reset. An additional
+record below $k$ made on the right by $F$
+can only be a first turn in a block still
+fresh on $C$. Row $C$ cannot demand either
+field of such a block while keeping its
+pin. Other older turns agree. No $x$-first
+mate has acted on this right search, so it
+cannot have left a pending call or changed
+turn either. The old $y_u$ loses on $C$.
+Up to $x_k$ a fresh $y$ or any other final
+$x$-first demand fails on $C$ and every
+$x$-first change agrees. Such changes must
+be above $k$.
+Thus both runs reach $x_k$, impossible
+on $F$.
+
+Consequently there is a second fresh $y_h$
+after $y_k$ on the right. Through this test
+$D$ still follows the same path. By its
+pin $h>k$. We have $u<k<h$.
+If $z\ne h$, the four distinct blocks
+$u,k,h,z$ already exhaust the allowance.
+On $G$, $x_z$ changes $y_z$ to left under
+a guard. The path up to $y_z$ repeats,
+so $k,h$ still have their $y$-first turns
+even if the restart reset them. Indeed no
+mate has acted since the change at $u$,
+and every reset first test on this path
+repeats its original turn. Each further
+$y$-first change would repeat the guard.
+The only $x$-first block is $u$ and its
+pending call loses the younger pin. On $F$
+the same turns lead to the same tests, and
+the final $x_z$ loses. A leaf fails too.
+
+It remains that $z=h$. In the search after
+the change at $h$, $G$ has its pin there.
+Another $y$-first change would repeat the
+guard and $F$ forbids $x_h$. Hence there
+must be an $x$-first change or final
+demand. A pending call at $u$ loses the
+pin. There is just one possible further
+block $w$. Suppose it is older than $h$.
+At the change at $h$ its record is fresh
+or a first turn. Indeed before $u$ all
+demands were first turns. From $u$ to
+$x_h$ there was no further mate demand.
+Hence there is no extra pending call.
+A fresh demand at $w$ now loses the pin
+on $G$. A recorded first slot can still
+project, but its mate either gives a
+second guard on $G$ if $y$ was first, or
+actually restarts at $w$ if $x$ was first.
+The latter loses the pin too. Thus there
+would be no possible $x$-first change or
+final demand consistent with $F,G$.
+
+So $w$ must exist strictly above $h$ in
+index, that is, be younger than $h$,
+and its first active role after this
+restart must be $x$-first. Indeed a
+$y$-first turn there could never change
+or reset before the required event.
+This applies also to a role assigned
+on the way back to $y_h$.
+
+Now compare $D$ on the left at $y_h$.
+All three runs have $x_u=R$, $y_k=R$
+and $y_h=L$. The remaining block $w>h$
+is either fresh there or has made the
+same initial $x$ turn along that path.
+This follows by replay from the resets
+at $k$ on $D$ and at $h$ on $F,G$.
+A demand at $y_u$ loses on $D$, at $x_k$
+it gives a second guard on $G$, and at
+$x_h$ it loses on $F$. The only possible
+change is at $w$. It is the same change
+to right on all three rows and preserves
+all older records. The same exclusions
+still hold, and now $y_w$ fails on $D$.
+There is no common exit. This proves the
+lower bound.
+
+Each row matters. For each of the seven
+single deletions, \pinref{both_covers.py}{the
+explicit four-block trees} pass the six
+remaining tests and fail just the omitted one.
+
+\paragraph{Two extra rows do not cost two more calls.}
+Adjoin $(!r,\text{-})$ and $(r!l,\text{-})$
+to (K5). The minimum is now six.
+Here is the new lower bound. The same
+argument for (K5) still gives $u,k,h,z$,
+with $u<k<h$. The two extra rows force
+a root $x_i$ and an immediate right child
+$y_i$. Hence $u\ne i$, as $C$ would lose
+immediately after the change at $u$.
+There must be at least three distinct
+$x$-first blocks on the path after this
+change up to $y_k$, counting $i,u$. Indeed
+if there were just these two, $x_u$ would
+be the left child of $x_i$ with right child
+$y_k$. The second extra row, under its guard
+after changing at $i$, would fail on this
+fresh $y_k$. Retained records from the earlier
+all-left path could not change this conclusion.
+Before $x_u$ every first $x$ on the all-left
+path is seen again. From $x_u$ to the first
+fresh $y_k$ any intervening demand must be
+another $x$-first turn. All three are repeated
+or retained on the right search up to $y_h$.
+
+Assume at most five blocks and write $v$
+for the third $x$-first block. Then all five
+are accounted for. The block $z$ was first
+used at a fresh $y$ in the search after the
+change at $u$. Until $x_z$ there is no mate
+demand, so $z$ cannot be any of the three
+$x$-first indices $i,u,v$. As $z\ne k$,
+we obtain $z=h$.
+After the switch there on $F,G$, compare
+with $D$ as before. Consider the moment
+\emph{after replay up to and including the
+turn at $y_h$}. All three runs now have
+$x_i=L,x_u=R,x_v=L,y_k=R,y_h=L$.
+In particular the restart at $h$ may have
+reset $v$, but the route to $y_h$ visits
+$x_v$ before $y_k$ and restores its turn.
+The analogous replay at $k$ on $D$ also
+restores that turn.
+As before $x_k,x_h,y_u$ are excluded.
+A change at $i$ gives the immediate right
+child $y_i$. This is a final $x$-first
+demand at $i$, so the dash is the last
+instruction of $X=lr\text{-}$ on $D$.
+The $Z$ reading of $D$ is not used there. Thus the only
+possible change is at $v$. This would have
+to preserve the pin at $h$ on $G$, so
+$v>h$. Of the other four indices only $i$
+could be reset. If it is, its first $x_i$
+at the root again turns left. Hence all three
+runs still agree in their turns. The old
+exclusions persist, $y_v$ fails on $D$, and
+a change at $i$ still fails on $D$. No
+common exit remains.
+
+For the upper bound use
+\[
+\begin{aligned}
+ T&=x_i\,(x_j\,P\,[y_i])\,(y_i\,[x_z]\,[x_z]),\\
+ P&=x_u\,[y_u]\,(y_k\,[x_k]\,
+       (y_h\,[x_k]\,(y_z\,L'\,R'))),\\
+ L'&=y_i\,[x_z]\,[x_z],\qquad
+ R'=x_z\,[y_u]\,[y_u].
+\end{aligned}                                                  \tag{K6}
+\]
+The order now is $u<k<h<z<i<j$.
+The new requests finish at $y_i$ on the
+right of $x_i$ and the right of $x_j$,
+respectively. The first five of (K5) use
+the routes already given. After the switch
+at $z$ on $F,G$ we reach $L'$. Here $i$
+acts as the former $w$. The turn at $i$
+has been reinstalled since $z<i$.
+Changing it at $y_i$ keeps the pin on $G$
+and brings us straight to the right child
+of the root. The new $y_i$ there gives
+the guard on $F$ and the call with both
+projections right on $G$. This time its
+right child uses $x_z$. Thus the root
+test and the last change need only one
+block between them.
+
+\subsubsection*{Three maximal extensions of six requests}
+\label{sec:coverthree}
+
+The classification of the extensions of
+(B6) can be widened. Delete its fourth
+request. Thus the required list, in the
+notation of (K5), is
+\[
+   \mathcal Q=\{(!r,\text{-}),(r!l,\text{-}), A,C,D,E\}.
+\]
+All six requests are unstarred. Additional
+requests can be arbitrary, including literal
+fields. We give a test of solvability and
+sharp worst length for \emph{every} extension
+of $\mathcal Q$.
+
+\paragraph{Theorem.}
+There are precisely three maximal solvable
+sets of classes containing $\mathcal Q$.
+Their sizes are $1414,1356,1344$ and their
+minima are $4,6,6$ respectively. In particular
+the maximum for these extensions is six.
+
+First discard as impossible the $2469$ classes
+with no guard. Among the other $1708$, the
+following three lines exclude $285$ classes.
+Ignore stars when applying these tests.
+Use $\mathcal D,\mathcal H$ from (S6).
+\[
+\begin{array}{c|c|r}
+ X& Z &\text{count}\\\hline
+ !l,!lr,\text{-},l\text{-},r\text{-},rl\text{-}
+                         &\text{any}&240\\
+ l!r,lr!                 &\mathcal D&22\\
+ l!r                     &\mathcal H\setminus\{rl!\}&23
+\end{array}                                                     \tag{Q0}
+\]
+Of the remaining $1423$ classes separate
+six disjoint groups below. Use the kinds
+of Section~\ref{sec:directions}. Throughout
+the table the first direction of $X$ is $l$.
+Except for the explicit guards in group $N$,
+the first direction of $Z$ is $r$.
+\[
+\begin{array}{c|cc|r}
+ \text{group}&X&Z&\text{count}\\ \hline
+ N&d,e,p,t&!r,!lr&40\\
+ A_0&c&d,e&6\\
+ F_0&e&d&3\\
+ B_0&d&c,e&6\\
+    &e&c&3\\
+ P_0'&c&p,t&24\\
+ T_0&t&c&18
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+ &\text{permitted groups}&\text{size}\\\hline
+ 1&N,B_0,P_0',T_0&1414\\
+ 2&A_0,F_0,P_0'&1356\\
+ 3&F_0,T_0&1344
+\end{array}                                                     \tag{Q3}
+\]
+In each case include also all $1323$ classes
+outside the six groups that pass (Q0).
+A list containing $\mathcal Q$ is solvable
+precisely if one line in the right table
+works for the whole list.
+
+\begin{proof}
+We first construct the three trees, then
+prove that every common solution has its
+successful requests covered by one of them.
+
+\paragraph{The three trees.}
+Write $W_q=y_q\,[x_q]\,[x_q]$ and
+$V_q=x_q\,[y_u]\,[y_u]$. For the first line
+use $i<j<u<k$, put $I'=y_i\,W_k\,W_k$,
+and take
+\[
+      x_i\,(x_j\,(x_u\,(y_u\,W_k\,W_k)\,
+                   (y_k\,V_k\,V_k))\,I')\,I'.
+\]
+The second line uses the completed tree
+of (S6). For the third line make these
+simultaneous changes to (K6).
+\begin{itemize}
+\item In the left subtree of $x_i$, replace
+the $[y_i]$ at $x_j$ by $y_i\,W_z\,W_z$,
+the $[y_u]$ at $x_u$ by $y_u\,W_z\,W_z$,
+and both $[x_k]$ by $V_k$.
+\item In the right subtree of $x_i$ replace
+both $[x_z]$ by $x_z\,W_k\,W_k$.
+\end{itemize}
+For a finite verification, take each of the
+$39^2$ ordered pairs of readings and each
+permissible choice of no star or one star.
+Test also the four pairs of literal fields.
+Apply each of the three closed answers to
+this representative and $b$, normalize and
+check for $g\,I$. The success columns for the
+six groups are exactly (Q3). For the common
+part they are all one and for the exclusions
+all zero.
+\pinref{both_covers.py}{The calculation}
+checks all $12531$ entries individually.
+All six base rows occur in the intersection.
+The three sets are incomparable. They include
+all possible choices of stars on each of
+their displayed readings.
+
+For the first minimum use also the member
+$B$ of (K5), which belongs to the common
+part. The argument at (K6) through the first
+fresh $y_k$ used just $\mathcal Q$ and $B$.
+It forces three different $x$-first blocks
+and then $k$. The second and third minima
+follow from the inclusion of (B6) and (K6),
+respectively.
+
+\paragraph{What follows from the six rows alone.}
+We prove necessity, without assuming the extra
+row $B$ or a length bound. Use the induction
+between demands in Section~\ref{sec:fullsix}.
+The root, its immediate right child, and the
+all-left path to $y_u$ are forced as in (K6).
+The first line of (Q0) follows exactly as in
+(S6). In particular $u\ne i$ forces at least
+two fresh $x$'s on the all-left path.
+This line includes starred classes when
+a star is possible. Until a failing dash
+or second guard, a literal projection takes
+the same first turn and its mate still has
+the indicated instruction. For $rl\text{-}$
+the comparison after the switch at $i$
+uses only fresh $x$ turns and then the
+disabled $y_i$. The other field need never
+be first.
+
+For the comparisons write
+$\mathcal M=\{c,d,e,p,t\}$. Every row still to
+be excluded or compared has $X$ of one of
+these kinds starting with $l$. Each first
+$x$-first mate changes to right on every
+such row. With $p$ the projection is at the
+\emph{next} demand. A save also cannot be
+returned yet. With $c$ the change enters
+the guard. Follow $C$ to its first fresh
+$y_k$. There may be many $x$-first changes
+on this path, including changes resetting
+$u$. A final $x$-first demand is impossible
+on $C$. Every comparison row therefore
+reaches the same $y_k$ unless it has already
+failed. A literal first projection records
+the same slot and direction as the
+corresponding first call. It cannot
+advance a mate or final demand to an
+earlier node of this comparison.
+If any has kind $c$ at $X$, there
+has been only the change at $u$, with the
+pin kept there. We use this stronger fact
+only when such a row is present.
+
+The comparisons of $C,D$ on the left at
+$k$ apply without change. At entry all
+nonfresh blocks apart from $k$ are $x$-first.
+There may now be several changed ones.
+Each such mate is a dash on $C$. Every
+fresh demand or further change on $C$
+must be younger than $k$, and a fresh $y$
+fails. Hence the two rows reach $x_k$.
+The switch on $D$ discards all progress
+made in this left search. This includes
+every new record at any index other than
+$k$. The direct right turn on $E$ and this
+switch on $D$ therefore agree in all other
+records, with the following replay detail.
+
+To justify agreement even when several
+$x$-first changes preceded $k$, start at
+the last creation of $k$. No older change
+can have occurred between that creation
+and the first demand on $y_k$. The head
+trace with this pair fresh replays to that
+demand, by the substitution calculation
+of Section~\ref{sec:fullsix}. It reproduces
+every intervening younger change with the
+new pair substituted. There is no guard
+in that trace on $D,E$. The same applies
+when the pair in this replay now carries a
+pin, since there was no head demand on
+either field of the pair earlier in the
+trace. Thus the new turn at $k$ starts
+from the same preceding computation,
+including younger records, as a direct
+turn there. A first demand on a fresh
+older block could itself involve replay.
+The calculation substitutes through that
+whole trace too. This is precisely the
+first-demand rule, applied once more at the
+same creation with a different projection.
+
+For the remaining lines of (Q0), a bare dash
+at $Z$ loses at $y_k$, as does an immediate
+guard there for $X=c$. For a first left
+turn compare with $C$. The same first
+$x$-changes are possible up to $x_k$.
+An $x$-first final demand or fresh $y$
+would lose on $C$. This rules out the
+left dash and, for $X=c$, the guards
+at that first mate. A switch at $k$ to
+right followed by a dash, or by a guard
+when $X=c$, cannot work either. Compare
+with $D$ up to its answer at $x_k$.
+Every new first $y$ turns left on both
+rows and its mate would give a second
+guard on $D$. A final $x$-first mate still
+loses on $D$. Hence the new instruction
+at $x_k$ must be reached. For a right
+initial turn compare instead with $E$ up
+to its first $y$-first mate. Every fresh
+$y$ goes right and every final $x$-first
+demand loses on $E$. This rules out the
+right dash and both guards at this mate
+for $X=c$. These cases exhaust (Q0).
+
+\paragraph{The first choice on the right.}
+Suppose the list contains a row of $A_0$
+or $F_0$. Follow $D,E$ on the right of
+$y_k$ until $x_k$ or another fresh $y$.
+Every demand before then is a recorded
+turn, a first $x$ or a first $x$-change.
+Again a final $x$-first mate fails on $D$.
+Every new first test and every change
+is strictly younger than $k$ by its pin.
+This search cannot end in a leaf.
+
+If $x_k$ comes first, the row of $A_0$
+or $F_0$ changes $y_k$ to left. This erases
+all intervening updates. Compare with $C$
+as above, replaying the computation
+preceding $y_k$. The left search reaches
+$x_k$ or fails. There we now have a dash,
+or for the pair $(c,e)$ a second guard.
+Thus another fresh $y$ must come first.
+
+This rules out $N$. A row of $N$ with
+$Z={!r}$ follows this right search already
+under its guard. For $Z={!lr}$ it first
+takes the left route of $C$ to $x_k$.
+Its switch to right preserves the same
+pin, erasing the intervening changes.
+In either case another fresh $y$ gives
+a second guard. No projection or saved
+result from an $x$-first block could
+intervene, as it would already require
+a final demand on such a block.
+
+\paragraph{The first final demand.}
+Consider together all present rows from
+$A_0,F_0,B_0,P_0',T_0$. Their first $Z$
+direction is $r$. Follow $E$ up to its
+first $y$-first mate, say $x_z$, required
+for a guard there. Every fresh $y$ turns
+right. Every final $x$-first demand fails
+on $E$. At $x_z$ all the comparison rows
+change to left. From then until the first
+final demand they still run together.
+The only intervening steps are recorded
+turns, common first turns and changes.
+A change of either orientation switches
+its first turn and resets all younger
+indices. An extra guard can only fail or
+supply a pin, never distinguish two
+surviving runs before a final demand.
+Every saved argument remains unused
+until such a demand at the same block,
+and disappears if that block is reset.
+There must be a first final demand,
+by normalization and the absence of any
+other successful exit in these groups.
+
+The row of $A_0$ or $F_0$ excludes a final
+$y$-first demand. It gives a dash for
+$(c,d),(e,d)$. For $(c,e)$ the guard
+entered at $u$ forbids another one.
+So the final demand is $x$-first. This
+rules out all of $B_0$, by a dash for
+$(d,c),(d,e)$ and a second guard for $(e,c)$.
+
+Finally suppose $A_0$ or $P_0'$ is present.
+Its $X=c$ prevents every further $x$-first
+change after $u$. On that row the change
+at $z$ must have $z>u$. To see this even
+with a star, the first $y_z$ occurred after
+the guard at $u$. If $z<u$ only a literal
+first turn could have survived. Its mate
+must now call the continuation there.
+The replay to that original first demand
+crosses the guard a second time, before
+even an argument saved at this mate could
+be returned. This is the second trace in
+Section~\ref{sec:fullsix}. Equality $z=u$
+is impossible since the record at $u$
+still has orientation $x$. Thus $z>u$.
+In particular $u$ is still the only
+changed $x$-first block at the first final
+demand. A simultaneous row of $T_0$ has
+entered its guard at $z$. It cannot use
+the pending call at $u$ or the argument
+saved there before that guard. The former
+loses the pin on restart and the latter has
+no such free name. Thus $T_0$ is absent.
+
+If neither $A_0$ nor $F_0$ occurs, line 1
+of (Q3) applies. Otherwise we have excluded
+$N,B_0$. In the absence of $T_0$ use line 2.
+In its presence $A_0,P_0'$ are absent,
+so line 3 works. This proves the theorem.
+\end{proof}
 
 \subsubsection*{A larger lower bound at every arity}
 \label{sec:orderedlast}
