@@ -213,6 +213,26 @@ def probes(i, h, outer, test=None):
     return normal(lam([o, G, o], run))[1]
 
 
+def menu_controls():
+    """Remove one of the three requests on C. Each omission can give a miss."""
+    for i, omitted in product(range(2), range(3)):
+        def weaker(b):
+            def callback(e, r, s):
+                v = r(b, b)
+                branches = s(v, v), v, s(b, b)
+                return e(b if omitted == 0 else v, branches[omitted])
+            return lam([P]*3, callback)
+
+        for j in range(3):
+            def test(b, p):
+                high, dead, d = k2(p), k2(b), DIR[i]
+                inputs = ((L, high, dead), (R, d, high), (R, high, d))
+                return weaker(b)(*inputs[j])
+            assert normal(lam([o, o], test))[1] == (int(j != omitted), ())
+        check_row(lam([o, G], lambda b, g: packed(supply(i, g), bad(g))(weaker(b))), False)
+    print("six failures after omitting one menu test")
+
+
 def calculate():
     displays = [join(i) for i in range(2)]
     for i, (word, inner) in enumerate(PLAN.check(displays)):
@@ -359,6 +379,7 @@ if __name__ == "__main__":
     assert tuple(map(order, (o, P, C2, C3, U2, U3, X, J.ty))) == (1, 2, 3, 3, 4, 4, 5, 4)
     routes()
     coverage()
+    menu_controls()
     calculate()
     terms()
     variations()

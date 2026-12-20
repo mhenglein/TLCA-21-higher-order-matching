@@ -244,6 +244,58 @@ def inner_controls():
     print(dict(stats))
 
 
+def scopes():
+    """Compare input records with free variables of a typed binding template.
+
+    The rigid operators expose a scan's two scopes and a repeated join.
+    This checks lexical scope only, independently of probe success.
+    """
+    from replay import Term, arrow
+    from rows import P
+    roots = ("outer", "left", "right", "nested")
+    sites = roots + ("A", "B")  # one own side per call and two terminal sites
+    slots = {name: Term(P, "var") for name in roots}
+    # Compute inputs before adding that operation's side. The right child
+    # itself has a scan. Its own side is already in the outer input.
+    inputs = {}
+    def call(v, child):
+        inputs[v] = child
+        return child | {v}
+    tree = call("outer", call("left", {"A"}) | call("right", call("nested", {"B"})))
+    assert tree == set(sites)
+
+    def free(t):
+        if t.head == "var":
+            return {t}
+        a, b = t.args
+        return free(b) - {a} if t.head == "lam" else free(a) | free(b)
+
+    def syntax(p, m, i, j):
+        def make(op, join, b, c):
+            def site(s):
+                v = slots[j](b, c) if s == m else b
+                return slots[i](v, v) if s == p else v
+            def step(v, child):
+                return op(Term(arrow(P, o), "lam", slots[v], child), site(v))
+            combine = lam([o, o], lambda l, r: join(l, join(r, l)))
+            return step("outer", combine(step("left", site("A")),
+                                        step("right", step("nested", site("B")))))
+        return lam([arrow(arrow(P, o), o, o), P, o, o], make)
+
+    stats = Counter()
+    for p, m, i, j in product(sites, sites, roots, roots):
+        written = syntax(p, m, i, j)
+        in_scope = p in inputs[i] and m in inputs[j]
+        assert (not free(written)) == in_scope
+        stats["scope checks"] += 1
+        if in_scope:
+            normal(written)
+            stats["common receiver" if i == j else "same number, different binders"] += 1
+    assert "A" in inputs["outer"] and "B" in inputs["outer"]
+    assert "B" not in inputs["left"] and all(v not in inputs[v] for v in roots)
+    print(dict(stats))
+
+
 def counterchecks():
     # Paying mark 1 using an earlier placement only on the first word
     # changes the second word from a miss into an apparent p-stop at x=I.
@@ -261,6 +313,7 @@ def counterchecks():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("enable assertions")
+    scopes()
     counterchecks()
     inner_controls()
     trials()
