@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1e9ef80e08e22e81cca7a9ab8d1eb5779a40fd2f/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/bb243caf71cef16898ae8c9c1a39be4b981155bf/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -3394,11 +3394,20 @@ interval for reuse elsewhere.
 
 \subsection{Bindings in a scan}
 
-A one-child scan, ordinary or distinguished,
-binds a fresh block in its child only. From
-the child upwards regard its slots as
-\emph{indices}. Each has its type and vector
-of directions. At a gap insert any finite
+A one-child scan $v$, ordinary or distinguished,
+binds a fresh block in its continuing child
+only. An \emph{index} means the pair $(v,j)$ of
+that receiving scan and its local slot number.
+It has positive arity, one type and one vector
+of directions for all uses. A ground slot at a
+bounded node is a full global, never such an
+index. Choose both the marks to pay and
+\emph{every} gap part to receive a placement
+from the continuing child's records, before
+adding $v$'s own sides. Thus $v$ must be a
+strict ancestor of each of these sites. The path
+from $v$ to each begins with its continuing edge.
+At a gap insert any finite
 list of indices, leaving split gaps around the
 insertions. Each insertion, called a placement,
 uses the same index in all readings of that
@@ -3459,6 +3468,7 @@ saved data are to be tracked. There is no
 bound on the number of marks paid by these
 placements.
 
+\newpage
 \subsection{Getting the calculation in both directions}\label{sec:bothways}
 
 Use a tree of \emph{written} holes. A node has one
@@ -3476,14 +3486,15 @@ specified. In particular the data start with the
 given supplies. A test in a child has a specified
 parent colour. It inherits the old globals at the
 required level, with only the indicated erasures,
-and all earlier directions. Compute the tables
+and all earlier directions. Enforce the scope rule of
+the preceding subsection before testing the
+order and costs of a payment. Compute the tables
 from one choice of operation and side syntax at
 each node. A separate test of a hole permits a
 different input to it, never a new filling.
 At the root require all initial before hits and
 no outstanding mark. Set remaining gaps empty.
 
-\filbreak
 \begin{proposition}[Reduction to words]\label{prop:words}
 One can compute finitely many bounded trees of
 operations with ordinary intervals such that
@@ -3502,10 +3513,33 @@ All arguments here concern finite schedules of
 arbitrary length. There is no assumption about
 how to decide their existence.
 
+\paragraph{Scope.}\label{par:wordscope}
+In the tree before expansion, start at the
+root with no letter in scope. Add a scan's
+block on its continuing edge only. A site's
+available letters are the blocks on the path
+to the node where it was written. One can
+check this using just the upward records.
+Induct on the tree. A terminal introduces only
+its own sites. A cut preserves their origin,
+as does subdivision. A join takes the disjoint
+union of the children's records. Copying a list
+can give a site several readings but never
+moves its origin. At $v$ all input records thus
+come from the continuing subtree. Pay and place
+there before adding the new side sites. The
+remaining records, including those with no
+readings, again have origins in this subtree
+or at $v$. This proves the assertion. A slot
+local to one child of a join cannot pay in
+another. A common enclosing slot can use a
+placement in one child to precede a mark in
+another on the joined word. The order test
+alone could not distinguish these cases.
+
 \paragraph{One filling.}
-Name a slot by its binding call and its index
-there. Across an edge only slots in scope from earlier
-ordinary or distinguished scans can be letters. A filling $\mu$ sends
+Across an edge only the slots in scope can
+be letters. A filling $\mu$ sends
 a gap to a word in these letters and a mark to
 one such letter, respecting type and directions.
 Use the same image at all occurrences and in
@@ -3863,6 +3897,17 @@ monotonicity. This checks sufficiency independently
 of the displayed syntax of $C$. Thus we have the
 pair $W=u\chi$, $U=\{u,\chi\}$.
 
+In this menu each test is needed. Write $t=r\,b\,b$.
+For the three omissions in table order take the
+body of $C$ to be, respectively,
+\[
+             e\,b\,(s\,t\,t),\qquad e\,t\,t,\qquad
+             e\,t\,(s\,b\,b).
+\]
+Each passes the other two tests on the shift.
+Their applications under $Y_i$ give respectively
+$b,b,g\,(K b)$.
+
 \paragraph{Pay and print.}
 Use a gap for $u$, the query $e\,(r\,b\,b)$ applied
 to one hole, and a split at $x$ with the two terminal
@@ -3895,9 +3940,13 @@ and replace $b$ by the second parameter. Neither
 $i$ nor a chosen direction occurs in these
 instructions. Changing both arms of $B$ to its
 left arm would lose the last menu test at $i=2$.
+The example checks this construction only.
+A shorter answer $a\,(\lambda r\,s.s\,(r\,b\,b)\,(r\,b\,b))$
+also works.
 See \pinref{word_roundtrip.py}{the typed calculation}
-for both terms and the equation combining the two
-requests by the product of \sect{sec:real}.
+for the original and printed terms, and for the
+equation combining the two requests by the product
+of \sect{sec:real}.
 
 \section{Finite descriptions of families of words}\label{sec:diagram}
 
@@ -18493,13 +18542,17 @@ shifted test. The two counterexamples following
 Lemma~\ref{lem:stable} fail with weaker hypotheses.
 \item \pinref{word_roundtrip.py}{\texttt{word\_roundtrip.py}}
 checks \sect{sec:wordexample}, including 256
-comparisons at the two levels and 96 assignments
-for the auxiliary. Among 371 choices of placements
+comparisons at the two levels, 96 assignments
+for the auxiliary and six failures after omitting
+a menu test. Among 371 choices of placements
 and a payer with a preceding copy, the probes
 accept 192. All 192 printed terms pass both requests
 and their product. The other choices give no
 negative conclusion about existence.
 \item \pinref{word_sites.py}{\texttt{word\_sites.py}}
+checks 576 scope choices on a typed template.
+In 50 cases both occurrences are in scope
+separately but name different binders. It
 compares 17,542 scans with typed normalization,
 including 2,685 stops with emissions. Of 5,373
 choices of earlier cuts, 2,102 allow redundant
