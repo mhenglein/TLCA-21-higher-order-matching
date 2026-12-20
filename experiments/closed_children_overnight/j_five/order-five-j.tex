@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2b55693b1e2eda38dd3a9b508b01585c67e1096d/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/05343281b5f1c5d3a2ec8a67e60efa72bbad41bd/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -3840,7 +3840,7 @@ above then use the finite witness.
 \paragraph{Back to the equation.}
 For $t\eqb J$ use the disjunction of
 Proposition~\ref{prop:prep} on $t\,g$ with
-$g$ fresh. Keep one family. For each unknown
+$g$ fresh. Test each family. For each unknown
 with a nonempty list, convert the inside
 requests and pack its leading parameters as
 in \sect{sec:pack}. Require one legal schedule
@@ -7941,6 +7941,21 @@ only $b$ is free after specialization and erasure.
 Thus the dark traversal can stop there at every
 call with empty words. There are no older letters
 to supply, so the payment test has no demands.
+
+Neither test can be dropped in this implication.
+The bodies $r_j\,b\,b$ and $x\,b\,b$ pass just the
+second and just the first, respectively. Both give
+$b$ under $Z$. Yet a successful expression need
+not use this menu at its outer call. For the same
+common coordinate $j$ take
+\[
+          Y\,(\lambda d\,x\,r_1\ldots r_k.Y\,T_j).
+\]
+The outer call returns the inner result by
+productivity. After shifting, that same inner
+call misses since its ground value comes from
+before. The callback therefore fails both tests.
+Here the source is the nested call.
 
 For $k=2$ take $(g\,I,b)$ as the fields before
 and $(g\,I,p)$ as the fields inside. Each row
@@ -19615,8 +19630,13 @@ on the packed, unpacked and original data.
 changes the second request in \sect{sec:wordexample}
 to an inside one. The erased traversal has an extra
 call. The same payment still passes all eight support
-inclusions on the two rows. These are tests of
-particular inputs and constructions.
+inclusions on the two rows.
+\pinref{lists_menus.py}{\texttt{lists\_menus.py}}
+computes all joint results of dark callbacks on the
+specified tuples by least closure. It tests both
+examples and six nested successes whose outer
+callbacks fail both field tests. These checks
+concern particular inputs and constructions.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
