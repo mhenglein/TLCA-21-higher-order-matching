@@ -8,8 +8,11 @@ inside the observer. This extends to certain projection
 endings. It proves **at least six** for unrestricted requests.
 If every observer in the long supply is
 applied only to the identity, **four** is sharp even with
-arbitrary saving and reuse of arguments. These results do
-not rely on the proposed word decision. The unrestricted
+arbitrary saving and reuse of arguments. Without literal
+projections, **seven** suffice for arbitrary saved arguments.
+With [both initial directions](order-five-j.pdf#page=130), **five**
+is sharp, or **three** if these directions are fixed.
+These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
@@ -70,6 +73,72 @@ a direction before the final projection can also lose the
 fresh variable. These examples refute that way of extending
 the proof. Neither example requires seven calls.
 
+## All productive two-slot inputs
+
+The [two readings](order-five-j.pdf#page=119) inspect what happens
+when x is read first and when y is read first. In either case
+the result is one chain. If it ends in a saved argument, find
+the actual binder of that occurrence, even if several other
+binders come after it. This gives 39 possible readings. Also
+record any field which is already a left or right projection
+before the callback is supplied.
+
+[Twenty tests](order-five-j.pdf#page=121) distinguish **4,177**
+classes. The counts are 1,521 with no literal projection,
+2,652 with one, and four with two. Exactly **1,708** can succeed
+on their own. A [four-row example](order-five-j.pdf#page=121)
+works in two calls. Removing just one literal projection while
+keeping both readings makes every answer fail.
+
+When neither field is a literal projection, [seven calls suffice](order-five-j.pdf#page=122).
+For each orientation, a fourth use may select among several ground
+arguments. Make sublists at that use and specialize the remaining
+term separately on each. Every surviving row then has a saved
+reading in that orientation. The other orientation must have a
+guard and needs no fourth use. This leaves **six or seven** for
+the 680 possible inputs without a literal projection.
+
+## Adding requests to the seven rows
+
+The [largest extension](order-five-j.pdf#page=125) of (B6)
+has **1,356 classes**, counting the original seven. One
+six-call tree covers all of them. Table (S6) excludes the other
+352 individually solvable classes even if we allow arbitrarily
+many calls. This statement includes literal projections. It
+concerns lists that contain all seven rows.
+
+The positive check normalizes one fixed answer on every
+representative. The separate proof of exclusion follows the
+turns forced by (B6) until a dash, a second guard or a lost
+variable. It allows fresh literal turns under a younger guard.
+A variable saved before that guard cannot return its new
+bound variable. This leaves no scope to force seven simply
+by adding requests to (B6).
+
+## Three and five when both readings start with a direction
+
+Fixing [both initial directions](order-five-j.pdf#page=130) selects one
+of four cells. In each, every solvable list lies in one of eight
+sets. The paper gives a term for each set. All have cost at
+most three. The first mate and the first final demand on a
+changed block determine which terms can still work. This
+proof allows saved arguments and literal projections.
+
+The nine rows of (D5) force [three distinct blocks](order-five-j.pdf#page=132).
+A guard on one row protects the first change. A different
+row protects the next one. A final restart must have a still
+larger index. With varying directions, two calls select the
+cell and three finish. For sharpness, change the orientation
+of (D5) when the two turns differ. The four cells together
+give 36 rows. The [four-block obstruction](order-five-j.pdf#page=132)
+uses the necessary joint trace and the literal calls of the six
+rows with projections in each cell. The exact maximum drops
+to three if the initial turns are fixed across the list. Allowing
+[immediate outcomes](order-five-j.pdf#page=133) on either side
+keeps the exact maximum five. This covers 1,279 classes.
+The remaining 429 have a reading that starts with a guard
+and continues with at least one direction.
+
 ## Five are sometimes necessary
 
 The [seven requests](order-five-j.pdf#page=106) and tree (B5)
@@ -111,7 +180,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=130)
+[same call minima in pure equations](order-five-j.pdf#page=145)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Verification
@@ -123,14 +192,22 @@ python3 -B both_five.py
 python3 -B both_saved.py
 python3 -B both_six.py --audit
 python3 -B both_projection.py
+python3 -B both_chains.py
+python3 -B both_stages.py
+python3 -B both_extension.py
+python3 -B both_directions.py
 ```
 
-[Checks at 5928b2f](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/5928b2f03b176316c813411b22203221a371dfc6) use the existing term constructors, type checker,
+[Checks at 4f58128](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/4f58128e6294d8f93d47f95db500d149681b122b) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
 | Check | Result |
 | --- | --- |
+| [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
+| [Stages](both_stages.py) | 3,978 expansions on arm pairs, 2,040 residual actions, 2,208 child replacements and 1,184 first-order tests. The expansion strictly improves 104 tests. |
+| [Largest extension](both_extension.py) | 1,356 successes. Failures in the six lines of (S6) number 240, 34, 18, 10, 8 and 42. The other 2,469 classes have no guard. |
+| [Both first turns](both_directions.py) | 8,928 typed tests of eight sets per cell. The single-cell check visits 162 literal partial trees at length two. At length four the joint check visits 257,971 partial trees. The five-call solution works on the equation and both controls fail. |
 | [B6](both_six.py) | Six-call witness and seven deletions at five. At lengths 0–5 the search visits 1, 3, 7, 30, 542 and 112,363 partial trees with no success. At five the independent replay makes 603,283 direct checks. |
 | [Projection endings](both_projection.py) | 1,404 expansions on pairs of arms and 1,404 same-direction captures at both levels. The expansion strictly improves 72 of the before tests. The two broader substitutions each turn a hit into a miss on literal terms. |
 | [B5](both_five.py) | Two five-call witnesses and seven four-call deletions. At lengths 0–4 the search visits 1, 5, 21, 120 and 3,263 partial trees with no success. |
@@ -169,11 +246,25 @@ written cost. The saved-argument review led to an explicit
 statement of the comparison under binders and a check of
 the constant-hit case at each level. The two failed
 substitutions were checked against the formulas and literal
-terms. Review did not
-cover the full paper. There is no new Lean proof, kernel
+terms.
+
+Separate readings of the classification and of the seven-call
+bound led to stronger statements about the local projection
+and the inactive guard. The review of (S6) identified two
+points that needed proof. The canonical tree applies a saved
+argument before the later guard. An older unused mate needs
+its own reset argument. Both points are now explicit. The
+readers checked the maximal sets in (D5) and the restricted
+four-block search. The text states exactly when a pending
+call can return. It also distinguishes a recorded projection
+from a still fresh unstarred field in the joint trace.
+Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
 **Next question.** Can every successful two-slot list with
 both fresh-variable tests and saved arguments be solved with
-six calls? The proof handles the listed projection endings.
-The two losses above show where it still needs work.
+six calls? In the absence of literal fields, close the gap
+between six and seven. A higher lower bound must change
+at least one of the seven core requests. With literal fields
+also check interactions under the observer. The four-row
+example rules out simply dropping those fields.

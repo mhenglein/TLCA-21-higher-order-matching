@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5928b2f03b176316c813411b22203221a371dfc6/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/4f58128e6294d8f93d47f95db500d149681b122b/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -58,9 +58,10 @@ binary slots, some lists need exactly $2\cdot m!$ calls
 on a branch. At two slots seven requests force
 six calls, the exact maximum for paired strings
 with observer tests and certain projection
-endings. For arbitrary two-slot
-supplies with observers applied only to the
-identity, four is sharp. If all slots ignore their right
+endings. We classify all productive two-slot
+inputs. Seven calls suffice if neither initial
+field is a projection. Four are sharp if every
+observer is applied only to the identity. If all slots ignore their right
 arguments we obtain the exact worst length for
 every number of slots and requests. A second
 count gives a proposed
@@ -9243,7 +9244,17 @@ of the observer, and for an extension with
 projection endings. Four is exact for all two-slot
 supplies whose observers are applied only to
 the identity, including those which save and
-reuse arguments. The unrestricted maximum with
+reuse arguments. There are $4177$ productive
+classes. When neither initial field is a literal
+projection, six or seven is sharp. Every solvable
+extension of the seven rows of (B6) still needs
+exactly six calls, including the literal cases.
+If both readings start with a direction, five
+is exact, dropping to three if the directions
+are fixed throughout the list. The bound five
+remains sharp if we also allow immediate
+hits and misses.
+The unrestricted maximum with
 both arguments available has no closed formula
 here. Its computability uses Theorem~\ref{thm:lists}. The examples and the
 restricted decisions below are independent of
@@ -10772,7 +10783,7 @@ for the new argument. A nontransmitting
 child acts as a constant, so testing at $b$
 suffices. These requirements are met by the
 original children. These requirements also suffice.
-the transmission tests force identities,
+The transmission tests force identities,
 and a hit with argument $b$ persists on
 replacing it by any actual argument by
 monotonicity. The rule is symmetric at $G'$.
@@ -11239,6 +11250,1560 @@ Neither example rules out a different solution
 of cost six. Both calculations and the local
 tests for (E) are in
 \pinref{both_projection.py}{the projection check}.
+
+\subsubsection*{Two slots with arbitrary saved arguments}\label{sec:twochains}
+
+We give a small list of possible tests for
+\emph{all} productive two-slot supplies. We
+then prove an upper bound of seven when neither
+initial field is a literal projection. The earlier
+six-call example satisfies this restriction.
+
+\paragraph{The two readings of a request.}
+A productive long supply has the form
+$\lambda c.c\,t_x\,t_y$. Say a field is
+\emph{literal} if, with $c$ still free, it
+is $L$ or $R$. If both are literal the
+supply has no $g$ and is impossible even on
+its own. Apart from this case record the
+literal field, if any, and the two normal
+forms
+\[
+ F_x=\operatorname{nf}
+       (u\,(\lambda x\,y.x\,(A_l\,y)\,(A_r\,y))),
+ \quad
+ F_y=\operatorname{nf}
+       (u\,(\lambda x\,y.y\,(A_l\,x)\,(A_r\,x))).
+\]
+Here $A_l,A_r:P\to o$ are fresh variables.
+They will be abstracted to give $F,G'$.
+
+These data suffice on every callback at
+both levels. Normalize the callback with its
+binary arguments free. If its root is $x$,
+prune the branch below $x$ as before, including
+occurrences below a guard. This is valid on
+all assignments. A projection keeps its choice
+and a constant never uses a child. Substitute
+the two resulting arms, abstracted over $y$,
+in $F_x$. A $y$ root is symmetric. For a
+fixed ground name use productivity. An inside
+$g$ always misses. For a before root $g$,
+evaluate the callback body under its fresh
+binder. Each supplied field which is not
+literal now acts as a constant miss. In fact
+its body head with $c$ free is $b,g$ or $c$.
+The last becomes another $g$ because $c$ is
+this very callback. No such field can return
+the new variable. This explains exactly where
+the literal information is used.
+
+In particular when neither field is literal,
+(P) applied to these two forms recovers the
+original tests. At an $x$ root the new
+constant field supplies $F_x$, and $C_j(t)$
+uses precisely the prescribed arm on $t$.
+The $y$ calculation uses $F_y$. The new
+fields are still nonliteral, so the guard
+calculation agrees too. This justifies
+replacement throughout a list problem by
+Lemma~\ref{lem:relation}.
+
+\paragraph{All possible chains.}
+Each of the two normal forms is a single
+chain with heads $A_j(\lambda v_l\,v_r.\,\cdot\,)$
+and $g(\lambda p.\,\cdot\,)$ ending at $b$ or
+one of the bound variables. There is no
+restriction on which earlier variable is used.
+Write $Q_w$ for the composition in written
+order of the $Q_j$ from (PE), and $\nu(w)$
+for deletion of all but the first occurrence
+of each letter.
+
+If there is a $g$, let $w$ precede the first
+one. That guard can contribute a hit only
+when it is the sole guard and the chain ends
+at its own variable. In fact a fresh variable
+can survive only if it occurs, and cannot
+escape from under another rigid $g$. The
+assigned arms have no access to that variable
+except through their actual arguments.
+In the exceptional case we have the paired
+string $w!v$, with $v$ the word inside the
+guard. Otherwise we have $w\text{-}$ on
+tests. In the latter case the entire subterm
+starting at that guard misses also after shift.
+The case of a chain ending in $b$ without
+a guard also gives a dash. Use the previous
+repetition rule on these strings. Only the
+set of letters after the guard matters, since
+each of them must transmit. There are thus
+at most ten guarded and five dash forms.
+
+In the remaining case the chain has no guard
+and ends in a variable from an earlier binary
+binder. There is no free old ground variable in
+either reading other than $b$. Form the readings
+from the original before supply over $b,g$,
+prior to applying them to any arms or shifting
+them. Label every binder distinctly. Locate the
+\emph{unique binder of the terminal occurrence},
+at any depth, and call its head $A_d$. Let $w$
+be the whole word before this binder and $v$ the
+whole word after it. All the other binders are
+vacuous since the chain has only one leaf.
+The chain is therefore exactly
+\[
+           Q_w\big(A_d(\lambda v_l\,v_r.Q_v(v_i))\big).
+\]
+For example, $A_l(\lambda z\,z'.A_r(\lambda a\,a'.z))$
+has empty $w$, $d=l$, $v=r$ and $i=l$.
+This is $@ll$, with the \emph{older} binder
+chosen. The supplied arms may themselves depend
+on ground names from their context. These appear
+in tests of the readings, never as additional
+free variables of the readings.
+For fixed $d,i$ the letter $e$ is the other
+direction. There are just six possibilities
+on tests. Five have the form
+\[
+        Q_a(A_d(\widehat i)),\quad
+        a\in\{\epsilon,l,r,lr,rl\}.
+\]
+The sixth is
+\[
+   A_d(\lambda v_l\,v_r.Q_e(v_i)),
+          \qquad\text{written }@di .
+\]
+To prove this, first suppose $d$ occurs in
+$w$ or $v$. Use $a=\nu(wdv)$. If a letter
+of $w$ is nontransmitting the first such
+letter decides both sides. Otherwise, if
+some letter of $v$ is nontransmitting, the
+binary argument at $A_d$ is a constant on
+tests. The result is then $Q_d(Q_v(b))$.
+Some letter of $dv$ is nontransmitting so
+its end is immaterial. In the remaining
+case every letter of $w,v$ transmits,
+including $d$, and both sides give
+$A_d(\widehat i)$. Now suppose $d$ occurs
+in neither word. If $w$ is nonempty, use
+$a=e$. Either this first $e$ decides or
+all remaining letters of $v$ transmit.
+For empty $w$ take $a=\epsilon$ if $v$
+is empty and use $@di$ otherwise.
+All constant calculations here are the
+open-variable comparisons used in (PE).
+They are valid for arbitrary assignments
+and on shifting. This gives $4\cdot6=24$
+saved forms, hence at most $39$ readings
+for either orientation.
+
+We can drop any pair with no guarded reading.
+When there is no literal field this follows
+immediately from (P), which then contains
+no $g$. We detail the argument with one
+literal field too, as it also verifies that
+the counts do not hide a choice of tests.
+
+\paragraph{Restoring a literal field.}
+Suppose $x$ was literal, say $\widehat d$.
+Its reading begins with $A_d$, because the
+first $x$ selects that arm. Reduction of
+the chain keeps that initial direction,
+counting $+di$ and $@di$ as starting with
+$d$. Write the reduced reading
+$A_d(\lambda a_l\,a_r.N)$ and use the notation
+$N[C]$ for replacing every $A_j$ by $C_j$
+from (P). Similarly use $F_y[D]$ for the
+second reading with $D_j$. A representative
+is
+\[
+     \lambda c.c\big[\widehat d,\,
+        \lambda a_l\,a_r.c[K_2(N[C]),K_2(F_y[D])]\big].
+\]
+Choose the bound names freshly. For the
+$x$ reading the initial projection chooses
+the arm $A_d$. Its binary argument, on
+$a_l,a_r$, uses the inner call with $x$ head
+and hence returns $N$. For the $y$ reading
+the outer second field ignores both actual
+arguments except in the first field of
+the inner call. That field is discarded
+by the $y$ head, leaving $F_y$. The literal
+data are unchanged. Interchange $x,y$ in
+this construction for literal $y$. This
+also proves the no-guard assertion, since
+again the representative would have no
+source of $g$.
+
+Consequently the case without a literal
+field has at most $39^2-29^2=680$ usable
+pairs. The case of a specified literal
+slot has at most $6\cdot39+28\cdot10=514$.
+Indeed among the $39$ choices for that slot,
+four guarded forms and one dash form have
+no initial direction. So at most $1708$
+representatives in total need be considered.
+We need no assertion of pairwise inequivalence.
+
+\paragraph{Exact number of classes.}
+There are in fact exactly $4177$ productive
+classes in the two-level observation quotient.
+The number $1708$ above is the exact number
+which are individually solvable.
+
+For existence, take every pair of readings from
+the list with neither field literal. Also take
+the restoration for either possible choice of
+one literal field whenever that reading begins
+with a direction. Finally take the four pairs
+of literal projections. All are productive.
+A guarded reading suffices for a singleton.
+In that orientation use both arms
+$\lambda y.y\,b\,b$. Both $Q_j$ are identities,
+even after shift. In the absence of a guard
+we proved impossibility above. This gives
+\[
+\begin{array}{l|r|r}
+\text{literal fields}&\text{classes}&
+               \text{solvable on their own}\\\hline
+0&39^2=1521&680\\
+1&2\cdot34\cdot39=2652&1028\\
+2&4&0\\\hline
+ &4177&1708
+\end{array}
+\]
+It remains to show that none of these counts
+identifies different presentations of one class.
+
+Test the literal data at either slot, say $x$,
+by the two callbacks with bodies
+$g(\lambda p.x\,p\,b)$ and $g(\lambda p.x\,b\,p)$.
+For the readings use the defining callbacks
+for $F_x,F_y$ with eight pairs of arms.
+Set $h_0=b,h_1=\omega$ and use
+\[
+ \begin{aligned}
+ H&=\lambda y.\omega,\qquad
+ M_{ij}=\lambda y.y\,h_i\,h_j,\\
+ C&=\lambda y.g(\lambda p.y\,p\,b),\qquad
+ D'=\lambda y.g(\lambda p.y\,p\,p).
+ \end{aligned}
+\]
+Use the pairs below in the indicated order.
+\[
+ (H,C),\ (M_{01},M_{10}),\ (M_{00},M_{01}),\
+ (D',M_{11}),\ (M_{11},D'),\
+ (M_{00},H),\ (M_{10},M_{10}),\ (H,M_{00}).
+\]
+Number them from zero. Add $2^j$ for a hit
+at pair $j$. The values in hexadecimal are
+\[
+\begin{array}{c|ccccc}
+ w&\epsilon&l&r&lr&rl\\\hline
+ w\text{-}&00&81&20&\mathtt{a1}&\mathtt{a0}\\
+ w!&\mathtt{ff}&\mathtt{f7}&\mathtt{ee}&
+                  \mathtt{e7}&\mathtt{e6}\\
+ w+ll&\mathtt{d9}&\mathtt{d1}&\mathtt{e8}&
+                   \mathtt{e1}&\mathtt{e0}\\
+ w+lr&\mathtt{9b}&93&\mathtt{aa}&\mathtt{a3}&\mathtt{a2}\\
+ w+rl&\mathtt{7b}&\mathtt{f3}&\mathtt{6a}&\mathtt{e3}&\mathtt{e2}\\
+ w+rr&\mathtt{3c}&\mathtt{b5}&\mathtt{2c}&\mathtt{a5}&\mathtt{a4}
+\end{array}
+\]
+\[
+\begin{array}{c|ccccc|cccc}
+ &!l&!r&!lr&l!r&r!l&@ll&@lr&@rl&@rr\\\hline
+ &76&\mathtt{ce}&46&\mathtt{c7}&66&
+ \mathtt{e9}&\mathtt{ab}&\mathtt{f2}&\mathtt{b4}
+\end{array}
+\]
+For example $!lr$ needs two transmitting arms.
+Exactly pairs $1,2,6$ have two $M$'s, giving
+$2+4+64=70$ or hexadecimal $46$. For the whole
+table $Q_j$ is identity for $M$, constant hit
+for $H$, and constant miss for $C,D'$.
+On a projection, $H,D'$ hit, $C$ hits just
+on $L$, and $M$ returns the selected entry.
+These rules reproduce the table directly,
+including $@di$ by testing if $Q_e$ transmits.
+All $39$ values differ. The four literal
+tests and the two sets of eight tests thus
+separate all $4177$ classes. See
+\pinref{both_chains.py}{the literal calculations}.
+
+\paragraph{Why retaining the literal field matters.}
+A star marks the initial projection in the
+restoration above. The four rows
+\[
+             (rl\text{-},!l),\quad(r\text{-},!),\quad
+             (!,\text{-}),\quad(!r,{}^*l\text{-})
+\]
+have a common answer with two blocks. In
+order $i<j$ use
+\[
+              x_j\,(y_i\,[x_i]\,b)\,(y_i\,[y_j]\,b).
+\]
+In row 1 the right arm uses the guard of $y_i$.
+Rebuilding $j$ under it, the next use of
+$y_j$ changes $x_j$ to left and $x_i$
+answers. Row 2 uses the same first guard
+with no further test. Row 3 hits immediately.
+In row 4 the guard at $x_j$ points right.
+The literal $y_i=L$ passes to $y_j$ with
+the variable intact.
+
+Dropping just the star, using (P) instead,
+makes the list impossible at \emph{every}
+length. To prove it, translate the now ordinary
+strings to the two order-three parameters.
+The third row forces $F$ at the root, since
+$G'$ is a constant miss. Write the right
+arm as $\lambda z.M$. The fourth row forces
+$M$ to transmit $z$ inside with $F$ erased
+to a miss and $G'$ reading $l\text{-}$.
+The second row forces $M$ to hit on $z=b$.
+Thus $M$ can start with none of $F,b,z$.
+It starts with $G'$, say with left arm
+$\lambda t.N$. Row 4 requires $N$ to
+hit inside on $(z,t)=(p,b)$, with $F$ a
+constant miss. Row 1 always enters $M$
+before the end of the first string.
+There $G'$ is $!l$, so its left arm must
+transmit. Hence $N$ must also hit inside
+on $(z,t)=(b,p)$ with $G'$ a constant miss.
+No head works. Each of $F,G'$ fails on one
+of these two rows and no ground leaf hits
+both. This proves the assertion even though
+neither reading of row 4 was changed.
+
+\paragraph{Seven calls without literal initial fields.}
+We now use (P), so here we assume neither
+initial field is literal. Take $F,G'$ from
+any of the $680$ pairs just obtained. A
+chain in either orientation has one of three
+kinds, guarded, dash or saved. On every row
+at least one of the two kinds is guarded.
+Keep these original kinds also on all
+derived inside rows, even though a guard
+has been erased there.
+
+We change the simultaneous induction as
+follows. Each kind of head, $F$ and $G'$,
+has up to four successive stages. It starts
+at the first stage. A root step consumes one
+stage of the chosen name. As before the
+induction is on the sum of the remaining
+stages and then the witness size for local
+nodes. The signature at any time contains
+only the current versions of the names.
+All costs refer to written paths. We describe
+the four stages for $F$.
+
+\paragraph{First and second stages.}
+The first use processes all ordinary letters
+and the final $+ji$ as in (PE), now allowing
+a two-letter prefix before $+ji$. For $@di$
+inspect $Q_e$ in the successful witness. If
+it transmits, impose its transmission test
+and require $A_d(\widehat i)$ to hit. If it
+does not, the old result is $Q_d(Q_e(b))$.
+If $Q_d$ transmits require its transmission
+and a hit at $A_e(K_2 b)$. This forces
+$Q_e$ to remain nontransmitting. Otherwise
+require just a hit at $A_d(K_2 b)$. It suffices
+even if $Q_e$ later becomes transmitting,
+since $K_2b$ is below every binary argument.
+Each rule passes tests which the old children
+meet, and the new requirements suffice for
+the old one.
+
+The second use still separates by first
+direction. There is no new directionless
+case. In particular in $@di$ a constant
+arm for $d$ ignores its argument. Again
+expand in the entire witness by (E).
+The three additional possibilities after
+fixing $d$ are
+\[
+\begin{array}{c|l|l}
+ &\text{value of }F\text{ on the arms}
+             & V(B,s_l,s_r)\\ \hline
+ @di   & A_d(\lambda v_l\,v_r.Q_e(v_i)) & B(K_2s_i)\\
+ de+di & Q_d(Q_e(A_d(\widehat i)))       & B(K_2s_i)\\
+ de+ei & Q_d(Q_e(A_e(\widehat i)))       & B(K_2(B(\widehat i))).
+\end{array}
+\]
+The first and last lines give equality in
+(E). For the middle line, when $Q_e$ acts
+as a constant, (E) gives $Q_d(Q_e(b))$,
+the old result. When $Q_e$ transmits, (E)
+gives $A_d(\widehat i)$, above the old result
+as in (PE). Thus expansion preserves every hit.
+
+\paragraph{Third stage.}
+Keep a residual root $V(B,s_l,s_r)$ with
+$B=\lambda t.N$. Besides the old rules
+for the actions listed at (E), use the
+following two. Here $Q_e(z)=B(K_2z)$.
+\begin{itemize}
+\item For $B(K_2s_i)$, if $Q_e$ transmits,
+require its transmission and a hit at $s_i$.
+Otherwise require $B(K_2 b)$ to hit.
+\item For $B(K_2(B(\widehat i)))$, if $Q_e$
+transmits, require its transmission and a
+hit at $B(\widehat i)$. Otherwise require
+$B(K_2 b)$ to hit.
+\end{itemize}
+These are necessary for the chosen witness
+and sufficient on reconstruction. In particular
+a transmission test and a test with a projection
+may both pass to $N$.
+
+Instead of the two failed substitutions we
+supply a \emph{first-order} name to each
+child that needs it. The following definitions
+use one residual head per application, at cost
+one on a branch. They are expanded only in
+the result. In the evidence for induction
+they are new names.
+
+\paragraph{In a ground child $s_i$.}
+The rows here all have saved first kind,
+meaning that the reading for $F$ is saved.
+They use either $s_i$ directly or $B(K_2s_i)$.
+They still do so after shift. Use the binary
+name
+\[
+                  T(u,v)=V(\lambda t.u,v,v).
+\]
+It returns $v$ in the direct case and $u$
+in the other case. Replace every remaining
+$V(B',r_l,r_r)$ in this child's witness by
+\[
+                  T\big(B'(K_2r_i),r_i\big)
+\]
+with recursively transformed arguments.
+The fixed $i$ is that of the child under
+consideration. The observations agree in
+each case. This replacement is capture-free
+and eliminates all occurrences of $V$.
+
+\paragraph{In the functional child $N$.}
+Use the four-argument name
+\[
+       T(a_l,a_r,u_l,u_r)
+          =V(\lambda t.t\,a_l\,a_r,u_l,u_r).
+\]
+A direct choice of $s_i$ never reaches $N$.
+A constant action does not reach it either,
+except that an inside requirement from a guard
+now has the erased, constantly missing action.
+On the rows which do reach $N$, the possibilities
+and the new replacement for an occurrence
+$V(B',r_l,r_r)$ are as follows.
+\[
+\begin{array}{c|c|c}
+ \text{action on these rows}&T&
+            \text{replacement value}\\\hline
+ b & b & B'(K_2b)\\
+ B'(K_2z),\quad z=b,\omega & z & B'(K_2z)\\
+ B'(\widehat i)& a_i & B'(\widehat i)\\
+ B'(K_2r_i)&u_i & B'(K_2r_i)\\
+ B'(K_2(B'(\widehat i)))&a_i & B'(\widehat i)
+\end{array}
+\]
+The single expression giving the last column
+is
+\[
+       B'\big(\lambda a_l\,a_r.T(a_l,a_r,r_l,r_r)\big).
+\]
+Use recursively transformed arguments here
+too. The first line is an increase from a
+miss. In the last line use the identity or
+constant law for $z\mapsto B'(K_2z)$ and
+$K_2 b\text{ below }\widehat i$ on tests. The
+inequality holds also on shift. Thus the
+replacement preserves all the required hits,
+including for nested occurrences. Both child
+transformations use structural induction,
+then normalization of any newly made redexes
+with no bound needed on the size of the
+resulting evidence.
+
+\paragraph{Fourth stage.}
+In either child the new $T$ is a projection
+or a constant on every row and at either
+level. The projections may differ across
+rows. At a root $T(M_1,\ldots,M_k)$
+\emph{keep this root}, paying for it. A
+constant hit is already served. A constant
+miss would contradict success. For each
+$j$ make the sublist $S_j$ of precisely
+the rows on which the root is projection
+$\pi_j$. Only on $S_j$, use
+$M_j[T:=\pi_j]$ as witness for child $j$.
+On this sublist $T$ is equal to $\pi_j$ as
+a function on \emph{all} tests, also on shift.
+Thus, for each row $\rho\in S_j$,
+\[
+  [\![ T(M_1,\ldots,M_k)]\!]_\rho
+      =[\![ M_j]\!]_\rho
+      =[\![ M_j[T:=\pi_j]]\!]_\rho
+\]
+on observations, by Lemma~\ref{lem:relation}. No claim
+is made about this witness on another
+sublist. After induction on the separate
+child problems, apply the retained $T$ to
+their respective answers. Each row either
+already hits or selects the child solved
+for its own sublist. This eliminates further
+occurrences on each branch without choosing
+one projection for the original list. The
+older local variables keep their assignments
+throughout. In particular the original
+expressions supplied for $F,G'$ have no
+free local variables of the answer. This proves by
+the simultaneous induction that each of the
+two names costs at most four. The local
+first-order nodes still use the size part
+of the induction, and the current other
+name is treated as in the whole-term proof
+above.
+
+\paragraph{Why eight are unnecessary.}
+A final step removes one of the two possible
+fourth uses. Whenever no row in a subproblem
+has a saved reading for a name, skip its
+fourth stage as follows.
+\begin{itemize}
+\item If the name is still at its first,
+second or third stage, use the six-call
+argument for its remaining stages. For that
+name the readings are just strings. A residual
+head on these rows ignores both ground exits,
+so in its functional child the earlier
+elimination at the actual bound $t$ applies.
+The other ground children can be filled by $b$.
+\item If that name is already represented by
+$T$, it must be the four-argument case unless
+the list is empty. In that case the variable
+$t$ of its own functional child remains in
+scope. Replace every application of $T$ by
+$t\,b\,b$. Indeed $T$ on nonsaved rows is a
+constant. It can hit only on a before row
+of action $B(K_2\omega)$. On such a row $t$
+was supplied $K_2\omega$. New before rows
+only inherit that assignment. At a new inside
+test $T$ is a constant miss and the replacement
+can only improve it. This proof permits
+intervening fresh binders and copies.
+\end{itemize}
+Use $b$ for an empty problem. If $t$ was
+already queried as a local head, retain it
+in scope without pruning the witness until
+after this calculation. Local head steps
+need only pass rows to the chosen child.
+
+Now suppose a path would use a fourth stage
+of one name and then a fourth stage of the
+other. After the earlier fourth stage every
+remaining row on this path must have projected
+at that $T$, hence have a saved reading for
+its name. The opposite reading is guarded,
+even if it has since been erased. Apply the
+skipping rule immediately to the opposite
+name. No later fourth use of it is needed.
+Thus the construction costs at most seven
+written calls on every path.
+
+This bound concerns all productive two-slot
+requests with neither initial field literal,
+including arbitrary calls below the observer
+and arbitrary captures of older ground names.
+The demonstrated minimum six leaves a choice
+of six or seven for this class. The calculation
+of $1708$ possible representatives alone gives
+no such estimate for the literal cases. See
+\pinref{both_stages.py}{the local calculations}
+for every direction, the residual actions, the two
+child replacements and the projections of $T$.
+
+\subsubsection*{The largest solvable extension of (B6)}\label{sec:fullsix}
+
+For arbitrary supplies, including the literal
+cases, the seven rows of (B6) admit a precise
+extension result. The extension is by inclusion,
+with the original seven rows required. We do not
+maximize the number of requests over lists
+without that requirement.
+
+\paragraph{Proposition.}
+Among the $4177$ productive two-slot classes,
+there is a unique largest solvable set containing
+(B6). It has $1356$ classes. Every solvable
+list containing (B6) has minimum six, even
+if any number of new rows is added.
+
+\begin{proof}
+First apply Lemma~\ref{lem:uniform} to the
+whole list. Its exchange and pruning hold at
+both levels on all assignments. In particular
+they preserve the observations of the starred
+representatives and of $@di$, which satisfy
+the same productivity law. We argue only about
+the resulting prefix and pruned tree.
+In the $1708$ individually solvable cases
+let $X,Z$ denote the two readings. Ignore
+the stars just for looking up this table.
+Write
+\[
+ \mathcal D=\{\text{-},l\text{-},r\text{-},lr\text{-}\},
+ \quad \mathcal R=\{!r,!lr,r!l\}
+\]
+and let $\mathcal H$ be the ten guarded readings.
+The following are exactly the exclusions.
+Here $d,i$ range over the two directions.
+\[
+\begin{array}{l|l|r}
+ X&Z&\text{count with stars}\\\hline
+ !l,!lr,\text{-},l\text{-},r\text{-},rl\text{-}
+                 &\text{any}&240\\
+ l!r&\mathcal D\cup(\mathcal H\setminus\{rl!\})&34\\
+ lr!&\mathcal D\cup\mathcal R&18\\
+ lr\text{-}&\mathcal R\cup\{rl!\}&10\\
+ l+ri&!r,!lr&8\\
+ lr+di,@li&\mathcal R&42
+\end{array}                                                     \tag{S6}
+\]
+We prove the two parts separately. The finite
+calculation is only for the positive direction.
+
+\paragraph{One common tree.}
+In (B6) keep every displayed head.
+Here $[z]=z\,b\,b$. Replace the two $[y_i]$'s
+and the $[y_u]$ on the left at $x_u$ by
+applications of the same head to two copies of
+$y_s\,[x_s]\,[x_s]$. Replace both $[x_k]$'s
+and $[x_s]$ in the original $Q'$ by applications
+of their heads to two copies of $[y_u]$.
+Replace the original $[y_u]$ in $Q'$ by
+$y_u\,[x_s]\,[x_s]$. Make these changes
+simultaneously, with no change to a newly
+inserted term.
+
+For precision, here is a reproducible finite
+verification of the entire positive statement.
+Run through the ordered pairs of the $39$ readings,
+retaining at least one guard. Use (P) once,
+then also the restoration for each eligible
+single literal choice. In each case apply the
+six-call prefix with this tree and contract to
+long form in the free context $b,g$. Count one
+if the result is $g\,I$, zero otherwise.
+The totals by line of (S6) are $0,0,0,0,0,0$
+hits, with the multiplicities in the table.
+The complement gives $1356$ hits in $1356$
+tests. \pinref{both_extension.py}{The complete calculation}
+uses the two displayed recipes, including the
+older binder for $@li$. It also tests the other
+$2469$ cases and checks inclusion of all seven
+original rows. In particular the calculation
+does not enumerate possible solutions.
+
+\paragraph{A demand and a replay.}
+We give the comparison rule for an arbitrary
+number of blocks. We use it only up to the
+first attempted return of a saved argument.
+A demand on a field means that reduction
+needs its value as a \emph{head}. Its occurrence
+in a closure or in an unevaluated argument is
+not a demand. The creation of block $a$ makes
+its two fields fresh. Count a new creation
+after every restart strictly older than $a$.
+
+At creation, substitute the actual older
+assignments and the supplies in the continuation
+$h_a$ of the restart rule. Leave the two fields
+of $a$ as fresh binary names $\xi,\eta$. Write
+$M=h_a(\xi,\eta)$. There are no other unassigned
+slots from this block or older ones. Any free
+ground names besides $b$ are already in scope at
+creation. Up to its first demand on $\xi,\eta$
+this computation is independent of their values.
+For example, if that demand is on $\xi$, we have
+one of the following traces for the part we use.
+\[
+ \begin{array}{ll}
+ M\longrightarrow_{\rm h}^* \xi\,A_l\,A_r,&
+ \text{or}\\
+ M\longrightarrow_{\rm h}^* g(\lambda p.M'),&
+ M'\longrightarrow_{\rm h}^* \xi\,A_l\,A_r .
+ \end{array}
+\]
+Here $\longrightarrow_{\rm h}$ uses head
+contractions and the displayed abstraction
+can be exposed by reduction under $g$. A second
+guard or a ground result without such a demand
+is already decided. We allow names in the
+$A_j$, including $\xi,\eta$ themselves. In
+particular nothing requires them to be unused
+in a save.
+
+For every simultaneous substitution $\sigma$
+for these two names the same trace is valid
+up to the displayed head, with every component
+replaced by its image under $\sigma$. This
+assertion is about a prefix of head reduction.
+The head at its end can now be a redex. For
+the induction on the trace, freshen each
+binder away from $\sigma$, including the
+displayed $p$. In a head contraction
+\[
+       (U[V/z])\sigma=(U\sigma)[V\sigma/z]
+\]
+up to renaming. The same equation holds under
+the pending applications. This proves the
+induction, including projection, passing an
+unevaluated argument and applying a callback
+to a rebuilt tuple. In particular it substitutes
+in \emph{all} surviving copies of earlier saved
+expressions. A restart strictly older than $a$
+would discard this copy. The trace then used
+for $a$ starts at its new creation.
+
+Here is the resulting rule. In the first trace,
+when an initial field calls $h_a$ on a pair
+with its own direction $d$, replay gives the
+selected child $A_d$ with that pair substituted.
+Record the direction immediately and record the
+remaining instruction at its mate. Keep all
+younger computation up to this demand with the
+new substitutions, exactly as in the trace.
+This accounts also for a direction immediately
+after an initial guard, now with its fresh pin
+in the new pair. A dash or a guard without a
+following direction stops at once. In the second
+trace, replay at this older block under the
+guard would create a second guard and fail.
+This is where a literal turn can do more.
+
+For clarity check the restoration with literal
+$x$ against both traces. If $y$ is first,
+the inner call replays to $y$ and supplies
+$F_y$, or fails by that second guard. If $x$
+is first, it just projects. At its mate the
+inner call replays to this first $x$, or fails
+by a second guard. In the former case the
+constant at $x$ returns exactly $N$ with the
+two actual arguments of the mate. The case
+of literal $y$ interchanges the names. A mate
+which gives a projection, possibly via this
+replay, therefore just takes that direction
+if it succeeds. A mate which makes a new call
+with a changed direction restarts in the usual
+way, now with the remaining instruction in the
+mate. In particular it discards the younger
+state. We do not suppress these later restarts.
+Thus every successful step up to a return has
+the indicated direction and update. A literal
+can prevent an early failure of replay. It
+cannot choose another direction or change
+which instruction follows the turn.
+
+\paragraph{What is retained by a save.}
+For $@di$, after the initial $d$ the mate
+acts, up to the replay just proved, as
+\[
+         \lambda v_l\,v_r.h_a[\widehat e,K_2v_i],
+                       \qquad e\ne d
+\]
+in the $x$ orientation. If the two children
+at this mate are $B_l,B_r$, it is here,
+\emph{before} the restart, that we contract
+both applications to obtain
+\[
+                   h_a[\widehat e,K_2 B_i].
+\]
+In this formula $B_i:o$ is the actual argument
+with the current assignments substituted.
+A later demand at the mate will discard its
+two new children and return that ground term.
+We are not saving a function still waiting
+to select one of two future children.
+In particular if the save precedes the
+introduction of $p$, the free names of $B_i$
+are among the names then available. A new
+$p$ is chosen outside that set. Substitution
+into a callback places this already instantiated
+ground term under fresh binders. A beta step
+cannot add a free name absent from the whole
+redex. Once $K_2 B_i$ is demanded we reduce
+$B_i$ alone, with no pending argument,
+so its result cannot be that $p$. This argument
+would not work if the original two applications
+were made \emph{after} the creation of $p$.
+
+The analogous loss for an ordinary restart at
+$a$ under a younger guard uses that $h_a$ and
+the new pair have no such $p$. It applies to a
+pending $+di$ that \emph{calls} $h_a$ with two
+projections and ignores both actual arguments.
+It need not apply to a mate that already
+\emph{is} a projection, or to a new save
+taking actual arguments under the guard.
+
+\paragraph{Induction between specified demands.}
+For the comparisons below, retain the address
+in the tree and, for each current block, whether
+it is fresh, its first slot if used, the current
+turn there and whether the mate has already
+changed that turn. Compare this data, not
+the terminal values or the pin positions.
+An instruction can stop a comparison by
+being different at the demanded head.
+We specify those stopping demands in each
+case. The induction step for every intervening
+block is as follows.
+\begin{enumerate}
+\item A recorded turn takes both runs to
+the same child. A first demand with the
+same direction records the same first slot
+and turn, by the replay rule, and takes the
+same child. If a literal is needed to pass
+a younger guard, the turn in the surviving
+run is still this very turn.
+\item A mate changing the turn on both rows
+writes the new turn and marks the change.
+The address goes back to the root. Keep all
+records at smaller indices, and reset all
+larger ones to fresh. Whether one of these
+changes saves a ground argument has no effect
+until its return. Keep each such argument in
+its actual run with the substitutions above.
+\item If either step would lose a required
+row, it cannot occur in a common solution.
+An inactive spare at a leaf cannot end a
+successful search. We stop the comparison
+before any other mate action, in particular
+before a projection in place of a change,
+a final mate or a saved return.
+\end{enumerate}
+Induct on the successive demands of the
+indicated successful reference run, finite
+by typed normalization. A root restart is
+another step of this induction. There is
+no bound on the number of additional blocks.
+The same proof applies with several reference
+runs, stopping at the first exceptional
+instruction of any of them.
+
+\paragraph{What the seven rows force.}
+Use the proof of (B6) through the necessity
+of a second fresh $y$, and allow arbitrary
+additional indices. We spell out the stopping
+points. The root is $x_i$ with immediate
+right child $y_i$. Before the first all-left
+mate the only intervening heads are first
+$x$'s by row 3. This mate is $y_u$ with
+$u\ne i$. Rows 4 to 7 change $x_u$ to right.
+Before the first fresh $y_k$, the only
+intervening demands are recorded turns and
+first $x$'s. In fact $y_u$ loses on row 5
+and any other $x$-first mate loses on row 4.
+That row forces $k>u$.
+
+On the left at $y_k$ use rows 5 and 6.
+Before $x_k$ the only intervening steps are
+recorded turns, first $x$'s and their first
+changes to right. A fresh $y$ loses on row 5
+and a final $x$-first mate has a dash there.
+Every change and every new first demand is
+younger than $k$ on that row, so none survives
+the change at $k$ on row 6. Thus its records
+now agree with the direct right turn of
+rows 4 and 7 except for the change mark at
+$k$ and the instruction at $x_k$. In making
+this comparison we also replay the route
+to $y_k$. It has no other change since
+$u$, and the initial-demand rule restores
+the same intervening turns.
+
+\emph{Previously unused mates of older blocks.}
+At the entrance to the left search, all used
+blocks older than $k$ are $x$-first. This is
+because $y_k$ was the first fresh $y$, even
+including blocks surviving from the all-left
+path. Among these older blocks only $u$ has
+changed. On row 5 its mate is a dash. At every
+other such block, including $i$, an unused mate
+would change the turn by an actual restart,
+losing the pin at $k$. A fresh older block
+would likewise restart or fail. Row 5 has
+\emph{no} literal fields. This proves by
+induction that no older record changes, even
+at a first use of a mate not on the current
+path so far. On the right the same older
+records are present. Now an unchanged
+$x$-first block's mate gives a second guard
+on row 4, and the changed one's mate $y_u$
+is a dash on row 6. Even an older block
+which remained fresh cannot be activated
+on row 6 under its pin at $k$. These tests
+refer to records since creation, not only
+to the visible ancestors of a node.
+
+On the right at $y_k$ the only possible
+steps before $x_k$ or a fresh $y_h$ are
+recorded turns and first $x$'s. Row 4 excludes
+any new $x$-first change, row 6 excludes
+$y_u$. The earlier return-to-left argument
+excludes $x_k$ as the first of these two
+events. To see this with extra blocks, its
+change on row 4 would restore the left search
+with $x_k$ disabled. On row 6 every new
+first demand in the intervening right search
+was younger than $k$, so all its extra
+records disappear on this restart of row 4.
+On the left, compare with row 5. A first
+$x$-change loses on row 4 and a fresh $y$
+or final mate loses on row 5. Hence the
+disabled $x_k$ is forced. This proves that
+the first of the two events is $y_h$.
+For additional rows we will use this conclusion
+only after checking that the same intervening
+steps apply to them.
+
+The first line of (S6) is immediate as follows.
+A guard first turning left at the root meets
+another fresh $x$ on the left, hence a second
+guard. A dash at the root, a dash at $y_u$
+on the all-left path or a dash at $y_i$ on
+the right fails. For $rl\text{-}$ the change
+back to the left at $i$ follows row 2's path
+of right turns at fresh $x$'s until $y_i$,
+where this row has a dash.
+
+\paragraph{At the first fresh $y$.}
+For every remaining line of (S6), $x_u$ turns
+right at the first all-left mate, and the
+common path reaches $y_k$. For $l!r$ we
+already have a guard there. For $lr!$ the
+pending value at $y_u$ is a guard with no
+further test. For $lr\text{-}$ it is a dash.
+For $l+ri$ it is a projection, for $lr+di$
+a pending call, and for $@li$ a return to an
+argument saved before any guard. No such
+pending value is used on this common path.
+
+\emph{Why the first application at $u$ cannot
+be delayed for $@li$.} In the uniform prefix
+the terminal tree has grammar
+\[
+       T ::= b\mid x_a\,T\,T\mid y_a\,T\,T .
+\]
+A slot in this tree is always a fully applied
+head. On the all-left path of row 3, down
+to but excluding $y_u$, there are precisely
+nodes $x_{a_1},\dots,x_{a_q}$ at distinct
+blocks, one of them $x_u$. Consider instead
+the extra row $(@li,r!l)$, with either allowed
+star or none. At the $j$th such node, the
+initial $x$ turns left and reaches the next
+node, leaving its mate unused. This follows
+by induction from the first-demand rule.
+No initial $y$, no mate, no guard and no
+return occurs in these $q$ steps. In particular
+the next demanded head is \emph{already}
+$y_u\,B_l\,B_r$. It is not an argument
+of an intervening function awaiting its
+choice of when to apply $y_u$.
+
+Write $c=h_u$ in this calculation. In the
+ordinary reading the next contractions are
+\[
+ (\lambda v_l\,v_r.c[R,K_2 v_i])\,B_l\,B_r
+          \longrightarrow_{\rm h}^{\,2}
+                  c[R,K_2 B_i].
+\]
+An initial star at $y$ also gives this
+reading after its replay to the first $x$.
+With a star at $x$ the next two contractions
+give instead
+\[
+              c[K_2(c[R,K_2 B_i]),K_2(F_y[D])].
+\]
+Its replay first demands $x_u$ and therefore
+again gives $c[R,K_2 B_i]$. In all cases the
+new pair at $u$ is thus $(R,K_2 B_i)$ before
+any $y$-first block can provide a guard.
+The argument could have been carried unused
+before $y_u$ was demanded. It cannot be
+carried \emph{instead} of applying it at that
+node of the head trace. The comparisons with
+row 4 below allow no restart at or before $u$
+before the final demand there. Hence this is
+the very same $K_2 B_i$ at that final demand.
+
+When $X=l!r$, a new guard at the start of
+$Z$ fails. When $Z$ is the bare dash it
+fails at once. For $Z$ starting with an
+ordinary $l$ follow row 5 until $x_k$.
+The same search works for $Z=!lr$ after
+its guard. A fresh $y$ would give a second
+guard on row 5. The final mate of a changed
+$x$ would give a dash there. All ordinary
+first $x$'s start left. A mate can change
+one to right just as in row 5, or fail at
+once if it produces a second guard. This
+includes changes which save an argument,
+since its next use would be at the excluded
+final mate. All restarts in the left search
+are younger than $k$, as row 5 has its pin
+there. Consequently $l\text{-}$ fails at
+$x_k$, and for $X=l!r$ either $l!$ or $l!r$
+produces a second guard there.
+
+For $Z=lr\text{-}$, or $Z=lr!$ with $X=l!r$,
+continue after the change to right as on
+row 6. This comparison can go all the way
+to row 6's answer. Its only possible success
+is $x_k$. Another $y$-first change would
+give a second guard on row 6. A final
+$x$-first mate would give a dash there.
+Thus the extra row gets a dash or a second
+guard at $x_k$ if it has not failed earlier.
+
+For $Z=!r$ or $!lr$ the right turn at $k$
+now agrees with row 6 under its guard. The
+earlier left search, when present, has left
+no changes past the restart at $k$. Compare
+also with row 4. Until the second fresh $y_h$,
+a new $x$-first change would lose on row 4
+and $y_u$ would lose on row 6. The extra row
+therefore reaches that fresh $y_h$ and gives
+a second guard. In particular even the
+projection for $l+ri$ is of no help.
+
+For $@li$ and $lr+di$ with either of these
+two readings the comparison ends \emph{without}
+returning a saved argument or executing a
+pending $+di$. At $u$ such a step is blocked
+on the left by row 5 and on the right by
+row 6. In the left search a further change
+at $v\ne u$ would have $v>k$. A second
+demand at its mate while that change survives
+would give a dash on row 5. If reset earlier,
+its pending instruction is lost. The change
+at $k$ resets every such $v$ in any case.
+On the right even a first change at another
+$x$-first block is blocked by row 4. This
+covers every block up to the second guard,
+irrespective of what a discarded argument
+could have supplied.
+
+\paragraph{Following row 4 to its answer.}
+It remains to check the readings starting
+with $r$ at $y_k$. Follow rows 4 and 7
+until the first mate of a $y$-first block.
+They both turn right at fresh $y$'s. Row 4
+excludes new $x$-first changes and row 7
+excludes $y_u$. There must be such a mate,
+since row 7 can win only there. A dash
+there fails, as does a guard when $X=l!r$.
+In the other cases to be excluded the
+change is to left as on row 4. For $r!l$
+it enters a guard. For $rl!$ with
+$X=lr\text{-}$ it has no guard yet.
+
+Continue comparing with row 4. Each first
+$y$ still turns right and its mate can change
+it to left. A second such change under an
+extra guard fails at once for $r!l$. The
+next demand at a changed $y$'s mate cannot
+occur, since it would give a dash on row 4.
+No other $x$-first change can occur, as it
+would give a second guard there. All restarts
+are younger than $u$ on row 4. That row
+must reach $y_u$, its only possible answer.
+Here $lr\text{-}$ loses directly. With
+$r!l$, a new guard from $lr!$ is a second
+guard. In $lr+di$ the $r$ at the change
+left $K_2(h_u[\widehat d,\widehat i])$
+as mate. This is a pending call, even if
+$d=r$, and not the already supplied
+projection of $l+ri$. It restarts at $u$,
+discarding the younger source of
+the fresh variable. The argument for $@li$
+was saved on the all-left path, before this
+new variable was bound. It has no occurrence
+of the variable, so cannot return it even
+after substitution. More explicitly, we are
+now in the body of $g(\lambda p.\,\cdot\,)$
+from $Z=r!l$ at a block strictly younger
+than $u$. A result $g\,I$ of the pending
+call or of $B_i$ would produce
+$g(\lambda p.g\,I)$, a miss. Only a result
+$p$ could work. Both excluded values have
+support disjoint from this $p$. No other
+$x$-first block changed after $u$ on this
+comparison, so no earlier return from one
+of them was passed over. This exhausts (S6).
+
+Every omitted class is thus impossible in
+any solution of the seven rows. Conversely
+the one six-call tree works on their entire
+complement among the individually solvable
+classes. Apply (B6) for the lower bound.
+\end{proof}
+
+\subsubsection*{Exact maxima when both readings start with a direction}
+\label{sec:directions}
+
+The order of a first demand and its mate
+also gives sharp bounds \emph{with} literal
+fields and arbitrary saves. Assume here that
+both readings start with a direction, counting
+$+ai$ and $@ai$ as starting with $a$. Thus a
+leading guard or a bare dash is excluded.
+We allow guards later in either reading.
+A \emph{cell} fixes these two first directions,
+one for each reading.
+
+\paragraph{Theorem.}
+Within one cell the exact maximum is three.
+Over the four cells together it is five.
+In each case the maximum is over solvable
+lists, and measures written calls on a branch.
+In a cell there are exactly eight maximal
+solvable sets of classes under inclusion.
+
+\begin{proof}
+Use $X,Z$ as names for the two readings,
+in either order. In each column write $a$
+for its own first direction and $f$ for the
+other direction. Let $i$ be either direction.
+Classify the readings as follows, ignoring
+the star in the table. In the right column
+put
+\[
+ V_X(B,r)=F_X(A_a=\lambda t.t\,r\,r,\ A_f=B).
+\]
+Here $F_X$ is the open reading corresponding
+to $X$. Use the analogous convention for $Z$.
+Each use of this operation takes one call of
+$Y$, including in the literal cases, by its
+definition as an open reading.
+\[
+\begin{array}{c|l|l}
+ \text{kind}&\text{reading}&V_X(B,r)\\\hline
+ 0 & a\text{-}& b\\
+ h & a! &\omega\\
+ c & a!f &g(\lambda p.B(K_2p))\\
+ d & af\text{-} & B(K_2b)\\
+ e & af! & B(K_2\omega)\\
+ s & +ai,\ a+ai & r\\
+ p & a+fi & B(\widehat i)\\
+ t & @ai,\ af+ai,\ af+fi
+     & B(K_2r),\ B(K_2r),\ B(K_2(B(\widehat i)))
+\end{array}
+\]
+Letters for kinds are labels only. In
+particular the label $p$ is unrelated to
+the bound ground variable. At least one
+kind in a solvable row belongs to $\{h,c,e\}$.
+For each first direction the multiplicities
+are $1,1,1,1,1,4,2,6$. Thus a cell has
+$3(17^2-14^2)=279$ individually solvable
+classes, with the three choices of literal
+information included.
+
+\paragraph{Eight terms.}
+Set $[t]=t\,b\,b$ and $Z^*=V_Z(\lambda u.[u],b)$.
+Use the terms
+\[
+ \begin{aligned}
+ P_j&=V_X(\lambda t.N_j,Z^*),\\
+ N_0&=t\,Z^*\,Z^*,&
+ N_j&=V_Z(\lambda u.L_j,[t])\quad (1\le j\le 3),\\
+ L_1&=u\,[t]\,[t],&
+ L_2&=t\,[u]\,[u],\\
+ L_3&=V_X(\lambda s.s\,[u]\,[u],[u]).
+ \end{aligned}
+\]
+Take also the four terms with $X,Z$ interchanged.
+Their costs in each order are $2,2,2,3$.
+Here and below a description of success
+refers only to individually solvable classes.
+The following test comes directly from the
+right column above.
+\begin{itemize}
+\item $P_0$ succeeds exactly when
+$X\notin\{0,d\}$.
+\item For $j>0$, kind $0$ for $X$ fails and
+$h,s$ for $X$ succeed. For the remaining $X$,
+kind $0$ for $Z$ fails, $s$ succeeds, and
+$h$ succeeds precisely when $X\ne c$.
+\item This leaves the square
+$X,Z\in\{c,d,e,p,t\}$. Its failure tests are
+\[
+ \begin{array}{c|l}
+ 1 & Z=d\ \text{or}\ (X=c,\ Z\in\{c,e\})\\
+ 2 & X=d\ \text{or}\ (Z=c,\ X\in\{c,e,t\})\\
+ 3 & X\in\{c,d\}\ \text{or}\ (X=e,\ Z=c).
+ \end{array}
+\]
+\end{itemize}
+For example $L_2$ can use an actual projection
+for $X=p$ to pass the fresh variable from
+$Z=c$. For $X=t$ the same attempt uses
+a saved result or a repeated call instead.
+One can reproduce the full table by substituting
+the eight actions for each of $V_X,V_Z$,
+retaining the three alternatives in its last
+line. Under a guard only the new variable
+succeeds. This gives respectively
+$261,249,231,219$ hits per order. The eight
+sets are pairwise incomparable, by the same
+table. The check below also evaluates the
+terms directly on all $279$ classes of each
+cell.
+
+\paragraph{Why these sets suffice.}
+Take any nonempty solvable list in a cell and
+a pruned prefix witness. Use the demand and
+replay induction of Section~\ref{sec:fullsix}.
+Before the first mate, every first test
+takes its fixed direction. Nothing can
+succeed yet. Thus the first mate is common
+to all rows. Call its orientation $X$ and its
+block $i$. Here orientation means the reading
+determined by the \emph{first} slot of the
+block, not the name of the mate.
+There can be no $X=0$ row. If no row has
+$X=d$, use $P_0$.
+
+Suppose some row has $X=d$. This row must
+reach a first $Z$-mate to obtain a guard.
+Until then it can make more first tests and
+changes of $X$ turns, but no final demand on
+a changed $X$-mate, which would be a dash.
+Every row with $X\in\{c,d,e,p,t\}$ follows
+this trace up to that first $Z$-mate. At an
+$X$ change, every such row switches to the
+other turn and restarts, including $p$, which
+supplies a projection at the \emph{next}
+demand on this mate. Kind $c$ enters a guard
+at the change. A failure anywhere would
+already contradict the common witness.
+Consequently $Z=0$ is excluded on these
+rows, and $X=c$ excludes $Z=h,c$ because
+of a second guard. They meet all the tests
+outside the square for $j>0$.
+
+If the square is empty, use $P_1$. Otherwise
+every row in it changes at the first $Z$-mate.
+Until a first \emph{final} mate, meaning a demand
+on the mate of a still changed block, these
+rows continue together. Indeed the only
+steps are fixed first turns, recorded turns,
+and first changes at mates. These agree by
+the induction even through resets. For kind
+$t$ the change either saves an argument
+($@ai$) or installs a pending call
+($af+ai,af+fi$). Its first possible use is
+at a final mate of that same block. An
+earlier reset discards it. This holds also
+after the replay for a literal field.
+A final mate must occur
+since no earlier step on these rows can finish.
+\begin{itemize}
+\item If this first final mate is on the
+$Z$ side, $Z=d$ is impossible. With $X=c$
+the further guard for $Z=e$ is impossible.
+This gives $P_1$.
+\item If it is on the $X$ side, then $X=d$
+is impossible in the square and so is
+$(X=e,Z=c)$. If there is no $X=c$ there,
+use $P_3$.
+\item Otherwise an $X=c$ row in the square
+has entered its guard at $i$. No further
+$X$ change is possible. Every intervening
+$Z$ change is strictly younger than $i$,
+since it really restarts and cannot return
+the older row's pin if it discards it.
+Thus the final mate is at $i$. A simultaneous
+row $(X=t,Z=c)$ would have a younger pin
+from the $Z$ change. Its $X$ instruction
+either restarts with two projections at $i$
+or returns an argument saved there before
+the pin existed. Both lose, by the support
+argument of Section~\ref{sec:fullsix}. This
+excludes precisely the additional obstruction
+needed for $P_2$.
+\end{itemize}
+Hence one of the eight terms covers the list,
+even if the original witness used arbitrarily
+many blocks. Incomparability proves maximality.
+For a list in several cells first use the two
+open readings with constant arms to select
+the two initial directions. Insert the
+appropriate term at each of the four exits,
+using $b$ on an unused exit. This gives the
+upper bound five. In particular the maximal
+sets for the four cells can be chosen
+independently, giving $8^4$ maximal sets
+over these cells together.
+
+\paragraph{Forcing three distinct blocks.}
+In a cell take these nine unstarred rows
+with their indicated orientation.
+\[
+ \begin{array}{c|l}
+ (X,Z)&\text{particular readings where needed}\\\hline
+ (h,0),\ (d,h),\ (e,d)&\\
+ (c,s_i),\ (s_i,c),\ (t_i,c)&
+ s_i=a+ai,\quad t_i=af+fi,\quad i=l,r .
+ \end{array}                                                     \tag{D5}
+\]
+Use each column's own $a,f$. All are served
+by $P_3$. We now use $i,k,j$ for block indices
+and use either choice of subscript in (D5).
+
+The first mate has to have orientation $X$
+by $(h,0)$. Let it be at $i$. Up to a first
+$Z$-mate, row $(d,h)$ rules out a final
+$X$-mate. On $(c,s_l)$ the guard at $i$
+forbids a further $X$ change. On this row
+every new first demand after the guard must
+be strictly younger than $i$. A first demand
+at an older block would replay the guard,
+since there are no literal fields. The first
+$Z$-mate at $k$ must also have $k>i$. For
+$s_l=a+al$ the mate actually calls its
+continuation with two projections, even
+though it restores the \emph{same} direction.
+An older call would lose the pin. All the
+comparisons so far use only rows whose
+$X$ change agrees and whose initial turns
+are fixed.
+
+From the change at $k$ compare $(e,d)$ and
+$(t_l,c)$. The latter enters a guard there.
+It forbids another $Z$ change, or any new
+first demand or change at an older block.
+They must reach a first final mate, and it
+must have orientation $X$ by $(e,d)$.
+For $(t_l,c)$ its instruction is a call
+with two projections. It therefore has to
+be at $j>k$. Thus $i<k<j$. This proves
+three are necessary already in one cell.
+The restrictions concern actual changes
+and new demands. They never forbid the
+reuse of a recorded turn at an older block.
+
+\paragraph{A finite obstruction at four blocks.}
+Use (D5) in all four cells. In the original
+column order choose $X$ to be the first
+column if the first directions agree,
+the second otherwise. This gives $36$
+rows, with the depth-five answer above.
+We give details of the finite negative
+certificate so that its use of the joint
+trace is explicit.
+
+Use four blocks $0,1,2,3$ and heads
+$2q,2q+1$ for the two slots at $q$. Grow
+a partial tree from the root. For each cell
+keep one joint trace, starting at the root
+with all blocks fresh. For a used block
+record the first slot, and a bit saying
+whether its turn has changed. Keep the
+index $m$ of the protected block, initially
+$-1$. At a demanded head do the following.
+\begin{enumerate}
+\item For a fresh block require $q>m$,
+record the slot and follow its initial
+turn. For the recorded slot follow the
+recorded turn, reversed from the initial
+one exactly when the bit is set.
+\item For a mate require $q>m$. If the bit
+is set, discharge this trace precisely if
+the first $Z$ change has occurred and the
+mate has orientation $X$. Otherwise reject
+this partial tree in the set-bit case.
+\item For a mate with the bit clear,
+require first an $X$ change at $q\le 1$,
+then a $Z$ change at $q\le 2$, setting
+$m=q$ in each of these two cases. Thereafter
+allow only $X$ changes, keeping $m$ fixed.
+On every change set the bit, clear the
+records at larger indices and restart
+at the root.
+\end{enumerate}
+Here is the precise invariant for fresh
+blocks in this check. In each compared run
+a fresh block $q$ still has its two initial
+fields, up to substitution during replay.
+Both are of the form $K_2(F_X[C])$ or
+$K_2(F_Z[D])$, in the appropriate orientation
+of (P). Neither is a literal projection.
+Neither reading starts with a guard or a
+dash. A first demand therefore calls $h_q$
+with a projection and the rest of the
+reading at its mate. For $s_l$ even the
+later production of the second projection
+requires another call. The protected row
+is $(c,s_l)$ while $m=i$ and $(t_l,c)$
+while $m=k$. Both also have individual
+traces in the check. If $q<m$ this is
+the second trace of the
+demand rule on the protected row. Calling
+$h_q$ replays the guard already reached
+before demanding that field. This fails.
+At $q=m$ the block is already recorded.
+The rule for a \emph{recorded} first slot at
+any index permits its projection, including
+when that slot has not appeared on the
+current path since a restart.
+
+For the induction, initially every block
+has both fields of (P). A first turn records
+the projection and the pending mate by
+the replay rule. That rule substitutes
+throughout the existing trace, also in
+younger fields. A change keeps the older
+records, installs its own new projection
+and mate, and creates each younger block
+again with both initial fields of (P).
+The projection installed at a smaller
+index is therefore never confused with
+a fresh field of the same slot name.
+For a mate of the recorded block $m$ use
+the comparisons above: before $k$ it would
+be a final $X$ demand forbidden by $(d,h)$,
+and afterwards a final $Z$ demand forbidden
+by $(e,d)$. At an older block a first
+change already loses the pin. A final
+$X$ demand after $k$ there loses it as
+well on $(t_l,c)$.
+
+Every rejection is necessary by the preceding
+comparison. A discharged trace imposes no
+further test. In addition, run the last six
+rows of (D5) per cell separately. Their
+literal long forms need no argument saves.
+Read a projection by following the selected
+child. Read a call by replacing the fields
+at its block, resetting all larger blocks
+and restarting at the root. Enter at most
+one guard. Its bound variable succeeds,
+a dash or second guard fails. These are
+the ordinary restart rules, including calls
+with an unchanged direction.
+
+Advance each test to its first unfilled
+node, discharge or failure. At any demanded
+hole try every head not used on its path.
+The leaf $b$ would fail. Discard a choice
+if a test at that hole immediately advances
+to failure. Recurse on all remaining choices
+until a failure or all tests discharge.
+Untouched holes need no expansion. This
+covers every completion by the prefix and
+pruning lemma, since the computations up
+to each hole are unchanged by filling it.
+The height is at most eight slot heads.
+Each individual advance is finite by
+normalization, or by the joint trace rule
+where changes increase the bit record in
+lexicographic order with older indices first.
+
+With the hole order in
+\pinref{both_directions.py}{the reproducible check},
+the numbers of recursive calls, including
+the initial one for each prescribed root,
+are
+\[
+\begin{array}{c|rrrrrrrr}
+ \text{root}&0&1&2&3&4&5&6&7\\\hline
+ \text{calls}&36155&35187&62733&74641&18100&22135&5157&3863 .
+\end{array}
+\]
+No branch discharges all tests. The same
+file checks the $8928$ positive and negative
+table entries, the single-cell obstruction
+at two blocks by literal normalization, and
+the depth-five witness in a pure equation
+with both open and closed substitutions.
+The argument about the shape of a joint
+trace is mathematical. The finite check
+uses Python, with no Lean certification.
+\end{proof}
+
+\paragraph{Extension to either immediate outcome.}
+The exact maximum five still holds if
+either reading can also be a bare dash
+or $!$ with no following letter. Thus
+only $!l,!r,!lr$ are forbidden as
+\emph{whole} readings. This covers $1279$
+of the $1708$ individually solvable classes:
+$1116$ in the four cells, $2(34+6)\cdot 2$
+with one immediate outcome, and three with
+two. In the middle count, for $!$ pair any
+of the $34$ readings with a direction, for
+a dash pair any of the six guarded ones.
+There are two choices of side and two
+choices of literal information.
+
+Take a successful tree and orient the first
+slot as $X$. A bare dash there is impossible
+and $!$ succeeds at once. Probe $X$ with
+constant arms to select its first direction
+$a$. This costs one. In each such group
+without a bare dash for $Z$, probe $Z$
+in the same way. This serves $!$ directly
+and leaves the four-cell construction.
+
+Suppose some $Z$ is a bare dash in this
+group. No fresh $Z$ can be used before the
+first $X$-mate. Up to that mate every test
+is a first $X$ turn in direction $a$.
+Consequently $X=0$ is impossible. If no
+row has $X=d$, use $P_0$ with $Z^*$ replaced
+by
+\[
+        W_Z=F_Z(\lambda u.[u],\lambda u.[u]).
+\]
+It hits every guarded $Z$, since both arms
+transmit. These are the only $Z$ readings
+needed when $X$ is saved. Every guarded
+$X$ is already served.
+
+Otherwise follow an $X=d$ row to the first
+fresh $Z$. As in the cell proof no final
+$X$-mate can occur in this interval. Every
+row with $X\in\{c,d,e,p,t\}$ therefore reaches
+this test. None has a bare dash for $Z$,
+and $X=c$ here excludes $Z={!}$. Use
+\[
+ V_X(\lambda t.F_Z(\lambda u.N^{l},
+                    \lambda u.N^{r}), W_Z).
+\]
+The arms ignore $u$. Kind $h$ has already
+succeeded, kind $s$ receives $W_Z$, and
+$Z={!}$ now succeeds in all cases that
+reach the test. For a direction $z$ choose
+$N^z$ from $N_0,\ldots,N_3$ for this cell.
+Indeed if no remaining row there has $X=d$,
+use $N_0$. Otherwise the common first mate
+was on the $X$ side, so the argument for
+$P_1,P_2,P_3$ applies in that order of the
+two columns. The resulting costs, including
+the initial probe of $X$, are bounded by
+$1+1+1+2=5$. This bound uses the same lower
+example (D5).
 
 \subsubsection*{When the slots ignore their right arguments}
 
