@@ -91,10 +91,11 @@ def boundaries(pure):
         if pure and types == [G]:
             assert normal(t) == normal(lam([G], lambda h: h(I)))
     # Every viable move gives just this same state, with no base case.
-    loop = [(0, (I, hit, b)), (0, (I, b, hit))]
+    # Distinct dark last coordinates avoid a prior source conflict.
+    loop = [(0, (I, hit, b, I)), (0, (I, b, hit, K(b)))]
     for cap in (0, 3):
-        n, _, info = solve([S, o, o], loop, cap, pure)
-        assert n is None and info['states'] == 1 and not info['facts']
+        n, _, info = solve([S, o, o, S], loop, cap, pure)
+        assert n is None and info['roots'] == info['states'] == 1 and not info['facts']
     twice = lam([S], lambda h: g(lam([o], lambda v: h(h(v)))))
     rs = [(0, ((g, twice)[i % 2],)) for i in range(37)]
     n, _, info = solve([G], rs, 1, pure)

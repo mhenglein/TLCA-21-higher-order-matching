@@ -8,9 +8,9 @@ from functools import lru_cache
 from itertools import combinations, product
 from typing import NamedTuple
 
-from bounded_returns import arrow, b, domains, inhabit, lam, o, order, validate
-from least_tables import D, H, erase, request, tests
-from lists_prepare import check
+from bounded_returns import arrow, b, domains, g, inhabit, lam, o, order, p, validate
+from least_tables import D, DEAD, H, erase, request, tests
+from lists_prepare import check, replace
 
 LOCAL = -1
 
@@ -140,6 +140,32 @@ def close(graph, owner, caps):
         assert rank <= len(budgets)*len(graph)
 
 
+def source_roots(data):
+    """One coordinate per tuple of dark values. No row labels are merged."""
+    possible = {}
+    for _, active, erased, dark in data:
+        live = {j for j, x in enumerate(active) if x != erased[j]}
+        if dark in possible:
+            possible[dark].intersection_update(live)
+        else:
+            possible[dark] = live
+    for choice in product(*(sorted(js) for js in possible.values())):
+        by_dark = dict(zip(possible, choice))
+        yield (), tuple((i, by_dark[r[3]], ()) for i, r in enumerate(data))
+
+
+def check_sources(t, w, args, source):
+    """Replay on the actual raw terms with each one coordinate left intact."""
+    check(t(*args), w, True)
+    if w:
+        args = tuple(replace(u, {g: DEAD}) for u in args)
+    dark = tuple(replace(u, {g: DEAD, p: b}) for u in args)
+    check(t(*dark), w, False)
+    for j, u in enumerate(args):
+        only = dark[:j]+(u,)+dark[j+1:]
+        check(t(*only), w, j == source)
+
+
 def joint(types, tasks, pure=False, limit=35000, minimize=False, depth=None):
     """For each (list, cap), require this cap on the SAME term.
 
@@ -163,10 +189,7 @@ def joint(types, tasks, pure=False, limit=35000, minimize=False, depth=None):
         owner.extend([j]*len(labels))
     if pure and inhabit(ty) is None:
         return None, None, {}
-    sources = [tuple(j for j in range(len(types)) if a[j] != e[j])
-               for _, a, e, _ in data]
-    roots = [((), tuple((i, s, ()) for i, s in enumerate(choice)))
-             for choice in product(*sources)]
+    roots = list(source_roots(data))
     # Breadth first gives the shallowest occurrence of each state.
     # With a depth limit, expand all rules that could occur there. Filter
     # the resulting root facts by rank as states may be used again later.
@@ -205,7 +228,7 @@ def joint(types, tasks, pure=False, limit=35000, minimize=False, depth=None):
                     todo.extend((t, d+1) for t in kids if t not in graph)
 
     facts = close(graph, owner, caps)
-    stats = dict(labels=len(data), states=len(graph), facts=len(facts))
+    stats = dict(labels=len(data), roots=len(roots), states=len(graph), facts=len(facts))
     targets = [(k,) for k in range(caps[0]+1)] if minimize else [caps]
     found = [(u, k) for k in targets for u in roots if (u, k) in facts
              and (depth is None or facts[u, k].rank <= depth)]
@@ -262,9 +285,14 @@ def joint(types, tasks, pure=False, limit=35000, minimize=False, depth=None):
     term = lam(types, start)
     validate(term, set() if pure else {b})
     assert term.ty == ty
+    by_dark = {}
+    stats['sources'] = tuple(s for _, s, _ in best[0][1])
+    for i, s, _ in best[0][1]:
+        assert by_dark.setdefault(data[i][3], s) == s
     for trials, _ in tasks:
         for w, args in trials:
-            check(term(*args), w, True)
+            dark = request(types, w, args)[3]
+            check_sources(term, w, args, by_dark[dark])
     return stats['cost'], term, stats
 
 
