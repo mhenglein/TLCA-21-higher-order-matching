@@ -5,9 +5,9 @@
 **Result.** In the revised draft, [Proposition 14.1](order-five-j.pdf#page=37)
 gives two finite witness constructions. Neither needs a bound on the
 length of a successful schedule. The two readers found no remaining
-objection in the parts they reviewed. Whether the later finite
-calculation decides existence of such schedules remains a separate
-review question.
+objection in the parts they reviewed. The [decision review](decision_review.md)
+now examines the separate finite calculation for the existence
+of such schedules.
 
 The target is `J = λg:(o → o) → o. g (λv:o. v)`. Its order is four
 when the single atom has order one. The unknowns have order at most
@@ -151,15 +151,12 @@ SOURCE_DATE_EPOCH=1797724800 TZ=UTC RAYON_NUM_THREADS=1 \
 kernel replay and Nanoda. The [earlier supply review](supply_review.md)
 concerns separate sections of the same draft.
 
-## Next check
+## Separate decision check
 
-[Theorem 22.3](order-five-j.pdf#page=76) must decide the existence
+[Theorem 22.3](order-five-j.pdf#page=83) must decide the existence
 of a **finite** legal schedule without an input length bound.
-Sections 18 and 19 already ask for a single real call and a payer
-on the path to the root. Check the two directions of the diagram
-construction in Sections 15–22 against those requirements. In
-particular, trace a mark with no remaining word reading and a
-historical cost through a copied prefix. Its receiver must remain
-available, and the protected words and earlier comparisons must
-survive. This review does not establish that decision or the later
-numerical bound.
+The [separate review](decision_review.md) checks both directions
+of the diagram calculation against the binding rule. A mark can
+lose its last word reading and still carry a historical cost.
+The finite witness argument here does not establish the decision
+or the later numerical bound.
