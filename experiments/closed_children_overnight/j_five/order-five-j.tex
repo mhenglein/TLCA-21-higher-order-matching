@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0d4b141b596993f4949057728a92747f9ea317da/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a2a05104fac8147e2a03c3a04d6afc8557ec639a/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8348,6 +8348,102 @@ five as the least uniform budget for lists at this
 type. This calculation uses the original tagged
 requests throughout.
 
+\paragraph{The trade-off for every subset at this type.}
+We can check the preceding calculation without
+assuming the general least-budget algorithm below.
+A subset of $\supp Z$ has peak zero at depth one.
+Any remaining subset of $\supp P$ has peak zero
+at depth two. All other accepted lists reduce,
+after identifying duplicates, to subsets of
+$\supp Q$ requiring at least one slot use. Let
+\[
+ \begin{aligned}
+ \alpha&=\#\{\text{before requests at }\mathsf V
+                         \text{ or }\mathsf W\},\\
+ \rho&=\#\{\text{inside requests at }\mathsf W\},\\
+ \delta&=\#\{\text{requests at }\mathsf U\}.
+ \end{aligned}
+\]
+The only entries of $\supp Q$ outside $\supp P$
+are at $\mathsf V$ and $\mathsf W$. Hence
+$\alpha+\rho\ge1$. Also $\rho\le2$ and $\delta\le1$.
+For a depth allowance $d\ge3$ put
+$m=\lfloor(d-1)/2\rfloor$. The least peak is
+\[
+               \delta+\max\left\{\alpha,
+                      \left\lceil\frac{\alpha+\rho}{m}
+                      \right\rceil\right\}.                 \tag{*}
+\]
+
+\emph{Necessity.}
+Call a binder used if its slot occurs at least
+once as a head. A chain has at most $m$ used
+binders, since each needs a call and an application,
+and the terminal costs one head. Charge a pin at
+the entry to the callback binding its slot.
+A successful pin requires a used binder. Otherwise
+the pinned name is absent from the remaining term
+and all other sources have been erased.
+
+The $\mathsf U$ row, if present, needs a pin at
+\emph{every} used binder. It has source $z$ and
+the dark head $\mathsf U$ requires a continuation
+at each call. A global continuation can only
+finish at $z$, since its local entries are quiet.
+It must therefore give $I$ to every used slot.
+A test at $I$ alone fails to exclude $h=g$,
+so a pin is required too.
+
+Now locate the binder of the \emph{first slot
+application} in the chain. This need not be
+the first call. All $\alpha$ rows need a pin
+at that one binder. For $\mathsf V$ this follows
+from the forced initial application above.
+For $\mathsf W$ the source must be $y$, since
+$\mathsf D$ gives a miss at the first slot.
+A pin at any earlier binder would erase $y$
+to $\mathsf D$ for the remaining calls. In
+particular the first applied slot would get
+$K b$ and the child would miss before using
+the earlier pin. The menu cannot be empty,
+since $h=\lambda s.b$ always fails.
+Thus the row continues to the indicated binder.
+There a quiet $K b$ fails even if calls intervene,
+since each $\mathsf W$ just supplies its own
+slot value and enters its callback. The test
+at $I$ alone again fails to exclude $h=g$ before.
+
+Each inside $\mathsf W$ row needs at least one
+pin somewhere. Otherwise it must continue through
+every call with quiet slots and finish at an erased
+terminal. Hence in addition to the $\delta$ pins
+per used binder there are at least $\alpha+\rho$
+charges on at most $m$ entries, with at least
+$\alpha$ on one. This proves the lower bound.
+
+\emph{Sufficiency.}
+Put $E_0=z$ and $E_{i+1}=y\,(\lambda s.s\,E_i)$
+with fresh slots. Use $E_m$. Put all $\alpha$
+pins at the first binder. Distribute the $\rho$
+pins among the $m$ binders, including the first,
+with capacity per binder given by the maximum
+in $(*)$. There is room by both inequalities in
+that maximum. For each inside $\mathsf W$ use $I$
+until its chosen binder and just a pin there.
+Use $I$ and a pin at every call for $\mathsf U$.
+The other rows use the menus already given.
+Every pin discharges immediately, so the peak
+is the maximum load on one binder.
+
+At $m=3$ the maximum in $(*)$ already equals
+$\max\{\alpha,1\}$. For example, take the before
+request $(\mathsf V,0)$ and both inside requests
+at $\mathsf W$. The least peaks at depth allowances
+three, five and seven are three, two and one.
+For any accepted list here of size at most two,
+$\alpha+\rho\le2$ whenever $(*)$ applies. Thus
+depth five already suffices for its least peak.
+
 \paragraph{Why identify initial duplicates?}
 Use $Y=G\to o$ itself as the unknown type.
 There are nine tagged requests. The chain calculation
@@ -8366,9 +8462,11 @@ are both $001$ and both shift to $d$.
 Every successful body starts with $h$. Without
 a fresh test at its sole child, $K(g\,I)$ would
 pass every quiet test there, yet $g\,(K(g\,I))$
-misses. Counting all original copies separately
-would thus require thirty-seven pins at that child.
-With the specified identification one pin suffices.
+misses. Thus one pin is necessary and suffices.
+If each input copy kept a distinct index throughout,
+the same test would be charged thirty-seven times
+at that child. This is a difference in accounting.
+All the copies can share the one test.
 
 \subsection{The least bound for these rules}\label{sec:least}
 
@@ -19977,6 +20075,12 @@ checks the menus on each fixed chain through
 depth five, keeping the original request indices.
 It also runs the separate budget search at four
 and five on the thirteen requests in both conventions.
+\pinref{basis_budget.py}{\texttt{basis\_budget.py}}
+compares $(*)$ and the zero-cost cases to the
+minima computed from all 279 pure and 558
+spare-allowed chains through depth seven.
+They agree at each allowance on all 13,184
+accepted subsets once depth three is reached.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
