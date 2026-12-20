@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1c4e7cef017ffc7056d607a689ab71b49b4c0994/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/2b55693b1e2eda38dd3a9b508b01585c67e1096d/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -7760,28 +7760,194 @@ tables arise from an input at $J$.
 \section{From the decision to uniform bounds}\label{sec:decide}
 
 \begin{theorem}[Lists at the identity child]\label{thm:lists}
-Given any type $A$ of order at most five, one can decide
-whether a finite list of requests for $A$ has a common
-answer. This holds with a spare and with closed pure
-solutions.
+Let $A=A_1\to\cdots\to A_n\to o$ have order at most
+five. Given a finite list of requests
+$(w,\vec a)$ with $w\in\{0,1\}$ and
+$a_i\in D(w,A_i)$, one can decide whether
+\emph{one} term of type $A$ hits on every request.
+This holds with a spare and with closed pure solutions.
 \end{theorem}
 \begin{proof}
-For a pure solution test inhabitation, as in
-\sect{sec:requests}. If it passes we can use a spare,
-removing it on returning to the original list.
-Accept an empty list with a spare. Otherwise convert
-the initial inside requests and use the packing of
-\sect{sec:pack}. Recovery and substitution there give
-both implications. Productivity gives the common prefix
-of Lemma~\ref{lem:uniform} for any positive instance.
-By Proposition~\ref{prop:words} we need only consider
-the finite family of trees with ordinary intervals.
-By Theorem~\ref{thm:word} we can decide each of these.
-A successful calculation gives a genuine common answer.
-Each finite test of projection questions used in this
-algorithm is a separate use of \cite{cell}. None
-requires an oracle for the present list problem.
+A candidate in long form has body $B$ under
+$\vec y:\vec A$. Only $b:o$ may be free besides
+$\vec y$ in $B$. In particular, $g,p$ belong to the
+tests. For pure solutions first reject if $A$ is
+uninhabited, by \sect{sec:requests}. Retain an
+inhabitant if needed and work with a spare until
+the last step. Now accept an empty list, using
+body $b$. If $n=0$ reject a nonempty list, since
+$b$ is the only possible long ground body.
+
+\emph{Change the tests.}
+Each $A_i$ has order at most four. Choose
+representatives by Lemma~\ref{lem:finite}.
+Leave a before tuple unchanged. For an inside
+tuple set $\widehat a_i=a_i^-[p:=g\,I]$, erasing
+the old $g$ first. For every fixed $B$,
+\[
+     B[\vec a/\vec y]\eqb p
+       \quad\Longleftrightarrow\quad
+     B[\widehat{\vec a}/\vec y]\eqb g\,I .
+\]
+Indeed erasing $g$ preserves the inside test by
+Lemma~\ref{lem:relation}. Before replacing $p$,
+the erased result normalizes to $p$ or $b$.
+Substitution preserves conversion and sends just
+the first to the required result. This argument
+uses the entire tuple, even when $B$ duplicates
+a higher-order argument.
+
+We need no map of individual inside classes to
+before classes. For instance $\lambda h.h\,I$
+and $\lambda h.h\,(\lambda x.h\,I)$ for $h:G$
+agree inside as seen in \sect{sec:returns}.
+They are unchanged by the conversion of representatives,
+yet $h=g$ distinguishes them before. The equivalence
+above and Lemma~\ref{lem:relation} ensure that either
+original representative gives the same answer on
+converting the whole request.
+
+\emph{Change the parameter list.}
+Write $\vec u$ for each resulting tuple.
+Use the same width $m$ from \sect{sec:pack}
+on every row. The packed \emph{input} is
+$\mathcal G(\vec u):U_m$. The new unknown has
+type $U_m\to o$ of order five, with parameter
+$Y:U_m$. Use simultaneous capture-free substitutions
+\[
+ B^\#=B[\mathcal D_i(Y)/y_i]_{i=1}^n,
+ \qquad
+ W^\flat=W[\mathcal G(\vec y)/Y].
+\]
+Recovery in \sect{sec:pack} agrees with $u_i$
+on denotable tests at both levels, including
+for a ground parameter or an empty slot list.
+Thus $B^\#$ on the packed input hits exactly when
+$B$ on $\vec u$ hits, by Lemma~\ref{lem:relation}.
+Conversely for \emph{any} packed body $W$,
+$W^\flat[\vec u/\vec y]$ is just
+$W[\mathcal G(\vec u)/Y]$ up to renaming.
+This uses one expression at every use of $Y$.
+There is no requirement that $W$ follow the
+decoder's protocol.
+
+\emph{Run the finite tests.}
+Take the finite family of Proposition~\ref{prop:words}
+for this whole packed list. Apply Theorem~\ref{thm:word}
+to each tree and accept if any root test succeeds.
+The proposition supplies the bounded choices and
+libraries of \sect{sec:sites}. Joins take whole words.
+In ordinary intervals there is no initial ordered
+emission. New ordered outputs come from individual
+placements, including lists at stops. The last
+required supplies of $p$ are distinguished as in
+\sect{sec:live}, leaving just the allowed prefix cuts
+and protected words. Theorem~\ref{thm:word}
+works from leaves to root. At each root diagram
+its increasing sequence $E_h$ stops when no new
+type from a fixed finite list enters.
+
+The side library makes only finite projection tests
+of \sect{sec:sides}. Erase $g$ in their inside inputs.
+With no required tests use $b$. Otherwise the two
+outer lambdas in the displayed equation there match.
+With one unknown, the left head $e$ has level two,
+above the unknown at zero. Each application on that
+spine has ground domain on both sides and its right
+argument is the terminal $p$. Thus the test
+\texttt{shells} of \cite{cell} succeeds by induction
+down the spine. One query unknown serves all those
+arguments. After a positive decision we can find a
+representative by enumerating syntax, since the
+collapse to $b$ there preserves a witness. The queries
+using all older names of a given witness serve
+only in the construction from that witness.
+This decision never enumerates possible prefix lengths
+or waits for searches on undecided lists.
+
+\emph{Check both implications.}
+If the original list succeeds, pack its answer.
+Every supplied $\mathcal G(\vec u)$ is productive
+also after shifting. Lemma~\ref{lem:uniform} therefore
+gives one depth and tree for all rows. Depth zero
+would give just $b$. Proposition~\ref{prop:words}
+gives a legal schedule in some enumerated tree and
+Theorem~\ref{thm:word} accepts there. Conversely an
+acceptance gives a legal schedule. Print its one
+packed body $W$ by Proposition~\ref{prop:words},
+unpack by $W^\flat$ and undo the change of tests
+by the equivalence above.
+
+Finally, in pure mode replace the spare in that
+body under $\vec y$ by the ground body of the
+retained inhabitant of $A$, freshening inner
+binders. Keep the arguments of every test fixed.
+At each assignment $b$ is least, so all hits persist
+by Lemma~\ref{lem:relation}. Removing the spare at
+the packed type would fail. The term
+$\lambda c.c\,L\cdots L$ with $m$ copies of $L$
+inhabits $U_m$, so a pure inhabitant of $U_m\to o$
+would give a closed pure term of type $o$.
 \end{proof}
+
+\paragraph{A direct check at order five.}
+For $k\ge1$ take $A=U_{k+1}\to o\to o$. Allow
+any list of tuples $(F(\vec a),b)$ at either level,
+where $a_j$ are ground terms of that level and
+\[
+     F(\vec a)\,c=c\,L\,(K_2a_1)\cdots(K_2a_k).
+\]
+A common answer exists precisely when one coordinate
+$j$ hits on \emph{every} row. To see necessity,
+apply any candidate to $(F(\vec x),b)$ with fresh
+ground variables $x_1,\ldots,x_k$. Normalize before
+instantiating them. Only $b$ or a single $x_j$
+can result, even with nested calls. For the empty
+list any $j$ works. Conversely a pure witness is
+$\lambda Y\,z.Y\,(\lambda d\,r_1\ldots r_k.r_j\,z\,z)$.
+
+Choose these displayed representatives and now
+write $a_i$ for the fields after conversion.
+The packed supply $Z$ has $m=k+2$ and
+\[
+ \begin{aligned}
+  Z\,c&=c\,L\,\bigl(K_2(c\,R\,L\,(K_2a_1)\cdots(K_2a_k))\bigr)\,D^k,\\
+  T_j&=\lambda d\,x\,r_1\ldots r_k.d\,(x\,b\,b)\,(r_j\,b\,b).
+ \end{aligned}
+\]
+Here $D^k$ denotes $k$ arguments. Thus $Z\,T_j\eqb a_j$.
+If $j$ works on a nonempty list the head supplies
+each hit in one call. Use a bounded join, with no
+quiet continuation. On every row require that the
+same callback $C$ give $p$ inside on
+\[
+          (L,H,D^k),\qquad
+          (R,L,D^{j-1},H,D^{k-j}).
+\]
+These tests suffice for any before $C$ when $a_j$
+hits. Use the actual shift of $C$ in the second
+test, which is legitimate since erasing $g$
+preserves the inside hit. Substitute $g\,I$ for
+$p$ and raise the other
+ground fields from $b$ to their actual values.
+The inner call hits by monotonicity. Substitution
+in the first test now gives the outer hit. The
+term $T_j$ meets both tests together. Treat its
+slots as full globals in one projection question
+with no holes. Any representative meeting these
+positives suffices. Indeed on the dark inputs with
+all slots set to $D$ the result must be $b$, since
+only $b$ is free after specialization and erasure.
+Thus the dark traversal can stop there at every
+call with empty words. There are no older letters
+to supply, so the payment test has no demands.
+
+For $k=2$ take $(g\,I,b)$ as the fields before
+and $(g\,I,p)$ as the fields inside. Each row
+alone succeeds. Their only hitting coordinates
+are respectively 1 and 2, so together they fail.
+Keeping the old $g$ when replacing $p$ would
+incorrectly admit coordinate 1.
 
 \subsection{One basis for a whole type}\label{sec:basis}
 
@@ -19436,6 +19602,21 @@ through a scan.
 checks clearing an old flag before expanding a
 demand. These corrections are part of the rules
 here.
+\item For Theorem~\ref{thm:lists},
+\pinref{lists_prepare.py}{\texttt{lists\_prepare.py}}
+checks inhabitation at 186 types and converts
+48 inside tuples with two different representatives.
+\pinref{lists_fields.py}{\texttt{lists\_fields.py}}
+tests the direct example through three fields.
+Of 276 sets of patterns of hits, 46 have a common
+coordinate. It checks 1,650 triples of applications
+on the packed, unpacked and original data.
+\pinref{lists_replay.py}{\texttt{lists\_replay.py}}
+changes the second request in \sect{sec:wordexample}
+to an inside one. The erased traversal has an extra
+call. The same payment still passes all eight support
+inclusions on the two rows. These are tests of
+particular inputs and constructions.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
@@ -19747,7 +19928,10 @@ For Theorem~\ref{thm:word} the checks concern
 the interval arguments, one actual receiver
 per payment, the finite joint demand and
 the preservation of earlier comparisons.
-They are targeted readings of an ordinary proof.
+For Theorem~\ref{thm:lists} they concern the
+change of tests, the shared body, application
+of the word decision and termination.
+These are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
 The Lean citations concern earlier work.
