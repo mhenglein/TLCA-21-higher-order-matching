@@ -14,6 +14,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{scopelemma}{Scope lemma}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
@@ -3495,25 +3496,16 @@ different input to it, never a new filling.
 At the root require all initial before hits and
 no outstanding mark. Set remaining gaps empty.
 
-\begin{proposition}[Reduction to words]\label{prop:words}
-One can compute finitely many bounded trees of
-operations with ordinary intervals such that
-the packed list succeeds exactly when one tree
-admits a legal schedule. Each join uses whole
-lists. Each ordinary step has no initial ordered
-emission, and each new ordered reading is emitted
-at a selected placement. The placements emitting
-the same site on different words need not agree.
-\end{proposition}
-
+\begin{scopelemma}
+In a legal schedule, every site filled with a
+slot $(v,j)$ is in the continuing subtree of $v$.
+Across the scan at $v$ all occurrences of its
+block are accounted for, including those with
+no current reading. The residual gap words and
+unpaid marks can use only strictly earlier
+binders.
+\end{scopelemma}
 \begin{proof}
-We first relate a calculation on sites to one
-on named variables. Then we prove each implication.
-All arguments here concern finite schedules of
-arbitrary length. There is no assumption about
-how to decide their existence.
-
-\paragraph{Scope.}\label{par:wordscope}
 In the tree before expansion, start at the
 root with no letter in scope. Add a scan's
 block on its continuing edge only. A site's
@@ -3536,6 +3528,52 @@ another. A common enclosing slot can use a
 placement in one child to precede a mark in
 another on the joined word. The order test
 alone could not distinguish these cases.
+
+For the second assertion reconstruct the
+fillings from the root down. At the root all
+residual words are empty and there are no
+marks left. Assume the output records of a
+node are filled using only enclosing blocks.
+At a join restrict to each child by origin.
+Undo subdivision by concatenation. A lost
+reading needs no choice, as its site was kept.
+At a scan $v$ save its side fillings unchanged.
+Recover a child gap by interleaving its residual
+parts with the recorded placements, say
+\[
+       h_0\,(v,j_1)\,h_1\cdots(v,j_t)\,h_t .
+\]
+Each $h_i$ uses only enclosing blocks by
+induction. A paid mark gets its recorded slot,
+any other mark keeps its output value. Thus
+the displayed insertions and the paid marks
+are \emph{all} uses of the new block. This
+proves the induction, also for $t=0$.
+Conversely, given in-scope child fillings,
+split each gap at every letter of this block
+and select every mark with such a value.
+This recovers the same decomposition before
+any thinning. Admissibility of those payments
+will need the private copies below.
+\end{proof}
+
+\begin{proposition}[Reduction to words]\label{prop:words}
+One can compute finitely many bounded trees of
+operations with ordinary intervals such that
+the packed list succeeds exactly when one tree
+admits a legal schedule. Each join uses whole
+lists. Each ordinary step has no initial ordered
+emission, and each new ordered reading is emitted
+at a selected placement. The placements emitting
+the same site on different words need not agree.
+\end{proposition}
+
+\begin{proof}
+We first relate a calculation on sites to one
+on named variables. Then we prove each implication.
+All arguments here concern finite schedules of
+arbitrary length. There is no assumption about
+how to decide their existence.
 
 \paragraph{One filling.}
 Across an edge only the slots in scope can
@@ -3568,8 +3606,9 @@ start.
 
 At a scan expose the letters of its own block
 as indices in the input fillings, using the
-same subdivision at every reading of a gap. The residual
-parts use only strictly earlier binders.
+same subdivision at every reading of a gap.
+The scope lemma rules out any further letter
+of the block in a residual part.
 Consider one word. Between successive first
 indices the rule simply transmits the intervening
 sites. Substituting their residual fillings cannot
@@ -3669,9 +3708,10 @@ the action
         \lambda z_1\ldots z_n.X\,b\cdots b\,z_i\,b\cdots b
                       \ \le\ X ,
 \]
-where $z_i$ is in position $i$. The inequality
-holds at every required level by monotonicity
-and leastness of $b$. Thus the scan comparison
+where $z_i$ is in position $i$. For every denotable $X$ and every denotable
+tuple of arguments, at the given level and
+at any shift, this holds by monotonicity and
+leastness of $b$. Thus the scan comparison
 lifts to the actual full slot, independently of
 how the direction was chosen. The scan rules of
 \sect{sec:scan} and the filling argument give
@@ -3679,8 +3719,9 @@ the required display. Prefix weakening and
 erasing an inside pin in the operator only
 lower the promise. Restore the actual supplies
 by monotonicity. At the root there are no free
-letters. This proves success. This implication needs no first-pass
-justification for a guessed label or direction.
+letters. This proves success with the spare.
+This implication needs no first-pass justification
+for a guessed label or direction.
 
 \paragraph{From a successful term to a named calculation.}
 Take the completed expression of
@@ -3793,13 +3834,30 @@ preparation. Menus and path choices are finite
 tests at each cut. Decide each address query
 as in \sect{sec:sides} and, on success, find
 a representative by enumeration. All recursions
-above then use the finite witness. Conversely
-the printing procedure followed by unpacking
-and \sect{sec:requests} returns a substitution,
-using the inhabitation check for the closed
-convention. These conversions preserve success.
-They need not return the original syntax.
+above then use the finite witness.
 \end{proof}
+
+\paragraph{Back to the equation.}
+For $t\eqb J$ use the disjunction of
+Proposition~\ref{prop:prep} on $t\,g$ with
+$g$ fresh. Keep one family. For each unknown
+with a nonempty list, convert the inside
+requests and pack as in \sect{sec:pack}.
+Require one legal schedule for that whole list.
+The forward construction gives these data
+for some family from any solution. Conversely
+print once per such list and substitute
+$\mathcal G(\vec y)$ for $Y$. An empty list
+can use body $b$. In the pure convention require
+inhabitation at \emph{every} declared type and
+remove the spare now, on the original lists.
+The common answers give a single substitution
+by \sect{sec:requests}. Its result on $t\,g$
+converts to $g\,I$, hence on $t$ to $J$ by
+abstraction and $\eta$. The conversions preserve
+success and may change the syntax. Deciding whether
+the finite schedules exist is the separate
+question of Theorem~\ref{thm:word}.
 
 \subsection{One example in both directions}\label{sec:wordexample}
 
@@ -3919,10 +3977,13 @@ front gap comes first on both words, and the mark
 adds no membership or bit. Its two different
 directions are supplied by one slot.
 
-In the double call the empty probe passes.
-For both nonempty prefixes $u$ and $u\chi$,
-the weakened unary at $u$ acts by
-$f_u(F_u(f_u\,{-}))$. Hence the first $f_u$
+In the double call
+$y'\,(\lambda F.y'\,(\lambda f.\,\cdots))$
+write $F_u,f_u$ for the third slots of the
+outer and inner blocks, respectively. The empty
+probe passes. For both nonempty prefixes $u$
+and $u\chi$, the weakened unary at $u$ acts by
+$z\mapsto f_u(F_u(f_u\,z))$. Hence the first $f_u$
 causes the inner $y'$ to use the block $\tau_i$.
 At that block $f_u=I$, so the first $F_u$ causes
 the outer $y'$ to do the same. With both blocks
@@ -18833,9 +18894,12 @@ The \issue{7876219025}{earlier reviews} questioned
 simultaneous supply and first separation.
 The revision tracks individual births, receiving
 binders and the order on inherited exteriors.
-The accompanying record details independent
-Codex reviews of these steps. Full mathematical
-review and formal verification remain open.
+The accompanying records detail separate
+Codex reviews of these steps and of the two
+directions of Proposition~\ref{prop:words},
+including the scope of retained sites.
+Full mathematical review and formal verification
+remain open.
 The Lean citations concern earlier work.
 
 \subsection*{How to check the proposed bound}
