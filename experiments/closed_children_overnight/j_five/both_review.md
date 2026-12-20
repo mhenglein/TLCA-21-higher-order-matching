@@ -12,8 +12,9 @@ arbitrary saving and reuse of arguments. Without literal
 projections, **seven** suffice for arbitrary saved arguments.
 With [both initial directions](order-five-j.pdf#page=130), **five**
 is sharp, or **three** if these directions are fixed.
-Fix just one direction and exclude literal projections.
-Then **five** is sharp with no condition on the other reading.
+Fix just one direction and **five** stays sharp, allowing
+literal fields and an arbitrary other reading. The 700 classes
+then have **208** maximal solvable sets.
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
@@ -159,6 +160,40 @@ do both the first test and the last change. The final comparison
 in the proof takes place after replay restores any earlier turn
 erased on the way.
 
+The later proof for [one fixed direction with literal fields](order-five-j.pdf#page=139)
+keeps this exact answer. The other reading may start with a
+guard. If its first fresh test comes before the first mate, use
+case Z. Otherwise use case U. Compare the first demand on a
+changed block across requests. This permits arbitrary turns
+and changes while waiting for that demand. The proof includes
+the restart that gives the opposite turn in an earlier test.
+
+One combination needs a stronger argument. In the two groups
+A and B an argument saved before entering a guard cannot supply
+its new variable. But a later save can. The proof using a
+[ground variable](order-five-j.pdf#page=143) compares the
+entire term at the inside level. It leaves still unused older
+pairs open. A call that resets a block creates fresh names for
+its new copy. Each actual first demand removes one open pair
+and substitutes into all surviving copies of saves. This
+forces a particular guard on the second request even with
+arbitrary uses of the saved arguments.
+
+In [the check](both_fixed.py), form 474 sets by the rules,
+of which 465 are distinct. Removing contained sets leaves
+one with no X of kind d, 75 further sets from U and 132 from Z.
+Each has a specific five-block tree. Their union is all 700
+individually solvable classes in this case. Keeping one tree
+per maximal set is enough because every solved list is covered
+by the proof for arbitrary length.
+
+The argument for [probing the other direction](order-five-j.pdf#page=146)
+gives six if a solution starts on a side with no leading guard
+followed by a turn. It also gives seven when a branch with a leading
+guard goes directly to the mate and the other branch has no
+such guard. These two deductions use the exchange rule on
+observations at both levels.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -216,7 +251,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=158)
+[same call minima in pure equations](order-five-j.pdf#page=165)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -233,7 +268,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=139), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=147), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -241,7 +276,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=153) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=161) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -272,16 +307,18 @@ python3 -B both_stages.py
 python3 -B both_extension.py
 python3 -B both_directions.py
 python3 -B both_covers.py
+python3 -B both_fixed.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 09142f8](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/09142f83562c872825f6eef9a7ba4f0e55c0765c) use the existing term constructors, type checker,
+[Checks at 232bfe8](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/232bfe82a4cb19bb54aedcf1887bc894a3972b45) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
 | Check | Result |
 | --- | --- |
+| [One fixed direction](both_fixed.py) | 208 trees times 700 typed tests. Exactly 113,744 hits among 145,600 cases. All membership predictions agree with direct normalization. |
 | [K5, K6 and Q3](both_covers.py) | 49 deletion tests. Seven and nine requests pass with open and closed equation witnesses. The three cover trees pass exactly the advertised tests in 12,531 typed comparisons. |
 | [Ordered groups](both_ordered.py) | Lengths 6, 10, 14 and 50. Every guard source checked. On 254 altered trees and rows, the scan agrees with typed evaluation. Nine incomplete tags survive a change and nine reset. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
@@ -354,6 +391,13 @@ literal projection. Several changes may precede the first test
 of the other reading. The proof replays the trace from the
 last creation of that block.
 
+Two independent readings checked the cases U and Z in (F5)
+and the correspondence of the tests with the script. The
+text now spells out why a change before reaching the leading
+mate must be younger, how first turns are restored after a
+reset and where the comparison of the two supplies applies
+only at the inside level.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -372,5 +416,6 @@ both fresh-variable tests and saved arguments be solved with
 six calls? In the absence of literal fields, close the gap
 between six and seven. A higher lower bound must change
 at least one of the six requests in (Q3). With literal fields
-also check interactions under the observer. The four-row
-example rules out simply dropping those fields.
+it suffices to investigate witnesses whose first reading can
+enter a guard before its initial turn. The four-row example
+rules out simply dropping those fields.

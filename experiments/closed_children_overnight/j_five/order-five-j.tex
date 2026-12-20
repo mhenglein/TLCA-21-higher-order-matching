@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/09142f83562c872825f6eef9a7ba4f0e55c0765c/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/232bfe82a4cb19bb54aedcf1887bc894a3972b45/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9258,10 +9258,10 @@ If both readings start with a direction, five
 is exact, dropping to three if the directions
 are fixed throughout the list. The bound five
 remains sharp if we also allow immediate
-hits and misses. With no literal field,
-fixing just one first direction also gives
-five, with no restriction on the other
-reading. Deleting the fourth row of (B6)
+hits and misses. Fixing just one first direction
+also gives five, with arbitrary literal
+fields and no restriction on the other
+reading. This case has $208$ maximal sets. Deleting the fourth row of (B6)
 leaves three maximal solvable extensions
 of minima four, six and six.
 The unrestricted maximum with
@@ -13411,6 +13411,832 @@ $N,B_0$. In the absence of $T_0$ use line 2.
 In its presence $A_0,P_0'$ are absent,
 so line 3 works. This proves the theorem.
 \end{proof}
+
+\subsubsection*{One fixed direction with arbitrary literal fields}
+\label{sec:fixedstars}
+
+We can remove the hypothesis on the two
+literal fields in (K5). The other reading may
+still start with a guard. This is a case
+where reducing the number of possible first
+turns also bounds the number of blocks.
+
+\paragraph{Theorem.}
+Fix one of the two readings, and require it to
+start in a specified direction on every row.
+Among the $700$ individually solvable classes
+with this property there are exactly $208$
+maximal solvable sets. Every solvable list
+has an answer of cost at most five. Five is
+sharp.
+
+\begin{proof}
+Call the specified reading $X$, on the $x$
+side, and the other one $Z$. Exchange both
+directions throughout if necessary so $X$
+starts left. This permutation changes the
+indices of projected or saved arguments too.
+Use the kinds $0,h,c,d,e,s,p,t$ and the
+four tests $P_j$ of Section~\ref{sec:directions}.
+Write $P_j(X,Z)$ for their sets of hits,
+using the indicated order, and
+$\mathcal M=\{c,d,e,p,t\}$. We sometimes
+write $X=c$ for the assertion about the kind.
+Count $17$ choices of $X$, three guarded.
+There are $279$ usable classes for each
+direction of $Z$. For $Z={!}, {!l}, {!r}, {!lr}$
+there are $2\cdot17$ each, and for a bare
+dash $2\cdot3$, giving $700$.
+
+The proof will produce a short list of sets
+covering every solvable list. The negative
+part, which concerns arbitrary trees, chooses
+a set. The positive part provides a single
+tree for each maximal set. We give the
+precise finite verification below. In
+particular the argument never assumes that
+a small witness exists.
+
+\paragraph{Conventions for the tests.}
+In doing the comparisons use both $!l$ and
+$!r$ whenever $Z={!lr}$. Preserve any star
+on $X$. Indeed at either level a hit for the
+double requirement implies a hit for each
+single one. Inside the observer both arms
+must transmit the new variable. More formally
+the two single requirements separately
+increase the reading, since a nontransmitting
+arm cannot supply the new variable. This
+comparison passes to supplies. Check each
+callback root as in Section~\ref{sec:twochains},
+using identical literal information at a
+guard root, then use Lemma~\ref{lem:relation}.
+The original row need not be dropped from
+the list. In computing sets admit it exactly
+when both single tests pass. The positive
+verification includes the original double
+test as well.
+
+Use $a\in\{l,r\}$ and write $\bar a$ for
+the other direction. The $a$ arm of the
+first fresh $y_k$ takes the ordinary rows
+starting $Z$ in direction $a$ and the
+\emph{leading} rows with $Z={!a}$. The
+latter enter a guard at this first turn.
+A bare $!$ ends at once, subject to the
+single-guard rule. A fresh $y$ means the first
+demand on either field of a fresh block,
+with $y$ demanded first.
+
+\paragraph{Comparing two visits.}
+Use the first-demand induction in
+Section~\ref{sec:fullsix}. A mate of kind
+in $\mathcal M$ changes the turn. Its
+\emph{final} demand is at the changed mate
+without intervening reset. In particular a
+pending $@ai$ does not return its saved
+argument before then. A fresh $x$ takes
+the same turn on every row. An initial
+literal can escape a replay failure, but
+its mate still has to replay to the first
+demand before delivering the next instruction.
+
+We use the following comparison several
+times. Starting at the $a$ turn of $y_k$,
+suppose a leading row reaches $x_k$ before
+any other fresh $y$ or any final demand,
+using only $x$ first turns, recorded turns
+and changes on $x$-first blocks. All such
+changes must be younger than $k$. An older
+one would reset $k$. Then a fresh $y$ would
+repeat the guard, and any $x$-first save of
+the pin could only be used at a final demand.
+Thus an ordinary row taking these same steps
+and changing at $x_k$ discards all such
+changes. It returns with the $\bar a$ turn.
+
+Compare it with a direct $\bar a$ row from
+the same preceding computation. Replay
+from the last creation of $k$ up to $y_k$,
+as in (Q3). This reproduces all earlier
+younger turns and changes, even if there
+were several. For an older block first
+tested between $y_k$ and $x_k$ the only
+possible extra record is an initial $x$
+turn. Such a test on the leading row could
+have been literal. That record cannot affect
+a direct comparison up to a fresh $y$,
+an exceptional mate or a final demand.
+In fact the extra record either resets or
+agrees at the first $x$ on the direct
+trace. A first $y$ on that block is among
+the stated stopping cases. This proves the
+comparison by induction on successive
+demands, including after another restart.
+For a direct leading row another fresh $y$
+is impossible. In all these comparisons an
+earlier failure of a required row already
+contradicts success.
+
+Start now with a pruned prefix of arbitrary
+length. The common first $x$ turns can
+end only at an $x$-first mate or at a
+fresh $y_k$. A leaf cannot succeed. We
+call these alternatives U and Z.
+
+\paragraph{Case Z. First test of the other reading before any mate.}
+A bare dash for $Z$ is impossible, and $!$
+is served. For each arm choose one of
+$\mathrm{S,I,R,J,K}$ as follows. A test on
+ordinary rows below is a test just in this
+arm. A row changing $y_k$ is also subject
+to the test for arrival in the opposite
+arm. Stars are immaterial in this case.
+
+\begin{enumerate}
+\item[\rm S.] If there is no leading row,
+use one of the eight cell sets $P_j$ in
+either order on the ordinary rows.
+\item[\rm I.] Otherwise follow a leading
+row to the first mate. A fresh $y$ before
+then would repeat its guard. If $x_k$ is
+first, every leading row is allowed.
+Ordinary rows must have $Z\ne0$. Those
+with $Z\in\mathcal M$ go on to the arrival
+test.
+\item[\rm R.] In the remaining cases the first
+mate is $x$-first. Require $X\ne0$ throughout
+the arm. No leading row has $X=h,c$, which
+would give two guards. If all leading rows
+have $X=s$, use R. Choose $P_j(X,Z)$ for
+the ordinary rows. This order is justified
+by the first mate even if some other
+order would work too.
+\item[\rm J,K.] Otherwise follow a leading row
+with $X\in\mathcal M$. Up to $x_k$ or a
+final $x$-first demand no fresh $y$ is
+possible. Only first turns, recorded turns
+and $x$-first changes can intervene. All
+rows with $X\in\mathcal M$ therefore agree
+up to this event. If the final $x$-first
+demand comes first, use K. Then $X=d$
+is impossible throughout the arm, and
+$X=e$ is impossible on a leading row.
+These are the only further tests for K.
+
+If $x_k$ comes first, use J. Every leading
+row satisfies $X\in\{d,e,s,p,t\}$. For
+ordinary rows with $X=h,s$ impose no
+further test. Otherwise require $Z\ne0$.
+If $X=c$, its guard was entered at an
+$x$-first change strictly younger than
+$k$. Indeed every such change is shared
+with the leading row reaching $x_k$.
+An older one would reset $k$ and force
+that row to enter another guard or reach
+a final $X$ demand first. Thus at $x_k$ the only possibilities
+are a direct projection $+ai$ or a save
+$@ai$. A new guard fails and any other
+call loses the pin, even $a+ai$ which
+restores direction $a$. A save must also
+pass the special test below. For $X\ne c$
+the remaining rows with $Z=h,s$ pass.
+Those with $Z\in\mathcal M$ go on to the
+arrival test.
+\end{enumerate}
+
+\paragraph{Arrivals from I and J.}
+For the special pair $X=c,\ Z={@ai}$
+from J, allow only arrival in I or arrival
+in S with index zero as specified below.
+Indeed the save at $k$ takes the actual
+argument under the pin. If the opposite arm
+has a leading row and starts with an
+$x$-first mate, we reach that mate before
+the save can return, by the comparison of
+two visits. On this row $X=c$ gives a second
+guard. This excludes R, J and K.
+
+For all the other arrivals apply the
+following rules. They are applied only to
+the rows sent on by I or J. They have
+$Z\in\mathcal M$.
+\begin{itemize}
+\item On arrival in I require $Z\ne d$.
+The direct leading route to $x_k$ now
+ends at a final $Z$ demand.
+\item On arrival in J, K or R exclude
+$X=0$ and $(Z=c,\ X=h,c)$ at the first
+$x$-first mate. Rows with $X=h,s$ have
+no further test. The rest have both kinds
+in $\mathcal M$. On arrival in J require
+\[
+                Z\ne d,\qquad
+                \neg(X=c,\ Z\in\{e,t\}).
+\]
+In fact the direct leading route to $x_k$
+brings us to a final $Z$ demand. With
+$X=c$ the newer pin forbids $Z=e$ and
+also $Z=t$. A pending call loses that pin,
+and a save was taken before it existed.
+On arrival in K require
+\[
+                X\ne d,\qquad
+                \neg(X=e,\ Z=c),
+\]
+by the final $X$ demand on that route.
+\item On arrival in R use, for this whole
+remaining square, one test $P_f(Z,X)$.
+From I take $f=1,2,3$ according to the
+first final demand in the cell proof.
+Here the first mate is $Z$ and then comes
+an $X$ mate, so the argument for the
+square applies even in the absence of
+any $Z=d$. From J one can take $f=1,2$.
+Indeed $X=c$ was already treated separately.
+The first final demand in the square is
+common as the two changes have occurred and
+only changes or turns can intervene.
+At a reset every younger record is erased
+on all these rows. Each subsequent first
+turn is again the common initial direction.
+A discarded pin cannot be used again unless
+already in a save. Even then a return cannot
+intervene before that first final demand. A final
+$X$ gives $f=1$. A final $Z$ gives $f=2$,
+since $X=c$ is absent. Resets can erase
+the record of a change. They cannot undo
+entry into a guard in a successful run.
+\item On arrival in S from I use one of
+$P_f(Z,X)$, $0\le f\le3$, on all arriving
+rows. The first mate in I justifies this
+order. From J use $f=0$ if no arriving
+row has $Z=d$, allowing the special save
+above. Otherwise use $f=1$, exclude that
+save, and require $X\ne d$ and
+$\neg(X=e,\ Z=c)$ on the arrivals.
+Indeed $Z=d$ here requires $X=e$.
+All arriving rows, including the special
+save if present, follow the same trace
+up to a first final demand. This must be
+an $X$ demand, giving the two restrictions.
+For the special save an $X$ change already
+entered its guard before $k$ restarted.
+Its changed block was reset. An $X$ final
+demand would require another $X$ change
+and hence a second guard. This proves
+the extra exclusion.
+\end{itemize}
+In S and R an arrival index not needed
+by these rules is set to zero. No other
+cross-arm restrictions are imposed. In
+particular we need not analyse further
+steps after a direct projection at a mate.
+The trees below cover all such allowed
+rows together.
+
+\paragraph{Case U. First mate before the other reading.}
+Denote the first mate by $y_u$. No row
+has $X=0$. If there is no $X=d$, use
+the set $X\notin\{0,d\}$ and stop.
+Otherwise follow a row with $X=d$ to
+the first fresh $y_k$. This row rules out
+a final $X$ demand up to that point. Thus
+all rows with $X\in\mathcal M$ follow the
+same trace, possibly with many $X$
+changes. We allow $X=h,s$ unconditionally
+and henceforth consider just $X\in\mathcal M$.
+
+A bare dash for $Z$ fails. If there is
+any $X=c$, the only change so far was at
+$u$, with its guard. Then $k\ne u$, and
+$Z$ on an $X=c$ row must start in a
+direction. Set $\epsilon=1$ if such a row
+exists and $k<u$, and zero otherwise.
+When $\epsilon=1$ every $X=c$ row must
+have literal $y$, by the replay across a
+guard. We impose this requirement throughout.
+Allow $Z={!}$ on the other rows.
+
+Choose a rule in each arm.
+\begin{enumerate}
+\item[\rm S.] Without a leading row use
+$P_j(X,Z)$ on the ordinary rows, in this
+order by the first mate at $u$.
+\item[\rm T.] Otherwise follow a leading
+row to $x_k$ or the first final $X$ demand.
+Again no fresh $y$ can intervene. If $x_k$
+comes first use T. Require $Z\ne0$ on
+ordinary rows. If $X=c$ then $Z=h,c$
+is impossible. Also $\epsilon=1$ is then
+impossible. Even a literal turn at the
+older $k$ needs replay at its mate, through
+the guard at $u$. All leading rows here
+have $X\ne c$.
+
+For the square of ordinary rows with
+$Z\in\mathcal M$, the change at $k$ goes
+to the opposite arm. Apply the following
+test $P_f(X,Z)$ to the ordinary rows of T,
+with one exception stated below.
+\begin{itemize}
+\item For opposite S use $f=1,2,3$ by
+the first final demand as in the cell
+argument. We have had both changes on
+each row in the square. Without a square
+use $f=1$.
+\item For opposite T use $f=1$. The
+comparison of two visits takes us to a
+final $Z$ demand. Hence $Z=d$ and
+$(X=c,Z=e)$ fail.
+\item For the other possibility, called
+O below, that comparison takes us to
+a final $X$ demand. Thus $X=d$ and
+$(X=e,Z=c)$ fail in the square. The
+choice $f=2$ or $3$ is given below.
+\end{itemize}
+Outside the square the tests for $f>0$
+are exactly the restrictions already given.
+\item[\rm O.] If a final $X$ demand comes
+first, use O. No ordinary row has $X=d$.
+The leading rows have $X=p,t$, since
+$c,e$ would give another guard and $d$
+a dash. We split O into two rules A and B.
+\end{enumerate}
+
+Use A if there is $X=c$ in this O arm or
+in the square arriving here from T. Otherwise
+use B. In the latter case the ordinary
+rows in O must lack $X=c$, and the square
+from T, if any, uses $f=3$. In A take
+$f=2$ for an arriving square, but allow
+$(X=t,Z=c)$ there when $\epsilon=1$.
+In A also exclude $X=t$ on leading rows
+unless $\epsilon=1$.
+
+Here is the reason for the exclusions in A.
+The $X=c$ row, direct or arriving, forbids
+any further $X$ change after $u$ up to the
+final $X$ demand. In the arriving case its
+progress before $x_k$ did not include any
+such change either. Thus the final demand is
+at $u$. If $u<k$, its use on $X=t$ loses
+the new pin in either a leading row or the
+arriving pair $(t,c)$. For a save the two
+children were already supplied before the
+pin was made. For a call the new pair and
+the continuation at $u$ have no such pin.
+
+\paragraph{Mixed arms A and B.}
+Normally B allows all leading rows with
+$X=p,t$. There is just one further test
+when one arm is A, the other B, and
+$\epsilon=0$. We give it separately because
+the comparison has to pass through possible
+\emph{returns} of saved expressions.
+
+Put the $X=t$ readings into four groups
+\[
+ \{ @ll,lr{+}ll\},\quad \{ @lr,lr{+}lr\},
+ \quad \{lr{+}rl\},\quad \{lr{+}rr\},
+\]
+ignoring stars. For each group choose a bit.
+On the B arm, of direction $a$, require bit
+one for a leading $X$ in this group, and
+bit zero for an ordinary row in this group
+with $Z=a!\bar a$. All bits not constrained
+are free. Outside this mixed case set all
+four bits to one.
+
+We must prove that no group can require
+both choices. For this proof we may increase
+$lr{+}li$ to $@li$ on either row with the
+same star information. This is the middle
+line of the extra table for (E). When $Q_r$
+is constant the readings agree. When it
+transmits use $Q_l(A_l(\widehat i))\le
+A_l(\widehat i)$, by the identity or
+constant law and $K_2b\le\widehat i$.
+The callback-root comparison again passes
+this increase to the supply. This change
+does not alter a first turn or a change
+before a final demand.
+
+Suppose then that one common tree serves
+the following two rows with identical
+$X=t$ but possibly different stars:
+\[
+    L_0=(X,{!a}), \qquad D_0=(X,a!\bar a).
+\]
+There is a leading row in the opposite
+arm A and a row with $X=c$ there. Up to
+the first fresh $y_k$ there was only the
+change at $u$, and $u<k$. On the A route
+from $y_k$ to the final $y_u$ no fresh $y$
+or $X$ change can occur, by the leading
+and $X=c$ rows respectively. We show that
+$D_0$ must enter precisely that route under
+its guard.
+
+\paragraph{A ground variable at the disputed turn.}
+Write $H=h_k$ for the current continuation
+at $k$, with its older assignments, using
+the appropriate supply in each run. At the
+first $y_k$ the two computations reduce,
+by replay, to
+\[
+\begin{array}{ll}
+ L_0:& g(\lambda p.H[K_2p,\widehat a]),\\
+ D_0:& H[K_2D,\widehat a],\qquad
+ D=g(\lambda p.H[K_2p,\widehat{\bar a}]).
+\end{array}                                                       \tag{M1}
+\]
+In particular $D$ is a ground expression,
+with the assignments from the occurrence
+of $H$ in question. We use $p$ temporarily
+as a free inside variable in place of $D$.
+
+For precision leave a pair of fresh names
+$\xi_q,\eta_q$ at each still untested
+\emph{current} older block $q<k$. A new
+creation gets different names, even at the
+same index. Call the set of these pairs $E$.
+They are the only older assignments left open.
+They may occur also in earlier saved expressions
+or continuations. We give the trace justification
+for doing this.
+
+\begin{itemize}
+\item At the birth of a block write its
+continuation with older open names as $h$.
+Its initial open calculation is $h[\xi,\eta]$.
+Keep its actual initial fields, in terms of
+$h$, as the substitution that fills the pair.
+Such substitutions refer only to older births.
+For every still open birth the invariant is
+that $h[\xi,\eta]$ reduces to the current
+expression with \emph{later} open pairs filled,
+leaving its own and earlier open pairs free.
+Use beta reduction here, including reductions
+in subterms. The instantiated computation
+therefore follows by substitution.
+\item The invariant starts by exposing the
+call of the supply at birth. Introducing a
+new pair preserves it for earlier births
+because filling the new pair is precisely
+that expansion. A contraction passes through
+any filling. A first $x$ demand with $X=t$
+can be resolved by replacing its pair,
+throughout the expression and later entries,
+by $L$ and the mate of its common reading.
+Indeed the invariant for this pair gives
+the reduction to the $x$ head with later
+pairs filled. The actual initial call
+replays that reduction with the new pair
+substituted. If $x$ was literal, reduce
+its mate under its two lambdas by this
+same replay, as in Section~\ref{sec:fullsix}.
+If $y$ was literal, the extra call on
+the way to $X$ also uses this replay.
+These reductions give the specified mate,
+including its actual two arguments for a
+save. Thus the invariant for earlier pairs
+holds by composition and for later pairs
+by substitution.
+\item At the change at $u$ keep the actual
+argument in a save. Fill and retire every
+open younger pair being reset, including
+its occurrences in that argument. This is
+ordinary substitution followed by the
+restart contraction. Older invariants persist.
+The new younger births are independent of
+those filled copies. There is no other
+change on this prefix. At $k$ use the same
+calculation for the first $y$ demand. Fill
+all younger open pairs in its trace.
+This gives (M1) with $E$ left open.
+For each $q$ in $E$ the invariant now
+reaches the corresponding expression in
+(M1) with all still later pairs filled.
+\end{itemize}
+
+With $E$ filled as in $L_0$, the inside
+body in (M1) returns $p$. Every member
+of $E$ can be replaced in this test by
+\[
+                         (L,K_2 b).                              \tag{M2}
+\]
+Indeed on inside tests a nonliteral pair
+of (P) consists of constant misses. In
+$L_0$ only $x$ could have been literal.
+In that case the actual $y$ field calls
+$h_q$ with the restored pair. By the
+invariant that continuation, with its
+two names still free, has already reached
+the displayed outer guard in (M1).
+Consequently the call produces a guard
+whatever the two arguments of this $y$.
+It misses inside. This shows that (M2)
+increases both fields when older pairs
+have their actual values. We can compare
+the fully instantiated tuple of fields
+with the tuple of (M2)'s at once.
+
+With (M2) in force compare
+$H[K_2p,\widehat a]$ on $L_0$ and $D_0$
+at the inside level. In the inside quotient
+we have $Y_{L_0}\le_1Y_{D_0}$, comparing
+componentwise on callbacks by the logical
+relation of Lemma~\ref{lem:relation}. The
+$X$ readings coincide, the $Z$ reading
+$!a$ always misses inside, and a guard
+root of a callback always misses inside.
+Thus the possible difference of stars
+does not matter. A ground name is handled
+by productivity. This proves the comparison
+on all callbacks.
+
+The older assigned turns and their mates
+also respect the comparison. A first $x$
+has $L$ and the same formula for the mate
+on the two rows, applied to its continuation.
+For example the $@li$ mate takes $v_l,v_r$
+to $h[R,K_2v_i]$. The other mate uses its
+remaining calls on $h$. At $u$ the changed
+turn is $R$. A pending call uses the same
+formula in both runs, and a saved ground
+argument there is a miss on both inside
+tests. It was formed before the guard,
+and (M2) supplies no $p$. These observations
+prove the comparison by induction in index
+order. Each continuation uses only earlier
+assignments, the supply and the common
+tree. Each assigned mate has the stated
+form by the open replay just proved.
+Lemma~\ref{lem:relation} now shows that
+$H[K_2p,\widehat a]$ on $D_0$ with (M2)
+also returns $p$. This step includes
+arbitrarily many uses of saved arguments.
+
+\paragraph{Removing the temporary projections.}
+Run this last expression on $D_0$ with
+$E$ open and $p$ still free. Head reduction
+can reach only $p$ or a first $\xi_q$
+among the open pairs. Indeed substituting
+(M2) must give $p$. A head $b,g$ or
+$\eta_q$ could not do so. There is no
+other ground name. Here $p$ occurs only
+where the actual expression has $D$.
+
+If $\xi_q$ comes first, in the real
+computation substitute $D$ for $p$ and
+fill all later open pairs. This gives
+an open reduction of $h_q[\xi_q,\eta_q]$
+to that $\xi_q$ head by the invariant.
+Thus replay at $q$ gives the left turn and
+its actual mate. Substitute this pair
+throughout, also in $D$ and all remaining
+later entries, and remove $q$ from $E$.
+The invariant is preserved by the same
+composition and substitution as above.
+On the test with $p$ free, giving this
+actual mate in place of $K_2 b$ is an
+increase, since $K_2 b$ is least. Its
+continuation at $q$ refers to older pairs
+only, with no dependence on $p$. The
+test still returns $p$ with (M2) on the
+remaining pairs. Continue from the selected
+child. This is an induction on the number
+of open pairs, since between steps ordinary
+typed head reduction terminates.
+
+We therefore reach $p$ in this test and
+$D$ in the actual computation. In particular
+every extra older assignment made has been
+a first $x$ turn. The argument is by beta
+conversion of the entire ground expression.
+It requires no claim that a return from
+a saved term follows a path in the current
+tree with the current records.
+
+In $D$ replay the original $H$ up to
+$y_k$ with all these extra turns substituted,
+now with the opposite direction. Before
+the final $y_u$ the A route has only first
+$x$ and recorded turns. The extra records
+can only supply the same left turns.
+At $y_u$ a call with two projections loses
+the pin at $k$, since $u<k$. An argument
+saved at $u$ has no such free name either.
+Thus $D$ fails. This contradiction proves
+the bit test.
+
+\paragraph{Constructing the answers.}
+We give full details of the finite part of
+the proof. They allow a check by substitution
+in the typed terms with no implementation of
+the preceding trace argument.
+
+Represent a tree by its head and its two
+subtrees. A missing head means $b$. For this
+construction only, abbreviate $s\,D\,D$ by
+$s(D)$ when $s$ is a slot, with $s()=[s]$.
+Put
+\[
+   W_X(i,D)=x_i(y_i(D)),\qquad
+   W_Z(i,D)=y_i(x_i(D)),
+\]
+using $D=b$ by default. In a cell let the
+first and second orientations be $F,G$,
+in either order, with corresponding first
+slots $f_i,g_i$ and opposite slots $g_i,f_i$.
+A test $[F_i;D,E]$ has head $f_i$, placing
+$D$ at its specified initial direction and
+$E$ at the other. In $[Z_i;D,E]$ use the
+direction of the arm under construction.
+For two mate slots $s,t$ define
+\[
+ B_1(s,t;F)=t([s]),\qquad
+ B_2(s,t;F)=s([t]),\qquad
+ B_3(s,t;F)=W_F(w,[t]).
+\]
+Here $w$ is the last index. On indices
+$i,j,w$ write the cell trees explicitly as
+\[
+\begin{aligned}
+ N_0(F,G;i,j)&=s(W_G(j)),\\
+ N_d(F,G;i,j)&=[G_j;t([s]),B_d(s,t;F)]\quad(1\le d\le3),\\
+ P_d(F,G;i,j)&=[F_i;s(W_G(j)),N_d(F,G;i,j)]
+                                       \quad(0\le d\le3),
+\end{aligned}
+\]
+where $s=g_i$ and $t=f_j$. We use the same
+letter for the tree and the set test where
+the arguments distinguish them.
+
+For case Z take $k<h<u<v<w$, with root
+$y_k$. Choose the following subtree in
+each arm, using the indices of the tests
+chosen for that arm. For S the direct cell
+test may be in either order.
+\[
+\begin{array}{c|l}
+ \mathrm I&x_k(W_X(u))\\
+ \mathrm J&[X_h;y_h([x_k]),x_k([y_h])]\\
+ \mathrm K&W_X(h,[x_k])\\
+ \mathrm S&[Z_h;P_j(F,G;u,v),D_f]\\
+ \mathrm R&[X_h;y_h([x_k]),[Z_u;N_j(X,Z;h,v),E_f(h)]]
+\end{array}
+\]
+For the arrival terms take $E_0=E_1$ and
+$D_0=x_k(W_X(u))$. For $f>0$ use
+\[
+ E_f(i)=B_f(x_k,y_i;Z),\qquad
+ D_f=[X_u;y_u([x_k]),E_f(u)].
+\]
+For instance the second test in S
+separates fresh rows from those that
+arrive by a switch at $k$.
+
+For case U without $X=d$ take
+$W_X(0,W_Z(1))$. Otherwise use
+$u<k<h<z<w$, interchanging the first two
+indices when $\epsilon=1$. Put $v=z$ if
+$\epsilon=0$, $v=k$ otherwise. The tree is
+\[
+               [X_u;y_u(W_Z(v)),y_k\,D_l\,D_r].
+\]
+Use the following $D_a$.
+\[
+\begin{array}{c|l}
+ \mathrm T &x_k([y_u])\\
+ \mathrm A &y_u([x_k])\\
+ \mathrm B &x_w\,(y_w\,V_1\,V_2)\,(y_w\,V_3\,V_4)\\
+ \mathrm S &[Z_h;N_j(X,Z;u,z),B_f(y_u,x_k;X)]
+\end{array}
+\]
+Use $[x_k]$ for $B_0$ in the last line
+when the opposite arm is not T. For B
+take $V_i=[x_k]$ on bit one and
+$V_i=y_u([x_k])$ on bit zero, in the group
+order above. Thus the four exits of this
+one block implement exactly the choices
+needed in the mixed case.
+
+\paragraph{Finite verification.}
+Form a set of allowed rows for each choice
+of the displayed rules. The following
+counts include all stars and use the double
+test for $!lr$. In case U try both values
+of $\epsilon$ subject to the stated row
+restrictions, even if no row requires the
+older $k$. If both arms are O, allow either
+label A or B subject to its restrictions.
+This relaxation only adds choices whose
+positive direction is verified too.
+For S choose every direct index, and every
+applicable arrival index, including when
+there are no rows to arrive. In Z the direct
+choices number eight for S and four for R.
+Their arrival choices number four and
+three respectively from I, two each from
+J, one each otherwise. In U the direct
+choices for S number four and the arrival
+choices three from T, one otherwise.
+\[
+ \begin{array}{l|r|r|r}
+ \text{source}&\text{choices}&\text{maximal sets kept}&
+                            \text{total hits on these sets}\\\hline
+ X\notin\{0,d\} & 1&1&648\\
+ \mathrm U\text{ with the two arms} &160&75&40954\\
+ \mathrm Z&313&132&72142\\\hline
+ \text{total}&474&208&113744
+ \end{array}                                                    \tag{F5}
+\]
+Specifically, sort by decreasing cardinality,
+breaking ties in the order in
+\pinref{both_fixed.py}{the finite check}.
+There are $465$ distinct sets. Keep a set
+unless contained in one already kept.
+For each kept set construct the indicated
+tree with five blocks, leaving any unused
+blocks in the prefix. Apply to each of the
+$700$ representatives and $b$ and reduce
+as for (Q3). All $145600$ results agree with
+membership. Thus no computed set, even one
+discarded by containment, requires an
+additional hypothesis for solvability.
+Conversely the preceding comparisons cover
+every solvable list. This proves maximality
+and the upper bound. The seven requests in
+(K5) prove sharpness.
+\end{proof}
+
+\paragraph{Probing the other direction.}
+Here are two immediate consequences for
+lists with no prescribed direction. Choose
+$x$ as the first slot, and suppose a tree
+starting on that side exists. No $X$ is
+a bare dash. If none of $!l,!r,!lr$ occurs
+as a whole $X$ reading, six calls suffice,
+even with arbitrary literal fields. Use
+one $X$ reading with two constant arms,
+one per fixed direction. A bare $!$ hits
+immediately. Otherwise the selected arm
+solves its list by (F5). An unused arm
+can be filled with $b$.
+
+Now suppose the first slot is $x_i$, with
+$y_i$ its immediate right child. Suppose
+also that there is no $X={!l},{!lr}$.
+Then seven calls suffice, with either
+literal field allowed. For rows with $X$
+starting right, the first mate in case U
+is at $i$. Thus use one of the $1+75$
+maximal sets from that case, reflected,
+for this group. Indeed in the containment
+calculation for (F5) each U set is covered
+by a retained U set or the set without
+$X=d$. A Z set could not contain a U set
+since the latter includes $(h,\text{-})$.
+For the right group the tree starts
+$x_i\,D\,E$ with $E$ headed by $y_i$.
+Consequently it also serves $X={!r}$,
+whatever the other reading, since the
+mate then returns the pin. For an empty
+right group of ordinary rows use the
+reflected tree of the first line of (F5).
+
+Pad to six blocks and on the five indices
+other than $i$ place a tree $C$ for the
+left group by (F5), using their induced
+order. Write $C$ for just its terminal
+tree. Replace $D$ by the open reading
+\[
+             F_X(\lambda t.C,\lambda t.D)
+\]
+with fresh $t$. It costs one extra call.
+On an ordinary row its two constant arms
+give $C$ or $D$ by reduction, even with
+all block names still free. Thus for
+right rows we get exactly the right tree.
+For left rows use the exchange identity
+of Lemma~\ref{lem:uniform} in reverse for
+each younger block. It gives the same
+observations as applying $x_i$ to the
+two branches with their own younger
+prefixes, on all denotable assignments
+at both levels. In the first branch
+$y_i$ is unused. Thus the left arm of
+the $X$ reading at $i$ is constant,
+restoring exactly the five-block answer.
+This also covers an older index before
+$i$. For $X={!r}$ or $X={!}$ the left
+branch never matters. Exchange at $i$
+again gives the selected mate or an
+immediate hit. The same construction
+costs at most six when the left group
+already has a four-block answer.
 
 \subsubsection*{A larger lower bound at every arity}
 \label{sec:orderedlast}
