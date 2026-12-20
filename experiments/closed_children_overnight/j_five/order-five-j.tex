@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/bb243caf71cef16898ae8c9c1a39be4b981155bf/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e34c5dd1f92b99afc2e94f57b123888278d832a8/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -3531,7 +3531,7 @@ alone could not distinguish these cases.
 
 For the second assertion reconstruct the
 fillings from the root down. At the root all
-residual words are empty and there are no
+residual gap fillings are empty and there are no
 marks left. Assume the output records of a
 node are filled using only enclosing blocks.
 At a join restrict to each child by origin.
@@ -3842,8 +3842,11 @@ For $t\eqb J$ use the disjunction of
 Proposition~\ref{prop:prep} on $t\,g$ with
 $g$ fresh. Keep one family. For each unknown
 with a nonempty list, convert the inside
-requests and pack as in \sect{sec:pack}.
-Require one legal schedule for that whole list.
+requests and pack its leading parameters as
+in \sect{sec:pack}. Require one legal schedule
+for its whole list. Different unknowns are
+independent within the chosen family. Their
+packed parameters can even have different types.
 The forward construction gives these data
 for some family from any solution. Conversely
 print once per such list and substitute
@@ -4002,12 +4005,81 @@ $i$ nor a chosen direction occurs in these
 instructions. Changing both arms of $B$ to its
 left arm would lose the last menu test at $i=2$.
 The example checks this construction only.
-A shorter answer $a\,(\lambda r\,s.s\,(r\,b\,b)\,(r\,b\,b))$
+A shorter pure answer with body
+$a\,(\lambda r\,s.s\,(r\,z\,z)\,(r\,z\,z))$
 also works.
 See \pinref{word_roundtrip.py}{the typed calculation}
 for the original and printed terms, and for the
 equation combining the two requests by the product
 of \sect{sec:real}.
+
+\subsection{Why the binder matters}\label{sec:wordblocks}
+
+Keep the same two requests. Use two successive
+scans, each implemented by its own double call.
+Nearest the leaf take $y'$ as above, with first
+slot $x$. Outside it use another permitted edit
+of $Y$, keeping the left arm of the first field
+and restarting with $b$ on the right. Put
+\[
+ y''\,n=Y\,(\lambda d\,r\,s.
+              n\,d\,s\,(\lambda t.r\,t\,b)).
+\]
+Use $b$ as the body of its auxiliary. Its first
+slot is the mode $d$. Use direction $i$ on
+request $i$ for both $x$ and $d$. Complete the
+directions arbitrarily and leave all other gaps
+empty. These are guesses for the soundness
+check. No first-pass label is assumed. The two slots
+have the same number, type and direction vector.
+Both are in scope in the single written leaf
+\[
+ Y\,C,\qquad
+ C\,e\,r\,s=x\,T\,T,\qquad
+ T=e\,(r\,b\,b)\,B(m,r,s)
+\]
+with a diagonal placement of $x$ and a proposed
+filling $m$ of the marked split. Here the two
+copies of $T$ implement the one diagonal.
+
+Suppose the check lets the placement of $x$
+cover the mark even when the proposed filling is
+$m=d$, on the strength of the local number.
+The table in \sect{sec:wordexample} still
+applies, with $x$ in place of $u$ and the mark
+in place of $\chi$. The placement precedes the
+mark on each word and covers all its memberships
+and bits. Deleting the mark leaves $x$ alone,
+both outside and under the binder. The inner
+scan passes. Indeed its first diagonal at $x$
+uses the constant first slot of the fresh block,
+which restarts with $\tau_i$. The first slot of
+that block projects. This exposes the constant
+first slot of the other block and restarts it
+too. With both at $\tau_i$ the action on the
+selected arm is the identity, also under $g$.
+The remaining outer scan with empty word and
+set passes by productivity.
+
+Yet printing $m=d$ fails. In both calls of
+$y''$ the actual mode is $L$, so the printed
+full slot $d$ acts as $L$. With $m=x$ the
+split uses $d_i$ once the diagonal has passed.
+Hence on the second request the former uses the
+wrong arm and yields $g\,(K z)$ after replacing
+$b$ by the second parameter $z$. The latter
+returns $g\,I$ on both requests.
+
+The rule of \sect{sec:bothways} keeps the mark
+for its actual receiver. A placement of $x$
+alone cannot pay for $d$. Adding a real diagonal
+of $d$ just before its split would instead fail
+the outer probe on request two, since the
+weakened $L$ with direction two returns $b$.
+Changing the filling to $m=x$ works and prints
+a different term. The example refutes only
+deletion by local number with the proposed
+binding retained. See \pinref{word_blocks.py}{the two-scan tests}.
 
 \section{Finite descriptions of families of words}\label{sec:diagram}
 
@@ -18610,6 +18682,14 @@ and a payer with a preceding copy, the probes
 accept 192. All 192 printed terms pass both requests
 and their product. The other choices give no
 negative conclusion about existence.
+\item \pinref{word_blocks.py}{\texttt{word\_blocks.py}}
+checks the false pass of \sect{sec:wordblocks},
+the change of binder and the failed probe.
+With two copies of the mode edit it checks
+136 fillings in both directions, including 33
+which need an added guard for the chosen payment
+and 34 with an outer placement between two inner
+placements. Each test includes the product at $J$.
 \item \pinref{word_sites.py}{\texttt{word\_sites.py}}
 checks 576 scope choices on a typed template.
 In 50 cases both occurrences are in scope
