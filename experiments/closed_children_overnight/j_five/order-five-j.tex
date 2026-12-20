@@ -8400,32 +8400,33 @@ the pinned name is absent from the remaining term
 and all other sources have been erased.
 
 The $\mathsf U$ row, if present, needs a pin at
-\emph{every} used binder. It has source $z$ and
-the dark head $\mathsf U$ requires a continuation
-at each call. A global continuation can only
+\emph{every} used binder. It has source $z$.
+By the menu rule of \sect{sec:returns}, the dark
+head $\mathsf U$ requires a continuation at each
+call. A global continuation can only
 finish at $z$, since its local entries are quiet.
 It must therefore give $I$ to every used slot.
 A test at $I$ alone fails to exclude $h=g$,
 so a pin is required too.
 
-Now locate the binder of the \emph{first slot
-application} in the chain. This need not be
-the first call. All $\alpha$ rows need a pin
-at that one binder. For $\mathsf V$ this follows
-from the forced initial application above.
-For $\mathsf W$ the source must be $y$, since
-$\mathsf D$ gives a miss at the first slot.
-A pin at any earlier binder would erase $y$
-to $\mathsf D$ for the remaining calls. In
-particular the first applied slot would get
-$K b$ and the child would miss before using
-the earlier pin. The menu cannot be empty,
-since $h=\lambda s.b$ always fails.
-Thus the row continues to the indicated binder.
-There a quiet $K b$ fails even if calls intervene,
-since each $\mathsf W$ just supplies its own
-slot value and enters its callback. The test
-at $I$ alone again fails to exclude $h=g$ before.
+Write the initial part of the chain as $k$ calls
+to $y$ binding $s_1,\ldots,s_k$ in order, followed
+by the first slot application $s_j\,B$, where
+$1\le j\le k$. All $\alpha$ rows need a pin at
+binder $j$. For $\mathsf V$ the forced initial
+application gives $j=k=1$ and requires a pin there.
+For $\mathsf W$ the source must be $y$. Erasing
+it would supply $K b$ to every slot, giving a
+miss at $s_j$. A pin at $i<j$ would erase $y$
+to $\mathsf D$ for the remaining calls, so $s_j$
+would again get $K b$. The child would miss before
+it could use $s_i$. The menu at $i$ cannot be empty,
+since $h=\lambda s.b$ always fails. Thus the row
+continues to binder $j$. There a quiet $K b$ fails
+even for $j<k$, since the intervening $\mathsf W$
+calls just assign their slots and enter their
+callbacks. The test at $I$ alone again fails to
+exclude $h=g$ before.
 
 Each inside $\mathsf W$ row needs at least one
 pin somewhere. Otherwise it must continue through
