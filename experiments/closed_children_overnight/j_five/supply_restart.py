@@ -42,8 +42,11 @@ class Run:
     token records its stage instead of a subdivision.
     """
 
+    sites, index, ends = SITES, INDEX, END
+    response = staticmethod(table)
+
     def __init__(self, order):
-        self.words = {t: [(j, "x", None) for j in order[t]] for t in TRACKS}
+        self.words = {t: [(j, "x", None) for j in seq] for t, seq in order.items()}
         self.free = {p for w in self.words.values() for p in w}
         self.born = set()
         self.lost = Counter()
@@ -63,7 +66,7 @@ class Run:
         return parts
 
     def clip(self, t, key):
-        assert t in END
+        assert t in self.ends
         word = self.words[t]
         k = word.index(key)
         self.lost[t] += sum(p[1] == "T" for p in word[k+1:])
@@ -72,7 +75,7 @@ class Run:
     def step(self, birth, stage, ports):
         assert (birth, stage) not in self.born
         self.born.add((birth, stage))
-        assert set(ports) == set(INDEX[stage])
+        assert set(ports) == set(self.index[stage])
         use = {}
         for idx, packet in ports.items():
             assert packet
@@ -80,7 +83,7 @@ class Run:
                 assert p in self.free and p not in use
                 use[p] = idx
         self.free.difference_update(use)
-        self.free.update((birth, s, None) for s in SITES[stage] if s.islower())
+        self.free.update((birth, s, None) for s in self.sites[stage] if s.islower())
         for t, word in self.words.items():
             seen, out, emitted = "", [], set()
             for k, p in enumerate(word):
@@ -91,7 +94,7 @@ class Run:
                 if a in seen:
                     continue
                 seen += a
-                block, stop = table(t, stage, a)
+                block, stop = self.response(t, stage, a)
                 for z in block:
                     if z not in emitted:
                         out.append((birth, z, None))
