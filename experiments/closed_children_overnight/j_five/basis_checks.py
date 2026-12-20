@@ -1,7 +1,7 @@
 """Boundary checks for Corollaries 23.2 and 23.3. Python 3.9+."""
 from itertools import product
 
-from bounded_returns import (G, I, K, P, S, Term, arrow, b, fst, g, lam, normal,
+from bounded_returns import (G, I, K, P, S, Search, Term, arrow, b, fst, g, lam, normal,
                              o, p, require, run, snd, validate)
 from lists_prepare import check, replace
 from replay import J
@@ -36,7 +36,8 @@ def simultaneous():
 def repeats_and_cuts(pure):
     # g and its long expansion denote the same request. 37 > 9 * 2^2.
     eta = lam([S], lambda t: g(lam([o], lambda x: t(x))))
-    duplicates = [(0, ((g, eta)[i % 2],)) for i in range(37)]
+    twice = lam([S], lambda s: g(lam([o], lambda v: s(s(v)))))
+    duplicates = [(0, ((g, eta, twice)[i % 3],)) for i in range(37)]
     require([G], duplicates, 1, pure=pure)
     # The two occurrences of h I have different addresses and depths.
     t = lam([P, S, G], lambda f, u, h: f(h(I), u(h(I))))
@@ -45,6 +46,47 @@ def repeats_and_cuts(pure):
         check(t(*xs), w, True)
     require([P, S, G], rows, 2, pure=pure)
     require([P, S, G], rows, 1, pure=pure, node_only=True)
+
+
+def transport():
+    """Equal tagged classes, including different beta-eta normal forms."""
+    from basis_five import HIT, LABELS, LONG, Q, REPS, Y, hits, request, signature, support, term
+
+    def alternate(key):
+        w, name, a = key
+        hit = HIT[w]
+        y = {'O': lam([G], lambda _: g(K(b))),
+             'C': REPS[w][Y]['C'],
+             'D': lam([G], lambda h: h(K(h(K(b))))),
+             'W': lam([G], lambda h: h(K(h(K(hit))))),
+             'T': REPS[0][Y]['U'] if w else REPS[0][Y]['T'],
+             'U': lam([G], lambda h: h(K(h(K(h(I)))))),
+             'V': lam([G], lambda h: g(lam([o], lambda v: h(K(h(K(v)))))))}[name]
+        return w, (y, hit if a else g(K(p if w else b)))
+
+    def quote(t):
+        return normal(lam([o, G, o], lambda z, h, q: replace(t, {b: z, g: h, p: q})))
+
+    s = Search(30_000)
+    s.types = (Y, o)
+    changed = set()
+    both = []
+    for k in LABELS:
+        w, (y, z) = request(k)
+        v, (u, q) = alternate(k)
+        assert w == v and signature(y, w) == signature(u, w) and hits(z, w) == hits(q, w)
+        assert s.input(w, (y, z)) == s.input(v, (u, q))  # active, erased, shifted
+        if (quote(y), quote(z)) != (quote(u), quote(q)):
+            changed.add(k)
+        for word in (Q, LONG):
+            assert hits(term(word)(u, q), w) == (k in support(word))
+        if k in support(Q):
+            both.extend([alternate(k), request(k)])
+    assert set(LABELS)-changed == {(0, 'C', 1), (1, 'C', 1), (0, 'T', 1)}
+    assert len(both) == 26
+    for pure in (True, False):
+        for rows in (both, list(reversed(both))):
+            require([Y, o], rows, 5, pure=pure)
 
 
 def visits():
@@ -95,8 +137,9 @@ def cuts():
 
 if __name__ == '__main__':
     simultaneous()
+    transport()
     for mode in (True, False):
         repeats_and_cuts(mode)
     visits()
     cuts()
-    print('simultaneous substitution, empty lists, repeats, mixed depths, visits and cuts OK')
+    print('simultaneous substitution, 21 changed representatives, repeats, mixed depths, visits and cuts OK')
