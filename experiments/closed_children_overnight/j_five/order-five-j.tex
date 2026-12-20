@@ -16344,9 +16344,13 @@ side of its own binder.
 
 \item Each copy of a call uses its own
 fixed slot data from the source call.
-Replacing its placements by these packets
-preserves $U_\ell$ for \emph{each} slot
-of that copy separately. The prescribed
+For every generated copy $b$ and slot
+$\ell$ the packet equation gives
+$U^{\rm new}_{b,\ell}=U^{\rm source}_{\pi(b),\ell}$,
+even for several placements of that slot
+or a scan above a join. Thus legality of
+this union follows from the given legal
+source call. The prescribed
 first-index streams give the old probes
 on protected words. A terminal projection
 only takes a prefix on a shortenable word.
