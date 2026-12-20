@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c48028ab33b92688ae9dc4e52d6973add9fe682d/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7cfad0978c589b4be0b48fb1531747ec66cae315/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8510,11 +8510,26 @@ stopping argument.
 \paragraph{What has to agree.}
 Fix the convention, $A$ and a set
 $L\subseteq\mathcal T_A$ of $q$ requests.
-Use any representatives. Choose the source
-coordinate separately for each original index as
-in \sect{sec:returns}. Try all choices. A coordinate
-unchanged by erasure cannot be the sole source
-of a hit. The transport argument in the proof of
+Use any representatives. At the root, group the
+requests by their tuple of dark values as defined
+in \sect{sec:origin}. Try one source coordinate
+per group, in all possible ways. In every member
+of the group the selected coordinate must change
+under erasure, since otherwise the entire trial
+with this source alone would be dark.
+
+This agreement is forced for a common body.
+Consider the successful trial with only its
+chosen coordinate intact for each request.
+Erasure of the other coordinates has not changed
+the tuple of dark values. The surviving written
+occurrence must belong to the chosen coordinate.
+By Lemma~\ref{lem:onesite} all trials in the
+group use the same occurrence, even across the
+two levels. Thus no successful choice is lost.
+Only the coordinate is shared. Keep distinct
+request indices and allow separate menus. The
+transport argument in the proof of
 Corollary~\ref{cor:returns} uses only erasure,
 shift and the head rules here. It preserves the
 specified menus of every successful derivation.
@@ -8643,11 +8658,13 @@ test. The list passes if a source choice gives
 a marked root at $K$. Using the earliest mark
 over these choices gives the least depth at
 this budget. A cycle alone gives no mark. For instance,
-on the two before tuples
-$(I,g\,I,b)$ and $(I,b,g\,I)$ at
-$B_1\to o\to o\to o$ only the first parameter
-can serve both, and its sole child repeats the
-state.
+take the before tuples
+$(I,g\,I,b,I)$ and $(I,b,g\,I,K b)$ at
+$B_1\to o\to o\to B_1\to o$. Their last
+coordinates distinguish the dark tuples, so the
+source choices pass the initial check. Only the
+first parameter can serve both, and its sole
+child repeats the state.
 
 For feasibility alone one can fill an empty
 child with the spare or the ground body of a
@@ -8766,10 +8783,16 @@ already gives a cost at most $R(A)$.
 A different question is whether one term works
 for several lists $L_i$, each at a prescribed cost
 \emph{at most} $K_i$. Its derivations may differ.
-Keep a separate copy of the row set for each list
-and a vector of budgets. Use one common context
-and head. Compare columns over the union with
-list indices attached. The number of rows is
+At the root make the source choice over the
+union of the lists. In particular two copies
+of a request must have the same coordinate.
+A joint witness already has this agreement
+by the argument above, with no change to its
+derivations, depths or charges. Keep a separate
+copy of the row set for each list and a vector
+of budgets. Use one common context and head.
+Compare columns over the union with list
+indices attached. The number of rows is
 at most $\sum_i(|L_i|+K_i)$, so the same finite
 argument applies. At a head, choose legal menus
 separately. For each $i$ require $\ell_i\le k_i$
@@ -8781,6 +8804,18 @@ differ. The copying argument retains every row
 in every component. Thus a joint mark by round $d$
 is equivalent to existence of a common witness
 of depth at most $d$.
+
+For example, put $\omega=g\,I$ before and use
+the type $o\to o\to o$. Take the two lists
+\[
+  \{(\omega,\omega),(\omega,b)\},\qquad
+  \{(\omega,\omega),(b,\omega)\}.
+\]
+Each alone admits a projection at cost zero.
+Their common dark tuple $(b,b)$ would require
+both coordinates at once, so no common term
+exists. With just the shared request twice,
+either single coordinate works for both copies.
 
 Consequently we can compute a smallest collection
 of terms attaining \emph{each list's own minimum}.
@@ -20423,26 +20458,22 @@ checks both sides of the budget threshold before
 and after converting the inside tests.
 \item For \sect{sec:least},
 \pinref{least_tables.py}{\texttt{least\_tables.py}}
-closes callback tests under repeated slot reads,
-checking the resulting tables on typed terms.
+closes tables under repeated reads.
 \pinref{least_budget.py}{\texttt{least\_budget.py}}
-marks states by round, allowing separate list
-budgets on one body. It lifts witnesses into
-the original contexts and rechecks their hits.
+rebuilds the common term and tests each source
+in isolation.
 \pinref{least_checks.py}{\texttt{least\_checks.py}}
-agrees with both earlier searches on 59 cases
-and checks 696 abstract matrices with repeated
-columns. It tests equal children up to $m=4$
-and the mixed discharge budgets for $m=1,2$,
-with typed probes up to $m=4$.
+agrees with both earlier searches on 59 cases,
+checks 696 matrices and tests the two families
+through $m=4$ (mixed budgets through $m=2$).
 \pinref{least_basis.py}{\texttt{least\_basis.py}}
-checks the costs of the two collections on all
-$13{,}184$ accepted lists of the example. It
-tests the two ways of sharing on 558 chains
-through depth seven. The joint search with
-separate menus uses a depth cap of five for
-the three pairs. These tests give no general
-stopping bound.
+compares costs on $13{,}184$ lists and sharing
+on 558 chains. The joint search for the three
+pairs stops at depth five.
+\pinref{least_compare.py}{\texttt{least\_compare.py}}
+checks source agreement, empty lists at 186 types
+and 32 callback tables. It compares 2,208 joint
+searches with all chains through depth three.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
@@ -20760,10 +20791,8 @@ of the word decision and termination.
 For Corollaries~\ref{cor:basis} and~\ref{cor:returns}
 they concern simultaneous replacement, transport of
 a menu across representatives, and counting at a cut.
-For \sect{sec:least} the questions are which
-names can be identified, whether the marks
-recover exactly the feasible costs and depths,
-and when a single term can attain several minima.
+For \sect{sec:least} they concern equal columns,
+cut costs, least depths and shared sources.
 These are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
