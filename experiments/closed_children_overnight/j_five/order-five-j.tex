@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/efd773dd2b7923da4fcd8f6701c6072c075c6411/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0d4b141b596993f4949057728a92747f9ea317da/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8347,6 +8347,28 @@ which forces $h=e$. Restriction to subsets now gives
 five as the least uniform budget for lists at this
 type. This calculation uses the original tagged
 requests throughout.
+
+\paragraph{Why identify initial duplicates?}
+Use $Y=G\to o$ itself as the unknown type.
+There are nine tagged requests. The chain calculation
+for $Y$ over $b$ alone permits only
+$\mathsf O,\mathsf D,\mathsf T,\mathsf U$.
+All four supports lie in that of $\mathsf T$,
+witnessed even in the pure convention by $\lambda h.h\,I$.
+Hitting at $g$ requires the head $h$ and a child,
+so $H(Y)=2$. Since $M_Y=2$, we have $R(Y)=36$.
+
+Repeat the before request at $g$ thirty-seven times.
+One may also alternate $g$ with
+$\lambda s.g\,(\lambda v.s\,(s\,v))$. Their long
+forms differ but their current hit bits
+are both $001$ and both shift to $d$.
+Every successful body starts with $h$. Without
+a fresh test at its sole child, $K(g\,I)$ would
+pass every quiet test there, yet $g\,(K(g\,I))$
+misses. Counting all original copies separately
+would thus require thirty-seven pins at that child.
+With the specified identification one pin suffices.
 
 \subsection{The least bound for these rules}\label{sec:least}
 
@@ -19943,6 +19965,9 @@ concern particular inputs and constructions.
 \pinref{basis_checks.py}{\texttt{basis\_checks.py}}
 tests simultaneous replacement, the empty list,
 duplicate requests and cuts at unequal depths.
+It changes 21 of the 24 tuples to different
+long forms in the same classes and repeats the
+budget test with both versions in either order.
 \pinref{basis_five.py}{\texttt{basis\_five.py}}
 computes the two argument tables by closure and
 checks all 76 pure and 152 spare-allowed bodies
@@ -20266,6 +20291,9 @@ the preservation of earlier comparisons.
 For Theorem~\ref{thm:lists} they concern the
 change of tests, the shared body, application
 of the word decision and termination.
+For Corollaries~\ref{cor:basis} and~\ref{cor:returns}
+they concern simultaneous replacement, transport of
+a menu across representatives, and counting at a cut.
 These are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
@@ -20315,6 +20343,7 @@ at the end is ordinary normalization. That test
 can certify a positive example but cannot justify
 a negative answer at a proposed stopping point.
 
+\clearpage
 \begingroup
 \small
 \begin{thebibliography}{9}
