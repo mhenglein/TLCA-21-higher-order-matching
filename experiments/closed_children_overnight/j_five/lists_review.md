@@ -271,14 +271,13 @@ SOURCE_DATE_EPOCH=1797724800 TZ=UTC RAYON_NUM_THREADS=1 \
 replay and Nanoda. No general list solver or Lean verification of
 Theorem 23.1 is claimed.
 
-## Next check
+## From lists to a bound
 
+The [basis review](basis_review.md) checks the next two steps.
 [Corollary 23.2](order-five-j.pdf#page=86) uses this decision to
-select maximal successful subsets. Check the transition from a
-positive decision to finite representatives and their simultaneous
-use under repeated and nested unknowns in Proposition 2.5.
-[Corollary 23.3](order-five-j.pdf#page=87) then counts rows across
-cuts. Check its duplicate convention and the depth used there.
-Neither count is an input to Theorem 23.1. The separate target
-transfer in Section 25 and the later numerical bounds were outside
-this review.
+select maximal successful subsets. The chosen terms work
+simultaneously even when unknowns nest.
+[Corollary 23.3](order-five-j.pdf#page=87) counts rows across cuts
+after identifying duplicate initial requests. Neither count is
+an input to Theorem 23.1. The separate target transfer in Section 25
+and the later numerical bounds were outside this review.

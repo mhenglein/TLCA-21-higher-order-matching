@@ -304,6 +304,7 @@ not recheck the later estimates for the size of a whole derivation.
 
 The [list review](lists_review.md) checks the composition in
 [Theorem 23.1](order-five-j.pdf#page=84), including empty lists.
-The next step is to check [Corollary 23.2](order-five-j.pdf#page=86)
-on the basis for a whole type. The sharper numerical estimates make
-additional claims.
+The [basis review](basis_review.md) checks [Corollary 23.2](order-five-j.pdf#page=86)
+and [Corollary 23.3](order-five-j.pdf#page=87). They use the
+decision only for yes or no answers. The sharper numerical
+estimates make additional claims.
