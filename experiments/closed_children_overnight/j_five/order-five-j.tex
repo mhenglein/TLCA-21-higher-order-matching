@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5e10edb07ade17c26834f282b1a9a319737a4b90/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/87717f9738e6b8151623242932669ef9066ef0b0/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -6080,7 +6080,11 @@ At any temporary start in the middle of a history, condition
 1 on payments concerns marks born from that time on.
 The earlier births will have actual payments in the copies
 used to supply this start. Conditions on earlier payment
-trees are treated in \sect{sec:successive}.
+trees are treated in \sect{sec:successive}. Here we
+use ordinary intervals with the separate bounded
+scans of \sect{sec:live}. Nothing in this argument
+requires the later variant with end tokens or its
+stronger supply of repeated lists.
 
 Two details about the definition will be used repeatedly.
 First, a common filling can be implemented by placing the
@@ -6127,11 +6131,12 @@ On each word the firsts across its pieces
 are now determined. All its fresh emissions
 stay at their triggering positions. A prefix
 of a projection is still a prefix of the source.
-Use a separate actual later payer in the run
-in which an internal payment is due, with its
-source index. Only the births in that run
-need such payments. At a restart the complete
-supplying copies have already provided for
+For an internal payment use the actual
+later copy of its payer in that run, with
+the source index. Several marks can use it.
+Only the births in that run need such payments.
+At a restart the complete supplying copies
+have already provided for
 their earlier births.
 
 In particular, when a run is supplied first
@@ -7308,13 +7313,18 @@ absence of a join inside $H$.
 
 If there are $j$ possible destination exits,
 $s$ possible type and direction records, $u_0$
-membership and cost bits, and $p_W$ pieces on
-$W$, this gives at most
+membership and cost bits, and $p_W$ real pieces
+on $W$, this gives at most
 \[
                j\,s\,2^{u_0}\prod_W(1+p_W)
 \]
-groups here. The empty record of readings
-and charges still describes a mark. The flag
+groups here. Count the pieces fixed by the
+bounded operations of \sect{sec:prefix}.
+Duplicating input blocks, subdividing gaps
+and inserting emissions \emph{within} such
+a piece never increases $p_W$. The empty
+record of readings and charges still describes
+a mark. The flag
 for having a placement belongs to a receiving
 slot and is preserved for each copied call.
 It is not an additional cost of a mark.
@@ -7335,10 +7345,17 @@ is above \emph{all} of $H$. For $H\ne T$
 the whole contributing subtree has already
 been formed there. The common $\sigma$ and
 the fixed inheritance along this path give
-eligibility. The choice of a slot is made
-once for the representative. Other members
-of the group can have used different slots
-in their old payments.
+eligibility. Use the \emph{whole} operation
+and table of the representative's payer,
+with one choice of its slot and the passing
+selection of \sect{sec:families}. The record
+$\sigma$ need not determine this operation.
+The binding rule of \sect{sec:sites} asks
+only for eligibility, charge coverage and
+strict precedence for the other marks at
+that same slot. They become repeated uses
+and cannot change a probe. Thus their own
+former payers may have used other tables.
 
 For example let $x$ be born in call 1 of $H$
 and paid in call 2. A mark $y$ born in call 3
@@ -7628,6 +7645,57 @@ the request supplies a finite forest on one
 diagram. Induction from its leaves admits all
 its roots. This gives the claimed equivalence.
 \end{proof}
+
+\newpage
+\paragraph{A cut can erase a word and leave a cost.}
+Here is a small test of both constructions
+on abstract word data. Let an inclusion give
+the left bit to $s,g,m$ and the right bit to
+$h$ in another child. The gaps are $s,g,h$.
+The mark $m$ needs a slot of the first kind.
+Copy the list to $sgm\mid sgm$ and take a
+prefix \emph{after} charging the bits.
+Use a passing call $a$ of the first kind at
+$g,h$ to pay $m$. Its first ordered trigger
+emits a mark $n$ of the second kind, once
+on the whole word. A call $b$ of that kind
+pays $n$, using $s$ and another part of $h$
+when $n$ is read. Every call has its own slot.
+
+Omit the original payments in the base.
+Use $bBC$ at $s$ and $aqA$ at $g$, with the
+same lists in both pieces. Capitals denote
+positions for fresh calls. Use separate parts
+of $h$ for their right witnesses. With the
+whole input retained the replay gives
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l}
+  \text{call}&\text{remaining pieces}&\text{unpaid sites}\\
+  \hline
+  a & bBCnqAm\mid bBCqAm & m,n\\
+  b & BCnqAm\mid BCqAm & m,n\\
+  A & BCnqN\mid BCq & n,N\\
+  B & CqN\mid Cq & N\\
+  C & q\mid q & \varnothing
+\end{array}
+\]
+Read the root tests in the row after $b$.
+Here $A$ is before $m$ and $B$ before $n$.
+Call $A$ pays $m$ and emits $N$. Use $B$
+for $n$ and $C$ for $N$. The right reserve
+of $a$ supplied the place for $A$. The left
+spare $q$ for $A$ gives the comparison with
+$C$. Leave this spare empty at the end.
+
+With the empty prefix, the payer of $m$
+still needs its placements at $g,h$ for
+the cost. The sites of the second kind
+still need binders but no placements.
+The \pinref{decision_trace.py}{direct replay}
+checks both schedules at all seven cuts.
+This illustrates the payment rules alone
+without assuming that these particular
+tables arise from an input at $J$.
 
 \section{From the decision to uniform bounds}\label{sec:decide}
 
