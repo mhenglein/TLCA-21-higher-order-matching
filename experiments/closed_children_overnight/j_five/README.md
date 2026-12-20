@@ -7,6 +7,15 @@ positive βη matching at `J = λg.g (λv.v)` for unknowns of order
 at most five? The target itself has order four. Use one simultaneous
 substitution. Occurrences can repeat and nest.
 
+**What changed.** The [two earlier readings](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7876219025)
+asked how one physical filling can work on every reader, and why one
+new birth can lead in only one region. The revision traces each birth
+separately. It keeps divided portions in their own orders and puts
+the full leading group before every competing restart there.
+Two independent Codex readers accepted the repair within their
+[reviewed sections](supply_review.md). The proposed bound is
+unchanged. Full mathematical review and Lean verification remain open.
+
 **Proposed ordinary proof for review.** Sections 2–14 of the
 paper reduce the problem to finite choices and repetitions on
 ordered lists. Sections 15–22 propose a decision for the lists.
@@ -19,30 +28,41 @@ searching for successful bodies. The depth bound and the basis
 size would both be sharp. This covers open and closed pure solutions.
 
 **Proposed sufficient bound for J.** For a type A with l arrows,
-[Theorem 46.1](order-five-j.pdf#page=169) gives **t₃₈₄(65 + 2l)**,
+[Theorem 46.1](order-five-j.pdf#page=178) gives **t₃₈₄(65 + 2l)**,
 where t₀(x) = x and tᵢ₊₁(x) = 2^tᵢ(x). This bounds simultaneous
 local returns across a cut, even across branches. It also bounds
 total rows after identifying duplicate requests and the required
 depth of a solution. The height stays fixed as the type grows.
-The estimate is too large for practical search. The proof awaits
-independent review and has no Lean verification.
+The estimate is too large for practical search.
 
 **How the new count works.** Track each obligation at its first
 position on each piece of a word. Split the pieces into regions.
 If different copies come first on different pieces, one comparison
 can already be settled before working on the remaining pieces.
 For a group read on k ≥ 1 pieces and a uniform bound r on final
-regions per task, [Proposition 47.2](order-five-j.pdf#page=172)
+regions per task, [Proposition 47.2](order-five-j.pdf#page=182)
 uses at most **k! (2r)ᵏ⁻¹** representatives. This is a count of
 representatives in the proof, separate from the total return budget.
 
-The main steps to check are [simultaneous supply](order-five-j.pdf#page=160)
-and [separation of fresh copies](order-five-j.pdf#page=170).
-One fresh occurrence can come early in only one region. This needs
-the order of the actual runs at a split. Keeping just the old order
-of first positions would be insufficient. See the [two orders of
-three names](order-five-j.pdf#page=171) and [why a representative
-can need a different name](order-five-j.pdf#page=172).
+**Read the repair.** Start with [one filling](order-five-j.pdf#page=158)
+and [simultaneous supply](order-five-j.pdf#page=162).
+At a [return](order-five-j.pdf#page=165) the suffix may come first
+inside its own group on another reader. The [enclosing order](order-five-j.pdf#page=167)
+puts that entire group after the requested supply there.
+This matters for [first separation](order-five-j.pdf#page=180).
+See the [two orders of three names](order-five-j.pdf#page=181)
+and [why the representative can change](order-five-j.pdf#page=182).
+
+The [binder test](supply_binders.py) checks 100 typed pairs and
+rejects pooling the same slot number across distinct calls.
+The [restart test](supply_restart.py) checks 53,192 competing readings.
+Reversing the enclosing priority lets one physical birth lead twice.
+The [two-return test](supply_nested.py) catches a surviving token
+from the wrong call in all 48 faulty histories.
+The [saved positions test](supply_layers.py) detects 123 wrong slot
+answers if earlier charges are recomputed after a cut. The [recursive
+test](supply_classes.py) checks a single choice of representative across
+all relevant readers through 681 changes of the lists.
 
 The [first-position test](physical_firsts.py) checks 1,920 scans
 on 640 displays, including saved pieces, stops and invisible costs.
@@ -51,17 +71,17 @@ on 382 groups. Of 252 cases from the two physical examples, 48
 needed finer regions for the comparison. The finite checks cannot
 prove the uniform supply of those regions.
 
-[Proof of payment](order-five-j.pdf#page=173) distinguishes two orders.
+[Proof of payment](order-five-j.pdf#page=183) distinguishes two orders.
 Each piece needs an earlier or equal mark to carry the comparison
 through a join. At payment an earlier slot anywhere in the whole
 word suffices. The [test through two changes](witness_cuts.py) checks
 150,011 final prefixes from 3,600 original pairs of orders.
-[Section 47.4](order-five-j.pdf#page=174) gives the limits of the tests.
+[Section 47.4](order-five-j.pdf#page=184) gives the limits of the tests.
 
 **Earlier arguments.** [Theorem 41.1](order-five-j.pdf#page=154)
-gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=160).
-The [earlier last phase](order-five-j.pdf#page=164) uses a different
-recursion. [Section 45](order-five-j.pdf#page=166) gives the arithmetic.
+gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=162).
+The [earlier last phase](order-five-j.pdf#page=173) uses a different
+recursion. [Section 45](order-five-j.pdf#page=175) gives the arithmetic.
 The [test with two stops](phase_blocks.py) includes legal individual
 choices that give the wrong result on four of five words. The
 [return test](return_blocks.py) checks 225 orders and 2,025 comparisons
@@ -266,7 +286,8 @@ Both arguments are independent of the proposed decision on words.
 Their use to locate the first hard order for these targets depends
 on the decision.
 
-**Status.** Review is pending. No Lean verification of this draft.
+**Status.** The [targeted reviews](supply_review.md) cover part of the
+ordinary argument. The draft has no Lean verification.
 The main questions are replay with changed callback entries, supplying
 positions together across stops, and keeping earlier comparisons
 while copying histories. The draft uses the project's
@@ -279,8 +300,13 @@ Use Tectonic 0.17.0 in this directory. The source includes its
 bibliography and needs no other local files.
 
 ```sh
-SOURCE_DATE_EPOCH=1797638400 TZ=UTC RAYON_NUM_THREADS=1 \
+SOURCE_DATE_EPOCH=1797724800 TZ=UTC RAYON_NUM_THREADS=1 \
   tectonic --untrusted -Z deterministic-mode --reruns 2 order-five-j.tex
+python3 -B supply_binders.py
+python3 -B supply_restart.py
+python3 -B supply_nested.py
+python3 -B supply_layers.py
+python3 -B supply_classes.py
 python3 -B physical_firsts.py
 python3 -B witness_cuts.py
 python3 -B threshold_rows.py
@@ -328,8 +354,8 @@ For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
 For the same type, `threshold_rows.py` gives `t_384(93)` and
-`one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=168),
-[Section 47.4](order-five-j.pdf#page=174) and [Section 48](order-five-j.pdf#page=175)
+`one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=177),
+[Section 47.4](order-five-j.pdf#page=184) and [Section 48](order-five-j.pdf#page=186)
 give the scope.
 
 For a prepared list, run this example from the same directory.
@@ -917,8 +943,9 @@ have a decision argument for the full input format.
 
 These are ordinary mathematical arguments for independent review
 on a worker branch for [issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9).
-The Python checks are bounded. No Lean verification, independent
-review or integration of these results is claimed. Use one atom
+The Python checks are bounded. The [reviews of the repair](supply_review.md)
+cover selected lemmas only. No Lean verification or integration of
+these results is claimed. Use one atom
 of order one, arrows of order `max(1+domain order, range order)`
 and αβη equality. A witness may use its formal parameters arbitrarily often.
 Input occurrences and equality tests are counted separately.
@@ -1029,8 +1056,9 @@ The notes identify the prior results and the steps to review.
 ## Run the small checks
 
 From the repository root, run any linked program with
-`python3 -B`. Here is the scoped suite used on Python 3.9.6
-with the standard library. It includes the parent calibration
+`python3 -B`. The [repair checks](supply_review.md) used Python 3.12.5.
+The older command below covers the entire directory with the standard
+library. It includes the parent calibration
 and skips files starting with an underscore, which are
 imported by the tests. Each script has its own time limit.
 A limit or an exception gives no negative mathematical verdict.
@@ -1049,12 +1077,12 @@ PY
 
 ## Where to resume
 
-Check [the new supply argument](order-five-j.pdf#page=160).
-At a return check that every requested block on both sides comes
-before the blocks supplying the restart. At a join check the same
-reserved parts on the older and newer words. In a smaller task,
-check which earlier comparisons must survive a new choice of copies.
-The calculator alone cannot establish any of those steps.
+Start with the [review record](supply_review.md). Read the
+[order at an exterior](order-five-j.pdf#page=167) together with
+[transport through a join](order-five-j.pdf#page=181).
+For the full decision claim the next step is to check the replay of
+changed callback inputs and both directions of the
+[reduction to words](order-five-j.pdf#page=35).
 
 For [the bound through several passing intervals](successive.md),
 check how an ordinary stop can leave a mark without
