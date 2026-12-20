@@ -26,13 +26,13 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/174d1a7f6fdc66a79b3a75628afc062e4597bee1/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/41d11bb931b1b59f010aca9cac2f79ebba6b59e7/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
   \large A proposed computable bound on simultaneous local returns}
 \author{TLCA 21 research project}
-\date{19 December 2026 \quad Working draft for review}
+\date{20 December 2026 \quad Working draft for review}
 \begin{document}
 
 \maketitle
@@ -54,8 +54,8 @@ arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. A second count gives
 a proposed elementary bound in the type size.
-This is an ordinary proof draft awaiting independent review.
-The new decision and its bounds have no Lean verification.
+This ordinary proof has had targeted AI review only. The
+new decision and its bounds have no Lean verification.
 \end{abstract}
 
 \noindent
@@ -15112,13 +15112,72 @@ in a longer word. Extra active space can be
 left empty. Extra passive occurrences remain
 obligations.
 
+\paragraph{Which positions can have a common filling?}
+Use only the binding rule of \sect{sec:sites}.
+Distinguish the call that \emph{made} a gap
+from the call that \emph{places} a variable
+there. Write $(b,\ell)$ for slot $\ell$ of
+an actual receiving scan $b$. It uses one
+table, copied from $\pi(b)$, one fresh binder,
+one type $B_n$ with $n>0$ and one fixed
+direction vector, including its restrictions
+on inherited colours and shifts. Two scans
+with the same slot number have different
+binders, even if their source call agrees.
+
+At a placement require every constituent
+used to be an available gap part in the
+already formed continuing child of this
+scan. At a saved exit use exactly the
+constituents present in that child there.
+In particular no part born in the sides
+of the scan itself, or at a later step,
+is available. Marks and tokens are excluded.
+All the parts for this placement take
+\emph{the same} $(b,\ell)$. A list of uses
+is first split into such placements in
+common order. A part set aside for one
+use is unavailable for any other use.
+
+There is no type or direction choice
+attached to the producer of a diagonal
+gap. In a ground context with continuation
+$r$ one can put $v_{b,\ell}\,r\cdots r$
+with $n$ copies of $r$. Any direction
+selects the same continuation. The binding
+is in scope at every such part of the
+child. Rename binders freshly before
+copying. At a split the arms can differ.
+That site is a mark and keeps its own type
+and direction requirement. We never take
+a union of such requirements to justify
+a common filling.
+
+For an instruction let $I_\ell$ be its
+disjoint active placements for one slot,
+with specified vectors $u(z)$. Require a
+legal instruction on the specified data.
+In particular the union
+$U_\ell=\bigvee_{z\in I_\ell}u(z)$ passes
+the bit tests and gives the prescribed
+presence and set flags. Use the empty
+union for no placement. Admissibility is
+tested at the slot. A part with only the
+left bit can be accompanied by one with
+the matching right bit at this slot. A
+right bit at a different binder cannot
+help it. These scope and slot conditions
+are part of the input below.
+
 \begin{lemma}[Executing a list of firsts]\label{lem:execute}
-Suppose these firsts give the specified input
-lists, and the packet vectors are the specified
-ones. A finite sequence of common subdivisions,
-unions of disjoint packets, permitted prefix
-cuts and ordinary calls on these lists can
-be executed on the physical positions. The
+Suppose the firsts give the specified input
+lists and the packets give the specified
+vectors. Take a finite legal sequence on
+these data with the scope and slot conditions
+above, using common subdivisions, unions of
+disjoint available packets for one filling,
+permitted prefix cuts and ordinary calls.
+It can be executed on the physical positions. The
 new calls are in bijection with the calls of
 the sequence. Their fresh readings have the
 same triggering pieces and the same positions
@@ -15137,8 +15196,20 @@ all these parts. For a union take minima and
 disjunctions again. These operations also work
 at each saved layer.
 
-For a call replace each placement at a packet
-by the same index at all its constituents.
+For a call $b$ replace each placement $z$
+by placing $(b,\ell)$ at every constituent
+of its packet $P(z)$. On the input layer $t$
+we have
+\[
+ \bigvee_{z\in I_\ell}\ \bigvee_{y\in P(z)_t}u_t(y)
+      =\bigvee_{z\in I_\ell}u(z)=U_\ell .
+\]
+The inner union gives $u(z)$ by hypothesis.
+It holds even if a constituent has no ordered
+reading. Hence the identical receiving table,
+type and direction vector work for all these
+placements together. The slot tests are exactly
+the legal ones, before any loss at this scan.
 The first of an index on a whole word is the
 lexicographic minimum of the piece number and
 position over these placements. Hence the
@@ -15978,12 +16049,56 @@ With $L$ empty neither clip is needed.
 This verifies (i)--(iv) for the return.
 \end{proof}
 
-\paragraph{How an exterior gets its order.}
+\begin{lemma}[Earlier producer on an exterior]\label{lem:exterior}
+Use the construction above on a realization of its
+entrance request, with a single output index for
+the phase. Keep all marks of the phase as passive
+indications until its saved exit. Consider the
+division at which a portion $R$ becomes exterior
+to a continuing run. On piece $i$ let $b_i(R)$
+be the last requested first of the leading list
+of $R$ there, when the list is nonempty.
+
+For every source mark $x$ of this phase read in
+$R$ on $i$, any surviving reading $a_i$ over $x$
+produced by that competing run, including its
+supplying copies and any nested restarts, satisfies
+\[
+          \operatorname{pos}_i(a')\le b_i(R)<a_i
+\]
+for a physical birth $a'$ over $x$ in the
+leading supply of $R$. This concerns readings
+at the saved exit. In particular a terminal
+projection cannot leave $a_i$ without such a
+producer. The assertion holds for any subset
+$X$ of the marks with those readings.
+\end{lemma}
+\begin{proof}
 We record an extra invariant of the recursion.
 A portion called exterior in a smaller problem
 has already been dealt with at a larger one.
 This includes a portion on a reader that also
-sees the new central gap. On each piece retain
+sees the new central gap. The first assertion
+to check is existence in the leading list.
+Use the full list of passive indications,
+including every reading of every mark of $X$.
+None is paid during these runs. The list rule
+takes the entire source portion in its own
+projection. On an ending piece it takes
+precisely the retained prefix there, including
+the end. Thus $x$ is among the requested firsts.
+A complete block realizes it by the source scan.
+At a subdivision it lies in one child. Use
+the leading supply of that child, or the direct
+site itself at an activation. At a return use
+the output guard on the indicated side or the
+new middle supply. This is induction on the
+same construction as (ii), before carrying
+out any later phase. At each step the calls
+are separate. An earlier passive reading simply
+retained at a smaller start keeps its producer.
+
+For the strict comparison, on each piece retain
 the comparison from the step at which the
 portion became exterior. In detail, for each
 nonempty leading list there is a cut in the
@@ -16024,8 +16139,24 @@ already allotted to the run for $V$ there.
 Thus the first positions for the suffix are
 still after the previous comparison. At a
 middle child the complete runs' old outputs
-lose to the whole new front. Priority between
-the new children is the list rule again.
+lose to the whole new front.
+
+In particular let $z_2$ become exterior to
+the problem for $z_1$, two different middle
+children at $V$. For a reading of $x$ in
+$z_2$ the source call is later than $h$.
+On this reader the zero front of $z_2$
+contains first the entire input group
+for $z_2$, then that for $z_1$ (possibly
+with other groups between). Its first
+group supplies $x$ by the smaller schedule.
+A $z_1$ execution can emit there only in
+its own later group. If the reader ends
+in $z_2$, the $z_1$ projection lacks that
+input altogether. A direct end before
+$z_2$ would exclude the source reading
+itself. Thus this newly created exterior
+has a producer as well.
 \item In Lemma~\ref{lem:guards} the only new
 exteriors for the suffix in $M$ are $A,C$.
 The comparison points lie in their output
@@ -16065,8 +16196,19 @@ step. All offers for a use inside the group
 are from that group or lose to these inputs.
 No reader takes an input from the exterior's
 own leading supply to make a new suffix.
-Cuts only delete readings. This proves the
+For an old output of a supplying run use its
+own trigger in that group's complete execution.
+Once made, it is passive. In particular it
+cannot move across the comparison in a later
+restart. A whole-word prefix removing the
+leading occurrence also removes everything
+later on that piece and all later pieces.
+Thus for any surviving competing reading
+the earlier producer survives. If $R$ has
+no requested first there, there is no such
+source mark to consider. This proves the
 induction for arbitrarily nested restarts.
+\end{proof}
 
 For example let a single site of the new
 suffix be read in $M$ and also in $R$. It
@@ -16140,6 +16282,175 @@ fresh births after composition. In particular
 the location of a later unused constituent
 cannot furnish an earlier new trigger.
 
+\paragraph{Admissibility for every repetition.}
+We check that none of these applications
+of Lemma~\ref{lem:execute} assumes a new
+choice of table or an extra variable in
+scope. At each input use genuine unused
+parts of the current child. For every
+active label require the prescribed vector
+on its packet, and allocate different uses
+disjointly. The direction and type data
+of a mark are those of its own source
+even on colours that lose its reading.
+Induct in the order of construction.
+
+\begin{enumerate}
+\item At a bounded leaf use the actual gap.
+Subdivision gives identical vectors and
+leaves the parts in the same child. The
+ordered partitions of \sect{sec:blocks}
+only allocate copies. At a list of portions
+give each run distinct numbers. Offers
+for one $(z,j)$ come with the vector of
+$z$ on this layer. A union of any positive
+number of them has the same vector by
+idempotence. No call is shared by taking
+this union. The receiver of a later use
+is one scan above all the runs. For the
+extra subdivision in \sect{sec:exposeall}
+the two parts are copies of the same input
+gap, with the same vector.
+
+\item At $V$ all fronts are actual spare
+parts at the stated start in the complete
+copies. The zero part and the $s_d$ part
+for a middle gap are copies of that gap.
+During the rest of the complete executions
+no scan selects these parts. They retain
+their sets and costs. At a return the two
+inputs of an inserted run can even come
+from \emph{different source calls}. The
+inserted central key uses a part at the
+starting gap and a part at $v$. The two
+vectors agree by the signature test.
+All other exterior inputs use their own
+copies. For the restart each indicated
+side, middle or exterior front is a copy
+of the same current gap $z$ or a packet
+already representing it. Each gives $u(z)$.
+The later use is in a fresh scan of the
+suffix above the complete copies. This
+is where it is essential to use the
+receiving slot and not a slot of either
+producer. No insertion reaches into the
+side of its own binder.
+
+\item Each copy of a call uses its own
+fixed slot data from the source call.
+Replacing its placements by these packets
+preserves $U_\ell$ for \emph{each} slot
+of that copy separately. The prescribed
+first-index streams give the old probes
+on protected words. A terminal projection
+only takes a prefix on a shortenable word.
+It removes no placement from the common
+filling, even if it loses the last reading
+of that placement. Thus it changes neither
+the legality of that union nor the protected
+inner tests that determine new memberships.
+The newly available gaps again have the
+prescribed data. No gap can be obtained
+from a stop token.
+
+\item At a join keep the independent
+typed binders inside the children. Only
+unused parts in the resulting child can
+be used in common by a later scan above
+the join. They are in its scope. The
+sets and additional bits for the packets
+are verified below. A mark keeps the
+restriction of the same parent directions
+to each child test. The original common
+choice still works, since no test is added
+and all its original colours were kept.
+At a saved use check scope in that
+snapshot, as detailed next.
+\end{enumerate}
+
+These checks depend on no upper bound
+on the number of inputs in a group.
+Composing substitutions of packets uses
+associativity of union on disjoint parts.
+An actual index always belongs to the
+single scan using those parts. At an old
+payment node that scan uses the original
+node's table, with fresh binders for this
+instance of the node.
+
+\paragraph{Which actual probe supplies the end?}
+We check a stronger invariant for every
+terminal word separately in the \emph{same}
+execution. An inherited protected $p$ stays
+the endpoint throughout. It needs no new
+token. In the other $p$ case, let $h$ be
+the source call of the final token on $W$,
+$i$ its triggering piece and
+$\gamma=(\ell_1,\ldots,\ell_q)$ the ordered
+list of distinct indices through the first
+stopping probe. Here $q>0$. Retain the
+trace to that placement, including its
+ancestors until they are opened. We claim
+that some actual copy of $h$ uses exactly
+$\gamma$ through its stopping placement
+on $i$ and produces the last token on $W$.
+
+At the producing instruction order the
+placements of each index by piece and then
+position. By Lemma~\ref{lem:execute} their
+minima on the retained prefix have precisely
+the source order. Retaining the trace
+through the last trigger retains every
+earlier first of this copy on the word.
+Removing an earlier piece while keeping
+$i$ is forbidden. No placement of another
+copy is an index of this instruction.
+The table is fixed, so all shorter probes
+pass and the probe at $\gamma$ emits the
+same final block with an actual token for
+this copy on $W$. A repeated placement
+cannot replace that probe.
+
+To see that one such copy is retained,
+follow the end in the construction.
+At a list take its terminal portion's
+leading group. All other runs omit that
+portion on $W$ and pass on the earlier
+prefix. At a direct activation ending at
+the token take zero. If the trace goes
+into a middle gap, retain its front in
+zero and follow the terminal child in
+the new suffix. The call $h$ is strictly
+later in the source than the creation of
+that gap. At a return the same strict
+inequality holds at $v$. Keep the left
+insertions through $c$, then follow the
+terminal trace in the new front of $M_c$.
+The right runs and $\epsilon_d$ omit $B$
+on this reader. An end on a side would
+preclude this return. Each replacement
+front is before the old contents, hence
+available even after a temporary stop
+in them. Clipping through the front can
+remove that stop. Only a new, actual stop
+can finish this trace. The construction
+ends at a direct trigger by the descent
+proved above.
+
+A stop discards the remaining suffix.
+Thus a later probe cannot place anything
+\emph{after} the token on the word. Later
+passing insertions before it retain it.
+An earlier stopping insertion removes it
+and starts the replacement case just
+described. In the final leading run the
+prescribed trace goes all the way to exit,
+so no such further stop occurs. There is
+exactly one final token on this word. For
+an allowed miss only the specified prefix
+is required. A cut to the empty prefix
+cannot create a token.
+
 \paragraph{Old and new reservations.}
 Use the elementary subdivision of
 \sect{sec:once} at the earliest layer where
@@ -16189,6 +16500,56 @@ reservation on all layers, with no choice
 of separate witnesses to be assembled
 after the fact.
 
+\paragraph{Keeping the same physical reservation.}
+For one change of history fix a reservation
+$r$ and its first required snapshot $S$.
+First compute every requested subdivision
+backwards. In the forward realization freeze
+at $S$ its disjoint family $P(r)$ of actual
+parts, including any unused representatives.
+Give a separate part to each use in the
+finite payment forest. When a reference is
+needed just before the added placement,
+leave room for both as one block of this
+part. They have identical incidences in
+the base. No base cut splits this block.
+The added placement is made only after
+the base is fixed.
+
+Induct on the intervening instructions up
+to the common final display.
+\begin{enumerate}
+\item A base placement or a new subdivision
+works on disjoint space. It neither selects
+nor subdivides a frozen part. In particular
+restoring a suffix does not use the reference
+of its supplying run. Saved lists retain
+the same parts without new emissions.
+\item A live cut keeps or loses a whole
+reading of the block. Its saved reading
+and past bits do not change. Ordered
+subdivision elsewhere and insertion cannot
+exchange it with a preceding part. On the
+retained prefix, taking the first over
+$P(r)$ therefore commutes with this cut.
+\item At a join keep the same physical parts
+on the retained child pieces. Their images
+are identified by the contributing piece,
+with the support and added costs computed
+below. At every later snapshot use exactly
+the members of $P(r)$ there. No new member
+is admitted on a later layer.
+\end{enumerate}
+For a further change of history each
+frozen part is a distinct source part.
+Allocate all its replacements again at
+the corresponding $S$ before the new
+forward continuation. Their disjoint
+union represents $r$ throughout that
+continuation. This is replacement between
+histories. There is no refinement of a
+frozen part during one continuation.
+
 \paragraph{Joining.}
 For each actual child take one joint request
 on \emph{all} of its tests. Several uses of
@@ -16223,6 +16584,23 @@ minimum of these same pairs. It cannot add
 an earlier pair by using different constituents
 on different pieces. Retain the separate
 piece firsts for subsequent comparisons.
+
+In particular consider any one old passing
+selection on the saved layer with all its
+reservations. For each slot take this minimum
+over its entire reservation family. Delete
+infinite values and sort the finite values.
+This gives exactly its old first-index list
+on the whole word. Indeed each piece keeps
+the order of the firsts of all these reserved
+positions \emph{together}. The slot unions
+are those of the same parts. The receiving
+table therefore sees its old row. A passing
+selection stays passing, including on a
+word ending at a token. For a new base scan
+the same calculation applies to its specified
+input list, through the stopping index when
+the list stops.
 
 For a new support bit on a list $W$, its
 value on the union is the disjunction of
@@ -17084,7 +17462,7 @@ other piece. In particular if a reading
 is assigned to an old exterior $R$ at
 a key or return, go back to the division
 where $R$ first became exterior. The
-exterior invariant of \sect{sec:manyreturn}
+earlier producer of Lemma~\ref{lem:exterior}
 puts this reading after the last required
 first of the departing portion there,
 even when the same birth wins in $M$ and
@@ -17463,10 +17841,28 @@ one atom. This proves the proposed bound.
 
 \subsection{Checks on finite histories}
 
-The three programs below test different
-parts of the argument. They take finite
-word tables or lists as data. They do not
-derive those data from matching equations.
+The four programs below test different
+parts of the argument. The first includes
+typed terms. The others take finite word
+tables or lists as data. They do not derive
+those data from matching equations.
+
+\paragraph{The receiving binder.}
+\pinref{supply_binders.py}{\texttt{supply\_binders.py}}
+normalizes two diagonal variables used
+under different local binders. For all
+100 pairs of arities and directions through
+arity four the two branches have the
+prescribed order. Swapping the order in
+just one branch is detected in all cases.
+The two directions at a binary split also
+give different results. In a separate
+test with two packets of two parts each
+and one bit implication there are 256
+input vectors. Pooling slot zero of two
+different calls falsely accepts 72. Using
+later parts to pass the earlier test for
+one call falsely accepts 36.
 
 \paragraph{Three stages of a restart.}
 \pinref{supply_restart.py}{\texttt{supply\_restart.py}}
@@ -17913,9 +18309,15 @@ the lifts at a later interval. A failure in either
 direction of the word calculation would affect
 the proposed decision, hence the computability
 claims. The finite tests cannot exclude such a
-failure. Codex produced this draft and the
-experiments. The new proofs await independent
-mathematical review and formal verification.
+failure. Codex produced the draft and the
+experiments. The \issue{7876219025}{two earlier
+readings} questioned simultaneous supply
+and first separation. The revision separates
+physical births, tracks each receiving binder
+and proves a comparison on inherited exteriors.
+Independent Codex reviews of selected steps
+are recorded with this draft. The full argument
+awaits mathematical review and formal verification.
 The Lean results cited below concern previous
 project work only.
 
