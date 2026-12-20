@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7079f48c45b93ff563c5e227210c65139f2f23f7/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/af379e9345ca3c35704ca083f592047d4edc7f3c/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -53,8 +53,13 @@ only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
-budgets on families of any list size. A second count gives
-a proposed elementary bound in the type size.
+budgets on families of any list size. With $m\ge2$
+binary slots, some lists need exactly $2\cdot m!$ calls
+on a branch. If all slots ignore their right
+arguments we obtain the exact worst length for
+every number of slots and requests. A second
+count gives a proposed
+elementary bound in the type size.
 This ordinary proof has had targeted AI review only. The
 new decision and its bounds have no Lean verification.
 \end{abstract}
@@ -229,8 +234,12 @@ decidability argument. We do not use its
 size estimate, unfolding or extraction. Padovani
 \cite{four} proved decidability through order four.
 Tsukada \cite{tsukada} first proved undecidability
-at order five. The project has a separate queue
-construction with the fixed target Church two
+at order five. His Theorem~1.6 uses simultaneous
+positive equations with a ground constant $a$,
+a unary constructor $c$ and targets $a,c\,a$.
+His Corollary~1.7 also gives single equations.
+The project has a separate queue construction
+with the fixed target Church two
 $\lambda f\,x.f\,(f\,x)$, one atom, no constants
 and one repeated unknown \cite{queue}. A defect
 in a proposed positive argument alone would
@@ -456,7 +465,19 @@ levels with representatives, tests, order and shift.
 Write $A=A_1\to\cdots\to A_n\to o$. Besides the
 leading parameters, only ground variables can be
 bound in the long body. Each argument of a head
-has order at most two. Let $s(B)$ be the full model
+has order at most two. Indeed
+$\ord(A_i)\le3$ for each leading parameter.
+Each of its arguments therefore has type
+$B_s=o^s\to o$, and a long argument binds
+only its $s$ ground inputs. The same holds
+for the argument of $g$. Induct down the
+body, since a ground input adds no arguments.
+This argument applies to a supplied head of
+order at most four. In a prospective answer
+of order five the local binders may instead
+have types $B_s$.
+
+Let $s(B)$ be the full model
 size, with $s(o)=3$ and $s(B\to C)=s(C)^{s(B)}$.
 Use
 \[
@@ -581,6 +602,17 @@ parameters to replace every $b$ in a witness,
 renaming binders first. Under every assignment
 $b$ is least, so every hit remains a hit. This
 removal is made on the original lists.
+
+For example, at $A=A_1\to\cdots\to A_n\to o$
+write an inhabitant as $\lambda\vec x.N$
+and a spare answer as $\lambda\vec x.M$.
+After matching the leading parameters, use
+$\lambda\vec x.M[b:=N]$. At every replacement
+the free variables of $N$ are in the leading
+block, and any further binder of $M$ is
+fresh for them. This needs no closed term
+of type $o$. Spare symbols used to define
+the \emph{tests} are unchanged.
 
 \section{What the bound must count}\label{sec:returns}
 
@@ -726,7 +758,12 @@ the selected copy.
 The selected subterm now has form $M_j\,\vec V$,
 where the $\vec V$ are dark except for surrounding
 bound variables $\vec z$ in the original body of
-$y$. All these variables are ground. Normalize
+$y$. All these variables are ground by the
+spine calculation in Lemma~\ref{lem:finite}
+applied to the \emph{supplied} term for $y$.
+The slot binders in the syntax of the unknown
+are already accounted for in the assigned
+callbacks. Normalize
 this subterm with $\vec z$ still free. A head
 $b$ or a $z$ would remove every source from the
 whole expression, which is impossible. Inside
@@ -997,8 +1034,11 @@ on these assignments
  \ \simeq\
  Y\,(\lambda\vec f.x\,A\,B[\vec h:=\vec f]).
 \]
-Each block is fresh for the opposite child. A
-projection chooses the same child. If $x$ is
+Each block is fresh for the opposite child.
+The classification of $B_s$ after
+Lemma~\ref{lem:relation} exhausts the possible
+actions of an older binary slot on denotable
+arguments. A projection chooses the same child. If $x$ is
 constant the right callback is constant on all
 tests and productivity applies. Iterate this
 identity. Finally at a repeated query keep just
@@ -2814,6 +2854,15 @@ variables in these instructions and the lengths
 of words, the shapes form a computable finite list.
 \end{lemma}
 
+In this list a whole diagonal word is one
+unspecified gap. A split records its type
+and the permissible directions on the
+finite rows. Neither instruction enumerates
+identities of older binders. Those come from
+the later scope and payment construction.
+The query instruction uses the independent
+projection decision cited above.
+
 \begin{proof}
 Normalize the expression separately at each row,
 leaving the older variables free. Each result
@@ -3287,6 +3336,26 @@ A $p$-stop becomes a $b$-stop. Any needed final
 $p$ from such a stop would have distinguished
 that step. The argument is on probe words with
 site names free, before their eventual filling.
+
+Explicitly write $E_0=E[p:=b]$ at the
+operator. The test callback
+$\lambda\vec v.\pi(\vec v)\,z$ has no $p$.
+Hence its open probe for $E_0$ is the probe
+for $E$ with $p:=b$. This follows by
+substitution in the conversion to the long
+word and includes nested callback uses and
+their arguments. With $z$ and all site names
+free, the word has only unary heads followed
+by $z,p$ or $b$. The substitution changes
+only the endpoint $p$. By induction on the
+encountered indices the two scans therefore
+emit the same firsts and stop at the same
+position, or both pass and inherit the child
+endpoint. Inducting up the interval, a new
+endpoint replaces the previous one completely.
+Only a last such supply, or the passed input,
+can account for a final $p$. The actual child
+is not subjected to the substitution at $E$.
 
 We can therefore use ordinary intervals with
 all stops ending at $b$. Protect every before
@@ -4631,7 +4700,17 @@ stages than $x$. This follows for the selection from its
 first proof. For a recorded graph use the proofs required
 before the colour was admitted. Inherited edges were
 recorded already at an ancestor. The held keys have not
-been counted twice. Apply induction to this smaller display.
+been counted twice. In particular, a later
+shorter proof of an edge is not substituted
+for the one available at first admission.
+Fix all the restoration paths in that
+recorded graph before making the induction
+call. They use finitely many copies of these
+earlier proofs. Execution below only uses
+these reserved positions, ordinary operations
+and bare subdivisions. It never requests a
+fresh expanded key of the removed stage or
+higher. Apply induction to this smaller display.
 Produce the selection and fire the main activation, leaving
 the separate edge resources unused.
 
@@ -4812,7 +4891,21 @@ emitted there, on just those readers seeing it first there.
 A split also gives separate children. Each site with traces
 is a centre. Write $S$ for its readers, $L\ne\varnothing$
 for the readers traced here, and $F=S\setminus L$ for the rest.
-The sets $L$ of different centres are disjoint. Their $S$
+The sets $L$ of different centres are disjoint.
+
+Concretely, at an emission a successor
+site records the old physical placement
+site, \emph{one} emitted name and exactly
+the subset seeing its first emission at
+that site. The support of the old placement
+alone does not define this new site. If
+two traces choose different children the
+group splits, even when they used the
+same placement. If they all choose one
+child but some old reader does not see
+that child's first emission here, the
+support strictly decreases. The same rule
+uses a child number at a subdivision. Their $S$
 can overlap. Along any trace readers can only be lost. A
 group of traces can only split. Thus at most
 \[
@@ -4877,7 +4970,13 @@ on $S,F$, with $B$ final on $L$. They have primary offers
 on $S,F$ respectively and no additional readings within
 $S$. On each outside track both specify the same absence
 or liability through an entry of $R$. Call this finite
-information the control. An empty $H$ needs no offer.
+information the control.
+
+It is a profile of the two current lines
+relative to the fixed entries $R$ on the
+outside readers. Neither the length of
+the run nor any index in a list of earlier
+records belongs to this profile. An empty $H$ needs no offer.
 
 Compute $\Pass$ with these and the earlier entries.
 Use a bounded selection with one placement $x$ at $B$
@@ -5046,6 +5145,66 @@ ending at the right control, with its script on actual
 record lines. The activation can wait after this path.
 When the control is restored use its own earlier
 records and the new current pair.
+
+\paragraph{What may depend on the other sign.}
+A displayed event may need \emph{both} signs
+in its witnessing script. Give it a private
+copy of the entire earlier display of that
+witness. For each distinct displayed key take
+the recorded proof of its colour at first
+admission. Group all requests at that key
+together. Expand all the proof's selection
+premises, including hidden premises at minima.
+Keep every equality and order of this expanded
+comparison within the witness. The finite
+request it makes on the two lists uses colours
+of smaller stage. Apply the induction hypothesis
+to the whole of that request, starting from
+the current control and ending at the required
+input control. Connecting walks use the graph
+on $D$ alone. They need no event from a later
+list. The result is one finite enabling path,
+including all of its own positive and negative
+prerequisites.
+
+Why can this copy be private? The colour
+names only the classes in
+Table~\ref{tab:signs}. It does not name a
+previous exposed key. In the new production
+the inputs of the selection are consumed,
+and its side outputs have fresh identities.
+A request to the display that uses the same
+earlier colour is a separate request, even
+if the original path used one event for
+both purposes. All ties among \emph{exposed}
+uses of a key are kept at its own event.
+The internal proof and an external request
+cannot prescribe sharing the same consumed
+input. Copies on $D$ use disjoint portions
+of one joint demand as in
+Lemma~\ref{lem:production}. Inside an
+enabling path ignore the older records
+already inserted in the space, keeping
+the distinguished entries of $D$ and the
+current pair. Their order comparisons still
+hold, by the edge persistence above.
+
+In particular a positive event may depend
+on a negative event of an earlier stage,
+but that negative event is executed \emph{within}
+its enabling path. It need not wait for
+any visible negative event of this stage.
+If a negative activation waits, keep its
+private earlier records. Returning to its
+input control replaces just the temporary
+pair at the space. All earlier records stay
+on their respective sides and retain their
+orders. The script uses the new pair, with
+the same control and fresh positions in its
+two lines. No other activation uses this
+private input. Thus the induction orders
+the prerequisites by smaller stage, even
+when their signs alternate arbitrarily.
 
 Count each demanded key once. Schedule the events
 as follows, using connecting walks as necessary.
@@ -5404,6 +5563,48 @@ old inclusion. Keep the analogous data separately
 on each snapshot, using just the parts then present.
 Marks are individual obligations and never belong
 to $C_x$.
+
+\paragraph{One receiver for a common use.}
+Keep the origin of each physical part in the
+unexpanded syntax tree. The following invariant
+specifies which occurrences can be grouped.
+At an upward boundary of a subtree all its
+residual genuine parts still have their origins
+in that subtree. A common use is a future
+instruction on that boundary. Subdivision
+partitions its parts for different instructions.
+At a receiving scan $v$ the instruction is one
+pair $(v,j)$, before adding the side sites of
+$v$. Apply that very pair to every constituent.
+The declared type and the full inherited vector
+of directions are those of $j$ at $v$. No
+diagonal gap imposes its own conflicting choice
+of direction. The slot must have positive arity.
+The fixed historical tests on the union of its
+placements still apply.
+
+This invariant follows by induction on the
+operations of \sect{sec:sites}. A cut loses
+readings only. Splitting keeps the origin.
+A minimum at a boundary groups just the
+still available parts there. At a join the
+union of the child records lies in the joined
+subtree. It can first be used in common by a
+receiver \emph{above} the join on the continuing
+path, never by a receiver in just one sibling.
+At $v$ every such input part is in its continuing
+child. Fresh side sites can enter only the
+output record. Copied histories use their
+actual receiving occurrence, with fresh binders
+in each copy. Pieces in saved records are
+comparisons for that same use and do not give
+another binding site. Reversing this induction
+gives exactly the gap words in the scope lemma.
+Thus unrelated origins can share a future
+letter when that letter is in scope at every
+one of them. Equality of names or of local
+slot numbers across two independent receivers
+is never a rule for sharing.
 
 We can do all the work inside the interval on
 separate parts, taking the stated minima on the
@@ -6596,6 +6797,66 @@ They give no bound on the length of the lift.
 Their purpose is to bound how many distinct
 representatives suffice \emph{after} making it.
 
+\paragraph{Order under iterated installations.}
+To state the induction precisely, compare blocks
+on \emph{one} reader at a time. At a division
+record the consecutive portions assigned there,
+their priority order and the input occurrence of
+each used part. Read the same block order on
+every reader of a shared region, with its own
+order inside the blocks. At each division
+protect the following facts.
+\begin{enumerate}
+\item A retained output reading descends
+from a triggering position in its allotted
+portion. In a common filling take the first
+trigger there, keeping all physical parts
+for incidence and payment.
+\item Where a leading group supplies a portion,
+all competing readings from later blocks
+are absent or after the entire leading group
+in that portion. An end discards a suffix
+there, together with every later block on
+that reader.
+\end{enumerate}
+Subdivision replaces one input by consecutive
+parts. A projection removes a suffix, leaving
+the same inequalities among survivors. A scan
+replaces the first triggering position by its
+block. Any competitor inserted at a later
+position is still beyond the entire earlier
+block. A repeated index cannot move this
+emission to the later position. If the
+earlier position was lost by a cut, every
+later position on that reader has gone too.
+The other readers still make their own tests.
+
+Induct now on the number of nested divisions.
+For disjoint runs the preceding argument
+applies directly. At a key use the designated
+middle parts of copy zero and the separate
+priority groups outside, as in
+Lemma~\ref{lem:key}. At an interior start
+use the actual $A,M,C$ orders in
+Lemma~\ref{lem:return}, with the added suffix
+at the front of $M_c$. These two arguments
+supply the new division from the old one,
+including the exterior portions. Apply the
+induction hypothesis within each allotted
+block. Its descendants cannot cross an old
+division, so the old leading group still
+wins as a whole against the old competitors.
+This asserts no order between two losing
+copies and no common priority for two
+different regions. On going past the interval,
+restrict firsts to the contributing pieces
+and concatenate in occurrence order. Take
+the firsts of a repeated index across that
+concatenation. No step compares keys on
+opposite sides of a join. This proves the
+claimed preservation for every finite
+nesting on the same joint demand.
+
 \section{Bounding the first payments}\label{sec:count}
 
 Take any group $X$ of mark identities born during $H$.
@@ -6826,6 +7087,32 @@ removed. No region on tracks outside $S$ changed.
 Minimal rows of $Y$ were minimal in $X$. Thus all
 its counted signatures belong to the original list
 \emph{excluding} the starting signature. Use $b-1$.
+
+Here is the set subtraction explicitly.
+Write $s_0$ for the signature of the
+\emph{parent's} start and $\Sigma$ for its
+counted set, including $s_0$. In this case
+no later qualifying gap of the parent has
+signature $s_0$. The new start $h$ is itself
+a later qualifying gap. The same is true
+of every later gap counted in the child,
+by the preceding minimality and path argument.
+On the exterior keep each such gap's \emph{own}
+label, regions and absences. They are unchanged
+when that gap is viewed in the parent. They
+need not agree with those of the parent's
+starting gap. Thus
+\[
+    \{s(h)\}\cup\{\text{later signatures counted
+         in the child}\}
+      \subseteq\Sigma\setminus\{s_0\}.
+\]
+This allows repetitions of $s(h)$ in the
+child. Its own counted-return case remains
+available. In the parent's return case below
+one first changes the start without a decrement,
+then applies exactly this subtraction at the
+new no-return start.
 
 Apply argument 3 of \sect{sec:orders} to combine these
 answers and then solve the mixed assignments, at most
@@ -7114,6 +7401,42 @@ original chronology. The copies need not be
 ordered globally by this chronology. They have
 their own actual internal payments as in
 Definition~\ref{def:lift}.
+
+\paragraph{Why the common next index exists in coverage.}
+Before grouping any births, attach to each
+original ordinary call $a$ and each of its
+mark sites $s$ the actual pair $(a',j)$
+paying that site in the given successful
+schedule. The first coordinate can be a
+bounded step. Families here are fibres of
+the call map to $a$. Initially they are
+singletons. For each internal copy, condition
+1 of Definition~\ref{def:lift} gives a later
+paying copy with that very source and index.
+For an external payment it keeps the same
+future receiver and index. On composing lifts
+compose the maps on calls, retain the site
+number, and apply this assertion twice. A
+projection can delete a reading without
+changing either assignment. At a join
+keep the origin of the site in its own
+child. The subsequent receiver is on the
+fixed continuing path. This proves by
+induction that even distinct copies winning
+on different words have the same original
+next pair. Ranks are the original chronology
+of these pairs.
+
+When we later group \emph{births} for first
+labels we may change their first payer.
+The family used to reproduce a selected
+payer is still its fibre, never the union
+of all payers of that group of births.
+The induction just given applies to the
+new mark sites of the reproduced call by
+following the old pairs. This is why no
+payer identity has to be bounded as a
+field of the first-label group.
 
 \paragraph{Which reservation is used?}
 There are two constructions with opposite
@@ -8905,7 +9228,7 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
- \tfrac32\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
+ 2\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
  \quad(m\ge2).
 \]
 The computation of the exact maximum uses
@@ -9224,13 +9547,362 @@ and eventual $\tau y$ are necessary. Use their
 two-block tree above with the same initial tests.
 For $B$ alone use one block ending in $y$.
 
+\subsubsection*{Four calls for two slots}\label{sec:fourprefix}
+
+In fact even three calls do not always suffice at
+$m=2$. Keep $A,C$ and put
+\[
+ \bar G_d(c)=K_2\bigl(g(\lambda p.c[K_2p,d])\bigr),
+ \qquad T(c)=K_2(c[R,D]).
+\]
+The other supplies we will use are
+\[
+\begin{aligned}
+ U(c)&=c[T(c),\bar G_L(c)],\\
+ V(c)&=c[T(c),K_2(c[\bar G_R(c),L])],\\
+ W(c)&=c[K_2(c[R,E]),K_2(c[D,R])].
+\end{aligned}
+\]
+Letters in this display name rows, with $U$ distinct
+from the type $U_m$. Each row applies its callback
+directly at the root, so is productive, also after
+shift. We first use just $A,C,V,W$. In binder
+order $i<j<k<h$ take the tree
+\[
+ x_i\,[y_i]\,
+ \bigl(x_j\,[y_i]\,
+     (y_k\,[x_k]\,(y_h\,[x_k]\,[y_i]))\bigr).
+ \tag{F}
+\]
+Here $[z]=z\,b\,b$ as before. On $A,C$ the two
+earlier calculations stop at a left child of $x_i$
+or $x_j$. On $V$ the two $x$'s install $(R,D)$.
+At $y_k$ we install $(\bar G_R,L)$, using the
+callback of block $k$. The left child $x_k$ now
+enters $g$, installing $(K_2p,R)$. At $y_h$ the
+same left turn as at the first $y_k$ reaches
+$x_k$ with its pin intact. On $W$ the two $x$'s
+install $(R,E)$, the two $y$'s install $(D,R)$
+and the last $y_i$ answers. The fifth row $U$
+also succeeds. Its first $y_k$ puts $(K_2p,L)$
+in force under $g$ and its left child answers.
+
+\paragraph{Excluding three blocks at two slots.}
+Prune. On $A,C$ the root and the first query on
+the left are forced to be $x_i,y_i$ as before.
+Compare the right restart under $g$ on $C$ with
+the right restart on $V$. At $i$ they have
+$(R,K_2p)$ and $(R,D)$. As $V$ loses at $y_i$
+and $C$ loses at every other $y$, the first query
+on the right must be some $x_j$, $j\ne i$.
+On $V,W$ both these blocks now project right.
+Whenever either is initialized again, its $x$ is
+encountered before its $y$, installing $(R,D)$
+on $V$ and $(R,E)$ on $W$.
+
+Suppose there is at most one other block $k$.
+On $V$ a first $x_k$ would disable the last
+possible source, so we must reach $y_k$ first.
+With $y_k=L$ we can get a $g$ only at $x_k$.
+Both earlier $y$'s lose and all three queries on
+the way here have already been used on this path.
+Thus the left child must be $x_k$. Now $V$ under
+$g$ and $W$ both go right at $y_k$. Their first
+two blocks still have the stated behaviour, even
+if $k$ was older and rebuilt them. On the right
+of $y_k$ only $x_k$ can answer on $V$, but $W$
+loses at $x_k$. A spare leaf loses too. This
+contradiction proves $\delta_2(A,C,V,W)=4$.
+
+Every deletion allows three blocks. With $W$
+deleted, replace the subtree at $y_h$ by $[x_k]$.
+With $V$ deleted, use $x_i\,[y_i]\,[y_i]$.
+With $C$ deleted, omit $x_j$ and its left child
+from (F). With $A$ deleted, make the same omission
+and replace the left child of $x_i$ by
+$x_k\,[y_k]\,[y_k]$. On $C$ this inner $x_k$
+first installs $(L,G_R)$, then $y_k$ enters $g$
+and the right child of $x_k$ reads the pin.
+The other two rows stay on the right of $x_i$.
+The shared binder $k$ can be used in both branches.
+
+\paragraph{Four blocks per ordered prefix.}
+For every $\tau$ above use all five rows
+$A,C,U,V,W$ with exactly the same segment
+tests, including $R$ in the matched coordinates
+of every nested tuple. We claim that on the
+one rightmost path there must be at least two
+blocks starting with $\tau x$ and at least two
+starting with $\tau y$. The first two follow from
+the comparison of $A,C,B$ above, replacing $B$
+by $V$ only up to the forced $x_j$. This uses
+just its $(R,D)$ after $x_i$. No later behaviour
+of $V$ entered that comparison.
+
+\paragraph{Induction up to the first left turn.}
+Fix this $\tau$. Use the restart rule above,
+reading each tuple with its own $h_r$. The
+state of a block \emph{before} a turn is one
+of the following. A pair in the table shows
+only the $x,y$ fields. Its other fields are $R$.
+\[
+\begin{array}{c|ccc}
+ &U&V&W\\ \hline
+ s\text{ a proper segment}&F_s&F_s&F_s\\
+ \mathrm{skip}& R^m&R^m&R^m\\
+ \mathrm{ready}&F_\tau&F_\tau&F_\tau\\
+ \mathrm{used}&(R,D)&(R,D)&(R,E)
+\end{array}
+\]
+The three $F$'s have the same stage, with
+their own row at completion. A fresh block
+starts at the empty segment, already ready
+when $\tau$ is empty. We compare runs at
+tree queries, including the first query of
+every new scan. We assume they all succeed.
+Until the first query of a ready $y$ they
+are at the same node on the rightmost path,
+with the same state label in each block.
+In state $s$ the first $|s|$ letters of $w_r$
+are $s$. A ready block has prefix $\tau$ and a
+used one has prefix $\tau x$. A skipped block
+has met a mismatch among the first $|\tau|$
+letters. In particular a block with prefix
+$\tau y$ has never been skipped or used.
+
+Here is the induction. Initially the path
+is empty. In a proper segment the seen letters
+project right. At the next unseen letter
+the scan starts again with the extended
+segment, possibly ready, or with a skip.
+The letter is the next one of $w_r$, since
+the scan has taken only right children from
+the root and the path was pruned. A skipped
+block projects right. In a ready block all
+letters of $\tau$ project right. A query at
+$x$ restarts with the used state. A query at
+$y$ is the event sought. In a used block
+only $y$ could do anything but go right,
+and it loses on $V$. In each restart keep
+every earlier state, including a partially
+tested segment, replace just the active one
+as specified and reset every later block to
+its initial state. All the assertions hold
+again at the root. A leaf loses. By termination
+some ready $y_k$ must therefore occur. These
+arguments up to that event need only $V$ for
+necessity, and give the same positions on $W$
+and on $U$ when present. In particular this is
+the \emph{first} block with prefix $\tau y$ to
+reach its $(m-1)$st query on the rightmost path.
+At such a query all proper tests of this block
+have already been passed on that visit, or
+the scan would have restarted earlier.
+
+\paragraph{No recovery of a lost pin.}
+Once a run under $g\,(\lambda p.\,\cdot\,)$
+has installed $p$ at $k$, a restart at $r<k$
+discards both current subtrees. The new ground
+body is the call of $h_r$ on a tuple built
+from $h_r$ and the supply. Both were available
+before this $p$ was bound. The body therefore
+has no free $p$. Reduction cannot introduce
+that variable. A later use of the same written
+guard would introduce a \emph{new} $g$ and a
+different pin. It cannot yield $p$ under the
+original $g$. This also covers restarts at an
+older block whose tuple itself contains a
+suspended callback. Its environment contains
+only blocks of still smaller index.
+
+\paragraph{Induction on the left search.}
+Pause $W$ at this first $y_k$. On $U,V$ start
+the scans after that query. On $U$ we are
+under $g$. At every subsequent query until
+$x_k$ the two runs have the same path, with
+the following data.
+\begin{itemize}
+\item At indices less than $k$ keep exactly
+the states and callbacks from just before
+$y_k$ in each run. At $k$ keep its original
+callback, now with pair $(K_2p,L)$ on $U$
+and $(\bar G_R(h_k),L)$ on $V$.
+\item At indices greater than $k$ keep common
+stage labels from the table, initially fresh.
+Here we \emph{drop} all assertions about $w_r$.
+These blocks can be tested off the rightmost
+path and their partial stages can survive
+several scans.
+\end{itemize}
+For the step, a projection at $k$ has the
+same direction in both runs, including $L$
+at $y_k$. Elsewhere a proper test advances
+or skips as specified by its \emph{actual}
+tuple, or projects right. A ready $x$ installs
+the used pair. Either kind of restart at
+$r>k$ keeps indices below $r$ and resets those
+above it, preserving the invariant. At $r<k$
+it is impossible by loss of $p$ on $U$. A used
+$y$ or leaf would miss on $U$, and a ready
+$y$ anywhere else, even in a block tested for
+the first time on the left, would put a second
+$g$ under the first on $U$. A skipped block
+and all unmentioned fields project right.
+This exhausts the cases. Thus $U$ can finish
+only at $x_k$. At that very node $V$ enters
+$g$ and restarts with the unchanged $h_k$.
+
+\paragraph{Induction on the right search.}
+Compare this restart of $V$ with the one at
+the paused $y_k$ on $W$. At $k$ the pairs are
+now $(K_2p,R)$ and $(D,R)$ respectively, with
+a new pin on $V$. At indices less than $k$
+the pre-turn table and prefix assertions
+remain true by the left induction. At indices
+greater than $k$ they hold by initialization
+because the restart discarded \emph{every}
+change made there on the left. Each scan now starts at the
+root and takes right children.
+
+Suppose no other $w_r$ starts with $\tau y$.
+The pre-turn induction applies again at all
+other blocks. Indeed the older states have
+only rightmost histories and every rebuilt
+block starts on that path. Proper tests
+therefore still obey the prefix assertions.
+A ready $y$ elsewhere would exhibit a second
+$\tau y$. A restart at a smaller index loses
+the new pin on $V$. Every allowed restart
+keeps the two pairs at $k$ and preserves the
+table elsewhere. The only remaining exits
+are a used $y$ losing on $V$, $x_k$ losing
+on $W$, or a leaf losing on both. There can
+be no common success. This proves the second
+$y$ charge.
+
+For attainment use successive copies of (F)
+preceding the first query in each block by its
+segment tests as before. Attach the next tree
+at the right child of the final $y_i$. An
+unmatched group projects right throughout after
+its mismatches. In the matched group the only
+new tests while retaining a pin are at $j>i$
+on $C$ and $h>k$ on $V$. Earlier matched
+coordinates project right. The final $y_i$
+on $W$ answers directly with $E$. The five
+reductions therefore apply unchanged. There are $m!/2$
+words, and their four charges each are disjoint.
+This gives least length $2m!$. Keeping complete
+groups and using the earlier one-, two- or
+three-block example at the last word gives
+every length from zero through $2m!$. For
+the three-block example keep its original row $B$.
+The proof gives a lower bound on $\Delta_m$,
+without assuming a formula for that maximum.
+
+\paragraph{The price of omitting the fifth row.}
+This row has a precise purpose. Choose any
+$t>0$ different words $\tau$ of the stated
+length. Give each its $A,C,V,W$, and give any
+$r$ of them the additional row $U$. Then
+\[
+                         \delta_m=3t+\max(1,r).
+ \tag{S}
+\]
+In particular one cannot multiply the four-row
+lower bound at two slots by the number of words.
+
+For the lower bound, the two $x$ charges used
+only $A,C,V$. A first completed $y$ is necessary
+even on $V$ alone, since otherwise all scans go
+right and no guard can be used. Its position is
+after the two forced $x$'s on the rightmost path.
+Indeed, until then $V$ has only followed that
+path and any block with prefix $\tau y$ would
+still have $y$ first on every rebuild. Add a
+second $y$ charge for each word having $U$, as
+proved above. This gives $3t+r$.
+
+Suppose $r=0$ and just $3t$ blocks suffice. Then
+every block is charged. In the rightmost path
+mark the $(m-1)$st query of each block. They are
+distinct, since the tree is pruned. Choose the
+last mark. By the preceding order it is the
+$y_k$ charge of some word $\tau$. Run $V,W$
+for this word. By the time a scan reaches that
+node, each other block has already met either
+a mismatch or the matching $\tau x$.
+For another word there is a first mismatch
+by position $m-2$, since the words are distinct
+and equally long. For this word the other two
+charges are both $\tau x$. Passing the marked
+query itself in a scan thus requires respectively
+the skipped or the used state. Otherwise
+the pre-turn induction would force a restart
+at or before that query. A skipped block
+projects right everywhere. A used block has
+$(R,D)$ on $V$ or $(R,E)$ on $W$,
+with $R$ elsewhere. This assertion holds on
+\emph{every} scan reaching that node. Start
+with the portions kept at restart. Before the
+first visit there have been no left turns.
+A rebuilt block must repeat its initial tests on
+the path to this node. A mismatch installs $R^m$, and a matching first $x$ installs the
+displayed pair. No other state of these blocks
+can pass their marked queries.
+
+On the left turn at $y_k$ on $V$ the restart
+therefore restores the same situation before
+entering the left branch. Each other block is
+now skipped or used. A skipped block has only
+$R$, and a used one has only $R$ and possibly
+$D$ on this row. Hence none can supply an
+off-path guard. Its remaining queries
+project right or fail. Thus $x_k$ must be reached.
+It starts the right restart under $g$. The new
+scan on $V$ and the corresponding right scan on
+$W$ again have exactly the stated behaviour up
+to $y_k$. Beyond it, projections agree and the
+only possible answers conflict at $x_k$ versus a
+disabled $y$. This rules out $3t$.
+
+For the upper bound put a group having $U$ last
+if there is one. Give each such group its four
+blocks in (F). Give each other group three
+consecutive blocks $i,j,k$. Reserve a common
+$h$ after all those triples. It can be the last
+block of the last four-block group, or one
+extra block if there is none. In a triple use
+\[
+ x_i\,[y_i]\,
+   \bigl(x_j\,[y_i]\,
+         (y_k\,(y_h\,[x_h]\,[x_h])\,[y_i])\bigr).
+\]
+Insert that group's initial tests before each
+first query, including $y_h$ on the left branch.
+Attach the following group at the last $y_i$
+as in (F). On a mismatch this left branch is
+skipped, so those tests of $h$ have no effect.
+On $V$, $y_k$ is now left. The younger $h$
+keeps it left, tests the same word and enters
+$g$ through its own $y_h,x_h$. The right child
+of $y_h$ reads $x_h$ under this $g$. On $W$,
+$y_k$ takes the right arm and $y_i$ answers.
+Rows $A,C$ finish as before. The extra $U$
+would see another $g$ at $y_h$. This explains
+both the sharing and its limit.
+
 \subsubsection*{When the slots ignore their right arguments}
 
 Call a productive supply \emph{left} here if in
 its long form every slot passed to $c$, also in
 nested calls, has the form $\lambda a\,a'.N$ with
 $a'$ unused. There is no restriction on uses of
-$a$, older available names or $g$. We prove the
+$a$, older names \emph{bound within the supply}
+or $g$. As throughout this subsection the
+complete supply has no free name besides $b,g$.
+In particular it cannot refer to a local slot
+of the answer. We prove the
 following bounds without using Theorem~\ref{thm:word}.
 In the table $q$ counts
 requests, and a bound is for accepted lists.
@@ -9247,9 +9919,15 @@ m=2 & \min(q,2)\quad\text{(sharp)}\\
 \bottomrule
 \end{array}
 \]
-The sum is less than $e\,m!$. These bounds and
-the finite test at each length give decisions in
-their respective domains.
+The first sum is less than $e\,m!$. We prove
+these statements first, then sharpen the
+first line to the exact maximum (Q) below.
+For example at three slots the maximum is
+six calls on six to eight requests, seven on
+nine or ten, eight on eleven or twelve, and
+nine from thirteen on. These bounds and
+the finite test at each length give decisions
+in their respective domains.
 
 \paragraph{Retain just the left path.}
 In a call of a left supply we may replace its callback
@@ -9359,9 +10037,27 @@ block by $L$ in every slot except a constant $D$
 at the slot at $a_r$, if present. If the block
 is live and $a_r=h_r<\infty$, the same calculation
 uses $E$ there. It works at both levels, since $E$
-shifts to a miss. These are equalities on tests
-of the older slots and therefore valid under their
-binders. Repetition of the calculation treats each
+shifts to a miss. For clarity fix \emph{any} denotable assignment
+of the older slots, at either level. The
+classification of $B_s$ after
+Lemma~\ref{lem:relation} permits their
+simultaneous replacement on tests by the
+stated projections and constants. The ground
+endpoint at the first outside stop now has
+no free variable bound inside $u\,P_v(z)$.
+All older names in the recipe for $u$ were
+already bound there. Thus the open normal
+form used for $\rho_u(v)$ applies with this
+very endpoint for $z$, after renaming binders.
+If it has head $g$, the head of its body
+can be its own binder, $g$, $b$ or $z$.
+Only the first can give that binder after
+substitution. This proves the response
+independently of the assignment, with the
+pass case returning the actual endpoint.
+The calculation gives equality on all these
+tests, hence under the older binders by
+Lemma~\ref{lem:relation}. Repetition of the calculation treats each
 already fixed tuple as external slots. Absolute
 positions of the remaining slots stay unchanged.
 
@@ -9588,6 +10284,714 @@ or 143 markers. The markers are for this count
 only. The unmarked solutions already have least
 possible prefix length.
 
+\subsubsection*{The sharp bound for all left supplies}\label{sec:leftsharp}
+
+Allow a miss to turn into a hit. Even when all
+right arguments are ignored we can need more
+than $m!$ calls. The exact maximum over finite
+solvable lists of left supplies is
+\[
+ \boxed{\displaystyle
+ K_m=\sum_{0\le 2j<m}\frac{m!}{(2j)!}}
+ \qquad(m\ge1).
+ \tag{L}
+\]
+The first five numbers are $1,2,9,36,185$.
+In particular $K_m<\cosh(1)\,m!$. This is a
+worst case over list sizes. It gives no upper
+bound for supplies using both arms.
+
+There are two orders. Times along the left
+path determine when a fresh pin has to survive.
+The order of the binders determines which other
+calls can lose it. We give an exact test for
+both orders, prove the upper bound by putting
+some binders last and give a family forcing
+all the remaining distinctions. All the
+arguments use only the left calculation above.
+
+\paragraph{A test across one observer.}
+Write $P_v(z)$ also for the body of the
+chain in a context of its slots. For two
+disjoint words $v,w$ without repetitions,
+define the test by one call at level zero
+\[
+ T_u(v,w)\quad\Longleftrightarrow\quad
+ u^-\bigl(\lambda\vec f.
+          P_v(g(\lambda p.P_w(p)))\bigr)\eqb g\,I.
+ \tag{T}
+\]
+Here $u^-$ erases the observer of the
+supply. The displayed observer in the
+argument is live. This test allows uses
+of the earlier ground arguments within $u$.
+There are no free slots in (T) itself.
+When applying it to remove a block, compare
+the resulting two open chains on \emph{every}
+denotable assignment to the other slots
+at each of the two levels. In the case
+without an outside stop the before test is
+exactly (T) and its shift misses. Equality
+on these identical assignments suffices
+in related contexts by Lemma~\ref{lem:relation}.
+
+Fix one path of distinct pairs, without
+choosing the binder order yet. For a given
+row seek $r$ satisfying $(*)$. There is at
+most one, since $a_s\le h_s$ for each $s$.
+Reject the path if any row lacks such an $r$.
+For each remaining row and each $s\ne r$
+let $v_s$ consist of the letters of $s$ before
+$a_r$ and let $w_s$ be those strictly between
+$a_r$ and $h_r$. Require
+\[
+               r\text{ older than }s
+        \quad\text{if }T_u(v_s,w_s)\text{ fails}.
+ \tag{O}
+\]
+Thus $v_sw_s$ is the part before $h_r$.
+It passes in isolation by $(*)$. If
+$a_r=h_r$ only the first part occurs and
+(T) holds automatically. A binder order
+serves the path exactly when it meets all
+these requirements. One may test the
+directed graph for cycles and use any
+topological order.
+
+\begin{proof}
+Use the written source lemma and deletion.
+On a successful row the designated $r$ must
+be its source. Retain only $r$ live, erasing
+all other supplies. To test necessity for
+one older $s$ delete all but $r,s$.
+For sufficiency keep every call.
+
+In the latter calculation eliminate the
+younger dark blocks as for $(*)$. Their
+first possible stops all lie after $h_r$.
+Now eliminate $r$. On the remaining slots
+its result equals the chain up to $a_r$,
+then $g$ with a fresh variable at the end
+of the chain from $a_r$ to $h_r$, omitting
+the two positions of $r$ and all its other
+positions. Use strict cuts, so the second
+chain is empty at an immediate hit.
+To check this at either level, fix the
+remaining slots as projections or constants.
+Before $a_r$ the first outside stop is
+passed through. A stop strictly between
+the two times makes a miss, even for a
+constant hit, since the isolated response
+there is $\mathsf M$. With neither stop
+the isolated response is $\mathsf H$,
+which misses inside. These are exactly
+the two-level tests of the displayed form.
+This argument applies equally to the
+two retained calls. For a single older
+$s$ it gives (T), proving necessity.
+
+Eliminate older blocks from the inside
+out. We show that if (T) holds, one can
+simply remove the letters of $s$ in both
+chains. Keep all other slots fixed as above.
+If another slot stops in the first chain,
+the part of $s$ up to it is a passing
+prefix of $v_sw_s$. The call passes that
+endpoint back unchanged. If none stops
+there, but one stops in the second chain,
+the body under the observer no longer
+contains its bound variable. On fixing
+the other slots the endpoint there is
+independent of this binder, by freshness.
+The dark supply itself has no observer.
+On normalizing the call, its ground
+head can therefore only miss or be a
+copy of the displayed observer with
+unused binder. In detail, every occurrence
+of the outside endpoint lies under that
+rigid head. Substitution into a slot cannot
+introduce this bound variable into the
+body. This also covers an outside endpoint
+which itself contains an observer. With
+no outside stop we have exactly (T) before
+and a miss inside. The two chains with $s$
+removed give the same observations in all
+cases. Lemma~\ref{lem:relation} permits
+the replacement under all remaining
+binders. Repeat on the shortened chains.
+The result hits. Restoring the other
+supplies preserves the hit.
+\end{proof}
+
+\paragraph{Why keep (T) as well as the isolated responses?}
+Take three slots $x,y,z$ in that order.
+Use $[X,Y,Z]$ here for $c\,X\,Y\,Z$ and put
+\[
+\begin{aligned}
+ F&=K_2\bigl(g(\lambda p.[L,K_2p,D])\bigr),\\
+ U_W(c)&=[F,D,K_2([L,W,L])],\\
+ W_1&=\lambda a\,a'.[L,L,K_2a],
+ & W_2&=K_2([L,L,L]).
+\end{aligned}
+\]
+The letters $W_1,W_2$ in this display denote
+two choices of a slot, both in the scope
+of $c$. On a word starting with $x$ the
+response depends on the next letter, and
+at an initial $y$ it is a miss. With $z$
+first both choices pass. Indeed a later $y$
+with $W_1$ re-enters the callback, where
+the initial $z$ now returns the saved first
+argument of $y$. With $W_2$ all queries
+project left on re-entry. Thus all isolated
+responses agree. But $T_{U_W}(z,y)$ holds
+only for $W_1$. The saved argument is the
+pin itself. Replaying both projections with
+$W_2$ would cross the observer twice.
+
+For example, read $z_s,x_r,y_s,y_r$
+with $s$ the older binder. Row $U_{W_1}$
+hits and $U_{W_2}$ fails. Reversing the
+binder order serves both. Thus a test
+which merely rules out every restart at
+an older block under the observer would
+also be too strong.
+
+\paragraph{The earliest positions on a chain.}
+The following observation will be used in
+both upper bounds. Suppose a nonempty
+finite set of blocks has words linearly
+ordered by the prefix relation. Let $z$ be
+the longest word. For each block $s$ give
+its rank $j$ time $t_{s,j}$, taking $\infty$
+beyond its word. Within a word the finite
+times are strictly increasing. All finite
+times in the path are different.
+Put
+\[
+                       T_j=\min_s t_{s,j}
+                 \qquad(1\le j\le |z|).
+\]
+Use one block with word $z$ at these times.
+Its two thresholds on each row are
+$\min_s a_s$ and $\min_s h_s$. Here all
+thresholds are taken on the given words
+with the given times, after any truncations
+or moves.
+
+\begin{proof}
+Take a block realizing $T_{j+1}$.
+It has a finite $j$th letter and
+$T_j\le t_{s,j}<t_{s,j+1}=T_{j+1}$.
+All other blocks of the path keep their
+own times. For a fixed row and either
+threshold, take the first rank $k$ meeting
+that threshold in $z$. No such rank means
+all times for the event are infinite.
+Otherwise a block reaches the threshold
+precisely if its word has length at least
+$k$, and its first such time is $t_{s,k}$.
+This follows from equality of the tested
+prefixes through $k$. Taking the minimum
+gives $T_k$ as asserted.
+
+In particular suppose one block $r$ wins
+a row, with threshold ranks $j\le k$ and
+$h_r<a_s$ for every other block in this
+chain. At each rank $i$ between $j$ and
+$k$, any other contributor has
+\[
+                t_{s,i}\ge t_{s,j}=a_s
+                      >h_r\ge t_{r,i}.
+\]
+Thus $r$ supplies all the letters from
+its first non-pass to its first hit,
+at their very same positions. A match
+only at the final rank would not give
+this conclusion.
+\end{proof}
+
+\paragraph{Counting the calls.}
+Start with a successful path and delete
+the calls which are never sources.
+Say a block is delayed if on some row it
+is the source and $a_r<h_r$. Keep these
+blocks with their original subsequences,
+relative positions and relative binder
+order. Call the other blocks immediate.
+For each such block truncate its subsequence
+at the last position at which it wins a row.
+Group the resulting nonempty words into
+chains for the prefix order. Use one chain per
+distinct maximal word by assigning each
+word to one maximal extension. On
+each chain keep just one new block with
+the maximal word, at each rank using the
+earliest old time for this rank in the
+chain. The times are strictly increasing.
+Place these new binders after all the
+delayed binders.
+
+Here is a verification row by row. For
+each old nonwinner its first non-pass
+was strictly after the winning hit.
+Truncation cannot move this event earlier.
+The preceding observation therefore applies
+to these truncated words at both thresholds.
+If the old winner was immediate its
+two equal times survive, and every other
+block is still later at its first non-pass.
+If the old winner was delayed, $(*)$
+still holds and its earlier delayed
+binders have the very same two words
+in (T). There are no other earlier
+binders now. Thus (O) proves success.
+This use of the binder order avoids
+assuming that two arbitrary old blocks
+can be merged.
+
+Form the tree of nonempty words without
+repetition, with one edge for appending
+one letter. This is a forest with one root
+per first letter. Call a vertex counted
+if its length has the parity of $m$.
+There are $K_m$ such vertices. Use the
+\emph{old} path to label each word present
+by the block first completing it.
+On a winning row block $r$ has that label
+at every rank from $a_r$ through $h_r$,
+since any other block with that prefix could
+reach its first non-pass only after $h_r$.
+Thus from each delayed block take one edge
+whose two vertices it labels. The edges
+are disjoint. Charge each to its counted
+end. The distinct maximal immediate words
+form an antichain of vertices disjoint
+from these edges, since each was completed
+first by its own immediate block.
+
+Assign each such word a counted vertex
+in its subtree unused by the edges. If
+counted itself, use it. Otherwise, in the
+subtree send every vertex of the opposite
+parity to its child formed by appending the
+least unused letter. This is an injection
+into the counted vertices, since every leaf
+has length $m$ and every child has a unique
+parent. The chosen edges using a counted
+vertex here must use an opposite vertex
+here as well. They cannot use the root
+of this subtree, whose first completion
+belongs to an immediate block. Thus if
+there are $a$ opposite vertices, there are
+at least $a$ counted vertices but at most
+$a-1$ selected edges in this subtree.
+Even at length $m-1$, where the root has
+only one child, that child is free.
+Hence at least one counted vertex is
+available. Different subtrees are
+disjoint. This proves the upper bound in
+(L), and the earlier source count also
+gives $\min(q,K_m)$ for $q$ requests.
+
+\paragraph{Counting the requests as well.}
+Let $p=m!$ in this paragraph. For at most
+$q$ requests the sharp answer is
+\[
+ \boxed{\displaystyle
+ \min\!\left(q,\ K_m,\ p+
+       \left\lfloor\frac{\max(0,q-p-1)}2\right\rfloor\right).}
+ \tag{Q}
+\]
+Here is another compression, made separately
+from the one used for (L). In a successful
+path delete blocks winning no row. Say $M$
+blocks each win at least two rows. Thus
+there are at most $q-M$ blocks in all.
+
+Keep the oldest $M-1$ of those $M$ blocks
+unchanged when $M>0$. For the remaining
+blocks, at most one of which wins several
+rows, do the following.
+\begin{enumerate}
+\item Truncate each at its last winning
+hit. For a block winning a single row
+move the whole truncated word to that
+hit, as a consecutive string ending at
+the old time. Do this by replacing the
+hit position by the string and removing
+its earlier letters from their old positions.
+Equivalently choose the earlier times of
+that string between the old hit time and
+the immediately preceding old position,
+in the string's own order. Use rationals
+and renumber at the end. The first position
+has no lower restriction. Different hit
+positions use disjoint intervals, each open
+on the left and closed on the right. No two
+moved letters coincide with one another or
+with a retained position. All rows use this
+same new path.
+For the possible block with several wins
+retain the old times.
+\item As before put comparable words into
+chains, using one chain per distinct
+maximal word. Take the earliest time for
+each rank, using the order after the moves.
+Put all these binders after the unchanged
+ones. There are at most $p$ chains, since
+incomparable words have disjoint sets of
+full extensions.
+\end{enumerate}
+
+In the last step, if one chain contains
+the remaining multiple winner, put that
+combined binder first among the new ones.
+This is a single choice for the whole list.
+
+Fix any row. A nonwinner can only lose
+a threshold or reach it later, allowing
+equality. Indeed on truncation every
+remaining prefix is unchanged, and on
+moving a string its surviving letters
+are placed no earlier than before.
+The winning hit is retained at its
+old time. For a moved winner it ends
+the new string. Hence $(*)$ holds before
+forming chains and, by the observation
+on earliest positions, still holds
+afterwards. To justify (O) check which
+words are used in (T).
+\begin{itemize}
+\item For a moved winner every rank from
+the new first non-pass through the hit
+is selected at its position in the new
+string. No other block has a letter
+between them, since a whole consecutive
+string has replaced one old position.
+In (T) each earlier block thus has
+empty second word and a passing first
+word by $(*)$. The dark call passes
+the endpoint $g\,I$. This includes
+the case where the new first non-pass
+is later than its old position. We need
+no preservation of an old separator
+for such a row.
+\item For an unchanged winner all older
+binders are unchanged. Its thresholds
+have stayed at their original positions.
+\item For the remaining multiple winner
+the observation on earliest positions
+keeps its own thresholds. Its new binder
+has just the unchanged older binders.
+In particular no other combined binder
+is older, even when a single winner
+shared this chain.
+\end{itemize}
+In the last two cases each older
+binder therefore has exactly the same
+letters before the first threshold and
+between the thresholds as on the original
+path. These are precisely the two inputs
+of its old successful test (T). Thus
+the one chosen binder order meets (O)
+for all rows.
+
+For $M=0$ this gives $p$. Otherwise the
+least length is at most both $p+M-1$
+and $q-M$. A length exceeding $p$ by $n$
+therefore requires $q\ge p+2n+1$.
+Together with (L) and the source count
+this gives the upper bound in (Q). One
+can take the better of two constructions
+on the same list. No assertion about
+compressing an already compressed path
+is required.
+
+\paragraph{A family attaining both bounds.}
+For $q\le m!$ use $q$ different stable
+sole-hit rows. For $q>m!$ they still
+give the first $m!$ calls. Thus it suffices
+to force $m!+n$ calls on $m!+2n+1$ requests
+for each $1\le n\le K_m-m!$. This case
+requires $m\ge3$.
+
+Order the alphabet $1,\ldots,m$. For a
+word $v$ short of length $m$ write
+$v^+=v\alpha_v$ for its extension by
+the least unused letter. List the nonempty counted words
+of length less than $m$ in increasing
+length, lexicographically within each
+length. Take the \emph{first} $n$ words
+$v_1,\ldots,v_n$ of this list.
+Append $v_{n+1}=d$ of length $m-1$.
+Start $d$ with a letter different from
+the first letters of the last two listed
+words, or just the last when $n=1$.
+Extend to length $m-2$ in any injective
+way, then take the larger of the two
+remaining letters. Thus $d$ is no $v_i^+$.
+
+Each start $v_i$ is incomparable in prefix
+order with the preceding one and, when
+present, with the one two places earlier.
+For $d$ this holds by choice. Within
+a length the words are distinct. At a
+change of counted length the last two
+words at the old length have first letters
+different from $1$. The first two at the
+new length start with $1$. This also
+works for old length one, with last two
+letters $m-1,m$.
+
+Write $t(v)$ for the first completion
+on the common path among blocks starting
+with $v$. Put $s_i=t(v_i)$, $f_i=t(v_i^+)$.
+We require these events to occur in the order
+\[
+ \begin{gathered}
+ s_1,\quad (s_{i+1},f_i)_{i=1}^n,\quad
+       \text{all full times except }f_{n+1},
+       \quad f_{n+1}.
+ \end{gathered}
+ \tag{I}
+\]
+A full time is a first completion of a
+permutation. Times in the middle set may
+occur in any order. First take the following
+stable rows. To require $t(v)<t(w)$ on
+incomparable words, hit on prefix $v$,
+miss on prefix $w$, pass elsewhere.
+Use the stable table construction.
+\begin{itemize}
+\item Require $s_1<s_2$, and
+$s_{i+1}<f_i$ for $1\le i\le n$.
+\item Require each full time other than
+$f_{n+1}$ to precede $f_{n+1}$.
+\end{itemize}
+These $n+1+(m!-1)$ rows require their
+left times to exist. In particular the
+comparisons with $v_i^+$ are between
+incomparable words since $v_{i+1}$ and
+$v_i$ are incomparable.
+
+\paragraph{The delayed rows.}
+Use one more supply for each $i=1,\ldots,n+1$.
+Write $v=v_i$ and, if present, $u=v_{i-1}$.
+Here are the instructions for its finite
+term. At a word $z$ call $c$ with $L$
+in every slot of $z$. Start at the empty
+word. At an unseen letter $a$ normally
+use the constant binary function returning
+the term at $za$. At length $m$ the
+ordinary term is $c\,L^m$. Three rules
+override the ordinary construction.
+\begin{enumerate}
+\item On completing $v$, instead of the
+term at $v$ use
+\[
+              g(\lambda p.c\,F_1\cdots F_m),
+ \qquad
+ F_j=\begin{cases}
+ L& j\in[v],\\
+ K_2p & j=\alpha_v,\\
+ D&\text{otherwise}.
+ \end{cases}
+\]
+Here $[v]$ denotes the set of its letters.
+\item At $z=u$ use $L$ also at $\alpha_u$.
+On every other unseen letter use $D$ for
+$i\le n$, and $K_2(c\,L^m)$ for $i=n+1$.
+There is no such exception at $i=1$.
+\item On the remaining branches for $i<n$
+use $b$ on completing $v_{i+2}$. For
+$i=n$ use $b$ at every remaining full
+word. For $i=n+1$ keep the ordinary rule.
+\end{enumerate}
+The first and second rules are on
+incomparable branches. A rule that
+terminates the recursion takes priority
+over a later instruction on extensions.
+
+All rows are productive left supplies.
+In isolation each ordinary new letter
+starts the callback again with that
+letter projecting left. The only way to
+hit is to start with $v^+$. Its proper
+prefixes pass up to $v$, where the
+result is a miss. By $(*)$ the winning
+block $r_i$ must make both first completions
+$s_i,f_i$. Every other block starting
+with $v_i$ completes that prefix strictly
+after $f_i$.
+
+For $i<n$ a block reaching $v_{i+2}$
+must already have a non-pass there.
+This word is incomparable with $v_i$.
+If it starts with $u$ then it extends
+$u$ by at least one letter and is
+not $u^+$. Indeed the counted lengths
+have the same parity and $d$ was chosen
+separately. So rule 2 stops it, at
+latest at the second further letter.
+Otherwise rule 3 stops it. Hence
+$f_i<s_{i+2}$. For $i=n$ every full
+word has a non-pass by its end,
+since even at $u$ there are at least
+two letters left. Thus every full time is after
+$f_n$ by $(*)$, or by extension in
+the winning block itself since
+$|v_n^+|<m$. This proves all of (I).
+The last delayed row provides the
+remaining full time $f_{n+1}$.
+The number of requests is as claimed.
+
+We shall use the following direct evaluation
+of (T) on the passing words of these supplies.
+On the scan with a separator between the two
+parts, the first part causes precisely its
+usual restarts, before entering the displayed
+observer. Once inside, if all remaining
+queries project left the new variable is
+returned. A restart from the second part
+re-enters $c$ with the whole first part
+projecting left. It therefore reaches the
+displayed observer again, giving a second
+$g$. Thus a restart there fails (T).
+This reasoning uses the actual constants
+returning $c$-calls in these supplies.
+A test on arbitrary left syntax must still
+use (T).
+
+\paragraph{Why all these blocks are different.}
+For $i\le n$, the start $s_{i+1}$ is
+strictly between $s_i$ and $f_i$.
+Its block is different from $r_i$ by
+incomparability. Test that block on row $i$.
+Its subsequence through $s_{i+1}$ is $v_{i+1}$,
+which begins with neither $v_i$ nor the
+exceptional $v_{i-1}$, when present.
+Rule 3 does not apply since $v_{i+2}$,
+when present, is incomparable with $v_{i+1}$,
+and even $d$ is shorter than a full word.
+At its last letter there is an ordinary
+restart. Hence there is a restart in the
+second part of (T), even when the prefix
+of this block straddles $s_i$. The part
+through $f_i$ must pass by $(*)$. Rule (O)
+therefore forces the strict binder order
+\[
+                   r_1<\cdots<r_n<r_{n+1}.
+\]
+
+Now take the row at $d$. For each
+permutation $\pi\ne d^+$ let $s$ be the
+block first completing it. The completion
+lies between $s_{n+1}$ and $f_{n+1}$.
+Unless $\pi$ starts with $u=v_n$, its
+last step is an ordinary restart. Indeed
+the only permutation starting with $d$
+is $d^+$. For $\pi$ starting with $u$
+there are at least two more letters.
+If $s=r_n$, the first is $\alpha_u$,
+at $f_n>s_{n+1}$, and the next restarts.
+If $s\ne r_n$ it completes $u$ after
+$f_n$ and a letter other than $\alpha_u$
+still has to come. Its first such letter
+restarts. In each case a restart occurs
+in the second part of (T). Consequently
+$r_{n+1}<s$.
+The full word $d^+$ itself uses $r_{n+1}$.
+No one block can have two different full
+words. Thus the first $n$ blocks are
+distinct from the $m!$ full winners,
+giving $n+m!$ distinct calls.
+
+\paragraph{Realizing the order.}
+Take $n+1$ binders in the displayed
+order, followed by one for each remaining
+permutation. At each $s_i$ put all of
+$v_i$ consecutively on its own block,
+then at $f_i$ put just its chosen next
+letter there. For each other full time
+put the entire permutation consecutively
+on its own block. Interleave these strings
+in order (I). All right children and the
+end are $b$.
+
+These are the indicated \emph{first}
+times. Strings at old starts of smaller
+length have already finished, except
+possibly the immediately preceding one.
+A pending start and the next are
+incomparable. At the change to a longer
+length the new string can therefore
+complete no pending finish, and all other
+earlier shorter prefixes have had their
+turn. Equal-length starts are distinct.
+No finish of length $m-1$ is $d$.
+Before the full strings only $d^+$ can
+still be pending. This proves the claim
+also for prefixes that appear again
+in later strings.
+
+On delayed row $i$, no other copy of $v_i$
+is completed before $f_i$. Check also the
+two possible extra misses. When
+$2\le i\le n$ the only earlier block
+reaching $u=v_{i-1}$ is its
+own designated block. All earlier starts
+are shorter or distinct at that length,
+and $v_{i+1}$ is incomparable with $u$.
+That designated block adds only $\alpha_u$.
+At $i=1$ this exception is absent.
+The prefix $v_{i+2}$ when present first
+occurs after $f_i$, and no full word is
+reached before $f_n$. The last row has
+no extra misses. Thus $(*)$ holds.
+In the interval from $s_i$ to
+$f_i$ the only possible letter of an
+older binder is the preceding finish.
+Its previous letters are exactly
+$v_{i-1}$. Their restarts are before
+the separator in (T). At the remaining
+letter the second exception projects
+left, as required. This also verifies
+the last delay, across all the full
+strings. Hence (O) proves all hits.
+For $q\ge m!+3$ take the largest
+$n\le K_m-m!$ with $m!+2n+1\le q$,
+when there is one. The stable examples
+cover every other case. This proves
+(L) and (Q).
+
+\paragraph{Nine calls with three slots.}
+Write $x,y,z$ for $1,2,3$. The starts are
+$x,y,z,xz$ and their finishes are
+$xy,yx,zx,xzy$. Number the
+binders in order and read the left path
+\[
+\begin{aligned}
+ &x_1\,y_2\,y_1\,z_3\,x_2\,x_4\,z_4\,x_3\\
+ &\quad(x_5 y_5 z_5)(y_6 x_6 z_6)
+      (y_7 z_7 x_7)(z_8 x_8 y_8)
+      (z_9 y_9 x_9)\,y_4 .
+\end{aligned}
+\]
+Parentheses group consecutive queries.
+The first three binders must be older
+than the fourth. The fourth must be
+older than the five finishing at the
+parenthesized strings. For instance the
+first block cannot do the job of block
+five, although its word is a prefix of
+$xyz$. This is the obstruction to keeping
+just one binder per permutation.
+The nine calls require at least thirteen
+requests by (Q). The construction uses
+four delayed rows, four comparisons at
+the starts, and five full comparisons.
+
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
 The depth $H(A)$ has a sharper interpretation.
@@ -9656,6 +11060,47 @@ accepted subset attaining $H(A)$. The reverse
 bound for every equation is Corollary~\ref{cor:basis}.
 \end{proof}
 
+\paragraph{What is preserved for an individual open witness?}
+Fix the representatives and a long $V:A$ over any
+ambient context of rigid free names, disjoint
+from the test names. Apply the simultaneous
+substitution once, then test $V$ literally.
+No second substitution for its free names is
+allowed in the comparison.
+For a before test, normalize $V\,\vec a$ with $b,g$
+still free. Replacing the test $b$ by $B$ cannot
+make a new hit. At the root a $b$ becomes $B$, which
+misses. Below a root $g$, a $b$ cannot become the
+fresh variable of its argument. All other heads
+persist. For an inside test first erase the old $g$.
+This preserves and reflects a root $p$, since it
+only cuts off $g$ heads at $b$. Now the possible
+heads are $p,b$ or a rigid ambient name. Replacing
+$p$ by $g\,I$ and $b$ by $B$ succeeds exactly in
+the first case. Carry out the replacements only in
+the supplied arguments, with fresh binders. For
+example the inside argument $g\,I$ for $X:o\to o$
+at $V=I$ misses. Skipping erasure would incorrectly
+accept it.
+
+Collapsing ambient heads to a spare also preserves
+and reflects these tests. In the long form each
+such saturated head becomes a ground miss, which
+can neither create the required root nor supply
+the fresh child variable. Thus the product tests
+the very same witness, and the support of its
+collapse gives all its answers. In particular the
+separate depth comparisons can be made at once.
+For a finite family of lists on different declared
+unknowns take the product of their equations.
+It has a solution within componentwise depth limits
+exactly when every list does. A declared unknown
+with no requests still needs a value even when the
+dummy redex disappears. For no declarations use
+$J$. For an uninhabited type in the pure convention
+there is no successful equation to realize and the
+empty basis and depth zero apply.
+
 The number of members in the basis is least as
 well. Realize each maximal accepted subset as an
 equation. One term working for two such equations
@@ -9670,6 +11115,52 @@ preparation then decides the several-unknown version.
 These implications and the encoding of the subsets
 do not depend on the combinatorial proof.
 
+
+\paragraph{The same call minima in pure equations.}
+The type $U_m\to o$ in \sect{sec:depth}
+has no closed pure inhabitant. For any
+nonempty list of its $q$ productive before
+supplies $u_i$, declare just
+$X:U_m\to o\to o$, still of order five.
+Take the product of the $q$ pure factors
+\[
+          \lambda g:G.\ X\,(u_i[b:=B])\,B,
+          \qquad B=g\,(\lambda u:o.g\,I),
+\]
+using the displayed $g$ for the observer of
+$u_i$. No test name is free. Count, on a
+branch of the long solution $\lambda Y\,z.M$,
+the heads bound by $Y$. Take the maximum
+over branches and minimize over solutions,
+with $\infty$ for no solution. In both
+conventions the result is exactly
+$\delta_m$ of the list.
+
+Indeed a prefix with a spare becomes a
+closed solution by using $z$ for the spare.
+The product lemma and the ground miss
+calculation apply to every factor. Conversely
+collapse any extra rigid heads to $z$ as
+above, which can only delete counted uses.
+Regard $z$ as the spare. Since its actual
+argument is a miss at both levels, the
+body works on the entire list. The uniform
+prefix construction uses at most its
+branch maximum of $Y$-heads. This proves
+both inequalities, with no assumption that
+the given solution was already a prefix.
+For the empty list one can use the dummy
+factor and return $z$ at cost zero.
+
+In particular the four-row example gives
+a pure equation requiring four calls,
+and the thirteen-row left example gives
+one requiring nine. The tests are on the
+same unknown, written once per factor
+before reduction. No single-occurrence
+claim follows. These are also different
+counts from depth in all heads and from
+the budget of simultaneous returns.
 
 \subsection{When all order-four parameters can be omitted}\label{sec:omit}
 
@@ -9746,6 +11237,20 @@ set to $p$, all others to $b$. In the third omit
 this row from the test. Use the actual argument
 values of the application on these assignments
 as the $\vec v_t$.
+
+Here the local context really is ground. Above
+this occurrence every global except the spare has
+order at most three, so its arguments can introduce
+only ground binders. Induct down that path. For
+each fixed row abstract over these names after
+specializing the globals. At a before row a constant
+hit has no shifted hits. A projection has exactly
+the same projection as its shift. Thus one test per
+row suffices even though the comparison under the
+binders includes both levels. In particular a
+before constant hit cannot pass the shifted
+projection test. A constant miss at the original
+level is already bottom at both levels.
 
 Replace the head by $\lambda\vec c.D(\vec z,\vec c)$,
 keeping all the written arguments. For the first
@@ -9824,7 +11329,20 @@ path permits grafting the lower derivation at
 the earlier node, renaming live ground variables
 by the partition and sending unused ones to $b$.
 No such unused variable can be queried on a
-nonempty row list. On each path the statuses
+nonempty row list.
+
+More precisely, global rows give every old local
+the constant miss. On a local row the sole live
+column gives $p$ and all other old columns miss.
+Thus in the indicated renaming every old lookup
+agrees on every retained row. Below the graft, a
+continuation inherits these values and a new return
+erases the old source. Both operations preserve
+agreement. Freshen the new block at each step.
+This proves the graft by induction even if one
+old name carried several requests. When a column
+used only in a discarded subtree is replaced by
+$b$, no required test is lost. On each path the statuses
 only change from global to local to absent,
 possibly skipping local. There are at most $2Q$
 changes and at most $\mathop{\rm Bell}(Q)$
@@ -9856,9 +11374,9 @@ two before tables differ.
 
 \begin{proposition}[Two rows]\label{prop:pair}
 All order-four parameters can then be omitted
-uniformly. For an actual list with $Q\le2$ rows,
-at most two lower heads on a path suffice apart
-from ground leaves and bound projections. For
+uniformly. With a spare, for an actual list with
+$Q\le2$ rows, at most two lower heads on a path
+suffice apart from ground leaves and bound projections. For
 $k$ as in Corollary~\ref{cor:bell},
 $Q(2k-1)$ local returns suffice across any cut.
 \end{proposition}
@@ -10085,8 +11603,8 @@ spare, whose leaves have no rows.
 
 \begin{corollary}[Two rows, allowing either source]\label{cor:pairhigh}
 With common shifts just in $\vec y$ and $Q\le2$,
-one order-four head on each path still suffices.
-A bound with a spare is $n+l+4$ on depth,
+one order-four head on each path still suffices
+with a spare. A bound is $n+l+4$ on depth,
 hence $Q M_A^{n+l+4}$ on returns.
 \end{corollary}
 \begin{proof}
@@ -10121,6 +11639,56 @@ must use different source coordinates. This
 contradicts Lemma~\ref{lem:onesite}. The
 single-row and empty cases follow directly.
 \end{proof}
+
+\paragraph{Pure completion can cost one more head.}
+The budgets in
+Propositions~\ref{prop:pair}, \ref{prop:high}
+and Corollary~\ref{cor:pairhigh} survive pure
+completion at an inhabited type. The counts of
+global heads on a path apply before completion.
+In fact the construction of \sect{sec:kernel}
+fills any untested $b$ with at most one more
+global head, followed at most by bound ground
+projections. To see this directly, some leading
+parameter has uninhabited type. All its domains
+are inhabited, since over one atom a type is
+inhabited exactly when some domain is uninhabited.
+Apply that parameter to closed inhabitants of
+its domains. Their orders are at most three, so
+each has a ground argument to project to.
+The net depth increase is at most one. The new
+nodes have no rows. The following before tests
+show why the qualification matters.
+\begin{itemize}
+\item For the lower heads take parameters
+$r:P,\ f,h:o\to o,\ d:G$. Give $r$ the two
+projections on the two rows. Give $(f,h)$ the
+values $(K(g\,I),K(b))$ on the first row and
+the reverse on the second, with $K(z)=\lambda u:o.z$.
+Give $d$ the constant miss. A spare answer is
+$r\,(f\,b)\,(h\,b)$. Any pure answer must begin
+with $r$, as no other head works on both rows.
+Before reaching $f$ on the first row it can use
+only more $r$ heads. Its argument then has no
+local ground name and needs another global head.
+Three suffice by putting $d\,I$ for $b$.
+\item For the higher heads let $C=(o\to o)\to o\to o$.
+Use $y:G\to o$ with constant result $g\,I$ and
+$d:C\to o$ with constant result $b$. Both have
+order four. On this single row
+$y\,(\lambda s:o\to o.b)$ succeeds.
+A pure success must start with $y$. Under its
+callback the only local is $s:o\to o$, so any
+finite chain of $s$ heads still needs $y$ or
+$d$ at its end. Two high heads suffice using
+$d\,(\lambda u\,x.x)$ for $b$. In fact dropping
+$y$ and adding $f:o\to o$ with supply $K(g\,I)$
+gives a case of Proposition~\ref{prop:pair} with
+a dark high column. One can omit $d$ with a spare.
+No pure ground body over $f$ alone exists.
+\end{itemize}
+In each example the extra application can be put
+entirely in an untested subtree.
 
 These results isolate two different uses of
 the high parameters. A high input can itself
@@ -10236,6 +11804,37 @@ Lemmas~\ref{lem:earlier} and~\ref{lem:reference} apply
 as before. An added call never needs an output gap
 of another one. This proves the assertion.
 \end{proof}
+
+\paragraph{What information is shared?}
+The route test of \sect{sec:wherepaid} is performed
+\emph{before} forming a record. Different births
+may reach the same $T$ from different branches.
+Each must be in its accumulated subtree and survive
+the direction test to $T$. For a fixed receiving
+signature these are conditions on each birth
+separately. At $T$ every new call has this whole
+subtree as its continuing child, including all
+already executed parents there. The point witnessing
+a charge need not be the reference point of any
+parent. Only the union and the earlier first on
+each required word enter the payment test.
+Within one piece, equality of pair numbers means
+the very same top entry on that track. Stage
+intervals separate its \emph{entire} finite sets
+of keys. They do not move a key independently
+on two of its readers. Thus even an edge with
+several tied deadlines uses a single valid
+comparison. No old key is pinned in an open
+entry. Already fixed comparisons were removed
+or made boundaries in the base calculation.
+
+For a separate check on mere finiteness one can
+also omit sharing completely. With $N$ possible
+node types in \sect{sec:wordclosure} and at most
+$r$ new marks per node, an unfolding of first
+proofs has at most $\lambda_0\sum_{i=0}^{N-1}r^i$
+calls. Stage drops on each edge. This alternative
+alone gives no improved provider count.
 
 Thus a binary tree of payments of height $s$ need
 not cost $2^s-1$ calls. For example if the two new
@@ -10363,6 +11962,22 @@ the total cost is therefore at most
 In particular the constant term pays for reaching
 a prescribed control with no sign keys requested.
 
+The following convention accounts for all walks.
+In each enabling path and in the outside path
+charge one incoming walk to every visible event
+on that path, and one final walk to the path.
+The induced forest of enabling requests has $Z$
+events or fewer and at most $Z+1$ paths including
+the outside path. For a delayed negative event
+the walk just before its execution is its incoming
+walk. Its stored enabling demand is carried once.
+All these walks are on the original component
+graph $G(D)$, so use only $D$ and the current
+pair. There is no recursive charge for enabling
+an edge of a walk. With no palette colours
+$s=0$ and $Z=0$, but the outside walk is still
+available.
+
 
 \emph{Composition.} Keep separately each component,
 each $\Pass$, each single production and the bounded
@@ -10431,6 +12046,15 @@ is $z$, then
 Depth ignores leading abstractions at every argument.
 \end{lemma}
 \begin{proof}
+With $\operatorname{ord}(o)=1$, each domain
+on the spine of a hole of order at most
+three has order at most two. Each of its own
+domains has order at most one and is therefore
+$o$. Thus \emph{every} hole argument has
+some type $B_s$, including $s=0$. There is
+no requirement on the types of other heads
+in the expression.
+
 First substitute for variables of types $B_s$ only.
 Suppose their fillings have depth at most $r\ge1$.
 An old body of depth $j$ then has depth at most $jr$.
@@ -10611,7 +12235,16 @@ when successful it has a long solution using at
 each subterm at most $c=c(B)$ distinct free
 function variables. Here $c(o)=0$ and at $l>0$
 arguments $B_i$ ending in $o$ the value is
-$l+\max_i c(B_i)$. Replace extraneous fully
+$l+\max_i c(B_i)$.
+
+Indeed the cited \texttt{cap} recursion on $A\to C$
+is $1+\max(c(A)+\mathrm{arity}(C),c(C))$.
+Induction on the spine gives the displayed allowance.
+The predicate \texttt{narrow} tests every subterm,
+counting distinct free function levels there.
+The pin and shell head are bound in the equation,
+outside the solution. They are not parameters of
+its width calculation. Replace extraneous fully
 applied constant heads by the ground spare,
 discarding their arguments. This preserves
 the equation and does not increase width.
@@ -10702,6 +12335,16 @@ connecting paths and evaluating the constants
 of Lemma~\ref{lem:cost} need no further
 unbounded operation.
 
+To separate the dependent iterations, for a given
+finite input size take the maximum for one update
+over all shorter codes as well. Each update first
+bounds its finite universe, then saturates within
+that universe. A path forest of bounded height is
+handled by iteration on the height, allowing the
+entire preceding bound as input at each branch.
+The variable number of components uses this fixed
+update, never a variable-order recursion on its
+own output.
 
 \paragraph{The resets in the count.}
 For the recursion of \sect{sec:price} take
@@ -10874,10 +12517,86 @@ already read prefix. In an $E_i$, reaching $z$
 just continues with the next word. With no
 trigger the endpoint would be $b$.
 
-No trigger occurs before $y$ or in the first
-$h$ arms. In the former case its history would
-be common to all permutations, in the latter
-to the two starting with that arm. Hence the
+\paragraph{The prefix in the first-trigger argument.}
+Here is a precise induction that permits nested
+$d$ and readings of older slots. For each
+subexpression on the indicated paths form its
+\emph{syntactic} list of unary occurrences, tagged
+by the binder of each block. A unary head prepends
+its letter. A $d$ visits its callback body once.
+At $y$ concatenate the arm lists in order $\pi$,
+with final endpoint $b$. Within an arm use its
+free endpoint $z$ until concatenation. This list
+does not evaluate any $d_\pi$.
+
+Call a trigger internal if its binder is inside
+the subexpression being evaluated. Cut the
+syntactic list just before its first internal
+trigger, if any, and retain from that prefix
+only the letters free at the boundary. The
+following rule gives the result for \emph{all}
+assignments of these older letters to $I,Z,Kp$
+and both possible ground endpoints.
+\begin{enumerate}
+\item With no internal trigger, apply the
+retained word to the stated endpoint.
+\item With an internal trigger owned by block
+$B$, project the syntactic list through that
+trigger to the letters of $B$ alone. Use
+endpoint $p$ if their first occurrences in
+order give $\pi$ and the supply at $B$ is
+intact. In every other case use $b$. Apply
+the retained word to this endpoint.
+\end{enumerate}
+Only first occurrences in the retained word
+matter. In particular an older constant can
+still suppress the computed endpoint.
+
+For a unary head the rule is just composition,
+treating a head bound further out as free.
+At $y$, if an arm has its own internal trigger
+then its answer ignores its final $z$, including
+any later arms. All preceding arms compose
+their retained words. Otherwise all arms do
+so. At $d$ first apply the induction hypothesis
+to its body, treating the new block as free.
+If the retained word has no $k$ of this block,
+the top stage of $d_\pi$ deletes its letters and
+keeps the previous endpoint. In particular an
+internal trigger in the body before an enclosing
+$k$ ends that path. The later $k$ is then absent
+from the retained word. If an older constant
+suppresses the internal answer, it suppresses
+that later $k$ too. Otherwise, when $k$ does
+occur in the retained word, this
+block's first $k$ precedes every trigger
+internal to the body. Each restart at rank
+$j$ scans at most to the first letter of
+rank at least $j$, which exists no later
+than this same $k$. It can repeat older
+letters but cannot add a new older letter
+to that prefix. A repeated unary reads the
+same identity or constant. The remaining
+endpoint is precisely the order test above,
+independent of the discarded tail. This
+proves the induction also with any specified
+blocks erased.
+
+At the root there are no free older letters.
+In particular the object compared between
+permutations is the projected \emph{syntax}
+up to the first trigger. It is unnecessary
+for the environments in two actual executions
+to agree. If a trigger lay on the initial path,
+its block would need the same projected word
+to equal every $\pi$. If arm $i\le h$ contained
+a trigger, choose the two permutations beginning
+with $i$. With no initial trigger, both would
+require the same first triggering block and
+the same word through its $k$ to give two
+different orders. This is impossible.
+
+Hence the
 first trigger is at a fixed position of the
 common suffix. It belongs to an outer call
 $D$ before $y$, since a block opened in the
@@ -11249,9 +12968,23 @@ therefore still projects upon raising, and
 the same follows on the raised $W$ since the
 shift of $t$ has increased from the constant
 miss and that of $y$ is unchanged. All
-these shifted data are dark, so a larger
-value cannot be a constant hit. Thus $V_i$
-before on $W$ is at most the identity.
+these shifted data are dark. Formally,
+apply Lemma~\ref{lem:relation} to the same
+argument expression, first to raise the
+older quiet slots and then to raise the
+shifted globals. There is no free $p$ in
+any of the raised inputs. A constant hit
+inside would still hit at a missed ground
+argument, impossible since a ground dark
+term has no such source. Among the remaining
+unary values only the identity dominates
+the identity. On the raised
+$W$ row a before unary value shifting to the
+identity must itself be the identity. Both
+before constants shift to a miss. Now lower
+the quiet entries on this same before row
+by monotonicity, keeping $t$ fixed. Thus
+$V_i$ before on $W$ is at most the identity.
 Every $V_i$ must then be the identity, or
 the whole word on $W$ fails.
 
@@ -11322,7 +13055,14 @@ its original source. At that $t$ there is
 no continuation, so all $k$ unary transmissions
 and the right binary projection need fresh
 returns. These give $k+1\ge2$ local rows
-on separate children. The return from $B$
+on separate children. Indeed at that last use
+all fresh tests still pass when the before
+arguments of $t$ are erased. With no continuation
+this erased tuple must still make the word hit.
+All its unaries are therefore identities and
+its binary is $R$. Omitting any of the indicated
+fresh tests would allow a constant miss at the
+corresponding argument. The return from $B$
 to the first ground variable of $F$ must
 have separated earlier. Its source is
 ground, so it cannot finish while sharing
@@ -11490,6 +13230,83 @@ the $r$ tests can be deleted from this particular
 family.
 \end{example}
 
+\paragraph{All patterns of failed marks are possible.}\label{par:markind}
+There is a stronger statement for every nonterminal
+$R$ with closed arguments. Let $\mathcal P$ be all
+pairs $(a,i)$ of a leaf address $a$ and one of its
+strict ancestors $i$. Addresses distinguish two
+equal children in different positions. For every
+$D\subseteq\mathcal P$ there is a \emph{closed pure}
+candidate of exactly the type of $R$ failing precisely
+the tests in $D$.
+
+Freshen all the binders of $R$. At each leaf $a$
+start with its own selected variable $z:o$.
+For each $(a,i)\in D$, wrap the current ground
+body $E$ as follows. Let the selected head at
+$i$ be $h_i:T_1\to\cdots\to T_s\to o$ and let
+$j$ be the next child on the path to $a$. Write
+$T_r=\vec A_r\to o$. Use
+\[
+ h_i\,(\lambda\vec u_1.E_1)\cdots
+       (\lambda\vec u_s.E_s),\qquad
+ E_j=E,\quad E_r=z\ (r\ne j),
+ \qquad \vec u_r:\vec A_r .
+\]
+All $\vec u_r$ are fresh and unused. Do this in
+any order at each leaf, changing no internal node.
+The older $h_i$ is in scope at the leaf. The
+candidate is long and there is only one copy of
+the preceding $E$ per wrap.
+
+Now run the test $(a,m)$. The original path
+enters just this leaf, inside the first marked
+$g$, with $z$ set to its pin $v$. No other
+leaf body is evaluated on the selected path.
+Each unmarked wrapper chooses child $j$ and
+feeds it inputs it ignores, so it gives precisely
+$E$ even if those inputs contain the marker.
+A wrapper at $m$ instead puts another $g$ at
+the head. The old $v$ cannot equal that head.
+Thus one sees $v$ exactly when $(a,m)\notin D$.
+This proves the claim simultaneously at all leaves.
+
+Consequently all $2^{|\mathcal P|}$ patterns occur,
+where $|\mathcal P|$ is the sum of the leaf depths
+in edges. No test can be dropped from \emph{this}
+conjunction, even for pure candidates. This gives
+no lower bound for a different family of contexts.
+In particular the product can still combine the
+entire family into one equation. The separate
+root-leaf test has no such independence assertion.
+
+\paragraph{The cost of combining the tests.}
+For $r\ge1$ write $U_h(t)=h\,(\lambda w.t)$ with
+$w$ fresh and
+\[
+ C_r=\lambda h.h\,(\lambda v.U_h^{r-1}(v)).
+\]
+So $C_1=J$. The successful tests just constructed
+yield $C_1$, and the failures yield $C_2$. Indeed
+inside the second $g$ all remaining wrappers are
+unmarked and return the \emph{old} pin. For
+Lemma~\ref{lem:product} we have the exact law
+\[
+                         C_r*C_s\eqb C_{rs}.
+\]
+To verify it put $F(a)=C_s\,(\lambda c.g\,(\lambda
+v.a\,(c\,v)))$. Then $U_F(t)\eqb U_g(t)$, since
+$a=\lambda w.t$ ignores its input. Thus
+$C_r\,F$ calls $F$ on $a=\lambda v.U_g^{r-1}(v)$.
+With this $a$ the observer $H$ passed to $C_s$
+has $H(c)\eqb g\,(\lambda v.U_g^{r-1}(c\,v))$,
+so $U_H(t)\eqb U_g^r(t)$. In $C_s\,H$ the exponent
+under the first $g$ is $(r-1)+r(s-1)=rs-1$.
+It follows that every parenthesization on this
+candidate yields $C_{2^{|D|}}$. For rejection
+it suffices to see the second $g$. There is
+no need to write the entire losing normal form.
+
 \begin{corollary}[Uniform decision on these targets]\label{cor:closed}
 With unknowns of order at most five, the proposed
 algorithm decides matching for all pure targets
@@ -11627,8 +13444,14 @@ Interchanging the priorities therefore costs no
 required hit. A constant head is immediate.
 
 Now interchange $p$ and $b$ in both inputs,
-after erasing any $g$. The full operations contain
-neither name themselves. If the original answer
+after erasing any $g$. Here the inputs are the
+whole specialized head, including its restarts,
+and the callback at every copy. Only the full
+operation is used for the interchange. The probe
+uses its argument names $b'_i$ and the branches
+use bound variables. There is no literal $b$ or
+$p$ in this context. The weaker operation with
+masked arms need not commute with the interchange. If the original answer
 was $b$, it is now $p$, so the full answer was
 also $b$ before the interchange. The weaker
 answer lies between the original and the full
@@ -12070,31 +13893,56 @@ class. There are at most $m$ edits. Supply
 arbitrary dark values at their restart holes.
 Try all before values for the callbacks. These
 lists are finite by Lemma~\ref{lem:finite}.
-For clarity, the needed data are invariant on
-the tested values. The reduced erased tree is
-fixed by its shift. A met sufficient quiet test
-with all shifted positives is determined up to
-unused entries on its two paths. Indeed take
-one such test on both representatives. Trimming
-at a used projection is impossible since changing
-it to a miss loses the hit. By
-Lemma~\ref{lem:endpoints}, trimming the unused
-entries gives the same least tuple among the
-quiet tests sufficient with those positives.
-Equivalently, if $\delta$ is a trimmed test
-from one representative, a trimming of it in
-another would still be sufficient and met on
-the first, where it cannot lose a projection.
-The erased tree and this tuple give $\rho$.
-First-child choices along $\rho$ are given
-by Lemma~\ref{lem:probe} with distinct ground
-tests, and exposure is detected by
-Proposition~\ref{prop:exposed} on the restored
-operation. The graph therefore needs no search
-over term sizes. In particular we keep distinct
-before supplies even when their shifts agree.
-The optional total split is decidable by
-\sect{sec:sides}.
+Keep distinct before supplies even when their
+shifts agree. The optional total split is
+decidable by \sect{sec:sides}.
+
+\paragraph{Why the graph uses values only.}
+Fix one edited head and successful callback
+at the before level. Only their values are
+needed for the following four steps.
+\begin{enumerate}
+\item The shift determines the erased tree.
+Test one slot at a time by $H$ with the rest
+missed and recurse at each projection of the
+forced root, as in Lemma~\ref{lem:commonleaf}.
+If none works the reduced dark tree is $b$.
+\item Form the set of quiet vectors $\eta$
+on which the callback hits and such that
+\emph{every} callback hitting at $\eta$ with
+at least the old shifted positives makes the
+head hit. These conditions involve only tables.
+Lemma~\ref{lem:sparse} makes the set nonempty.
+For any one representative trim a member to the
+slots read through the $g$ and down to its bound
+variable. Trimming keeps the hit and strengthens
+the premise on a replacement. All trimmed vectors
+are identical by Lemma~\ref{lem:endpoints} and
+no slot repeats along these paths. Therefore
+$\delta$ is the \emph{least} element of this
+same set for every representative. Running it
+in the erased tree recovers $\rho$ through
+the leaf replacing $g$.
+\item At any address install its projections
+and test the probe of Lemma~\ref{lem:probe}
+with a single $p$ among its child arguments,
+the rest $b$. Since the erased application
+is dark, precisely the first visited child
+succeeds, or none if there was no visit to
+a child. This computes $\gamma$ and all the
+required first-child comparisons, even when
+the same slot has other addresses.
+\item Fill the restored priority-zero expression
+and test the before hit. This is well defined
+on the given values by Lemma~\ref{lem:relation}.
+By Proposition~\ref{prop:exposed} failure
+is exactly exposure. We need no invariance of
+the number of visits under a change of term.
+\end{enumerate}
+Each edit is itself a typed operation on the
+previous head and a restart, hence respects
+replacement at the before level. This finishes
+the finite graph calculation.
 
 \begin{proof}[Proof of Theorem~\ref{thm:antichain}]
 If some query cannot be filled, take a nonempty
@@ -12182,14 +14030,45 @@ therefore selects just one hole throughout.
 Indeed each reached column must be a unanimous
 projection as in Lemma~\ref{lem:failure}.
 
-For each $B$ start with its graph components
-as parts. Refine by every replay for this $B$,
-assigning arbitrary choices on now inactive
-classes. Each time an edge still in one part
-is separated. Its endpoints are active now
-and were active at every earlier charge on
-the path. Hence there are at most $|B|-c(B)$
-charges for $B$. Strict losses still contribute
+For clarity, keep the following induction
+invariant for each $B$. Store the path to $s$
+of \emph{each} earlier charge for $B$ with
+its own block. Its columns remain in scope
+on the current path. Every inherited row in
+$C$ still selects a hole or gives $p$ in that
+replay, and an active class has the same
+selected hole it had at the charge. Indeed a
+continuation keeps those columns, shifting
+keeps the quiet choices, and an inside descent
+from an old inside positive keeps even its old
+pins. After a split restrict to the selected
+child. No loss or edit can introduce a new
+active class. These are the inheritance cases
+of \sect{sec:budget}. The two new vectors
+of a later blocked query do not overwrite
+either older block.
+
+On such a blocked list every row at the root
+of an earlier replay must avoid a miss. Hence
+the column condition forces a common projection,
+excluding even $H$. Induct along the remaining
+path, stopping together if the common arm leads
+out. Thus all rows select the same hole there.
+This is a statement about the blocked list,
+not a uniform selection on all of $C$.
+
+Start with graph components on $B$ and refine
+by the stored selected holes, giving arbitrary
+entries once a class becomes inactive. The
+two minimal classes just found are joined by
+an edge, so they started in the same part.
+Both are active now, hence used actual entries
+at every earlier charge. By the blocked-list
+argument they agree in all those entries.
+Their current entries are opposite, so this
+charge increases the number of parts by at
+least one. It starts at $c(B)$ and cannot
+exceed $|B|$. Strict losses still contribute
 at most $r$. At a successful split the extra
 holes have only inside requirements. The
 common-source, enclosing-expression and
@@ -12487,9 +14366,16 @@ On the indicated piece an excluded position
 now precedes an included one, impossible.
 Likewise an excluded earlier pair and included
 later pair are impossible even without specifying
-the key order. These arguments apply to any
-two permitted points, using two copies if
-necessary. Enumerating individual types gives
+the key order. To make the comparison simultaneous,
+in \emph{each} entry embed the entire weak
+order of top keys of the first point below
+the entire order of the second. Retain its
+ties, colours and child comparisons, separately
+for each point. Top entries have independent
+keys. No prescribed tie crosses from one
+point to the other. This works even for two
+copies of a type and even when the first point
+uses many entries on other tracks. Enumerating individual types gives
 the segment. With no visible pair it is empty.
 \end{proof}
 
@@ -12531,6 +14417,31 @@ and a position on every flagged prefix. Any
 index at that exit meeting these conditions
 works. Bounded payers keep their designated
 indices.
+
+Here is why the quantifier is \emph{one index
+for the label}. At the births check the proposed
+exit $T$ and exact receiving signature against
+\emph{each} route of \sect{sec:wherepaid}.
+Equivalently take the intersection of the allowed
+signatures, never their union. Keep a signature
+in this intersection. In coverage it is the
+representative's choice in \sect{sec:successive}.
+By induction through the updates, the label's
+union dominates every constituent charge and
+each set prefix is strictly before every
+surviving mark of that label on its word.
+Piece copies at a join can add readings but
+leave this whole-word assertion in force.
+A fresh passing call at $T$ encloses every
+one of those births. A single index meeting
+the union and the prefix tests now pays them
+all, independently of which piece supplied
+each test. Inserting the same index at the
+marks cannot change its first reading or add
+a bit to its union. Conversely individual
+providers meeting different parts of a label
+would not suffice. The rule below explicitly
+requires one record meeting them together.
 
 \begin{theorem}[Sharing across the first payments]\label{thm:provider}
 In Theorem~\ref{thm:direct} one can also take
@@ -12727,18 +14638,47 @@ written spines and blocks, each needs at most
 $b$ additional variables, and each such variable
 needs at most $4b$ nodes apart from annotations.
 
-Contract an innermost block of the greatest
-remaining order. The result type is ground,
-so only substitution at a parameter head
-can expose a new redex. That parameter has
-strictly smaller order. No redex of this
-greatest order is duplicated. At size $v$
-at the start of an order, there are at most
-$v$ contractions, each at most squaring one
-plus the current size by simultaneous copying.
-$(v+1)^{2^v}\le t_3(v)$ suffices. There are
-at most six orders. This fits in 32 levels
-even with the initial expansion.
+More explicitly, write each ground use as
+$h\,N_1\cdots N_s$ with all the arguments
+required by the type of $h$. Each $N_i$ is
+in this syntax under its whole leading block.
+When the original application has arrow type,
+abstract the missing variables and append their
+long forms. Translate a head abstraction by
+completing its body in the same way, keeping its
+whole leading block. Recursion is on original
+proper subexpressions and, for new variables,
+on proper subtypes. No original argument is
+passed through this construction twice and no
+head type has increased in order.
+
+Choose an innermost redex among those of
+greatest remaining head order $j$. In
+$(\lambda\vec x.M)\,\vec N$ substitute all
+$N_i$ simultaneously at the saturated uses
+of $x_i$ in $M$. Ground body occurrences are
+replaced by ground bodies. At a functional
+occurrence the only new redex has the block
+of $N_i$ as head, of order at most $j-1$.
+There is no outside argument at this ground
+result. These are all new redexes, by induction
+over the head applications in $M$. The result
+is again in the stated syntax. No argument
+contains a redex of order $j$ by the choice
+of occurrence. Hence that count falls strictly,
+including when lower-order redexes are copied.
+At size $v$ at the start of a round there are
+at most $v$ contractions. At current size $u$
+there are at most $u$ parameter occurrences,
+each receiving at most $u$ nodes. Binder
+references may be renumbered without adding
+nodes. Thus one plus the size grows at most
+by squaring, giving $(v+1)^{2^v}\le t_3(v)$
+for $v\ge64$. Pad smaller inputs to 64.
+The initial $b^8$ fits in $t_2(b)$, followed
+by at most six rounds of three levels. Even
+numbering references explicitly within the
+result fits the 32 levels.
 \item At order at most five, 40 levels suffice
 for the full table sizes, the representatives
 used in Lemma~\ref{lem:finite} and those in
@@ -12766,6 +14706,38 @@ the terms it prints, with annotations. No
 recursive supply of representative terms
 as constants is necessary. The table closures
 use the fixed language of \sect{sec:prep}.
+
+Here are intermediate bounds for that count.
+Use $u=t_{23}(b)$ for the entire context
+including the spare and the leading parameters.
+Indeed $s^b$ bounds the tuple count for
+selecting essential ground names and
+$4+2s^b+4b\le t_3(s)$. There are at most $2b$
+available types, allowing the fixed names too.
+Both the number of contexts and the number
+of assignments in one context, even multiplied
+together, are bounded by
+$(2u+2)^{3u+3}\le t_3(u)=v$.
+A table has at most $v$ entries of three
+possible ground values. Thus its choices
+including the context and level fit in
+$2v\,3^v\le t_2(v)=w$. With this bound,
+a rule uses at most $b$ premise tables, a
+head and type choices and at most one context
+map per argument or weakening. Each map
+lists at most $u$ indices. These are arrays
+of length at most $w^{64}$ over a bounded
+alphabet of size at most $2w+2$, so even
+sets of rules fit in $t_4(w)=t_{32}(b)$.
+In building representatives keep one first
+proof per conclusion. Its stages are at most
+this many and its branching is at most $b+1$.
+The tree bound adds three levels. Renaming
+changes names only, and printing a head and
+its binders costs at most $b^4$ annotated
+nodes per proof node. This fits in the
+remaining five levels, including the list
+of all retained representatives.
 \end{itemize}
 
 \subsection{Before any unbounded interval}
@@ -13337,6 +15309,48 @@ by induction. On saved pieces only common changes
 and loss of consumed parts are needed.
 \end{proof}
 
+\paragraph{First on a piece and first in a word.}
+For clarity, write $p_i(c)$ for the first of a
+constituent $c$ on the $i$th piece, taking infinity
+for absence. If $E_x$ is the union of the disjoint
+constituent sets placed at index $x$, the scan
+encounters $x$ first at
+\[
+       \min_i\bigl(i,\min_{c\in E_x}p_i(c)\bigr),
+\]
+where pieces without a reading are omitted. An
+empty minimum in the word is infinity. Compare
+these pairs in lexicographic order. In particular
+a later piece cannot propose a second first
+for an index already read. At each first index
+apply the table up to and including its first
+stop, retaining only the first emission of
+each new name in the whole word. The initial
+probe is the identity. A repeated index has
+no response. For a new index check the
+endpoint even if the list of its emissions
+is empty. This uses Lemma~\ref{lem:scan}
+for the fixed table and the preserved orders. These observations concern
+\emph{active} words. On a saved word just
+remove the consumed parts and take firsts for
+each common filling on each piece.
+
+At a join keep a separate list for each
+ordered occurrence of a piece. Apply the
+specified cut for the occurrence before
+concatenation. A requested copy is lifted on
+its prescribed keys by Lemma~\ref{lem:fix}.
+Read the concatenation by the same minimum
+formula, numbering the occurrences in their
+new order. Use the new entrance entries for
+the next interval after its clearances. We
+need no comparison between a tag before the
+join and an entry after it. The orders and
+prefix incidences on the actual occurrences
+suffice to restart the induction. Iterating
+this argument by the depth of a join proves
+the assertion for nested concatenations.
+
 The lemma uses the choice of the unshortened
 old copy. For coverage this choice is available.
 Use the formal separators of Lemma~\ref{lem:early}
@@ -13403,14 +15417,37 @@ projection. Every removed reading also occurs
 on the corresponding real piece. Each
 finite demand in the projected diagram extends
 to a joint demand in the full entrance diagram.
-One may extend the hidden coordinates with
-fresh bare keys off the shown ones, keeping
-all required ties inside each point. Regardless
-of the chosen extension, membership in each old
-prefix is forced by the entrance tag. Each hidden piece
-uses the order on the corresponding real
-piece. The orders on different real pieces
-may of course disagree.
+In detail, attach to each projected point
+a full permitted type witnessing it. In
+each shared slot instance, extend the joint
+order of the shown keys by the weak order
+of this type. A hidden key tied to a shown
+one must take that key, including its colour.
+Insert all other classes at fresh keys in the
+specified open intervals. At every expanded
+key used in common do the same in its child
+instances, keeping all the shown comparisons
+there. This is an induction on slot height.
+Distinct points cannot be forced to share a
+bare key, since such a forced coincidence
+would already involve two shown uses. With
+no shown keys in an instance use fresh
+disjoint realizations. The argument permits
+ties within each point and between shown
+expanded keys of different points.
+
+There is no prescription here of further
+cross-point comparisons on the hidden tracks.
+Their required incidences are forced by the
+entrance tags. Their orders are also forced.
+On every joint demand a prefix piece has
+the order of the corresponding real piece.
+If some extension reversed this order the
+joint promise on the full diagram would
+already fail. Different real pieces can
+of course have different orders. When making
+the output display below we keep the actual
+ties on that display for all later comparisons.
 
 Apply Sections~\ref{sec:lift} and~\ref{sec:count}
 to the projected history with the \emph{entire}
@@ -13998,6 +16035,33 @@ all its readings. They do not assert that a
 payment or a common future filling has just
 one constituent.
 
+Here the interval is ordinary and join-free.
+A fresh gap has no preimage in the earlier
+saves and no historical costs there. If a
+lift places several parts alike, use the
+expansion of \sect{sec:expandparts} before
+counting. A useful induction on a descent is
+that each of its central \emph{inputs} after
+the first key is a physical fresh gap, or
+an ordered block of copies of that gap.
+Indeed the child at a key comes from a
+single emission. At a return the chosen
+occurrence is a later emission. A projection
+drops readings, and a subdivision or copying
+operation repeats the assertion on each part.
+The additional readings filled alike to supply
+the descent belong to the installation of its
+answer. They are not a new starting signature
+formed by taking unions on arbitrary pieces.
+Thus no signature factor arises from a lost
+historical piece after that first key. A
+join could create several uses of the same
+fresh gap on a new word. After a join one
+must pay for a new entrance and a new first
+key. This argument also does not discard
+an end token in a different version of the
+calculation.
+
 Thus at a fresh central start the central
 readers are in distinct real words. On each
 such word a counted gap must occur on the
@@ -14213,20 +16277,44 @@ one of those calls is distinguished to retain
 a pin in \sect{sec:live}.
 \end{lemma}
 \begin{proof}
-The child in \sect{sec:joins} is a written
-hole, before its repeated applications in
-the operator. Its new full slots consist of
-at most $m$ unary or binary slots with possibly
-three more ground slots. Indeed a main
-callback, a copy or a restart has at most
-one block. An edit removes a binary slot
-or changes it to a unary one. Its separate
-restart abstracts just the remaining slots.
-The other case is the query $Q_s$ with
-$F,z_{\out},z_1,z_2$. Inherited variables
-remain free in the child. They are not
-members of this block. Every new slot has
-at most four values at either level.
+\emph{Which arities reach a child?}
+The general compiler of \sect{sec:joins} permits
+arbitrary $B_s$. Its inputs here come only from
+the \emph{packed} first pass. A slot of type $B_4$
+before packing would already have six values.
+We trace the new binders separately at each step along an edge.
+\begin{enumerate}
+\item In \sect{sec:pack} all original slots are
+accessed through the digits of $\mathcal D_i$.
+Long normalization with free $Y,b$ leaves just
+the three forms of \sect{sec:uniform}.
+The prefix thus opens exactly $m$ binary slots
+at a call, regardless of the original arities.
+\item At a head loss or failed query the main
+hole abstracts this one block, as currently
+edited. Each common wrong arm changes a binary
+to a unary in the main block. Its restart
+abstracts the preceding block minus that
+coordinate. Earlier restarts stay separate.
+Induct on the number of edits.
+\item In Lemma~\ref{lem:split}, $N,A,D_{si}$
+each abstract one block. The two lists $F,f$
+belong to the operator. Applying a hole at both
+lists does not abstract both lists in the
+hole. The query $Q_s$ abstracts one copy $F$
+and three ground parameters. In each case all
+inherited variables, including slots retained
+at past failures, remain free. At a fresh
+prefix call the first case applies again.
+\end{enumerate}
+The second pass assigns values to these blocks
+and leaves their types unchanged. The eventual
+substitution of $\mathcal G$ is \emph{after}
+this count. Thus each written child has at most
+$m$ unary or binary new slots and three ground
+ones, each with at most four values at either
+level. A typed check is included in
+\pinref{path_height.py}{the join tests}.
 
 Fix the parent colour, including its old
 directions. Keep its one possible quiet test.
@@ -14253,11 +16341,29 @@ operator. They are not part of the request
 for $B_\sigma$ or $V$. In the third role
 retain the same test when a tuple repeats.
 
-To see that one colour suffices for all
-uses in a role at a tuple, first take the
-written expression in the proof of
-Lemma~\ref{lem:join}. Its exact reduced
-display is identical at all these uses.
+Here is the precise independence from $A_j$.
+Fix the written hole $C_i$, a role and a tuple
+$\tau$ as above. Specialize the child at the
+old global values for that role, the inherited
+directions with their unary letters still free,
+and the literals $\tau$. This expression has
+no variable from an individual call site. Even
+its temporary ground names were arguments in
+the surrounding operator. Normalize it once.
+The resulting word and endpoint, reduced to
+first occurrences, are therefore identical at
+all uses. In the first role $\tau$ records the
+partial map $\sigma$ by its projections. It
+does not record the order in which they were
+installed. In the second it records the same
+map and the raised slot. Reaching these literals
+by two different argument words only changes
+the conditions under which the call can use
+this result. In particular, if some earlier
+letter stops, the pending projection need
+never be asserted. If they all pass, the
+actual slot value dominates the literal as
+in Lemma~\ref{lem:dark}.
 Use that display once as the requirement
 on this child. In the first role, after
 strengthening cut the common extension
@@ -14270,17 +16376,50 @@ meets every required inclusion there.
 The same inclusion of supports works in
 all uses for the third role.
 
-More explicitly, at every call of a hole
-first process its argument expressions.
-Use the same selected sequence of slots
-in the traversal. The first role supplies
-the original word, and the second role
-supplies each auxiliary inclusion. Induction
-on the operator syntax and the remaining
-slot choices gives the original dark
-calculation. Its nested calls need no
-further distinctions among these colours.
-The menu tests apply at the same assignments.
+\paragraph{Nested uses.}
+For an inside request compare all slot inputs
+in $D(1,B_s)$. For the quiet before test use
+$D(0,B_s)$, including the shifted tests.
+Changing a representative there preserves
+both implications under every assignment
+of inherited letters, by Lemma~\ref{lem:relation}.
+In particular the dark word with endpoint $b$
+is fixed up to first occurrences, by the tests
+at the end of Lemma~\ref{lem:dark}. The positive
+uses only require the support implications
+just stated. Choose one representative per
+literal throughout.
+
+Fix the original traversal separately at each
+occurrence. Induct on the size of the ground
+operator subexpression, then on the number of
+unfixed slots at its root call. Require the
+same computed outer word up to firsts, with
+the same formal endpoint, and a valid lower
+comparison at every assignment of the free
+ground names. A bare name or $b$ gives the
+base case. At a hole occurrence apply the
+outer induction under the binders of each
+argument. This gives its own $A_j,a_j$,
+including any recursive uses of this very
+hole in that argument. At the current map
+$\sigma$ append the common $B_\sigma$ cut
+back as above. A terminal choice is done.
+At a choice of $j$ the shared second test
+still has support included in this $B_\sigma$.
+Append this occurrence's $A_j$. If its
+endpoint is local to that argument, fix the
+corresponding projection and invoke the
+inner induction with one fewer unfixed slot.
+Otherwise finish with its given endpoint.
+The two passing implications and the hit
+case of Lemma~\ref{lem:dark} give the lower
+comparison throughout. A repeated letter
+cannot change the result after it has passed.
+This proves the assertion at the root.
+The third role uses the inside menu implications
+on the original tuples. The single quiet before
+test stays separate, with its shift.
 If several uses feed different inclusion bits,
 keep \emph{all} the bits. If a whole word
 is copied several times, keep the separate
@@ -14593,11 +16732,34 @@ $B_s$. The dark function $\lambda Z.E_t(Z)$ has
 order at most four. Its application to $T_t^+$
 succeeds, so Lemma~\ref{lem:sparse} gives one
 quiet continuation. It is required since the
-function is dark. All fresh return tests on
-$T_t^-$ are covered by the comparison inside.
-With no locals, the continuation just tests a
-ground argument. This use of the lemma permits
-copies of the marked position after substitution.
+function is dark. To see the precise use of the hypothesis,
+the chosen menu of $\lambda Z.E_t(Z)$ has
+one quiet before test of its sole argument.
+It cannot have none, since then $T_t^-$
+would pass all tests while the whole application
+would be dark. Every fresh test in the menu
+holds for $T_t^-$ inside by the erased-child
+requirement. It therefore holds for the shift
+of $V$ by $T_t^-\le_1 V$. The separate quiet
+test of $V$ is just the other hypothesis.
+Menu sufficiency gives $E_t(V)\eqb g\,I$.
+No comparison of the original $T_t^+$ with
+$V$ before is required.
+
+The abstraction includes even locals whose
+binders lie in other arguments of enclosing
+applications. Each occurrence of $Z$ produced
+by reduction receives the arguments of its
+own instance of these binders. This follows
+by first forming $E[Z:=\lambda\vec x.T]$
+capture-free and contracting at the displayed
+site before any other reduction. With no locals
+the test is of a ground argument. Replacing
+erased supplies by the original supplies at
+other written positions in a successful
+application is allowed under all these binders
+by Lemma~\ref{lem:relation}, with an independent
+variable for each such position.
 \end{proof}
 
 For one request, specialize $\vec x$ in $T$ to
@@ -14917,7 +17079,23 @@ Choose sources and use the ordinary rules of
 index as its colour. At a node there are at most
 $Q$ active rows with a global source, each with
 a different index. Every local return has the dark
-globals of its colour. We describe extra operations
+globals of its colour.
+
+In using an active row $v$ to exhibit an edge
+we put its quiet entries for all old locals in
+the body, changing the misses to constants at
+$z$. At $z=b$ these assignments give back the
+row. Restore the other global supplies by
+monotonicity. If its initial level was inside,
+erase $g$ there and put $p:=g\,I$ in the
+successful conversion. The chosen projections
+and misses are unchanged. Thus the resulting
+edge really is on the original requests as
+converted in \sect{sec:disjoint}. The other
+test of that edge uses the all-dark tuple,
+on which a path ending in $z$ witnesses
+transmission. No active row needs two local
+environments at the same time. We describe extra operations
 on the list at one node. Each is sound for
 reconstructing a solution and complete in the
 sense specified below.
@@ -14976,8 +17154,21 @@ the root changed to the $j$th formal ground
 argument of $P$. For $s=0$ use $x$ itself.
 On every active row $P$ has exactly the value
 of $x$, including the miss on $t$. On every
-return it gives a constant hit. The old path
-to the hit was already present in the union.
+return it gives a constant hit. More explicitly,
+that return succeeded in its own dark tree
+by following projections to a local constant
+hit. Its path stops at a head and cannot
+visit an old $b$ leaf. Union preserves that
+path, even if other returns take different
+arms. The formal arguments are therefore
+irrelevant on this return. On an active row
+with projection $j$, the path reaches a
+$b$ without any miss, so for arbitrary formal
+arguments the new answer is the $j$th one.
+If $s=0$, every active row misses at $x$,
+hence by the edge argument there is just
+the one active colour. The same construction
+uses no arms in this case.
 
 Guess $x$ and test for such a $P$ by enumerating
 reduced trees with leaves $b$ and the formal
@@ -15033,7 +17224,16 @@ One replacement for $w$ replaces each use by
 at most $n$ old local heads on a path, followed
 by at most one of the original arguments or
 $b$. Other rules add at most one head to the
-maximum child depth. Thus the height of the
+maximum child depth. In particular,
+for old maximum depth $d$ a replacement
+gives depth at most $(n+1)(d+1)-1$. Along
+a path each replaced use can continue in
+at most one of its old arguments, even
+when different branches duplicate that
+argument. Hence depth plus one increases
+by a factor at most $n+2$ in a stage,
+starting at most $n+2$ at terminal trees.
+Thus the height of the
 reconstructed long body is at most $h$ by
 using first admission to the closure, with
 at most $S_0$ stages. Across a cut the number
@@ -15253,9 +17453,23 @@ neither test, for a real placement or for
 evidence. It cannot lose either tag while
 remaining available. A constituent with the
 special reading excludes both uses too.
-A special placement with any extra constituents
-still has no ordered reading on a word or
-copy and gives no new real position. Thus the
+In particular the special support test
+of \sect{sec:prefix} is made \emph{before}
+discarding any auxiliary track. Only a
+descendant of $d$ can supply its special
+reading. At that index the real and prefix
+supports must all be empty, so every
+constituent is absent there. Even if there
+are extra parts present only on protected
+tracks, one can realize the prescribed
+auxiliary emissions using the reserved $d$
+alone. Save another subdivision for the next
+step. The fresh token names read $T$ but
+neither $D$ nor the special track. Union of
+protected readings under a minimum and their
+preservation by subdivision now prove the
+three exclusions inductively, including for
+a point that later loses all its real readings. Thus the
 real selections use only genuine positions.
 One can leave all unused parts empty.
 
@@ -15469,7 +17683,30 @@ call. They require no extra normalization or
 new types. These sums and the three choices
 per inside word fit the last 16 preliminary
 levels there, with the original allowance
-of 256 levels. In Lemma~\ref{lem:vertex}
+of 256 levels.
+
+In detail use $a=t_{240}(x)$ for the old
+preliminary bounds. With at most $a$ words
+per table, one extra track, at most $a$
+new names and at most one last token entry
+per affected list suffice. Before new labels
+each table has at most $a$ old lists of
+length at most $a$. Even giving a separate
+copy of the new emission list to each,
+the extra data, including at most $a$ end
+flags and word indices, fit in $a^6$ fields.
+There are at most $3^a$ cases. By the array
+estimate in \sect{sec:tower}, four more
+levels cover the resulting tables and their
+subsets. After introducing new labels the
+number of copies is a vertex cost, not a
+preliminary parameter. At a boundary with
+current bound $y\ge p$, the extra at most
+$a$ points read at most $y$ tracks each.
+Include them among the jointly fixed positions
+of Lemma~\ref{lem:vertex} with its increased
+track and emission bounds. No iteration for
+individual endpoints is needed. In Lemma~\ref{lem:vertex}
 take the increased birth bound before the
 resets. After the labels are introduced
 include the extra track and the copies'
@@ -15709,6 +17946,20 @@ its other slots all miss and a leaf $g\,I$ cannot
 return $v$. This contradicts sufficiency. The $f$
 necessary tests are distinct within each argument,
 so the cut at the immediate children costs at least $f$.
+
+Here an immediate child is the ground
+body of one callback after its block of
+lambdas. Take all those bodies at once,
+including different arguments of the
+same application. Within one body two
+distinct first-hit nodes need distinct
+tests, since a fixed assignment follows
+only one path. Identical test vectors in
+two different bodies count at different
+nodes of this cut. It is this sum that
+gives the lower bound even if none of
+the paths below any one argument needs
+all $f$ returns.
 Pure replacement of the spare, when available, does
 not change the lower bound.
 
@@ -15919,11 +18170,39 @@ subtraction of one. For instance at $w=12$ it is
 incorrect to test only a projection at letter one.
 The second map could still lose the argument.
 
-Keeping original indices, the cut of the immediate
-children costs at least the sum of the weights.
-This establishes the proposed lower bound for
-each $q$. No condition on the choice of a smaller
-body has been used.
+Here is why these obstructions add in one
+instance. Use the displayed supply for
+\emph{each} selected record as a different row
+on the same single parameter $y$. They are
+distinct even after identifying equal initial
+requests at each level, as just proved. The
+term $y\,\tau_1\cdots\tau_m$ meets all of them.
+In the padded case give the last parameter the
+miss on every row and replace its spare leaves
+by that parameter. It cannot itself be the
+answering head.
+
+Fix any successful proof on this list. Its
+root must be an application of $y$, with
+$m$ immediate arguments of its own choice. For each input index $a$ let
+$J_a$ be the set of callback indices receiving
+a fresh test from $a$ at this head. The preceding
+arguments give $|J_a|$ at least the weight of
+$a$. The implication at the head is required
+on each row separately. A countertrial for
+one row need not satisfy the menus of other
+rows. For every $i\in J_a$ take the returned
+row at the root of argument $i$, after its
+initial abstraction. The map from pairs
+$(a,i)$ to these rows on the immediate child
+cut is injective. Different $i$ give different
+written children, and at a given child the
+original indices $a$ are kept even when all
+erased values and pins coincide. Thus the
+cut costs at least $\sum_a |J_a|$, hence at
+least the stated sum, independently of all
+proof choices below it. With $q=0$ the empty
+list costs zero.
 
 \subsection{Fitting the deferred tests below that cut}
 
@@ -15968,6 +18247,15 @@ with $i$, set aside the $d=\lfloor r/m\rfloor$
 longest or the whole group if smaller.
 Test those entirely at the first call.
 Defer all others, breaking ties arbitrarily.
+
+Keep $d$ as the numerical floor even for a
+smaller group. If all of a group are set aside,
+the deferred cost there is zero and it charges
+at most $d$ extra tests. This includes $m=1$
+with both full-weight records absent, when
+$d=2$ and the complete group has size one.
+Only a group with a deferred word uses the
+following estimate.
 
 The sum of lengths of \emph{all} words starting
 with $i$ is $N_m-h$. Mark one letter in such
@@ -16120,18 +18408,114 @@ Store up to $c$ of the columns just described. Order
 the rows and columns, pad unused rows with a separate
 symbol and columns with misses, and discard entirely
 missed columns. This gives at most $U$ records.
-One can guess which columns to retain, forgetting
-them only when no longer needed. On a repetition
-along a path replace the earlier subtree by the
-later one, matching retained columns and directions.
-Every new block of slots under a global comes from
-the same type on both sides. Restricting, reordering
-and restoring the old columns works throughout that
-subtree by the inheritance observation. Original
-levels and sources are fixed by the row labels.
-There is no increase in cost, since the later cuts
-were already available. Choose a proof with fewest
-nonempty nodes to exclude any such repetition.
+At each node take all columns carrying a hit
+and all other old columns actually used on
+nonempty nodes below or here. Use any fixed
+ordering of the retained rows and columns, and
+number projected arms of each column in order
+of first use in its row vector. Every discarded
+column is unused on that nonempty subtree.
+There is no assertion that the choices at a
+node are determined by its ancestors.
+
+\paragraph{Grafting at an equal record.}
+A record is for a \emph{ground goal}, after
+introducing the whole local block and before
+choosing a head. In particular the earlier and
+later heads need not match. The parent has
+asked only for hits on these rows. Its menu
+implication ranges over all tuples passing
+the tests, with no place for a prescribed
+child shape.
+
+Suppose a proper descendant has the same record
+as its ancestor. Match the rows and retained
+columns by their listed positions. On the global
+coordinates the assignments agree exactly.
+Indeed the index fixes the original tuple,
+level and chosen source, and the local flag
+means instead the inside level with all globals
+erased. The pin is then the unique hit in
+the retained columns. For each paired column
+there is a bijection of its used arms from
+the later context to the earlier one. Misses
+and hits are matched literally. A hit erased
+on either side becomes a miss on both. We
+copy the later derivation into the earlier
+goal by induction on that derivation, keeping
+these correspondences on inherited entries.
+\begin{itemize}
+\item At a local head, every live use is paired.
+Discharge exactly the same hits and put the
+subtrees at the corresponding projected arms.
+Distinct nonempty arms stay distinct. All
+arguments have ground type, so even a change
+of arity needs no coercion. Fill all other
+arms with $b$. Explicitly let $\phi:J\to I$
+match the used later arms in $[t]$ with the used
+earlier arms in $[s]$. For a later head $x'$ with
+arguments $N_1,\ldots,N_t$ write $x\,M_1\cdots M_s$
+at the paired earlier column $x$. At $i\in I$
+copy the subproof for $N_{\phi^{-1}(i)}$, or
+use $b$ when that child has no rows. Set $M_i=b$
+also at $i\notin I$. No unused later argument
+is needed. This includes an occurrence
+passed as a functional argument. In long form
+the enclosing argument keeps its entire
+abstraction block, of the type the receiving
+head requires. Only the fully applied local
+head in its ground body changes. For instance
+suppose $h:B_2\to o$ receives
+$\lambda u\,v.x_2\,u\,v$ with $x_2:B_2$,
+and the matching column is $x_1:B_1$. If
+only the first arm is used, give $h$ the
+argument $\lambda u\,v.x_1\,u$. A hit still
+discharges at the local head, and a projection
+still reaches the same ground name. If both
+arms are used there is no matching unary
+column. The change need preserve the actual
+child obligations only. The caller's unchanged
+implication applies to \emph{every} argument
+meeting them. In particular no equality of
+these two functions on arbitrary inputs is
+assumed.
+\item At a global head copy the \emph{later}
+choice of parameter. For a first-order head
+route by its identical value. For a higher head
+copy the whole menu at each paired row.
+The implication table uses only that global
+value, its level and its declared argument types.
+Thus the identical tuples are quantified over.
+A continuation keeps the old assignments. A
+fresh return erases the old source on both
+sides. In each child introduce a fresh copy of
+the chosen head's own callback block and extend
+the correspondence by the identity on all its
+slots and their directions. No previous local
+has gained a direction.
+\item Keep the correspondence on row occurrences
+while recursing. If rows become genuinely
+identical after restoration, retain one and
+restrict the proofs below it, as above.
+An empty demand uses $b$ with the required
+initial abstractions.
+\end{itemize}
+This is a reconstruction of long syntax,
+not substitution of a term at a wrong type.
+The copied tree has no extra nonempty nodes.
+At every copied node its number of local rows
+is at most the old number and its nonempty
+children inject into the old children. The
+cut cost is the maximum of the current local
+count and the sum of the child costs. Hence
+it cannot increase. The later subtree already
+lay below the earlier root, and the same
+monotonicity up to the root leaves every
+sibling cost unchanged. A proof with fewest
+nonempty nodes therefore has no such repetition.
+Every nonempty node lies on some leaf path, so
+the $r$ leaf paths of length at most $U$ suffice
+for the total count. An empty tree uses none.
 
 This proves the two counts of Theorem~\ref{thm:capheight}.
 Use $b$ on empty children. For pure answers, a type
@@ -16147,6 +18531,53 @@ none, at order at most five it uses at most two
 ground heads on a path. Its body under the leading
 parameters fills any empty position, ignoring all
 locals. This finishes the proof.
+
+\paragraph{An actual change of head and arity.}
+Here is a local example of the graft. Use three
+rows, two inside returns with pins at $q:o$
+and $k:o$ respectively, and one before row
+with both missed. Let $x:B_s$ project at
+two distinct arms on the first two rows
+and repeat the first projection on the third.
+Write $x[u,v]$ for $x$ with those two arms
+filled and $b$ elsewhere. A global $F$ has
+two arguments $c:B_t\to o$ and $d:B_2$,
+where $s,t\ge2$ may differ. Supply
+\[
+   F_i\,c\,d=d\,(c\,\pi_i)\,b
+        \quad(i=0,2),\qquad
+   F_1\,c\,d=d\,b\,(c\,\pi_1).
+\]
+Here $\pi_i$ are two distinct projections at
+arity $t$, with $\pi_2=\pi_0$. Use a second
+global $y:(B_1\to o)\to o$, supplied on
+the two returns by $y\,a=a\,(\lambda z.a\,I)$
+and before by $y\,a=g(\lambda v.a\,(K v))$,
+where $K v=\lambda z.v$.
+An answer and its graft are
+\[
+  F\,(\lambda x'.y\,(\lambda f.f\,(x'[q,k])))
+      \,(\lambda u\,v.x[u,v])
+       \qquad\leadsto\qquad
+       y\,(\lambda f.f\,(x[q,k])).
+\]
+The first child counts $x'$ in place of
+$x$. The old $x$ had to be available at
+the parent for the second child. To see the
+charges, use a continuation at $c\,\pi_i$
+and a fresh test at $d$ on the indicated
+arm. At $y$ take both the quiet test at
+$I$ and the fresh test at $Kp$ on each
+return, and just the fresh one before.
+These are sufficient: inside, a quiet hit
+makes $\lambda z.a\,I$ constantly $p$,
+and before, the shifted test transmits
+the fresh binder. The cuts cost $5+3$
+and $5$ respectively for these menus.
+This example does not assert optimality.
+The file \pinref{graft_records.py}{\texttt{graft\_records.py}}
+checks the casts of arm numbers by typed
+applications and also rejects reversed maps.
 
 \subsection{A finite program on typed requests}\label{sec:program}
 
@@ -16411,11 +18842,24 @@ The orders of $C,Y,E,r$ are $3,4,4,4$, respectively.
 
 Name the requests $U,T,A,B,C',V$ and use $q_t:B_6$
 for selection of the arm of $t$ in this order.
-On $U,T$ take $e\,c=g\,(\lambda v.c\,q_t\,v)$
-and $z=b$. On the other four take $e\,c=c\,q_t\,b$
-and $z=g\,I$. These are the sole sources on their
-respective requests. Use the following dark values
-of $y$. In the second line $P_j$ depends on $c$.
+The argument of $e$ has type
+$E_0=B_6\to o\to o$. Take the supplies
+\[
+\begin{array}{lll}
+ U,T&
+ e_t=\lambda\kappa:E_0.g\,(\lambda v:o.\kappa\,q_t\,v),
+       & z=b,\\
+ A,B,C',V&
+ e_t=\lambda\kappa:E_0.\kappa\,q_t\,b,
+       & z=g\,I .
+\end{array}
+\]
+In both cases $\kappa\,q_t:o\to o$. These are the
+sole sources on their respective requests. In
+the following dark values of $y$ the local
+argument is instead $c:C$. Thus $c$ takes one
+four-way projection or miss and three unaries.
+In the second line $P_j$ depends on $c$.
 \[
 \begin{aligned}
  y_U\,c &=c\,D\,I\,I\,I,& y_T\,c&=c\,\pi_0\,D\,D\,D,\\
@@ -16592,6 +19036,28 @@ fixed head which cannot return the fresh $v$.
 These continuations are independent of that
 binder. Both conclusions persist on erasure.
 
+In detail, first expand all relays by their
+fixed definition and rename their bound
+aliases. Substitute each earlier alias into
+the later actual arguments in order. This
+gives one expression over the old locals
+and globals for each designated letter.
+The expansion works on every row. A
+replacement is allowed to use $y,e,r$ again,
+but cannot capture $v$. On $U$ normalize
+each unary on one fresh argument. On $T$
+normalize each selector on four. With the
+old assignments made, the only possible
+heads are these arguments, $b$ and $g$.
+A result headed by $b$ or $g$ stays so on
+substitution of the remaining composition.
+The selector's three unused arguments are
+$b$. Induction from the outside of each
+composition therefore forces the indicated
+projection at every position. Erasure in
+these conversions leaves that projection
+unchanged.
+
 The erased global tuple at $U$ is below the
 erased tuples of $A,B,C',V$ inside. For $y$,
 a hit at $D,I,I,I$ implies a word of the unary
@@ -16656,6 +19122,25 @@ earlier part of the same implementation. Order
 $A_j$ before $D_j$ when comparing the two private
 parts.
 
+More formally, order each round as
+$X_j,A_j,D_j$ and read the individual
+letters within each. Just before the
+earliest $x_i$ on either of the two
+paths, neither path is complete. Neither
+has printed $a_i$ or $d_i$, since the
+owner needs $x_i$ first and the other
+path cannot yet use this private letter.
+If the event is private, everything
+preceding it on $C'$ is a subsequence
+up to reordering of letters already
+available in this combined prefix.
+Indeed $C'$ delays each $X$ and never
+advances one ahead of its own pair.
+So it has no earlier $a_i$ either. Its
+first $x_i$ would violate its required
+prefix, whether or not the event itself
+is its first $x_i$.
+
 Denote that shared round by $r_i$. We have
 \[
  r_1=1,\qquad r_1<r_2<\cdots<r_n,\qquad
@@ -16705,7 +19190,6 @@ on $T$ or $U$. Thus one common hole is selected
 everywhere. This argument still permits changing
 the continuation, as the second family does.
 
-\newpage
 \section{When literal calls in series suffice}\label{sec:order}
 
 We next allow the whole continuation to change. We give
@@ -16804,6 +19288,17 @@ That proof gives both its necessity for the actual
 supplies and its sufficiency together with the
 shifted positives. This reasoning uses equality of
 the outer erasures before.
+
+In forming the common expression, replace
+each nonmarked supply separately by the
+chosen before representative. The before
+comparisons include all shifts. Under later
+binders the same replacements are therefore
+valid by Lemma~\ref{lem:relation}. It would
+not suffice to identify just the shifts of
+these higher globals. The additional use
+of Lemma~\ref{lem:erase} is at the lower
+type of $Z$ alone.
 
 \begin{proof}[Proof of Theorem~\ref{thm:order}]
 Suppose the marked positions of distinct groups
@@ -17139,8 +19634,13 @@ transmit and $z_j$ may be $b$. The same transmitting
 callbacks exclude a different exit by giving only
 that exit a hit. Each callback before the continuation
 must have a fresh test. Otherwise give it the constant
-miss, preserving all other requirements of the
-met menu. Conversely each required fresh test
+miss. Take the transmitting literal callbacks at
+all preceding positions, so the result indeed
+reaches that miss. At the other positions use
+the original tuple meeting the menu, including
+its continuation. Different callbacks are
+different arguments in this implication, also
+when their types agree. Conversely each required fresh test
 forces transmission or, inside, an unconditional
 hit. On reaching a callback tested at a miss use
 monotonicity. This proves the list of moves at
@@ -17196,7 +19696,16 @@ Replace each leaf for the new local by the next
 tree, restricted to the rows reaching the leaf.
 Use $b$ for empty parts. These are disjoint
 restrictions. A row visits just one copy, so
-summed charges do not increase. The same rule
+summed charges do not increase.
+
+Indeed the charge for one old queried
+node of weight $m_y$ is the sum of $m_y$
+over rows visiting it. Each visiting row
+can be retained in at most one restricted
+copy of that node. A restriction may leave
+a query unchanged on its surviving rows,
+which is harmless until the final deletion
+of redundant queries. The same rule
 applies to the first callback tree with no
 restriction. In this construction an arriving
 row uses its original table until it finishes.
@@ -17547,6 +20056,17 @@ It must transmit all $n$ times. An earlier
 stop with $p$ would put a $p$ leaf opposite
 a required slot, contrary to
 Lemma~\ref{lem:opposed}, and a miss fails.
+
+Specifically the second reduced dark tree
+has all $n$ unary heads in order, ending at
+$b$. The related tree on the return either
+has the next same head or ends at $b$ until
+all $n$ have been seen. Stopping at $b$
+would give a miss at the next $L_j$.
+Stopping at $p$ there is excluded by
+relatedness. Once the full prefix has
+been read the two endpoints may differ.
+Only this forced prefix is needed.
 The callback child of $h$ therefore costs
 at least $n(1+m-k)$, and its exit child
 retains at least $m-k$ local returns. The
@@ -18570,6 +21090,33 @@ one row of $X$. The tests refer to descendants
 in the given history. The gap can have arisen
 at different keys on different readers.
 
+\paragraph{Which data have to agree at a return?}
+For a gap the ordered coordinates in $S$ are
+present by the test just given. The remaining
+incidences, the vector and availability in the
+current child complete the data for a placement.
+In particular a return is a comparison of two
+\emph{diagonal} gaps within this same phase.
+It does not equate the calls which made them.
+For each copied instruction use the operation,
+table, type and direction vector of that very
+instruction on \emph{both} sets of constituents
+of its placement. At a restart open a free part
+of the returned gap before the new instruction.
+At this time the input block and that part are
+in its continuing child. Both have ground
+continuations. Thus the common use is in scope
+by \sect{sec:combineblocks}. The disjunction
+of two copies of the same vector is again that
+vector. Taking the union for the receiving slot
+therefore gives exactly its old admissibility
+test, including for a repeated index. A change
+of producer would not justify doing this with
+a split, a saved reservation or a prescribed
+token. None of these can be an input gap of
+the return. Consequently there is no missing
+producer table in the signature.
+
 Use lexicographic induction on
 \[
   (|S|,\ |L|+|P|,\ \mathbf 1_{X\ne\varnothing},
@@ -19163,6 +21710,19 @@ return, the second group lies in the later
 side blocks of that return. A projected
 terminal reader can lose this entire group.
 \end{itemize}
+For nested restarts retain one comparison for
+\emph{each} enclosing division on the piece.
+Equivalently label the winning inputs by the
+sequence of groups in which they are allocated.
+A subdivision refines this sequence within its
+last group. A later replacement at a trigger
+stays in the interval of that trigger. If an
+old bound is to the left of a competing group,
+every subinterval of that group is still to its
+right. It remains to check this last restriction
+when a new placement uses parts from several
+runs.
+
 For the induction step within any such group,
 an ordinary emission on an exterior piece is
 at the first trigger in that portion. This
@@ -19221,7 +21781,30 @@ This is the no-return step. After the last
 counted return the same step applies and
 Lemma~\ref{lem:guards} installs it. The four
 induction parameters decrease at each further
-central problem as shown above. There are
+central problem as shown above.
+
+For precision on (iii), regard a local schedule
+as carrying two different obligations. At every
+\emph{inner} division of a component it must
+already give (iii). At its exterior it must
+stay within its own allotted input group as
+in (ii). Lemma~\ref{lem:assemble} uses these
+facts and the separate input orders to prove
+(iii) at the \emph{new} division. It does not
+assume the comparison at that division. A
+whole copy or an isolated entry has no inner
+division. At a key the smaller problems give
+the inner comparisons. The zero front provides
+the new group before the old contents by
+Lemma~\ref{lem:keyorders}. At a return the
+direct construction in the middle supplies
+the inner comparisons. Its exterior uses the
+strictly later side blocks and the allotted
+exterior blocks of Lemma~\ref{lem:guards}.
+At passing parents apply this argument within
+each part of the partition, in order.
+This closes the induction without requiring
+an order comparison between two visits. There are
 finitely many direct keys and every request
 is finite. In a passing parent with several
 parts we do the construction separately on
@@ -19798,6 +22381,116 @@ row of copy zero can come from copy one.
 Repeating the order $0,1$ in both regions
 would have failed to supply that witness.
 
+\paragraph{Combining tasks on successive histories.}\label{par:taskcompose}
+Here is the part of the argument independent of
+the particular induction used to solve one task.
+Let $g_0$ count possible groups over \emph{all}
+birth phases in \sect{sec:successive}, let $n$
+bound the number of exit pieces, and let $a_0$
+count bounded birth sites. Suppose that on
+\emph{any current history}, a task on an exact
+visible subset of at most $n$ pieces can be
+solved with at most $d_*$ identities from its
+input and preserves the first-position requirements.
+Then the number of original roots one has to
+retain for first labels is at most
+\begin{equation}\label{eq:taskroots}
+                  a_0+g_0\,2^n d_* .
+\end{equation}
+No cost for a central region occurs in this implication.
+
+To prove it, fix the original physical marks,
+their groups, and all the original disjoint
+reservations. After each change keep the following
+data on \emph{one} history.
+\begin{enumerate}
+\item Each current mark has a unique ancestor in
+the original history. The group and destination
+come from that ancestor. Ordered readings can
+be lost on individual copies but cannot be
+created on an absent piece.
+\item Every original certificate is still available
+on the same reserved families across all layers.
+For an already assigned mark remember one original
+identity in its group whose family firsts are no
+later on every piece reading that mark. Keep
+this assignment on its descendants.
+\item Keep a separate disjoint family for each
+reservation, starting at its first required
+snapshot. Within this history it is left
+unused by every base instruction, on every
+layer where it is required. Include the
+unread parts. For each original paying index
+with family of placements $R$ and original
+mark family $X$, and for all marks $Y$
+already assigned to it, keep
+\[
+                q_W(R)<q_W(X)\le q_W(Y)
+\]
+on every \emph{paying word} $W$ reading $Y$.
+Here $q$ takes the first, with empty minimum
+$\infty$. Preserve the first strict comparison
+whenever $X$ is read, even with no assignment.
+It is required on the saved paying word before
+removal, not on every piece or at every earlier
+snapshot.
+\end{enumerate}
+Initially the ancestor map is the identity and
+no reassignment is needed. For a new task compose
+the map with its source map. To see why a comparison with an individual
+occurrence persists, observe that the family of that first still precedes or meets
+the first over all replacements of the occurrence,
+and hence every replacement that is read. For each member $r$ of a reservation, ask
+for its disjoint replacements at its own first
+snapshot, leaving them unused in the continuation
+as in \sect{sec:jointlayers}. Use their union for
+the old family. Inductively these are the same
+physical parts at every required layer of the
+new history. The base never selects any of them.
+An omitted reading changes neither that snapshot
+nor its bits. This establishes availability anew
+before comparing the orders.
+
+On each saved piece the change sends individual
+old firsts to the ordered firsts of their
+disjoint replacement families. Hence the map is
+strictly increasing there, preserves absence and
+commutes with finite minima. Concatenating by
+piece order has the same property, including
+when the earlier placement is on another piece.
+Thus both displayed inequalities persist for
+old assignments. Taking unions twice preserves
+the charges. For a new assignment use the
+birth comparison on every contributing piece.
+A retained prefix containing the assigned mark
+keeps its predecessor and a join preserves the
+comparison by concatenation. This gives the
+second inequality at payment. The first is
+already preserved for that root. These are just
+the two uses of Lemma~\ref{lem:oldroots} on
+the entire saved demand. A newly chosen representative of
+the current task maps to one original identity.
+Passing to that identity can only move its
+firsts earlier. Thus the invariant holds after
+adding these assignments, without asking two
+histories to have compatible executions.
+
+Within one original group process subsets in
+decreasing cardinality on as yet unassigned
+occurrences. Later descendants of another such
+subset cannot enter an already processed subset
+unless they were assigned earlier. An equal-size
+subset can only stay itself or shrink. Include
+the empty subset. This takes at most $2^n$ tasks
+and pays at most $d_*$ roots per task. A bounded
+birth can retain its own root for its entire
+family. This proves \eqref{eq:taskroots}. At the
+end discard unused root trees, keeping the
+disjoint further proofs of those retained.
+A further proof still uses its old reservations.
+It does not follow the assignments just made.
+Thus there is no cycle of new justifications.
+
 \begin{proposition}\label{prop:globalcount}
 With uniform bounds $r,C$ above take $D_0=D_1=1$
 and for $k\ge2$ use
@@ -19818,22 +22511,12 @@ inequalities and the old certificates follow
 through by firsts. No earlier forest needs
 to be reproduced.
 
-For the entire history sum over the groups
-of \sect{sec:successive}, using the actual
-destination phase of each original mark.
-There are no labels for bounded payments in
-this variant. Bounded births can retain their
-single roots. For each new task use the
-remaining visible subsets on the current
-occurrences if necessary, at an additional
-factor at most $2^n$, where $n$ bounds
-the number of pieces. Choose one root of
-the original forest for each representative.
-Use that label for every occurrence assigned
-to it. All the tests on these labels hold
-by Lemma~\ref{lem:oldroots}. Each remaining
-mark invisible on all real words is included
-in this choice too.
+For the entire history use \eqref{eq:taskroots}
+with $d_*=\max_{0\le i\le n}D_i$ from this
+proposition. There are no labels for bounded
+payments in this variant. One retained root
+supplies its label for all occurrences assigned
+to it, including invisible ones.
 
 Finally apply the coverage calculation of
 Sections~\ref{sec:diagram}--\ref{sec:cert}
@@ -19895,6 +22578,38 @@ of arrays of the preliminary data within
 the indicated 16 levels. There is no symbol
 here for the index of a particular copy in
 a long history.
+
+More explicitly, allocate a row for each
+boundary, real piece and later end. Include a
+flag for the empty prefix. Each later end has
+at most one ancestor on this layer by the
+trace rule in \sect{sec:blocks}. The given history
+specifies its actual position.
+Only the \emph{number} of traces is charged.
+A repeated child use was given its own test
+before tracing. There are at most $p^3$ such
+rows, allowing unused ones. The gap data
+apart from regions record current unordered
+memberships and bits, not a list of the parts
+that supplied them. A group uses a birth and
+a destination in the bounded tree, a type and
+direction choice, birth data and one piece
+or absence per birth word. Even a set of
+eligible signatures is specified by a bit per
+possible signature. With the preliminary lists
+bounded by $p$, each record fits in $p^{16}$
+fields and sets of them in $t_4(p)$ choices.
+Products of these counts over all boundaries
+and the further subsets of the recorded data
+fit in the 16 levels for $b$. In particular
+$a_0,g_0,n$ of \eqref{eq:taskroots} fit.
+An unbounded set of minimal rows is used only
+to choose a pivot or to test for a whole row
+in a region. This accounts for the row
+indicator, not one boundary trace per row.
+Original reservations are carried as parts in
+the lists. They are never boundary traces
+merely because they were reserved.
 
 We bound the height, number of top regions
 and maximum number of children at one node
@@ -19976,12 +22691,91 @@ For the whole bounded tree take maxima down
 paths through the joins. Fewer than $b^{64}$
 increases suffice even counting every one of
 the at most $p$ phases and joins in sequence.
+
+For explicit margins, on one stretch set
+$D=d(1+z)^b$. A last return followed by
+the direct step costs at most two divisions
+per decrease, so the final size and the
+running path length are bounded by
+$z+2b^6(D+1)$. This is at most $z^{8b}$.
+If the exterior has to be recounted at the
+next start, a second increase covers its
+square plus itself. For any one resulting
+list use the accumulated path bound $z'$
+after these increases. Each old position
+in that list contributes at most one enclosed
+region unless a trace prevents enclosure.
+Charge each such division to one of at most
+$2b$ traces and its depth on that trace.
+This bounds the enlarged list by
+$z'+(2b+1)z'b^6$, covered by one further
+increase. Apply the same argument to a
+child list before taking the maximum.
+Thus even $16(b+1)(2b+1)$ increases per
+phase or join suffice, allowing the entrance
+and final list updates. Multiplying by
+$p+1\le b+1$ still gives fewer than $b^{64}$.
+No multiplication by the number of leaves
+is made until the last forest.
 The estimate for $Z$ gives the bound $Z_0$.
 In particular, on flattening at the very last
 entrance in \sect{sec:onecount}, even the
 total number of regions fits in $u$, by the
 tree estimate. No length of a list inside a
 region was counted.
+
+\paragraph{Why the same estimate applies after another task.}
+The bound is on a forest \emph{chosen anew} for
+a task. It is not a bound on the number of
+previously made copies. Here is the induction
+on changes of history which permits this use.
+At the start fix the tree of phases and joins,
+the real pieces, their boundary tests, the
+allowed gap vectors and the bound on sites of
+a single instruction. Permit arbitrary finite
+lists of actual calls within these phases and
+arbitrary finite sets of disjoint reserved parts.
+These are the hypotheses of the preceding estimate.
+
+A repetition copies calls inside an existing
+phase. A guard or a fresh suffix does the same.
+Each instruction has one old source, and uses its
+table, directions and site bound. A subdivision
+adds positions, with the same available vector
+data. A projection removes a suffix of readings.
+The surviving actual token, when required, serves
+the same one end. A join still has exactly its
+original list of child uses. Thus no operation
+adds a phase, piece, boundary test or field to
+the static lists. From a given later end on
+a given piece, trace the actual retained position
+or the empty prefix. At a copied instruction
+follow its one winning trigger for this reading.
+The other copies of the source are not additional
+ends. At a join use the contributing piece of
+that position. This gives the same bound on
+trace counts. Previously chosen pivots, copy
+numbers and assignments are not specifications
+of this next forest. Keep the assignments by
+the invariant for \eqref{eq:taskroots}, not by
+tracing one end for each assignment.
+
+In the new finite lists even the minimal rows
+may now be different and more numerous. At a
+division the proof used only the existence of
+a whole row and one earliest last key from
+those rows. The strict comparison argument
+applies to the new minima themselves. The same
+signature count and the same stretch estimates
+therefore apply to the new construction, starting
+again at the bounded leaves. This closes the
+induction. It bounds the number of leaves by $u$
+also for the new exit forest when $H_*$ is
+included. Keeping all earlier divisions as
+separate regions would not give this conclusion.
+The later calculation of diagrams is made once
+from the final retained labels. The following estimate
+for their geometry uses no length of a prior list.
 
 \subsection{Labels and the cost of realizing a demand}
 
@@ -20039,6 +22833,30 @@ operations per phase. Hence the number
 of increases is below $b_1^{64}$ over the
 whole construction. The geometry is bounded
 by $Z_1$.
+
+In particular at a new phase with $z\ge b_1$
+the number of selected paths to expose is
+bounded by the static placement count and
+boundary tests. Their lengths and the old
+outside lists use $z$. A fixed comparison
+therefore adds at most
+$b_1^9(z+2)^2$ regions. On an unchanged
+reader set the passing height increment is
+at most $z^{5b_1}(z^{10b_1}+1)$ after that
+update. For a stable part the permanent
+lists grow by at most
+$b_1(b_1^4+2)(z^{12b_1}+2)$ using the
+current bound. Each fits one indicated
+increase. The temporary passing heights
+for testing all edges use the largest
+permanent list of the part, once for each
+reader loss, as in \sect{sec:vertex}.
+The temporary heights do not enter the
+next edge's permanent list. Thus the
+number of increases depends on the
+bounded reader and change counts, even
+though the exponentiated quantity $z$
+can be inherited from another phase.
 
 An inherited key colour can be named by its
 introducing calculation and its local record
@@ -20239,8 +23057,11 @@ The union at an index counts every placement,
 including those with no response. At a saved
 layer the selected parts are consumed without
 any emission. Use precisely the constituents
-present at that layer. No later birth can
-supply an earlier position.
+present at that layer. A part born after that
+snapshot cannot supply a position \emph{in
+the snapshot}. In a live word a later birth
+can certainly precede older contents, as in
+Lemma~\ref{lem:guards}.
 
 For an allowed prefix retain the earlier
 pieces and cut through the first of the last
@@ -20508,10 +23329,24 @@ In a change take each current physical
 occurrence as a separate source. For a
 piece $i$ let $q_i(S)$ be the first of
 the members of a family $S$, with empty
-minimum $\infty$. The comparison map
+minimum $\infty$. Use the joint demand of
+\sect{sec:once} on \emph{all} these source
+positions at once. Its preserved ordered
+list of firsts sends two distinct positions
+in that order to two distinct firsts in the
+same order. In particular the comparison map
 $\phi_i$ from old positions to the firsts
 of their preimages is strictly increasing
-on the displayed positions. Put
+on the displayed positions. At a join this
+is first a statement on each contributing
+piece by \sect{sec:jointlayers}. Across two
+different pieces their order is the order of
+the piece numbers. At a common filling take
+the minimum over its constituents by
+Lemma~\ref{lem:parts}, retaining the separate
+preimages for separate uses. A quotient that
+identified two of the source marks themselves
+would not have this property. Put
 $\phi_i(\infty)=\infty$. Then
 \[
       q_i(\pi^{-1}(S))=\phi_i(q_i(S)).
@@ -20801,31 +23636,74 @@ The parameter $b$ bounds $k$. The number of
 actual positions and the number of original
 payment certificates never enter $r$.
 
-Apply the final grouping and diagram argument
-of Proposition~\ref{prop:globalcount} with
-these new per-task bounds. Only the grouping
-\emph{after} the induction in that proof is
-used here. In particular use
-the additional visible subsets when starting
-a later group and include the bounded births.
-Each chosen identity supplies its original
-root as in Lemma~\ref{lem:carry}. Reassigning
-copies leaves the further payments acyclic.
-Only now run
-the finite calculation with the labels fixed.
+We give the replacement count explicitly.
+Let $D^{\rm del}_k$ denote the numbers of
+Proposition~\ref{prop:drop} with $r=u$, and set
+$d_*=\max_{0\le k\le b}D^{\rm del}_k$. The
+proposition works on every current history,
+preserves the first-position requirements and
+chooses identities of its input. Lemma~\ref{lem:carry}
+supplies the paying slot. Hence \eqref{eq:taskroots}
+applies directly. With $a_0,g_0,n\le b\le u$
+we obtain
+\[
+ \begin{aligned}
+ d_* &\le (2bu)^b,\\
+ N_{\rm roots}
+      &\le b+b\,2^b(2bu)^b
+       \le (u+8)^{6u+6}.
+ \end{aligned}
+\]
+The first line includes $D^{\rm del}_0=1$ and
+uses $k!\le b^k$. These are bounds for one
+history with all first assignments. Use its
+exact flags and corresponding prefixes and fix
+the retained labels before invoking the final
+diagram calculation. The further proofs need
+not be bounded at this step. They imply
+admission by finite least closure.
 
-In the arithmetic of \sect{sec:fixedcost}
-use $c=u$ and $b_1=t_{24}(u)$. Indeed for
-$1\le k\le b\le u$ the new cost per task is
-at most $(2bu)^b$, below the allowance
-$(u+8)^{16(u+8)^2}$ there. The previous
-extra 64 levels for the central count are
-unnecessary. The geometry, realization and
-conversion to rows use exactly the same
-estimates. The sum of the allowances is
+This replaces the \emph{whole} recurrence of
+Proposition~\ref{prop:globalcount}, including
+its central input $C$. We do not insert a
+smaller number for $C$ inside that recurrence.
+For clarity let $v_0=t_3(u)$, which bounds
+both lines above and the static data. Number
+the labels from this range. Index a prefix,
+flag, set or bit by its phase, boundary, word
+or piece, and label when needed. An emission
+adds a local index and position, and a saved
+copy adds a boundary. These are fixed products
+of at most $v_0^{16}$ choices in total. The
+lists and subsets of these fields fit in
+$t_4(v_0)$ by \sect{sec:tower}. Even taking
+arrays and subsets twice more for tables
+and snapshots gives $t_{12}(v_0)\le
+b_1=t_{24}(u)$. No field indexes a physical
+copy, an individual unselected root or the
+length of a further proof.
+
+From $b_1$ on, the geometry argument of
+\sect{sec:fixedcost} uses only this common
+bound, giving $Z_1=Z(b_1)\le t_4(b_1)$.
+Finite records and the cost of realizing a
+demand fit in $v=t_{40}(Z_1)$. This includes
+the \emph{different} coefficient of
+Lemma~\ref{lem:cost}, which is still needed.
+The further-call bound of \sect{sec:direct}
+and the last conversion of \sect{sec:tower}
+now give $t_{32}(v)$ for depth and rows.
+Thus the only use of the extra 64 levels,
+the central task calculation, has dropped
+out. The sum of the allowances is
 \[
                256+16+4+8+24+4+40+32=384 .
 \]
+
+For comparison, the sum $448$ rounded to $512$
+in Theorem~\ref{thm:once} still pays the $64$
+levels for the earlier method. Only this
+second proof omits them.
 Finally $64+|A|=65+2l$ for $l$ arrows over
 one atom. This proves the proposed bound.
 \end{proof}
@@ -21005,7 +23883,7 @@ reservation for $x$.
 \section{Evidence and limits of verification}\label{sec:evidence}
 
 This draft assembles the argument developed in the
-\pinref{README.md}{order-five notes} on issue~9.
+\pinref{README.md}{earlier order-five notes} on issue~9.
 The following controls are reproducible with
 \texttt{python3 -B} and the indicated file from
 that directory. They implement particular tests,
@@ -21169,6 +24047,125 @@ implements the stable test.
 \pinref{prefix_checks.py}{\texttt{prefix\_checks.py}}
 compares 10,224 typed path tests, including
 restarts, with three calculations of the outcome.
+
+\pinref{prefix_four.py}{\texttt{prefix\_four.py}}
+tests all 32 sublists of the five two-slot
+requests in \sect{sec:fourprefix}. The numbers
+with least lengths $0,1,2,3,4$ were respectively
+$1,10,10,9,2$. For $A,C,V,W$ alone, length
+zero through three took 147 partial trees in
+total. Put a different fresh ground marker at
+each unfinished address. Normalize with each
+supply. If the answer already has a wrong
+rigid head, either outside or just inside $g$,
+no continuation works. If a marker is reached
+there, a leaf $b$ would lose. Try every pair
+of block and slot still allowed on that path,
+rebuilding the whole term for each extension.
+A completed hit is unaffected by the fillings
+of unvisited addresses. This search also prints
+the counts for the tagged witnesses of lengths
+4, 12 and 48. It checks their normal forms
+and identifies the actual supplying block by
+a separate observer for each written call.
+
+\pinref{prefix_sharing.py}{\texttt{prefix\_sharing.py}}
+checks 59 lists for (S). The written terms pass
+757 requests and lose all 93 omitted $U$ tests.
+At $m=4$ the examples with $r=0,1,6$ on all
+twelve words use 37, 37 and 42 calls.
+
+\item \pinref{left_orders.py}{\texttt{left\_orders.py}}
+tests (T), (O) and the two compressions
+in (L) and (Q). The single-call test and
+the full term agree in 29,924 trials,
+with 515 delayed winners. In 84 trials
+$(*)$ alone would accept the given order
+incorrectly. It checks 23,414 answers
+after the two constructions. One pair
+of rows forces opposite orders on a
+given path. The capture example has
+equal isolated tables but different
+answers to (T).
+\pinref{left_landmarks.py}{\texttt{left\_landmarks.py}}
+tests (I) at 470 choices of $m,n$ through
+six slots. For three and four slots the
+constructed terms pass all 489 requests
+over 15 lists. Swapping required binders
+fails on each of 375 controls. On the
+largest two lists separate observers
+also check all 62 written sources.
+The five- and six-slot tests concern the
+order of positions only. Minimality
+uses the mathematical argument.
+
+\item \pinref{prefix_equation.py}{\texttt{prefix\_equation.py}}
+forms seven products at the padded type.
+Iterative head reduction checks all seven
+closed answers and rejects seven controls.
+For the five smaller equations it also
+normalizes the closed terms and examples
+with free names at another type. For the
+products of 49 and 60 factors, direct tests
+with the small normalizer reached the work
+limit and a recursion limit respectively.
+Only the iterative result is used there.
+\item \pinref{equation_roundtrip.py}{\texttt{equation\_roundtrip.py}}
+checks 1,152 factors, 1,728 ordered products
+with open terms and 432 parenthesized triples
+for \sect{sec:real}. It also tests the empty
+conjunction and the need to suppress the old
+observer on an inside row.
+\pinref{completion_checks.py}{\texttt{completion\_checks.py}}
+tests six completions, 48 reduced dark trees
+and 24 evaluations with repeated readings.
+\item \pinref{first_trigger.py}{\texttt{first\_trigger.py}}
+compares the syntactic rule of
+Proposition~\ref{prop:peak} with normalization
+on 7,048 cases. In 4,516 there are surviving
+free unary readings. The test includes erasure
+and both inner and outer triggers.
+\pinref{marked_patterns.py}{\texttt{marked\_patterns.py}}
+checks 318 sets of failing marks on nine targets,
+exhausting the subsets for seven of them.
+It checks 2,206 individual answers and the
+head tests for 627 products. For 603 products
+with at most seven failures it also normalizes
+the full chain and compares its length.
+\item \pinref{graft_records.py}{\texttt{graft\_records.py}}
+tests 1,600 pairs of records, with different
+arities in 1,016 pairs. It checks 9,600 typed
+successes, 3,200 failures under switched arms
+and the effect on cuts with an extra sibling.
+The costs are for the displayed derivations.
+\pinref{child_cuts.py}{\texttt{child\_cuts.py}}
+checks the separate child obligations in
+\sect{sec:weight}. For the prefixes in descending
+order of weight at $m=1,2,3,4$ it tests 1,749
+callback trials. With all 233 records at $m=4$,
+deferring the first inside letter gives 652 pairs
+of index and child. Identifying rows by erased
+syntax and child would count only 260.
+It also tests 1,600 pairs of long arguments
+at an unchanged receiving type. In 1,080 pairs
+the local arity changes. All 180 controls
+using a wrong live arm fail.
+\item \pinref{palette_stages.py}{\texttt{palette\_stages.py}}
+tests the order of two lists in Lemma~\ref{lem:lists}.
+It constructs 240 displays through five
+stages, including 9,013 activations with
+prerequisites of both signs. It assumes the
+single-production rule. The control with
+immediate negative activations puts a private
+reading before an exposed one.
+\pinref{retained_roots.py}{\texttt{retained\_roots.py}}
+tests \eqref{eq:taskroots} on 48 finite histories
+with 1,184 changes. It includes 49 tasks with
+no ordered readings, and checks payments on
+270,602 prefixes of joins. This test assumes
+the local supply and slot conditions. It tests
+neither the existence of arbitrary forests nor
+the sufficiency of the proposed height.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
@@ -21488,6 +24485,15 @@ they concern simultaneous replacement, transport of
 a menu across representatives, and counting at a cut.
 For \sect{sec:least} they concern equal columns,
 cut costs, least depths and shared sources.
+
+For the later arguments the checks include
+the two solution conventions for test sets,
+the use of older binders at a trigger, a change
+of arity when replacing a proof, and the reuse
+of certificates across several tasks. In
+particular \eqref{eq:taskroots} now separates
+the number of original identities from the
+number of times their positions are copied.
 These are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
@@ -21537,7 +24543,6 @@ at the end is ordinary normalization. That test
 can certify a positive example but cannot justify
 a negative answer at a proposed stopping point.
 
-\clearpage
 \begingroup
 \small
 \begin{thebibliography}{9}
