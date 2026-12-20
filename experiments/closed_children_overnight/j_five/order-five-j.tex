@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/41d11bb931b1b59f010aca9cac2f79ebba6b59e7/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/92e6f474bed2188e56a29c8a148741eb3b6e7ff4/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -16053,7 +16053,11 @@ This verifies (i)--(iv) for the return.
 Use the construction above on a realization of its
 entrance request, with a single output index for
 the phase. Keep all marks of the phase as passive
-indications until its saved exit. Consider the
+indications until its saved exit. In each
+recursive projection carry the entire list
+on the retained prefix, including every
+indication for the group $X$ under study.
+No thinning of $X$ is allowed. Consider the
 division at which a portion $R$ becomes exterior
 to a continuing run. On piece $i$ let $b_i(R)$
 be the last requested first of the leading list
@@ -16166,11 +16170,13 @@ sides. On an old exterior $R$ the order has
 the following form after suppressing unselected
 space.
 \[
- \underbrace{\text{leading supply of }R}_{\text{earlier division}}
- \quad\cdots\quad
- \underbrace{\epsilon_{\sigma_R(1)}\ \cdots\
- \epsilon_{\sigma_R(n)}\quad e\ \cdots\ 0}
-             _{\text{inside the competing group on }R}.
+ \begin{array}{ccc}
+ \text{leading supply of }R & \quad\cdots\quad &
+ \epsilon_{\sigma_R(1)}\ \cdots\
+ \epsilon_{\sigma_R(n)}\quad e\ \cdots\ 0\\
+ \scriptstyle\text{earlier division} & &
+ \scriptstyle\text{inside the competing group on }R
+ \end{array}
 \]
 The order within the second group is local
 to it. If $R$ arose as a side of an earlier
@@ -17447,8 +17453,10 @@ The right guard has no $B$ reading there.
 Thus all competing complete readings lose
 the whole comparison by Lemma~\ref{lem:guards}.
 There is no old mark in $v$ at its birth.
-A new suffix birth can continue only in
-$M$, since its side readings come from
+By Lemma~\ref{lem:exterior} the old
+exterior comparisons are already settled.
+Of $A,M,C$ a new suffix birth can continue
+only in $M$, since its side readings come from
 strictly later blocks on their respective
 sides. Continue inside $M$ by the direct
 construction. A reader ending outside $v$
@@ -17841,7 +17849,7 @@ one atom. This proves the proposed bound.
 
 \subsection{Checks on finite histories}
 
-The four programs below test different
+The five programs below test different
 parts of the argument. The first includes
 typed terms. The others take finite word
 tables or lists as data. They do not derive
@@ -17895,6 +17903,22 @@ The separate leading block on $e$ puts
 its own $W$ first. Moving the suppliers
 ahead of that block makes this one birth
 lead twice, already for the group $\{W\}$.
+
+\paragraph{Two nested returns.}
+\pinref{supply_nested.py}{\texttt{supply\_nested.py}}
+uses two different reader sets. Open a gap
+at a middle key of the first return. The
+gap can appear on opposite sides on two
+other readers. Restart again inside it.
+One reader ends inside both returns.
+Across 48 histories the test compares 336
+lists with a direct expansion of the source
+and checks 110,208 competing readings. In
+one faulty schedule per history a right
+run supplies the middle input on the
+ending reader. That run has already lost
+the input. An old token survives but the
+new probe lacks its stopping index.
 
 \paragraph{A later join.}
 \pinref{supply_layers.py}{\texttt{supply\_layers.py}}
@@ -18301,25 +18325,18 @@ No threshold claim here relies on such a run.
 \end{itemize}
 \endgroup
 
-The main review questions concern replay after
-changing callback entries, the joint supply of
-positions across several stopping words, and
-preservation of earlier payment comparisons under
-the lifts at a later interval. A failure in either
-direction of the word calculation would affect
-the proposed decision, hence the computability
-claims. The finite tests cannot exclude such a
-failure. Codex produced the draft and the
-experiments. The \issue{7876219025}{two earlier
-readings} questioned simultaneous supply
-and first separation. The revision separates
-physical births, tracks each receiving binder
-and proves a comparison on inherited exteriors.
-Independent Codex reviews of selected steps
-are recorded with this draft. The full argument
-awaits mathematical review and formal verification.
-The Lean results cited below concern previous
-project work only.
+The tests cannot establish replay after a
+callback change or either direction of the
+word calculation. These are needed for the
+decision. Codex produced the draft and tests.
+The \issue{7876219025}{earlier reviews} questioned
+simultaneous supply and first separation.
+The revision tracks individual births, receiving
+binders and the order on inherited exteriors.
+The accompanying record details independent
+Codex reviews of these steps. Full mathematical
+review and formal verification remain open.
+The Lean citations concern earlier work.
 
 \subsection*{How to check the proposed bound}
 
@@ -18368,6 +18385,7 @@ a negative answer at a proposed stopping point.
 \begingroup
 \small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
 \bibitem{tlca} P. Urzyczyn.
 \href{https://tlca.di.unito.it/opltlca/opltlcasu28.html}{Higher-order matching with many atoms}.
 TLCA Problem 21, 2007.
