@@ -11,7 +11,8 @@ argument, two still suffice for two slots. This note records the earlier
 The [later exact count](remaining_review.md#exact-cost-when-every-right-argument-is-ignored)
 now covers left supplies at all list sizes, including unstable
 responses. [With both arms](both_review.md), two slots can
-require five calls. Four is the sharp two-slot maximum when
+require six calls, the exact maximum for paired strings with
+tests inside the observer. Four is the sharp two-slot maximum when
 every observer in the long supplies occurs as `g I`. The
 unrestricted maximum remains undetermined here.
 
@@ -169,15 +170,15 @@ PY
 
 ## When only the left arm is used
 
-For [left supplies](order-five-j.pdf#page=111), a response in
+For [left supplies](order-five-j.pdf#page=119), a response in
 isolation can pass through to a fresh endpoint, miss or hit.
-The [first positions](order-five-j.pdf#page=112) argument uses the
+The [first positions](order-five-j.pdf#page=120) argument uses the
 first non-pass and first hit separately. A miss can later become
 a hit. In that case the order of the binders can change the
 result even for the same sequence of slot reads. The necessary
 inequality alone cannot decide that case.
 
-The [unique first completion](order-five-j.pdf#page=113) compares two
+The [unique first completion](order-five-j.pdf#page=120) compares two
 blocks on a single fixed request. Different requests can disagree.
 For example, read x₁, x₂, y₂, y₁. A request that hits at x uses
 block 1. Another that passes at x and hits at xy uses block 2.
@@ -210,10 +211,10 @@ PY
 ```
 
 Counting distinct nonempty partial permutations gives a sufficient
-length below **e·m!**. The [two-slot case](order-five-j.pdf#page=113)
-needs at most two. The [subsequent sharper calculation](order-five-j.pdf#page=115)
+length below **e·m!**. The [two-slot case](order-five-j.pdf#page=121)
+needs at most two. The [subsequent sharper calculation](order-five-j.pdf#page=123)
 counts only nonempty words of the same parity of length as m.
-For [stable responses](order-five-j.pdf#page=113)
+For [stable responses](order-five-j.pdf#page=121)
 a miss stays a miss. Then the sharp bound on q requests is
 **min(q, m!)**, and each failure has a failing sublist of at most
 m! requests. The cyclic example attains the latter bound.
@@ -238,7 +239,7 @@ It returns `(2, ((0, 0), (1, 1), (0, 1)))`. The reads have to
 interleave to attain two calls. Finishing each block before the
 next takes three. In another example six is the least number of
 calls. Reversing the binder order changes the number of
-[markers](order-five-j.pdf#page=114) in the normal form from 8 to 143.
+[markers](order-five-j.pdf#page=122) in the normal form from 8 to 143.
 The cost of a cut is a separate quantity in the [budget review](least_review.md).
 
 ## Verification
@@ -347,7 +348,7 @@ Takeshi Tsukada's general fifth-order undecidability result has a
 different scope from this fixed-target question.
 
 The [next review](remaining_review.md) covers
-[Section 23.4](order-five-j.pdf#page=121) through the end of the paper.
+[Section 23.4](order-five-j.pdf#page=129) through the end of the paper.
 The three-call question above is now answered by a counterexample.
 No conclusion here extends the proposed decision to arbitrary targets
 or to several ground types.

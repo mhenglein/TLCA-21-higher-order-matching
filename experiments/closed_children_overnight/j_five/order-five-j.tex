@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ec8191cd732c6d8dd2274be24c1244bc225a4d52/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/5928b2f03b176316c813411b22203221a371dfc6/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -56,9 +56,11 @@ sharp costs for one and two requests, and exact
 budgets on families of any list size. With $m\ge2$
 binary slots, some lists need exactly $2\cdot m!$ calls
 on a branch. At two slots seven requests force
-five calls. If every observer in a two-slot
-supply is applied just to the identity, four
-is the sharp maximum. If all slots ignore their right
+six calls, the exact maximum for paired strings
+with observer tests and certain projection
+endings. For arbitrary two-slot
+supplies with observers applied only to the
+identity, four is sharp. If all slots ignore their right
 arguments we obtain the exact worst length for
 every number of slots and requests. A second
 count gives a proposed
@@ -9234,13 +9236,16 @@ We will show
 2\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
  \quad(m\ge2).
 \]
-At two slots the lower bound improves to
-$\Delta_2\ge5$. We determine the sharp maximum
-of four there when every observer in the
-supplies is applied to the identity. The
-general maximum with both arguments available
-has no closed formula here. Its computability
-uses Theorem~\ref{thm:lists}. The examples and the
+At two slots we prove $\Delta_2\ge6$.
+Six is exact for the paired strings below,
+which allow dependence on the fresh variable
+of the observer, and for an extension with
+projection endings. Four is exact for all two-slot
+supplies whose observers are applied only to
+the identity, including those which save and
+reuse arguments. The unrestricted maximum with
+both arguments available has no closed formula
+here. Its computability uses Theorem~\ref{thm:lists}. The examples and the
 restricted decisions below are independent of
 the decision on words.
 
@@ -10308,8 +10313,8 @@ The executable recurrence is \texttt{reject} in
 \pinref{both_five.py}{the check}. All six single
 deletions have three-call witnesses there.
 Thus the maximum over this class is four.
-Allowing calls inside $g$ already raises the
-lower bound to five by (B5).
+Allowing calls inside $g$ raises the
+lower bound to six by (B6).
 
 \paragraph{Allow arbitrary argument saving and reuse.}
 In fact the same sharp maximum of four holds for
@@ -10430,6 +10435,810 @@ to $a$. This proves the upper bound, and
 (B4) proves equality. The checks with saved
 arguments are in
 \pinref{both_saved.py}{the two-slot examples}.
+
+\subsubsection*{Six calls for two slots}\label{sec:sixcalls}
+
+Even the five-call minimum is not a ceiling.
+Use the strings of (B5) with the following
+seven requests, numbered afresh.
+\[
+\begin{array}{c|cc|c}
+ &x&y&\text{source in (B6)}\\\hline
+ 1&!r&\text{-}&i\\
+ 2&r!l&\text{-}&i\\
+ 3&l!&\text{-}&u\\
+ 4&l!r&rl\text{-}&u\\
+ 5&lr\text{-}&!l&k\\
+ 6&lr\text{-}&l!r&k\\
+ 7&lr\text{-}&r!&s
+\end{array}
+\quad
+\begin{aligned}
+ T&=x_i\,(x_j\,P'\,[y_i])\,[y_i],\\
+ P'&=x_u\,[y_u]\,Q',\\
+ Q'&=y_k\,[x_k]\,(y_h\,[x_k]\,(y_s\,[y_u]\,[x_s])) .
+\end{aligned}
+\tag{B6}
+\]
+Use $i<j<u<k<h<s$. Throughout this example,
+on a restart at $r$ all blocks older than $r$
+keep exactly their previous assignments. Block
+$r$ takes the new pair. Every younger block is
+fresh, even if one of its fields had already been
+read. This follows from the restart rule since
+the callback of $r$ binds its entire suffix.
+Taking a projection alone changes nothing.
+
+Rows 1 and 2 finish
+at $y_i$. Row 3 uses $y_u$ directly. On
+rows 4 through 7 that mate switches $x_u$
+to right. Row 5 uses $x_k$ on the left.
+Row 6 switches $y_k$ to right and uses
+$x_k$ on the left of $y_h$. Row 7 finishes at
+$x_s$, while row 4 switches $y_s$ to left
+there and reads its pin at $y_u$.
+
+\paragraph{The first change.}
+Suppose there is a pruned tree with at most
+five blocks. We use new letters for its blocks.
+Row 1 forces $x_i$ at the root and $y_i$
+immediately on its right. Row 2 therefore goes
+left under $g$ with the pin at $y_i$. From
+there until reaching $y_i$ it can take only
+right turns at first $x$'s, all from blocks
+younger than $i$. A fresh $y$ fails, a new
+$x$'s mate gives a second $g$, and an older
+restart loses the pin.
+
+On row 3 follow left turns until the first
+mate. It must be $y_u$ of a block whose $x_u$
+was seen on this path. All first slots so far
+are $x$'s since any fresh $y$ fails. On
+rows 4 through 7 all these first slots have
+the same left turn. This remains true after
+rebuilding. On the way to that first mate
+a first $x$ only installs a left projection,
+which is restored in the same way whenever
+needed. Thus these rows reach $y_u$ and
+all change $x_u$ to right. Row 4 now holds
+a pin at $y_u$. The other three rows have
+a dash there. In particular $u\ne i$, since
+otherwise the immediate right child loses
+on row 5.
+
+\paragraph{Three blocks starting with $x$.}
+After this common change, compare rows 4 through
+7 until the first fresh $y$. All other first
+$x$'s turn left. An $x$-first mate other than
+$y_u$ would give a second $g$ on row 4, and
+$y_u$ loses on row 5. A leaf cannot work.
+Any new restart must be younger than $u$ on row 4.
+So there must be a fresh $y_k$, with $k>u$.
+Before it the common path goes left at $x_i$,
+right at $x_u$, and left at every other $x$.
+This includes the case where an $x$ read after
+$x_u$ on the old all-left path is still set.
+If one encountered its mate without first
+reading that $x$ on the new path, the mate
+would still be fatal on row 4.
+
+There must be at least three distinct $x$'s
+on the new path before $y_k$. Otherwise $x_u$
+is the immediate left child of $x_i$, with
+$y_k$ immediately on its right. But row 2
+would see a fresh $y_k$ there and fail. In
+particular $k$ is separate from these three
+blocks.
+
+\paragraph{A second fresh $y$ is necessary.}
+Row 5 turns left at $y_k$ holding its pin at
+$x_k$. To answer it must get to that mate.
+Until then it can use no new first $y$ or
+earlier restart. A mate of a first $x$
+could in principle change a left turn to
+right on row 5. Row 6 has exactly the same
+$x$ instructions and the same $y_k=L$, so
+it follows this search too. Any differences
+at unused $y$'s cannot matter, because the
+first such fresh use would lose on row 5.
+Row 6 thus reaches $x_k$ and switches $y_k$
+to right under $g$. All changes in that
+left search other than the final switch
+were made at indices greater than $k$ and
+are discarded.
+
+Compare this last restart with the right
+turns at $y_k$ on rows 4 and 7. Earlier
+blocks are unchanged and later ones are
+fresh. Each replay up to $y_k$ restores
+the indicated turns. Until a second fresh
+$y$ is seen, any additional first $x$
+turns left, its mate fails on row 4, and
+$y_u$ fails on row 6. Thus without another
+fresh $y$ the next possible successful query
+on row 6 must be $x_k$. We explain why row 4
+could not survive it.
+
+\emph{The return to the left of $k$.}
+On row 4 this $x_k$ changes $y_k$ to left
+with $x_k$ disabled. Compare the left turn
+on row 5. At indices below $k$ the same
+turns remain in force, including $x_u=R$.
+Later blocks have been rebuilt. The two
+searches agree up to $x_k$ or a failure.
+Indeed fresh $x$'s install the same left
+turn. A fresh $y$ or $y_u$ fails on row 5.
+Any other mate of an $x$-first block would
+give a second $g$ on row 4. So the possible
+extra changes on row 5 cannot help row 4.
+The disabled $x_k$ must be reached if both
+survive that far. This contradiction forces
+a second fresh $y_h$. Row 6 needs $h>k$ to
+preserve its pin. We have now used all five
+blocks.
+
+\paragraph{The last conflict.}
+The path to $y_h$ therefore contains just
+the three first $x$'s, $y_k$ and $y_h$, in
+that order. Rows 4 and 7 take the right
+arm at $y_h$, row 6 the left. On the right,
+only mates remain. Row 7 loses at $y_u$,
+row 4 loses at the other two $x$-first mates,
+and $x_k$ is impossible by the preceding
+return argument. Indeed $h>k$, so a switch
+at $k$ discards the new state at $h$.
+Thus $x_h$ is next.
+
+Row 4 now switches $y_h$ to left with
+$x_h$ disabled. Compare row 6 there. At
+$k$ both still go right because $h>k$.
+The first $x$'s are restored as before,
+since $h>k>u$. Again only mates remain.
+Row 6 loses at $y_u$, row 4 loses at
+the other two $x$-first mates and at
+$x_h$. The last choice $x_k$ again loses
+by the return argument. No common solution
+exists at five. Thus (B6) has minimum six.
+
+\paragraph{An independent finite check.}
+There is also a direct proof by cases on open
+trees. As in the check for (B4), a fresh rigid
+name marks each hole. Choose a demanded hole and
+test each slot unused on the path to it. Exclude
+a slot immediately if, after filling just this
+hole by that slot with two fresh holes, a row
+has a permanent miss. Recur on every other choice.
+The implementation chooses a hole with fewest
+surviving choices. Every solution must fill this
+hole with one of them. Pruning bounds the depth
+of any one path by $2d$. With the given ordering
+of ties the full counts are
+\[
+\begin{array}{c|rrrrrr}
+ d&0&1&2&3&4&5\\\hline
+ \text{partial trees visited}&1&3&7&30&542&112363\\
+ \text{successful stops}&0&0&0&0&0&0
+\end{array}
+\]
+In \pinref{both_six.py}{the six-call check}
+the option \texttt{-{}-audit} replays every
+split on literal typed terms. It checks a
+witnessing demand and a permanent miss for each
+excluded choice, regardless of how the search
+found them. Every single deletion has a witness
+with at most five calls.
+
+The bare dash in row 3 matters. Replacing it
+by $rl\text{-}$ as in row 4 gives minimum four.
+The witness for deleting row 3 then works even
+with that row present. The corresponding counts
+through three are $1,3,7,43$ with no successful
+stop. Indeed with that change a fresh $y$ on
+the left path in row 3 need no longer fail.
+
+\paragraph{Six suffice for every pair of strings.}
+Here we get an exact maximum, including the
+calls under $g$ in the string construction.
+Use any two finite strings, each a word of
+directions followed by a dash, or a word,
+an exclamation mark and another word. Repeated
+letters are allowed. Keep the two constant
+outer fields and the recursive prescription
+of (B5). No cost or syntactic restriction
+is imposed on solutions. We show that every
+solvable list in this class has one common
+answer of cost at most six.
+
+\paragraph{Two functions of lower order.}
+Put $S=o\to o$. Use globals $F,G':S\to S\to o$,
+one for each string. They have order three.
+A direction $d$ now applies a unary variable
+$q_d$ to the remaining string. The dash gives
+$b$ and the exclamation mark applies
+$g(\lambda p.\,\cdot\,)$, ending at $p$.
+Thus $l!r$ means
+$\lambda q_l\,q_r.q_l(g(\lambda p.q_r p))$.
+The same interpretation is used on every
+row, with its own two strings.
+
+This change preserves solvability. For one
+direction, each supply of $Y$ is exactly
+the result, up to conversion, of the substitution
+\[
+\begin{aligned}
+ Y&:=\lambda c.c[K_2(F\,A_l\,A_r),
+                         K_2(G'\,B_l\,B_r)],\\
+ A_d&=\lambda z.c[\widehat d,K_2z],
+ & B_d&=\lambda z.c[K_2z,\widehat d].
+\end{aligned}
+\]
+Substitute throughout a successful term and
+normalize. We use no estimate on the size of
+the result in this direction. Conversely realize
+$F\,q_l\,q_r$ by
+\[
+        Y\,(\lambda x\,y.x\,(q_l\,[y])\,(q_r\,[y]))
+\]
+and $G'\,q_l\,q_r$ by interchanging $x,y$
+in the body. At the selected constant field
+the initial direction runs $q_d$ on the mate
+applied to $b,b$, hence on the remaining string.
+Induction on the string proves conversion also
+at the fresh binder. In a long term each
+$q_d$ is an abstraction on one ground variable.
+Replacing this variable by $[y]$ with fresh
+names adds no call. Consequently this direction
+uses at most as many $Y$ heads on any branch
+as there were heads from $F,G'$ together.
+For clarity the count at a rigid $F$ in the
+open answer is $1+\max(c_l,c_r)$, where
+$c_l,c_r$ are the two arm counts. The realization
+has exactly this form, with $x$ rigid too.
+After a supply such as $lr!$ is plugged in, a
+computation can use both arms in sequence.
+That computation is outside the cost measure.
+
+We bound the latter count. The grammar after
+the change has just ground leaves and nodes
+$F$ or $G'$ with two children, each binding a
+fresh ground variable. A ground leaf is $b$ or
+one of the variables in scope.
+
+\paragraph{Words and tests at a node.}
+An assigned unary function at either level acts
+as the identity or a constant on observations.
+This follows directly from a long body with
+one free ground argument, as in the repeated
+letter calculation. A function acts as the
+identity exactly when it transmits a fresh
+ground variable. Otherwise its shift also acts
+as a constant. In particular repeat occurrences
+of a direction can be dropped, even in the
+part under $g$ if that letter was already
+seen before. The first constant before $g$
+decides the result. If there is none, every
+direction already used transmits the fresh
+variable also inside, and only the first
+occurrence of each new direction matters.
+For a dash only the preceding word is used.
+This proves the reduction on all tests and
+hence under binders. Write the reduced string
+as $w$ followed by a dash or by a guard
+$!v$, with $wv$ repetition free.
+
+We detail how to pass a finite list of
+requirements down a successful term. A row
+at a node gives its level, the two strings
+and assignments of its older ground variables,
+and requires a hit. Inside we can always erase
+$g$, replacing it by $\lambda f.b$. This
+does not change a root $p$, and cannot create
+one. Thus the strings inside are just their
+words before the end or guard, followed by
+a dash. The older ground variables are hits
+or misses at that level.
+
+Consider an $F$ node. For a successful row
+scan its word $w$ in order.
+\begin{itemize}
+\item At each transmitting letter impose an
+inside requirement on its child to return its
+own argument. Supply that argument with $p$,
+the older ground variables with $b$, and
+both strings with $g$ erased.
+\item At the first nontransmitting letter
+stop and impose the original hit requirement
+on its child with the new ground argument
+set to $b$.
+\item If every letter of $w$ transmits, a dash
+loses. This includes every inside row, since the
+guard has been erased. A before guard $!v$ wins
+precisely when \emph{every} letter of $v$
+transmits inside. Impose a transmission test
+for each of these letters too.
+\end{itemize}
+Here transmission is determined with the older
+assignments fixed. To justify using $b$ for all
+older variables in the test, normalize the child
+with its new ground argument $z$ free. A root
+$z$ is unaffected by changing older ground
+variables or erasing $g$. Conversely these
+changes cannot produce that head. Equivalently
+use distinct free ground names for every
+older variable until the root is known.
+The same argument works for a row already
+inside, where an old $p$ must not be mistaken
+for the new argument. A nontransmitting
+child acts as a constant, so testing at $b$
+suffices. These requirements are met by the
+original children. These requirements also suffice.
+the transmission tests force identities,
+and a hit with argument $b$ persists on
+replacing it by any actual argument by
+monotonicity. The rule is symmetric at $G'$.
+
+\paragraph{After the first use.}
+Below a first $F$ on a branch, a before row
+in either child must have a nonempty $F$ word.
+Only the second case of the rule keeps a
+before row. A row generated for transmission
+is inside. The property is preserved down
+any intervening $G'$ nodes, including their
+inside tests. Thus at a second $F$ every row
+has a nonempty $F$ word: An empty one inside
+would give $b$ at once. This is the only point
+where we use that it is a second occurrence.
+If no row remains, use $b$.
+
+At each such second occurrence make one
+test with $F$, using arms constant in their
+new variables. The first letter of each
+nonempty word therefore selects its own
+branch. In each branch solve the corresponding
+sublist using a fresh copy of the \emph{entire}
+term starting at the second occurrence.
+The sublist now has the same first letter $d$
+in all its $F$ words. Write $e$ for the other
+direction. On that sublist $F$ acts exactly as
+\[
+         F\,q_l\,q_r=q_d(V\,q_e),\qquad
+         V\,q=F\,q_l'\,q_r',\quad
+         q_d'=I,\quad q_e'=q .
+\]
+Indeed no letter repeats after the first $d$.
+In particular a remaining guard never needs
+$d$. Use a temporary unary-input global
+$V:S\to o$ in the copied term. At the level
+of the written grammar the replacement
+$q_d(V\,q_e)$ substitutes a ground expression
+for the argument of $q_d$. This substitution
+can put \emph{two} previously separate paths
+of $G'$ in series. We address that issue below.
+
+\paragraph{Changing the available name in a whole term.}
+Fix one of those sublists. For a set of available
+names $\Sigma$ write $\mathcal T_\Sigma(\Gamma)$
+for the grammar above in a finite context $\Gamma$
+of ground variables. We allow a one-arm node for
+each residual name. We impose \emph{no} size,
+depth or multiplicity constraint in this grammar.
+Substituting any member of $\mathcal T_\Sigma(\Gamma)$
+for a free ground variable in a member of
+$\mathcal T_\Sigma(\Gamma,z)$ gives a member of
+$\mathcal T_\Sigma(\Gamma)$. This follows by
+induction on the latter tree. At a variable use
+the replacement or the original leaf. At a node
+freshen its binders and weaken the replacement
+into each child. In particular the substitution
+never introduces a name outside $\Sigma$.
+
+Here is the precise expansion $D$ replacing $F$
+by $V$. Keep leaves, and recurse on the children
+of every other head. For $F$ with children
+$\lambda z_l.M_l,\lambda z_r.M_r$ put
+\[
+    D(F(\lambda z_l.M_l)(\lambda z_r.M_r))
+      = D(M_d)[V(\lambda z_e.D(M_e))/z_d].
+\]
+If the original signature was $\Sigma\cup\{F\}$,
+where $\Sigma$ contains neither $F$ nor $V$,
+the result belongs to
+$\mathcal T_{\Sigma\cup\{V\}}(\Gamma)$.
+Moreover the result has the same observations on
+the given rows, at their levels and after shift,
+for every assignment of $\Gamma$. Both assertions
+follow by structural induction. The $F$ case
+uses the substitution just proved for the two
+induction results, and the equation for $q_d$
+on this whole sublist. The first letter remains
+$d$ on erasing the guard. The other cases use
+the same head and Lemma~\ref{lem:relation}.
+This proves preservation of the signature and
+the observations even when $D(M_d)$ and $D(M_e)$
+both contain $G'$ and a single path enters both.
+
+\paragraph{Eliminating a one-letter name.}
+The possible actions of $V$ on $q$ are
+\[
+        b,\quad \omega,\quad
+        g(\lambda p.q\,p),\quad q\,b,\quad q\,\omega
+\]
+before, and $b,q\,b$ inside. Indeed its strings
+have at most one remaining letter, including the
+part below any guard. An inside string is an
+erasure. It has no free old $p$. The function
+$q$ supplied to it can still return an old $p$.
+
+For a root $V(\lambda z.N)$ keep the root
+and use the following recursion $E_z$ on the
+\emph{whole} body. Leave variables and $b$
+unchanged. At any other name rebuild the
+node with $E_z$ applied under each fresh binder.
+At the selected name use
+\[
+       E_z\big(V(\lambda t.M)\big)=E_z(M)[z/t].
+\]
+Freshen all inner binders away from $z$.
+Induction on the body, with the ground substitution
+property at this last clause, shows that $E_z(N)$
+has no $V$. In particular the recursion enters
+$M$ before making the substitution. No other
+name is introduced.
+
+To prove that $V(\lambda z.E_z(N))$ preserves
+every required hit, fix a row and keep the older
+assignments. This transformation amounts inside
+$N$ to substituting $\lambda q.q\,z$ for $V$
+and contracting the new redexes, as the same
+recursion shows.
+\begin{itemize}
+\item With either constant action the retained
+root ignores its argument.
+\item For the action $q\,b$ the retained root
+sets $z=b$. Thus the substituted name agrees
+with the old one at this level and after shift.
+For $q\,\omega$ use $z=\omega$ before, which
+shifts to a miss. The shifted action is $q\,b$.
+Hence in both cases even nested uses have their
+old observations by Lemma~\ref{lem:relation}.
+This also covers $q\,b$ on a row already inside.
+\item For the action $g(\lambda p.q\,p)$
+the retained root tests its child inside with
+$z=p$. On this row alone the residual name
+used there is the erasure of this guard, hence
+the constant miss. It is below $\lambda q.q\,p$
+on every test. Monotonicity under all the
+remaining binders gives the required hit.
+\end{itemize}
+Thus the child is now free of the residual
+name even when the original argument contained
+nested occurrences of it.
+
+\paragraph{Simultaneous induction.}
+It would be unsafe to bound one of $F,G'$
+in advance and assume that simplifying the
+other preserves that bound. Instead build
+the new term from the root down. Count only
+nodes \emph{already put in place}. For each
+of the two names keep one of four states.
+\[
+\begin{array}{c|l|l}
+ \text{allowance}&\text{name available in the remaining term}
+         &\text{condition on the current list}\\ \hline
+ 3& F &\text{none}\\
+ 2& F &\text{nonempty initial word on before rows}\\
+ 1& V &\text{one fixed first direction removed}\\
+ 0& \text{none}&\text{none}.
+\end{array}
+\]
+Use the corresponding names for $G'$. Each
+residual carries the erased or unerased string
+appropriate to its row. Let $a,b'$ be the
+two allowances and $\Sigma(a,b')$ the
+corresponding available names. The induction
+claim is as follows for \emph{all} ground
+contexts and lists satisfying the table.
+\[
+ \begin{gathered}
+   \text{If any tree in }\mathcal T_{\Sigma(a,b')}(\Gamma)
+   \text{ solves the list,}\\
+   \text{there is a solution with at most }a\text{ heads of
+   the first kind and }b'\text{ of the second on each path.}
+ \end{gathered}
+\]
+In the conclusion expand residual heads back
+to their original kind by inserting the identity
+in the fixed direction. This costs one head
+and adds no head to its children.
+
+Induct on $a+b'$. The empty list uses the leaf
+$b$. A successful leaf needs no change. At sum
+zero only leaves are available. Otherwise choose
+any successful tree as a witness, of arbitrary
+depth. Suppose its root is of the first kind,
+so $a>0$. The other case exchanges the names.
+
+\begin{itemize}
+\item If $a=3$, keep the root and pass the
+requirements to its two children. The original
+children witness solvability in the same
+signature. As proved above the new before
+rows have nonempty first words. Thus the new
+allowances are $(2,b')$ for each child.
+\item If $a=2$, pay for the direction test.
+In the arm for $d$ take just the rows selected
+by $d$. As witness use $D$ on the \emph{entire
+chosen tree}, including its root, ignoring the
+new variable of the test. The expansion lemma
+places this single witness in the signature
+for $(1,b')$, with the same required observations.
+Apply induction \emph{once to this combined
+tree's problem}. For instance, if an $lr$
+row sends a path first through one $G'$ in
+$M_l$ and then a second one in $M_r$, the
+premise accepts both even at $b'=1$. The
+conclusion bounds the replacement for their
+whole composition by one head of the second
+kind per path. At $b'=0$ neither operand could
+have contained that name. No two separately
+bounded trees are composed after induction.
+\item If $a=1$, keep the residual root,
+using $E_z$ throughout its child. Apply the
+requirement rule to the resulting successful
+node with the one-letter alphabet. Its transformed
+child witnesses the new requirements in the
+signature for $(0,b')$. Even a new transmission
+test there needs no eliminated name.
+\end{itemize}
+
+In each case the condition on the second name
+persists. The new before rows are inherited
+without changing the second
+string or its status. All new tests are inside
+and erasure preserves a removed initial
+direction. In particular a reduction of the
+first allowance changes no entry in the
+signature for the second. Induction gives
+solutions with bounds $(a-1,b')$ for the
+children. Reassembly selects \emph{one} child
+on any written path. Taking the maxima over
+these children and adding one to the first
+count gives $(a,b')$, as claimed.
+
+Starting at $3+3$, realize the residual
+heads by inserting the identity in their
+fixed direction and then use the translation
+back to $Y$. This proves a maximum of six for
+the stated strings by (B6). The proof allows
+arbitrary long answers and uses no decision
+bound from earlier sections.
+
+\subsubsection*{A six-call bound with saved arguments}\label{sec:sixmore}
+
+The two-string result extends to a class
+with genuine binary choices at the end of a
+string. Here is a precise description and proof.
+
+Use $A_l,A_r:P\to o$, and write
+$Q_j(z)=A_j(K_2z)$. Interpret a string by using
+$Q_j$ at letter $j$, with its guard and ground
+end as before. Alongside these expressions allow
+the following endings, for $\{d,e\}=\{l,r\}$
+and $i\in\{l,r\}$, the alternatives are
+\[
+ \begin{array}{c|l}
+   +di & A_d(\widehat i)\\
+   d+di & Q_d(A_d(\widehat i))\\
+   d+ei & Q_d(A_e(\widehat i)).
+ \end{array}                                                   \tag{PE}
+\]
+The first column here is the \emph{whole}
+alternative to a string. Build a request from
+any two allowed expressions, by abstracting
+$A_l,A_r$ in each, giving $F,G'$ of type
+$(P\to o)\to(P\to o)\to o$. Use
+\[
+\begin{aligned}
+ u&=\lambda c.c[K_2(F\,C_l\,C_r),K_2(G'\,D_l\,D_r)],\\
+ C_j&=\lambda t.c[\widehat j,t],\qquad
+ D_j=\lambda t.c[t,\widehat j].
+\end{aligned}                                                   \tag{P}
+\]
+This is productive. We allow any equivalent
+presentation on tests at both levels. For
+example one can use the following arbitrarily
+long chain, which refers back to the first
+binder, in place of $d+di$ as follows.
+\[
+       A_d(\lambda v_l\,v_r.Q_d^n(v_i)),\qquad n\ge1 .
+\]
+Here identity and constancy are comparisons
+in the logical relation of
+Lemma~\ref{lem:relation}, including under fresh
+binders and at the shifted tests. Assign $A_d$
+and normalize $Q_d$ on a fresh variable,
+keeping that variable free. If it transmits, both
+versions give $A_d(\widehat i)$. Otherwise
+$Q_d$ acts as a constant, so both give
+$Q_d(b)$. In this last case its open body
+on the fresh variable, when used under the
+binary binder, can be replaced by a constant
+on both levels. Indeed the only other heads
+are rigid $b,g$ or, inside, the old $p$.
+Such a head cannot become the fresh variable
+or transmit it through the observer. This
+also proves the claim for a chain used in
+the other direction of (P).
+
+\paragraph{The exact maximum for (P) is six.}
+The lower bound (B6) is unchanged. For the upper
+bound we give all changes to the preceding
+induction. As before substitute (P) in a solution
+in the forward direction. In the reverse direction
+realize $F\,A_l\,A_r$ by
+\[
+             Y(\lambda x\,y.x\,(A_l\,y)\,(A_r\,y))
+\]
+and similarly for $G'$. These equations follow
+by contraction, and substituting a fresh binary
+variable for a binary variable in the long arms
+does not add calls.
+
+Contexts now also contain variables of type $P$.
+On observations each is a projection or a ground
+constant in its two arguments. A node headed by
+one of these variables costs zero. A constant hit
+needs no child, a constant miss is impossible,
+and a projection passes its requirement to that
+child alone. At the same allowance sum recurse
+on a strictly smaller witness subtree. Equivalently
+use lexicographic induction on the allowance sum
+and the size of the input witness.
+
+At a first use of $F$, transmit a letter $j$
+by testing its arm on $K_2p$ inside. Erase old
+constants, retaining old projections. For a
+nontransmitting letter give the arm $K_2b$.
+These are exactly the previous rules applied to
+$Q_j$. With an ending $+ji$ reached, require
+that arm on $\widehat i$ at the current level.
+For $d+di$ a transmission test and a projection
+test can thus go to the \emph{same} child.
+Both are required. The tests still suffice by
+monotonicity and the fresh-variable test.
+Every surviving before row has a first direction,
+counting the $d$ in $+di$. A directionless
+inside row at another $F$ still fails. The
+second-use test with both arms ignoring their
+binary input still selects the first direction.
+
+\paragraph{One residual head with two ground arguments.}
+Fix the selected $d$ and put $B=A_e$. Now take
+\[
+  V(B,s_l,s_r)=F\,A_l^*\,A_r^*,\quad
+  A_d^*=\lambda t.t\,s_l\,s_r,\qquad A_e^*=B .
+\]
+For strings, the possible results before are
+\[
+ b,\quad\omega,\quad g(\lambda p.B(K_2p)),
+       \quad B(K_2b),\quad B(K_2\omega).
+\]
+Inside use their erasures. For the three
+lines of (PE) the results at either level are
+$s_i,s_i,B(\widehat i)$, respectively.
+These calculations use $A_d^*(K_2z)=z$.
+
+In the expansion of the entire witness replace
+each $F\,A_l\,A_r$ by
+\[
+           A_d(\lambda s_l\,s_r.V(B,s_l,s_r))                 \tag{E}
+\]
+using the recursively expanded arms. This
+preserves hits, including under all binders.
+For strings and for the first and last lines
+of (PE) it gives equality on tests. In the
+middle line (E) gives $A_d(\widehat i)$.
+The original result $Q_d(A_d(\widehat i))$
+is below this. In the transmitting case there
+is equality. Otherwise the old result is
+$A_d(K_2 b)$, and the constant miss is below
+either projection. This also covers a constant
+hit before or an old $p$ inside. Then
+$A_d(K_2 b)$ already hits and monotonicity
+forces $A_d(\widehat i)$ to hit. This calculation
+holds at both levels. Apply structural induction and
+Lemma~\ref{lem:relation} for the replacements
+in subterms. If substitution for the binary
+variable makes a redex, contract it. This gives
+a long witness in precisely the new signature,
+with no size bound needed.
+
+At an outermost $V(\lambda t.N,s_l,s_r)$
+keep that head, and eliminate this name
+from all three children by separate recursions.
+\begin{itemize}
+\item In $N$ replace an inner $V(B',u_l,u_r)$
+by $B'\,t$ with the replacement made recursively
+in $B'$. With actual argument $K_2b$, $K_2\omega$
+or $\widehat i$, this agrees with the relevant
+action of the residual name and its shift.
+For the guard the child is tested on $K_2p$
+inside, where this name has become constant
+miss. Thus the replacement preserves hits there
+as well.
+\item In $s_i$ replace an inner $V(B',u_l,u_r)$
+by the recursively transformed $u_i$. Whenever
+this ground child matters, the residual name is
+precisely the projection onto this argument,
+even after shift.
+\end{itemize}
+In each recursion keep the other nodes, acting
+on their children and freshening binders. The
+selected recursive calls are on strict subterms.
+Thus no $V$ remains in any child. Constant
+outcomes require no change in a child to
+preserve their result.
+
+For the requirement rule at this last root
+apply its displayed actions directly. For
+$B(K_2b),B(K_2\omega),B(\widehat i)$ pass
+the indicated argument. For the guard require
+a fresh-variable test. For a selection of
+$s_i$ require success there. A constant outcome
+must already be a hit. Hence each new problem
+has a witness with the selected name absent.
+The combined induction now applies with these
+changes. Expanding a retained $V$ by its defining
+formula costs one $F$ with one arm containing
+the two ground children as alternatives and
+the other containing $B$. This proves the bound.
+
+\paragraph{Two counterexamples to a wider substitution rule.}
+Condition (P) is on the requests. The answers
+were unrestricted. We show why the same
+one-step removal of a nested residual head
+cannot simply be used for all saved arguments.
+Keep $d=l,e=r$ and put $J_0=\lambda t.t\,b\,b$.
+In the following calculations all uses of
+$V$ are expanded through $F$ as above and
+$F,G'$ are realized by the single parameter
+$Y$. The only free ground name of the answer
+is $b$.
+
+First allow
+$F=A_d(\lambda v_l\,v_r.Q_e(v_l))$, suppressing
+the two outer abstractions in this notation.
+Then $V(B,u,v)=B(K_2u)$. Let $G'$ have the
+string $!$, so $h=G'\,J_0\,J_0$ gives $\omega$.
+Now
+\[
+ V(\lambda t.V(J_0,h,b),b,b)=\omega,\qquad
+ V(\lambda t.J_0\,t,b,b)=b .
+\]
+In particular replacing the inner use by its
+functional argument at $t$ loses a hit.
+
+Second take $F=Q_d(Q_e(A_e(L)))$. Write
+$R_0(B)=V(B,b,b)=B(K_2(B(L)))$.
+Give $G'$ the string $!l$. Define
+\[
+\begin{aligned}
+ J_z&=\lambda s.s\,(z\,b\,b)\,b,\\
+ B&=\lambda t.G'\,(\lambda z.R_0(J_z))\,J_0,\\
+ B'&=\lambda t.G'\,(\lambda z.J_z\,t)\,J_0 .
+\end{aligned}
+\]
+The body of $B$ sees $z=K_2p$ at its
+fresh guard and $R_0(J_z)=p$, so
+$R_0(B)=\omega$. But $B'(L)=\omega$,
+so $R_0(B')=B'(K_2\omega)=g(\lambda p.\omega)$,
+a miss. Here even a replacement that works
+on the final projection loses its hit after
+a repeated letter under a guard.
+Neither example rules out a different solution
+of cost six. Both calculations and the local
+tests for (E) are in
+\pinref{both_projection.py}{the projection check}.
 
 \subsubsection*{When the slots ignore their right arguments}
 
@@ -11693,8 +12502,8 @@ factor and return $z$ at cost zero.
 
 In particular the four-row example gives
 a pure equation requiring four calls.
-The lists (B4) and (B5) give pure equations
-requiring four and five calls, respectively.
+The lists (B4), (B5) and (B6) give pure equations
+requiring four, five and six calls, respectively.
 The thirteen-row left example gives one
 requiring nine. The tests are on the
 same unknown, written once per factor
