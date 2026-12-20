@@ -8079,23 +8079,33 @@ Proposition~\ref{prop:prep}. For a declaration with
 answer $V_S$ its $q$ distinct requests belong to $S$,
 so $q\le |S|\le N_A$.
 
+\emph{Transport claim.}
+Fix the body and the original index of a request.
+The set of valid source coordinates depends only on
+its tagged tuple of classes. At a written node with
+a chosen source, the classes of the current row
+determine darkness, the set of successful menus on
+this syntax and the child rows for each such menu.
+
+Indeed erasure and shift agree on equivalent
+representatives by Lemmas~\ref{lem:origins}
+and~\ref{lem:relation}, so each single-coordinate
+test has the same result. At each node the
+projection or hit and every implication testing a
+menu depend only on those classes. Test darkness
+by the erasure fixed point as explained after
+Lemma~\ref{lem:sparse}. The quiet assignments are
+unchanged. Each fresh test again uses the same
+shifted and erased classes. Induction on the
+remaining syntax gives the same successful moves
+for each child, in both directions.
+
 \emph{Why one row per request suffices.}
 Use one representative tuple per tagged request.
 For all of $S$ choose source coordinates by
 Lemma~\ref{lem:onesite} and derive the menus on this
-very syntax by Lemma~\ref{lem:sparse}. Source selection
-transports across equivalent representatives. Indeed
-erasure and shift agree on their classes by
-Lemmas~\ref{lem:origins} and~\ref{lem:relation}, so
-the same single-coordinate test still hits. At each
-node the projection or hit and every implication
-testing a menu depend only on those classes. Darkness
-is tested by the erasure fixed point as explained
-after Lemma~\ref{lem:sparse}. The quiet assignments
-are unchanged and each fresh test again uses the
-same shifted and erased classes. Induction down the
-body thus transports the whole choice of moves.
-
+very syntax by Lemma~\ref{lem:sparse}. The claim
+allows these choices for any representatives.
 Restrict to the $q$ required indices by deleting
 the others and their descendants. Each menu is
 checked on its own row, and the common syntax stays
@@ -8314,7 +8324,11 @@ use $I$. Indeed $B$ then has room for at most two
 heads. The terminals miss, the old slot is identity
 and a further $y$ could only have a terminal in its
 callback, still a miss. Hence two more pins are
-necessary.
+charged. The two rows have equal data after erasure,
+but retain different initial indices. The peak
+claims here concern the stated rules. They make
+no optimality claim for a calculus that merges
+such indices after erasure.
 
 For $Q$ use no tests for $\mathsf C$, just a pin for
 $\mathsf V,\mathsf W$, just $I$ for $\mathsf T$,
