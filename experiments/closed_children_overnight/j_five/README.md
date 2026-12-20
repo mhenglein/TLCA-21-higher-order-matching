@@ -23,6 +23,16 @@ later tests coincide. [Testing all three at the first level](basis_review.md#dep
 preserves every answer and raises the least peak to three.
 See the [basis and cut review](basis_review.md).
 
+**The least budget.** [Section 23.2](order-five-j.pdf#page=92)
+tests a given budget without the word decision. It counts each
+written child separately, even when several children give the same
+state. Finding a sufficient budget for the whole type still uses
+the earlier decision. In the [three-term comparison](order-five-j.pdf#page=95)
+two collections cover all 13,184 accepted lists at the example type.
+Both have worst cost five.
+The deeper collection saves one return on exactly 512 lists.
+The [budget review](least_review.md) gives the argument and tests.
+
 The [list review](lists_review.md) checks both directions of the
 decision given the earlier word results. Test for a closed inhabitant
 at the original type. The packed type has none. A [direct example](order-five-j.pdf#page=85)
@@ -64,11 +74,11 @@ branching at most M and maximum chosen depth H, **N M^H** rows
 suffice across any cut. For an answer of depth h ≥ 1 on q distinct
 initial requests, the new induction gives at most `q (M^(h−1) − 1)`
 local returns. Decide the subsets before searching for terms.
-[Section 23.4](order-five-j.pdf#page=92) makes a separate sharpness
+[Section 23.4](order-five-j.pdf#page=96) makes a separate sharpness
 claim about depth and basis size. Both conventions are covered.
 
 **Proposed sufficient bound for J.** For a type A with l arrows,
-[Theorem 46.1](order-five-j.pdf#page=198) gives **t₃₈₄(65 + 2l)**,
+[Theorem 46.1](order-five-j.pdf#page=201) gives **t₃₈₄(65 + 2l)**,
 where t₀(x) = x and tᵢ₊₁(x) = 2^tᵢ(x). This bounds simultaneous
 local returns across a cut, even across branches. It also bounds
 total rows after identifying duplicate requests and the required
@@ -80,18 +90,18 @@ position on each piece of a word. Split the pieces into regions.
 If different copies come first on different pieces, one comparison
 can already be settled before working on the remaining pieces.
 For a group read on k ≥ 1 pieces and a uniform bound r on final
-regions per task, [Proposition 47.2](order-five-j.pdf#page=202)
+regions per task, [Proposition 47.2](order-five-j.pdf#page=205)
 uses at most **k! (2r)ᵏ⁻¹** representatives. This is a count of
 representatives in the proof, separate from the total return budget.
 
-**Read the supply argument.** Start with [one filling](order-five-j.pdf#page=178)
-and [simultaneous supply](order-five-j.pdf#page=182).
-At a [return](order-five-j.pdf#page=185) the suffix may come first
-inside its own group on another reader. The [enclosing order](order-five-j.pdf#page=187)
+**Read the supply argument.** Start with [one filling](order-five-j.pdf#page=181)
+and [simultaneous supply](order-five-j.pdf#page=185).
+At a [return](order-five-j.pdf#page=188) the suffix may come first
+inside its own group on another reader. The [enclosing order](order-five-j.pdf#page=190)
 puts that entire group after the requested supply there.
-This matters for [first separation](order-five-j.pdf#page=200).
-See the [two orders of three names](order-five-j.pdf#page=201)
-and [why the representative can change](order-five-j.pdf#page=202).
+This matters for [first separation](order-five-j.pdf#page=203).
+See the [two orders of three names](order-five-j.pdf#page=204)
+and [why the representative can change](order-five-j.pdf#page=205).
 
 The [binder test](supply_binders.py) checks 100 typed pairs and
 rejects pooling the same slot number across distinct calls.
@@ -111,17 +121,17 @@ on 382 groups. Of 252 cases from the two physical examples, 48
 needed finer regions for the comparison. The finite checks cannot
 prove the uniform supply of those regions.
 
-[Proof of payment](order-five-j.pdf#page=203) distinguishes two orders.
+[Proof of payment](order-five-j.pdf#page=206) distinguishes two orders.
 Each piece needs an earlier or equal mark to carry the comparison
 through a join. At payment an earlier slot anywhere in the whole
 word suffices. The [test through two changes](witness_cuts.py) checks
 150,011 final prefixes from 3,600 original pairs of orders.
-[Section 47.4](order-five-j.pdf#page=204) gives the limits of the tests.
+[Section 47.4](order-five-j.pdf#page=207) gives the limits of the tests.
 
-**Earlier arguments.** [Theorem 41.1](order-five-j.pdf#page=174)
-gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=182).
-The [earlier last phase](order-five-j.pdf#page=193) uses a different
-recursion. [Section 45](order-five-j.pdf#page=195) gives the arithmetic.
+**Earlier arguments.** [Theorem 41.1](order-five-j.pdf#page=177)
+gives **t₅₁₂(65 + 2l)**. Both fixed heights use [Lemma 43.1](order-five-j.pdf#page=185).
+The [earlier last phase](order-five-j.pdf#page=196) uses a different
+recursion. [Section 45](order-five-j.pdf#page=198) gives the arithmetic.
 The [test with two stops](phase_blocks.py) includes legal individual
 choices that give the wrong result on four of five words. The
 [return test](return_blocks.py) checks 225 orders and 2,025 comparisons
@@ -130,13 +140,13 @@ after a join. The [earlier comparison checks](one_count.py) include
 
 **Two requests can require exactly 4f.** Here f is the worst cost
 for one request at the given type. Taking the worst case over
-types with that value of f, [Corollary 39.2](order-five-j.pdf#page=170)
+types with that value of f, [Corollary 39.2](order-five-j.pdf#page=173)
 matches the general upper bound for pairs. The sharp example
 forces one call to split the requests into two branches. Each
 branch still needs an answer. This and the next results are
 ordinary arguments independent of the decision on words.
 
-**When is a series of calls enough?** [Theorem 38.1](order-five-j.pdf#page=165)
+**When is a series of calls enough?** [Theorem 38.1](order-five-j.pdf#page=168)
 gives a greedy test when no selector separates the erased inputs
 and different groups use distinct written sources. Disjoint
 sets of possible answering parameters force this last condition.
@@ -144,17 +154,17 @@ Otherwise two groups can need the very same occurrence.
 See the [test and examples](gate_order.py).
 
 **Exact costs for any number q of requests.** In the table of
-[Section 39](order-five-j.pdf#page=168) each callback takes one
+[Section 39](order-five-j.pdf#page=171) each callback takes one
 operation. A decision tree computes the optimum even when the
 solution can nest calls. The worst finite cost is **f q(q+1)/2**
 with [one exit](triangular_cost.py) and **f (q²+3q−2)/2** with
 [several exits](route_cost.py). With several operations on one
-callback, [Section 40](order-five-j.pdf#page=171) gives an exact
+callback, [Section 40](order-five-j.pdf#page=174) gives an exact
 cost when the order is forced. In a second family nesting saves
 an unbounded amount. The [smallest example](shared_slots.py)
 lowers four to three.
 
-**Why the choice of answer matters.** [Theorem 37.1](order-five-j.pdf#page=161)
+**Why the choice of answer matters.** [Theorem 37.1](order-five-j.pdf#page=164)
 gives six fixed requests and **one branch** with a successful answer
 at every depth. From depth three on, no single substitution for
 the locals of the displayed answer takes it to any other such cut.
@@ -164,7 +174,7 @@ one stopping rule. The starting list itself has a short solution.
 See [typed checks](one_branch.py) and the earlier [different-branch
 example](lags.md). The proof does not use the interval calculation.
 
-**Sharp counts independent of the word proof.** [Theorem 34.1](order-five-j.pdf#page=152)
+**Sharp counts independent of the word proof.** [Theorem 34.1](order-five-j.pdf#page=155)
 gives the exact worst cost f for one request. In a callback,
 sort the slot arities from largest to smallest. Count one node,
 then all arms, then all pairs of successive arms, down to the
@@ -174,7 +184,7 @@ The [tests](sharp_returns.py) include the forcing input. In the
 general depth estimate one can replace M by 1+f. A callback with
 four binary slots changes M from 109 to 16.
 
-**An exact budget for every list size.** [Theorem 35.1](order-five-j.pdf#page=154)
+**An exact budget for every list size.** [Theorem 35.1](order-five-j.pdf#page=157)
 takes one parameter with m callbacks, each receiving one operation
 of any positive arity. With a spare, add the q largest weights
 in the theorem. For m = 1, 2, 3, 4 the worst budgets over all q
@@ -183,7 +193,7 @@ The paper also gives the answer with indices forgotten, and the
 pure variant with one extra ground argument always supplied
 a miss. See the [weight calculator](listed_weights.py).
 
-**Checking a budget.** [Theorem 36.1](order-five-j.pdf#page=157)
+**Checking a budget.** [Theorem 36.1](order-five-j.pdf#page=160)
 bounds the depth from q and a given k independently of all
 arities. Each proof has at most q+k leaves carrying tests. After
 redundant reads are removed, a local variable without a hit is
@@ -194,6 +204,13 @@ normalizer checks successes. A [direct implementation](budget_reference.py)
 agrees on 59 small cases using the same input tables. The program
 finds the exact costs four at one node and seven across branches
 on the three-request example below. It does not set a general cap.
+The [round calculation](least_budget.py) uses
+[separately generated callback tables](least_tables.py) and checks
+the same 59 cases. It can require one term to meet
+[several list budgets](least_basis.py). A term must use the
+[same source](least_review.md#one-source-for-a-common-term) on
+inputs that agree after removing all sources. Its proof may use
+different tests for each list.
 
 **A direct count for every list at J.** Theorem 23.14 and Corollary
 23.15 give a proposed primitive recursive bound, computed before
@@ -209,7 +226,7 @@ the pure convention. This still depends on the word argument.
 The [checks](return_bound.py) cover relative positions, sharing,
 the arithmetic and depth after substitution on small examples.
 
-**A number from the type alone.** [Theorem 33.1](order-five-j.pdf#page=148)
+**A number from the type alone.** [Theorem 33.1](order-five-j.pdf#page=151)
 gives a shorter formula. Write `t_0(x) = x` and
 `t_(i+1)(x) = 2^t_i(x)`. If A has l arrows, set x = 65 + 2l.
 The proposed budget is **t_h(x)** with **h = t_4(l+1)**.
@@ -224,32 +241,32 @@ disappeared. A separate protected list distinguishes these
 positions from usable gaps. This lets all calls between two
 joins count as one interval. It replaces the separate scans
 of [Section 13.3](order-five-j.pdf#page=34) in this version.
-[Theorem 31.1](order-five-j.pdf#page=138) gives the earlier
+[Theorem 31.1](order-five-j.pdf#page=142) gives the earlier
 [path estimate](path_height.py) using shared tests, and
-[Theorem 28.1](order-five-j.pdf#page=122) an
+[Theorem 28.1](order-five-j.pdf#page=126) an
 [estimate](type_tower.py) without sharing. All three are too
 large for practical enumeration.
 
-**Inside the count.** In [Section 27](order-five-j.pdf#page=120)
+**Inside the count.** In [Section 27](order-five-j.pdf#page=124)
 each saved prefix ends between entries. A call can serve both
 first and later payments. See the [comparison tests](slot_profiles.py).
-[Section 29](order-five-j.pdf#page=128) tracks old prefixes by
+[Section 29](order-five-j.pdf#page=132) tracks old prefixes by
 [where each reading started](prefix_origins.py). A mark born in
 the current interval still needs a separate test.
-[Section 30](order-five-j.pdf#page=132) counts changes on the
+[Section 30](order-five-j.pdf#page=136) counts changes on the
 readers that leave. In one two-reader calculation the
 [upper estimate](first_label_bound.py) falls from 17,825,307,256,352
-first labels to 2,720. [Theorem 30.2](order-five-j.pdf#page=135)
+first labels to 2,720. [Theorem 30.2](order-five-j.pdf#page=139)
 counts [whole words after the first step](active_words.py). With
 two words of two pieces each, that changes the estimate from
 25,872,752 to 3,576. These comparisons use abstract parameters.
 All these proposed bounds rely on the proof in Sections 15–22.
 
-**Two arbitrary requests.** [Theorem 32.1](order-five-j.pdf#page=140)
+**Two arbitrary requests.** [Theorem 32.1](order-five-j.pdf#page=144)
 gives a short independent proof. A solution with a spare needs
 at most **two parameter calls per path**. At most **4(M−1)** local
 returns suffice across a cut, including after pure replacement.
-The [examples](order-five-j.pdf#page=144) include one parameter
+The [examples](order-five-j.pdf#page=147) include one parameter
 that needs two calls. A directed edge from t to u means one term
 answers t and passes a fresh variable through on the erased u.
 When the erased tuples cannot be told apart, one literal call
@@ -258,10 +275,10 @@ call suffices for any solvable list. The [finite checks](two_calls.py)
 include 47,458 reduced endings for two nested calls and test
 where a separate selector is needed.
 
-**More requests.** [Theorem 32.9](order-five-j.pdf#page=145)
+**More requests.** [Theorem 32.9](order-five-j.pdf#page=148)
 treats Q pairwise inseparable dark tuples with at most one
 incoming edge per request. The search uses at most **(2Q−1)M**
-rows at a node with a replacement step. The [conversion](order-five-j.pdf#page=146)
+rows at a node with a replacement step. The [conversion](order-five-j.pdf#page=150)
 gives an explicit bound in the original rules. The [replacement
 checks](mixed_gate.py) include a failure with two incoming edges.
 Neither short proof needs the calculation on words.
@@ -331,8 +348,9 @@ passage between terms and finite schedules. The [decision review](decision_revie
 covers the finite calculation for those schedules. The
 [list review](lists_review.md) checks how those results decide a
 common answer for one unknown. The [basis review](basis_review.md)
-checks how that decision gives a bound for each type.
-The [supply review](supply_review.md) covers selected steps in the
+checks how that decision gives a bound for each type. The
+[budget review](least_review.md) checks how to minimize it under
+the stated rules. The [supply review](supply_review.md) covers selected steps in the
 later count. A full independent mathematical review remains open.
 The draft uses the project's
 [projection decision](../../../formal/CellDecision.lean#L50) based on
@@ -365,6 +383,9 @@ python3 -B basis_checks.py
 python3 -B basis_five.py
 python3 -B basis_cost.py
 python3 -B basis_budget.py
+python3 -B least_checks.py
+python3 -B least_basis.py
+python3 -B least_compare.py
 python3 -B supply_binders.py
 python3 -B supply_restart.py
 python3 -B supply_nested.py
@@ -417,8 +438,8 @@ For two distinct shifts the height is 8,480. With just two
 requests the much shorter bound of Section 32 applies.
 The experiments test parts of the proof.
 For the same type, `threshold_rows.py` gives `t_384(93)` and
-`one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=197),
-[Section 47.4](order-five-j.pdf#page=204) and [Section 48](order-five-j.pdf#page=206)
+`one_count.py` gives the earlier `t_512(93)`. [Section 45.3](order-five-j.pdf#page=200),
+[Section 47.4](order-five-j.pdf#page=207) and [Section 48](order-five-j.pdf#page=209)
 give the scope.
 
 For a prepared list, run this example from the same directory.
@@ -1103,7 +1124,7 @@ Input occurrences and equality tests are counted separately.
 | Can two unary slots force exponential growth? | [Exactly `2^n+2n−1` local returns](reverse.md) in the original rules with n+1 before requests and one inside. [Checks](reverse.py) |
 | Can two unary slots force a quadratic peak with one before request? | [An exact quadratic minimum](incidence.md) of `n²−n+1` simultaneous returns from 2n requests for n ≥ 3. [Checks](incidence.py) |
 | Can the original search bound local returns using only the starting row count and order? | [No. Seven rows can force a peak of exactly `6k−1` returns](sharp.md) as callback arity k grows. [Checks](sharp.py) |
-| Arbitrary occurrences at J | [Two levels of tests](rows.md), [one continuing source](tokens.md), [two sufficient criteria](nested.md). The earlier notes left the general count open. See the [subsequent draft](order-five-j.pdf#page=174). |
+| Arbitrary occurrences at J | [Two levels of tests](rows.md), [one continuing source](tokens.md), [two sufficient criteria](nested.md). The earlier notes left the general count open. See the [subsequent draft](order-five-j.pdf#page=177). |
 | Exact agreement on Church numerals in every pure context | [Decision through input order four](unbounded.md). This covers part of [issue 8](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/8), which has no input order bound. [Program](unbounded.py) |
 | Which sets of signed differences between two outputs can be tested? | [Exact criterion for pure inputs through order four](differences.md). Test that the integer gcd argument only uses nonnegative sums when printing witnesses. [Program for periodic tails](differences.py) |
 | Two prescribed positive lengths | [All minimal positive unequal pairs](positive.md), including the exact pair (1,2). [The pair (1,3)](chains.md) on pure inputs with at most three functional slots per callback. Check the wait at an early exit and the length bound over all chain witnesses. [Step tests](chains.py) |
@@ -1122,9 +1143,9 @@ The notes identify the prior results and the steps to review.
 
 From the repository root, run any linked program with
 `python3 -B`. The [reduction checks](word_review.md),
-[decision checks](decision_review.md), [list checks](lists_review.md)
-and [supply checks](supply_review.md)
-used Python 3.12.5.
+[decision checks](decision_review.md), [list checks](lists_review.md),
+[basis checks](basis_review.md), [budget checks](least_review.md#verification)
+and [supply checks](supply_review.md) used Python 3.12.5.
 The older command below covers the entire directory with the standard
 library. It includes the parent calibration
 and skips files starting with an underscore, which are
@@ -1145,18 +1166,19 @@ PY
 
 ## Where to resume
 
-Start with the [basis review](basis_review.md).
-[Theorem 23.1](order-five-j.pdf#page=84) uses
-[Theorem 22.3](order-five-j.pdf#page=83) on the schedules
-of [Proposition 14.1](order-five-j.pdf#page=37).
-Next check [Section 23.2](order-five-j.pdf#page=92).
-Can merging equal columns ever change the least budget?
-Check both directions under fresh tests, erasures and unequal
-child costs, including pure children with no rows.
+Start with the [budget review](least_review.md) and the
+[basis review](basis_review.md). [Theorem 23.1](order-five-j.pdf#page=84)
+uses [Theorem 22.3](order-five-j.pdf#page=83) on the schedules of
+[Proposition 14.1](order-five-j.pdf#page=37).
+Next check [Section 23.3](order-five-j.pdf#page=96). Does the
+finite search over productive values give the least uniform prefix
+length for m ≥ 1, including unused calls and depth zero?
+The separate sharpness claim in [Section 23.4](order-five-j.pdf#page=96)
+concerns the depth of terms for equations.
 
 For the proposed fixed height, see the [supply review](supply_review.md),
-the [order at an exterior](order-five-j.pdf#page=187) and
-[transport through a join](order-five-j.pdf#page=201).
+the [order at an exterior](order-five-j.pdf#page=190) and
+[transport through a join](order-five-j.pdf#page=204).
 
 Check [combining separate schedules](one_line.md#6-combining-all-the-writings)
 and [the word extraction](linked_trees.md#4-why-arbitrary-successful-syntax-gives-these-data)

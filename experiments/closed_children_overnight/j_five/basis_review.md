@@ -231,12 +231,11 @@ and the earlier word results as reviewed in the [list review](lists_review.md).
 There is no new result here for arbitrary targets, several atoms or
 unrestricted matching.
 
-## Next check
+## From a sufficient budget to the least one
 
-[Section 23.2](order-five-j.pdf#page=92) proposes the least budget
-for arbitrary lists. Check both directions of the finite state
-construction, especially identification of columns, equal
-rows, subcuts of different depths and empty pure children.
-The separate sharpness argument in [Section 23.4](order-five-j.pdf#page=92),
-transfer to other targets and later numerical estimates remain
-outside this check.
+The [budget review](least_review.md) checks [Section 23.2](order-five-j.pdf#page=92).
+It separates the cost of a fixed derivation, the minimum for a
+list and the worst minimum over the type. It also checks when one
+term can attain several list minima. The separate sharpness argument
+in [Section 23.4](order-five-j.pdf#page=96), transfer to other targets
+and later numerical estimates remain outside the present check.
