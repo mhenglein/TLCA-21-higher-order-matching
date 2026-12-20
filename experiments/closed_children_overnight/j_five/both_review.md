@@ -1,4 +1,4 @@
-# Two arguments at two slots
+# When both arguments are available
 
 20 December 2026 · [Scope on issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7891222314) · [Working paper](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Earlier results](remaining_review.md)
 
@@ -14,6 +14,10 @@ With [both initial directions](order-five-j.pdf#page=130), **five**
 is sharp, or **three** if these directions are fixed.
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
+
+For any m ≥ 2, [the new examples](#lower-bounds-at-every-arity)
+give a lower bound of **2 · m! + 2** plus the sum of m! / j!
+for odd j with 3 ≤ j < m.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
 type o of order one, the spare b and positive before tests at
@@ -50,14 +54,14 @@ For the upper bound, translate to two order-three parameters.
 A first use can expose a guard. At the next use all surviving
 rows have a first letter, which one call identifies. The remaining
 one-letter operation needs at most one further use. This gives
-three per parameter. The [simultaneous induction](order-five-j.pdf#page=115)
+three per parameter. The [simultaneous induction](order-five-j.pdf#page=116)
 is important. Substituting for one parameter can place two
 branches for the other in series. The proof bounds both parts
 together, starting from the root.
 
 ## Which saved arguments also work?
 
-[Projection endings](order-five-j.pdf#page=116) may return
+[Projection endings](order-five-j.pdf#page=117) may return
 either argument. A request can do this directly or after one
 turn. This also covers a value carried through any number of
 calls in the same direction before being used. The proof tests
@@ -162,7 +166,7 @@ First take ordinary direction words followed by a single
 fixed outcome. A completed tree asks for the next letter of
 one of two words and stops at the first end it reads. Each
 direction need be used at most once in a word. The
-[four-call construction](order-five-j.pdf#page=108) uses
+[four-call construction](order-five-j.pdf#page=109) uses
 one pair of calls for each word. One reads the current
 direction. Its partner remembers the first. The [six requests](order-five-j.pdf#page=109)
 in (B4) require four by a finite exhaustive argument.
@@ -180,8 +184,47 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=145)
+[same call minima in pure equations](order-five-j.pdf#page=152)
 follow by §23.4 with one unknown of order five used many times.
+
+## Lower bounds at every arity
+
+For m ≥ 2 take Y with m binary slots. We still count its
+written uses on a branch. Put
+
+```text
+D(m) = sum of m! / j! over odd j with 3 ≤ j < m.
+```
+
+There are lists with **minimum 2 · m! + 2 + D(m)**. For two
+through six slots the numbers are **6, 14, 54, 262, 1,568**.
+The ratio of this lower bound to m! tends to 1 + sinh(1).
+The proof has two steps.
+
+1. Use [ordered tags](order-five-j.pdf#page=134), each an ordered
+   choice of m−2 slots, to separate groups. Every block on
+   one request expects the same tag. A smaller first mismatch
+   skips that block and a larger one fails. The earlier groups
+   each force four different blocks on one common path before
+   the final group can act. Those blocks stay unavailable in
+   the final group even after a restart. Its seven rows require
+   six more. With n tags the minimum is 4(n−1)+6.
+2. Use [incomplete tags](order-five-j.pdf#page=148) to start the
+   final tag early. Defer the penalty in an earlier group until
+   a new slot is tested beyond that final tag. Each of D(m)
+   earlier starts has to finish at its own binder. The rules
+   for delayed tests place those binders strictly before
+   every block charged to an earlier group. The last start
+   shares a binder with the final six.
+
+At four slots the start words are 1, 2, 3, 4 and 23. Their
+finishes are 12, 21, 31, 41 and 231. The first four cost
+four calls. The eleven earlier groups cost 44. The final
+group costs six, including the binder used for 23.
+Swapping the fourth and fifth binders loses the guard
+on the fourth start. This gives 54 for these 72 requests.
+The proof of minimality uses the forced order of events.
+The typed checks below test the witnesses and controls.
 
 ## Verification
 
@@ -196,14 +239,18 @@ python3 -B both_chains.py
 python3 -B both_stages.py
 python3 -B both_extension.py
 python3 -B both_directions.py
+python3 -B both_ordered.py
+python3 -B both_landmarks.py
 ```
 
-[Checks at 4f58128](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/4f58128e6294d8f93d47f95db500d149681b122b) use the existing term constructors, type checker,
+[Checks at de5e108](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/de5e108e3a2ab03116db8833a75366f67d5e9751) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
 | Check | Result |
 | --- | --- |
+| [Ordered groups](both_ordered.py) | Lengths 6, 10, 14 and 50. Every guard source checked. On 254 altered trees and rows, the scan agrees with typed evaluation. Nine incomplete tags survive a change and nine reset. |
+| [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
 | [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
 | [Stages](both_stages.py) | 3,978 expansions on arm pairs, 2,040 residual actions, 2,208 child replacements and 1,184 first-order tests. The expansion strictly improves 104 tests. |
 | [Largest extension](both_extension.py) | 1,356 successes. Failures in the six lines of (S6) number 240, 34, 18, 10, 8 and 42. The other 2,469 classes have no guard. |
@@ -215,6 +262,13 @@ decision-table check uses a separate restart interpreter.
 | [Equation transfer](prefix_equation.py) | Closed and open solutions of one equation for each list pass. The two negative controls per equation fail as expected. |
 | [Ordinary words](both_five.py) | All 4,232 decision tables on 25 word pairs agree with the printed trees in the restart interpreter. Four sample tables also pass all 100 literal typed checks. |
 | [Saving an argument](both_saved.py) | 880 literal normalizations. Both orders of the slots, either saved argument, four chain lengths and every binding depth in each chain. |
+
+The large product at four slots uses the explicit head evaluator
+in `both_landmarks.py` with a limit of 12 million steps per term.
+The closed and open witnesses took 2,933,124 and 3,062,559 steps.
+The two negative controls took 5,261,970 and 149. Each individual
+row is also tested by normalization and a separate evaluator.
+Exhausting a limit aborts the check.
 
 Every search expands one demanded hole. A permanent miss
 rules out every completion. The depth bound follows from
@@ -258,6 +312,17 @@ readers checked the maximal sets in (D5) and the restricted
 four-block search. The text states exactly when a pending
 call can return. It also distinguishes a recorded projection
 from a still fresh unstarred field in the joint trace.
+
+The two reviews of the higher arity examples prompted an
+explicit distinction between a written tag and the tag
+expected by every binder on a fixed request. The proof now
+tracks both possible prefixes until they part. It dates
+every charged block separately, even for a repeated word,
+and gives the interval and the strict binder inequalities
+that prevent reuse. It checks the skip again after a reset.
+The reviews concerned the argument. The scripts check
+finite examples.
+
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
