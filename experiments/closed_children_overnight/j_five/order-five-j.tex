@@ -26,7 +26,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/92e6f474bed2188e56a29c8a148741eb3b6e7ff4/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1e9ef80e08e22e81cca7a9ab8d1eb5779a40fd2f/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -2280,6 +2280,48 @@ new position. No assertion that the path
 under $g$ has stayed the same is needed.
 \end{proof}
 
+\paragraph{Which shifted tests matter here?}\label{par:visitedstops}
+For this lemma alone, it suffices to keep $\delta$
+and the shifted stops of Lemma~\ref{lem:visit}.
+Cut each maximal unvisited part of the old callback
+to $b$, treating an entire $g$-application as one
+leaf. The tagged result is unchanged, since none
+of the cut tags occurs on either word. Thus this
+smaller old callback still has the same aligned
+path and quiet test. Every positive of its shift
+extends one of the retained stops. Apply
+Lemma~\ref{lem:stable} to this smaller callback
+and $c'$. This local observation leaves the full
+lists used to construct the first pass unchanged.
+
+Even success of both applications together with the old
+quiet hit would be too weak. Put $f:P$, $u:B_1$,
+$Kz=\lambda w.z$ and
+\[
+ \begin{aligned}
+ y\,a &= a\,L\,(\lambda z.a\,R\,(Kz)),\\
+ c\,f\,u &=u\,(g\,(\lambda v.f\,v\,b)),\\
+ c'\,f\,u &=f\,(u\,(g\,I))\,(g\,I).
+ \end{aligned}
+\]
+Both applications of $y$ give $g\,I$. Both
+callbacks give $g\,I$ on the old $\delta=(L,I)$.
+The old outer path uses just $u$, with one child.
+The new one uses the right arm of $f$. To see the
+order put fresh tags $l,r$ around the left and
+right arguments of $f$ in $c'$. The result is
+$l(r(g\,I))$. The first visit goes left, so
+alignment fails. The old shifted stop $(D,Kp)$
+gives $p$ on $c$ and $b$ on $c'$.
+
+Nor may one keep only the stops along $\rho$.
+With the same $y$ take $a\,f\,u=f\,(g\,u)\,(u\,b)$
+and replace the right argument by $b$. The quiet
+hit at $(L,I)$ and the root stop persist. But
+$y\,a$ changes from $g\,I$ to $g\,(K b)$.
+The stop $(R,Kp)$ at $u$ was required by a visit
+under $g$.
+
 \section{The second pass uses one direction per input}\label{sec:read}
 
 Start again on the complete expression furnished
@@ -2406,17 +2448,36 @@ to directions compatible with the first pass,
 both at identities and at the minimal assignment.
 \end{lemma}
 \begin{proof}
-Compare the two assignments at the common upper
-one taking all projections present in either.
-Both keep the hit there. At a bounded operation
+There are two changes, in a definite order.
+First finish changing the descendants at the
+\emph{original} quiet assignment $a$. For an
+ordinary call Lemma~\ref{lem:stable} then applies
+at $a$, with the original auxiliary arguments.
+For a bounded one the old sufficient menu is
+still met at $a$ by the first-pass induction.
+From now on fix this completed syntax, including
+the same designation of the source for this request.
+
+Let $b_0$ be the new quiet assignment at identities
+or at the minimum. Compare $a,b_0$ at the assignment
+$c$ taking all projections present in either, and
+a miss where both miss. No coordinate conflicts by
+the invariant. In particular
+\[
+                     a\le c,\qquad b_0\le c .
+\]
+We need no comparison between $a$ and $b_0$.
+Both keep the hit at $c$. At a bounded operation
 regard every component using older slots, including
 the auxiliary callbacks of an edit, as a hole.
 The specialized operator on the holes is fixed.
-By \sect{sec:prune} the source is unchanged.
-For a source in the operator the shifted tests
-alone suffice. For a designated child use the
-sparse rule on the application with the other
-sources erased.
+The source cannot move to another component.
+The designated expression keeps $g$ only in the
+operator or only in the indicated child, and
+no quiet old entry can supply it. For an operator
+source the shifted tests alone suffice. For a
+designated child the sparse rule therefore
+continues in that very hole.
 
 The first-pass menu is still met on the old
 assignment by the completed children. Take also
@@ -2455,6 +2516,16 @@ assignments directly. Lemma~\ref{lem:stable}
 and the fixed-body pruning argument at
 the common upper assignment give alignment
 at both.
+
+In particular the new direction is chosen
+\emph{once}. The trimmed tests from identities
+and from the minimum are both restrictions of
+the old quiet tuple, with its misses left
+unspecified. Extend their union using that tuple,
+then choose any direction on the remaining slots.
+A shifted test inherits this choice. This argument
+never compares visits across a change of syntax
+and a change of inputs in a single pruning step.
 \end{proof}
 
 Inside colours created at a bounded operation
@@ -2692,19 +2763,32 @@ $e:B_l$ and the pin $p$ bound outside, ask
 \]
 Use a spare constant for $b$. With no required
 test take $b$. The displayed rigid spine is the
-same on each side after normalization. Each
-argument target is the exposed ground variable
-$p$, so the hypothesis of
+same on each side after normalization. In the
+test \texttt{shells} there is one unknown.
+The level of the bound $e$ on the left exceeds
+that of the unknown, the application types match,
+and each right argument is the terminal variable
+$p$ in argument position. The two outer abstractions
+match as well. Thus the hypothesis of
 \texttt{Matching.Cellular.solve\_iff} holds.
 A solution cannot write the fresh $p$ or $e$.
-Any extra symbols of a solution can be mapped
-to constants ending in $b$ in the resulting
-conversions. Thus the decision covers just the
+In the resulting conversions first collapse any
+extra atoms to $o$, then map extra symbols of a
+solution to constant functions ending in $b$. Thus the decision covers just the
 tests needed here. On success use one fixed representative. One can
 take it from a bounded enumeration as explained
 in \sect{sec:primitive}.
-The query questions involve no list of unboundedly
-many older letters.
+These side questions involve no list of unboundedly
+many older letters. If an actual successful prefix is
+given, the same projection test also decides existence
+of $Q_s$ in \sect{sec:query} at its particular cut.
+Include the finitely many named older variables in
+the argument list of $T$ there, together with $Y$,
+$F$ and the three holes. Supply the indicated tuple
+for each tested position. Every requirement is a
+return of $p$. This use depends on the given witness.
+Those older names do not enter the finite operator
+library for an unknown witness.
 
 \begin{lemma}[Bounded side syntax]\label{lem:side}
 To preserve all inside positives of a given
@@ -3154,7 +3238,36 @@ inner call introduces another $g$. Thus the
 test of index 2 under the binder can pass
 with index 1 on the outer word and fail with
 the empty outer list.
+
+The inner test need not give the literal set of
+all inner letters of the long normal form. Keep
+this $E$ and take
+\[
+ C=\lambda u\,v.x\,(u\,(y\,(v\,(g\,(\lambda z.v\,z))))).
+\]
+Here $x,y,w$ are separate unaries. The second
+argument $\lambda z.C\,(K(w\,z))\,(K b)$
+reduces to $\lambda z.x(w\,z)$. Thus the result
+has outer word $xyxw$ and inner word $xw$.
+In the test of index 2 with $\pi=(1,2)$ the
+unselected $x,y$ are identities. The test gives
+inner word $w$. This is sufficient because $x$
+has already passed whenever the inner word matters.
 \end{example}
+
+For clarity, compare two successful before displays
+for equality of tests by comparing
+\[
+         \left(\operatorname{first}(W),\,
+                       \supp(W)\cup U\right)
+\]
+where $\operatorname{first}$ lists first occurrences
+in order. This is exact by \sect{sec:read}, in
+both directions. When using the scan keep the
+\emph{chosen} set $U$ for payments and historical
+inclusions. The test equality does not license
+discarding a membership already recorded in a
+different calculation.
 
 \subsection{Separating the last supplies of a pin}\label{sec:live}
 
@@ -3346,19 +3459,31 @@ saved data are to be tracked. There is no
 bound on the number of marks paid by these
 placements.
 
-\subsection{Getting the calculation in both directions}
+\subsection{Getting the calculation in both directions}\label{sec:bothways}
 
-Call a schedule legal if the finite tables,
-direction choices, prefix cuts and payments
-above hold. At the root require all the initial
-before hits and no outstanding mark. Remaining
-gaps can be empty. A bounded operation is a
-join, a distinguished scan or a finite boundary
-operation such as a prefix cut. An ordinary
-interval contains any finite number of calls
-from the given library with the fixed colours
-and passing requirements.
+Use a tree of \emph{written} holes. A node has one
+child per hole even if the operation uses that
+argument many times. Each ordinary or distinguished
+call has one continuing child. Its finite sides
+belong to the call itself. A terminal with only
+inside tests has a side description. The remaining
+nodes are joins and the finite boundary instructions
+such as cuts.
 
+Call a finite schedule legal if it uses the operators,
+tables, direction choices, cuts and payments just
+specified. In particular the data start with the
+given supplies. A test in a child has a specified
+parent colour. It inherits the old globals at the
+required level, with only the indicated erasures,
+and all earlier directions. Compute the tables
+from one choice of operation and side syntax at
+each node. A separate test of a hole permits a
+different input to it, never a new filling.
+At the root require all initial before hits and
+no outstanding mark. Set remaining gaps empty.
+
+\filbreak
 \begin{proposition}[Reduction to words]\label{prop:words}
 One can compute finitely many bounded trees of
 operations with ordinary intervals such that
@@ -3369,118 +3494,410 @@ emission, and each new ordered reading is emitted
 at a selected placement. The placements emitting
 the same site on different words need not agree.
 \end{proposition}
+
 \begin{proof}
-For soundness take a finite legal schedule.
-Use distinct binders at the different steps,
-even for identical operations. Place the
-corresponding variable diagonally at a gap
-insertion, concatenating subdivisions in their
-common order. At the split itself use the
-variable of its paying slot. Each use is in
-scope, since the payment is strictly above
-the birth and on the same path. The new slots
-are in scope in the continuing child, including
-its previously formed sides, but never available
-to the supplying operation's own sides. Use
-fresh binders under every copying and expansion.
+We first relate a calculation on sites to one
+on named variables. Then we prove each implication.
+All arguments here concern finite schedules of
+arbitrary length. There is no assumption about
+how to decide their existence.
 
-Now every historical inclusion holds on actual
-letters. For each binder the bits are exactly
-the union over its uses, since the marks add
-only bits already covered. Cross-branch uses
-of one letter are checked together at that
-binder. Direction choices at all splits are
-the indicated ones in the lower comparisons.
-Induct up the term. At a join use
-Lemma~\ref{lem:join} on these actual filled
-words. At an ordinary or distinguished scan
-substitute the lower comparison at the new
-unaries under the enclosing binders, using
-the probe calculation. Restoring the full
-slots and restoring the actual supplies
-preserve every required hit. This direction
-only uses checked table entries. It requires
-no claim that an arbitrarily guessed direction,
-query or label arose in the first pass.
-At the root there are no older variables
-and all requests hit.
+\paragraph{One filling.}
+Name a slot by its binding call and its index
+there. Across an edge only slots in scope from earlier
+ordinary or distinguished scans can be letters. A filling $\mu$ sends
+a gap to a word in these letters and a mark to
+one such letter, respecting type and directions.
+Use the same image at all occurrences and in
+all colours. On a set take the union of the
+supports of the images. At subdivision the image
+of the old gap is the concatenation of the images
+of its parts. For every list $V$,
+\[
+ \operatorname{first}(\mu V)
+   =\operatorname{first}\bigl(\mu(\operatorname{first}(V))\bigr).
+\]
+Indeed a later occurrence of an entire site
+can add no first letter, even if different
+sites share letters or have empty images.
+Concatenation therefore commutes with filling
+up to firsts. A symbolic prefix gives a prefix
+after filling and taking firsts. Conversely,
+to realize a nonempty prefix of the filled
+firsts, stop at the occurrence supplying its
+last new letter. If it is in a gap, divide
+that gap there in \emph{all} uses, including
+uses that keep the whole gap. Use the common
+refinement for several cuts before concatenating
+their outputs. For the empty prefix cut at the
+start.
 
-For coverage take the completed first pass.
-Use \sect{sec:compatible} to maintain the
-invariant from the root. Collect child tests
-of bounded operations by \sect{sec:joins}.
-At ordinary operations extend directions as
-in \sect{sec:aligned}. Use all the inside
-tests on full inputs needed at the sides.
-Compute stronger displays recursively for
-the actual children on these data. This
-induction is on the finite first-pass tree.
-It never descends into the expansion of the
-double call it just introduced.
+At a scan expose the letters of its own block
+as indices in the input fillings, using the
+same subdivision at every reading of a gap. The residual
+parts use only strictly earlier binders.
+Consider one word. Between successive first
+indices the rule simply transmits the intervening
+sites. Substituting their residual fillings cannot
+add an index of this block. The same first
+indices in the same order therefore give the
+same probe sequence, including the emissions of
+the first stop. New side sites have no letter
+of this block either. Applying the displayed
+identity to the result proves agreement up to
+firsts. On a before pass the same full index list
+is used under $g$. Union commutes with filling,
+so the inner tests use the same index memberships
+and give the same unions for the chosen sets.
+This calculation includes a side site emitted
+at different first indices on different words.
 
-With named older variables use the side
-descriptions of Lemma~\ref{lem:side}, the
-ordinary comparison of Lemma~\ref{lem:aligned}
-and the cuts and inclusions of
-Lemma~\ref{lem:join}. To pass to distinct
-sites, keep their eventual fillings in these
-older variables as witnesses. Substitution in
-the displayed words recovers the same first
-readings and memberships. At an unpaid split
-the private three sites are adjacent wherever
-read and have the same set memberships.
-Indeed the whole triple is used as one unary
-composition. First readings keep it intact,
-also in probes and in copied lists. In a set
-keep or remove redundant memberships of the
-triple together. Do not place anything in its
-guards before paying the split. Ordinary
-stops thus keep or lose the whole triple.
-For a requested prefix of a filled word on
-$b$ take just the firsts required by the cut.
-If the boundary needs the letter of a triple
-retain through its last gap, which is empty
-in this filling. If inside an ordinary gap
-use the stated subdivision. Empty prefixes
-are allowed. This realizes the cuts without
-losing the private copy of any mark still
-read.
+Here it is legitimate to expose a paid mark
+and then delete it. Its index already occurs
+earlier on every input word reading it, and
+its membership in each set is already covered.
+This argument uses the order on the whole word.
+A stop before the mark cannot require another probe
+at the mark. When a list has several pieces, keep
+the individual pieces as well. Only the whole word
+is used for this scan.
 
-At a scan replace occurrences of the new
-block in the gap fillings by their indices.
-Pay every mark using that block at its actual
-variable. Its private earlier copy supplies
-the required placement on every reading and
-has the same costs and memberships, also
-for an earlier inclusion on which the
-reading has since disappeared. Thin redundant
-placements as above. All other unfilled
-parts keep their indicated subwords. The
-calculation with sites and the one on actual
-names agree after these fillings. This proves
-coverage with the actual inside tables.
-Use \sect{sec:live} to distinguish boundedly
-many individual scans and darken the others.
-No free words outside the indicated sites and
-subdivisions are needed. In particular the
-uniform prefix has no older-variable head
-between two consecutive calls, and side
-diagonals already have their own gaps.
-Lemma~\ref{lem:scan} rules out an initial
-emission in an ordinary step.
+\paragraph{Historical inclusions.}
+Consider one earlier support test, after its
+chosen cuts. For a slot still in scope there,
+look for its name in the filling of the left
+or right side of that test. This is equivalent
+to the corresponding bit on at least one
+placement or mark using it at its own binder.
+To see this, trace the old sites up to that
+binder. A subdivision copies the bit to all
+parts, since occurrence in the old image is
+the disjunction of occurrence in their images.
+A lost reading retains the bit. At an intervening
+scan other indices are different variables and
+fresh sites do not belong to the earlier test.
+Empty parts contribute no letter. At the binding
+scan paid marks add only bits already represented
+by placements. This proves the equivalence for
+each bit separately. In particular the implication
+is checked on the union over all uses of the
+letter, even across children of a join. It need
+not hold site by site. These tests concern
+variables before substituting their actual
+arguments.
 
-There are at most $B$ joins along a path
-and a finite branching bound on their holes.
-The colour, type and query bounds above give
-a finite vocabulary in each interval. The
-additional distinguished scans and cuts are
+\paragraph{From a legal schedule to a term.}
+The schedule supplies $\mu$ by reading the
+placements, payments and gap subdivisions back
+from the root. Put the indicated variables
+diagonally at gap positions and the paying
+variable at each split. A scan can pay only in
+its continuing child, including sides written
+farther down that child. It cannot pay on its
+own sides. Use distinct binders for distinct
+calls. Abstract each child over its new slots
+and substitute it capture-free at all uses
+of its hole. In copies freshen internal binders
+together with their uses, keeping references
+to the same enclosing variables. Thus each
+result is a single typed expression.
+
+Induct from leaves to root. At each node, for
+each colour and \emph{every} denotable assignment
+of the still free unaries, each hit of the filled
+display is a hit of the expression. Include the
+shift of every before colour. The older variables
+in this assertion have the directed reading of
+\sect{sec:read}. A diagonal gives the specified
+unary and a split gives the chosen arm under that
+unary. This proves the assertion for the side
+syntax, using the actual query representatives.
+At a join use Lemma~\ref{lem:dark} and the menu
+implication of \sect{sec:joins}. Their inclusions
+hold by the bit argument. The induction hypothesis
+for one child holds on all its required inputs at
+once. In particular the argument of a nested call
+can itself contain that same child. The old
+unaries have one assignment across the tests
+used in a single inclusion. Testing a new full
+slot at $H$ instead of $D$ does not choose
+the old unaries again.
+
+For a scan, fix the old assignment and abstract
+the continuing child's display over the new unaries.
+The induction hypothesis at all their values is
+exactly a comparison at this function type, by
+Lemma~\ref{lem:relation}. Use it in the specialized
+operator, even under its binders. For a slot $X$
+of arity $n$ with direction $i$ the result uses
+the action
+\[
+        \lambda z_1\ldots z_n.X\,b\cdots b\,z_i\,b\cdots b
+                      \ \le\ X ,
+\]
+where $z_i$ is in position $i$. The inequality
+holds at every required level by monotonicity
+and leastness of $b$. Thus the scan comparison
+lifts to the actual full slot, independently of
+how the direction was chosen. The scan rules of
+\sect{sec:scan} and the filling argument give
+the required display. Prefix weakening and
+erasing an inside pin in the operator only
+lower the promise. Restore the actual supplies
+by monotonicity. At the root there are no free
+letters. This proves success. This implication needs no first-pass
+justification for a guessed label or direction.
+
+\paragraph{From a successful term to a named calculation.}
+Take the completed expression of
+Proposition~\ref{prop:tree}. Use the following
+induction before any thinning or optional
+darkening of scans. On entry the colours,
+inherited assignments and older directions
+are fixed, with the compatibility invariant
+of \sect{sec:compatible} on active colours.
+On return one calculation on these named
+variables gives displays covering the reading
+of this expression. Coverage means inclusion
+of hits for \emph{all} assignments of the older
+unaries, including the shift of each before
+colour. For an inside-only expression use
+Lemma~\ref{lem:side}.
+
+At a join first compute the traversal and the
+positive tests on the given children. For each
+hole collect \emph{all} its tests before recursing
+once on that child. Lemma~\ref{lem:compatible}
+keeps a quiet test in its designated child with
+compatible entries. It demands no first-pass
+success on newly created inside colours. Use
+Lemma~\ref{lem:join} on the returned displays,
+cutting the dark words back to the requested
+prefixes. At an ordinary call choose directions
+as in \sect{sec:aligned}, recurse on the main
+child, and use Lemma~\ref{lem:side} on the full
+inside tests for every side. By
+Lemma~\ref{lem:aligned} the weakened double call
+with these stronger arguments covers the original
+reading. Computing its displays uses the two scans.
+In particular at identities the required before
+hits hold, so no required inner index is forbidden.
+This induction descends strictly in the completed
+tree. It never recurses on the newly introduced
+double call.
+
+\paragraph{Removing the names.}
+Use distinct sites for the separate instructions
+and keep the above named fillings as witnesses.
+At a split put a copy of its variable in $G_0$
+and leave $K_0$ empty. This preserves the named
+tests. Until payment the three symbolic sites
+occur together in that order or are absent on
+each word, and have identical set and cost
+memberships. Indeed in a directed arm they start
+as the single composition $G_0\,u_x\,K_0$.
+A probe either uses the composition intact or
+does not use it. Concatenation and taking firsts
+keep its first complete copy. Use unions on
+sets, keeping redundant memberships together.
+There is no placement between the three before
+payment, so a stopping index cannot divide them.
+When realizing a cut that needs their letter,
+keep through $K_0$. This gives exactly the
+required named prefix since the middle letter
+is a repeat and $K_0$ is empty in this filling.
+All other cuts use the common subdivisions
+above.
+
+At a binding scan expose all occurrences of
+its block in the gap fillings. Pay every mark
+using that block at its actual slot. Its private
+copy supplies a strictly earlier placement on
+each reading and covers all memberships and
+bits, even those retained from lost readings.
+The named inclusions imply the required bit
+tests. The filling calculation shows inductively
+that the outgoing displays still give the
+named calculation on substitution. At the
+root no variable can remain to be supplied.
+
+One may now thin the placements to the stated
+bound. At a scan keep the first witnesses, the
+set and bit witnesses, and a witness of presence.
+A retained first is still strictly earlier than
+every mark it covered. In place of each omitted
+insertion keep the adjacent gap parts separate
+by subdivision. This leaves the same symbolic
+outputs up to firsts, sets and bits. It need
+not leave the original named child unchanged.
+The soundness implication used the \emph{final}
+filling throughout and requires no such equality.
+Finally use \sect{sec:live} to distinguish the
+last needed supplies of $p$ and darken the other
+scans. Their stops and words are unchanged and
+each required endpoint at the next join survives.
+Lemma~\ref{lem:scan} excludes initial emissions.
+
+\paragraph{Effectivity.}
+There are at most $B$ joins on a path, with
+bounded branching. The colour, type and query
+bounds give a finite vocabulary in each interval.
+The additional distinguished scans and cuts are
 bounded by the colour counts and the finite
-join instructions. A finite choice of side
-shapes, operator data and local directions
-thus suffices, leaving arbitrary repetitions
-within the ordinary intervals and the site
-and payment choices. This proves the reduction.
+join instructions. Neither the names in a
+successful example nor the length of any
+ordinary interval enters this enumeration.
+The uniform prefix had no older-variable head
+between consecutive calls. The side diagonals
+already have their own gaps. These are therefore
+all the shapes needed.
+
+Given a particular successful term, one can
+also carry out the forward construction.
+Normalize and use actual arguments in the
+preparation. Menus and path choices are finite
+tests at each cut. Decide each address query
+as in \sect{sec:sides} and, on success, find
+a representative by enumeration. All recursions
+above then use the finite witness. Conversely
+the printing procedure followed by unpacking
+and \sect{sec:requests} returns a substitution,
+using the inhabitation check for the closed
+convention. These conversions preserve success.
+They need not return the original syntax.
 \end{proof}
+
+\subsection{One example in both directions}\label{sec:wordexample}
+
+Take two requests for an unknown $X:U_2\to o\to o$
+of order five. Write $d_1=L$, $d_2=R$, and
+$Kz=\lambda w.z$. At request $i$ the inputs are
+\[
+       a_i\,c=c\,d_i\,(K_2(g\,(\lambda v.c\,(K_2v)\,d_i))),
+       \qquad z=g\,(K(g\,I)).
+\]
+The second input misses. It will let us replace the
+spare $b$ by the second parameter to obtain a pure
+term. Put
+\[
+ \begin{aligned}
+  B(x,r,s)&=x\,(s\,(r\,b\,b)\,b)\,(s\,b\,(r\,b\,b)),\\
+  X\,a\,z&=a\,(\lambda x\,y.a\,(\lambda r\,s.B(x,r,s))).
+ \end{aligned}
+\]
+On request $i$, $x$ takes arm $i$. The corresponding
+$s$ supplies one $g$. Under it $s=d_i$ and $r=K_2v$,
+so that the result there is $v$.
+
+\paragraph{Pack and restart.}
+The packed supply and its erasure are
+\[
+ \begin{aligned}
+ Y_i\,c&=c\,L\,(K_2(a_i\,(\lambda r\,s.c\,R\,r\,s)))\,(K_2z),\\
+ \bar Y_i\,c&=c\,L\,(K_2(c\,R\,d_i\,D))\,D .
+ \end{aligned}
+\]
+Both use three binary slots. After decoding and
+pulling the second call forward, use
+\[
+       Y\,(\lambda d\,x\,y.Y\,(\lambda e\,r\,s.
+              d\,(x\,b\,b)\,(e\,(r\,b\,b)\,B(x,r,s)))) .
+\]
+Erase the outer supply only. The quiet input is
+$(R,d_i,D)$. But the first visit takes $d=L$ and
+$x\,b\,b$ calls the callback again. Both requests
+therefore have the same wrong first arm. Fix $R$
+and keep $x\,b\,b$ as restart. This gives a unary
+slot $u$ and a main callback $N$ with
+\[
+ \begin{aligned}
+ y'\,n &=Y\,(\lambda d\,x\,y.n\,x\,y\,
+                  (\lambda w.d\,(x\,b\,b)\,w)),\\
+ N\,x\,y\,u &= Y\,C,\qquad
+ C\,e\,r\,s=u\,(e\,(r\,b\,b)\,B(x,r,s)).
+ \end{aligned}
+\]
+With $Y=\bar Y_i$, write $\tau_i=(d_i,D,I)$ and
+$q=n\,\tau_i$. Then $y'\,n=n\,(K_2q)\,D\,(Kq)$.
+For $n=N$ with the inner supply restored, the first
+$u$ calls $N\,\tau_i$. There $u$ passes and $x$
+takes arm $i$ first. The edited call is aligned.
+For its auxiliary copy one can use $u\,(x\,b\,b)$,
+since with the supply erased $N$ gives
+$u\,(u\,(x\,b\,b))$ and $u$ is an identity or a
+constant on each inside test.
+
+\paragraph{Read the one written $C$.}
+Let the letter for $x$ be $\chi$, with direction
+$i$ on request $i$. Write $u$ also for the unary
+letter. The following are the inside displays used
+at the join. In the table $H=K_2p$.
+\[
+\begin{array}{ccl}
+(e,r,s)&\text{display}&\text{use}\\
+\hline
+(D,D,D)&u\,b&\text{start at either call}\\
+(H,D,D)&u\,p&\text{read }e\\
+(L,D,D)&u\,b&\text{continue at the outer call}\\
+(L,H,D)&u\,p&\text{read }r\text{, also a menu test}\\
+(R,D,D)&u\,\chi\, b&\text{finish at the inner call}\\
+(R,d_i,H)&u\,\chi\,p&\text{menu}\\
+(R,H,d_i)&u\,\chi\,p&\text{menu}
+\end{array}
+\]
+In the traversal of $\bar Y_i$ the first two
+inclusions compare $\{u\}$ with itself at the
+outer call. The inner call asks for the same
+comparison at $e$. The three words on $b$ give
+$u,u,u\chi$, with firsts $u\chi$.
+
+To check the menu for \emph{any} before callback,
+the last test says that $\lambda v.C\,R\,(K_2v)\,d_i$
+returns its bound variable. Indeed the shift test
+gives the fresh $p$ and erasing $g$ is equality
+inside. Similarly the preceding test transmits the
+result $g\,I$ in the third slot. The test at
+$(L,H,D)$ transmits it in the second slot at the
+outer call, where $K_2z$ can replace $D$ by
+monotonicity. This checks sufficiency independently
+of the displayed syntax of $C$. Thus we have the
+pair $W=u\chi$, $U=\{u,\chi\}$.
+
+\paragraph{Pay and print.}
+Use a gap for $u$, the query $e\,(r\,b\,b)$ applied
+to one hole, and a split at $x$ with the two terminal
+expressions in $B$. These finite query terms can be taken as
+representatives of their tests. Use the same
+sites on every row of the table. Place $u$ at its gap and $x$ at the
+private front gap, paying the mark by $x$. The
+front gap comes first on both words, and the mark
+adds no membership or bit. Its two different
+directions are supplied by one slot.
+
+In the double call the empty probe passes.
+For both nonempty prefixes $u$ and $u\chi$,
+the weakened unary at $u$ acts by
+$f_u(F_u(f_u\,{-}))$. Hence the first $f_u$
+causes the inner $y'$ to use the block $\tau_i$.
+At that block $f_u=I$, so the first $F_u$ causes
+the outer $y'$ to do the same. With both blocks
+$\tau_i$ the two unaries are identities. Thus
+both probes pass, and each single-index inner
+test with prefix $u\chi$ gives $g\,I$. Without
+that prefix the initial $g$ would enclose a
+further $g$ from the first constant block.
+
+Print the full double call of \sect{sec:aligned}
+with $y'$ and the indicated auxiliary copy.
+For the private diagonal replace $B(x,r,s)$
+in the main by $x\,B(x,r,s)\,B(x,r,s)$. Substitute the packing expression
+and replace $b$ by the second parameter. Neither
+$i$ nor a chosen direction occurs in these
+instructions. Changing both arms of $B$ to its
+left arm would lose the last menu test at $i=2$.
+See \pinref{word_roundtrip.py}{the typed calculation}
+for both terms and the equation combining the two
+requests by the product of \sect{sec:real}.
 
 \section{Finite descriptions of families of words}\label{sec:diagram}
 
@@ -18065,6 +18482,32 @@ checks 16,068 changes of callback satisfying the
 old requirements. The head path grows in 3,041.
 It also composes a split with an enclosing ordinary
 operation in two typed examples.
+\item \pinref{word_replay.py}{\texttt{word\_replay.py}}
+compares 105 callback trees on a two-call head
+with two earlier binary choices and two unary guards.
+It checks 34,020 inside prefixes, 2,595 replacements
+meeting the quiet and visited-stop tests, and 19,319
+replays on compatible inputs with both hits.
+Among the replacements 210 lose an unrequired
+shifted test. The two counterexamples following
+Lemma~\ref{lem:stable} fail with weaker hypotheses.
+\item \pinref{word_roundtrip.py}{\texttt{word\_roundtrip.py}}
+checks \sect{sec:wordexample}, including 256
+comparisons at the two levels and 96 assignments
+for the auxiliary. Among 371 choices of placements
+and a payer with a preceding copy, the probes
+accept 192. All 192 printed terms pass both requests
+and their product. The other choices give no
+negative conclusion about existence.
+\item \pinref{word_sites.py}{\texttt{word\_sites.py}}
+compares 17,542 scans with typed normalization,
+including 2,685 stops with emissions. Of 5,373
+choices of earlier cuts, 2,102 allow redundant
+placements to be removed. In 120 separate
+inner tests on two nested contexts there are
+26 forbidden cases and 12 differences of raw
+inner supports. In the latter the unions with
+the outer supports agree, as in \sect{sec:scan}.
 \item \pinref{piece_filter.py}{\texttt{piece\_filter.py}}
 tests the prefix comparison. In 2,434 cases a
 test of names alone would lose a required occurrence.
