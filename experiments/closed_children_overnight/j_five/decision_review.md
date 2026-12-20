@@ -300,10 +300,10 @@ needs eligibility on **every** incoming edge. The common group
 count uses the pieces present before inserting extra blocks. We did
 not recheck the later estimates for the size of a whole derivation.
 
-## Next question
+## From schedules to lists
 
-[Theorem 23.1](order-five-j.pdf#page=84) uses both the finite witness
-reduction and this decision. Check the hypotheses of that composition
-for every list, including empty lists, before using [Corollary 23.2](order-five-j.pdf#page=85)
-to compute a basis for a whole type. The sharper numerical estimates
-make additional claims.
+The [list review](lists_review.md) checks the composition in
+[Theorem 23.1](order-five-j.pdf#page=84), including empty lists.
+The next step is to check [Corollary 23.2](order-five-j.pdf#page=86)
+on the basis for a whole type. The sharper numerical estimates make
+additional claims.
