@@ -6,9 +6,10 @@ does not prune the search. Standard library, Python 3.9+.
 from collections import Counter
 
 from basis_cost import choices, costs, minimal, profiles
-from basis_five import LABELS, P, Q, Y, Z, downset, hits, request, support, term, words
+from basis_five import (LABELS, P, Q, Y, Z, downset, hits, request, signature,
+                        support, term, words)
 from bounded_returns import b, lam, normal, o, require
-from lists_prepare import replace
+from lists_prepare import lower, replace
 
 
 def mask(keys):
@@ -115,8 +116,20 @@ def check_all():
 def three_requests():
     keys = [(0, 'V', 0), (1, 'W', 0), (1, 'W', 1)]
     assert [formula(h)[mask(keys)] for h in range(3, 8)] == [3, 3, 2, 2, 1]
+    # The inside-to-before conversion preserves every hit, yet changes
+    # the menu cost on the original, distinct tagged request indices.
+    rows = [request(k) for k in keys]
+    converted = [(0, tuple(map(lower, args))) if w else (w, args) for w, args in rows]
+    before = [(0, y, a) for _, y, a in keys]
+    for (w, (y, z)), key in zip(converted, before):
+        assert w == 0 and signature(y, w) == signature(request(key)[1][0], w)
+        assert hits(z, w) == bool(key[2])
+    for d in range(1, 8):
+        for word in words(d, True):
+            assert [k in support(word) for k in keys] == [k in support(word) for k in before]
     for pure in (False, True):
-        r = require([Y, o], [request(k) for k in keys], 1, pure=pure)
+        require([Y, o], converted, 3, pure=pure)
+        r = require([Y, o], rows, 1, pure=pure)
         # Close a possible spare before quoting, even in the pure control.
         _, node = normal(lam([o], lambda x: replace(r.witness, {b: x})))
         depth = 1
@@ -124,7 +137,7 @@ def three_requests():
             node, = node[1]
             depth += 1
         assert depth == 7
-    print('three requests: both searches returned depth seven at peak one')
+    print('three requests, peak one at depth seven, peak three after conversion')
 
 
 if __name__ == '__main__':
