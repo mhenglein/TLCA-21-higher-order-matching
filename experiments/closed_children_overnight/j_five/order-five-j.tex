@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/05343281b5f1c5d3a2ec8a67e60efa72bbad41bd/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/efd773dd2b7923da4fcd8f6701c6072c075c6411/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -7966,23 +7966,29 @@ incorrectly admit coordinate 1.
 
 \subsection{One basis for a whole type}\label{sec:basis}
 
-There is a way to remove even the number of requests
-from the final bound. This part uses the list decision
-only as a yes or no test. In particular it does not
-require a bound on the size of an expansion in the
-proof of Theorem~\ref{thm:word}.
+We use Theorem~\ref{thm:lists} only for yes or no
+answers. The witness searches below need no estimate
+for the size of an expansion in Theorem~\ref{thm:word}.
 
-Write $A=A_1\to\cdots\to A_n\to o$ and form
+Fix $A=A_1\to\cdots\to A_n\to o$ of order at most
+five, and fix one solution convention. Form
 \[
  \mathcal T_A=\coprod_{w=0,1}\prod_{i=1}^n D(w,A_i),
  \qquad N_A=|\mathcal T_A|.
 \]
-The tag on the disjoint union is the level. Use one
-representative of each argument value. These data
-are effective by Lemma~\ref{lem:finite}. The support
-of a body is the set of these requests on which it
-hits. By Lemma~\ref{lem:relation}, changing the
-representatives cannot change the support.
+The tag is the level. By Lemma~\ref{lem:finite} we can
+list the argument classes with representatives, since
+each $A_i$ has order at most four. Write $\supp V$
+for the set of these requests on which the candidate
+$V:A$ hits. By Lemma~\ref{lem:relation} this is independent
+of the representatives. Moreover, for candidates closed
+except possibly for $b$,
+\[
+             V\le_0 W\quad\Longleftrightarrow\quad
+             \supp V\subseteq\supp W .
+\]
+Indeed the definition on identical test arguments uses
+exactly the two tagged parts of $\mathcal T_A$.
 
 \begin{corollary}[Finite basis]\label{cor:basis}
 In each solution convention one can compute a finite
@@ -7992,37 +7998,72 @@ In particular one can bound its necessary ground-head
 depth by a computable number $H(A)$.
 \end{corollary}
 \begin{proof}
-Decide each subset of $\mathcal T_A$ by
-Theorem~\ref{thm:lists}. Take the inclusion-maximal
-accepted subsets. For each such subset enumerate long
-terms of $A$ in order of increasing ground-head depth
-under the leading binders. Use just $b$ as a free name
-in the open convention. A fixed depth gives finitely
-many choices up to renaming, since head types are
-subtypes of $A$ or the type of $b$ and every child
-has smaller remaining depth. Test by normalization.
-There is a solution for each search, so it stops.
-The support of its answer is exactly the chosen
-subset by maximality. Let $H(A)$ be the maximum of
-the resulting depths, or zero if there are no terms.
+A set $L\subseteq\mathcal T_A$ is accepted exactly if
+$L\subseteq\supp V$ for some allowed $V$. Thus the
+accepted sets are downward closed. Decide \emph{all}
+subsets by Theorem~\ref{thm:lists} and keep the
+inclusion-maximal accepted sets $S$. Only now start
+a positive witness search for each $S$. Merely running
+the searches in parallel would give no stopping test
+for rejected sets.
 
-In any successful family of Proposition~\ref{prop:prep},
-identify duplicate requests. The remaining set for
-each unknown lies in some maximal accepted subset
-of its type. Use that subset's term for this unknown.
-The converse direction of preparation proves success
-for the simultaneous assignment, even if the input
-tests one unknown on a term containing that same
-unknown. There is no need for different terms for
-different occurrences.
+At depth allowance zero list nothing. At allowance
+$d>0$, to fill a goal $B_1\to\cdots\to B_r\to o$ in
+a finite context, introduce $r$ fresh names of the
+indicated types. Choose any head $x:C_1\to\cdots\to
+C_k\to o$ in this extended context. Fill its $k$
+arguments there with allowance $d-1$ each, retaining
+all combinations. For $k=0$ there is one such combination.
+This finite recursion lists, up to renaming, precisely
+the long terms with at most $d$ ground heads on any
+branch, counting the last head and ignoring lambdas.
+This follows by reading the root and then the children
+of a long form. Start with the empty context for pure
+answers and just $b:o$ with a spare.
+
+Try $d=1,2,\ldots$, testing by normalization on the
+representatives of $S$. Acceptance guarantees termination.
+The first witness $V_S$ has least depth $h_S$ and
+$\supp V_S=S$ by maximality. Put $H(A)=\max_S h_S$,
+taking zero for an empty family. Even an empty request
+list requires an inhabitant. For example at $A=o$
+there are two tagged empty tuples. In the pure convention
+there is no accepted set. With a spare the sole accepted
+set is empty, with witness $b$ of depth one.
+
+Start with any successful assignment $\sigma$, first
+reducing the ambient context to $b$ in the open case.
+For each declared $X$ extend $\supp\sigma(X)$ to a
+maximal accepted $S$ of its type. Then
+$\sigma(X)\le_0 V_S$. Apply Lemma~\ref{lem:relation}
+once to $t\,g$ with these related assignments and
+the same fresh $g$. The hit persists, so abstraction
+gives $J$. This covers nested uses of $X$ in its own
+arguments. Equivalently, in any successful family of
+Proposition~\ref{prop:prep} the recorded requests are
+\emph{fixed classes} of arguments. The tests comparing
+the actual arguments to the guesses were included in
+the family. Enlarging each list to a maximal accepted
+set therefore works there too.
 \end{proof}
 
+The choice is per declaration. For example, take
+$X,Y:B_2$. Inside the following abstraction abbreviate
+$g\,I$ by $a$ and $g\,(\lambda v.g\,I)$ by $c$. In
+\[
+               \lambda g.X\,(Y\,c\,(X\,a\,c))\,c
+\]
+the outer application forces $X$ to be the first
+projection, and then $Y$ must be the second. These
+choices also work at the inner application. The
+remaining possibility with a spare, a constant at
+$b$, cannot supply the hit.
+
 \begin{corollary}[Simultaneous local returns]\label{cor:returns}
-With duplicates of initial requests identified, the
-following bound depends only on the unknown type and
-the solution convention. Let $M_A$ be the bound of
-\sect{sec:number} taken over the leading parameters
-of $A$ and one. Put
+Identify duplicates of initial requests for each
+unknown. Take $M_A$ to be the maximum of $1$ and
+the quantities of \sect{sec:number} for the leading
+parameters of $A$. Put
 \[
                          R(A)=N_A\,M_A^{H(A)} .
 \]
@@ -8031,20 +8072,281 @@ successful derivation using at most $R(A)$ local
 returns for this unknown across \emph{any} cut.
 \end{corollary}
 \begin{proof}
-Use the body in Corollary~\ref{cor:basis} on the
-chosen requests, with the specified representatives.
-Equal requests can use exactly the same source choices.
-Apply Lemma~\ref{lem:sparse} to this actual body in
-the original type, then use \sect{sec:number}.
-In fact the estimate bounds all rows. For several
-unknowns take the sum, counting each unknown once.
+Use the final basis assignment in the original types,
+including pure bodies in the pure convention. Choose the
+actual argument classes as guesses in
+Proposition~\ref{prop:prep}. For a declaration with
+answer $V_S$ its $q$ distinct requests belong to $S$,
+so $q\le |S|\le N_A$.
+
+\emph{Why one row per request suffices.}
+Use one representative tuple per tagged request.
+For all of $S$ choose source coordinates by
+Lemma~\ref{lem:onesite} and derive the menus on this
+very syntax by Lemma~\ref{lem:sparse}. Source selection
+transports across equivalent representatives. Indeed
+erasure and shift agree on their classes by
+Lemmas~\ref{lem:origins} and~\ref{lem:relation}, so
+the same single-coordinate test still hits. At each
+node the projection or hit and every implication
+testing a menu depend only on those classes. Darkness
+is tested by the erasure fixed point as explained
+after Lemma~\ref{lem:sparse}. The quiet assignments
+are unchanged and each fresh test again uses the
+same shifted and erased classes. Induction down the
+body thus transports the whole choice of moves.
+
+Restrict to the $q$ required indices by deleting
+the others and their descendants. Each menu is
+checked on its own row, and the common syntax stays
+in place even at children left with no rows. Keep
+the original index on every descendant. Two distinct
+indices remain distinct even if their local data
+later agree. The derivation is fixed before choosing
+a cut.
+
+\emph{Counting across unequal depths.}
+At a higher head, callback $i$ has slots of types
+$B_{s_{ij}}$. The number of possible fresh tests is
+\[
+                 \sum_i\sum_j\prod_{\ell\ne j}(s_{i\ell}+1).
+\]
+Pin slot $j$ and choose a projection or miss at each
+other slot. An empty product gives one, a callback
+with no slots gives zero. Thus there are at most
+$M_A-1$ fresh local rows and at most one continuation
+of the old kind across \emph{all} children. Local
+and first-order heads pass on at most one row.
+
+Write $M=M_A$. Below one incoming row at height
+$h\ge1$, including the entry itself, every cut has
+at most $M^{h-1}$ rows in total. If the incoming
+source is global, at most $M^{h-1}-1$ are local.
+We can count descendants with multiplicity before
+identifications. A cut stopping at the entry gives
+the claims directly, as does the empty cut. These
+cover height one. Otherwise split the cut among the
+written children, each of height at most $h-1$.
+Summing the induction bounds gives at most
+$M\cdot M^{h-2}$ rows. From a global source the
+local count is at most
+\[
+       (M^{h-2}-1)+(M-1)M^{h-2}=M^{h-1}-1 .
+\]
+The first summand is still an upper bound for the
+continuation contribution when it is absent.
+
+The initial rows all have global sources. Hence
+$q M^{h_S-1}$ bounds all rows on a cut and
+$q(M^{h_S-1}-1)$ bounds its local returns. This
+proves the stated estimate and gives the smaller
+uniform local bound
+\[
+                  \max_S |S|\,(M_A^{h_S-1}-1)
+\]
+with the same empty-family convention. With no
+requests there are no rows. For several unknowns
+sum the bounds once per declaration.
 \end{proof}
 
-This is an algorithm for a number, with a separate
-termination proof for its first step. It would be
-circular to run the positive searches for all
-subsets and simply wait for the last successful
-one. The bound can be extremely large.
+A cut is an antichain of written nodes. A stop on
+leading lambdas takes the rows at the entry to their
+body. For example,
+take $f:B_2$, $u:B_1$, $h:G$ and the body
+$f\,(h\,I)\,(u\,(h\,I))$. Use before requests
+$(L,I,g)$ and $(R,I,g)$ with $L,R$ the two
+projections. The two tests of $g$ return their
+pins at depths three and four. A cut can contain
+both. No single depth has both, and summing visits
+over the whole derivation would count comparable
+nodes as well.
+
+\paragraph{A least-depth witness can cost more.}\label{para:basis-cost}
+Here is a direct calculation at order five, in
+either convention. It uses the deferral of an inside
+test as in \sect{sec:weight}. We include a ground
+parameter whose value can vary from request to
+request. Put
+\[
+ S_1=o\to o,\qquad G=S_1\to o,\qquad
+ Y=G\to o,\qquad A=Y\to o\to o.
+\]
+The orders are $2,3,4,5$. Write $y:Y,z:o$ for the
+parameters and $\omega$ for $g\,I$ before or $p$
+inside. Put $K a=\lambda x:o.a$ for fresh $x$.
+
+At either level $S_1$ has the three values
+$K b,K\omega,I$ by the first-order calculation
+after Lemma~\ref{lem:relation}. On these inputs the
+values of $G$ have the following hit bits. The
+second row gives bodies under $s:S_1$.
+\[
+\begin{array}{cccccc}
+ \toprule
+ \text{name}&d&e&r&t&g\ \text{(before only)}\\
+ \text{body}&b&\omega&s\,b&s\,\omega&g\,s\\
+ \text{bits}&000&111&010&011&001\\
+ \bottomrule
+\end{array}
+\]
+The shift sends $d,e,g$ to $d$ and $r,t$ to $r$.
+For exhaustiveness, inside erase $g$ and read
+$s^k b$ or $s^k p$. Before one has $s^k b$ or
+$s^k(g\,(\lambda v.E))$. For $k>0$ the two
+constants determine their bits and only the bit
+at $I$ remains. For $k=0$ the inner body returns
+$v$ just for $E=s^j v$ with $j=0$ or $s=I$.
+Any other head after the initial $s$'s is $b$ or $g$.
+
+The next table gives the classes of $Y$. Abstract
+$h:G$ in the second column. Each level column lists
+the values of $h$ giving a hit at that level, using
+the representative \emph{at that level}. A dash
+means the row is only used before. In the last three
+columns $a$ is the hit bit of $z$, and the tested
+bodies are
+\[
+ Z=z,\qquad P=y\,(\lambda s.z),\qquad
+ Q=y\,(\lambda s.s\,z).
+\]
+\[
+\begin{array}{clccccc}
+ \toprule
+ y&\text{body}&\text{before}&\text{inside}&Z&P&Q\\
+ \midrule
+ \mathsf O& b&\varnothing&\varnothing&a&0&0\\
+ \mathsf C& \omega&\text{all}&\text{all}&a&1&1\\
+ \mathsf D& h\,(K b)&e&e&a&a&0\\
+ \mathsf W& h\,(K\omega)&e,r,t&e,r,t&a&a&1\\
+ \mathsf T& h\,I&e,t,g&e,t&a&a&a\\
+ \mathsf U& h\,(K(h\,I))&e,t&\text{---}&a&a&a\\
+ \mathsf V& g\,(\lambda v.h\,(K v))&r,t&\text{---}&a&0&1\\
+ \bottomrule
+\end{array}
+\]
+Under shift $\mathsf O,\mathsf C,\mathsf V$ give
+$\mathsf O$, $\mathsf D,\mathsf W$ give $\mathsf D$
+and $\mathsf T,\mathsf U$ give $\mathsf T$.
+The erasure $\epsilon_0$ has the same name changes
+except that it fixes $\mathsf U$. In particular
+$\mathsf T$ and $\mathsf U$ differ before, as
+witnessed by $h=g$.
+
+To see completeness, a body is a chain of $h$ and
+literal $g$ applications, each binding one ground
+name, ending at a ground name. Inside erase $g$.
+An empty chain gives $\mathsf O$ or $\mathsf C$.
+A nonempty chain ending at $b,p$ or a binder gives
+$\mathsf D,\mathsf W$ or $\mathsf T$, respectively.
+Before, a chain starting with literal $g$ can hit
+only if it ends at that binder with just $h$'s in
+between. Zero such letters give $\mathsf C$ and
+a positive number give $\mathsf V$. All other
+such chains give $\mathsf O$.
+
+A chain starting with $h$ accepts $e$ and rejects
+$d$. If it also contains a literal $g$, the test
+$h=g$ fails and the shift is $\mathsf D$. Both
+$r$ and $t$ pass exactly when there is just one
+literal $g$ and the terminal is its binder. Indeed
+$r,t$ remove each $h$ and supply $b,\omega$ to its
+binder, neither of which is that fresh variable.
+This gives $\mathsf W$ or $\mathsf D$. With only
+$h$'s, ending at $b$ gives $\mathsf D$ and ending
+at a binder gives $\mathsf T$ at length one or
+$\mathsf U$ at greater length. The columns separate
+the listed classes at each level.
+
+\emph{All candidate depths.}
+A candidate body is a chain too. Each $y$ introduces
+a unary slot $s$ in its callback. Any slot in scope
+can be applied to the remaining body. The terminal
+is $z$ or, with a spare, possibly $b$. On a chain
+starting with $y$, the heads $\mathsf O,\mathsf C$
+are constant. Both $\mathsf D,\mathsf W$ pass down
+the chain until a slot is used, where they give
+$b,\omega$ respectively. With no such use they give
+the terminal. The head $\mathsf T$ gives the terminal
+in either case. So does $\mathsf U$. Indeed with
+$z$ free the latter result can only be $z$ or $b$,
+and the inside test $z=p$ distinguishes them.
+There $\mathsf U$ agrees with $\mathsf T$.
+For $\mathsf V$, the outer $g$ needs its own fresh
+variable back. A nested $y$ gives another $g$, and
+neither terminal can return that variable. Thus the
+first callback must start by applying its own slot,
+which also suffices.
+
+Consequently every support is contained in that of
+$Z$ for no $y$, $P$ for $y$ without slot use, or
+$Q$ for any slot use. The three are incomparable
+by the table. Their sizes are $12,11,13$ and their
+least depths $1,2,3$, since a slot use requires its
+binder and a terminal. Thus $N_A=2(7+5)=24$,
+$H(A)=3$ and $M_A=2$. The bound $R(A)$ is $192$
+and the smaller local bound is $39$.
+
+\emph{Seven at minimum depth.}
+Take all thirteen requests of $\supp Q$. In particular
+$(\mathsf V,0)$ forces the initial $y$ and the
+immediate slot use, so write the body as
+$y\,(\lambda s.s\,B)$. The test $(\mathsf T,1)$
+forces terminal $z$. At depth three this leaves just
+$Q$. Consider the first menu. A quiet test at
+$s=K b$ is impossible. The other quiet choice is
+$I$. A fresh test pins $s$ at $K p$ inside.
+
+Both $\mathsf V$ requests need a pin, since $h=e$
+passes every quiet test and $\mathsf V$ misses
+on $e$. The two before $\mathsf W$ requests and
+the before $(\mathsf U,1)$ also need pins, since
+$h=g$ passes the test at $I$ and those heads miss
+on $g$. The source for $\mathsf V$ or $\mathsf W$
+must be $y$. Erasing it gives $\mathsf O$ or
+$\mathsf D$, which cannot succeed on this callback.
+For $\mathsf U$ the source is $z$. Thus five
+distinct initial indices force pins at the same
+written child, at \emph{any} depth.
+
+The two inside $\mathsf W$ requests have $z$ erased,
+even for $a=1$. At depth at most four they cannot
+use $I$. Indeed $B$ then has room for at most two
+heads. The terminals miss, the old slot is identity
+and a further $y$ could only have a terminal in its
+callback, still a miss. Hence two more pins are
+necessary.
+
+For $Q$ use no tests for $\mathsf C$, just a pin for
+$\mathsf V,\mathsf W$, just $I$ for $\mathsf T$,
+and both $I$ and a pin for $\mathsf U$. To check
+sufficiency, the test at $I$ accepts $e,t,g$ before
+and $e,t$ inside. The pin accepts $r,t$ before by
+shift and $e,r,t$ inside. The intersections and
+inclusions are precisely those required by the table.
+On the written child each pin discharges at $s$,
+and the identity continuations reach the hit at $z$.
+The peak is seven.
+
+\emph{Five with two extra heads.}
+Use the same menus on
+\[
+           Q'=y\,(\lambda s.s\,(y\,(\lambda u.u\,z)))
+\]
+except that the two inside $\mathsf W$ requests use
+just $I$ at the first $y$. This suffices there since
+$e,t$ both pass $\mathsf W$ inside. At $s$ the five
+pins discharge. The two $\mathsf T$, one $\mathsf U$
+and two deferred $\mathsf W$ continuations reach
+the inner $y$. Use the menus for $Q$ there. This
+gives three pins at $u$ and three continuations to
+$z$. These two pin groups are comparable in the
+syntax, so the peak is five. Finally $Z$ and $P$
+need no pins on their supports. For $P$ use no tests
+at $\mathsf C$ and the quiet $K b$ test elsewhere,
+which forces $h=e$. Restriction to subsets now gives
+five as the least uniform budget for lists at this
+type. This calculation uses the original tagged
+requests throughout.
 
 \subsection{The least bound for these rules}\label{sec:least}
 
@@ -19637,6 +19939,19 @@ specified tuples by least closure. It tests both
 examples and six nested successes whose outer
 callbacks fail both field tests. These checks
 concern particular inputs and constructions.
+\item For \sect{sec:basis},
+\pinref{basis_checks.py}{\texttt{basis\_checks.py}}
+tests simultaneous replacement, the empty list,
+duplicate requests and cuts at unequal depths.
+\pinref{basis_five.py}{\texttt{basis\_five.py}}
+computes the two argument tables by closure and
+checks all 76 pure and 152 spare-allowed bodies
+through depth six on 24 requests.
+\pinref{basis_cost.py}{\texttt{basis\_cost.py}}
+checks the menus on each fixed chain through
+depth five, keeping the original request indices.
+It also runs the separate budget search at four
+and five on the thirteen requests in both conventions.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
