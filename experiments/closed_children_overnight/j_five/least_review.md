@@ -226,12 +226,10 @@ SOURCE_DATE_EPOCH=1797724800 TZ=UTC RAYON_NUM_THREADS=1 \
 replay and Nanoda. These tests neither establish the earlier word
 decision nor settle unrestricted matching.
 
-## Next question
+## From a budget to a count of calls
 
-[Section 23.3](order-five-j.pdf#page=96) asks for the least sufficient
-length of the uniform prefix of calls. Check both directions of
-the finite search on productive supplies, including padding with
-unused calls and the zero-length prefix for an empty list. This
-parameter differs from the cut cost here. The passage from list
-depth to equation depth in [Section 23.4](order-five-j.pdf#page=96)
-also needs a separate check.
+The [prefix review](prefix_review.md) checks [Section 23.3](order-five-j.pdf#page=96),
+including productivity, padding and depth zero. The number of
+calls on a branch differs from the cut cost here. The passage
+from list depth to equation depth in [Section 23.4](order-five-j.pdf#page=103)
+still needs a separate check.

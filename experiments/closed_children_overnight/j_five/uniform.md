@@ -1,5 +1,12 @@
 # One repeated call and a final binary tree
 
+**Later draft result.** [Section 23.3](order-five-j.pdf#page=96) uses
+the proposed list decision to make the search below effective. It also
+gives a family needing exactly 3m!/2 calls for m ≥ 2 and independent
+bounds for supplies that ignore every right argument. The [prefix review](prefix_review.md)
+states the scope and tests. The earlier argument and logarithmic
+example below explain what a uniform length bound would imply.
+
 **Draft equivalence for review.** The simultaneous-return question
 at `J = λg.g (λx.x)`, with order-five unknowns, reduces to the
 following problem. Use one atom o and set
@@ -333,8 +340,10 @@ by the finite height test, then take the maximum, including
 zero. Equality of supplies on the tests suffices under all
 uses of Y. This covers arbitrary prepared lists including
 repetitions. It suffices even to decide the packed inputs.
-Finiteness for each m by itself gives no algorithm for
-D(m).
+Finiteness alone gives no stopping test for the positive
+searches. The later draft uses [Theorem 23.1](order-five-j.pdf#page=84)
+on the representatives first. This keeps rejected lists out of
+the length search.
 
 
 ## 6. A family of exact least depths
