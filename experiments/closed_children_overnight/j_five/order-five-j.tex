@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/87717f9738e6b8151623242932669ef9066ef0b0/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1c4e7cef017ffc7056d607a689ab71b49b4c0994/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -5350,14 +5350,26 @@ of a shortenable word. Ignore the special index for the real
 tests. No real placement can read the special track. Thus a
 minimum containing $d$ is never a real placement, and if used
 for the special index its other constituents grant no extra
-real resource. At exit discard every point with the
-special reading \emph{before} removing its track.
-A mixture with $d$ cannot have lost that protected
-reading. Retain the genuine points with a
-reading on the track of all gaps. At entrance and
-exit the extra construction lifts directly by separate
-copies of $d$. This gives every fresh reading a parent,
-even a membership without a real word reading.
+real resource. It uses only $d$ in the
+auxiliary construction. The other parts can stay empty.
+
+At exit discard every point with the special
+reading \emph{before} removing its track.
+A mixture with $d$ cannot have lost that
+protected reading. No genuine demand may
+rely on extracting a part from such a mixture.
+For coverage use separate copies of $d$ from
+the start. Reserve the genuine parts separately
+before any minima, including those needed only
+on saved tracks. Take minima for the real
+request among genuine parts alone. None of
+these has the special reading, and coverage
+preserves this absence. Retain just the points
+with genuine presence on the track of all gaps.
+The auxiliary emissions themselves are fresh
+sites, with no special reading. This gives every
+fresh reading a parent, even a membership
+without a real word reading.
 
 For a bounded number of tracks and $k$ indices it suffices to
 retain a first placement per index per track, plus the special
@@ -5847,7 +5859,8 @@ slot and a point of $D$ reading $G_S$, with the
 whole comparison of the list in $D$, and
 \item the resulting first lists, flags, unions,
 responses and births. Include every mark, even
-one with no reading.
+one with no reading, with its birth at the
+output of this occurrence at $S$.
 \end{enumerate}
 Use only legal passing selections on the saved
 data. All placements of a slot go to the same
@@ -5862,6 +5875,43 @@ own new mark. This description uses bounded
 comparisons and finite tables. It describes a
 \emph{place for a fresh call}, with no serial
 number in the type.
+
+\paragraph{The route in a witness.}
+For every payment witness record the birth
+location, the exact receiving occurrence and
+slot, and the unique intervening route of the
+bounded tree. For a first label the location
+is a leaf, a bounded output or an entire
+ordinary interval. Check it at \emph{every}
+birth of that label. For an added mark use the
+parent node's output. Require the following
+before looking at readings, even with no
+placements, references or charges.
+\begin{itemize}
+\item For a bounded receiver $v$, the route
+must reach $v$ from its continuing child.
+The mark must already be in that child.
+In particular a birth on $v$'s own side
+and a birth in a sibling both fail.
+\item For a fresh ordinary receiver at $T$,
+the birth must lie in the subtree already
+formed at $T$. This includes all base births
+there. For an added birth at the same exit
+use a new child occurrence after its parent.
+\end{itemize}
+In both cases check the slot type and the
+inherited directions on that route. This
+is the meaning of \emph{eligible} below.
+The bounded occurrences are part of the
+input tree. For a fresh receiver the witness
+names the role of the new call on this edge
+or at this root. Its actual identity is fixed
+on unfolding. No list of intervening ordinary
+calls is stored. Inside an interval all these
+calls have just one continuing edge and preserve
+the inherited directions on it. Thus the finite route test
+implies the scope lemma's path condition at
+each use. See \pinref{decision_scope.py}{the tests with invisible marks}.
 
 Put $E_0=\varnothing$. Include in $E_{h+1}$ the
 types in $E_h$ and each legal type for which
@@ -7353,9 +7403,11 @@ $\sigma$ need not determine this operation.
 The binding rule of \sect{sec:sites} asks
 only for eligibility, charge coverage and
 strict precedence for the other marks at
-that same slot. They become repeated uses
-and cannot change a probe. Thus their own
-former payers may have used other tables.
+that same slot. Once the strict comparison
+below has been checked on every reading,
+they are repeated uses and cannot change a
+probe. Their former payers may have used
+other tables.
 
 For example let $x$ be born in call 1 of $H$
 and paid in call 2. A mark $y$ born in call 3
@@ -7611,10 +7663,18 @@ diagrams by Theorem~\ref{thm:interval} and
 apply the exit rules. This is finite at every
 node of the bounded tree. At the root enforce
 the required hits and all bounded tests.
+Retain every outstanding obligation through
+its label, including one with no readings.
 For each resulting $D$ compute the increasing
 sets $E_h$ of \sect{sec:wordclosure}. A strict
 increase adds a type of its finite list.
-Return yes exactly on acceptance of some $D$.
+Require witnesses for all ordinary labels,
+including those removed from the active list
+at their saved exits.
+Leave all remaining gaps empty after the
+witnesses have been supplied. Thus no mark
+can remain unpaid at the root. Return yes
+exactly on acceptance of some $D$.
 
 \emph{Acceptance implies a schedule.}
 Unfold the admitted roots and realize the
