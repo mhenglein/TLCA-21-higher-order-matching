@@ -231,5 +231,5 @@ decision nor settle unrestricted matching.
 The [prefix review](prefix_review.md) checks [Section 23.3](order-five-j.pdf#page=99),
 including productivity, padding and depth zero. The number of
 calls on a branch differs from the cut cost here. The passage
-from list depth to equation depth in [Section 23.4](order-five-j.pdf#page=116)
+from list depth to equation depth in [Section 23.4](order-five-j.pdf#page=121)
 still needs a separate check.

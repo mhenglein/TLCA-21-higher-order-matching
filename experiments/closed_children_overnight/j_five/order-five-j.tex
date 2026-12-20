@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/af379e9345ca3c35704ca083f592047d4edc7f3c/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ec8191cd732c6d8dd2274be24c1244bc225a4d52/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -55,7 +55,10 @@ arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With $m\ge2$
 binary slots, some lists need exactly $2\cdot m!$ calls
-on a branch. If all slots ignore their right
+on a branch. At two slots seven requests force
+five calls. If every observer in a two-slot
+supply is applied just to the identity, four
+is the sharp maximum. If all slots ignore their right
 arguments we obtain the exact worst length for
 every number of slots and requests. A second
 count gives a proposed
@@ -9228,11 +9231,16 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
- 2\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
+2\,m!\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
  \quad(m\ge2).
 \]
-The computation of the exact maximum uses
-Theorem~\ref{thm:lists}. The examples and the
+At two slots the lower bound improves to
+$\Delta_2\ge5$. We determine the sharp maximum
+of four there when every observer in the
+supplies is applied to the identity. The
+general maximum with both arguments available
+has no closed formula here. Its computability
+uses Theorem~\ref{thm:lists}. The examples and the
 restricted decisions below are independent of
 the decision on words.
 
@@ -9891,6 +9899,537 @@ $y_k$ takes the right arm and $y_i$ answers.
 Rows $A,C$ finish as before. The extra $U$
 would see another $g$ at $y_h$. This explains
 both the sharing and its limit.
+
+\subsubsection*{Five calls for two slots}\label{sec:bothfive}
+
+The preceding $2m!$ is not a ceiling even at $m=2$.
+Here is an example with seven requests. We use new
+row numbers to avoid reusing the earlier letters.
+
+\paragraph{Writing a request.}
+Two strings $v,w$ stand for
+$\lambda c.c[K_2 X(v),K_2 Z(w)]$. For $X$ and
+$Z$ start with the following ground instructions.
+A dash stands for $b$. An exclamation mark enters
+$g(\lambda p.\,\cdot\,)$ and the empty string
+inside it stands for this $p$. For $d=l,r$ put
+$\widehat l=L,\widehat r=R$ and read a letter by
+\[
+ X(dv)=c[\widehat d,K_2 X(v)],\qquad
+ Z(dw)=c[K_2 Z(w),\widehat d].
+\]
+In particular $X(l!r)=c[L,K_2(g(\lambda p.c[R,K_2p]))]$.
+The same $c$ is used throughout the request.
+All are productive. When $x$ was read first in a
+fresh block use its first string, and when $y$
+was first use the second. A letter restarts that
+block with the indicated projection at the first
+slot. Reading the \emph{mate}, the other slot of
+the block, continues the string. Thus in $r!l$
+the first mate enters $g$ and changes the right
+turn to a left one. The next mate returns the pin.
+This is just the restart rule above. In particular
+there are no stored arguments in these seven requests.
+
+\[
+\begin{array}{c|cc|c}
+ \text{row}&x&y&\text{block supplying }g\\ \hline
+ 1&!l&-&i\\
+ 2&l!r&-&i\\
+ 3&r!&rl\text{-}&s\\
+ 4&rl!&lr\text{-}&i\\
+ 5&r\text{-}&!l&k\\
+ 6&r\text{-}&r!&h\\
+ 7&rl\text{-}&r!l&h
+\end{array}
+\]
+The last column is for the following witness, in
+binder order $i<j<k<h<s$. Take
+\[
+\begin{aligned}
+ T&=x_i\,[y_i]\,(x_j\,[y_i]\,
+                  (y_k\,[x_k]\,(y_h\,P'\,Q'))),\\
+ P'&=x_s\,[x_h]\,[y_s],\qquad
+ Q'=y_s\,[y_i]\,[x_h].
+\end{aligned}
+\tag{B5}
+\]
+The first two rows finish at $y_i$, on the left
+of $x_i$ and $x_j$ respectively. Row 5 finishes
+at $x_k$. Rows 3, 6 and 7 take right turns to
+$x_h$ in $Q'$. Row 6 finishes there. Rows 3 and
+7 switch $y_h$ to left, rebuilding $s$. In $P'$
+row 3 finishes at $y_s$, and row 7 turns $x_s$
+left on reading $y_s$ and finishes at $x_h$.
+On row 4 each of $y_k,y_h$ first goes left.
+The former switches to right at $x_k$. For the
+latter, $x_s$ first turns right then left, so that
+$x_h$ switches $y_h$ to right. Now $s$ is fresh
+in $Q'$, and $y_s$ goes left to $y_i$. This
+switches $x_i$ to left and its mate answers.
+
+\paragraph{Four necessary first slots.}
+Suppose a pruned tree works with at most four
+blocks. Row 1 forces $x_i$ at the root and $y_i$
+immediately on its left. Under its $g$ any fresh
+block would lose. Row 2 thus restarts under $g$
+with $x_i=R$ and its pin at $y_i$. On the right,
+row 6 loses at $y_i$ and row 2 loses at any fresh
+$y$. Hence the next node is $x_j$ with $j>i$,
+since its restart on row 2 must keep the pin.
+On the left of $x_j$ the first query must be
+$y_i$ or the $x$ of another block. In fact on
+row 2 the mate $y_j$ would give a second $g$.
+
+Follow row 6 on the rightmost path. After a
+first $x$ its mate loses. A first $y_k$ in a
+fresh block is necessary. Until then all first
+slots are $x$'s, projecting right even on replay.
+Here and below a fresh block starts its instruction
+again. For instance, after a restart at an older
+index, each $x$ on this initial segment again
+sets itself to right on the first scan reaching
+it. Typed normalization guarantees that the
+finite segment is traversed after these restarts.
+
+\emph{The turn at $k$.} Row 5 enters $g$ here
+and sets $y_k=L$. The search on its left must
+reach $x_k$. The only intervening queries possible
+are fresh $x$'s at indices greater than $k$ taking
+right turns. An earlier restart loses the pin,
+a fresh $y$ gives a second $g$ and the mate of
+any first $x$ loses. The same detour on row 4,
+starting with $y_k=L$, therefore reaches $x_k$
+and sets $y_k=R$ with $x_k$ losing. Every change
+made in the detour above index $k$ is discarded.
+This argument applies again whenever $k$ has been
+rebuilt on a replay of this segment. In particular
+if the first mate on the rightmost path of row 6
+were $x_k$ with no other first $y$ yet seen,
+row 4 would fail there. All intervening first
+$x$'s project right in both runs. A rebuild of
+$k$ only repeats the detour.
+
+So the rightmost path must begin
+\[
+                   x_i,\ x_j,\ y_k,\ y_h
+\]
+for four distinct blocks, irrespective of binder
+order. Indeed a second first $y$ is necessary,
+and there is no fifth block. The next query
+must be $x_k$ or $x_h$ by row 6. It cannot be
+$x_k$. On row 3 that query switches $y_k$ to
+left with $x_k$ losing. The detour forced by
+row 5 now reaches $x_k$ again. If $h>k$ it has
+been rebuilt, so any $x_h$ there turns right.
+If $h<k$ neither of its fields could intervene
+in row 5's detour. This rules out $x_k$.
+
+\paragraph{The incompatible readings of $x_h$.}
+On row 7, the next query $x_h$ enters $g$ and
+sets $y_h=L$ with $x_h$ its pin. Compare row 4
+on its \emph{first} left turn at $y_h$. It needs
+$x_h$ to switch $y_h$ to right. We show it must
+make that switch, after which it will lose.
+
+At entry to the left subtree of $y_h$ both runs
+have $x_i,x_j,y_k$ projecting right. To see this
+even when $h$ is early in binder order, replay
+the initial segment. Fresh $x_i,x_j$ take right
+turns. A fresh $y_k$ on row 7 does too. On row 4
+it makes exactly the detour just proved. If such
+a detour is needed after the restart at $h$, then
+$k>h$ and it cannot change $h$. All these replays
+leave the same first three projections.
+
+Until $x_h$ the following cases exhaust a
+successful search on row 7.
+\begin{itemize}
+\item Reading $y_i$ is impossible. It would switch
+$x_i$ to left, leading immediately to $y_i$ with
+a dash, or already lose the pin. Reading $x_k$
+would enter a second $g$.
+\item The only other possibility is $y_j$, and
+then $j>h$ to retain the pin. In both rows $x_j$
+becomes left. Since $i<j$, $x_i$ stays right.
+The first query on this branch is $y_i$, $x_h$
+or $x_k$ by row 2. The first loses on row 7
+as above. If $k<j$, $x_k$ still gives a second
+$g$ on row 7. If $k>j$, block $k$ is fresh.
+Now $x_k$ takes the right turn on both rows.
+\item In that last case, only $y_i,y_j,y_k,x_h$
+remain on the path. The first two lose on row 7.
+Reading $y_k$ changes $x_k$ to left on both rows.
+It keeps all other blocks since $k>j>h$ and
+$j>i$. Now $y_k$ loses too on row 7.
+\end{itemize}
+A spare leaf cannot help. Thus both rows reach
+$x_h$ together. Every change in this search was
+at an index greater than $h$. On row 4 the switch
+to $y_h=R$ discards them all. The initial segment
+is restored as before, and its very next query,
+$x_h$, now gives $b$. This contradiction proves
+\[
+                         \delta_2=5
+\]
+for the displayed list, and hence $\Delta_2\ge5$.
+
+\paragraph{The fifth block need not lie on the rightmost path.}
+Change the binder order to $i<k<h<j<s$ and use
+\[
+\begin{aligned}
+ T'&=x_i\,[y_i]\,
+       \bigl(x_j\,(x_h\,[y_i]\,b)\,
+          (y_k\,[x_k]\,(y_h\,P''\,[x_h]))\bigr),\\
+ P''&=y_s\,[y_i]\,[y_j].
+\end{aligned}
+\]
+Rows 1, 5 and 6 finish as before. On row 2 the
+new $x_h$ takes the left arm, keeping the pin
+at $i$. Row 3 reaches $P''$ after changing
+$y_h$ to left, and gets its answer from $y_j$.
+Row 4 takes the left branch at $y_s$ and uses
+$y_i$. Row 7 reaches $y_j$ as row 3 did, now
+with a pin at $h$. Switching $x_j$ to left
+keeps that pin since $j>h$, and $x_h$ answers.
+Thus in a shortest solution the rightmost
+path can omit $s$. The earlier multiplication
+of charges by $m!/2$ needs a common path.
+The minimum five alone does not give that
+argument for five charges per word.
+
+\paragraph{Certificates for the two small minima.}
+In \pinref{both_five.py}{the two-slot check}
+every one-row deletion of (B5)'s list is
+witnessed with four calls. There is also an
+independent finite rejection at depths zero
+through four. The numbers of partial trees
+visited are $1,5,21,120,3263$, respectively.
+For the check at three calls just below we give
+the full recurrence. It applies here unchanged.
+
+\subsubsection*{A sharp maximum with two arguments and a final observer}
+\label{sec:plainfour}
+
+There is a natural restriction on the \emph{requests}
+under which four is exact at two slots.
+Use the two strings above, each a word over $l,r$
+followed by either a dash or an exclamation mark.
+No call follows the exclamation mark. Keep the
+constant fields and the one projection per letter
+specified in the recipe. Both arms are available.
+This restriction says nothing about the answer.
+In particular it need not use the two blocks of
+a pair together.
+
+Only first occurrences of letters count in each
+word. For example, to see this for $x$, fix the
+actual callback $c$ built with all older blocks
+already assigned. The map
+\[
+             t\longmapsto c[\widehat d,K_2 t]
+\]
+is either the identity or constant, before the
+end of this word is substituted. Indeed normalize
+with a fresh ground variable $t$. Before, the
+normal form is $t$, or it has head $b$ or $g$.
+In the latter cases its hit or miss is independent
+of $t$ and it misses inside. Hence it is constant
+on the two ground tests at each level. Inside, $p$ can also occur as a constant
+head and all $g$ heads miss. The calculation for $y$ interchanges
+the fields. In a composition the first constant
+fixes the result, and preceding identities pass it.
+So repeated letters can be dropped. This argument
+is on tests under the remaining binders, by
+Lemma~\ref{lem:relation}.
+
+\paragraph{From a tree to two words.}
+Take a nonempty successful list. Prune its
+tree, then extend each path to query every
+pair once. This cannot spoil a hit, since only
+$b$ leaves are replaced. Now ignore the two
+end signs and output the name $X$ or $Z$ of
+the string whose end is reached first. Every
+pair of words in
+\[
+                         W=\{\epsilon,l,r,lr,rl\}
+\]
+has an output. Indeed use different fresh
+ground names in place of the two ends. A
+scan cannot get through a whole block by
+projections, since at most one field is a
+projection. The remaining moves are head
+reductions of a typed term. They must stop
+at an end. The chosen end is independent
+of its sign, and a hit means precisely that
+the chosen end has the exclamation mark.
+
+This output function can be obtained by
+asking for the next letter of one string
+at a time. Start with empty known prefixes.
+Simulate the chosen tree, reusing all letters
+already seen, even across restarts. When
+the first new letter is needed, ask for it.
+If absent, output the name of that string.
+Otherwise extend its known prefix and continue.
+For each extension there is a next question,
+since one may complete the current prefixes
+by stopping both words there. That run uses
+the same known letters up to its first end.
+This gives a finite decision tree, with at
+most four extensions along any path.
+
+\paragraph{From the questions to four calls.}
+Assume $X$ is asked first, interchanging slots
+and strings otherwise. Use $i<j<k<h$.
+Try $x_i$ at the root and $x_j$ at both
+children. Block $i$ reads the word and
+$j$ remembers the first direction. On a scan
+which passes both, the turns $(d,e)$ mean the
+following observed prefix of $X$:
+\[
+                     (d,d)\mapsto d,\qquad
+                     (d,e)\mapsto ed\quad(d\ne e).
+\]
+The first turn of $i$ is repeated by a fresh
+$j$. When we read $y_i$ to ask for another
+letter, either the string ends, or $i$ turns
+the other way and $j$ is rebuilt, again reading
+the first letter. We never use $y_j$.
+
+At each resulting address run the decision tree
+from the start using the observed prefix, skipping
+questions whose answers it already gives.
+Stop at the first unprovided letter. If the
+question is about $X$, use $[y_i]$ there. If it
+is about $Z$, start the same pair of tests with
+$y_k,y_h$ to observe a prefix of $Z$. At their
+four addresses run the questions again with
+both prefixes, writing $[y_i]$ or $[x_k]$
+for the next unprovided letter. This describes
+one ordinary pruned tree.
+
+An end at a first test or a mate answers exactly
+the current question. A change at $k$ preserves
+$i,j$ and advances the observed prefix of $Z$.
+A change at $i$ rebuilds the second pair. To
+justify forgetting the old observations there,
+the first questions on replay have the same
+answers as before until the newly supplied
+letter of $X$. Any old letters of $Z$ needed
+in this part are read again in order. No end
+can intervene since all these letters were
+present. Equivalently, each question that
+requires a new letter during a replay belongs
+to the decision path on the actual two words.
+Thus every end reached is the correct one.
+Termination follows either by normalization or
+by counting the at most two advances at $i$,
+each allowing at most two advances at $k$.
+This proves the upper bound without any
+restriction on the original ordering of calls.
+
+As a check, with $a,b'$ letters still possible
+in the two strings, the number of such plans is
+\[
+    N(a,b')=N(a-1,b')^{a}+N(a,b'-1)^{b'},
+\]
+where a term with exponent zero is one. The
+first question chooses the string and each
+possible next letter has its own subtree.
+There are $N(2,2)=4232$ plans. The check tests
+their printed trees on all $25$ word pairs
+and also tests four complete tables by direct
+typed normalization.
+
+\paragraph{Why the fourth call is needed.}
+Use the six requests, in order,
+\[
+\begin{array}{c|cc}
+ &X&Z\\ \hline
+ 1&l!&\text{-}\\
+ 2&r!&\text{-}\\
+ 3&lr!&l\text{-}\\
+ 4&lr\text{-}&rl!\\
+ 5&rl!&l\text{-}\\
+ 6&rl\text{-}&rl!
+\end{array}
+\qquad
+\begin{aligned}
+ T&=x_i\,[y_i]\,(x_j\,P'\,[y_j]),\\
+ P'&=y_k\,(y_h\,[y_i]\,[x_k])\,[x_k].
+\end{aligned}
+\tag{B4}
+\]
+Again $i<j<k<h$. The six answers come from
+$i,j,i,k,i,k$ respectively. The following
+finite case check proves that three calls
+do not suffice. We give its inputs and
+recurrence so it is reproducible without
+trusting a search heuristic.
+
+At length $d$ start with an empty partial
+tree. Each open address $a$ has a different
+fresh ground name $z_a$. For each remaining
+row, normalize the prefix with this partial
+tree. A hit stays a hit and the row is
+removed. A root $z_a$ demands address $a$.
+A root $g$ with a body headed by $z_a$ also
+demands $a$. All other misses are permanent.
+These rules follow by substitution of a
+completion at each hole, allowing its local
+block variables in scope. More precisely
+one can first commute head reduction with
+filling the syntax. Before a marker is the
+head the same contractions apply, copying the
+corresponding fillings with their environments.
+A rigid $b$ or a second $g$ cannot be repaired.
+A demanded marker filled by the leaf $b$ loses.
+
+Return zero solutions at a permanent miss,
+one if all rows have been removed, and otherwise
+sum over the $2d$ pairs excluding ancestors of
+the first demanded address in row order. Put
+the chosen pair at that address with two
+new holes and recur. Here one counts successful
+stops, leaving unneeded holes filled by $b$.
+Every successful completion follows one of
+the choices. The depth is bounded by $2d$.
+Counting each invocation once, including a
+failed root, gives
+\[
+\begin{array}{c|rrrr}
+ d&0&1&2&3\\\hline
+ \text{invocations}&1&5&73&23371\\
+ \text{successful stops}&0&0&0&0
+\end{array}
+\]
+The executable recurrence is \texttt{reject} in
+\pinref{both_five.py}{the check}. All six single
+deletions have three-call witnesses there.
+Thus the maximum over this class is four.
+Allowing calls inside $g$ already raises the
+lower bound to five by (B5).
+
+\paragraph{Allow arbitrary argument saving and reuse.}
+In fact the same sharp maximum of four holds for
+\emph{all} productive two-slot requests in which
+every occurrence of $g$ in the long supply is
+$g\,I$. There is no restriction on the number of
+calls, on either argument of a field, or on use
+of a variable bound earlier in the supply.
+We prove this stronger statement next.
+
+Treat $g\,I$ as a fresh ground letter $a$. At
+ground, in context $a,b$, the only results are
+$a,b$, and eventual substitution of $g\,I$ for
+$a$ tests exactly the former. In this language
+a closed binary field is a projection or a
+constant. Equality on all denotable arguments
+can be used under binders by the proof of
+Lemma~\ref{lem:relation}, now with one level
+and ground equality. Productivity gives the
+constant law also for a fresh letter. Indeed
+the long supply has head $c$ after $\lambda c$,
+since either other possible head fails the law.
+
+Use two fresh symbols $A_l,A_r:P\to o$.
+For a supply $u$ form the two open normal forms
+\[
+\begin{aligned}
+ F_x&=\operatorname{nf}
+       (u\,(\lambda x\,y.x\,(A_l\,y)\,(A_r\,y))),\\
+ F_y&=\operatorname{nf}
+       (u\,(\lambda x\,y.y\,(A_l\,x)\,(A_r\,x))).
+\end{aligned}
+\]
+Each is a single chain
+$A_d(\lambda v\,w.\,\cdots)$ ending at
+$a,b$ or a ground variable bound in the chain.
+These are all possible heads, and each $A_d$
+has just one argument. In particular the third
+case can refer arbitrarily far back.
+
+These data suffice on \emph{all} callbacks over
+$a,b$. Prune a callback on $x,y$ as above. Its
+body is constant, or has head $x$ and two arms
+using only $y$, or conversely. In the second
+case apply $F_x$ with the actual arms abstracted
+over $y$. In the third case use $F_y$. Conversely
+the pair can be put back into a single supply.
+In $F_x$ replace each $A_d$ by
+$\lambda t.c[\widehat d,t]$ to obtain $F_x[c]$.
+For $F_y[c]$ use $\lambda t.c[t,\widehat d]$.
+Then use
+\[
+                   \lambda c.c[K_2 F_x[c],K_2 F_y[c]] .
+\]
+On a pruned $x$ head, the outer constant field
+selects $F_x[c]$, and $c[\widehat d,t]$ gives
+exactly the required arm. The other calculation
+is symmetric. A constant callback returns its
+value. This proves equality on tests, so we
+may do this at every copy, even in a prefix
+with interleaved queries.
+
+For a chain ending in $a$ or $b$ none of its
+bound variables occurs. It gives precisely one
+of the ordinary strings above. A chain ending
+in a bound variable contains \emph{neither}
+$a$ nor $b$. If neither chain ends in $a$,
+the reconstructed supply has no $a$. The
+answer has none either, and contraction cannot
+introduce a new free letter. So no answer can hit. If neither ends in a bound
+variable, the four-call result already applies.
+The remaining possibility is one chain ending
+in $a$ and one in a bound variable.
+
+Take the four-call tree for all ordinary rows
+in the list, using any plan if there are none.
+In that tree $i,j$ always use $x$ first and
+$k,h$ always use $y$ first, whenever used,
+with the same interchange as above if needed.
+Complete each path so it reads \emph{both}
+slots of each of $i,k$. When both are missing
+use the designated first slot first. Use $b$
+below the added queries. This preserves the
+old hits by monotonicity, and uses no new block.
+
+Consider a remaining row. The reconstructed
+supply contains no $b$. Choose the primary
+block $i$ or $k$ whose designated first slot
+has the chain ending in $a$, say $x$ first.
+Normalize the part below this binder with
+its $x,y$ and all older slots free. In the
+result every $y$ is still below $x$, and
+every $b$ is below both $x$ and $y$. Indeed
+this was true in the extended tree and no
+other $b$ was supplied. In a contraction,
+each of these rigid ancestors either encloses
+the redex or survives above every retained
+copy of its descendant. A copy moved from
+an argument keeps all such ancestors within
+that argument. This is a direct induction on
+contractions, using fresh binders. It covers
+reuse of an earlier argument.
+
+Write $c$ for this normalized callback.
+In $c[K_2 F_x[c],K_2 F_y[c]]$ the first
+constant at $x$ discards every $y$ and
+every $b$ of the callback body. The inserted
+$F_x[c]$ itself reduces to a term without
+$b$. Start at the end $a$ of its chain.
+At each step $c[\widehat d,K_2 t]$ all
+$b$'s of the callback body are below $y$,
+so they disappear on putting $K_2 t$ there,
+and by induction $t$ has no $b$. There is
+no saved binder in this chain. Thus after
+this one elimination the entire remaining
+expression is free of $b$. It normalizes
+to $a$. This proves the upper bound, and
+(B4) proves equality. The checks with saved
+arguments are in
+\pinref{both_saved.py}{the two-slot examples}.
 
 \subsubsection*{When the slots ignore their right arguments}
 
@@ -11153,9 +11692,11 @@ For the empty list one can use the dummy
 factor and return $z$ at cost zero.
 
 In particular the four-row example gives
-a pure equation requiring four calls,
-and the thirteen-row left example gives
-one requiring nine. The tests are on the
+a pure equation requiring four calls.
+The lists (B4) and (B5) give pure equations
+requiring four and five calls, respectively.
+The thirteen-row left example gives one
+requiring nine. The tests are on the
 same unknown, written once per factor
 before reduction. No single-occurrence
 claim follows. These are also different
