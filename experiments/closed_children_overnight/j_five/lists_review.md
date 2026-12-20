@@ -1,6 +1,6 @@
 # Checking Theorem 23.1 in both directions
 
-20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9) · [Theorem 23.1](order-five-j.pdf#page=84) · [Revised proof](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ba8a26c19e5fcc04f3ed257369fcabdd2a864bd5/experiments/closed_children_overnight/j_five/order-five-j.tex#L7762-L7891)
+20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9) · [Theorem 23.1](order-five-j.pdf#page=87) · [Revised proof](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ba8a26c19e5fcc04f3ed257369fcabdd2a864bd5/experiments/closed_children_overnight/j_five/order-five-j.tex#L7762-L7891)
 
 **Result.** I found no failure in the composition, assuming the
 earlier [reduction to words](word_review.md) and
@@ -43,11 +43,11 @@ matching is outside this result.
    shifting. [Lemma 4.1](order-five-j.pdf#page=12) gives a single
    depth and tree over all rows. Depth zero would yield b. This
    existence statement is used to prove coverage.
-4. [Proposition 14.1](order-five-j.pdf#page=37) gives the finite
+4. [Proposition 14.1](order-five-j.pdf#page=38) gives the finite
    family for the entire packed list. Joins copy whole words. The
    eligible cuts drop suffixes. Ordinary scans emit at selected
    placements and protect the required words after distinguishing
-   final pin supplies. [Theorem 22.3](order-five-j.pdf#page=83)
+   final pin supplies. [Theorem 22.3](order-five-j.pdf#page=86)
    decides each such tree. A successful answer therefore leads to
    an accepting root in some tree. No search over depths occurs.
 5. Conversely an accepting root gives a legal schedule and hence
@@ -102,7 +102,7 @@ revision. There is no formal instantiation of this bridge here.
 ## Two controls
 
 **A direct positive and negative test.** In the
-[direct example](order-five-j.pdf#page=85) take k ≥ 1 and a
+[direct example](order-five-j.pdf#page=88) take k ≥ 1 and a
 list of rows `(F(a₁,…,aₖ), b)` at either level. The original
 type is `Uₖ₊₁ → o → o` of order five. Normalize on fresh ground
 names in place of the fields. Any answer, including a nested one,
@@ -125,7 +125,7 @@ spare answer at that type, but no pure answer. Indeed `λc.c L … L`
 inhabits every `Uₘ`.
 
 **A mixed pair with a paid split.** Keep the first row of the
-[worked example](order-five-j.pdf#page=40). In the second use
+[worked example](order-five-j.pdf#page=41). In the second use
 the inside arguments `a c = c R (K₂ (c H R))` and `z = g I`,
 where `H = K₂ p`. Its converted fields use `K₂ (g I)` in place
 of H and b for z. The packed dark supply now gives
@@ -274,10 +274,10 @@ Theorem 23.1 is claimed.
 ## From lists to a bound
 
 The [basis review](basis_review.md) checks the next two steps.
-[Corollary 23.2](order-five-j.pdf#page=86) uses this decision to
+[Corollary 23.2](order-five-j.pdf#page=89) uses this decision to
 select maximal successful subsets. The chosen terms work
 simultaneously even when unknowns nest.
-[Corollary 23.3](order-five-j.pdf#page=87) counts rows across cuts
+[Corollary 23.3](order-five-j.pdf#page=90) counts rows across cuts
 after identifying duplicate initial requests. Neither count is
 an input to Theorem 23.1. The separate target transfer in Section 25
 and the later numerical bounds were outside this review.

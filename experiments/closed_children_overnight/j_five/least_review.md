@@ -3,10 +3,10 @@
 20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7887033732) · [Revised argument](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/974002b0f0102a6ba3bd6a2a426740c9662e3a82/experiments/closed_children_overnight/j_five/order-five-j.tex#L8499-L8888) · [Reading copy](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/974002b0f0102a6ba3bd6a2a426740c9662e3a82/experiments/closed_children_overnight/j_five/order-five-j.pdf)
 
 **Result.** For positive lists at `J = λg.g (λv.v)`, one atom of order
-one and unknowns of order at most five, the [finite test](order-five-j.pdf#page=93)
+one and unknowns of order at most five, the [finite test](order-five-j.pdf#page=96)
 decides a supplied budget. It also gives the least possible depth
-within that budget. This part uses Sections 2–3. The [least uniform budget](order-five-j.pdf#page=94)
-for all accepted lists still uses [Theorem 23.1](order-five-j.pdf#page=84)
+within that budget. This part uses Sections 2–3. The [least uniform budget](order-five-j.pdf#page=97)
+for all accepted lists still uses [Theorem 23.1](order-five-j.pdf#page=87)
 and the [basis and cut argument](basis_review.md). The conclusion
 concerns the stated menus and request indices. The general decision
 argument is a draft. There is no Lean proof of this step.
@@ -15,7 +15,7 @@ argument is a draft. There is no Lean proof of this step.
 
 In the [earlier paragraph](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e8617379978a502e86b0340b9f217cf23fe40bf2/experiments/closed_children_overnight/j_five/order-five-j.tex#L8499-L8545)
 the main question was whether merging names could lose an answer or
-silently lower its price. The [column rule](order-five-j.pdf#page=92)
+silently lower its price. The [column rule](order-five-j.pdf#page=95)
 uses the whole typed assignment to all incoming rows, including the
 pin that marks a local source. An equal pair cannot contain this pin.
 An original request index stays attached after erasure.
@@ -31,7 +31,7 @@ An original request index stays attached after erasure.
   Recompute the map independently at every child. This preserves
   the ground heads, the entry counts and the cut cost in both directions.
 
-For a fixed derivation the [cut rule](order-five-j.pdf#page=92) takes the
+For a fixed derivation the [cut rule](order-five-j.pdf#page=95) takes the
 larger of the local count on entry and the **sum** of child costs.
 Take each written child once, even for repeated states. A cut can
 stop earlier on one branch. A local row still counts at the entry
@@ -40,7 +40,7 @@ On an empty child the least depth still depends on the actual
 available heads. In the pure case first check inhabitation at the
 original type, including when there are no requests.
 
-The [branching examples](order-five-j.pdf#page=93) give two checks on
+The [branching examples](order-five-j.pdf#page=96) give two checks on
 these choices. At order four a single request forces m identical
 child states and cost m. At order five one row discharges immediately
 and m others split over m children. The minimum is m+1. Adding the
@@ -83,7 +83,7 @@ state. No round can mark it.
 
 ## One term can have several proofs
 
-The [common witnesses](order-five-j.pdf#page=94) argument keeps separate
+The [common witnesses](order-five-j.pdf#page=97) argument keeps separate
 budgets and menu choices for each list, with one head and one set
 of physical binders. A round counts one ground head, including an
 actual filler when the child has no tests. For a family of lists
@@ -91,7 +91,7 @@ one can decide whether a single term serves them all at their
 respective minima. Testing subfamilies and taking a minimum cover
 then minimizes the number of terms, and among ties the maximum depth.
 
-In the [three-term comparison](order-five-j.pdf#page=95), the three
+In the [three-term comparison](order-five-j.pdf#page=98), the three
 maximal supports already force three terms. The terms Z, P and E₂
 cover all 13,184 accepted lists and have worst cost five. Replacing
 E₂ by E₃ attains the minimum on each list. It saves one on exactly
@@ -228,8 +228,8 @@ decision nor settle unrestricted matching.
 
 ## From a budget to a count of calls
 
-The [prefix review](prefix_review.md) checks [Section 23.3](order-five-j.pdf#page=96),
+The [prefix review](prefix_review.md) checks [Section 23.3](order-five-j.pdf#page=99),
 including productivity, padding and depth zero. The number of
 calls on a branch differs from the cut cost here. The passage
-from list depth to equation depth in [Section 23.4](order-five-j.pdf#page=103)
+from list depth to equation depth in [Section 23.4](order-five-j.pdf#page=116)
 still needs a separate check.

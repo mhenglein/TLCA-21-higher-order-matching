@@ -3,11 +3,14 @@
 20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7887813363) · [Argument](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c1052233cd579edf01e323f2ab5b2b198a4f895d/experiments/closed_children_overnight/j_five/order-five-j.tex#L8890-L9589) · [Reading copy](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c1052233cd579edf01e323f2ab5b2b198a4f895d/experiments/closed_children_overnight/j_five/order-five-j.pdf#page=96)
 
 **How many times must the same parameter occur on a branch?**
-For two slots the answer can be three. If every slot ignores its
-right argument, two suffice. In general the draft now exhibits a
-list needing exactly **3m!/2** calls for each m ≥ 2. That gives a
-lower bound on the worst case. Its exact value for m ≥ 2 remains
-undetermined here.
+The [later four-call example](remaining_review.md#four-calls-for-two-slots)
+shows that three need not suffice at two slots. The later family
+has least length **2 · m!** for m ≥ 2. If every slot ignores its right
+argument, two still suffice for two slots. This note records the earlier
+**3m!/2** family and the early upper bounds for left supplies.
+The [later exact count](remaining_review.md#exact-cost-when-every-right-argument-is-ignored)
+now covers left supplies at all list sizes, including unstable
+responses. The maximum with both arms remains undetermined here.
 
 Use one ground type o of order one, positive βη tests before
 entering the argument of `g`, and the spare `b : o`. Write
@@ -21,9 +24,9 @@ pure closed inhabitant exists at that packed type.
 ## The finite search
 
 The [original paragraph](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e19773c1d5c8eda40599d63523a13927ef080fe1/experiments/closed_children_overnight/j_five/order-five-j.tex#L8890-L8908)
-uses [Theorem 23.1](order-five-j.pdf#page=84) to **decide the lists
+uses [Theorem 23.1](order-five-j.pdf#page=87) to **decide the lists
 first**. Without this step a failed search at successive lengths
-gives no stopping criterion. The [finite search](order-five-j.pdf#page=96)
+gives no stopping criterion. The [finite search](order-five-j.pdf#page=99)
 now spells out the order of the quantifiers.
 
 1. List the before classes at Uₘ with their shifts. Retain a supply
@@ -39,7 +42,7 @@ now spells out the order of the quantifiers.
 4. Take the maximum. [Lemma 4.1](order-five-j.pdf#page=12) preserves
    the largest branch count when it moves calls ahead of the tree.
    A prefix itself has that count on each branch. Thus the minima
-   are exact for long terms. The earlier [finite basis](order-five-j.pdf#page=86)
+   are exact for long terms. The earlier [finite basis](order-five-j.pdf#page=89)
    also bounds them by the ground-head depth minus one.
 
 The distinction between levels matters. The before hit `g I`
@@ -52,13 +55,13 @@ terms, including the actual binders under the observer.
 This verifies the deduction given the earlier decision. The
 [historical note](uniform.md) and its logarithmic example do not
 supply the missing decision by finiteness alone. For one slot the
-single-request argument of [Proposition 6.4](order-five-j.pdf#page=17)
+single-request argument of [Proposition 6.4](order-five-j.pdf#page=18)
 already gives the same callback for every successful request.
 
 ## The counterexample to a general factorial ceiling
 
-Read [three calls for two slots](order-five-j.pdf#page=97) and
-the [restart rule](order-five-j.pdf#page=98) together. A block
+Read [three calls for two slots](order-five-j.pdf#page=100) and
+the [restart rule](order-five-j.pdf#page=101) together. A block
 binds two slots x and y. Number the blocks from the outermost call.
 Write `[y]` for `y b b`. Here is the whole terminal tree.
 
@@ -163,15 +166,15 @@ PY
 
 ## When only the left arm is used
 
-For [left supplies](order-five-j.pdf#page=99), a response in
+For [left supplies](order-five-j.pdf#page=105), a response in
 isolation can pass through to a fresh endpoint, miss or hit.
-The [first positions](order-five-j.pdf#page=100) argument uses the
+The [first positions](order-five-j.pdf#page=106) argument uses the
 first non-pass and first hit separately. A miss can later become
 a hit. In that case the order of the binders can change the
 result even for the same sequence of slot reads. The necessary
 inequality alone cannot decide that case.
 
-The [unique first completion](order-five-j.pdf#page=101) compares two
+The [unique first completion](order-five-j.pdf#page=107) compares two
 blocks on a single fixed request. Different requests can disagree.
 For example, read x₁, x₂, y₂, y₁. A request that hits at x uses
 block 1. Another that passes at x and hits at xy uses block 2.
@@ -204,8 +207,10 @@ PY
 ```
 
 Counting distinct nonempty partial permutations gives a sufficient
-length below **e·m!**. The [two-slot case](order-five-j.pdf#page=101)
-needs at most two. For [stable responses](order-five-j.pdf#page=101)
+length below **e·m!**. The [two-slot case](order-five-j.pdf#page=108)
+needs at most two. The [subsequent sharper calculation](order-five-j.pdf#page=109)
+counts only nonempty words of the same parity of length as m.
+For [stable responses](order-five-j.pdf#page=108)
 a miss stays a miss. Then the sharp bound on q requests is
 **min(q, m!)**, and each failure has a failing sublist of at most
 m! requests. The cyclic example attains the latter bound.
@@ -230,7 +235,7 @@ It returns `(2, ((0, 0), (1, 1), (0, 1)))`. The reads have to
 interleave to attain two calls. Finishing each block before the
 next takes three. In another example six is the least number of
 calls. Reversing the binder order changes the number of
-[markers](order-five-j.pdf#page=102) in the normal form from 8 to 143.
+[markers](order-five-j.pdf#page=109) in the normal form from 8 to 143.
 The cost of a cut is a separate quantity in the [budget review](least_review.md).
 
 ## Verification
@@ -338,9 +343,8 @@ project's earlier permutation examples measured a different cost.
 Takeshi Tsukada's general fifth-order undecidability result has a
 different scope from this fixed-target question.
 
-The next dependency to check is [Section 23.4](order-five-j.pdf#page=103).
-Its sharpness argument must realize the exact test sets by actual
-equations. Separately, the two-slot example leaves open whether
-three calls always suffice with both arms available. No conclusion
-here extends the proposed decision to arbitrary targets or to
-several ground types.
+The [next review](remaining_review.md) covers
+[Section 23.4](order-five-j.pdf#page=116) through the end of the paper.
+The three-call question above is now answered by a counterexample.
+No conclusion here extends the proposed decision to arbitrary targets
+or to several ground types.

@@ -2,7 +2,7 @@
 
 20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9) · [Paper](order-five-j.pdf) · [Editable source](order-five-j.tex)
 
-**Result.** In the revised draft, [Proposition 14.1](order-five-j.pdf#page=37)
+**Result.** In the revised draft, [Proposition 14.1](order-five-j.pdf#page=38)
 gives two finite witness constructions. Neither needs a bound on the
 length of a successful schedule. The two readers found no remaining
 objection in the parts they reviewed. The [decision review](decision_review.md)
@@ -29,14 +29,14 @@ repeated action in the scan.
 
 | Step | Check |
 | --- | --- |
-| [From a term to words](order-five-j.pdf#page=39) | Start with an actual witness. Finish changing callback bodies at the original inputs. Compare the same finished body on compatible quiet inputs by extending both to their common projections. Use one direction on a request and its shift. |
+| [From a term to words](order-five-j.pdf#page=40) | Start with an actual witness. Finish changing callback bodies at the original inputs. Compare the same finished body on compatible quiet inputs by extending both to their common projections. Use one direction on a request and its shift. |
 | Repeated calls | Collect every required test of a written child before recursing on it once. Keep the dark prefix used at a join. A longer prefix could hide a later hit. A stronger passing child can reduce the support needed for its endpoint. |
 | [One filling](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/999bae5057e95e1e412f04fd43bfe57e1d8b037c/experiments/closed_children_overnight/j_five/order-five-j.tex#L3578-L3660) | Use one image for each site on all readings. Take common subdivisions for cuts. Taking first occurrences before substitution and again afterwards gives the same first letters as substituting into the full list. Set membership and historical costs take unions. |
 | Paying a split | Before thinning, put the actual variable in a private gap just ahead of the split. The two guards and mark stay together until payment. A cut needing their letter keeps the whole triple. A first placement on each word and witnesses of the set, cost and presence flags suffice after thinning. |
-| [From words to a term](order-five-j.pdf#page=38) | Recover each binding by its scan and local slot. Print diagonals and full splits. Freshen only the copied internal binders. The comparison holds on every denotable assignment and its required shifts. Restoring the other arguments of a full slot preserves hits by monotonicity. |
-| [Original equation](order-five-j.pdf#page=40) | Choose one preparation family and one answer per unknown across all its requests. Different unknowns can use different packed types. Unpack before removing the spare. Closed pure answers require inhabitation even for an unused unknown. Open answers may keep the spare. |
+| [From words to a term](order-five-j.pdf#page=39) | Recover each binding by its scan and local slot. Print diagonals and full splits. Freshen only the copied internal binders. The comparison holds on every denotable assignment and its required shifts. Restoring the other arguments of a full slot preserves hits by monotonicity. |
+| [Original equation](order-five-j.pdf#page=41) | Choose one preparation family and one answer per unknown across all its requests. Different unknowns can use different packed types. Unpack before removing the spare. Closed pure answers require inhabitation even for an unused unknown. Open answers may keep the spare. |
 
-The [scope lemma](order-five-j.pdf#page=37) is needed in both
+The [scope lemma](order-five-j.pdf#page=38) is needed in both
 directions. Sites survive loss of their last reading. Only records
 from a scan's continuing subtree can take its slots. Its own sides
 start too late. At a join, a common enclosing binder can occur in
@@ -68,7 +68,7 @@ The source check concerns that interface only.
   `xyxw` already requires `x` to pass. Test equality uses ordered
   outer firsts and the union of both supports. A calculation must
   keep the particular memberships and historical bits it recorded.
-- **Binder identity.** In [two nested scans](order-five-j.pdf#page=42)
+- **Binder identity.** In [two nested scans](order-five-j.pdf#page=43)
   the first binary slot at each call has the same type and direction
   vector. The earlier placement uses the inner slot. Checking only
   its number and retaining the outer variable at the split gives a
@@ -123,7 +123,7 @@ PY
 | Program | Evidence |
 | --- | --- |
 | [word_replay](word_replay.py) | 105 reduced callbacks in a fixed grammar and 36 quiet environments. Checked 34,020 prefixes, 2,595 replacements and 19,319 successful replays. In 4,478 replays the body changed and neither assignment dominated the other. |
-| [word_roundtrip](word_roundtrip.py) | The [worked example](order-five-j.pdf#page=40) includes a nested join, 256 callback comparisons, 96 auxiliary assignments and six failures after omitting a test. Of 371 eligible choices, 192 passed the probes. All 192 printed terms passed both requests and their combined equation. No negative verdict follows for the others. |
+| [word_roundtrip](word_roundtrip.py) | The [worked example](order-five-j.pdf#page=41) includes a nested join, 256 callback comparisons, 96 auxiliary assignments and six failures after omitting a test. Of 371 eligible choices, 192 passed the probes. All 192 printed terms passed both requests and their combined equation. No negative verdict follows for the others. |
 | [word_blocks](word_blocks.py) | Checked the wrong binder, the corrected payment and failure with an actual outer placement. With two mode edits, 136 round trips passed, including 33 added private guards and 34 placements between two placements of the inner block. |
 | [word_sites](word_sites.py) | Of 576 scope choices, 50 use distinct in-scope binders with the same local number. Checked 5,373 cut histories and 17,542 scans against 3,328 distinct typed inputs. In 120 inner tests, 12 raw support differences disappeared after union with the outer support. |
 
@@ -153,7 +153,7 @@ concerns separate sections of the same draft.
 
 ## Separate decision check
 
-[Theorem 22.3](order-five-j.pdf#page=83) must decide the existence
+[Theorem 22.3](order-five-j.pdf#page=86) must decide the existence
 of a **finite** legal schedule without an input length bound.
 The [separate review](decision_review.md) checks both directions
 of the diagram calculation against the binding rule. A mark can

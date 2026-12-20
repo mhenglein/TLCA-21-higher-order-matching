@@ -2,7 +2,7 @@
 
 20 December 2026 · [Issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9) · [Reviewed argument](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/614a9f3c2782bfebf3e9bab1dfa7ff051fb540dd/experiments/closed_children_overnight/j_five/order-five-j.tex#L7967-L8497) · [Reading copy](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/614a9f3c2782bfebf3e9bab1dfa7ff051fb540dd/experiments/closed_children_overnight/j_five/order-five-j.pdf)
 
-**Result.** Both implications from the [list decision](order-five-j.pdf#page=84)
+**Result.** Both implications from the [list decision](order-five-j.pdf#page=87)
 hold under the stated assumptions. They give a finite set of possible
 answers for each unknown type and a computable bound on simultaneous
 local returns. The derivation works for every cut of the chosen body.
@@ -12,7 +12,7 @@ The earlier decision argument remains a proposal under review.
 
 ## Why one term per unknown suffices
 
-[Corollary 23.2](order-five-j.pdf#page=86) uses the argument classes at
+[Corollary 23.2](order-five-j.pdf#page=89) uses the argument classes at
 both levels, before and inside. A term's **support** is the set of
 level-tagged requests it passes. A list is accepted exactly when some
 support contains it. Decide every subset first. Then search for a
@@ -39,7 +39,7 @@ The argument does not preserve negative tests.
 
 ## What the cut counts
 
-[Corollary 23.3](order-five-j.pdf#page=87) starts with the actual final
+[Corollary 23.3](order-five-j.pdf#page=90) starts with the actual final
 witness in the original type. [Lemma 2.2](order-five-j.pdf#page=5)
 and [Lemma 2.3](order-five-j.pdf#page=6) allow the same source choice
 for equal requests. The tests in [Lemma 3.2](order-five-j.pdf#page=9)
@@ -83,7 +83,7 @@ Three changes of interpretation would invalidate this reasoning.
 
 ## Depth and simultaneous returns can differ
 
-The [order-five example](order-five-j.pdf#page=88) takes
+The [order-five example](order-five-j.pdf#page=91) takes
 `A = Y → o → o`. The paper classifies all long bodies by reading
 their chain of calls and uses of bound unary names. It gives three
 incomparable maximal supports in both conventions.
@@ -104,7 +104,7 @@ budget 5 have different meanings. The last number concerns these
 tagged lists and the specified menus. It gives no lower bound for
 other ways to solve an equation.
 
-The [calculation for all subsets](order-five-j.pdf#page=90) is
+The [calculation for all subsets](order-five-j.pdf#page=93) is
 specific to this A. Write `K x = λv.x` with v fresh. Before, the
 hit is `ω = g I`. Inside, it is `ω = p`. A miss can use b.
 The first argument y takes one of the values in the table on
@@ -137,7 +137,7 @@ The five-return **uniform** budget already works at depth five.
 Attaining each individual list's optimum is the stronger requirement.
 
 **Preservation of hits has a limit.** On those three requests,
-[converting the inside tests](order-five-j.pdf#page=91) as in Theorem
+[converting the inside tests](order-five-j.pdf#page=94) as in Theorem
 23.1 changes (α, ρ, δ) from (1, 2, 0) to (3, 0, 0). Every term still
 passes exactly the same tests. The least peak goes from one to three.
 This is why the proof for Corollary 23.3 returns to the original
@@ -152,7 +152,7 @@ in the assigned part sound given the earlier results.
 
 * One checked the [basis argument](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/276096da3991103ee1e537a32892a5dc53dd34f5/experiments/closed_children_overnight/j_five/order-five-j.tex#L7967-L8061)
   and [classification of long bodies](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/276096da3991103ee1e537a32892a5dc53dd34f5/experiments/closed_children_overnight/j_five/order-five-j.tex#L8164-L8287).
-  A warning about repeated labels led to the [duplicate rule](order-five-j.pdf#page=91).
+  A warning about repeated labels led to the [duplicate rule](order-five-j.pdf#page=94).
   Keeping 37 labels would charge one test 37 times.
 * The other checked the [cut induction and 13 requests](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d0621c37f285d7a8ffc18410d7fd42334ec0a7c1/experiments/closed_children_overnight/j_five/order-five-j.tex#L8062-L8350)
   and then the [formula for subsets](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/4270be4492e27e8e636dd0431385f5f614c3f3a9/experiments/closed_children_overnight/j_five/order-five-j.tex#L8351-L8446).
@@ -226,16 +226,16 @@ SOURCE_DATE_EPOCH=1797724800 TZ=UTC RAYON_NUM_THREADS=1 \
 
 **Not run.** Full repository reproduction, Lean compilation, kernel
 replay and Nanoda. These examples do not implement the general list
-decision. The proof uses [Theorem 23.1](order-five-j.pdf#page=84)
+decision. The proof uses [Theorem 23.1](order-five-j.pdf#page=87)
 and the earlier word results as reviewed in the [list review](lists_review.md).
 There is no new result here for arbitrary targets, several atoms or
 unrestricted matching.
 
 ## From a sufficient budget to the least one
 
-The [budget review](least_review.md) checks [Section 23.2](order-five-j.pdf#page=92).
+The [budget review](least_review.md) checks [Section 23.2](order-five-j.pdf#page=95).
 It separates the cost of a fixed derivation, the minimum for a
 list and the worst minimum over the type. It also checks when one
 term can attain several list minima. The separate sharpness argument
-in [Section 23.4](order-five-j.pdf#page=103), transfer to other targets
+in [Section 23.4](order-five-j.pdf#page=116), transfer to other targets
 and later numerical estimates remain outside the present check.

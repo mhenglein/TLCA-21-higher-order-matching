@@ -1,10 +1,12 @@
 # One repeated call and a final binary tree
 
-**Later draft result.** [Section 23.3](order-five-j.pdf#page=96) uses
+**Later draft result.** [Section 23.3](order-five-j.pdf#page=99) uses
 the proposed list decision to make the search below effective. It also
-gives a family needing exactly 3m!/2 calls for m ≥ 2 and independent
-bounds for supplies that ignore every right argument. The [prefix review](prefix_review.md)
-states the scope and tests. The earlier argument and logarithmic
+gives a family needing exactly 2 · m! calls for m ≥ 2 and the
+[sharp maximum](order-five-j.pdf#page=109) for supplies that ignore
+every right argument. See the [four-call example](remaining_review.md#four-calls-for-two-slots)
+and [cost by list size](remaining_review.md#exact-cost-when-every-right-argument-is-ignored).
+The earlier argument and logarithmic
 example below explain what a uniform length bound would imply.
 
 **Draft equivalence for review.** The simultaneous-return question
@@ -341,7 +343,7 @@ zero. Equality of supplies on the tests suffices under all
 uses of Y. This covers arbitrary prepared lists including
 repetitions. It suffices even to decide the packed inputs.
 Finiteness alone gives no stopping test for the positive
-searches. The later draft uses [Theorem 23.1](order-five-j.pdf#page=84)
+searches. The later draft uses [Theorem 23.1](order-five-j.pdf#page=87)
 on the representatives first. This keeps rejected lists out of
 the length search.
 

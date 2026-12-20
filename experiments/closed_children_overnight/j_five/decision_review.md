@@ -7,7 +7,7 @@ finite legal paid schedule? Use the [binding rule](order-five-j.pdf#page=36)
 of Section 14. The [term reduction](word_review.md) and the
 [later estimate](supply_review.md) are separate arguments.
 
-**Result of this check.** The revised [Theorem 22.3](order-five-j.pdf#page=83)
+**Result of this check.** The revised [Theorem 22.3](order-five-j.pdf#page=86)
 gives a construction each way. I found a missing qualification in
 the insertion argument. A boundary still needed as output must
 be requested in both component calculations. The example below
@@ -43,25 +43,25 @@ lost every reading and charge still needs an eligible binder.
 
 ### From acceptance to a schedule
 
-1. The [interval theorem](order-five-j.pdf#page=45) supplies
+1. The [interval theorem](order-five-j.pdf#page=46) supplies
    all requested positions together. A diagram describes orders
    of first readings and which pieces have each reading. For a
-   generated key used on all its readers, [one source](order-five-j.pdf#page=48)
+   generated key used on all its readers, [one source](order-five-j.pdf#page=49)
    means the very same bare key. Two different keys covering all
    the readers do not meet that condition.
-2. Take the [payment test](order-five-j.pdf#page=64) starting
+2. Take the [payment test](order-five-j.pdf#page=66) starting
    from the empty set. A node enters only when all its new marks
    have checked bounded payments or earlier proofs. A loop that
    just promises itself never enters. Unfold first proofs with
    fresh receivers. Each child keeps its parent's comparison.
    The other bare positions can be chosen fresh. There is no
    comparison between siblings.
-3. Check the [witness route](order-five-j.pdf#page=64) for each
+3. Check the [witness route](order-five-j.pdf#page=66) for each
    birth. A bounded payer must receive it in its continuing child.
    A new call at the same exit comes after the node that created
    the debt. Two tests can have identical empty word and cost data
    and still differ on scope.
-4. Make [one demand](order-five-j.pdf#page=65) for this entire
+4. Make [one demand](order-five-j.pdf#page=67) for this entire
    finite forest. At an exit use only the parts then present in
    its continuing child. The saved track of genuine gaps witnesses
    that the restriction is nonempty. A part added after a join
@@ -80,7 +80,7 @@ lost every reading and charge still needs an eligible binder.
    comparisons. For each called slot reserve parts **after**
    its placements and emissions. A stop drops its own right
    residual, so only a passing prefix can be repeated. The
-   [right and left reservations](order-five-j.pdf#page=77)
+   [right and left reservations](order-five-j.pdf#page=81)
    serve different directions of the proof.
 2. In a family of copies take the union of reservations for
    each index. The first list is the longest surviving prefix.
@@ -94,31 +94,31 @@ lost every reading and charge still needs an eligible binder.
    birth interval and group by destination exit, type, permitted
    directions, birth charges and surviving piece per word. A
    representative may use different copies on different words.
-   They must all represent one identity. The [new receiver](order-five-j.pdf#page=80)
+   They must all represent one identity. The [new receiver](order-five-j.pdf#page=83)
    is above the entire birth interval. If calls 1, 2 and 3
    respectively create a mark, pay it and create another mark,
    call 2 cannot bind the last one. A fresh copy at the exit can.
-4. Use [common fillings](order-five-j.pdf#page=58) by placing the
+4. Use [common fillings](order-five-j.pdf#page=60) by placing the
    same index at all separate constituents. Thinning keeps the
    first triggers and union witnesses. This lets the coverage
    proof start from a history with no intermediate identifications.
-   Take the requested minima at exit. Retain [old tests](order-five-j.pdf#page=81)
+   Take the requested minima at exit. Retain [old tests](order-five-j.pdf#page=84)
    on the prescribed points and filter new labels on the entire
    enlarged demand. New colours of internal keys need not equal
    old ones.
 5. Compute each interval's root budget after early clearance
    and **before** adding its own new label tracks. The
-   [numerical recursion](order-five-j.pdf#page=75) decreases
+   [numerical recursion](order-five-j.pdf#page=78) decreases
    dimension or uses a bounded descent at fixed dimension.
    In the passing construction an all-reader gap child is a
    full output, so the graph has the paths used by its rank.
-   Stops use the two lists and the [several centres](order-five-j.pdf#page=55)
+   Stops use the two lists and the [several centres](order-five-j.pdf#page=57)
    projections. At the root a finite forest gives admission by
    induction from its leaves. No interval length is guessed.
 
 ## A boundary that must stay in the request
 
-In [Lemma 20.2](order-five-j.pdf#page=68) insert a calculation D
+In [Lemma 20.2](order-five-j.pdf#page=71) insert a calculation D
 at a spare c of A. On an exterior reader D has priority. Suppose
 the old exterior list is `cx`. One shared gap split into c then x
 in an interval with no calls suffices. If D only needs to retain x, it
@@ -137,7 +137,7 @@ in the terminal region.
 
 ## One word in both constructions
 
-The [worked trace](order-five-j.pdf#page=84) and its
+The [worked trace](order-five-j.pdf#page=87) and its
 [replay](decision_trace.py) start with the abstract list
 `s g m` on one side of a join. The letters s and g are gaps.
 The mark m needs one red slot. A historical inclusion gives
@@ -303,8 +303,8 @@ not recheck the later estimates for the size of a whole derivation.
 ## From schedules to lists
 
 The [list review](lists_review.md) checks the composition in
-[Theorem 23.1](order-five-j.pdf#page=84), including empty lists.
-The [basis review](basis_review.md) checks [Corollary 23.2](order-five-j.pdf#page=86)
-and [Corollary 23.3](order-five-j.pdf#page=87). They use the
+[Theorem 23.1](order-five-j.pdf#page=87), including empty lists.
+The [basis review](basis_review.md) checks [Corollary 23.2](order-five-j.pdf#page=89)
+and [Corollary 23.3](order-five-j.pdf#page=90). They use the
 decision only for yes or no answers. The sharper numerical
 estimates make additional claims.
