@@ -9056,7 +9056,9 @@ to a single productive parameter. Here the count
 concerns calls on a branch. The earlier example
 concerns free variables at a reader.
 
-In $c[u,v]$ give $R$ to all indices in $\tau$.
+In every $c[u,v]$, also under a $g$ or a nested
+call, the $x,y$ fields are $u,v$ and all other
+coordinates are $R$.
 After matching $\tau$ use the indicated tuple
 of $A,B$ or $C$ above. Before that use the following
 finite recursion. Write $F_s$ for the tuple after
@@ -9079,26 +9081,35 @@ We claim that the list of $3m!/2$ requests has
 $\delta_m=3m!/2$.
 
 \paragraph{Restart rule.}
-Number the binders in prefix order. At block $r$
-the actual callback $h_r$ is the abstraction of
-the remaining \emph{original} prefix and tree,
-with previously bound tuples substituted. At first
-entry its tuple is built with $c=h_r$. A constant
-field returning $c\,F$ discards both its arguments
-and applies $h_r$ to $F$, also built with $h_r$.
-Thus it restarts the terminal search with the
-same older tuples, the indicated tuple at $r$
-and all later blocks initialized afresh. A field
-entering $g$ does this under the fresh binder of
-$g$. This description follows by induction on the
-number of remaining prefix applications, performing
-the head substitutions and leaving the arguments
-unevaluated. It applies again at each restart.
-In particular a restart of an older block discards
-a pin first introduced at $r$. Its callback has
-no free occurrence of that pin. The original tree
-and the fresh supplies cannot restore it. These
-head computations terminate by typed normalization.
+Number the binders from the outside. Denote the
+original prefix after block $r$ by $N_r$, including
+the tree. For a fixed supply $u$ maintain, at the
+start of every scan of the tree, the current
+tuples $\theta_1,\ldots,\theta_d$ and callbacks
+\[
+ h_r=(\lambda\vec f_r.N_r)
+   [Y:=u,\ \vec f_s:=\theta_s\ (s<r)] .
+\]
+All references to $c$ in the recipe for $\theta_r$
+stand for this $h_r$. Initially build the tuples in
+order as $F_\varnothing$ with these substitutions.
+This is head reduction of the written prefix, by
+induction on its length, leaving fields unevaluated.
+
+A field $K_2(c\,F)$ discards both its arguments.
+Applying $h_r$ to $F$ keeps all tuples and callbacks
+of index below $r$, keeps $h_r$ and replaces
+$\theta_r$ by $F$ built with this same $h_r$.
+Reduction of the remaining original prefix now
+initializes all later blocks afresh. The same
+calculation under a new $g$ binds a fresh $p$.
+This proves the displayed invariant by induction
+on restarts. In particular a later restart preserves
+a pin installed at $r$. An earlier restart loses it.
+The earlier callback and its tuple cannot mention
+that fresh pin, and no later initialization can
+restore it. All substitutions avoid capture.
+The head computations terminate by typed normalization.
 
 \paragraph{One path shared by all the counts.}
 In the pruned tree follow right children throughout.
@@ -9107,75 +9118,111 @@ of block $r$ on this one path. We show that for
 each $\tau$ at least two distinct $w_r$ begin
 with $\tau x$ and at least one begins with $\tau y$.
 
-While the search stays on this path a test at a
-proper segment can only advance one letter or
-make the whole block project right. More precisely,
-since the last initialization of a block the
-matched letters are an initial segment of its $w_r$.
-When a scan reaches this block, the matched
-letters project right up to the first unseen one. Other restarts either retain this stage or
-initialize the block again. This proves the assertion
-by induction on the restarts, however often a block
-is copied. Until the first query of $x$ or $y$ in
-a completed tuple $F_\tau$ the three runs therefore
-agree. Such a query is necessary for a hit. It must
-be $x_i$ for some $i$, since $A$ fails at $y$.
-Hence $w_i$ begins with $\tau x$.
+\emph{No letter can be skipped in matching $\tau$.}
+During scans along the rightmost path consider a
+block still testing a proper segment $s$. The
+letters of $s$ are exactly the first $|s|$ letters
+of $w_r$. This holds at initialization. When a
+scan reaches this block, they project right.
+If the first unseen letter is next in $\tau$,
+the restart advances by that very letter. Any
+other unseen letter, including an early $x$ or $y$,
+forces a restart with $R^m$. That tuple only
+projects right until discarded. A restart at a
+later block preserves the state and one at an
+earlier block initializes this block again.
+Thus even after rebuilding, the same first
+mismatch on this path cannot be passed as a match.
+This proves the assertion by induction. In
+$F_\tau$ all matched letters project right.
+The first query of $x$ or $y$ in that tuple
+therefore identifies the next letter of $w_r$.
 
-Now compare $A$ with $C$. Both restart at $i$
-with $x_i=L$, retaining the older states and
-rebuilding every later block. On $A$ we are under
-$g$ and the only possible answer is the pin at
-$y_i$. Until it is queried, tests of proper
-segments and projections agree in the two runs.
-A query of either remaining field in another
-completed tuple on $A$ gives $b$ or a second $g$.
-A restart of a block older than $i$ loses the pin.
-So on success both runs reach this very $y_i$
-without either event. It follows that $C$ now
-enters $g$ and restarts via the same $h_i$ with
-$x_i=R$ and $y_i=K_2p$.
+The three runs have the same segment or mismatch
+state at each block until the first query of
+$x$ or $y$ in some $F_\tau$. Such a query is
+necessary for a hit. It must be $x_i$ for some
+$i$, since $A$ fails at $y$. Thus $w_i$ begins
+with $\tau x$.
 
+\emph{Compare $A$ with $C$ on the left.}
+Both restart at $i$ with $x_i=L$, retaining
+the older stages and rebuilding every later
+block. On $A$ we are under $g$ and the only
+possible answer is the pin at $y_i$. Until this
+$y_i$ is queried, projections and proper-segment
+tests agree in the two runs. Each such restart
+preserves agreement of the stages by the restart
+rule. A query of $x$ or $y$ in another $F_\tau$
+on $A$ would give $b$ or a second $g$. A restart
+older than $i$ would lose the pin. Thus both runs
+reach this very $y_i$ without either event. On
+$C$ this is $G_R(h_i)$, so $C$ now enters $g$
+and restarts via its unchanged $h_i$ with $x_i=R$
+and $y_i=K_2p$.
+
+\emph{Compare $C$ with $B$ on the right.}
 Compare this restart on $C$ with the one at
-$x_i$ on $B$. They have the same older stages
-and fresh later stages. All activity on the left
-of $x_i$ in the intervening run on $C$ has been
-discarded. Until the next query of a remaining
-field the two searches follow the rightmost path
-together. No older restart can discard the pin
-on a successful $C$. The next such query cannot
-be $y_i$ since $B$ would fail, or any other $y$
-since $C$ would fail. It must be $x_j$ for a
-distinct $j$. In particular $w_j$ begins with
-$\tau x$. Finally $B$ stays on the rightmost
-path throughout and can hit only at an initial
-$y$ of a completed tuple. If its $x$ had come
-first it would have reset this $y$ to $D$.
-So $w_k$ begins with $\tau y$ for some $k$.
-The three charges are disjoint for different
-$\tau$ because they use prefixes of the same length
-on the same path. This proves the lower bound.
+$x_i$ on $B$. The older stages are as at the
+first $x_i$ and later blocks are fresh. In
+particular all changes to later blocks in the
+intervening left search have disappeared. At $i$
+the only difference of the two current tuples
+is $y_i$, now $K_2p$ versus $D$. Until $y_i$
+or a query of $x,y$ in another $F_\tau$, both
+runs stay on the rightmost path with equal stages.
+Even a query named $x$ or $y$ at a proper segment
+only causes a mismatch. A restart before $i$
+would lose the pin on $C$ and is impossible in a
+successful run. A leaf would also fail. The next
+query of the indicated kind cannot be $y_i$ since
+$B$ would fail, or any other completed tuple's $y$
+since $C$ would fail. Hence it is $x_j$ in another
+$F_\tau$. Its restart on $C$ must have $j>i$
+to keep the pin. Block $j$ has followed only the
+rightmost path since its last initialization,
+so $w_j$ begins with $\tau x$.
+
+Finally $B$ stays on the rightmost path throughout
+and can hit only at $y_k$ in an $F_\tau$. If
+$x_k$ came first it would reset that $y_k$ to
+$D$, and a fresh initialization would meet
+$x_k$ first again. Thus $w_k$ begins with $\tau y$.
+These three charges are disjoint for different
+$\tau$ because they use prefixes of the same
+length on the same path. This proves the lower bound.
 
 \paragraph{Attainment.}
 Use disjoint successive triples of blocks, one per
-$\tau$. At each first query of a new block in
-the displayed three-block tree, precede it by that
-block's $\tau$ in order, continuing on the right
-with spare left leaves. At the right leaf of $y_k$
+$\tau$. In the displayed three-block tree precede
+the first query of each of $i,j,k$ by that block's
+$\tau$ in order, continuing on the right with
+spare left leaves. At the right leaf of $y_k$
 continue with the next tree, ending at $b$.
-A different word encounters a mismatch in each
-of these blocks and passes through on the right.
-Earlier skipped blocks keep projecting right.
-At the matching word the three reductions already
-given apply, with the extra initial tests on fresh
-blocks. In particular on $C$ the tests at $j$
-all keep the pin at $i$. This proves equality.
+
+Fix the requested word. Induct in binder order
+through the blocks of all preceding triples.
+The older blocks already project right throughout.
+Within the next block the common initial letters
+advance one by one. The first wrong letter exists
+since the two words differ and have equal length.
+It installs $R^m$ before either remaining field
+can act. The next fresh block is reached, and
+all subsequent restarts in later blocks preserve
+the $R^m$ already installed. This proves the
+induction. At the matching word each initial test
+on a fresh block instead advances to $F_\tau$.
+The three reductions above now apply. In particular
+on $C$ the tests at $j$ all keep the pin at $i$.
+This proves equality.
+
 Keeping any number of complete triples and, if
-needed, one more group $A,B$ or just $B$ gives
+needed, one last group $A,B$ or just $B$ gives
 examples of least length $q$ for every
 $0\le q\le3m!/2$. For $A,B$ the first $\tau x$
-and the eventual $\tau y$ are necessary, and for
-$B$ alone use one block ending in $y$.
+and eventual $\tau y$ are necessary. Use their
+two-block tree above with the same initial tests.
+For $B$ alone use one block ending in $y$.
 
 \subsubsection*{When the slots ignore their right arguments}
 
@@ -9246,12 +9293,23 @@ inside and increasing the additional chain to $p$.
 These comparisons hold for every assignment of
 the slots, hence under the callback abstraction.
 
-For one row, read block $r$ in isolation on its
-subsequence. Write $a_r$ for the \emph{absolute}
-position where its response first ceases to pass
-and $h_r$ for the position of its first hit.
-Use $\infty$ for an absent event. We shall need
-the following rule.
+Let $\rho_u(v)$ be this response. Write $w_r$ for
+the subsequence of block $r$ on the common left
+path and $t_{r,k}$ for the absolute position of
+its $k$th letter. For each fixed row $u$ set
+\[
+\begin{aligned}
+ a_r(u)&=\min\{t_{r,k}:\rho_u(w_r[1..k])\ne\mathsf P\},\\
+ h_r(u)&=\min\{t_{r,k}:\rho_u(w_r[1..k])=\mathsf H\}.
+\end{aligned}
+\]
+Use $\infty$ for an absent event. These tests
+are in isolation, with a fresh endpoint and no
+older assignments. There is one occurrence of the
+\emph{same} $u$ at every block in a row. The words
+and positions are common to all rows, but the
+tables $\rho_u$ can differ. In the following
+rule suppress the fixed $u$.
 
 \paragraph{First positions.}
 If the row hits with written source $r$ in
@@ -9337,39 +9395,69 @@ is $E$. Restore the erased occurrences in either
 case. This proves the rule.
 \end{proof}
 
-Charge each block used as source to the nonempty
-prefix of its subsequence ending at $a_r$ for one
-of its rows. Two such blocks cannot use the same
-word. The earlier completion of the word would
-already stop the later block's row before its
-hit, by $(*)$. Deleting unused blocks gives the
+\paragraph{A unique first completion.}
+Choose one successful row $u$ for which block $r$
+is the source. Charge $r$ to $v=w_r[1..k]$ ending
+at $a_r(u)$. Suppose any other block $s$ also
+starts with $v$. On \emph{this same row} its
+isolated tests up to $k$ are identical, since
+both blocks test $\rho_u$ on each prefix of $v$.
+In particular
+\[
+ t_{r,k}=a_r(u)\ \le\ h_r(u)\ <\ a_s(u)=t_{s,k}.
+\]
+Thus $r$ completes $v$ strictly first among
+\emph{all} blocks starting with $v$. This property
+of the path has no row parameter. If another row
+charged $s$ to the same word it would force the
+reverse strict inequality, now using only that
+other row's table. No transfer of responses between
+rows is needed. Counting nonempty words without
+repetition and deleting unused blocks gives the
 first bound in the table.
 
 \paragraph{The two-slot case.}
 Group the nonempty subsequences by first letter.
-Within each group take the earliest first position
-and, if any, the earliest second position. They
-are in increasing order, even if contributed by
-different blocks. Use these positions for one
-block per group and keep the overall read order.
-For a row, the two thresholds of a new block are
-the respective minima within its group. Thus $(*)$
-continues to hold for the winning group. If its
-source originally had $a_r=h_r$, this equality
-still holds by $(*)$.
+In the group starting with $x$ every word is $x$
+or $xy$. Keep one new block with first position
+$T_1=\min_r t_{r,1}$ and second position
+$T_2=\min_r t_{r,2}$ within this group. Use
+$\infty$ for a missing position and omit it.
+If $T_2$ is finite its contributing block also
+has a first position, so $T_1<T_2$. Do the same
+with $x,y$ interchanged. Read the retained positions
+in their original order, keeping the original
+position numbers for comparisons.
 
-For a source with $a_r<h_r$ in a successful row,
-the first slot must already stop and the second
-must hit. No other member of that group can even
-start before this second slot, by $(*)$. The two
-minima of positions are therefore from this very
-block. If just one group ever wins with such a
-delay, put that group outermost. The two sufficient
-cases give every required hit. If neither does,
-either binder order works. If both do, each group
-has a single block attaining both positions.
-Every winning row in the group uses that block
-by $(*)$. Simply delete all others, keeping the
+Fix a row $u$. For either threshold let $k$ be
+the first rank on $x,xy$ whose response under
+$\rho_u$ meets the threshold. The rank is the
+same for the whole group. If there is no such
+rank all corresponding positions are infinite.
+Otherwise the old positions are $t_{r,k}$ and
+the new one is $T_k$, their minimum. This proves
+the minimum assertion separately for $a$ and $h$,
+even when the two letters come from different
+blocks. By $(*)$ both threshold minima in the
+winning group are attained by the original source. Its
+inequality against the other group persists.
+We still need a binder order to justify sufficiency.
+
+If $a_r<h_r$ at a source, then on this row
+$\rho_u(x)=\mathsf M$ and $\rho_u(xy)=\mathsf H$
+in its group. Every other member $s$ of the group
+therefore has $a_s=t_{s,1}$ on this row. By $(*)$
+it starts strictly after $t_{r,2}$. Thus $r$
+alone contributes \emph{both} positions in this
+group, which are independent of the row.
+If just one group ever wins with such a delay,
+put it outermost. The two sufficient cases give
+every required hit. If neither does, either binder
+order works. If both do, each group has a unique
+block attaining both positions. Every source in
+that group already has to be this block by unique
+first completion, whether charged at rank one or
+rank two. Simply delete all others, keeping the
 original binder order.
 
 Delay really can matter. Take
