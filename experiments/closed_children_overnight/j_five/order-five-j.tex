@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/56e43afee63e6f91768f21d5e4e02b2490983447/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/c48028ab33b92688ae9dc4e52d6973add9fe682d/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8498,50 +8498,359 @@ All the copies can share the one test.
 
 \subsection{The least bound for these rules}\label{sec:least}
 
-One can also compute the least uniform budget for
-local returns in this particular list calculus.
-Take any representatives. By
-Lemma~\ref{lem:origins} and the observation after
-Lemma~\ref{lem:sparse}, a change of representatives
-preserves the moves in a successful derivation,
-including the values used to identify duplicates.
-Count equal rows once at a node, and count rows at
-different nodes separately. Use the maximum over
-antichains, so a cut may stop on one branch and
-continue on another. Compute on each accepted
-subset of $\mathcal T_A$ the least successful
-budget among $0,\ldots,R(A)$ and take the maximum,
-using zero for an empty family.
+There are two computations. Given a number $K$, we
+can decide whether a list has a derivation within
+that budget. This part needs only the types, tests
+and rules of Sections~\ref{sec:prep}
+and~\ref{sec:returns}. To choose a sufficient $K$ for
+a whole type we will use Corollary~\ref{cor:returns}.
+Failure at a proposed budget alone gives no such
+stopping argument.
 
-Here is the bounded test. Decorate a state of
-\sect{sec:number} with an available budget $k$.
-Require the current number of local rows to be at
-most $k$. For one head step divide at most $k$
-among its children. Use least closure over these
-decorated states. With no rows we may finish at
-once, using the spare or the ground body of a
-fixed pure inhabitant under the leading parameters.
-Disallow a spare in the pure search. Empty children
-in a pure search can always use the same inhabitant,
-ignoring any later binders.
+\paragraph{What has to agree.}
+Fix the convention, $A$ and a set
+$L\subseteq\mathcal T_A$ of $q$ requests.
+Use any representatives. Choose the source
+coordinate separately for each original index as
+in \sect{sec:returns}. Try all choices. A coordinate
+unchanged by erasure cannot be the sole source
+of a hit. The transport argument in the proof of
+Corollary~\ref{cor:returns} uses only erasure,
+shift and the head rules here. It preserves the
+specified menus of every successful derivation.
 
-Indeed the largest cut either takes the present
-node or has weight at most the sum of the largest
-child cuts, a sum which is attained. This proves
-the budget rule by induction. There are at most
-$N_A+k$ rows at a node. Identification of duplicate
-columns of one type preserves every row comparison
-and therefore does not merge unequal rows. Under a
-head step the old equal columns stay equal on the
-inherited assignments, their shifts and their
-erasures. New columns are introduced as separate
-names before identifying duplicates in the child.
-An answer in the reduced context also works by
-weakening in the full one. These facts justify the
-finite state calculation with the exact budget.
-This least number concerns the specified lists and
-menus. It makes no optimality claim about other ways
-to prepare or solve an equation.
+At one written node keep the globals in place.
+Record the ordered types of all local names in
+scope. Use a set of rows. A row keeps its
+original index, hence the original tagged tuple
+and chosen source coordinate. It records the
+current level, whether the source is still global
+or is now local, and the entire vector of local
+values. This determines all global values. A
+local source is at the unique constant hit of
+its row. Keep the exact projection indices.
+Equality requires all these data to agree.
+One occurrence of an equal row suffices at this
+node. If given several proofs of the same
+demand on the same body, keep one choice
+and its descendants. Restricting a derivation
+to fewer demands keeps the syntax and can only
+delete rows, by induction down the body. This
+also justifies dropping redundant tests when
+the remaining menu is still sufficient and legal.
+
+\paragraph{The cost of a fixed derivation.}
+Let $\ell$ count the local rows on entry,
+including any that discharge here. Other rows
+cost zero. For the subderivations at the written
+children let $c_j$ be their largest cut weights.
+The largest cut weight here is
+\[
+                       \max\{\ell,\ \sum_j c_j\}.          \tag{**}
+\]
+Stopping takes the whole entry. Otherwise split
+the cut among the children. Conversely the union
+of maximizing child cuts is a cut, even if the
+children have different heights. The empty sum
+is zero. Equal child states still contribute once
+per \emph{occurrence}. We cannot stop on some
+rows of one node and follow the others down.
+
+\paragraph{Which names can be identified.}
+In the current row set identify just local names
+of the same type having equal entries in every
+row, \emph{before} erasing a source. Keep the
+first name in each class. A duplicated column
+cannot contain a hit, since that row would have
+two local sources. A shortened row determines
+the old row by copying entries back along the
+class map. Thus equality of rows is both preserved
+and reflected. This includes the empty matrix,
+where we keep one name of each available local type.
+
+Here is the induction step for using this map
+throughout a body.
+\begin{enumerate}
+\item A local head can be replaced by its retained
+name. Its type and action on every row agree,
+including the chosen child of a projection. A
+global head is unchanged. Thus the menus and
+the number and types of the written children
+are the same.
+\item At one child, extend the map by the identity
+on the entire new binder block. A continuation
+copies the old entries. On a fresh test shift and
+erase as prescribed in \sect{sec:returns}. Old
+projections and misses persist and an old hit
+becomes a miss. These operations commute with
+copying back. The new entries agree name for
+name, including the new pin. Hence the two
+generated row sets correspond even if two
+outputs now coincide. Take the union only within
+this child.
+\item Now compute the child's own classes.
+Restriction to fewer rows may create new equalities.
+An old name and a new one may now agree too.
+No earlier identification needs to be undone.
+Use a separate map at each child.
+\end{enumerate}
+By induction on the finite tree, replacing
+eliminated names gives a derivation in the
+shorter context. Conversely use the retained
+physical names and weaken into the full context
+at each step. Always introduce the full fresh
+lambda block, avoiding capture. No binder is
+removed from the argument type. The two
+constructions preserve the written tree shape
+and the local count at each entry, so they
+preserve both depth and $(**)$.
+
+\paragraph{Finite test and exact depth.}
+Reject an uninhabited original type in the
+pure convention, even on an empty list. At a
+state with available budget $0\le k\le K$ require
+$\ell\le k$. There are at most $q$ global rows,
+since only a continuation can preserve a global
+source and each row has at most one. Thus there
+are at most $q+k$ rows. For each type $B_s$ there
+are at most $(s+2)^{q+K}$ retained local names.
+Only the finitely many slot types of the globals
+can occur. Together with the finite tests this
+gives finitely many states, including $k$.
+
+Start with no marked states. In each round keep
+old marks and add a state if one common head
+and legal menus for all its rows give children
+marked in earlier rounds at budgets $k_j$
+with $\sum_j k_j\le k$. A nullary head requires
+no child marks. The spare $b$ is available only
+in its convention and only with no rows. Use
+the same head rule even on empty lists. They
+still require syntax.
+
+In round $d$ the marks are exactly the states
+admitting a body of ground-head depth at most
+$d$ within budget. For soundness lift the earlier
+child witnesses into their full contexts, abstract
+and apply the chosen head. Use $(**)$.
+For completeness take the first head of a given
+body and allocate the actual child costs. The
+identifications just proved preserve those costs
+and depths, so induction marks the children in
+time. Round zero is empty since every body has
+a head. A round with no additions finishes the
+test. The list passes if a source choice gives
+a marked root at $K$. Using the earliest mark
+over these choices gives the least depth at
+this budget. A cycle alone gives no mark. For instance,
+on the two before tuples
+$(I,g\,I,b)$ and $(I,b,g\,I)$ at
+$B_1\to o\to o\to o$ only the first parameter
+can serve both, and its sole child repeats the
+state.
+
+For feasibility alone one can fill an empty
+child with the spare or the ground body of a
+fixed pure inhabitant of $A$ under the original
+parameters. This shortcut need not give the
+right depth. At $G\to o$ with $G=B_1\to o$,
+supply $h=\lambda s.g\,I$ before. The empty
+child in $h\,(\lambda x.x)$ uses its fresh
+$x$. Reusing $h\,I$ under that binder would
+give depth three instead of two.
+
+\paragraph{Two checks on the accounting.}\label{para:leastcuts}
+Let $m\ge1$. First take one before request
+with a single parameter of type
+$B_1^m\to o$ supplied by
+\[
+      \lambda h_1\ldots h_m.g\,
+             (\lambda v.h_1(\cdots(h_m\,v)\cdots)).
+\]
+Here a power denotes repeated domains.
+The unknown has order four. Its body must use
+the parameter as head. Each unary argument must
+act as $I$ inside, since a miss breaks the chain
+and there is no other inside source. In fact its
+body on $x$ must be $x$, since the parameter
+itself shifts to a miss. Each argument needs a
+fresh test. Otherwise replacing it by $\lambda x.b$
+would pass all its required tests (no quiet test
+hits on $I$) and break the implication. One pin
+on each argument suffices. The children have
+identical states after renaming but cost $m$
+together. This is the one-row case of the answer
+supply in \sect{sec:routeprice}.
+
+For a mixed discharge let $B=B_m$, $C=B\to B$,
+$Y=C\to o$. Use the order-five unknown type
+$Y\to o$. On the single parameter $y$ take
+$m+1$ before supplies
+\[
+ \begin{aligned}
+ y_0 &=\lambda h.g\,(\lambda v.h\,(\lambda x_1\ldots x_m.v)
+                                     \,b\cdots b),\\
+ y_i &=\lambda h.g\,(\lambda v.h\,\pi_i\,b\cdots v\cdots b)
+                       &&(1\le i\le m),
+ \end{aligned}
+\]
+where $\pi_i:B$ selects argument $i$ and $v$
+is in ground position $i$. The test
+$\lambda f\,x_1\ldots x_m.x_i$ separates
+$y_i$ from all others. Use the body
+\[
+           y\,(\lambda f\,x_1\ldots x_m.f\,x_1\cdots x_m).
+\]
+Take the inside assignment shown by each supply,
+with $p$ in place of $v$. This single pin per
+request suffices by the test under $g$. The child
+has $m+1$ local rows. The row of $y_0$ discharges
+at $f$ while each other row goes to its own
+child. The peak is $m+1$.
+
+Here these counts are forced as lower bounds.
+Every solution begins with $y$. Under $g$,
+$y$ itself is dark and constantly misses.
+On $y_0$ this forces the callback body to start
+with $f$. On $y_i$ follow arm $i$ at each $f$.
+The path must end at $x_i$, since every other
+possible terminal misses. Thus no quiet assignment
+hits the actual callback even before. A constant
+miss at $f$ fails immediately and each
+projection reaches a ground miss. Each request
+needs some pin since a constant miss callback
+rules out the empty menu.
+
+For $i>0$ the specific pin at $f=\pi_i,x_i=p$
+is compulsory. The only pins the callback can
+meet are the constant hit at $f$, or $f=\pi_j$
+and $x_j=p$, with every other ground input
+missed. Without pin $i$, use the displayed
+callback with its $i$th argument to $f$ replaced
+by $b$. It passes all the other possible pins
+but $y_i$ misses. This contradicts sufficiency.
+These competing callbacks may use $b$ even
+when solutions must be pure. The implication
+tests all denotable arguments. So the $m$ deeper
+charges are forced too. Adding the entry to the
+sum of child costs would charge at least $2m+1$.
+Discarding immediate discharges would miss the
+peak. Comparing columns after erasing the pins
+would even identify all $x_i$ for $m>1$, losing
+the required terminals.
+
+\paragraph{From a proposed cap to the least uniform one.}
+Let $c(L)$ be the minimum cut cost of a derivation
+for $L$, or infinity on rejection. By restriction
+$c(L')\le c(L)$ for $L'\subseteq L$.
+Hence the least uniform budget on accepted lists is
+\[
+          \max_{S\ \mathrm{maximal\ accepted}} c(S),
+\]
+with zero for an empty family. Decide the sets by
+Theorem~\ref{thm:lists}. For each maximal $S$ run
+the bounded test with $K=R(A)$ and read the smallest
+marked root budget over all source choices.
+The count in the proof of Corollary~\ref{cor:returns}
+applies to $S$ itself using $V_S$, without having
+to realize $S$ by an equation. Even
+$|S|(M_A^{h_S-1}-1)$ suffices. One can also recover the
+least depth at every feasible budget up to $R(A)$
+for every accepted list. No larger cost improves
+this trade-off. Indeed a least-depth witness for
+$L$ has depth at most $H(A)$, so applying
+Lemma~\ref{lem:sparse} to that very witness
+already gives a cost at most $R(A)$.
+
+\paragraph{One term for several minima.}\label{para:leastjoint}
+A different question is whether one term works
+for several lists $L_i$, each at a prescribed cost
+\emph{at most} $K_i$. Its derivations may differ.
+Keep a separate copy of the row set for each list
+and a vector of budgets. Use one common context
+and head. Compare columns over the union with
+list indices attached. The number of rows is
+at most $\sum_i(|L_i|+K_i)$, so the same finite
+argument applies. At a head, choose legal menus
+separately. For each $i$ require $\ell_i\le k_i$
+and $\sum_j k_{ij}\le k_i$. Child $j$ must receive
+the whole vector $(k_{ij})_i$ on a single term.
+Indeed $(**)$ holds separately for each list on
+the fixed syntax, even when the maximizing cuts
+differ. The copying argument retains every row
+in every component. Thus a joint mark by round $d$
+is equivalent to existence of a common witness
+of depth at most $d$.
+
+Consequently we can compute a smallest collection
+of terms attaining \emph{each list's own minimum}.
+Form one obligation $(L,c(L))$ per accepted list.
+Test each nonempty subfamily for a common term
+by the vector calculation and retain its least depth
+and a witness if successful. Among covers of the
+obligations by these subfamilies minimize the number
+of members, then the largest retained depth.
+The empty cover suffices for no obligations.
+Any proposed collection yields such a cover by
+grouping the obligations met by each term.
+Conversely the stored witnesses of a cover suffice.
+Thus both optimizations are exact. They concern
+these lists and menus, with no optimality claim
+for other ways of preparing or solving equations.
+
+\paragraph{Three terms, two depth requirements.}\label{para:leastthree}
+Return to the example of \sect{sec:basis}.
+The terms $Z,P,E_3$ attain every minimum, by
+$(*)$ and its construction. Three terms are
+necessary since the three maximal supports are
+incomparable and a term meeting one has exactly
+that support. Depth seven is also necessary by
+the example of three requests. By contrast
+$Z,P,E_2$ already cover all accepted lists and
+attain the least uniform peak five. They cost
+more on exactly $512$ lists. Indeed by $(*)$
+the difference occurs exactly at $\alpha=1$,
+$\rho=2$. The inside $(\mathsf W,0)$ excludes
+$Z$ and $P$. Choose one of four before requests
+at $\mathsf V,\mathsf W$ and freely choose the
+seven other entries outside those four and the
+two inside $\mathsf W$ entries. This gives
+$4\cdot 2^7$ lists.
+
+For another check, call the four before entries
+and the before $(\mathsf U,1)$ the five distinguished
+entries of $\supp Q$. At each budget $k$ the
+supports of $Z,P$ remain maximal feasible lists.
+At zero these suffice. At one the other maximal
+lists contain the eight undistinguished entries
+and any one of the four before $\mathsf V,\mathsf W$
+entries. The $\mathsf U$ entry alone would leave
+no room for the inside $\mathsf W$ tests. For
+$2\le k\le5$ take the eight and any $k$ of the
+five. Indeed outside the first two supports the
+least cost is $\delta+\max\{\alpha,1\}$, and a
+choice of $k\ge2$ includes at least one of the
+four. Thus the counts for $k=0,\ldots,5$ are
+$2,6,12,12,7,3$. A feasible list at a given cost
+may have a witness whose full support costs more.
+
+Finally let $a$ be the before $(\mathsf V,0)$
+and $b_0,b_1$ the two inside $\mathsf W$ requests.
+Require one term of cost at most one on each of
+the three pairs. Use $E_2$. For a pair with $a$,
+pin $a$ first and the other request second. For
+the remaining pair use either order. Depth five
+is necessary by $(*)$ on the first pair. If each
+request must instead keep a fixed derivation
+across the pairs, all three must fit at once.
+Indeed these terms are chains. On any node two
+charges would already violate one pair, whether
+they come from one index or two. Combining the
+fixed derivations keeps their distinct indices.
+Conversely restrict a derivation on the triple
+to each pair. Thus the latter requirement has
+least depth seven. Sharing syntax leaves room
+for different menus.
 
 \subsection{How many calls in the uniform prefix?}\label{sec:depth}
 
@@ -20112,6 +20421,28 @@ accepted subsets once depth three is reached.
 For the three requests the separate bounded search
 checks both sides of the budget threshold before
 and after converting the inside tests.
+\item For \sect{sec:least},
+\pinref{least_tables.py}{\texttt{least\_tables.py}}
+closes callback tests under repeated slot reads,
+checking the resulting tables on typed terms.
+\pinref{least_budget.py}{\texttt{least\_budget.py}}
+marks states by round, allowing separate list
+budgets on one body. It lifts witnesses into
+the original contexts and rechecks their hits.
+\pinref{least_checks.py}{\texttt{least\_checks.py}}
+agrees with both earlier searches on 59 cases
+and checks 696 abstract matrices with repeated
+columns. It tests equal children up to $m=4$
+and the mixed discharge budgets for $m=1,2$,
+with typed probes up to $m=4$.
+\pinref{least_basis.py}{\texttt{least\_basis.py}}
+checks the costs of the two collections on all
+$13{,}184$ accepted lists of the example. It
+tests the two ways of sharing on 558 chains
+through depth seven. The joint search with
+separate menus uses a depth cap of five for
+the three pairs. These tests give no general
+stopping bound.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
@@ -20429,6 +20760,10 @@ of the word decision and termination.
 For Corollaries~\ref{cor:basis} and~\ref{cor:returns}
 they concern simultaneous replacement, transport of
 a menu across representatives, and counting at a cut.
+For \sect{sec:least} the questions are which
+names can be identified, whether the marks
+recover exactly the feasible costs and depths,
+and when a single term can attain several minima.
 These are targeted readings of an ordinary proof.
 Full mathematical review and formal verification
 remain open.
