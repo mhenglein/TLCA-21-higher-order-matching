@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a2a05104fac8147e2a03c3a04d6afc8557ec639a/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/56e43afee63e6f91768f21d5e4e02b2490983447/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -8457,6 +8457,19 @@ three, five and seven are three, two and one.
 For any accepted list here of size at most two,
 $\alpha+\rho\le2$ whenever $(*)$ applies. Thus
 depth five already suffices for its least peak.
+
+\emph{Preserving hits can change the cost.}
+In this three-request example convert the two inside
+requests to before requests as in Theorem~\ref{thm:lists}.
+The supply $\lambda h.h\,(K p)$ becomes
+$\lambda h.h\,(K(g\,I))$, and $b,p$ become $b,g\,I$.
+The result still has three distinct requests. Each
+candidate has the same three hit bits, as also follows
+directly from the chain calculation for $\mathsf W$.
+Yet $(\alpha,\rho,\delta)$ changes from $(1,2,0)$
+to $(3,0,0)$. By $(*)$ the least peak rises from
+one to three. This is why Corollary~\ref{cor:returns}
+counts on the original lists.
 
 \paragraph{Why identify initial duplicates?}
 Use $Y=G\to o$ itself as the unknown type.
@@ -20095,6 +20108,9 @@ minima computed from all 279 pure and 558
 spare-allowed chains through depth seven.
 They agree at each allowance on all 13,184
 accepted subsets once depth three is reached.
+For the three requests the separate bounded search
+checks both sides of the budget threshold before
+and after converting the inside tests.
 \item \pinref{decision_keys.py}{\texttt{decision\_keys.py}}
 checks the rank decrease for 29,160 choices
 with three labels and both required edges.
