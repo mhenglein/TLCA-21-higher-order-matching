@@ -2,12 +2,14 @@
 
 21 December 2026 · [Scope on issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7891222314) · [Working paper](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Earlier results](remaining_review.md)
 
-**How many calls must be written on a branch?** At two slots
-[15 requests](#fifteen-requests-force-seven) need **seven** calls.
+**How many calls must be written on a branch?** With two slots the
+[exact two-slot maximum](order-five-j.pdf#page=179) is **seven**.
+The [15 requests](#fifteen-requests-force-seven) attain it.
 Every proper sublist admits six. The upper bound matches at
 [seven with two younger blocks](order-five-j.pdf#page=170). It also matches with
-[a shared older second block](order-five-j.pdf#page=177). The remaining case has
-different second indices with at least one older than the root.
+[a shared older second block](order-five-j.pdf#page=177). The
+[last case](#seven-are-necessary-and-sufficient) allows different
+second indices with at least one older than the root.
 The exact maximum is **six** for paired strings with calls
 inside the observer. This extends to certain projection
 endings.
@@ -34,8 +36,8 @@ Even with both directions, **six** is sharp if there is
 For [two fresh slots](#both-root-arms-use-a-fresh-slot)
 the same holds if the root block is oldest or the vertical
 requests meet the condition in (D6).
-These results are independent of the proposed word decision. The unrestricted
-maximum remains open here.
+These results are independent of the proposed word decision.
+The exact maximum remains open here from three slots on.
 
 For any m ≥ 2, [the new examples](#lower-bounds-at-every-arity)
 give a lower bound of **2 · m! + 2** plus the sum of m! / j!
@@ -65,7 +67,7 @@ Solutions still have the full syntax of the question.
 [Seven requests requiring six](order-five-j.pdf#page=111) have
 a common answer (B6). With five blocks, three different first
 uses of x and two of y exhaust the available blocks. The
-[final conflict](order-five-j.pdf#page=112) leaves no choice for
+[final conflict](order-five-j.pdf#page=113) leaves no choice for
 the next slot. Rebuilding the blocks after an earlier change is
 essential. The argument applies to every possible solution by
 padding and pruning. Each proper sublist admits five calls.
@@ -417,6 +419,73 @@ no vertical request. Swap back and restore the automatic
 rows. Four test trees illustrate the proof. Without (O3)
 five results would change.
 
+## Seven are necessary and sufficient
+
+The [exact two-slot maximum](order-five-j.pdf#page=179) covers every
+solvable list in this prefix problem. The lower example is (B7).
+At two slots the search can stop after seven calls without using
+the word decision in the rest of the draft.
+
+The last case is (D6) with different second indices. At least
+one precedes the root in the order of the binders. On that side
+a change can erase the root record. A later change of the root
+can leave the earlier record in place. Two facts handle the
+asymmetry.
+
+* The [six pairs](order-five-j.pdf#page=181) agree on tests inside
+  the observer within each pair. Put the earlier fields in as
+  variables. A test with constant misses can force the body to
+  return the free pin before using any of those fields. This
+  proves an open reduction. It still works when the real earlier
+  fields include projections.
+* To check [which turns survive](order-five-j.pdf#page=186), put
+  a left projection and a constant miss in each untested pair.
+  Replace one projection by a miss as well. The result changes
+  precisely if the first test needed that projection. The proof
+  substitutes the real pair in the body, in the suspended guard
+  and in the later assignments. It distinguishes fresh creations
+  from the copies retained in a saved argument.
+
+The [three possible final demands](order-five-j.pdf#page=184)
+distinguish a return at the root slot, a return at the earlier
+change and a return after a new change. This choice applies
+to rows starting on one side. Rows starting across from it can
+need a different exit. In particular all four reverse exits
+are included when the later C must send a dash to A in (L6).
+The first version of the check omitted three of those exits.
+The same trees pass after expanding the loop from 432 to 1,728.
+
+The [adjacent example](order-five-j.pdf#page=191) uses
+`lr+ll, l!r`. A first attempt reused the old slot in the
+neighboring column. It gave `g (λp. b)`. The fresh test gives
+`g (λp. p)`. The check also pairs each column with the same
+exit choice used to assemble its neighbor.
+
+### How the finite check works
+
+The argument applies to arbitrary finite solutions before any
+finite table is used. It gives choices of labels, indices and
+bits for each group of rows. The program builds a tree for each
+required choice. It tests the parts **after** resolving any
+disagreement in the proposed trees. Every tested part extends
+to the same assembled tree by filling spare leaves. The tests
+for a column include both starting directions.
+
+The [certificate calculation](order-five-j.pdf#page=193) uses
+a trial reduction to suggest a smaller tree. It verifies the
+suggestion by type checking and normalization from scratch.
+For a fixed row it credits this hit only to trees containing
+every prescribed slot at its exact address. The filling lemma
+justifies this step. The trial reduction need not be minimal or
+exact. The program checks that each removal includes the selected
+tree and exhausts the required pairs. Numbers of required pairs
+are larger than numbers of typed reductions.
+
+The scripts cover the positive construction. The classification
+of arbitrary starting trees, the filling lemma and the lower
+bound remain ordinary mathematical arguments. The result is
+specific to this one productive parameter and a spare.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -458,7 +527,7 @@ one of two words and stops at the first end it reads. Each
 direction need be used at most once in a word. The
 [four-call construction](order-five-j.pdf#page=109) uses
 one pair of calls for each word. One reads the current
-direction. Its partner remembers the first. The [six requests](order-five-j.pdf#page=109)
+direction. Its partner remembers the first. The [six requests](order-five-j.pdf#page=110)
 in (B4) require four by a finite exhaustive argument.
 
 For [arbitrary saved arguments](order-five-j.pdf#page=110),
@@ -474,7 +543,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=197)
+[same call minima in pure equations](order-five-j.pdf#page=212)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -491,7 +560,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=179), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=194), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -499,7 +568,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=193) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=208) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -539,11 +608,13 @@ python3 -B both_dd.py
 python3 -B both_seven.py
 python3 -B both_young.py
 python3 -B both_common.py
+python3 -B both_old.py
+python3 -B both_mixed.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 90ab2ff](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/90ab2ff79500ef0234a50193630d4e50b7e32515) use the existing term constructors, type checker,
+[Checks at bb5157f](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/bb5157f1c48f7214cab20bce78ea3d89ca57ab10) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -551,6 +622,9 @@ decision-table check uses a separate restart interpreter.
 | --- | --- |
 | [Fresh second slot](both_fresh.py) | 399,062 typed hits. All 7,904 pairs with the S factor, 100,539 direction pairs and 75,088 triples are compatible. Three joined examples give 3,514 further typed hits. |
 | [One leading direction](both_cross.py) | 673,067 typed hits on 1,254 factors, including 5,526 double tests. The sets cover the 694 single-test classes. All 227,552 pairs agree at common heads and are pruned. Combined examples give 14,785 additional typed hits. Omitting the old selector loses the predicted row. |
+| [Both second blocks older](both_old.py) | 10,692,780 required tree and row pairs on 22,014 trees. 37,831 typed hits on 2,482 smaller trees. Four full examples give 4,666 hits. |
+| [One older and one younger](both_mixed.py) | 152,011,560 required pairs on 293,538 trees. 115,386 typed hits on 8,352 smaller trees. 41 full examples give 51,969 hits. One predicted miss and one hit at the neighboring A. |
+| [Shared choices](both_distinct.py) and [certificate check](both_certificate.py) | The two previous checks use these files for admissible indices, construction, position checks, typing and normalization. |
 | [Shared older second block](both_common.py) | 156,142 direct hits, 503,347 marked hits and 5,008 joins. The 5,280 interchange comparisons agree with (O3). |
 | [Both second blocks younger](both_young.py) | 361,136 first-column hits. 1,632,552 and 108,984 hits in the other column. All 1,048 joins are pruned. Five full trees give 6,134 further hits. |
 | [Seven with literal fields](both_seven.py) | 15 typed hits. One equation with 15 occurrences passes for closed and open answers. Two negative controls fail. The 15 single deletions give 210 typed hits at depth six. |
@@ -698,6 +772,29 @@ the explicit induction through the earlier calls and the map
 back to each original request. These reviews use the earlier
 demand and filling lemmas. They cover the new steps only.
 
+For (D9) two readers challenged the arbitrary-tree argument.
+One checked that a temporary pair of constant misses need only
+be compared with the leading row. The ordinary row is tested
+with the same artificial pair, then reduced with open names
+before restoring its real fields. A first version of the table
+was easy to read in the wrong direction. The proof now gives
+the six groups as explicit pairs. In particular `+lj` and
+`@lj` belong to different groups. The reader found no remaining
+blocker in the open replay and retained-turn comparison.
+The final text cites the birth and support arguments and
+separates the starting configuration from the later records.
+
+The other reader checked the old-side split, the first final
+demand, the direction of the transfers and the change of binder
+order. The follow-up found no further excluded choice in the
+trees or the certificate calculation after the expansion to
+four reverse exits. The reader inspected the code at
+[bb5157f](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/bb5157f1c48f7214cab20bce78ea3d89ca57ab10).
+The separate clean replay covered (D6)–(D9), (B7), (Y4)
+and (O1)–(O3) at that revision, as far as the corresponding
+programs test them. In particular the reviews rely on the
+previous demand, restoration and filling arguments.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -711,8 +808,7 @@ finite examples.
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
-**Next question.** Does every solvable two-slot list admit
-seven calls? By (Y1)–(Y4) and (O1)–(O3) only DD with different
-second indices remains, and at least one of them must be older
-than the root. A change at that older block resets the root.
-A change at the root may keep the older block's changed turn.
+**Next question.** Can the extra call in (B7) survive a third slot?
+The earlier construction at three slots needs 14 calls. Its final
+group uses six. Replacing it by a seven-call test must preserve the
+lower proof even when the last group can access earlier records.
