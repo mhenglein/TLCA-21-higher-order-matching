@@ -27,13 +27,13 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6c9dc788e2bba114ab7f180fb1148df3d37af906/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/246e6b47a4667dcbe4bc9c9ecc8959a562c397fb/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
   \large A proposed computable bound on simultaneous local returns}
 \author{TLCA 21 research project}
-\date{20 December 2026 \quad Working draft for review}
+\date{21 December 2026 \quad Working draft for review}
 \begin{document}
 
 \maketitle
@@ -58,7 +58,8 @@ binary slots we force more than $2m!$ calls on a
 branch. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
-Four are sharp with only identity observers. If all slots ignore their right
+With literal projections, fifteen requests
+force seven. Four are sharp with only identity observers. If all slots ignore their right
 arguments we obtain the exact worst length for
 every number of slots and requests. A second
 count gives a proposed
@@ -9241,7 +9242,10 @@ An ordered test for the last group adds two
 in (B+). In (BD) we add $D_m$ earlier calls
 using the delay argument for one-sided slots.
 Thus for $m=2,3,4$ there are lists of minimum
-$6,14,54$, respectively.
+$6,14,54$, respectively. At two slots
+(B7) improves the lower bound to seven.
+The proof uses two literal fields in different
+requests and one saved return.
 Six is exact for the paired strings below,
 which allow dependence on the fresh variable
 of the observer, and for an extension with
@@ -16371,6 +16375,368 @@ The five hits and the loss are checked
 directly. This is a failure of a comparison
 on an arbitrary witness. It gives no
 lower bound above six.
+
+\subsubsection*{Literal fields can force a seventh block}
+\label{sec:sevenliteral}
+
+\paragraph{Proposition.}
+There is a two-slot list of minimum seven.
+One literal field on each of just two rows
+suffices. Every proper sublist admits six.
+The list uses both arguments.
+All its rows are productive.
+
+\begin{proof}
+Use the following fifteen pairs $(X,Z)$.
+A star still marks an initial projection.
+In particular $r{+}rl$ really calls again
+at its mate, taking the \emph{same} direction.
+\[
+\begin{array}{c|cc@{\quad}c|cc@{\quad}c|cc}
+ &X&Z&&X&Z&&X&Z\\ \hline
+ 1&!l&r\text{-} &6&r!l&rl{+}ll &11&r{+}rl&l!r\\
+ 2&!r&r{+}rl &7&r\text{-}&!r &12&r{+}rl&r!l\\
+ 3&l!r&rl{+}ll &8&r\text{-}&l! &13&!r&*l{+}ll\\
+ 4&r!&lr\text{-} &9&rl\text{-}&rl! &14&*l\text{-}&!l\\
+ 5&r!&rl\text{-} &10&{+}ll&!r &15&@lr&l!r
+\end{array}                                                        \tag{B7}
+\]
+For the upper direction use blocks $0,\ldots,6$.
+Write $z[T]$ for $z(T,T)$ and $[z]$ for
+$z(b,b)$. A terminal tree is
+\[
+\begin{aligned}
+ A&=y_1[[x_2]],\qquad B=x_2[[y_1]],\\
+ P&=x_0([x_2],[y_0]),\\
+ V&=y_3\big(y_0(x_3[[y_1]],[y_1]),\,
+                  x_4[y_4[[x_3]]]\big),\\
+ W&=x_3\big(B,\,x_4(y_5[x_5[[y_4]]],\,y_4[[x_2]])\big),\\
+ T&=x_1\big(y_2(P,A),\,y_2(y_6(V,W),B)\big).
+\end{aligned}
+\]
+For example on row 15 the earlier $x_0$
+in $P$ is still recorded at the switch of
+$x_1$. In $V$ the mate $y_0$ can now
+save the right argument $[y_1]$.
+The replay at $0$ goes right at $x_0$
+and $[y_0]$ returns the saved result.
+The fifteen tests by typed normalization
+are in \pinref{both_seven.py}{the check of (B7)}.
+The same check builds a six-block tree for
+each single deletion. Any proper sublist
+omits at least one row, proving the assertion
+for all such sublists. The equation of
+Section~\ref{sec:real} has one order-five
+unknown with fifteen occurrences. Its
+minimum is also seven. Here and below the
+count is of written calls in a long answer.
+
+We give the lower argument in full.
+
+\paragraph{The first two turns.}
+Pass to a pruned uniform prefix.
+We count its written binder indices
+$0,\ldots,d-1$, increasing from the
+outside. A restart at $j$ creates new
+pairs at indices $>j$. These are new
+occurrences, \emph{not} additional written
+indices. Thus in counting two uses as
+distinct indices we must rule out reuse
+even after reset. An initial record at
+a given index names its first field and
+turn and the pending mate in this creation.
+A change updates that record, including
+any new mate. A reset forgets the record.
+Refer to
+the demand rule of Section~\ref{sec:fullsix}.
+A guard with a turn at block $j$ needs its
+own pin. On the rows without saves, any
+further call at an older block loses it.
+In particular a fresh nonliteral first turn
+there is impossible. A previously recorded
+turn can still project. A dash at a mate
+fails, and an extra guard always fails.
+
+A first $y_i$ is impossible. On its right,
+row 7 excludes a second fresh $y$, row 1
+excludes the immediate $x_i$, so a fresh
+$x_k$ is forced. Row 7 requires $k>i$.
+Now in the right child of $x_k$, rows 2
+and 7 together exclude both fresh heads.
+Row 7 excludes $y_k$ by its dash.
+On row 2 the mate $x_i$ would call again
+at $i$ under the guard at $k$, losing it.
+This exhausts the choices.
+
+Thus for some $i$ we have
+\[
+       x_i\big(y_u(P',A'),\,y_k(L,B')\big).                    \tag{B8}
+\]
+Indeed rows 1 and 2 require the next heads
+to be $y$ on their arms and rows 14 and 7
+exclude the immediate mates. Rows 1 and 2
+give $u,k>i$. They may be equal. At $A'$,
+rows 1 and 10 exclude fresh heads of either
+kind and row 1 excludes $x_u$. Hence $A'$
+starts at $y_i$. At $B'$, rows 2 and 7
+exclude both fresh heads and row 7 excludes
+$y_i$. Hence $B'$ starts at $x_k$.
+
+\paragraph{An earlier block.}
+On row 13 in $L$, all turns before the first
+mate are fresh $y$ turns. On row 8 the same
+turns occur, and $y_i$ cannot be the first
+mate. So a first $Z$ mate is forced.
+Suppose $i$ is oldest. On row 14 in $P'$
+only fresh $x$ turns are possible before
+$x_u$, since $y_i$ would fail and a fresh
+$y$ would repeat the guard. Row 15 follows
+this same route to $x_u$. The $Z$ change
+there takes it under the guard to $A'$.
+The call of $@lr$ at $y_i$ saves an argument
+and changes $x_i$ to right. It discards
+all other records, including $u$. It now
+reaches $L$ with the original $Z$ direction
+left. On the route just proved, the first
+$Z$ mate repeats the guard. The save could
+return only at the final $y_i$ demand
+of this creation, by the pending-mate
+rule in (F5). No other $@$ mate has yet
+been called. Before the stated $Z$ mate
+there are only first $y$ turns.
+Thus $i$ has a predecessor.
+
+\paragraph{Two entries to $L$.}
+Suppose there are at most six blocks. At
+most three are younger than $k$. We count
+what they must do. In this count there are
+no saved returns: in $rl{+}ll$ a final
+mate calls again to install two projections.
+It does not jump back to saved arguments.
+
+First use rows 5 and 12. Both change $Z$
+at $k$, entering $L$ with $y_k$ now left
+but all fresh $y$ turns right. Until a first
+$X$ mate, no further $Z$ mate is possible.
+At $x_k$ row 5 would fail, elsewhere row 12
+would repeat its guard. By row 12 all fresh
+turns are younger than $k$. The first $X$
+mate is at some $a>k$, since the call of
+$r{+}rl$ there must preserve the pin at $k$.
+In particular it is not $y_i$.
+Call this route the right entry.
+On the direct left entry, rows 8 and 13
+required a $Z$ mate before any $X$ mate.
+Both entries start at the very same written
+node $L$. Both have only $i,k$ tested so far:
+the detour on rows 5 and 12 is just the
+immediate $x_k$ and its replay. At this node
+$x_k$ is excluded by row 5, $y_i$ by row 8,
+and every fresh $x$ by row 13. Thus $L$
+itself has head $y_s$ with $s>k$ by row 12.
+
+In particular on \emph{row 12 alone}, $y_s$
+is first, followed by a fresh $x_a$ and
+then its mate $y_a$, with possible further
+fresh turns between them. There is no change
+of a recorded direction or reset in this
+interval. In fact $x_s$ would be a $Z$
+mate here and would repeat the guard at
+$k$ on row 12. Thus $s\ne a$ as written indices.
+This uses no disjointness across branches.
+The same ordering occurs on rows 5, 6 and 9.
+
+We will also use the fixed address of $L$
+on row 6. From the switch at $k$ to the
+switch at $a$ we have only the fresh turns
+just described. The latter switch retains
+$i,k$. From then on every genuine restart
+must be at an index above $a$ by the pin.
+Induct on such restarts. They preserve
+$x_i$ right and $y_k$ left. Their callbacks
+rebuild the suffix and use the same terminal
+tree (B8), so these two projections take
+us first to its right child and then to
+that child's left child, the root of $L$.
+There is no saved continuation in row 6.
+Thus even when $s$ resets, the next visit
+to this index begins with $y_s$. Ordinary
+first turns need no restart for this argument,
+by the first-demand rule.
+
+Rows 6 and 9 take the right entry and make
+the same switch of $X$ at $a$, to left.
+Row 6 now carries the pin at $a$.
+Compare them up to the first final mate.
+As in the cell proof their first turns and
+changes coincide until then. Row 9 excludes
+a final $X$, so there must be a final $Z$.
+On row 6 the call there must be younger than
+$a$. In particular it cannot be at $k$.
+
+Row 3 also enters through $y_k$ right, $x_k$,
+then $y_k$ left. It got there by changing $X$
+at $y_i$ in $A'$, so carries a pin at $i$.
+The switch at $i$ erased $u$. Its $Z$ reading
+is exactly that of row 6. Compare row 3 on
+entry to $L$ with row 6 on replay after
+the switch at $a$. Both take $x_i$ right,
+$y_k$ left and $x_a$ left if reached.
+But a demand on $y_i$ would repeat the
+guard on row 6 and one on $y_a$ would
+repeat it on row 3. The two must separate.
+
+We spell out the invariant. No $@$ occurs
+in rows 3, 5, 6, 9 or 12. In particular no
+result saved at one turn can reappear on
+another. On the right entry through the first
+$x_a$, only fresh turns followed $y_k$.
+The rest up to $y_a$ again consisted of fresh
+turns. Replaying to the first $x_a$ on row 6
+therefore takes the same path up to that head.
+Indeed earlier initial records agree with
+their original turns, younger records are
+fresh again, and the only changed record on
+this portion is at $a$ itself.
+
+For the comparison with row 3, stop at the
+following extra use of $x$ on row 6 if it
+occurs. Count an initial $x$-first record
+retained from the right entry at an index
+$k<c<a$, or a fresh $x$-first test after the
+switch, necessarily at $c>a$. In either
+case we have the required third index $c$.
+Otherwise the following assertions hold on
+each demand.
+\begin{itemize}
+\item At $i,k$ the recorded turns are as
+above. At $k$ both have the pending final
+call of $Z$. Row 6 cannot make it below
+the newer pin. At $i$ the mate would lose
+on row 6. Other indices below $k$ are
+untouched and cannot be tested there.
+\item For $k<j<a$ a record can only be an
+initial $y$ on row 6. When first used in
+the comparison this $y_j$ takes the same
+right turn as on row 3. If $x_j$ is tried
+first, even a retained $y$ cannot help:
+its mate would make an older $Z$ call under
+the pin at $a$. A fresh test there would
+lose for the same reason.
+\item At $a$ the first use on replay is
+$x_a$ as just proved. Row 3 therefore
+records a left turn. Neither record can
+subsequently reset on a common successful
+trace. The mate $y_a$ loses on row 3.
+\item Above $a$ both have exactly the same
+records. A first $y$ takes the same turn.
+Each $Z$ change, including its later call
+with projections, gives identical fields
+at its own index and resets the same strict
+suffix. Recorded projections agree.
+\end{itemize}
+These cases give the induction from the
+two entries to $L$. Row 6 can finish only
+by reaching $y_a$ and row 3 only at $y_i$,
+since $rl{+}ll$ cannot finish on its own.
+An extra $x$ as specified is therefore
+necessary. It cannot be at $s$: after
+every reset a visit to $L$ still begins
+with $y_s$, and no other part is used
+on that replay.
+
+\paragraph{Why three younger blocks fail.}
+The preceding counts give at least one
+index before $i$, then $i,k$, then the
+three distinct indices $a,s,c$ above $k$.
+At length at most six equality is forced,
+so $i=1,k=2$ and there are no other indices.
+
+We claim a $Z$ change occurs at $s$ on
+row 6 after the switch at $a$. If $c<a$,
+the only possible final $Z$ above $a$
+is at $s$. If $c>a$ and $s$ never changes,
+the final $Z$ must be at $c$. Since $a$
+reset $c$, this would make $c$ a $y$-first
+index in the new suffix. No further reset
+of $c$ would be possible: all calls must
+be above $a$, and the only possible index
+strictly between $a$ and $c$ is $s$.
+A further call at $c$ itself keeps its
+$Z$ role or installs projections. Thus
+$c$ could not provide the required fresh
+$x$. This proves the claim, so $s>a$.
+
+At its first such change the replay
+takes $y_s$ left. The very next head
+cannot be $y_a$. If no final mate has
+occurred, row 9 would fail there. If a
+final mate has occurred, it was a $Z$
+at $c>a$. Then $c$ was $y$-first
+throughout its uses since the switch
+at $a$, with no intervening reset.
+Thus the comparison with row 3 still
+holds up to this head, and $y_a$ would
+fail on row 3. Likewise, if $c<a$ the
+next head cannot be $y_c$: the $x$-first
+record at $c$ was retained through every
+reset since the switch at $a$, and a second
+$X$ guard would result.
+
+Now consider the direct left entry.
+Let $t$ be its first $Z$ mate block.
+The initial path uses only $y$ heads
+between $y_k$ and $x_t$. Row 13 requires
+$t>i$ even with literal $y$, since the
+mate of $*l{+}ll$ calls again. If $t=k$,
+row 4 switches to $B'$ and immediately
+fails there. Hence $t$ is one of $s,a,c$.
+
+On row 4 the change at $t$ must lead
+to an $X$ mate. Row 11 follows it to
+the first such mate. No further $Z$ mate
+can intervene by the dash of row 4 at
+$t$ and the repeated guard of row 11
+elsewhere. Hence this $X$ mate must
+be at a block strictly above $t$:
+$r{+}rl$ has to call again under the pin.
+In particular this cannot be one of the
+initial $y$ blocks up to and including
+$y_t$. Those turns recur on replay.
+\begin{itemize}
+\item If $t=s$, a higher mate would require
+$c>s$, since $a<s$. After the change we take
+$y_s$ right. Compare to the right-entry path
+to $a$. The recorded $y_k$ turn is left
+in both cases. That path uses only fresh
+turns above $k$ until $y_a$, in particular
+neither $x_k$ nor $x_s$. The change at $s$ erased
+all records strictly above it, including
+$c$, and kept those strictly below it. A retained $y_a$ from the
+left entry would make the first $x_a$ a
+forbidden $Z$ mate. Without such a record,
+the first $x_a$ is fresh under the higher
+pin at $s$ and loses. There is no earlier
+difference: only a fresh turn at $c$ could
+precede that $x_a$ on the right-entry path.
+\item If $t\ne s$, consider the next head
+after $y_s$ left. It cannot be $x_k$ or
+$x_s$ by the choice of $t$. It cannot be
+$y_i$ or a fresh $x$ by rows 8 and 13.
+It cannot be the older $y_0$ since row 6
+would call it under the pin at $a$.
+We excluded $y_a$ above. The used
+heads $x_i,y_k$ and $y_s$ cannot recur on
+this path. There are no other choices,
+so it is $y_c$
+and $c>a$. If $t=c$ the only other candidate
+above $t$ besides the already used $s$
+would be $a<c$. If $t=a$, both $s,c$ were
+already used as $y$ before $a$. In either
+case there is no possible $X$ mate.
+\end{itemize}
+This rules out six blocks.
+\end{proof}
 
 \subsubsection*{A larger lower bound at every arity}
 \label{sec:orderedlast}

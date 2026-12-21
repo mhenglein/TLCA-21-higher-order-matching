@@ -3,9 +3,11 @@
 21 December 2026 · [Scope on issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7891222314) · [Working paper](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Earlier results](remaining_review.md)
 
 **How many calls must be written on a branch?** At two slots
-the exact maximum is **six** for paired strings with calls
+[15 requests](#fifteen-requests-force-seven) need **seven** calls.
+Every proper sublist admits six.
+The exact maximum is **six** for paired strings with calls
 inside the observer. This extends to certain projection
-endings. It proves **at least six** for unrestricted requests.
+endings.
 If every observer in the long supply is
 applied only to the identity, **four** is sharp even with
 arbitrary saving and reuse of arguments.
@@ -344,6 +346,33 @@ would see a fresh projection. Removing that x loses one row.
 This limits the comparison. The example itself takes only
 four blocks.
 
+## Fifteen requests force seven
+
+The [15 requests at two slots](order-five-j.pdf#page=167) in (B7)
+need **seven** calls. Removing even one request permits six.
+This uses a single atom and both arguments of the binary fields.
+There is one saved return. Two different requests start with
+a projection in one field. The equation has one order-five
+unknown used 15 times.
+
+The first x must be younger than some block. Otherwise a save
+on row 15 resets everything else. The other arm would have to
+enter a second guard before the saved argument could return.
+In the seven-block tree, x at block 0 gets tested before this
+reset. Its mate can still select the required return.
+
+The [proof of the seventh call](order-five-j.pdf#page=169) counts
+blocks after the next y. On one route the first changed x
+has to preserve a guard. Another x must separate that return
+from one that needs the opposite pin. A fresh y distinguishes
+the two original y directions. If only those three blocks are
+left, replay leaves no place for the x call on row 11.
+
+The lower proof uses arbitrary pruned prefixes. The script
+checks the seven-block tree, all 15 smaller lists after one
+deletion and the equation transfer. It makes no assertion
+about the fewest requests needed to force seven.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -401,7 +430,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=185)
+[same call minima in pure equations](order-five-j.pdf#page=188)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -418,7 +447,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=166), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=170), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -426,7 +455,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=180) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=184) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -463,11 +492,12 @@ python3 -B both_fresh.py
 python3 -B both_cross.py
 python3 -B both_id.py
 python3 -B both_dd.py
+python3 -B both_seven.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 6c9dc78](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/6c9dc788e2bba114ab7f180fb1148df3d37af906) use the existing term constructors, type checker,
+[Checks at 246e6b4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/246e6b47a4667dcbe4bc9c9ecc8959a562c397fb) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -475,6 +505,7 @@ decision-table check uses a separate restart interpreter.
 | --- | --- |
 | [Fresh second slot](both_fresh.py) | 399,062 typed hits. All 7,904 pairs with the S factor, 100,539 direction pairs and 75,088 triples are compatible. Three joined examples give 3,514 further typed hits. |
 | [One leading direction](both_cross.py) | 673,067 typed hits on 1,254 factors, including 5,526 double tests. The sets cover the 694 single-test classes. All 227,552 pairs agree at common heads and are pruned. Combined examples give 14,785 additional typed hits. Omitting the old selector loses the predicted row. |
+| [Seven with literal fields](both_seven.py) | 15 typed hits. One equation with 15 occurrences passes for closed and open answers. Two negative controls fail. The 15 single deletions give 210 typed hits at depth six. |
 | [Two fresh slots](both_dd.py) | 3,073 pairs of adjacent parts. 904,976 constant tests and 344,256 projection tests by typed normalization. 8,205 comparisons with groups of opposite parts. 1,458 profile checks. 12,457 direct hits on nine whole examples. Five earlier-slot hits and one predicted loss. |
 | [Mate on either arm](both_id.py) | 366,626 typed hits on 726 parts. All 7,280 assemblies agree on common heads and are pruned. The first assembly of each case gives 11,454 further hits in total. The union before double tests covers 1,516 rows. |
 | [Joining two arms](both_merge.py) | 227,488 left and 105,396 right typed hits on the separate parts. All 15,808 pairs agree on common heads and have no repeated slot on a path. |
@@ -592,6 +623,19 @@ finite choices. The nonliteral witness, substitution at
 a fresh name and preservation by filling are mathematical
 parts of the argument.
 
+For (B7) the first readings asked whether two uses
+could share a written binder after a reset. The repair
+tracks the common address of the subtree L. On row 12
+alone, its first y precedes a fresh x and its mate without
+a reset. On row 6 every restart after the x change keeps
+the same two root turns. The proof compares the retained
+and freshly created pairs separately. The follow-up
+readings accepted these local repairs. The check of the
+trees also found that each deletion witness misses its
+omitted row. These are scoped checks of the counting
+argument and examples. They rely on the earlier prefix
+and demand lemmas.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -605,14 +649,9 @@ finite examples.
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
-**Next question.** Can every successful two-slot list with
-both fresh-variable tests and saved arguments be solved with
-six calls? A higher lower bound must change
-at least one of the six requests in (Q3). By (C6) and (I6)–(I9)
-only DD remains. Both leading directions must occur in X,
-both root arms must use y on fresh blocks and a leading Z
-must reach such a test. By (D6) the first block cannot be
-oldest. There must be a vertical group missing the stated
-nonliteral witness. Test both a second slot older than the
-root and a still earlier slot used again on arrival. The
-five-request example shows why the latter matters.
+**Next question.** Does every solvable two-slot list admit
+seven calls? By (C6) and (I6)–(I9) only DD remains. By (D6)
+the first block cannot be oldest in any counterexample.
+Check both the earlier records surviving a change to the other
+arm and the case where the second slot is older than the first.
+The example (B7) shows why retaining the earlier records matters.
