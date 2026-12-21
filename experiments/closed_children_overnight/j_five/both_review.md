@@ -549,7 +549,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=277)
+[same call minima in pure equations](order-five-j.pdf#page=282)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -928,6 +928,35 @@ serial calls become two when interleaved. The numerical
 bounds for the first four arities use integer arithmetic.
 No large family of lists from (RP5) was enumerated.
 
+## Directions fixed within each request
+
+For [one direction per request](order-five-j.pdf#page=276) at each slot,
+the sharp maximum at two slots is **four**. Different requests
+may take different directions. A request may save an argument
+or call the observer. Every occurrence of a field in a given
+slot of that request must ignore the same argument. The answer
+itself remains unrestricted.
+
+After changing the order of the arguments within a row, the
+left-path tests apply. At two slots we need only the first
+starts and first completions for the two possible orders of
+the letters. A first miss may become a hit at its mate.
+This delay can force one binder to be older than another.
+The [four binders](order-five-j.pdf#page=277) suffice by moving
+an immediate completion to a younger block when needed. The
+[eight oriented requests](order-five-j.pdf#page=279) force
+one strict comparison on one arm and two on the other.
+Together they require a chain of length four.
+All eight deletions admit three calls.
+
+With stable responses, meaning that a miss stays a miss,
+the exact maximum for at most q requests with m slots is
+**min(q, m!)**. For arbitrary delays, (OD2) counts the blocks
+that reveal a direction and the delayed winners. Its upper
+bound at three slots is **61**. The unrestricted examples
+already need at least **68** there. They allow directions
+to change within a request.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -968,9 +997,10 @@ python3 -B both_inclusive.py
 python3 -B both_departures.py
 python3 -B both_second_arm.py
 python3 -B both_serial.py
+python3 -B both_oriented.py
 ```
 
-[Checks at 7836081](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/783608131a9fd8016e9bfe8369cb5d7769a66731) use the existing term constructors, type checker,
+[Checks at df46cfa](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/df46cfa70c88c243c620e3ea8911416d765155aa) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -996,6 +1026,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Directions](both_oriented.py) | Eight rows, 32 isolated responses, 48 pin tests, the four-call tree and an equation with one unknown used eight times. The three-block search fails in 123 invocations. All eight single deletions pass in three. A separate path test covers 2,144 event paths and 48,858 successful comparisons. |
 | [Probe histories](both_serial.py) | 2, 54 and 16,836 typed probes through three slots. At two slots the 16 data lists give 64 hits and 64 reversed misses. At three slots another 552 checks on eight vectors. Three guards pass together but all eight first probes lose. Equal first readings give different responses under a guard. |
 | [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
 | [Reusing a completed block](both_sharing.py) | The remaining 144 placements in the later C case give 98,464 typed hits, plus 141 bare tests. |
@@ -1341,6 +1372,28 @@ Fresh checks of the probe script and the two-slot literal
 classification at [7836081](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/783608131a9fd8016e9bfe8369cb5d7769a66731)
 used Python 3.12.5. The latter again found 4,177 classes
 with 1,708 individually solvable.
+
+The first targeted AI review of (OD1)–(OD4) requested
+more detail on the starred field of row 5 and the possible
+continuations on rows 6 and 7. The proof now tabulates the
+isolated responses, checks every relevant older-binder
+test, and derives the forced inequalities directly from
+(*) and (O). The choice of an arm uses only projections.
+The [typed tests](https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/df46cfa70c88c243c620e3ea8911416d765155aa/experiments/closed_children_overnight/j_five/both_oriented.py)
+also check the new table and the nonempty inner words in (T).
+They passed on a clean archive at df46cfa together with
+the probe tests, using Python 3.12.5.
+
+The same review checked the revised table and found no
+counterexample. The script tests (T) at level zero. Its
+shift misses by the argument for (O). A second AI review
+requested the precise implication from a long inner word
+to a prefix. The proof now compares the two callbacks at
+both levels and applies the substitution lemma under
+binders. It also explains why equal words give equal
+isolated responses on the same row, and how the first
+two choices work across the whole tree. These were
+targeted mathematical reviews, with no Lean verification.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

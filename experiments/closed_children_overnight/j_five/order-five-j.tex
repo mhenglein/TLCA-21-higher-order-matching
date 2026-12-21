@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/783608131a9fd8016e9bfe8369cb5d7769a66731/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/df46cfa70c88c243c620e3ea8911416d765155aa/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9290,6 +9290,10 @@ with interleaving. For some lists allowing
 more general observer calls,
 \sect{sec:probeexpand} gives an elementary
 bound by expanding the available tests.
+For varying slot directions fixed on each
+request, \sect{sec:eachdirection} gives the
+sharp maximum of four at two slots and a
+bound independent of the list at every arity.
 Returning to two slots, there are $4177$ productive
 classes. When neither initial field is a literal
 projection, six is sharp, allowing arbitrary
@@ -29298,6 +29302,564 @@ the last example agree by typed normalization
 while the guard test distinguishes the two
 supplies. These checks do not establish the
 general bounds.
+
+\subsubsection*{Different directions on different requests}
+\label{sec:eachdirection}
+
+Changing the direction of a slot from one
+request to the next already changes the sharp
+answer. A supply is \emph{oriented} here if
+for each slot $s$ it has a fixed direction
+$d_s$ in $\{l,r\}$. In the long supply every
+field passed at position $s$ of a callback
+call must ignore its other argument. This
+includes calls in fields and under the observer.
+Saving and using the selected argument is
+allowed. A constant field meets either choice.
+Choose a vector $d$ per row. The vectors can
+be different and the submitted answer has
+neither this restriction nor access to $d$.
+
+\paragraph{Theorem.}
+For oriented supplies the exact maximum at
+two slots is
+\[
+                             \boxed{4}.                         \tag{OD1}
+\]
+For all $m$ the maximum on at most $q$
+requests with stable responses in their
+own directions is $\min(q,m!)$. More generally
+suppose a nonempty solvable list has $q$ rows
+and uses $s$ different direction vectors. Put
+$E_m=\sum_{j=0}^{m-1}m!/j!$ and use $K_m$
+from (L). A sufficient number of blocks is
+\[
+             s-1+\min\{q,\ m!+s(E_m-K_m)\}.                    \tag{OD2}
+\]
+For example, at three slots this gives
+at most $7+6+8(15-9)=61$ calls. Thus a
+three-slot list requiring 68 as in (W3)
+must go beyond these directions.
+For $s=1$ the sharper result is (Q).
+The counts in (OD2) need no decision on
+words of unbounded length.
+
+\paragraph{One path per vector.}
+On one row interchange the two arguments
+at each right-oriented slot. Do this at all
+calls of the callback in the supply and
+swap the corresponding children in the
+written answer tree at every block. The two
+changes cancel. For example, put
+$J_s f=\lambda u\,v.f\,v\,u$ at a swapped
+slot and $J_s f=f$ otherwise. Replacing
+$c$ in the supply by
+$\lambda\vec f.c(J_s f_s)_s$ performs the
+first change after normalization. The same
+transformation of each callback in the
+answer gives the second change. At each
+application the two $J_s$ cancel by
+conversion, inductively also under the
+earlier binders. This verifies the calculation
+even for saved arguments. The swaps are
+only a way to test one row. Every new
+query in the constructions below uses
+the original order of the arms. The
+common answer takes the appropriate
+arm by the result of that query.
+
+Consequently on a row with vector $d$ we
+use just the path taking $d_j$ at slot $j$,
+whatever the block. The tests $(*)$, (T)
+and (O) of \sect{sec:leftsharp} apply on
+this path after the swaps. In particular
+the time of a win is $h_r$, where $r$ is
+the winning block. All other blocks pass
+their entire subsequences strictly before
+that time. A winner is delayed if $a_r<h_r$.
+On a successful path we may ignore all
+queries after the win on this row. Appending
+queries there does not change either threshold
+of the winner, bring a competitor's first
+non-pass up to the win, or change any
+older-binder test.
+
+\paragraph{Stable responses.}
+In fact the upper bound here applies whenever
+some solution has only immediate winners.
+Take such a tree. At each node consider just
+the rows following the path to it that have
+not yet won. Write $v$ for the word of the
+tested block through this query. The rows
+winning now pass all proper prefixes of $v$
+and hit at $v$. All still waiting pass $v$.
+A node is informative if both choices occur
+among these rows, including those winning now.
+
+Omit a query when nobody wins and it is not
+informative. Otherwise start a fresh block
+and test $v$ consecutively. At the earlier
+letters the directions are already known,
+since all current rows took the same written
+path to this node. Keep the two continuations
+at the last letter, restricting each to the
+rows still waiting and making the indicated
+turn. Fill unused arms and empty groups by
+$b$. The same restriction applies when
+omitting a query. This is a construction
+by recursion on the old tree. Every paid
+step decreases the number of waiting rows
+on a path. Thus $q$ blocks suffice, reusing
+the same depth on different branches.
+Every win is immediate, so any binder order
+works.
+
+Alternatively allocate one block for each
+permutation. Assign each word $v$ to any
+fixed permutation extending it. At a paid
+step with this word, the block either is
+unused or has already read a prefix of that
+permutation on this path. This prefix must
+be strictly shorter than $v$. Otherwise all
+still present have passed $v$ and have already
+agreed on its last direction, so the step
+would have been omitted. Append only the
+unread part. This gives the bound $m!$.
+The stable examples with one common
+direction vector in the permutation
+calculation attain $\min(q,m!)$.
+
+\paragraph{Keeping all delayed winners.}
+For (OD2) retain the original blocks that
+occur at informative nodes, keeping every
+query on them. There are at most $s-1$
+such nodes. Indeed the paths for the $s$
+vectors form a binary tree with at most
+$s$ leaves after suppressing unary steps.
+An informative node is a fork in this tree.
+Also retain every block winning on any row.
+Delete every other query, taking the common
+arm while there are still waiting rows.
+Each path keeps its winner and only loses
+other blocks in their entirety up to that win.
+The surviving older binders keep their order
+and their tests. This gives $q+s-1$.
+
+For the other bound retain the informative
+blocks and the blocks with \emph{any} delayed
+win, in their old binder order. On each
+vector path there are at most $E_m-K_m$
+different delayed winners. As in (L), choose
+one edge from the first non-pass to the hit
+for each such block. Its two endpoint words
+are first completed there by that block,
+since any other completion of either prefix
+would have to come after the hit on that row.
+The edges are vertex-disjoint. Each uses one
+vertex whose length has opposite parity
+to $m$.
+These vertices are distinct, and counting
+the nonempty words of those lengths gives
+$E_m-K_m$. Sum over the $s$ paths.
+
+Append $m!$ new binders after all retained
+ones. On each removed block omit every query
+except at the events where it wins at least
+one waiting row. Each such win is immediate.
+As above, use a permutation extending the word
+through the query and append its unread part.
+At a node being replaced every waiting
+nonwinner passes the whole word. Thus no new
+binder reaches a first non-pass while another
+block is still on its way to a win. The
+first non-pass of a new winner coincides with
+its hit. All older binders of a retained delayed
+winner are retained with every one of their
+queries unchanged up to this hit. In particular
+moving an immediate win does not require
+moving a saved argument through a guard.
+This verifies $(*)$ and (O) and proves (OD2).
+
+\paragraph{Four binders for two slots.}
+We prove the upper half of (OD1). Work
+in the original pruned tree and take $x$
+as its first test by interchanging slot
+names if necessary. Write $y$ for the
+other slot. On each written path use first
+events
+\[
+ \begin{array}{c|l}
+ X &\text{first block starting at }x\\
+ Y'&\text{first block starting at }y\\
+ X'&\text{first completion of }xy\\
+ Y''&\text{first completion of }yx .
+ \end{array}
+\]
+A start means the first test in a particular
+block on this path. Some events may be
+absent. A winning start must be the first
+of its kind and a winning completion the
+first completion of its kind. Otherwise
+another block would have reached the same
+non-pass earlier, against $(*)$. Indeed
+each isolated response depends only on
+the row and its word. If the earlier
+block passed that word, a later completion
+of that word could not win either. In a delayed
+$x$ win the response at $x$ is $\mathsf M$
+and at $xy$ it is $\mathsf H$. Thus $X,X'$
+use one block with no intervening $x$ start.
+The same applies to a delayed $y$ win at
+$Y',Y''$. These are the only possible delays.
+
+Use four binders
+\[
+                            k<i<j<h
+\]
+from oldest to youngest. Put $x_i$ at
+the root. We can now work independently on
+each $x$ arm. Before the first test of
+the letter $y$ all its rows followed a common
+written path, since every further $x$ has
+the same direction. If there was no $y$,
+only a win at $X$ is possible and we are done.
+
+If the first $y$ was $X'$, put $y_i$ next.
+Repeat only the subsequent first events,
+if present, as $y_j$ for $Y'$ and $x_j$ for
+$Y''$, in order on the selected arm.
+Each delay now has consecutive tests.
+In particular an omitted repetition of $x$
+before $X'$ could not have been the winning
+start of a delayed pair.
+
+Otherwise the first $y$ was $Y'$. Use
+$y_s$ next. If there is a delayed $x$ win
+on \emph{either} $y$ arm, there was only
+one $x$ start up to $Y'$. Take $s=k$ if
+this first $y$ block was older than that
+$x$ block and $s=j$ if it was younger.
+If there is no delayed $x$ win, take $s=k$.
+This is one choice per $x$ arm, made
+before seeing $y$. The original first
+$y$ block and its age relative to the
+root are common to that whole arm.
+
+Both directions are now known. On each
+path use the original order of the present
+completions $X',Y''$, ordinarily by
+$y_i,x_s$ respectively. There are just
+two possible changes, on the following
+conditions.
+\begin{enumerate}
+\item If $s=k$, a delayed $x$ wins on
+this path, and $Y''$ precedes $X'$,
+check whether there is also a delayed
+$y$ win on the path. If there is none,
+replace $x_s$ by $y_h,x_h$.
+\item If $s=j$, a delayed $y$ wins on
+this path, and $X'$ precedes $Y''$,
+check whether there is also a delayed
+$x$ win on the path. If there is none,
+replace $y_i$ by $x_h,y_h$.
+\end{enumerate}
+In either case the extra start is of
+a kind without a delayed win on this path.
+On any row still waiting at the replacement
+that letter alone must pass. Indeed a hit
+there would have won at its earlier start.
+A miss there would either have excluded the
+actual winner or required a delayed win of
+this same kind. Thus the inserted start
+does not change the first winning event.
+
+More generally, every winning event keeps
+its word, and if delayed it keeps the block
+of its start. At a start or completion of
+another kind before this win, that other word
+passed in the old path. A delayed winner has
+no additional start of its own kind before
+the hit. These facts give $(*)$, including
+when the block chosen for an immediate
+completion used to start later.
+
+For (O), the extra binder $h$ is always
+youngest, and it has no delayed win.
+For $s=k$ only a delayed $x$ can have a
+relevant older binder. The original first
+$y$ binder was older than the winning
+$x$ binder and was used between its two
+events. We require its test (T) with
+$v=\epsilon$ and $w=y$ or $yx$.
+If there is no $Y''$ before $X'$, the
+original older block had just $y$ there.
+If $Y''$ was earlier and a delayed $y$
+win occurs on this same path, $Y''$ must
+have been in that very first $y$ block.
+Hence the original test covers $yx$.
+In the remaining case we used the extra
+binder, leaving just $y$ in the older
+block. The test on $y$ follows from the
+original one even if it tested $yx$.
+Here is the shortening argument, more
+generally for $T_u(v,wa)\Rightarrow T_u(v,w)$.
+Compare the two callbacks of (T) on the
+same arbitrary denotable slot tuple. Before,
+apply the two arguments of their observers
+to the fresh $p$ inside. At this level
+$P_a(p)\le_1 p$ since $p$ is greatest.
+Applying $P_w$ on the shifted tuple preserves
+this comparison. Thus if the longer observer
+returns $g\,I$, the shorter one returns
+exactly $g\,I$ by the ground hit test.
+Both observer results miss on shift.
+On a tuple supplied directly inside both
+observers again miss, even if a slot
+could supply $p$. In both cases applying
+the same outer $P_v$ respects the comparison.
+This proves the callback inequality on
+all tests, hence under arbitrary binders
+by Lemma~\ref{lem:relation}. Applying $u^-$
+preserves the before hit even if it saves
+arguments or calls its callback repeatedly.
+
+For $s=j$ only a delayed $y$ needs the
+test at $i$. If $X'$ does not intervene,
+the older block has passed $x$ before
+the guard, with no letter under it.
+This also covers the use of $h$ instead
+of $i$ to complete $xy$. Otherwise there
+is a delayed $x$ win on this path.
+Thus the old $X,X'$ belong to one block,
+the old $Y',Y''$ to one block, and their
+comparison agrees with $i<j$. Use exactly
+the old test $T_u(x,y)$. This proves (O)
+in every case.
+
+All decisions after learning the two
+directions are made for the whole group
+having them. Use $b$ on all unused arms.
+The first two arms of the construction
+route each group by projection. From then
+on put each required continuation on
+the known arm of its next test. In this
+way the same four indices serve the tree
+without any access to a row label. This
+proves the upper bound for arbitrary saves.
+
+\paragraph{Opposite requirements on the binder order.}
+Use these eight requests in the notation
+of \sect{sec:twochains}. In row 5 the
+star is essential. The last column gives
+directions of the two slots, choosing either
+one for a slot that always ignores both
+inputs.
+\[
+ \begin{array}{c|cc|c}
+  & x & y &d\\\hline
+ 1 & !l & l\text{-} & ll\\
+ 2 & l\text{-} & ! & ll\\
+ 3 & r{+}rl & !l & rl\\
+ 4 & r\text{-} & ! & rl\\
+ 5 & !r & {}^*l\text{-} & rl\\
+ 6 & l{+}lr & !r & lr\\
+ 7 & l! & r\text{-} & lr\\
+ 8 & ! & \text{-} & ll
+ \end{array}                                                    \tag{OD3}
+\]
+To remove any ambiguity in these readings,
+write $\widehat d$ for the projection at
+$d$ and $H_p=K_2p$. For example, the
+two fields on row 3 are
+\[
+  K_2\bigl(c[R,K_2(c[R,L])]\bigr),\qquad
+  K_2\bigl(g(\lambda p.c[H_p,L])\bigr).
+\]
+On row 6 interchange the projection directions
+in this display. On row 5 the actual supply is
+\[
+  \lambda c.c\big[
+   K_2\bigl(c[K_2(g(\lambda p.c[R,H_p])),D]\bigr), L\big].
+\]
+The inner call with two constant fields
+discards the $x$ arguments, as in the
+literal restoration. Thus every occurrence
+within the supplied term has the indicated
+orientation. In particular when $y$
+is tested first, its later mate at $x$
+can lead back to a $D$ at $y$. One
+must keep the inner dispatch.
+
+Here are all isolated results. Each
+pair reads the first prefix and then the
+complete word. They use the fresh endpoint
+of the path calculation.
+\[
+ \begin{array}{c|cc@{\qquad}c|cc}
+     &xy&yx&&xy&yx\\\hline
+   1 &\mathsf{MH}&\mathsf{PM}&5&\mathsf{MH}&\mathsf{PM}\\
+   2 &\mathsf{PM}&\mathsf{HH}&6&\mathsf{PP}&\mathsf{MH}\\
+   3 &\mathsf{PP}&\mathsf{MH}&7&\mathsf{PH}&\mathsf{PM}\\
+   4 &\mathsf{PM}&\mathsf{HH}&8&\mathsf{HH}&\mathsf{MM}
+ \end{array}
+\]
+Indeed a guarded first turn passes its
+pin only at the mate, giving $\mathsf{MH}$.
+An ordinary turn gives $\mathsf P$, then
+the value of the specified mate. A bare
+hit or miss stays fixed. On row 5 the word
+$yx$ takes the literal $L$ and then calls
+$c$ with $y$ set to $D$, which loses before
+the guard can be reached. On $xy$ the same
+call at $x$ meets $x$ first, opens the
+guard and sets $y$ to $H_p$. This gives
+$\mathsf{PM}$ in the first order $yx$ and
+$\mathsf{MH}$ in the order $xy$.
+
+For $w\ne\epsilon$ the only successful
+$T_u(v,w)$ on these rows is
+$T_5(\epsilon,y)$, where the subscript
+names the row. For empty $v$ all initial
+fields except the literal on row 5 ignore
+both arguments. Thus they cannot return
+the pin inside the observer. The literal
+can return it only if no other field follows.
+For $|v|=1$, if the first letter reaches
+the observer, the mate then ignores both
+arguments. To see this, a lone projection
+on row 5 leaves its other field constant
+in both inputs. Every ordinary first turn
+reinstalls that turn and a constant field
+at its mate. Any call by that constant
+field starts the callback again, with no
+access to the pin already bound in it.
+There are no other cases with nonempty $w$.
+
+Here is a common answer. Let $[z]=z\,b\,b$
+and take $k<i<j<h$. The tree is
+\[
+ x_i\bigl(
+   y_j([y_i],\,x_h(y_h(b,[x_j]),b)),\,
+   y_k(y_i([x_k],b),b)\bigr).                                  \tag{OD4}
+\]
+On row 1 the guard at $i$ keeps the pin
+through the younger call at $j$, and $y_i$
+returns it. Row 2 hits at $y_j$.
+On row 3 the guard at $k$ replays the
+younger $x_i$, then $y_i$ reinstalls
+$(R,L)$ by the actual call $c_i[R,L]$.
+This retains the pin at $x_k$. Row 4
+hits at $y_k$. On row 5 under the guard
+at $i$ we may test the older $y_k$, since
+it is a literal projection. The mate $y_i$
+returns the pin. On row 6 the guard at $j$
+keeps the older choice $x_i=L$. It is
+$h$, younger than $j$, that now installs
+$(L,R)$ and passes to $x_j$. Row 7 hits
+at $y_h$. Row 8 needs just the root.
+
+For necessity take any pruned uniform answer.
+We apply $(*)$ and (O) to the table. In
+particular, between an $\mathsf M$ start
+and its required $\mathsf H$ every other
+block must pass, and each older block with
+an intervening query must pass (T).
+These are necessary tests on the whole
+answer, whatever is put below the queries.
+
+Row 8 forces $x_i$ first. On the right
+arm row 5 forbids a new $x$, since the
+two $\mathsf M$ starts would compete, and
+row 4 forbids $y_i$ by $\mathsf{PM}$.
+Thus we must next have $y_k$ at a different
+block. On rows 3 and 5 this goes left.
+Now $x_k$ and a fresh $x$ lose on row 5.
+The former gives $\mathsf{PM}$ at $k$
+before the required $y_i$. The latter
+creates the second $\mathsf M$ start.
+A fresh $y$ loses on row 3, since this
+would compete with the $\mathsf M$ at $k$.
+Thus the next test is $y_i$. On row 3
+this queries $i$ between $y_k$ and the
+required $x_k$. As $T_3(x,y)$ fails we
+must have $k<i$.
+
+On the left arm row 1 forbids a new $x$,
+and row 2 forbids $y_i$. Hence there must
+be a fresh $y_j$. On row 1 it comes under
+the guard at $i$, and $T_1(\epsilon,y)$
+fails, requiring $i<j$. This same written
+$j$ applies when $y_j$ turns right on
+rows 6 and 7. There $x_j$ loses on row 7
+by $\mathsf{PM}$, and another fresh $y$
+would compete with the guard on row 6.
+The mate $y_i$ is also impossible on
+row 6. Though $xy$ passes in isolation,
+$i<j$ and $T_6(x,y)$ fails. Thus we must
+see a fresh $x_h$. As $T_6(\epsilon,x)$
+fails we need $j<h$. In all these exclusions
+there is a row still needing a hit, so a
+leaf cannot help. This gives $k<i<j<h$,
+although no path needs to use all four.
+This proves (OD1).
+
+\paragraph{Checks on directions and order.}
+The \pinref{both_oriented.py}{direction checks}
+inspect the long form of each supply in
+(OD3), including all fields under the observer.
+They also verify all $32$ isolated responses
+and the $48$ before tests (T) with nonempty
+$w$. The shift of the complete test is a
+miss, as in the proof of (O). The checks on
+concrete terms use no enumeration of contexts.
+The argument on arbitrary assignments uses
+the projection and constant calculation and
+Lemma~\ref{lem:relation}.
+The sources of the eight hits in (OD4) are
+$i,j,k,k,i,j,h,i$. The equation test uses
+one unknown at eight positions and checks
+the closed answer, an open answer and two
+negative controls. The partial-tree search
+of (B4) rejects three blocks in 123 invocations.
+After each of the eight single deletions
+a three-block answer passes by typed
+normalization.
+
+A separate check challenges the upper
+construction with abstract path data.
+Delete blocks that realize none of the
+four first events. This leaves at most
+four blocks and keeps all four events
+that were present. Every winner stays,
+and we keep all queries on the retained
+blocks, so every retained older test is
+unchanged. The comparison of the first
+two starting blocks is preserved whenever
+needed. The check enumerates paths on
+one to four blocks with first letter $x$,
+requiring each block to realize a first
+event. It includes all orders on the binders.
+For each block orientation take the
+responses to the first and both letters from
+\[
+  \mathsf{PP},\mathsf{PM},\mathsf{PH},
+  \mathsf{MM},\mathsf{MH},\mathsf{HH}.
+\]
+Test $(*)$ and record which pairs $(v,w)$
+with $w$ nonempty are required in (T).
+Allow either delay flag when a delay of
+that kind is possible, and allow a delayed
+$x$ win on the other $y$ arm when the first
+$y$ immediately follows the root. Apply
+the construction simultaneously to all
+successful tables consistent with the flags.
+Check that $(*)$ persists and every new
+requirement was old or follows by shortening
+$w$. The run gives $2\,144$ paths and
+$48\,858$ successful comparisons. These
+are tests of the proof using the earlier
+path criterion. The separate tests of
+(OD3) evaluate actual terms.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
