@@ -40,10 +40,14 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-Allowing [several tags on one request](#several-tags-on-one-request)
-gives **24** at three slots and **8,227** at four. Both improve on
-the [grouped examples](#both-turns-after-the-guard), which force
-17 and 65. Whether these new examples are worst possible is open.
+[Switches on a second arm](#switches-on-a-second-arm)
+give **68** at three slots and **16,777,238** at four.
+Each is the exact minimum for a specified family member.
+[Three exits and two independent letters](#three-exits-and-two-independent-letters)
+give 67 and 16,777,237 before the extra requests.
+The earlier [two-exit examples](#several-tags-on-one-request)
+give 24 and 8,227. The [grouped examples](#both-turns-after-the-guard)
+force 17 and 65.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
 type o of order one, the spare b and positive before tests at
@@ -545,7 +549,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=254)
+[same call minima in pure equations](order-five-j.pdf#page=268)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -813,6 +817,73 @@ The upper construction serves this particular list. An arbitrary
 supply may use either slot of any pair, keep a supplied argument
 or make other choices before a tag is complete.
 
+## Three exits and two independent letters
+
+[The three-exit lists](order-five-j.pdf#page=253) give a lower
+bound of **2^(m!) + max(3, m! − 3)** for every m ≥ 2. At m = 2
+use (B7). For m ≥ 3 again take n earlier tags and one final tag.
+Use one symbol for each remaining letter of a later tag. This
+time one request can use both symbols, even in opposite directions.
+
+For any 1 ≤ n < m! / 2 and any subset of ℓ of the 2n optional
+switch requests, the minimum is exactly
+**4^(n+1) + 3 + max(0, ℓ − 4)**. This is a minimum over arbitrary
+answers for the given list. The argument is independent of the
+decision on words.
+
+* On the [three exits](order-five-j.pdf#page=254), the first
+  choices are left-left, left-right and right-left. The same
+  physical block cannot pay for two different exits. Two tests
+  for one tag can occupy distinct blocks. Testing a field after
+  its opposite in the same block can lose where a fresh block
+  would hit.
+* [The comparison on arbitrary answers](order-five-j.pdf#page=256)
+  puts a child before its parent in binder order. A demand
+  skipped on the way to a later symbol comes first in that
+  order. The three trees at each label lie in disjoint intervals.
+  At three slots the trees cost 48 and 12 blocks at the two
+  earlier labels. The last seven give **67**.
+* [The realizing tree](order-five-j.pdf#page=258) tests a skipped
+  symbol's mate in the direction determined by the **other**
+  symbol. Always passing right fails. On the first exit take
+  just eX and skip 2Y. Changing one branch at the mate of eY
+  loses this request.
+* [The switches](order-five-j.pdf#page=260) require separate
+  positions on the rightmost path. The last seven blocks can
+  supply four of these positions on a different arm. Keep any
+  switch of the penultimate label among the shared positions
+  to avoid repeating the last boundary guard.
+
+The [script](both_departures.py) includes the example with
+460 requests, the failed simplification and individual order
+reversals. Only the proof is used for the lower bound. The
+four-slot value **16,777,237** is by the formula with n = 11.
+No tree of this size was generated.
+
+## Switches on a second arm
+
+[The stronger list](order-five-j.pdf#page=263) adds one request
+at the last tag and a second version of each included switch.
+The minimum is **4^(n+1) + 3 + max(0, ℓ − 3)** for n earlier
+tags and ℓ switches. This is a lower bound of
+**2^(m!) + max(3, m! − 2)** for unrestricted lists, m ≥ 2.
+
+Why does it increase? The [control path](order-five-j.pdf#page=263)
+turns left in the last group. All ℓ switch positions have to
+occur on this same path. Four blocks on the path must be used
+for the last tag, so at most three of its seven blocks are free.
+The [new seven-block tree](order-five-j.pdf#page=266) frees all
+three, on each of two arms. The proof permits the same switch
+index on both arms.
+
+At three slots, [five more requests](order-five-j.pdf#page=267)
+raise the minimum from **67 to 68**. They rule out 67 as a
+general upper bound. The [typed check](both_second_arm.py)
+tests all 465 requests together. Failure of the particular old
+tree alone would not prove the lower bound. That part of the proof
+uses an arbitrary pruned answer. At four slots the full formula
+gives **16,777,238**. Only smaller instances were run.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -850,9 +921,11 @@ python3 -B both_gates.py
 python3 -B both_sharing.py
 python3 -B both_five_exit.py
 python3 -B both_inclusive.py
+python3 -B both_departures.py
+python3 -B both_second_arm.py
 ```
 
-[Checks at fe10f87](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fe10f87289a981ed211cb978c77f624f25806ed4) use the existing term constructors, type checker,
+[Checks at 71a0145](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/71a014574a72de23f510f717b0394eb7b90c9999) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -880,6 +953,8 @@ decision-table check uses a separate restart interpreter.
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
 | [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
 | [Reusing a completed block](both_sharing.py) | The remaining 144 placements in the later C case give 98,464 typed hits, plus 141 bare tests. |
+| [Switches on a second arm](both_second_arm.py) | 16 core hits and one literal control. At three slots 95 and 465 requests with written sources and two equations, each accepting open and closed answers and rejecting three controls. At four slots 465 head reductions and 29 selected guard sources at 262 calls. |
+| [Three exits](both_departures.py) | 90, 456 and 460 three-slot requests with written guard sources and three combined equations. All accept closed and open answers and reject two controls. The 460-request four-slot test checks individual head reductions. Another 43 written sources at 261 calls and 325 individual reversals. The single wrong pass loses its request. |
 | [Increasing lists](both_inclusive.py) | 652 typed requests with written guard sources. Individual reversals fail on all 220 selected controls. The four combined equations accept both open and closed answers and reject both controls. At 8,227 calls only the order of indices was checked. |
 | [Five blocks](both_five_exit.py) | Nine core tests, 120 orders, 271 tagged tests with their sources. Closed and open equations pass at 17 and 65 calls. Four negative equation controls fail as required. The 61-call tree loses the four extra return tests. Only combinatorial checks above four slots. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
@@ -1150,6 +1225,46 @@ affected scripts passed from the version pinned above, including
 the open and closed equations for 371 requests. The latter used
 37,398,150 and 35,469,466 steps, respectively. Their reversed
 and spare controls failed in 41,936,261 and 747 steps.
+
+The first review of (V1)–(V12) asked how an opposite field
+behaves under a guard. The two-slot calculation before (V3)
+shows exactly what is substituted. When the first field
+guards, its mate returns the pin. A plus at the opposite
+field is used as a first instruction only in a different
+block. The mixed-letter test in (V10) rejects a single wrong
+turn. An objection to exit 2 assumed the initial right and
+left instructions were still present after the first call.
+The y mate of a first x with a dash is disabled. The requests
+that get to the return there instead use the pin or the
+installed right projection.
+
+The lower-bound review led to explicit arguments for (V6)
+after the child guard, the opposite-symbol case in (V7), the
+fresh initial records in the last boundary test and the common
+written path in (V12). The construction orders the optional
+switches before choosing the last ones to share. Without that
+ordering a repeated test of the penultimate y could meet the
+last boundary guard.
+
+In the first run for (W3), the additional negative control
+exhausted a separate 20 million step budget. That result was
+inconclusive. The checker now gives additional controls at least
+the selected product budget. The old 67-call answer failed on
+step 44,806,711 with a cap of 70 million. The 68-call positive
+checks took 29,008,826 and 31,045,678 steps. The other caller
+using additional controls was rerun.
+
+The second-arm review checked the two paths and the four
+distinct final indices, the replacement tree and the use of
+its last three indices. The proof now gives the actual
+substitution at the starred mate and distinguishes calls made
+before the switch from those made afterwards. Before the
+switch there is no pin yet on (W2). After it a real earlier
+call would discard the pin. An earlier installed projection
+can still pass. The three roles occupy disjoint written arms.
+A restart may visit another arm, which is why the open
+substitution argument is also needed. These were targeted
+AI reviews of ordinary proofs.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
