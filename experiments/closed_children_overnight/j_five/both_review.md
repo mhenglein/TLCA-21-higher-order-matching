@@ -40,9 +40,11 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-[Delayed switches and reuse](#delayed-switches-and-reuse)
-give **4,099** at three slots and **2^576 + 5** at four.
+[Choosing the order after binding](#choosing-the-order-after-binding)
+gives **6,853** at three slots and **more than 2^578** at four.
 These are the strongest lower bounds here.
+[Delayed switches and reuse](#delayed-switches-and-reuse)
+give 4,099 and 2^576 + 5 before changing the orders.
 [All three exits after packing](#all-three-exits-after-packing)
 give 4,095 at three slots and 2^576 − 1 at four before the switches.
 [Two slots selected across branches](#two-slots-selected-across-branches)
@@ -556,7 +558,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=308)
+[same call minima in pure equations](order-five-j.pdf#page=315)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1171,6 +1173,46 @@ The [program](both_series.py) also checks typed equations and
 compares two evaluations of the first letters. This proves
 no upper bound of that size for arbitrary lists.
 
+## Choosing the order after binding
+
+In [this family](order-five-j.pdf#page=307), the minimum is
+**6,853** at three slots and **more than 2^578** at four.
+These are lower bounds on the unrestricted maximum. The proof
+gives the exact maximum over the permitted orders in (OR2).
+
+For example, one exit in the three-name construction must now
+serve both orders of the other two names A and B. One order
+needs the sequence `BBB A BBB A BBB A BBB`. Interchanging A
+and B gives the other. The [common test](order-five-j.pdf#page=311)
+comes before the choice, so all these calls must already be
+available in a single sequence. Together they need at least
+twelve As and twelve Bs. Four copies of `BBB AAA` contain both.
+This raises the minimum for that list from 66 to 75.
+
+The [word lemma](order-five-j.pdf#page=308) gives the worst
+length over any number of pair orders. The
+[order requests](order-five-j.pdf#page=310) let the second field of
+a pair select the order after its first field has been used.
+The [matching construction](order-five-j.pdf#page=312) embeds
+each required sequence in a shortest common one and ignores
+the unused positions on each branch.
+
+| Names at three slots | Requests | Exact minimum | Reversed orders rejected |
+| ---: | ---: | ---: | ---: |
+| 1 | 13 | 4 | 2 |
+| 2 | 89 | 17 | 24 |
+| 3 | 538 | 75 | 189 |
+| 4 | 2,864 | 330 | 1,213 |
+| 5 | 16,660 | 1,522 | 7,995 |
+| 6 | 78,072 | 6,853 | 41,273 |
+
+The [program](both_orders.py) checks the source of the answer
+on all these rows after decoding. It checks the combined
+typed equations through three names. Forcing both choices to
+take the same order fails there. For s names, (OR6) gives
+[the growth rate](order-five-j.pdf#page=314) as
+4^s times (¾ log base 4 of s plus a bounded term).
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1218,9 +1260,10 @@ python3 -B both_codes.py
 python3 -B both_capacity.py
 python3 -B both_three_codes.py
 python3 -B both_series.py
+python3 -B both_orders.py
 ```
 
-[Checks at 31b7bd4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/31b7bd43cb251375b4ba5e2c694d1cd9748c319b) use the existing term constructors, type checker,
+[Checks at 3958da4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3958da468b9085e43f2e06dba5ba895182d35f96) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1246,6 +1289,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Choosing the order](both_orders.py) | 551 families of words. Through six names, the largest example has 78,072 decoded rows with 41,273 reversals. Combined equations through three names. |
 | [Delayed switches](both_series.py) | 42,648 rows on six decoded names. Four combined equations, 1,800 interleavings, ten counts and the open sequence of 575 tests. |
 | [Three exits after packing](both_three_codes.py) | 42,626 decoded rows with 22,192 reversed orders at 4,095 calls. Direct terms, observer sources and three combined equations through 63 calls. |
 | [Packing capacity](both_capacity.py) | All feasible arity multisets through three slots, with all full probes through four slots and a mixed example at four. |
@@ -1744,6 +1788,34 @@ in first-field order. The projection is the installed field.
 The reviewers checked the revised arguments and found no
 counterhistory. I added their requested details on the next
 unread address, the full spine and the actual right argument.
+
+The clean Python 3.12.5 run at [3958da4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3958da468b9085e43f2e06dba5ba895182d35f96)
+checked (OR1) on 551 small families, with independent minima
+on 45 of them. A further 450 seeded families and 240 tests
+of component embeddings passed. An early test with two
+four-name orders caught an incorrect placement of the shared
+letter in the program. It now inserts the unshared parts
+of both words before that letter. All embeddings are checked.
+
+For (OR2) the six-name run took 70,103,372 head steps on
+the positive decoded rows. The longest took 49,150. At
+three names the 538-row equation passed on closed and open
+answers. It rejected the reversed order, spare and repeated
+choice controls. The largest of those five runs took
+18,751,163 steps, below the 36 million limit. No new Lean
+result or independent kernel check is claimed.
+
+An independent AI review challenged the common word in the
+lower proof. Normalization uses the encoder once on free
+names before inserting any request. At the one written
+test, all earlier binders used in any of its branches are
+free together. The revision now proves this for their union
+and checks all six readings in (OR5). The reviewer checked
+the repair and found no remaining counterhistory. A separate
+AI review checked the word lemma, including overlap savings
+and the gap after the fourth round. The text now removes
+the empty and one-order cases explicitly before dividing
+the remaining rounds into fours.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

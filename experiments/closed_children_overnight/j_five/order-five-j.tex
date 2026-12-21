@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/31b7bd43cb251375b4ba5e2c694d1cd9748c319b/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3958da468b9085e43f2e06dba5ba895182d35f96/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -54,8 +54,8 @@ paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With three
-binary slots we force $4\,099$ calls on a branch,
-and with four at least $2^{576}+5$. We classify all two-slot inputs. Six calls
+binary slots we force $6\,853$ calls on a branch,
+and with four more than $2^{578}$. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,7 +9234,7 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
-  2^{\mathcal B_m}-1+D(\mathcal B_m-1)\le\Delta_m\le H(U_m\to o)-1
+  R(\mathcal B_m/2,\mathcal B_m-1)\le\Delta_m\le H(U_m\to o)-1
  \quad(m\ge3).
 \]
 Here $\mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j}$.
@@ -9263,10 +9263,9 @@ $67$ and $16\,777\,237$ at three and four slots.
 In (W3)--(W4) a further request on each
 switch and a common test on the last group
 raise these to $68$ and $16\,777\,238$.
-For the codes in (BC1) and (TC1)
-use delayed switches in (SC1), with
-$D$ as defined there. The upper bound
-uses the general word argument. At two slots
+Add codes (BC1), (TC1), delayed switches (SC1)
+and several orders to obtain $R(s,n)$ in (OR2).
+The upper bound uses the general word argument. At two slots
 we prove the sharp result
 \[
                           \Delta_2=7.
@@ -32938,6 +32937,972 @@ equation with open, closed and
 incorrect answers. The argument
 for arbitrary answers uses (SC3)
 and the comparison at (SC4).
+
+\subsubsection*{Several orders chosen after the calls are bound}
+\label{sec:ordersafter}
+
+There is a further increase in the
+minimum. A test of an earlier mate
+will select the order of the later
+names. We require the selection to
+come \emph{after} a test at which
+the calls for every order must
+already be available. Thus we can
+use the shortest common supersequence
+problem
+in the lower bound. We give both
+the exact cost for each choice of
+orders and the maximum over those
+choices.
+
+\paragraph{Theorem.}
+Use $m\ge3$, $1\le s\le \mathcal B_m/2$
+and the codes of (SC1). For $t\ge0$
+and $h\ge1$ put
+\[
+ \begin{split}
+ t&=hk+u,\qquad 0\le u<h,\\
+ L(t,h)&=\sum_{i=1}^{t}3\cdot
+                 4^{t-1-\lfloor(i-1)/h\rfloor}\\
+       &=h(4^t-4^{t-k})+
+       \begin{cases}
+           3u4^{t-k-1}&u>0,\\
+           0&u=0.
+       \end{cases}
+ \end{split}                                                   \tag{OR1}
+\]
+For $a=0,\ldots,s-1$ let $t_a=s-1-a$.
+Allow at most $h_{ar}$ orders at
+exit $r$ in group $a$, where
+\[
+ h_{00}=2,\qquad h_{ar}=4^a\quad\text{otherwise}.
+\]
+In the lists defined below use any
+$n$ of the $2s-1$ delayed letters of
+(SC1). The maximum over these lists
+of the minimum number of calls on
+a branch is
+\[
+ \boxed{\quad 3s+\sum_{a=0}^{s-1}\sum_{r=0}^2
+       L(t_a,h_{ar}) + D(n).\quad}                             \tag{OR2}
+\]
+Here $D$ is the function in (SC1).
+In particular the six names at
+three slots now force $6\,853$ calls.
+The increase comes entirely from
+the orders, without counting visits
+during evaluation. As before we
+allow arbitrary solutions. The upper
+bound concerns the lists specified
+in this construction.
+
+\paragraph{The words to be fitted together.}
+One order is a permutation $\pi$ of
+$t$ different names. Write its
+alphabet as the $Y,X$ pair at each
+name, keeping the pairs together.
+Use all increasing lists of symbols
+as in (TC1), in postorder with
+children increasing. Omit the
+empty list, and at every other
+list print the name of its last
+symbol. Write $W(\pi)$ for this
+word. In particular
+\[
+ W(\varnothing)=\epsilon,\qquad
+ W(c\pi)=(W(\pi)c)^3 W(\pi).
+                                                               \tag{OR3}
+\]
+Indeed adding one initial symbol
+puts a copy of the word for the
+remaining symbols on either side
+of that symbol's name. Do this
+twice. Thus $|W(\pi)|=4^t-1$,
+and the $j$th name of $\pi$ occurs
+$3\cdot4^{j-1}$ times, counting
+from one. For example $W(AB)$ is
+$BBB\,A\,BBB\,A\,BBB\,A\,BBB$.
+
+Given up to $h$ such words, let
+$\ell$ denote the length of a shortest
+word containing each as a subsequence.
+The embeddings may share positions.
+For each particular order family,
+use its $\ell_{ar}$ in the corresponding
+summand of (OR2) in place of
+$L(t_a,h_{ar})$. We will prove that
+this gives the exact minimum for
+that list.
+
+\paragraph{Lemma (worst choice of orders).}
+The largest possible $\ell$ over
+nonempty families of at most $h$
+orders on $t$ names is $L(t,h)$.
+
+\begin{proof}
+For $t=0$ every word is empty.
+For $h=1$ there is just one word,
+of length $4^t-1=L(t,1)$. Now take
+$t\ge1$ and $h\ge2$, so $t-k\ge1$.
+Pad any shorter list with duplicate
+orders to make $h$ of them. This
+does not change $\ell$. For the lower
+bound, reserve $k$ distinct names
+at the end of each order, with
+all $hk$ reserved names different.
+In $u$ of the orders put a different
+remaining name just before the
+reserved part. Complete each order
+arbitrarily. Count the occurrences
+of each name in the order reserving
+it or placing it next to the reserved
+part. These requirements add, giving
+(OR1). If $k=0$ this just requires
+each name to come last once.
+
+For the upper bound we need to
+respect the positions, not just
+the multiplicities. Split every
+order into its first $t-k$ names
+and its last $k$. By (OR3) its
+word consists of
+\[
+            d=4^{t-k}
+\]
+copies of the word for the last
+$k$ names, separated by the
+successive single letters of the
+word for the first $t-k$. Call
+each copy a block in this proof
+of the lemma only. Its length
+is $b_*=4^k-1$, possibly zero.
+We arrange $d$ rounds, one block
+per order per round. Here $d$ is
+a multiple of four.
+
+\emph{Sharing blocks with common names.}
+Join two orders in a graph when
+their blocks have a common name.
+Take a connected component of $v\ge2$
+orders. Let $e$ be the excess of
+$vk$ over the size of the union
+of their sets of block names.
+We show that its $v$ blocks in
+one round fit into a single word
+of length at most
+\[
+                          v b_* - e - v.                      \tag{OR4}
+\]
+For each $j=1,\ldots,k$ keep only
+the names of ranks $j,\ldots,k$
+within each block order, so each
+kept name has at least $3\cdot
+4^{j-1}$ occurrences in its block.
+Let $G_j$ be the new intersection
+graph on these $v$ vertices, let
+$c_j$ count its components including
+isolated vertices, and let $n_j$
+count its nonisolated vertices.
+As the first remaining rank in
+each block is deleted, the excess
+drops by at most $n_j$. Indeed
+removing a name used in just that
+block does not change the excess.
+There is just one deletion per
+block. At the end the excess is
+zero. Thus
+\[
+                 e\le\sum_j n_j,\qquad
+                 n_j\le 2(v-c_j).
+\]
+
+Build a spanning tree using the
+edges of $G_k$ first, then of
+$G_{k-1}$, and so on, adding edges
+whenever they connect different
+components. By the end of stage $j$
+the selected edges form a spanning
+forest for $G_j$, with $v-c_j$
+edges. Give an edge added at stage
+$j$ weight $3\cdot4^{j-1}$. Its
+ends share that many copies of
+one letter. In any traversal with
+parents before children we can
+insert a child's block, matching
+those copies to its parent's
+already embedded ones. Between
+matches just insert the unmatched
+parts of the child's word, keeping
+all earlier embeddings. The total
+saving is at least the sum of the
+edge weights,
+\[
+           3(v-1)+
+           \sum_{j=2}^k 9\cdot4^{j-2}(v-c_j).
+\]
+For $v\ge3$ this is at least
+$v+\sum_j n_j$, since $3(v-1)\ge2v$
+and $n_1=v$. For $v=2$ it suffices
+as well if $e=1$. If $v=2$ and
+$e\ge2$, among the
+shared names one has rank at
+least $\lceil e/2\rceil$ in
+\emph{both} orders. Indeed fewer
+than $e$ names are excluded by
+the two initial parts of length
+$\lceil e/2\rceil-1$. For $e\ge3$
+the weight $3\cdot4^{\lceil e/2\rceil-1}$
+already exceeds $e+2$. For $e=2$
+and common letters $A,B$, both
+words contain $AABB$ as a
+subsequence, in either order of
+their letters in the permutation.
+At the earlier of these two names
+in (OR3), there are three copies
+of it separated and surrounded by
+words each containing at least
+three copies of the other. We can
+therefore save four. This proves
+(OR4).
+
+\emph{The separating letters.}
+Place the component words in
+the same order in every round.
+For each nonsingleton component
+append to its word the next required
+separating letter of each of its
+orders, if any. This uses at most
+$v$ extra positions, already paid
+for in (OR4). Every order in this
+component now has an embedding.
+
+For the singleton components keep
+their blocks in full. A separating
+letter of such an order never
+belongs to its own block. If
+present in a different component's
+block, it occurs between the
+singleton's two consecutive blocks,
+in this round or in the next.
+We only have to insert names
+absent from \emph{all} blocks.
+Call their set $Z$. With $E$ the
+sum of the excesses $e$, we have
+$|Z|=t-(hk-E)=u+E$.
+
+For each singleton the last name
+of its first $t-k$ names is
+required in the first three gaps
+of each four rounds, by (OR3).
+Only in the gap after the fourth
+can it require a different name.
+Group the singletons consecutively
+by this last name. For $z\in Z$
+having such a group, insert one
+$z$ at each of these three places
+in every four rounds.
+\begin{enumerate}
+\item Just after its group in
+round one.
+\item At the end of round two.
+\item Just before its group in
+round four.
+\end{enumerate}
+This supplies all three gaps
+for the group. A singleton earlier
+in the order can read $z$ in
+the gap after round four from
+the third insertion. One later
+in the order can read it there
+from the first insertion of the
+next four rounds. At the end
+there is no further gap. If
+$z$ has no group, put it at
+the end of round four. Coincident
+insertion points may be put in
+any order. These rules also work
+for empty blocks, regarding their
+positions as cuts in the chosen
+order.
+
+This costs at most $3d/4$ per
+missing name. The full length is
+at most
+\[
+  d(h b_*-E)+\frac{3d}4(u+E)
+  \ \le\ h(4^t-4^{t-k})+\frac{3d}4u=L(t,h).
+\]
+In each gap each order needs
+only a single letter, so the
+embeddings just described coexist.
+This proves the lemma.
+\end{proof}
+
+For example, use the two orders
+$AB$ and $BA$. The maximum is
+$24$. Four copies of $BBB\,AAA$
+contain both words. There must be
+at least twelve of each letter.
+With five names and two orders
+the maximum is $1\,968$. Take
+the two reverse orders, putting
+the same name in the middle.
+Here $k=2$, $d=64$. Two blocks
+of length 15 per round need only
+three further copies of the middle
+name per four rounds.
+
+\paragraph{List for (OR2).}
+Use the separate names, the short
+encoder and the group indices of
+(TC1) and (SC1). The changes concern
+the order of the later pairs,
+the earlier groups and one field
+on exit 0. Number names from zero.
+For an earlier group $c<a$ the
+fields on the spine are $x_{i_c}$
+and $y_{k_c}$. We will use their
+mates $y_{i_c},x_{k_c}$ as follows.
+A bit is a direction $d$, specified
+in the reading $+rd$ at the field
+on the spine. Thus the first test
+goes right, leaving the chosen bit
+as the direction at its mate.
+
+\begin{description}
+\item[Exits 1 and 2.]
+Use the $2a$ bits for all those
+earlier fields, in group order,
+$x$ then $y$. Give every earlier
+name the two resulting readings.
+\item[Exit 0.]
+Omit the bit at $y_{k_{a-1}}$
+if $a>0$. Use $r\text{-}$ there,
+except for the boundary guard
+specified below. Add a bit $d$
+at $x_i$ of the \emph{current}
+name $a$ using $+ld$.
+Read $i=i_a$, $q=q_a$, $k=k_a$.
+Here $x_i$ turns left, leaving
+$d$ at $y_i$.
+\end{description}
+Thus the full set of bit strings
+has size $h_{ar}$. It suffices to
+use any fixed subset of the bit
+positions, setting unused ones to
+right. At each exit assign an order
+of names $a+1,\ldots,s-1$ to every
+resulting bit string. Repetitions
+of orders are allowed. The alphabet
+in that order uses both symbols
+of each name, $Y$ then $X$.
+These choices are independent for
+different groups and exits.
+
+Here are all requests on the separate
+names. As usual the letter $X$ of a
+name specifies its first field $x$,
+and $Y$ its second field $y$. The
+indices just used to describe the
+bits refer to the intended tests.
+The requests themselves give only
+supplies at the names.
+\begin{enumerate}
+\item Include 1, 3 and 7 of (Q5) as
+in (TC1), with strict mismatch on
+all earlier names and $DD$ later.
+For each string on exit 1 take
+2 and 4, and on exit 2 take 6
+and 8, with the indicated earlier
+readings and $RR$ later.
+\item For $a>0$ include the boundary
+request on exit 0 with all bits
+right. Replace the omitted reading
+at $a-1$ by $!r$. Take
+$({+}lr,{+}ll)$ at $a$ and $RR$
+at all later names.
+\item For each exit and bit string
+take the requests of (V5) as in
+(TC1) in the indicated alphabet.
+Use exactly the earlier readings
+given above. On the order request
+from the preceding boundary at
+exit 0 with $a>0$, change the
+omitted reading to $!r$. On this
+exit omit the $B'_0$ root request
+and use the following column in
+place of column 0 of (V5).
+\[
+ \begin{array}{c|c|c|c|c|c|c}
+  &F&B&M&C&A&P\\\hline
+  X & +ld & +ld & +ld & +ld & +ld & +ld\\
+  Y & l\text{-} & !l & l! & l{+}lr & +ll & +ll
+ \end{array}                                                    \tag{OR5}
+\]
+Here $d$ is the current bit. Include
+empty self on 0. On 1 and 2 it
+is already 2 and 8 for that string.
+All skipped-symbol orders use the
+new order of names.
+\item Use stop and the indicated
+switch and delay requests in (SC1).
+On a switch at $a$ change the
+readings of all \emph{earlier}
+names to $({+}rr,{+}rr)$. Later
+names still have strict mismatch.
+\end{enumerate}
+In the last group we need no
+earlier bits since there is just
+the empty order. Use only right
+bits there. Each request is still
+productive.
+
+\paragraph{Lower bound.}
+Open an arbitrary answer \emph{once},
+by substituting the same $\mathcal E_0$
+with all $A_c$ free. Normalize,
+hoist in preorder and prune as
+for (TC3), before inserting
+\emph{any} request. The expression
+$\mathcal E_0$ contains no order
+choices or bits. Thus there is
+one open syntax tree, one hoisted
+prefix and one map $\rho$ on its
+indices for the whole list. The
+change of supply with the bits
+is a substitution for the free
+$A_c$ only. Congruence and the
+hoisting argument give the required
+successes in this one pruned tree. A first reading $+rd$
+in a group before $a$ always
+installs the pair $R,\widehat d$
+in first-field order. A later
+demand at the mate is therefore
+a projection, including on a
+replay after the first has been
+rebuilt. The initial path lemma
+allows this projection to go
+\emph{either} way. For fixed
+bits all comparisons sharing
+that reading see the same direction
+at that position. Use the same
+observation for $+ld$ in (OR5).
+
+\emph{A common test before any choice.}
+The tests $x_i$ and $y_q,y_k$
+at each group are at the same
+written positions for all its bit
+strings. Indeed use 1 to force
+$x_i$ on the rightmost path, 3 to
+bar a later name and the mate on
+its left, and 7 for the analogous
+exclusion on its right. Before
+$y_q$ on the left and $y_k$ on
+the right, 2 and 6 respectively
+bar a second first $x$. No mate
+of an earlier name is possible
+on these initial segments, by
+the strict mismatches on 1, 3
+and 7. Thus these controls fix
+the very same syntactic occurrences
+and preorder indices, even before
+looking at physical positions.
+All earlier firsts go
+right, even when they install
+different bits. This is also why
+requiring strict mismatch on
+these three requests is important.
+
+The comparisons of 2 with 4 at
+fixed bits, and of 6 with 8, are
+unchanged. An earlier mate here
+can turn left but does so in both
+requests of the comparison. In
+particular on 4 the call at
+$y_i$ must precede return at
+$x_q$. On 6 the call at $y_k$
+must precede return at $y_i$.
+The boundary request calls at
+$x_i,y_q$ before its return at
+$x_{k_{a-1}}$. Indeed the first
+$y$ of that earlier name has
+already occurred at $k_{a-1}$.
+Its mate would have failed on
+3 and a fresh such $y$ would
+repeat the guard. Hence (TC4)
+holds both for the preorder
+indices and for their physical
+images.
+
+\emph{One ordered family below this test.}
+Fix an exit and its bits. Use
+$t_{r,S}$ as in (TC5) for its
+alphabet, keeping the bit string
+implicit. We claim (TC5)--(TC6)
+in \emph{both} orders. We give
+the modifications to the path
+comparisons for these inequalities.
+
+On a witness up to the first $z$
+an earlier bit field and its mate
+have the same effects on all the
+comparisons. On exit 0 the omitted
+field, if read first, always
+disables its mate in the witness.
+In the comparison guarding there
+the first such field is the one
+at $k_{a-1}$, and another first
+would repeat the guard. A use
+of the other field of that name
+as a first installs its own bit
+as usual. This covers either order
+of use in a fresh block.
+
+At exits 1 and 2 use the two root
+comparisons as in (V6). At exit 0
+the only change is that a first
+$x$ at $a$ and its mate are now
+allowed. Their readings agree
+in each of $F,B,M,C,A,P$ of
+(OR5), checked separately in the
+upper bound below. They
+turn left and in direction $d$
+respectively. This includes fresh
+copies and does not require the
+mate to be tested at any particular
+place. The root request $B$ still
+bars another first $y$ before $z$,
+since the witness bars the mate
+of the guard at $q$. Thus the
+induction with the shorter witnesses
+in (V6) still gives the prescribed
+first tests $t_{r,S[v]}$ through
+$z$, in their chosen order. A
+witness bars every intervening
+mate at a later name by its dash.
+
+For $S=Uz$ with $U$ nonempty, use
+self and late for $U$ as before.
+At an earlier bit or a current
+$x$ of (OR5), an intervening test
+or its mate has the same direction
+on self, late and parent. At the
+other current firsts $F$ still
+puts a dash on the mate. The
+first possible return on self is
+still at the mate of the last
+symbol of $U$. For $U$ empty on
+exit 0, $B$ guards at $q$ and
+$M$ has its bare hit at $x_q$.
+A new first $y$ at $a$ would
+repeat the guard. A first $x$
+and its mate have the common
+reading already described. Until
+$x_q$ any mate at a later name
+would fail on $M$. Hence $C$
+on parent must call at $x_q$
+under the guard at $z$. The
+cases of empty $U$ on 1 and 2
+use the original comparisons
+with the same earlier bits.
+This proves the parent comparison
+in every case. The order tests
+reach the actual call at $z$ with
+the specified guard, by the
+witness comparison. In (OR5)
+both $A$ and $P$ install the same
+first $y$ direction as $F$ and
+a witness never visits its mate
+before $z$. None of these changes
+introduces a save or a changed
+turn. Thus return at the guarding
+mate gives precisely the surviving
+use required by (TC3). This proves
+the claim.
+
+\emph{A common sequence in each interval.}
+For each exit let $j$ be the
+preorder index of its root, namely
+$q,i,k$ on exits 0, 1, 2.
+Use the common test $y_q,x_i,y_k$
+respectively. Every nonempty
+$S$ for \emph{every} string of
+this exit has $t_{r,S}<j$ in
+preorder by the parent comparison.
+Each such index has a test strictly
+below the indicated common test.
+Indeed the witness goes through
+that test on the way to its exit.
+Our common-prefix comparison gives
+the same written path up to that
+test on every string, whatever the
+number of replays. In particular
+the first possible earlier bit
+read as a mate, and on exit 0
+the reading of the current bit,
+lie beyond the common test.
+
+Here is the simultaneous form of
+(BC5) that we need. Fix a surviving
+test $J$ at index $j$ and let $U_J$
+be the set of all $u<j$ having a
+surviving use below $J$, in the
+union of \emph{all} its branches.
+Before hoisting, take the subterm
+starting at that very test. There
+is one such occurrence since pulling
+out calls by preorder keeps separate
+indices and pruning only deletes
+and contracts. Each indicated use
+was originally below this occurrence.
+Its binder is either on the path
+to $J$ or between $J$ and that
+use. The second case would put the
+binder strictly after the binder
+of $j$ in preorder. Hence the
+first case holds simultaneously
+for every $u\in U_J$.
+
+In particular the slots from
+\emph{all} these binders are free
+relative to that one subterm.
+At the visit producing its head
+the width lemma places every one
+of these pairs in the same vector
+of current tuples. That vector
+has at most one pair at each
+physical position, with a fixed
+free name $A_c$ for its binder.
+Equivalently, two different indices
+in $U_J$ at one physical position
+would require two completions of
+that position on the ancestor
+path, with a use of the first
+still free after the second. Its
+pair has already been erased.
+Thus $\rho$ is injective on
+$U_J$ and each occupied position
+in this set has a unique name.
+This does not require injectivity
+on the entire open term.
+
+Apply this fact with $J$ the
+common test above. Each witness
+identifies a written test in the
+one pruned tree. Substitution of
+its supplies certifies the path
+to this occurrence. The use counted
+is that occurrence, with its source
+in the normalized tree on free
+names, never a copy created by
+evaluating the supplies. Thus every
+nonempty index of every string
+belongs to $U_J$. The strings can select
+different subsets or even the same
+binder via different uses. They
+cannot change the name at a
+position in this set. A fresh
+exposure below a selector could
+use an old physical position,
+but would have a new preorder
+index greater than $j$ and so
+cannot be any of these indices.
+
+The physical inequalities put
+these positions in the corresponding
+open interval of (TC4), strictly
+between consecutive endpoints.
+For each fixed string their order
+is postorder by (TC5)--(TC6).
+Hence listing the names at the
+occupied physical positions in
+increasing order gives one word
+containing \emph{all} the required
+$W(\pi)$ as subsequences. The
+interval must have length at
+least $\ell_{ar}$ in interior
+positions. This proof would not
+follow from distinctness on each
+string separately.
+
+Add the three root positions per
+group. The stop comparison (SC4)
+still gives $D(n)$ further positions
+above $\rho(k_{s-1})$. Indeed on the
+two switch detours use 2 and 4 or
+6 and 8 with all earlier bits right.
+An earlier mate can now pass right.
+On replay the records $(R,R)$
+are expressly allowed in the
+induction for (SC4). The last
+name is still mismatched on a
+switch at any earlier name.
+Delay and stop themselves are
+unchanged. This proves the claimed
+lower bound for each list.
+
+\paragraph{Upper bound.}
+Choose a shortest common word in
+each interval, and fix an increasing
+embedding of each $W(\pi)$ into it.
+Bind its positions in word order
+followed by its root. Use the same
+successive intervals and spine as
+in (TC1). The root of every exit
+has its original name $a$. Under
+each exit test the bits on the
+indicated mates, in the order
+given above, with the current
+bit last on exit 0. Skip earlier
+bits fixed to right. Always test
+the current bit on exit 0, even
+if fixed. At an unused branch
+put $b$. On each
+resulting branch put (V10)--(V11)
+for that order, using the embedded
+indices. On exit 0 remove $y_i$
+from both columns of (V11), going
+straight to $x_q$ since $y_i$ has
+already selected the bit. In the
+last group make the two changes
+of (SC1), using its sequence of
+$n$ letters. Use (BC4) with the
+short encoder on the ordinary
+calls, and the sequence construction
+on the last part only.
+
+Here are checks on this common
+term. On passing an earlier
+group its $x_{i_c},y_{k_c}$ are
+read as firsts at distinct blocks.
+Whenever the mates are needed as
+bits these calls install their
+two projections. The omitted
+field at $k_{a-1}$ on exit 0 is
+not used as a bit. Its mate is
+reserved for the boundary return
+at $B$ of (V11). At the current
+group on exit 0 a call at $q<i$
+can reset $i$. Replaying $x_i$
+reinstalls $L,\widehat d$, also
+under a guard at $q$, because
+$i>q$. Thus the selector $y_i$
+passes as prescribed. These
+calculations hold on every
+restart up to the respective
+stops.
+
+After selection, unused positions
+in the word are ignored. All
+inequalities of (V11) hold on
+the selected embedding. For
+clarity check all six cases of
+(OR5) at exit 0. The calculation
+of $+ld$ at $i$ above applies
+to all six. Its bit has already
+been read before entering the
+alphabet.
+\begin{description}
+\item[$F$.] The first $y$ at $q$
+installs $L,D$ in first-field
+order. A witness hits at $z$.
+Nonempty self and late return at
+the last selected mate. Parent
+with a nonempty prefix takes the
+other branch at that mate into
+$T$. None needs $x_q$.
+\item[$B$.] The guard at $y_q$
+leaves its pin at $x_q$. With
+literal alphabet turns, including
+the prescribed turn at the last
+selected mate if present, the
+request returns at $x_q$. This
+includes empty self.
+\item[$M$.] The reading $l!$
+at $y_q$ sets $L$ and the bare
+hit at $x_q$. All symbols are
+skipped as firsts. The next test
+$x_q$ gives that hit.
+\item[$C$.] For parent of an
+immediate child, $l{+}lr$ at
+$y_q$ leaves a real call at
+$x_q$. After the guard at $z$
+this call keeps $y_q=L$ and
+sets $x_q=R$. Both the call at
+$q$ and the rebuild of $i$ are
+above the pin by postorder. The
+right turn at $x_q$ enters $T$
+and the mate at $z$ returns.
+\item[$A$.] On an order from
+the preceding boundary the omitted
+earlier field is $!r$, just as
+on the boundary control itself.
+It carries no bit. The two left
+projections installed at $q$ lead
+through $x_q$ into $W$ and back
+to the boundary pin, or directly
+to that pin at $B$ of (V11) on
+the empty control. All new calls
+here are younger than the pin.
+\item[$P$.] On a skipped-symbol
+order the same left projections
+lead into $W$ and back to the
+guarding mate. The $+ll$ at
+$y_q$ is installed before that
+guard. If $q$ must be rebuilt
+under the guard it is younger
+by postorder, as is $i$.
+\end{description}
+Columns 1 and 2 have
+only acquired the prescribed earlier
+projections. On a switch the detour
+in one of these columns takes the
+all-right bit string. On delay the
+last group has no earlier selector
+tests, so the mate holding the pin
+is reached in its chain as before.
+The path for stop is unchanged.
+The sequence costs $D(n)$ as in
+(SC1). The total number of calls
+on a branch is therefore the
+claimed sum with $\ell_{ar}$.
+Taking the independent maxima
+by the lemma gives (OR2).
+
+\paragraph{Example at three slots.}
+With three names take the two
+orders $12,21$ on exit 0 of
+group 0. Put the choice on
+$y_{i_0}$, after $x_{i_0}$ and
+$y_{q_0}$ have turned left.
+The 24-letter word above with
+$A=1,B=2$ serves both branches.
+Exit 0 uses this word followed
+by $q_0$. Exits 1 and 2 use
+15 letters each followed by their
+roots. Thus the first group takes
+$25+16+16=57$ positions. Add
+twelve and three for the other
+groups. Five switches cost three
+more positions by (SC1), giving
+75 in total. The lower proof
+would lose the extra nine if the
+choice could precede $y_{q_0}$.
+
+With six names the table lists
+the lengths \emph{without} the
+three roots.
+\[
+ \begin{array}{c|c|rrr|r}
+    a&t_a&r=0&r=1&r=2&\text{with roots}\\\hline
+    0&5&1968&1023&1023&4017\\
+    1&4&768&768&768&2307\\
+    2&3&144&144&144&435\\
+    3&2&24&24&24&75\\
+    4&1&3&3&3&12\\
+    5&0&0&0&0&3
+ \end{array}
+\]
+This gives $6\,849+4=6\,853$.
+At four slots the same calculation
+with 288 names gives more than
+$4\cdot 2^{576}$.
+
+\paragraph{Growth.}
+Write $R(s,n)$ for (OR2) with
+$m$ understood. Uniformly for
+the indicated $s,n,m$ as $s$ grows,
+\[
+                 R(s,n)=
+        4^s\left(\frac34\log_4 s+O(1)\right).                 \tag{OR6}
+\]
+Indeed put $b_0=\lfloor\log_4 s\rfloor$.
+For $a<b_0$ and $h=4^a$ the
+upper estimate $h4^{t_a}=4^{s-1}$
+for each summand differs from it
+by at most $4^{s-1}4^{-\lfloor
+t_a/h\rfloor}$. For large $s$
+we have $t_a\ge s/2$, so the sum
+of the relative errors is bounded
+by the convergent sum of
+$4^{1-4^j/2}$ over $j\ge1$.
+Changing $h_{00}$ costs at most
+another $O(4^s)$. For $a\ge b_0$
+use $L(t_a,h)\le 3t_a4^{t_a-1}$
+and sum the geometric bound to
+get $O(s4^{s-b_0})=O(4^s)$. The
+roots and $D(n)\le n$ satisfy
+the same estimate.
+
+With $s=\mathcal B_m/2$ and
+$\gamma=\sum_{j\ge1}2^{-j}\log_2 j$
+this implies
+\[
+           \Delta_m \ \ge\
+           \left(\frac{3\gamma}{8}+o(1)\right)
+             2^m\,2^{\mathcal B_m}\qquad(m\to\infty).
+                                                               \tag{OR7}
+\]
+Indeed $2^{-m}\log_2\mathcal B_m$
+is the partial sum through $m$.
+The asymptotic equality in (OR6)
+is only for this family.
+
+\paragraph{Checks of the orders.}
+The \pinref{both_orders.py}{program}
+checks the embedding construction
+on $551$ small families. For $45$
+of these it also computes the exact
+minimum by the ordinary recurrence
+on the tuple of unread suffixes.
+At each step try each next letter
+of a nonempty suffix and remove
+it once from the front of all
+suffixes beginning with it. This
+suffices because matching a letter
+at its earliest opportunity cannot
+impair any later match. The
+resulting maxima agree with (OR1).
+A further $450$ generated families
+and $240$ tests on the blocks
+of (OR4) check the embeddings.
+
+For (OR2) choose disjoint final
+parts as in the lemma. Use at most
+$t_a$ different orders for $t_a>0$.
+This suffices since the sum in
+(OR1) has reached its maximum
+by $h=t_a$. Take just enough bits
+for these orders and repeat orders
+at the remaining bit strings. At
+three slots the program obtains
+\[
+ \begin{array}{c|r|r|r}
+    s& \text{requests}&\text{order reversals}&
+                          \text{minimum}\\\hline
+    1&13&2&4\\
+    2&89&24&17\\
+    3&538&189&75\\
+    4&2\,864&1\,213&330\\
+    5&16\,660&7\,995&1\,522\\
+    6&78\,072&41\,273&6\,853
+ \end{array}
+\]
+It checks the source of each
+success after open conversion.
+Reversing the indicated indices
+on the order, parent and boundary
+requests and on 4 and 6 loses
+the corresponding request. At
+$s=1,2,3$ it also checks the
+actual combined equations in both
+the open and closed conventions.
+At $s=3$ forcing the same order
+for both values of the first
+selector fails. The arguments
+for the common positions and for
+the maximum over all orders are
+ordinary proofs.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
