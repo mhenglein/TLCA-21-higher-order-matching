@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/bb5157f1c48f7214cab20bce78ea3d89ca57ab10/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/df3ba7c522e41908f654de440a86a0416032d787/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9234,17 +9234,19 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
- 2m!+2+D_m\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
+ 2m!+3+D_m\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
  \quad(m\ge2).
 \]
 Here $D_m=\sum_{3\le j<m,\,j\ {\rm odd}}m!/j!$.
-The lower bound comes in three steps.
 The five rows of (F) force $2m!$.
 An ordered test for the last group adds two
 in (B+). In (BD) we add $D_m$ earlier calls
 using the delay argument for one-sided slots.
-Thus for $m=2,3,4$ there are lists of minimum
-$6,14,54$, respectively. At two slots
+The stricter mismatch rule in (BS)
+retains one more call in the final group. For some grouped lists
+(G7), (G1--4) and (G8) give exact maxima.
+Thus for $m=2,3,4$ there are lists of
+minimum $7,15,55$, respectively. At two slots
 we prove the sharp result
 \[
                           \Delta_2=7.
@@ -21284,6 +21286,2430 @@ sources, and the equation of Section~\ref{sec:real}
 at depth $54$, including the reversed order
 as a negative control. These finite checks
 do not supply the lower bounds.
+
+\subsubsection*{Why the seventh call does not simply carry over}
+\label{sec:tagseven}
+
+Suppose we want to replace the last group of
+(BD) by the fifteen requests of (B7).
+Two effects matter. The way a mismatch is
+handled can change the minimum, and the last
+delay can preclude any solution at all.
+
+\paragraph{Two rules for a tag.}
+Let $\tau$ be a word of $m-2$ distinct
+letters from $[m]$, with $m\ge2$.
+Write $x<y$ for the omitted letters.
+Use each two-slot supply $U$ of (B7)
+with the following change. At input $c$
+start at $C_{\varnothing}$. For a word
+$w$ of the distinct letters seen so far,
+stop the recursion at $\tau$ with
+\[
+        C_\tau =
+        U(\lambda X\,Z.c[\tau:=R,x:=X,y:=Z]).
+\]
+In this expression every tag coordinate
+gets $R$ at every application of the
+new callback. We call a block at completion
+\emph{ready}. A test of $x$ or $y$ in
+a completed block is \emph{active}, even
+when this reads a projection. Use the
+following two rules up to completion.
+\begin{itemize}
+\item In the first rule a mismatch skips
+the entire block as in (F). At a proper
+prefix of $\tau$ put $R$ on seen letters.
+On the next expected letter put $K_2 C_{wj}$
+with $j$ that letter, and on every other
+unseen letter put $K_2(c\,R^m)$.
+Use $c$ on these fields to form $C_w$.
+Call the resulting list $S_\tau$.
+\item In the second rule continue counting
+letters after a mismatch. At any reached
+word other than $\tau$ put
+\[
+       C_w=c[F_1,\ldots,F_m],\qquad
+       F_j=\begin{cases}
+           R & j\in w,\\
+           K_2 C_{wj} & j\notin w,\ |w|<m-1,\\
+           D & j\notin w,\ |w|=m-1 .
+          \end{cases}                                             \tag{S}
+\]
+Call this list $S_\tau^*$. A mismatch
+still goes right, but the last new letter
+in its block would fail.
+\end{itemize}
+Every supply is productive at both levels.
+In particular the rule in (S) uses all
+letters seen in the current creation of
+the block, which may include letters seen
+on a different branch.
+
+\paragraph{Theorem.}
+The minima are
+\[
+ \delta_m(S_\tau)=
+ \begin{cases}
+   7 & m=2,\\
+   6 & m\ge3,
+ \end{cases}
+ \qquad
+ \delta_m(S_\tau^*)=7 .                                          \tag{T6--T7}
+\]
+For either rule and a nonempty tag, in
+every successful pruned prefix at least
+two distinct blocks have completed the tag
+on the common rightmost path before the
+first active query. One is the block of
+that query, the other has a strictly smaller
+binder index. Moreover the lower bounds
+count only indices which have not mismatched
+on the path strictly before this query.
+
+\begin{proof}
+The empty tag gives (B7). For either rule
+one may put the test of the tag just inside
+each of the seven binders of that tree.
+Use right continuations and spare left
+children. More generally, write $L_\tau(U)$
+for either tagged supply constructed from
+any two-slot $U$. For any $M(x,y)$ with
+the tag names fresh, take the callback
+\[
+ c_M=\lambda\vec f.\,
+ f_{\tau_1}\,b\,(\cdots(f_{\tau_t}\,b\,
+           M(f_x,f_y))\cdots),\qquad t=|\tau|.
+\]
+Insert the two slots by simultaneous
+substitution after freshening the
+binders of $M$. Then
+\[
+              L_\tau(U)\,c_M
+            =_\beta U(\lambda x\,y.M(x,y)).                     \tag{R7}
+\]
+Indeed at prefix length $j<t$ the first
+$j$ letters project right and the next
+constant field discards both arguments
+and returns the next call. At completion
+all $t$ project right. This calculation
+is open in all the earlier variables and
+in $U$. In particular the callback given
+to $U$ is the same under both lambdas
+of a mate. Substitution of an actual
+ground argument in a save commutes with
+this conversion. No later pin is captured.
+Induct from the innermost binder using
+(R7). This gives the original computation
+on seven blocks for all fifteen requests.
+
+For the literal tree used in the script
+move the younger binders out across these
+tests by Lemma~\ref{lem:uniform}. For
+a right continuation $Y(\lambda\vec v.N)$
+and a left spare, for example, replace
+$f\,b\,(Y(\lambda\vec v.N))$ by
+$Y(\lambda\vec v.f\,b\,N)$, with the
+new block fresh for $f$. After an older
+assignment, a projection gives either
+the same continuation or the spare by
+productivity. A constant field gives its
+value by the same law, including after
+shift. This is equality on tests and so
+holds under the surrounding binders by the
+logical relation. Repeat in order to get
+all seven tag tests at the start of the
+terminal tree.
+
+\paragraph{Six calls when a mismatch skips.}
+Use the binder order
+$h,i,k,u,a,s=0,1,2,3,4,5$.
+Write $z_j(T)$ for the whole tag at block
+$j$ in order, with right continuations
+to $T$ and left spares. In the brackets
+of (B7) set
+\[
+\begin{aligned}
+ P&=x_h([x_k],[y_h]),\qquad
+ A=y_i[[x_k]],\qquad B=x_k[[y_i]],\\
+ V&=y_u\big(y_h(x_u[[y_i]],[y_i]),
+             x_a(x_s[[y_a]],y_a[[x_u]])\big),\\
+ W&=x_a\big(z_u(x_u([y_i],[x_s])),
+             x_u(b,y_a[[x_k]])\big),\\
+ T&=x_i\big(y_k(P,A),y_k(y_s(z_u(V),W),B)\big).
+\end{aligned}
+\]
+Prepend $z_h,z_i,z_k,z_a,z_s$ in that
+order. In particular $u$ is omitted
+from this initial chain.
+
+On row 6 the first right turn at $x_a$
+encounters $x_u$ before \emph{any} letter
+of the tag on this block. It skips $u$.
+The change at $y_a$ keeps this skip
+since $u<a$. Now $z_u$ and its following
+$x_u$ project right. On row 3 the first
+turn at $x_a$ is left. Its $z_u$ instead
+completes the tag, so $x_u$ is active
+and turns left. The same index $u$
+is also needed for a $y$-first test
+in $V$ on a direct left entry.
+
+Here is a reduction of the upper check
+to one tag letter. In a tree with one
+extra slot $z$ per block, expand it to
+\[
+ (l,r)\longmapsto
+      f_{\tau_1}\big(l,f_{\tau_2}(l,\ldots
+                   f_{\tau_t}(l,r)\ldots)\big),
+       \qquad t=|\tau|.
+\]
+Equivalently apply the tagged supply to
+the callback which gives the three-slot
+callback $C$ the fields $f_x,f_y$ and
+this function. Write
+\[
+\begin{aligned}
+ W_0&=C[R,R,R],\qquad A_0=U(\lambda X\,Z.C[X,Z,R]),\\
+ Q(v)&=C[K_2 W_0,K_2 W_0,K_2v].
+\end{aligned}
+\]
+The composite is $Q^t(A_0)$. At every
+proper prefix both $x,y$ skip, and in
+the expansion the first unseen letter
+returns the next call irrespective of
+its arguments. At completion the expansion
+projects right. This proves the formula
+by backwards induction.
+
+At each level, $Q$ is the identity or
+constant on observations. Indeed normalize
+it on a fresh ground name. This name at
+the head gives the identity, another
+ground name gives a constant, and a
+guard has fixed observation by the
+open-name argument of (D7). Hence
+$Q^t$ and $Q$ agree at every positive
+length. This holds for every denotable
+callback, also after shift. The logical
+relation gives the same observations
+in the entire witness, including saves.
+This argument applies to the indicated
+expansion of a slot. We impose no such
+restriction on an arbitrary tree below.
+
+For one letter, bind the six blocks
+and normalize the fifteen terms with
+$b,g$ abstracted. In
+\pinref{both_tag_seven.py}{the typed check}
+all give $\lambda b\,g.g(\lambda p.p)$.
+Moving $z_u$ to the initial chain and
+removing its later tests loses exactly
+rows 6 and 9. This also holds for all
+tags at three and four slots and the
+two tags tested at each of five and six.
+
+\paragraph{The common initial path.}
+Take an arbitrary successful pruned prefix.
+In the rest of the proof the letters for
+indices refer to this prefix. We use both
+rules, distinguishing them only where
+necessary. In an unfinished block keep
+the prefix reached, a skip, or in (S)
+the mismatched word. A fresh segment test
+either fails or replaces the tested
+position by a right projection. Follow
+that child and update the record. At a
+completed block use the first turns and
+mates of (B7), with their literal flags.
+
+More precisely, distinguish the written
+index from its current creation. Each
+installation has its own callback with
+older assignments. At an unfinished
+installation keep the actual ordered
+word $w$ in this creation. A projection
+preserves it. A new demand at $j$ replaces
+$C_w$ by $C_{wj}$ in (S) unless it fails.
+In the first rule make the corresponding
+advance or skip. The prefix of a mismatched
+word is never removed by extending it.
+At a ready block keep $\tau$ and the
+pair record of (B7), including the first
+field, its current turn, the exact pending
+mate and any instantiated argument of
+a save. A switch updates this record
+at its own index, leaves earlier records
+intact and gives every later index a
+new creation with empty word. This is
+a rule for the current trace. When a
+ground subterm is copied the copies
+carry their own substitutions, with
+no mutable record shared between them.
+
+For justification apply the first-demand
+argument of Section~\ref{sec:fullsix} with
+all untested positions open as in (B+).
+A segment call replays to the first demand
+on an untested letter, putting $R$ there
+and substituting its new fields throughout
+the continuations. At completion the
+remaining pair is exactly the two-slot
+call above. A genuine change at a mate
+goes back to the root, keeps older records
+and resets all strictly younger ones,
+including their segments. For row 15 an
+actual ground argument is saved at the
+two applications of the mate. It is
+returned only on demand at the changed
+mate, with its original assignments.
+No new save occurs at a segment step.
+
+A new segment call at an older block
+cannot survive under a younger pin.
+At an untested position the field is
+$D$ or a constant returning a call.
+Its callback and the fields for that
+call were available before the pin,
+and the actual arguments are ignored.
+It cannot return that pin. This applies
+even to the last step \emph{into} a
+ready block. That step demands a tag
+coordinate, not the eventual literal
+$x$ or $y$. Under (S) an older mismatched
+block can thus use only its recorded
+letters throughout the interval protected
+by this pin. There are at most $m-1$ of
+them. Under the first rule a completed
+skip projects right everywhere.
+
+\paragraph{A mismatch before the first active query survives on both arms.}
+Let $P_0$ be the common path strictly
+before the first active query. All steps
+there go right, and some such query is
+necessary to reach a guard. Mark for each
+index $r$ the word $p_r$ of its letters
+on $P_0$. An index is \emph{excluded} if
+$p_r$ has already diverged from $\tau$.
+The following invariant applies in both
+children of the first active query, at
+\emph{every} later address reached in
+the comparisons. At an excluded index the
+current creation has skipped, or in (S)
+its word extends $p_r$. In particular no
+occurrence of that index in either child
+can become ready. For a nonexcluded index
+we require just that the letters of $p_r$
+still project right. Its later tests may
+be different in the two children.
+
+Here are the induction steps. State the
+invariant just after traversing $P_0$ and
+between demands beyond it. At a root
+restart use the auxiliary assertion after
+each prefix of $P_0$: retained indices
+still satisfy the full invariant, and
+each recreated index has performed the
+segment steps of just that prefix.
+\begin{enumerate}
+\item On the initial traversal each block
+is new. At a marked position a reset block
+takes the same segment step as initially,
+since its earlier positions here are the
+same in order. A retained block projects
+right there. Indeed extension, skip and
+completion preserve all recorded letters
+as right projections, and a change to an
+active pair never changes a tag letter.
+There is no active position on this part
+of the path, including on replay. This
+proves the auxiliary assertion and restores
+the full invariant before any choice of arm.
+\item Beyond $P_0$ a projection passes its
+assignments to the selected child. A new
+segment step substitutes in the entire
+continuation, including copies in the two
+children. It can only extend a word or skip,
+never delete a divergence. In (S) a demand
+on a new letter at length $m-1$ would fail.
+An active demand without a restart can only
+be at a nonexcluded index and preserves
+its tag projections. These facts apply
+also to a literal first turn.
+\item A change at $j$ retains all indices
+below $j$ and the tag of $j$, and installs
+the suffix anew \emph{at the root}. Thus
+the first step of the induction applies.
+A fresh creation cannot begin its scan
+inside a side branch. In the first-demand
+calculation which suppresses a replay,
+the very same prefix has been traversed
+by substitution, so suppression does not
+give another way into a child.
+\end{enumerate}
+To spell out why a change of branch
+cannot circumvent this induction,
+let $T$ be the entire written tree
+and $N_j$ the suffix of prefix binders
+ending in $T$ after binder $j$.
+An actual restart has the form
+\[
+  (\lambda\vec f_j.N_j)
+       [Y:=u,\vec f_{<j}:=\vec\theta_{<j}]
+       \ \vec\theta'_j .
+\]
+This holds also when the new tuple
+contains a saved ground argument, by
+contracting the two applications of
+the mate first. It installs new tuples
+for $r>j$ over the whole $T$. Until
+a saved return is used, these and
+the retained assignments are the
+only source of head fields. In
+particular, writing $T=F(A,B)$,
+the two children after a substitution
+$\theta$ are $A\theta$ and $B\theta$.
+At a segment demand reduce with its
+untested coordinates still free as
+above. The composition law for
+substitution gives $A\theta'$ and
+$B\theta'$ at that node with the
+new tuple throughout both expressions.
+Induction down the marked path thus
+puts the updated tuple into every
+surviving copy, including the two
+children at its end. No call in a
+child binds another tuple locally.
+It either uses these substitutions or
+has the restart form just displayed.
+A change of direction can select a
+different occurrence only after this
+same induction down $P_0$. This proof
+also covers restarts before any guard.
+It needs no lower bound on $j$.
+
+In particular two occurrences of the same
+index in sibling subtrees need not agree
+on their later words. Both inherit the
+marked prefix, or recover it on the next
+scan. A save is made after $P_0$ and
+copies the assignments at its capture.
+As in Section~\ref{sec:fullsix} the lower
+comparisons stop no later than the first
+attempt to return a saved argument. We
+need no identification of its stored
+assignments with the then current ones.
+
+In counting active indices we may therefore
+disregard excluded blocks throughout. In
+comparing runs keep their actual records
+separately. A test there takes the same
+right child on any two surviving runs,
+even if it is a projection in one run and
+a new call in the other. Such a call is
+a first demand, updating the word without
+changing another turn. The exclusion needs
+the mismatch \emph{on} $P_0$. For example
+the mismatch at $u$ in the six-block
+construction occurs only in a later arm,
+and gives no such exclusion.
+
+\paragraph{Deleting every excluded block at once.}
+\label{sec:tagdeletion}
+There is also a direct calculation that
+does not stop at a saved return. Let
+$S$ be \emph{any} nonempty list at
+one tag, with productive two-slot cores.
+Use either rule, allowing fixed penalties
+at other tags. Given a successful pruned
+prefix of length $D_0$, take $P_0$ up to
+but excluding the first active query,
+as above. If no such demand exists,
+take the whole path for now. The
+calculation below rules this out.
+Let $B$ be the set of indices
+mismatched on $P_0$. Delete all their
+binders and replace all their tests in
+the entire tree by the right children.
+The resulting prefix still solves $S$.
+In particular
+\[
+                        D_0\ge |B|+\delta_m(S).                 \tag{DEL}
+\]
+
+First evaluate $P_0$ symbolically. For a
+fixed row put $u_w=\lambda c.C_w$, with
+$u_\tau$ the ready rule and the skip state
+interpreted as $\lambda c.c\,R^m$.
+Keep a possibly different $u_{w_r}$ at
+each index $r$ in the prefix, initially
+the given supply everywhere. A productive
+core has long form starting with the
+callback. Thus all these supplies drop
+out on a constant callback by beta
+conversion, also with free names. To see the head
+claim, a ground head other than $c$
+in the body of $\lambda c.N$ would
+be $b$ or $g$. Neither can give the
+inside hit on the constant $p$.
+Consequently any run of consecutive
+residual binders with a body $V$
+independent of their fields contracts
+to $V$. Induct on the length of the
+run, contracting the innermost binder
+first. This is a conversion with all
+older fields still free. Thus it holds
+after any assignment to them, including
+assignments containing saved expressions.
+
+Suppose the remaining tree has head
+$f_{r,j}(A,B')$. If $j$ was seen at $r$ or its block
+has skipped, every tuple supplied to this callback
+has $R$ there, including calls inside the
+core, so continue with $B'$. Otherwise,
+at a nonactive step let $h$ be the
+callback at $r$, leaving all earlier
+fields free. The first call of $u_{w_r}$
+to $h$ supplies at $j$ the constant
+$K_2(u_{w'}h)$ for the next state $w'$,
+or $D$. After the two applications of
+this constant the younger binders have
+constant body and drop out. This yields
+$u_{w'}h$ or $b$. The latter cannot
+occur. All remaining older binders
+would also drop out by this induction
+with $V=b$. Reaching a leaf before a
+first active demand has the same effect.
+Since every path is finite, this proves
+existence of the first active demand
+for any such nonempty list. Its address
+is independent of the two-slot cores. In $u_{w'}h$ every
+application of $h$ has $R$ at $j$.
+Thus replace the tree by $B'$ and the
+supply at $r$ by $u_{w'}$, with exactly
+the original younger binders in $h$.
+These are conversions under all the
+older binders. They prove by induction
+that deleting the written part $P_0$
+and using the residual supplies gives
+the same term up to conversion.
+
+Each excluded residual is below
+$Q=\lambda c.c\,R^m$ at both levels.
+Prove simultaneously for each mismatched
+word $w$ that $u_w\le_v Q$ at $v=0,1$.
+Fix any $t\ge v$ and any denotable
+callback $c$ there. It suffices to
+consider $c\,R^m$ missing. All proper
+extensions still mismatch. By backwards
+induction on the remaining letters,
+$u_{wj}c$ misses for each permitted
+extension. This ground term also misses
+at every level later than $t$, since a
+before term cannot supply the inside pin.
+Thus $K_2(u_{wj}c)\le_t R$ on arbitrary
+arguments. The same holds for $D$, including
+a penalty or the last unused letter.
+Seen letters give $R$ itself. By
+Lemma~\ref{lem:relation}, $c$ on this
+tuple misses, proving the induction.
+A completed skip gives $Q$ itself.
+
+Increase all excluded residuals to $Q$.
+This preserves hits, also through earlier
+binders, arbitrary copies and saved
+arguments, by the same lemma. Indeed
+apply its substitution clause to the
+whole remaining prefix before any
+more contraction. At this stage
+each written binder occurs once, with
+one residual supply. Replace each
+excluded supply occurrence by a
+separate fresh variable, assigning
+that residual on one side and $Q$
+on the other. We compare functions
+of the callback. The lemma quantifies over
+all related assignments under each
+abstraction. Nothing requires that
+different copies see the same arguments
+or later residual words. In a partially
+expanded expression each physical
+occurrence of a mismatched residual
+can equally be treated separately,
+using the comparison for its own word.
+Expanding
+$Q$ deletes exactly these binders and
+selects right at their tests. Now do
+the first calculation on the original
+tree with these indices deleted from
+the start. Its initial path is $P_0$
+with just their positions removed. Every
+other subsequence is unchanged. It gives
+exactly the same remaining expression
+as the preceding increase to $Q$,
+up to renaming. This proves (DEL).
+
+\paragraph{Two completions before the first active query.}
+The first active query is $x_i$.
+If it were $y_i$, rows 1 and 7 would
+force a fresh active $x_j$ on its right
+as in (B8), with $j>i$ by row 7. Rows
+2 and 7 would now both turn right.
+They exclude both fresh heads, $y_j$
+loses on row 7 and $x_i$ on row 2 would
+call across the younger guard. The
+intervening segment steps agree since
+there has been no switch.
+
+After $x_i$ the next active queries are
+$y_q$ on the left and $y_k$ on the right,
+by rows 1 and 14 on the left, 2 and 7
+on the right. Every nontrivial segment
+step from $x_i$ to either query is above
+$i$, as are $q,k$ themselves. Indeed on
+the left row 1 already holds a pin at
+$i$ and on the right row 2 holds one
+there. There has been no save or switch
+on either interval. Inactive right
+projections can occur anywhere.
+
+At $y_q$ right the next active query
+is $y_i$ by rows 1 and 10. At $y_k$
+right it is $x_k$ by rows 2 and 7.
+All nontrivial segment steps on these
+two short paths are above $q,k$
+respectively by rows 10 and 7. As in
+(B8), the indices $q,k$ may coincide.
+
+Suppose no block below $i$ is ready
+at the end of $P_0$. Compare rows 14
+and 15 on the left at $x_i$ and then
+left at $y_q$. Row 14 has its pin at
+$q$. Before $x_q$ only fresh active
+$x$ turns can intervene among active
+tests. A first $y$ would repeat the
+guard, and the mate of any first $x$
+has a dash. The $x$ on row 14 is
+literal, so one must check which older
+blocks are ready. Each block below
+$i$ still has its record from $P_0$
+by the comparison with row 1. A proper
+segment there cannot advance under the
+pin at $q$, even if it is only one
+letter short. A mismatch cannot become
+ready. Thus on this interval too there
+is no change below $i$. Row 15 follows
+the same turns to $x_q$, since no
+$x$-first mate has yet acted.
+
+The switch at $q$ on row 15 enters its
+guard and takes $y_q$ right. It still
+meets $y_i$ next among active fields.
+The new steps of the short right path
+were all above $q$, hence reset. At
+older indices an earlier right segment
+projection is still right. No extra
+active turns from the left search were
+on this short path. At $y_i$ the save
+changes $x_i$ to right and resets all
+other indices above $i$. All indices
+below $i$ have just the records of
+$P_0$. Now at $y_k$ left the direct
+rows 13 and 8 force a first $Z$ mate:
+row 13 permits only $y$ first turns
+among active tests and row 8 excludes
+$y_i$. Row 15 follows them up to this
+mate. Its save at $i$ could return only
+at $y_i$. The $Z=l!r$ now repeats the
+guard. This contradiction proves that
+a block $h<i$ is already ready at $P_0$.
+
+\paragraph{The five indices.}
+At the left child of $y_k$ distinguish
+a direct left turn from a left turn
+after the switch at $x_k$. The latter
+occurs on rows 5, 6, 9 and 12. The
+right path to $x_k$ has no other active
+head and all its nontrivial segment steps
+disappear at the switch. On the way
+from $x_i$ to $y_k$ retained segment
+letters stay right and reset ones recover
+their positions. Thus up to the first
+active head after $y_k$ left the inactive
+steps agree on the two entries.
+
+On the switched entry rows 5 and 12
+force an $X$ mate before any $Z$ mate.
+At $x_k$ row 5 would lose. At any other
+$Z$ mate row 12 would repeat the guard.
+Every new test is above $k$ on row 12,
+including the first $X$ mate $y_a$,
+since $r{+}rl$ calls again. At the
+first active head after $y_k$ left,
+direct rows 13 and 8 exclude a fresh
+$x$ and $y_i$, and row 5 excludes
+$x_k$. Hence it is a fresh $y_s$,
+with $s>k$. On row 12 this is followed
+by a fresh $x_a$ and then $y_a$ with
+no switch in between. In particular
+$s\ne a$ since $x_s$ would be a $Z$
+mate. The count is now
+\[
+           h<i<k,\qquad k<s,\quad k<a,\quad s\ne a .
+\]
+These are five indices outside those
+disregarded on $P_0$. The conclusions
+apply at any length. We use row 6 on
+this same switched entry, up to $y_a$,
+with initial $x,y$ directions both right.
+
+\paragraph{Why five cannot suffice.}
+Suppose only these five remain. On the
+switched entry the active route from
+$y_k$ to $y_a$ is precisely
+$y_s,x_a,y_a$. No other fresh test
+is available by row 12. On row 3
+the short left-arm route to $y_i$
+has changed $x_i$ to right under its
+guard, leaving no extra record below
+$i$. Row 3 then makes the switch at
+$k$. Its $Z$ is that of row 6. Thus
+it first turns left at $x_a$ after
+$y_s$ right. Row 6 first goes right
+at $x_a$, then changes it to left
+at $y_a$ under a guard.
+
+Here is the induction comparing the
+two left turns at $x_a$. Start after
+the switch at $k$ on row 3 and after
+the switch at $a$ on row 6.
+Block $h$ was ready at $P_0$ and has
+not been used actively. An active use
+there loses on row 6. Blocks $i,k$
+are already complete and give right
+at $x_i$ and left at $y_k$ on both
+runs. Their tag letters project right.
+Up to $x_a$, row 3 is taking the
+switched entry for the first time.
+It reads all tag letters of $a$ on
+this route, since $k$ reset $a$.
+On row 6 these same letters now
+project right. If $s<a$ its record
+on row 6 was retained at the change
+at $a$. It is a completed tag with
+$y_s=R$ as first field. Row 3 repeats
+the tag and installs this same turn.
+If $s>a$ both runs start $s$ afresh.
+Before the displayed $x_a$, the
+queries on $s$ along this route are
+just its tag followed by $y_s$, with
+no mate. Induction over these positions,
+including the right steps at disregarded
+blocks, therefore takes both runs to
+$x_a$ left. At this point all five
+indices have completed their tags.
+
+For each further demand keep the
+following data. Blocks $h,i,k,a$ have
+the described turns or are ready ($h$).
+Row 3 has its pin at $i$ and row 6 at
+$a$. The mate $y_i$ repeats the guard
+on row 6, and $y_a$ repeats it on row 3.
+The final call at $k$ would lose the
+pin on row 6. The record at $s$ agrees
+in the two computations. For $s<a$
+any genuine new call there would lose
+the pin on row 6. For $s>a$ a change
+or final call there installs the same
+fields by the identical $Z$ instructions
+and resets none of the five indices.
+Replay then starts at the same root.
+Every available projection at these
+indices agrees. At a disregarded block
+use the separate words of the two runs,
+following right on both sides. A
+strict failure at length $m-1$ is
+excluded by success, including after
+a reset. This exhausts the induction.
+No successful continuations can part,
+yet row 3 needs $y_i$ and row 6 needs
+$y_a$ to return their pins. This proves
+the minimum six for a skip.
+
+\paragraph{Keeping seven calls by testing the remaining letter.}
+\label{sec:strictseven}
+For the rest of the proof use (S) and
+assume at most six indices remain.
+On rows 6 and 9 take the switched entry,
+then the change at $a$ to $x_a=L$.
+Compare up to the first final mate,
+meaning the mate after its turn has
+already changed in this creation.
+All ordinary first turns, changes,
+segment tests and resets agree.
+A final $X$ loses on row 9, so the
+first final mate must be a $Z$.
+On row 6 it calls with projections
+under the pin at $a$, so is above $a$.
+
+\paragraph{What can be read under the pin at $a$?}
+Older means strictly smaller in binder
+order. Just after the change at $a$
+on row 6 consider any older index
+other than the changed $k$. Its record
+is still as it stood on the way to
+$y_a$. No guard has previously been
+entered, and no other mate has yet
+acted. On this row $X=r!l$ and
+$Z=rl{+}ll$. There are four cases.
+\begin{enumerate}
+\item A proper prefix permits its own
+letters, all right. Every extension
+would call across the new guard, losing
+the pin, even at the last tag letter.
+\item A mismatch permits just its
+recorded letters, all right. A new
+letter either calls across the guard
+or meets $D$ at length $m-1$.
+\item A ready unused pair permits its
+tag letters. Neither first field is
+literal on row 6. Either first demand
+would call across the guard.
+\item A ready used pair permits its tag
+and its first field, all right.
+The pending mate after $x$ would
+enter a second guard. After $y$ it
+would call across the guard, ignoring
+both arguments.
+\end{enumerate}
+At the exception $k$, $y_k$ projects
+left and the pending final $x_k$ calls
+across the guard. These conclusions
+persist throughout the successful
+continuation. A change at an older
+index is impossible by these cases,
+and a younger change retains the records.
+The terminal $y_a$ returns the pin.
+In particular an older record other
+than $k$ can supply at most $m-1$
+distinct letters under this pin,
+\emph{in total over all subsequent scans}.
+
+Compare row 6 after this change at $a$
+with row 3, which changed at $i$ and
+has taken the switched entry at $k$.
+Start at the root on each restart.
+The path up to $y_s$ is fixed, with
+$x_i$ right and $y_k$ left. The segment
+letters before $y_s$ follow their
+recorded turns or re-establish their
+prefix on reset. On the first replay
+up to $x_a$ the earlier route on row 6
+is likewise restored. All earlier first
+turns on that route are unchanged.
+If row 3 reaches $x_a$ on the same
+route its first $x_a$ is active and
+turns left. It has made the same
+tag tests at $a$ as on the original
+switched entry, since $k$ reset $a$.
+As above, the short left-arm detour
+of row 3 has left no extra record
+below $i$. To see why no earlier
+field of $a$ can intervene here,
+consider the address of the first
+$x_a$ on the switched entry. Before
+that address all uses of $a$ on
+this route are tag letters. They
+are right projections after the
+change at $a$ on row 6 and the
+same right steps when rebuilt on
+row 3. At $i,k$ all tag coordinates
+project right in both runs. Neither
+of these rows has a save or a literal
+turn. The first-demand rule of
+Section~\ref{sec:fullsix}, applied
+with the segment substitutions of
+Section~\ref{sec:tagseven}, exposes
+no head from the older substitutions except
+the field demanded at the current
+node. Thus induction up to this
+address can stop early only for a
+different demand at another index,
+which we examine next.
+
+We detail the comparison since mismatches
+can otherwise make this count false.
+Here is the precise alignment used
+on the fresh suffix. Index records
+in each run by the written binder and
+the number of recreations since its
+specified starting reset. Match the
+initial creations above $a$, other
+than the distinguished $s$, just
+after the two different starting
+resets. In both runs these creations
+are empty since $k<a$. At the same
+address a first segment demand on an
+aligned record extends both words
+by the same letter or fails, a
+projection advances to the same child,
+and a first $y$ gives both the same
+turn and the same pending instruction.
+The two $Z$ readings coincide through
+their final calls. A common change at
+$j$ restarts both at the root and
+pairs the next creations at each
+index $>j$, resetting just those
+records. A common final call with two
+projections uses this same rule.
+This proves by induction that each
+such pair of records agrees through
+all its creations until a first $x$
+in a ready unused pair or a difference
+outside this suffix. We compare
+instructions and addresses. Older
+slots may have different closed terms.
+The replay rule proves the step under
+those distinct substitutions.
+An attempted loss of a pin cannot
+occur in two successful runs.
+
+Until a difference use the same written
+node on both runs. Compare the current
+instructions only where they are read.
+\begin{itemize}
+\item The mate of $i$ loses on row 6.
+After the common left turn at $x_a$
+the mate of $a$ loses on row 3. The
+call at the mate of $k$ would lose
+the pin on row 6. At $s$ both records
+start with $y$ taking the right turn.
+Every reset of $s$ reaches that same
+first field. Each change there is
+identical since the $Z$ instructions
+are the same.
+\item Below $k$, except at $i$, the
+records cannot have made extra progress
+on the switched entry by row 12. A new
+test there on row 6 would lose its pin.
+This includes the ready $h$, since row 6
+has no literal fields. The short detours
+through $x_k$ left no extra record below
+$k$ by row 7. Disregarded blocks can only
+go right on any successful continuation.
+\item At a further index $c>a$, distinct
+from $s$, all data start afresh on the
+change at $a$, just as on row 3 at the
+change at $k$. The two rows make
+identical segment steps and $Z$ tests
+there, with identical resets, until
+an active first $x_c$ is used. This
+includes the final call with projections
+following a $Z$ change.
+\item At a further index $k<c<a$,
+distinct from $s$, row 6 can retain
+extra information. It was acquired
+on the switched entry before $y_a$
+with no intervening mate. The only
+readable fields here on row 6 are
+projections. Indeed a new test would
+lose its pin, as would the pending
+$Z$ call, and a pending $X$ would
+repeat the guard. All these projections
+are right. On row 3 initial segment
+steps and first $y_c$ also go right.
+
+A first $Z$ change on row 3 at $x_c$
+would require \emph{all} tag letters,
+$y_c$ and $x_c$ to have been read.
+Since $k$ reset $c$ on row 3, these
+letters would all occur on the common
+trace, starting at the root after the
+two changes being compared. This is
+impossible on row 6. Its mismatched
+record has at most $m-1$ letters, a
+partial match has even fewer, and an
+active first field leaves its mate
+unusable. The pin at $a$ prevents
+a reset of $c$ throughout.
+
+Thus a first difference here requires
+an active first $x_c$ on row 3. In this
+event all tag letters and $x_c$ must
+be readable on row 6. In particular
+$y_c$ is \emph{not} readable there,
+even on another replay under this pin.
+\end{itemize}
+These cases give an induction up to the
+first different turn or incompatible
+demand. A difference is necessary since
+row 3 needs $y_i$ and row 6 needs $y_a$.
+We have counted exactly one further index
+$c>k$. If $c<a$ the letter count excludes
+$y_c$ on row 6 under the pin at $a$.
+If $c>a$, row 6 must use a fresh active
+$x_c$ after the change at $a$. Indeed
+until that use the steps there in the
+two runs are identical.
+
+\paragraph{Which way can the direct entry leave?}
+On row 6 there must be a $Z$ change at
+$s$ after the change at $a$. If $c<a$,
+only $s$ is available for the required
+final $Z$ above $a$. If $c>a$ and $s$
+never changes, the final $Z$ must be
+at $c$. But this would use $c$ as a
+$y$-first block after its reset at $a$.
+No reset could separate this use from
+the required $x$-first use. The only
+possible intervening index above $a$
+and below $c$ is $s$. Segment extensions
+are first demands, so cannot change an
+earlier turn. Consequently $s>a$ in
+either case.
+
+Take the direct entry on rows 4, 8, 11
+and 13. Up to its first $Z$ mate $x_t$
+there are only $y$-first active turns,
+with $y_i$ excluded by row 8 and fresh
+$x$ by row 13. The mate on row 13
+calls again, so $t>i$. Also $t\ne k$.
+Otherwise row 4 would change to $y_k=R$
+and meet the disabled $x_k$ on the
+short right path. Its nontrivial steps
+are above $k$ by row 7, hence reset.
+Thus $t\in\{s,a,c\}$.
+
+The change at $t$ on row 4 must lead
+to an $X$ mate. Row 11 follows it to
+that first mate. Another $Z$ mate would
+lose on row 4 at $t$ and repeat the
+guard of row 11 elsewhere. The $X$
+mate has to be above $t$ by the pin at
+$t$ and the actual call of $r{+}rl$
+there. Let its index be $v$. It cannot
+be $s$ even if $s>t$, since the route
+to $y_s$ always uses $y_s$ first.
+Furthermore, on the direct path
+\emph{through the first $y_t$}, the
+letters of $v$ can only be a prefix of
+the tag, with no other letter. Indeed
+$v$ will reset, and this part of the
+path is reproduced up to the changed
+turn at $t$. A mismatch here would again
+exclude it, as would an active $y_v$.
+There has been no active first $x$ on
+that part of the path after $y_k$.
+Before the required $X$ mate no further
+change can undo these facts.
+
+Suppose first $t=s$. Then $v=c>s>a$.
+On the change at $s$ on row 11, compare
+the right turn at $y_s$ with the switched
+entry up to $y_a$ on row 12. In both
+runs $x_i$ goes right, $y_k$ goes left
+and $y_s$ goes right. Block $c$ starts
+again. Any first $x_c$ takes the same
+right turn and the segment tests agree.
+If $y_c$ were first among its active
+fields, we could no longer use $c$
+for the required $X$ mate. There is
+no mate at $c$ on the path up to $y_a$
+in the switched entry. Thus this block
+cannot divert the comparison. At $a<s$
+all tag letters on this path must go
+right if the run survives. The path uses
+every such letter and $x_a,y_a$, in
+particular $x_a$ before $y_a$. A retained
+active $y_a$ makes $x_a$ a forbidden
+$Z$ mate, while a retained first $x_a$
+was impossible on the direct entry.
+A partial or mismatched record cannot
+pass all $m$ letters under the newer pin
+at $s$. A ready but unused pair there
+cannot make the first nonliteral call
+either. Hence $t\ne s$.
+
+It remains that $\{t,v\}=\{a,c\}$
+and $t<v$. Compare the first replay
+on row 6 taking $y_s$ left with the
+direct path just described, through
+$y_t$. Up to $y_t$ the latter uses
+only tag letters of $v$. They go right
+in the other run too if it survives.
+Before $y_t$ the block $t$ itself has
+only tag letters, also going right.
+There is no active mate yet on the
+direct path. An active test at $h$
+is impossible in this comparison.
+It is already ready on both runs and
+row 6 cannot call it under the pin at
+$a$. Disregarded blocks always go right.
+Induction on these positions takes
+row 6 to this very $y_t$.
+
+If $t=c<a$, row 6 cannot read $y_c$
+by the letter count. If $t=a<c$,
+it is about to read $y_a$. When no
+final mate has occurred yet, row 9 is
+still following it and loses there.
+Otherwise the first final $Z$ was
+at $c$, since $s$ is making its first
+change. Before that change, $c$ was
+$y$-first from its activation after
+$a$. It could not have reset since
+$a$, for the only possible intermediate
+switch would have been at $s$. Thus
+the comparison with row 3 was still
+in force up to this change. It remains
+so up to $y_t$. All intervening tests
+of $c$, even if now reset, are tag
+letters. Row 3 then loses at $y_a$.
+This last contradiction proves the
+strict lower bound of seven.
+\end{proof}
+
+\paragraph{Why moving the delay matters.}
+At $m\ge4$ use the \emph{right-only}
+delayed row number $n+1$ of (BD).
+It is a separate supply, independent of
+either tag rule. Its winning prefix is
+$d1$. At $d=v_{n+1}$ it returns
+\[
+  g(\lambda p.c[F_1,\ldots,F_m]),\qquad
+  F_1=K_2p,\quad F_m=D,\quad F_j=R\quad(j\in d).
+\]
+Its only special earlier rule, at $v_n$,
+is off this path. In isolation every
+proper prefix of $d$ passes. At $d$
+the new pin is still unread, so the
+response is a non-pass. The next letter
+$1$ gives a hit.
+
+For each written block $s$ whose
+rightmost subsequence begins with $d$,
+the position $a_s$ of $(*)$ is therefore
+the completion of $d$ there. These are
+absolute positions in the tree. Replays
+do not create new positions. The
+right-only row can visit that position
+many times, always via the same rightmost
+subsequence. If $r$ supplies the hit,
+$(*)$ places $h_r$, its completion
+of $d1$, strictly before $a_s$ for
+every other such block $s$. Thus no
+second written block completes $d$
+before the first $d1$.
+
+For either rule the first active query
+on the fifteen requests for $d$ must
+be $x_i$ with $x=1$, after two blocks
+have completed $d$. Thus replacing the
+last group of (BD) by these requests
+while keeping that delay makes the
+list unsolvable.
+
+\subsubsection*{A new lower bound at every arity}
+\label{sec:strictbound}
+
+One may keep the delays in (BD) and
+put seven calls at the end. Both the
+earlier four-call trees and the order
+of the delays have to change.
+
+\paragraph{Theorem.}
+For each $m\ge2$ there is a productive
+list whose minimum is
+\[
+                \boxed{2m!+3+D_m} .                            \tag{BS}
+\]
+The first values are $7,15,55,263,1569$.
+Only at $m=2$ do we identify this with
+the maximum over all solvable lists.
+
+\begin{proof}
+Use (B7) at $m=2$. Suppose $m\ge3$.
+Take all $m!/2$ tags and reserve the
+last two in this order:
+\[
+       d=(2,3,\ldots,m-1), \qquad e=(m,m-1,\ldots,3).
+\]
+The remaining tags precede them in
+any order. We call all groups except
+$e$ earlier, including $d$. Use the
+fifteen requests $S_e^*$ at $e$.
+
+\paragraph{The four tests.}
+For each earlier tag $\sigma$ use just
+$A,C,U,V$ from (F). Use (S), now
+activating its designated row at
+$\sigma$, and impose the following
+additional penalties. At the tag $e$
+and also, if $\sigma\ne d$, at $d$,
+put $R$ on seen letters and $D$ on
+both remaining ones. Thus the first
+$m-2$ letters always project right
+or install right turns. The next may
+activate a test, fail at a penalty, or
+install the last right turn in a
+mismatched record. In the latter case
+the remaining letter loses.
+
+Use the four-block tree (F) for each
+earlier group but remove the last
+$[y_i]$ on the rightmost path. Put
+the next group there. The part before
+it is therefore
+\[
+ x_i\,[y_i]\,\bigl(x_j\,[y_i]\,
+     (y_k\,[x_k]\,(y_h\,[x_k]\,\square))\bigr),
+              \qquad i<j<k<h .                                \tag{F$'$}
+\]
+Precede each first field by its own
+tag in that block. On the rightmost
+path \emph{no block of this group is
+used a full $m$ times}. On a later
+request each such block diverges from
+its expected tag and cannot reach a
+penalty. Its $m-1$ letters all go
+right and no further field there is
+needed. On a matching request the
+reductions of $A,C,U,V$ are exactly
+those of (F). In particular $V$ exits
+on the left at $y_h$. End with the
+seven-block tree for $e$. In group
+order this already gives a solution
+with $2m!+3$ calls before we add
+the delays.
+
+\paragraph{Where the fourth charge comes from.}
+On the rightmost path let $f_e$ be
+the first position with a block
+subsequence beginning with $e$ and
+one more letter. This event exists
+by the strict-tag theorem, since we
+need an active test. For the group
+$d$ use $f_e$ as a cutoff. For any
+other earlier group use the earlier
+of $f_e$ and the corresponding $f_d$
+(infinite if absent). On these groups
+the cutoff gives a penalty. We show
+that four distinct blocks must have
+reached their respective $\sigma x,
+\sigma x,\sigma y,\sigma y$ strictly
+before the cutoff.
+
+Use the proof of (F) until the second
+fresh $y$. We give the details of what
+replaces $W$. Initial segment steps
+on the rightmost path follow each block's
+subsequence. A recorded position projects
+right on the next scan, and a reset reads
+the same subsequence until a different
+turn. A step outside the activating tag
+can now additionally lose, which cannot
+help any of these successful runs.
+The first active head must be $x_i$
+since a first $y$ loses on $A$. On the
+left $A,C$ force $y_i$ before any other
+active test. All other changes on that
+search are above $i$ by the pin on $A$.
+After the switch on $C$ they are gone.
+On the right compare $C,V$. A fresh
+$y$ loses on $C$, and $y_i$ loses on
+$V$. They force another first $x_j$.
+On $V$ the $x$-first mates lose, so
+a fresh $y_k$ is compulsory. These
+tests all precede the penalty. On the
+left of $y_k$ compare $U,V$. Every
+intervening change is above $k$ by
+the pin on $U$, a fresh $y$ loses on
+$U$, and all $x$-first mates lose.
+Hence $x_k$ is reached and $V$ changes
+$y_k$ to right under its guard.
+
+After this change the earlier records
+are still those of the rightmost path
+and the later ones are fresh. Compare
+$V$ with any one of the fifteen
+requests for $e$. Until the cutoff
+that request takes only right turns.
+Regardless of the possible restarts,
+it has no active test before $f_e$.
+A rank-$m$ position of a block with
+prefix $\sigma$ there is impossible
+by (S). If the cutoff is $f_d<f_e$
+the same reasoning also works with a
+request for $d$: its first active field
+is at $f_d$ and any full block with
+prefix $\sigma\ne d$ before that event
+would fail. In both comparisons only
+the rightmost \emph{written} positions
+of the other request are needed.
+In particular the final mate
+$x_k$ of $V$ cannot occur on this
+path before the cutoff. On $V$ every
+first $x$ goes right, every $x$-first
+mate loses and every nonactive step
+goes right or fails. The penalty
+itself loses and a leaf cannot work.
+Therefore a further fresh $y_h$ is
+necessary strictly before the cutoff.
+It uses a different index. The three
+earlier first fields are met again on
+the same path in their own blocks if
+these reset. This proves the four
+charges without $W$.
+
+In particular $d$ gives four charges
+before $f_e$ and the first one is $d1$.
+Thus $f_d<f_e$. Every group other than
+$d,e$ has its four charges before $f_d$.
+The charges are disjoint by their distinct
+length-$(m-2)$ prefixes. All these
+$2m!-4$ blocks have mismatched before
+$f_e$ for the last fifteen requests.
+They remain non-ready by the induction
+on $P_0$. They may still extend a
+mismatched word, subject to (S).
+Hence $S_e^*$ requires seven more, proving
+the minimum $2m!+3$ already, including
+(BS) at $m=3$.
+
+\paragraph{The delays now end one group earlier.}
+For $m\ge4$ add the $2(n+1)$ stable
+and delayed rows of (BD), unchanged,
+where $n=D_m$. Their starts still end
+at $d$ and their last finish is still
+$d1$. They impose no such condition
+on the starts of $e$.
+
+Apply the order proof in (BD) to
+\emph{only} the charges before $f_d$.
+Each of those has rank $m-1$, is
+strictly after $f_n$ by delayed row
+$n$, and is in a block younger than
+$r_{n+1}$ by the same test (O) on row
+$n+1$. This includes the exception
+at $v_n$ since there are still two
+letters after $v_n$ to rank $m-1$.
+Hence none can be $r_1,\ldots,r_n$.
+The four charges for $d$ cannot be
+these indices either. The first $n$
+blocks in the delay order have already
+completed $v_j^+$ before $f_d$, of
+length at most $m-2$ and incompatible
+with $d$. Every $v_j^+$ contains $1$,
+so it is incompatible with $e$ too.
+Thus all $n$ are additional mismatches
+before $f_e$ and the last group still
+requires seven other indices. This proves
+the lower bound without requiring a single
+start of $e$ before its first active
+field.
+
+For equality use the initial chain
+of (BD) on indices $r_1,\ldots,r_n,r_{n+1}$
+in this binder order. Then bind the four
+indices for each group before $d$, the
+remaining three for $d$, and the seven
+for $e$, in that order. As in (BD), the
+first block of $d$ is $r_{n+1}$ and its
+tag is already read. Append the trees
+(F$'$) and the strict seven-block tree.
+Up to the first $d1$ the stable and
+delayed tests see exactly the same
+start and finish events as in (BD)
+with $e$ ordered last among its earlier
+groups, except that this whole group
+is now after $d$. The removed group
+was after every earlier start and finish
+other than $d1$. The other removed
+positions are the last mates of preceding
+groups, all of rank $m$. There are no
+new intervening calls, and all groups
+preceding $d$ are younger than $r_{n+1}$.
+Hence $(*)$ and (O) still hold. None
+of these tests needs a position after
+the first $d1$.
+
+For the other rows the chain uses at
+most $m-2$ positions per block and
+all these positions remain right
+on replay. Before reaching the group
+that must answer, every completed
+earlier tree uses only $m-1$ positions
+per block on its rightmost path and
+does not activate a penalty. On $C$
+for $d$, the change at $r_{n+1}$
+recreates those intermediate blocks
+under its guard. All are younger, and
+the same $m-1$ positions still pass.
+On the other three rows for $d$, the
+turns and returns are as in (F$'$).
+In particular the other new calls under
+a guard are always at younger blocks.
+The seven blocks for $e$ are all last,
+so any of their changes leave all the
+earlier records intact. This proves
+attainment and (BS).
+\end{proof}
+
+\paragraph{Example.}
+At three slots use $(1),(2),(3)$ in
+order. The rightmost path begins with
+the following eight pairs, each written
+in its own block:
+\[
+            12,\ 12,\ 13,\ 13,\qquad
+            21,\ 21,\ 23,\ 23 .
+\]
+On the last fifteen requests, any third
+letter in any of these blocks before
+the first $31$ would fail. The four
+tests for each earlier group leave
+the rightmost continuation free. At
+the end use seven blocks with tag $(3)$.
+This gives a minimum of fifteen on
+$8+15=23$ requests. At four slots
+use $d=23$, $e=43$ and the same
+preliminary chain as in (BD). This
+gives a minimum of $4+44+7=55$ on
+$10+44+15=69$ requests.
+
+\pinref{both_strict.py}{The strict-tag checks}
+cover all tags at two to four slots.
+Under rule (S) the six-block tree
+loses rows 6 and 9 at every positive
+length tested. The script also checks
+the sources and the single equations
+with $15,51,55$ calls, including open
+answers. The last two examples omit
+or include the delays, respectively.
+These are checks on the constructions.
+The lower bounds use the comparisons above.
+
+\subsubsection*{Exact maxima for lists grouped by their first letters}
+\label{sec:strictgroups}
+
+We can vary the requests in (BS).
+Here is an exact result with arbitrary
+two-slot supplies inside the groups.
+We specify which groups have mandatory
+tests. The proof uses those tests.
+
+\paragraph{One tag with no mandatory tests.}
+Use any one tag $\tau$ and (S). A list
+of lifts of productive two-slot supplies
+is solvable if and only if the underlying
+two-slot list is solvable. Its maximum
+finite minimum, over all such lists for
+this tag, is seven. To see the forward
+implication let $T$ be a solution over
+$Y_m,b$. The expression
+\[
+             T[L_\tau(Y_2)/Y_m]
+\]
+is an answer over $Y_2,b$. The wrapper
+contains no $g$ of its own. Substitution
+of each underlying supply recovers its
+test exactly, with fresh bound names.
+Take long normal form. We assert no cost
+inequality for this direction. Conversely
+lift a two-slot prefix binder by binder
+by (R7), with the same number of calls.
+These implications also hold with fixed
+penalties at other tags, and with the
+skip rule. For (S) the maximum now follows
+from (D9) and (T6--T7). For instance
+every proper sublist of $S_\tau^*$ has
+a solution on at most six blocks.
+
+\paragraph{Several tags.}
+Use $m\ge3$, the tags, penalties and order
+of (BS), and either omit all the delays
+or include the whole package of stable
+and delayed tests there. Write $n=0$
+or $D_m$, respectively. For $m=3$ take
+$n=0$. Require the four tests $A,C,U,V$
+in every earlier group. At each of these
+tags we may add \emph{any} list of
+productive two-slot supplies, lifted by
+the same rule with the same penalties.
+Use \emph{any nonempty} such list at $e$
+with no penalties there. In particular
+none of the fifteen final tests is required.
+
+\paragraph{Theorem.}
+The maximum of the finite minima in
+this family is
+\[
+                        2m!+3+n .                              \tag{G7}
+\]
+For solvability it is necessary and
+sufficient that the underlying list at
+$e$ be solvable and that each earlier
+row pass the following test. Use the
+readings $X,Z$ of
+Section~\ref{sec:twochains}, with the
+smaller omitted letter first. Retain
+the stars in forming the representatives
+but ignore them in reading the table.
+Require a guard somewhere. Use
+\emph{starts left} and \emph{starts right}
+for an initial direction before any
+guard, including the direction after
+$+$ or $@$ when that sign is initial.
+The four disjoint alternatives are
+\[
+\begin{array}{llr}
+ X & Z &\text{classes}\\ \hline
+ ! &\text{any}&73\\
+ !l\text{ or starts left, no final dash}
+     &\text{any}&721\\
+ \text{starts right}&!&34\\
+ \text{starts right}&!l\text{ or starts left, no final dash}
+     &295
+\end{array}
+\]
+In particular there is one largest set
+of $1123$ allowed two-slot classes at
+each earlier tag, for every solvable
+choice at $e$.
+
+In fact let $E$ be the list of
+\emph{lifted} final requests, with
+no earlier groups or delays. For
+every solvable list $S$ in the family,
+\[
+              \delta_m(S)=2m!-4+n+\delta_m(E).                \tag{GE}
+\]
+Thus (G7) is attained if all fifteen
+final rows of (BS) are retained. The
+last summand can also be one.
+
+\begin{proof}
+Substitution as for a single tag gives
+the test at $e$. It also shows that
+no individual row without a guard works.
+Use the representatives of
+Section~\ref{sec:twochains} throughout.
+They can replace the actual supplies
+inside each wrapper by the logical
+relation, in both directions. The split
+of $!lr$ into $!l$ and $!r$ for a fixed
+answer in (F5) applies here too. Apply it
+to the substituted two-slot answer for
+this tag, with the opposite star unchanged.
+
+Take any successful pruned prefix. The
+first active position $f_e$ on the
+rightmost path still exists by (DEL),
+applied to the nonempty list $E$. Before a
+first active test of its two-slot supply
+a request at $e$ can only follow segment
+steps to the right, lose at (S) or end
+with $b$. There is at least one such
+request. The proof of the four charges
+in (BS) now applies unchanged. In
+particular up to the cutoff every
+active test of the chosen earlier
+group on this path is a first field.
+A second field in the same block would
+be its $m$th distinct position, forbidden
+there by the request at $e$. The active
+sequence starts with two $x$'s, then
+possibly more $x$'s before the first $y$.
+
+The $2m!-4$ earlier charges and the
+$n$ delay charges from (BS) mismatch
+before $f_e$. Apply (DEL) to $E$
+alone with the given full solution.
+The charge argument uses only existence
+of $f_e$ and the strict mismatch rule,
+so this proves the lower half of (GE).
+
+\paragraph{Which extra tests can follow these turns?}
+A bare dash at $X$ loses. An $!r$ at
+$X$ meets another guard at the second
+$x$, so $!lr$ fails too. If $X$ starts
+left and ends in a dash, it is either
+$l\text{-}$ or $lr\text{-}$. The left
+search forced by $A$ reaches $y_i$,
+where the first loses. The second
+changes $x_i$ to right and now has
+a dash at $y_i$. Follow $C$ after
+its change at $i$. Its only successful
+exit is $y_i$. Any other first $x$
+turns left, a fresh $y$ loses, and
+any other $x$-first mate repeats its
+guard. Thus the extra row follows
+$C$ to the disabled $y_i$ or fails
+earlier.
+
+It remains to consider $X$ starting
+right. If $Z$ is a dash it fails at
+the first $y_k$. If $Z$ starts right
+or is $!r$, every first turn goes
+right, also in the presence of stars.
+There is no mate on this path before
+the penalty. Even a guard entered
+there cannot return its pin. This
+also rules out $!lr$ at $Z$.
+
+For $Z=l\text{-}$ or $lr\text{-}$
+follow $U,V$ on the left at $y_k$.
+They must reach $x_k$. No fresh $y$
+can intervene by $U$ and no $x$-first
+mate by either row. The former dash
+loses there. The latter changes $y_k$
+to right and follows $V$ after its
+change. Every first $x$ goes right
+and every first $y$ goes left. An
+$x$-first mate loses on $V$ and any
+other $y$-first mate repeats the guard
+on $V$. Thus this search must end
+at $x_k$, now disabled on the extra row.
+
+In both comparisons with a change, the
+two runs agree up to that change on the
+segment steps and first directions.
+After it the older records are retained
+and the younger ones start afresh in
+both runs. Up to the specified losing
+mate no further mate can intervene.
+Induct over first demands there, using
+the same tag, penalties and directions.
+An initial literal turn has that same
+direction. A required replay through
+a guard may fail, never give a different
+turn. No saved result is used in this
+comparison, since a save in the other
+reading would first need an intervening
+mate. This proves necessity.
+
+\paragraph{One tree for the entire table.}
+On $i<j<k<h$ use the brackets of (B7)
+and put
+\[
+\begin{aligned}
+ B &= y_i[y_k[[x_k]]],\qquad C'=x_k[[y_i]],\\
+ T &= x_i\big(B,x_j(B,y_k(C',y_h(C',b)))\big).
+\end{aligned}                                                    \tag{G4}
+\]
+For completeness here is the finite
+positive verification. Form the $39^2$
+ordered pairs, also taking every
+admissible single star and the four
+literal pairs, as in
+Section~\ref{sec:twochains}. For each
+of these $4177$ representatives $u$
+contract the four-binder prefix on
+$T$ with $Y_2:=u$, leaving $b,g$
+abstract. Count equality of the result
+with $\lambda b\,g.g\,I$ in long normal
+form. The hits by line are exactly
+$73,721,34,295$, with no misses in
+these lines. As controls the misses
+by the first applicable exclusion above
+are $2469,16,146,52,6,347,18$, with
+no further hits. See
+\pinref{both_grouped.py}{the full calculation}.
+This test uses the actual arguments of
+each save and both stars where present.
+It tests one fixed expression. The
+negative direction for \emph{all}
+expressions was the preceding argument.
+
+\paragraph{Assembling the trees.}
+At each earlier group use (G4), replacing
+only the rightmost $b$ by the next group.
+Test the tag of $i$ before $x_i$, unless
+already read by the delays at $d$.
+In \emph{each} arm of $x_i$ test the tags
+of $j,k,h$ in that order before continuing.
+At $e$ use a minimum prefix for $E$
+itself, with at most seven calls by
+the one-tag result. It can use the full
+$m$-slot syntax. Take the same binder
+order as in (BS). With delays the first
+block of $d$ is $r_{n+1}$, already
+tested through $d$ in the chain. Its
+first active field is the position $d1$.
+
+To check a matching group in isolation,
+put $b$ back at its exit. Before lifting
+(G4), move the three younger binders
+into both arms of $x_i$ by
+Lemma~\ref{lem:uniform}. Now lift each
+binder with the tag just inside it
+by (R7). Pull just the binders out
+again by the same lemma. This gives
+the stated test order, with the three
+younger tag chains in both arms. These
+identities apply at both levels and
+under earlier binders. Thus the tree
+gives exactly the hits of (G4).
+Filling its exit preserves these hits.
+Here is the general filling rule used
+throughout these assemblies. In any
+finite prefix with any number of slots
+replace any chosen occurrences of the
+ground leaf $b$ by well-scoped terms
+of type $o$, possibly with further
+calls. Every old hit remains a hit.
+Indeed give each occurrence a distinct
+fresh variable abstracting all the slots
+in scope, as in (M6). If there are $s$
+such slots, then at either level
+$\lambda\vec f.b$ is below the
+corresponding abstraction of the
+filling at $P^s\to o$, since it misses
+on all tests at all later levels.
+Other free variables, including $Y$,
+are assigned before this comparison.
+Lemma~\ref{lem:relation} applies to
+the whole expression on the related
+assignments to these fresh variables.
+This proves the rule for simultaneous
+fillings even under copies and saves.
+When calls in the continuation are
+already in the common prefix, first
+pad the unfilled expression by the
+same unused binders. This preserves
+its value by productivity. This law
+applies to any ground body independent
+of the padded fields, after each
+assignment of the other variables,
+at either level.
+
+On the rightmost path the words in the
+four blocks are still
+$\sigma x,\sigma x,\sigma y,\sigma y$.
+On a later request these blocks disappear
+on that path by first-demand replay.
+For precision, in an intervening group
+before $d$ leave the later continuation
+open, independent of the four blocks.
+Each block disagrees with the requested
+tag by rank $m-2$ and has only one more
+position. Its tag incurs no penalty.
+Each step projects right or installs a
+right turn by replay, and the unused
+branches drop out. This reduces the
+group to the continuation even with
+older fields free. In particular at
+$d$ one can do this with the two
+active fields of $r_{n+1}$ free, so a
+later save or change there is harmless.
+The earlier chain with $r_{n+1}$ matches
+its tag on this request. On all other
+group requests its positions up to that
+rank are right steps as in (BS).
+For the stable and delayed tests the first
+$d1$ remains in place. In groups
+before it each first field still has
+rank $m-1$ on a younger block, with
+each tag tested in its own order.
+These are exactly the conditions used
+for the delays in (BS). Adding earlier
+requests requires no change to these
+positions. This proves sufficiency and
+the upper half of (GE). The corresponding
+examples of (BS) give equality in (G7).
+For a smaller example use only $(!,-)$
+at $e$. Reading its tag and then $x$
+suffices. Zero calls cannot return a
+guard. Thus at $m=3$ this gives minimum
+nine, compared with fifteen in (BS).
+The formula also gives a finite exact
+calculation on every input in the family.
+Once solvability is known, test the
+lifted final group at lengths one
+through seven by pruning.
+\end{proof}
+
+The grouped checks also normalize the
+combined example at three slots with
+every one of the $1123$ additions at
+each earlier tag, and at four slots
+with delays and ten additions per tag.
+These tests do not remove the required
+four rows or the prescribed wrappers.
+An arbitrary productive $m$-slot supply
+need not have these forms.
+
+\pinref{both_delete.py}{The deletion check}
+uses the singleton on $9$ and $49$ calls
+at three and four slots. For each of the
+fifteen single deletions from (B7), the
+combined example at three slots takes
+at most $14$ calls. The program checks
+these answers and the trees left by
+deletion. It does not use a failed
+bounded search as a lower bound.
+
+\subsubsection*{Sharing the last seven blocks with earlier groups}
+\label{sec:sharedroutes}
+
+The number of earlier calls in (G7) can
+also vary independently from group to
+group. In particular we need no mandatory
+rows at all when neither reading is leading.
+Recall that a \emph{leading} reading is
+$!l$, $!r$ or $!lr$. A bare $!$ is separate.
+
+\paragraph{Theorem.}
+Use the same tags, penalties, nonempty
+last group and choice of delays as in
+(G7). For each earlier tag $\sigma$
+choose an integer $c_\sigma$ from one
+to four. Require a nonempty group with
+the following condition in place of
+the four mandatory rows. Keep every
+\emph{additional} penalty of (BS).
+On a row for $d$, after the word $e$
+put $D$ on both unseen letters. On
+a row for any $\sigma\ne d,e$ do this
+after each of $e$ and $d$. These fields
+already fail at rank $m-1$, one step
+sooner than the ordinary mismatch in
+(S). As usual $x$ is the smaller
+omitted letter.
+\begin{enumerate}
+\item Every $X$ is a bare $!$ or starts
+left before any guard.
+\item Neither reading is leading.
+\item No $X$ is leading and at least
+one $Z$ is a bare dash.
+\item Require $A,C,U,V$ as in (G7).
+\end{enumerate}
+There is no other condition on the
+two-slot supplies. The classes in this
+display can overlap. For each fixed
+choice of the integers the maximum
+finite minimum is
+\[
+                        7+n+\sum_{\sigma\ne e}c_\sigma .
+                                                               \tag{G1--4}
+\]
+Here $n=0$ without delays and $n=D_m$
+with the delays. For example, with
+three slots and both earlier groups
+of the second kind the maximum is
+eleven. For two groups of the third
+kind it is thirteen.
+
+\begin{proof}
+First locate the events needed in an
+arbitrary solution. All counts use
+the same written rightmost path. For each group $z$, let $f_z$ be the
+first position completing $z$ and one
+more letter in any block, or infinity
+if absent. These are positions on
+the written path, whether visited
+or not. The first active event $f_e$
+exists as in (G7). If $f_d\ge f_e$,
+follow any row of the nonempty $d$
+group. It has no active test before
+$f_e$. Each position before that
+event must advance or project right
+by success. Thus the block witnessing
+$f_e$ has read precisely $e$ on this
+row too. Its next field is $D$,
+by the additional penalty on the
+\emph{row for $d$}. Earlier calls drop
+out on $b$ as in (DEL), a contradiction.
+Therefore $f_d<f_e$. The identical
+argument with a row for $\sigma\ne d,e$
+at $f_d$ proves $f_\sigma<f_d$.
+A possible activation on a different
+branch after these events cannot
+avoid these first losses. With
+delays $f_d$ must read $d1$ since
+$d$ followed by $m$ would fail on
+the last delayed row. Define the
+cutoff for $d$ to be $f_e$ and for
+the other earlier groups to be $f_d$.
+A whole block of rank $m$ with the
+group tag before that cutoff would
+lose on the still inactive last group.
+
+\paragraph{The lower examples.}
+Use $S_e^*$ at the end. Take the
+following lists, with no stars, at
+the earlier tags according to the
+chosen number.
+\[
+\begin{array}{c|l}
+1 &(l!,-)\\
+2 &(l!,-),\ (r\text{-},l!)\\
+3 &(l!,-),\ (r\text{-},!l),\ (r\text{-},l!r)\\
+4 &A,C,U,V
+\end{array}
+\]
+The two-slot part of the one-call
+charge is served by $x_i$ with a fresh
+$x$-first block and its mate in the
+left child. The other rows of lines
+2 and 3 will be served by the trees
+below. In particular for line 3 the
+two right-going rows are $U,V$.
+
+The first row of each line forces
+an $x$ before the cutoff. On line 2
+the other row then needs a fresh $y$.
+On line 3 use the proof in (BS) for
+$U,V$ after any positive number of
+first $x$ turns. It uses no second
+compulsory $x$. The pin of $U$ forces
+the left search at the first $y_k$
+to make any new calls above $k$ until
+$x_k$. The switch of $V$ erases them
+and the ban on a full block forces
+another $y$ strictly before the cutoff.
+Thus the respective charges are on
+distinct blocks. Line 4 uses (BS).
+All charges have rank $m-1$ and are
+disjoint by their prefixes. The
+argument in (BS) for $r_1,\ldots,r_n$
+uses only this rank and position before
+$f_d$, or incompatibility with $d,e$.
+It supplies the $n$ extra indices.
+All these blocks have mismatched before
+$f_e$. Hence (T6--T7) adds seven.
+
+\paragraph{Two ordinary tests.}
+Now suppose the entire list is solvable.
+Use its solution only to establish
+conditions on each group. By substitution
+as in (G7) every underlying list has
+a two-slot solution. Thus any sublist
+can be served on seven blocks by (D9).
+
+For line 1 use one $x_i$ with the
+underlying solution on the left and
+the next group on the right. A bare $!$
+hits, and every other reading uses just
+the left arm. In fact for a fixed
+direction before any guard, an arm
+independent of the entire pair returns
+its value without a mate. This follows
+by using constant arms in the open
+reading. It holds also for a star
+and for a reading ending in a save.
+
+For lines 2 and 3 write $x$ for the
+first active orientation on the path
+for this tag, interchanging $x,y$ if
+needed in line 2. Interchange the
+readings with their stars as well.
+There is no need to change directions.
+At $d$ with delays this orientation
+is already $1$. A bare dash at $X$
+is impossible. Line 3 starts on $x$
+because a bare dash at $Z$ is present.
+Use the same $x_i$ test with a solution
+on the left for its ordinary left rows.
+Consider the rows with $X$ starting
+right. If there are none we can pass
+on at once. Otherwise a first $y$
+must occur before the cutoff. The
+$x$ tests can neither reach a guard
+nor take a left turn on these rows.
+The path has no active mate here.
+
+On these right-going rows $Z$ cannot
+be a bare dash, start right or be
+$!r$. Such a reading loses immediately
+or follows right to the penalty since
+there is no mate on this path. This
+also excludes $!lr$ by the split test.
+In line 2 only a bare $!$ or an ordinary
+left $Z$ remains. Thus a single $y_k$
+works in the right arm, with a solution
+of this last sublist on the left and
+the next group on the right.
+
+\paragraph{Allowing a leading turn on the second reading.}
+In line 3 we may also have $Z={!l}$.
+A separate $y$ test discarding the pair
+would lose that pin. Here we can use
+case Z of (F5) with \emph{no direct
+rows in its right arm}. To see this,
+add $(r\text{-},!)$ to the right-going
+rows at the same tag. The original
+tree serves this extra test. Up to
+the first $y$ it reads only right
+segment steps and initial $x$ fields,
+then the bare guard hits. Substitute
+the wrapper to get a two-slot solution
+including this row. All its $X$ readings
+start right. In a pruned solution the
+extra row rules out an $x$-first mate
+before a fresh $y$. This proves the
+hypothesis of case Z.
+
+Use its five-block tree, reflecting
+both directions throughout for the
+printed (F5) convention. In our original
+directions it starts with $y_k$ and its
+right arm has label S. There are no
+ordinary or leading direct rows there.
+Use direct index zero and keep the
+assigned arrival index. This arm begins
+with a second $y_h$, with the term for
+arrival on the left. Replace its right
+child by $b$. Thus only $y_k,y_h$ lie
+on the rightmost path. The replacement
+keeps all required hits. Here is a
+finite verification covering also saves.
+In the reflected table take S of direct
+index zero on the left. There are
+$4,2,1,8,4$ choices according as the
+other arm is I, J, K, S or R, including
+the possible arrival indices. Keep the
+admitted rows with $Z={!}$, $!r$ or
+an ordinary right turn in that table.
+Undo the reflection, make the stated
+replacement and normalize all these
+representatives. The $19$ choices
+give $5433$ hits on $347$ distinct
+classes, with no miss.
+
+\paragraph{Why the cost is additive.}
+Use the same binder order as for (G7),
+allowing one, two or three earlier
+indices in the corresponding groups.
+Pad the last group to seven. The indices
+of these seven blocks are available
+also in every earlier \emph{side} tree.
+This refers to written indices. Their
+assignments on different requests need
+not correspond.
+
+In detail, in lines 1 and 2 lift the
+solution in each left child by (R7),
+using just the last seven indices. It
+gets the tag of the group being served.
+Test the tag of $i$, and if present
+of $k$, just before the respective
+first field. In line 3 after $x_i$
+right, read the tags of $k,h$ before
+$y_k$. For the other three binders of
+the case Z tree use the first three
+of the last seven indices. Put their
+tag chains only in the left children
+of $y_k$ and $y_h$. Indeed, before
+lifting, distribute these three binders
+into those children by
+Lemma~\ref{lem:uniform}, dropping them
+at the rightmost $b$ by productivity.
+Apply (R7), then pull out just the
+binders as for (G4). Other unused
+binders on each branch are padding.
+In particular the tags read in the
+side trees cost no positions on the
+path continuing to the next group.
+
+Before filling an exit the construction
+for the matching group gives its hit.
+Fill by the argument of (M6). For a
+later group each preceding group passes
+through. Its tested blocks on this path
+each read only the tag and one more
+letter. All the chains in the left
+children drop out. This is the same
+open reduction as for (G4), including
+across the delayed first block of $d$.
+With delays, read its tag in the initial
+chain and omit it at $x_i$, exactly as
+in (BS). All other first fields before
+$d1$ have rank $m-1$ on younger blocks.
+Thus the stable and delayed tests still
+pass. These arguments also prove the
+upper direction for the lower examples
+directly. On line 2 the row starting
+right uses a $y$-first block with its
+mate in the side tree. On line 3 use
+the first case I with arrival index zero
+for $U,V$. Line 4 is (G4).
+\end{proof}
+
+\pinref{both_routing.py}{The calculation}
+checks the nineteen choices, the
+examples of costs $9,11,12,13$ on
+three slots and $22,43,44,45$ on four,
+including additional rows. The last
+three tests place each of $2,3,4$ at
+$d$ in turn. The argument for arbitrary
+lists satisfying the four alternatives
+uses both directions of (F5) and the
+previous two-slot upper bounds.
+
+Here is a control for the extra penalties.
+Use three slots with just one $(!,-)$
+at each of $1,2,3$, where $d=2,e=3$.
+For any permutation of the groups,
+read each tag followed by its smaller
+omitted letter in a separate block,
+with the next block on the right.
+With (S) alone all six orders work.
+With the penalties, tag 1 must be first
+and tag 2 must precede tag 3. Thus
+only one order works. The check gives
+$18$ individual hits without the penalties
+and $2+3+6=11$ with them.
+
+\subsubsection*{Remembering the first active binder}
+\label{sec:tagorient}
+
+Here is a useful refinement of the
+substitution behind (G7). It permits
+arbitrary cores and no prescribed
+earlier tests. Keep nonempty groups,
+the penalties of (BS) and the same
+option of delays. Take any successful
+pruned prefix and any earlier tag.
+Use its first active field $x_i$,
+naming the other field $y$. This
+notation follows the orientation of
+the solution. The two letters need
+not be in increasing order.
+
+\paragraph{Lemma.}
+The underlying list has a two-slot
+pruned prefix starting at $x$. Its
+root block has precisely as many
+older blocks as there were ready
+blocks older than $i$ immediately
+before this first active test. For
+$d$ with delays, $x=1$ and the root
+block can be taken oldest. Moreover
+one can arrange that every block on
+the rightmost path of this two-slot
+tree occurs there at most once.
+
+\begin{proof}
+Use a fresh ground name $z$. In the
+wrapper alone replace the constant
+miss at each prescribed extra penalty
+by $K_2z$. Do not change the ordinary
+length-$m$ failure. Take the two-slot
+core to be a variable $Y_2$. With
+$z=b$ the expression has the required
+tests. In an additional test take
+$Y_2$ with the two readings
+$(r\text{-},r\text{-})$ and $z=g\,I$.
+First consider the \emph{original}
+successful tree, before this extra
+test. Fix a request at the final tag
+$e$. Up to but excluding $f_e$ it
+follows the written rightmost path,
+with no active test, by (DEL).
+No block there has $m$ positions.
+Indeed its first $m-2$ positions
+would either match $e$, giving an
+earlier $f_e$, or mismatch, losing at
+position $m$ by (S). Pruning makes
+these positions distinct. This is a
+restriction on the written tree alone.
+
+Now follow the extra test by induction
+up to its cutoff, $f_e$ for $d$ and
+$f_d<f_e$ otherwise. Before the cutoff
+there is no extra penalty. An unfinished
+block advances right. A ready one
+supplies a right turn on its first
+active demand. Its mate would be
+position $m$, already ruled out by the
+original final request. After either
+step every previous position in the
+block projects right on replay. Thus
+the induction continues to the cutoff
+itself. There the indicated tag has
+been read and its next field returns
+$z$. All other binders drop out by
+productivity. This proves the extra
+hit using only the original tree.
+
+Evaluate up to the first active query
+as in (DEL), simultaneously on all
+these tests. In these conversions an
+occurrence of $Y_2$ on a constant
+callback can be removed since all
+test values are productive. The
+result has root $x_i$ in the tree
+under a prefix of residual supplies.
+A ready binder contributes precisely
+a $Y_2$ binder on its two fields with
+every tag position set to $R$. Each
+other binder has the form $\lambda c.c\,\vec F$
+in long notation, with the remaining
+calls confined to the $\vec F$. Expand
+these latter binders from the outside
+inward, retaining the ready binders.
+Each expansion substitutes the fields
+throughout its suffix and uses that
+suffix itself at the head. It cannot
+replace $x_i$, a variable bound by a
+ready binder. Thus after expanding the
+finite prefix and normalizing the two
+children we have exactly the ready
+binders outside a tree starting at
+$x_i$. There may now be new $Y_2$
+calls within either child.
+
+Apply the uniform prefix lemma below
+these binders, leaving $z$ fixed in
+each test. Additional binders are
+all younger than the ready ones.
+Pruning retains the first head. The
+additional test can reach only the
+rightmost leaf, taking right once
+per block. It has no other source
+of a guard. A second field in the
+same block would lose by its dash.
+Thus that path has the asserted
+property. Put $b$ back for $z$.
+For $d$ the last delayed test of (BD)
+allows just the one completion of $d$
+before $d1$ and requires $1$ at the
+first active position, as proved above.
+\end{proof}
+
+\paragraph{Converse.}
+These independent conditions suffice
+for solvability. Require a solvable
+underlying final group and for every
+earlier group any two-slot pruned
+prefix with at most one position per
+block on the rightmost path. At $d$
+with delays also require first letter
+$1$ and oldest root. Pretest the tags
+of all blocks of each earlier group
+in binder order. Use the indicated
+two-slot tree and put the next group
+at its rightmost leaf. Matching works
+by (R7) and filling. Every later request
+sees at most $m-1$ letters in any of
+these blocks and no penalty, and the
+entire group reduces to the continuation.
+At $d$ with delays, put its oldest
+block at $r_{n+1}$ and test its tag
+in the chain. Put all the remaining
+tag tests in both arms of the first
+field, using the same distribution
+of binders as for (G4). Hence the
+delays still see just one start of $d$
+before its first active field. This
+proves the converse without an upper
+bound on the two-slot prefix lengths.
+
+\subsubsection*{Four without the four required tests}
+\label{sec:freefour}
+
+We now permit a left turn immediately
+after a guard in \emph{either} reading.
+Take arbitrary nonempty groups under
+the same rules and penalties, without
+requiring $A,C,U,V$ anywhere. In every
+earlier group impose just one of these
+conditions.
+\begin{itemize}
+\item In both readings exclude $!r$
+and $!lr$.
+\item Exclude them only for the smaller
+omitted letter, and require a bare
+dash in the other reading on some row.
+\end{itemize}
+There is no exclusion for the final
+group. In particular older saved
+arguments and literal fields are allowed.
+
+\paragraph{Theorem.}
+The maximum of the finite minima is
+\[
+                        2m!+3+n .                             \tag{G8}
+\]
+The lower examples of (BS) satisfy
+both conditions in every earlier group.
+
+\begin{proof}
+Use any successful tree. In a fixed
+earlier group call its first active
+letter $x$ and the other $y$. In the
+second alternative the dash forces
+this choice. Thus there is no $!r$
+or $!lr$ at $X$. Bare $!$ is automatic
+at this first field, and a bare dash
+is impossible. Call rows with $X={!l}$
+or an ordinary left $X$ the left rows.
+The right rows all have ordinary right
+$X$. On the right keep the case Z
+solution from (G1--4) for line 3. Its
+proof used only the ordinary right
+rows once the orientation was fixed.
+If there are no right rows use $b$.
+
+\paragraph{A left solution with at most one older block.}
+We need the form of the earlier
+two-slot bounds, as follows. There is
+a two-slot solution for the left rows
+with at most six indices and first
+head $x_i$, where $i$ has at most
+one predecessor. If the original
+two-slot solution starts at its oldest
+block, we can require no predecessor.
+Take the original solution here from
+Section~\ref{sec:tagorient}.
+
+If all left rows are ordinary, put
+a fresh test of $x$ over a five-block
+solution of (F5) on its left. This also
+covers an empty left list. Otherwise
+the $!l$ row forces either the mate
+$y_i$ or a fresh $y$ next. In the mate
+case apply case U of (F5) to the
+ordinary left rows using this first
+mate. Its first block is oldest, or
+has just the older $k$ when
+$\epsilon=1$. The argument setting
+$\epsilon$ cannot require this
+exception if $i$ starts oldest.
+The same initial mate serves all the
+$!l$ rows. With no ordinary rows just
+use $x_i([y_i],b)$.
+
+With a fresh $y$ next use the SD
+construction with D on the left,
+retaining just the left factor. When
+there is no leading $Z$ on this side
+the construction immediately before
+the one-leading-direction theorem
+uses $x_0$ at the root, after reflecting
+the indicated side. Otherwise (C6)
+uses $i=0$ except for the older cases
+$k=0,i=1$. Use this latter placement only for
+an older second block with coincident
+marks in the given prefix. Disjoint
+marks admit the first placement even
+if the given prefix has a predecessor.
+An oldest root therefore always allows
+$i=0$.
+Bare $Z={!}$ rows with ordinary $X$
+hit there on the first $y$. This
+proves exactly the form needed. We
+do not assume that one can always
+move an existing root block outward.
+
+\paragraph{Fitting the two solutions together.}
+Write the left solution as
+$x_i(A,B)$ in its prefix. Call its
+older index $k$ if present. Let
+$y_k(C,y_h(D,b))$ be the right solution
+from line 3, using this \emph{same}
+index $k$ or a new one if absent.
+With no right rows put $C=D=b$.
+Use
+\[
+             x_i\big(A,x_j(B,y_k(C,y_h(D,b)))\big).              \tag{G9}
+\]
+The four distinguished indices are
+in order $i,j,k,h$ or $k,i,j,h$,
+according as the left solution has
+no predecessor or one. Use the
+last seven indices, in order, for
+the remaining younger blocks of
+the left solution and independently
+for the remaining three of the
+right solution. These are shared
+written indices. Distributing the
+suffix into the two subtrees gives
+each its own assignments on a test.
+Neither $i$ nor $j$
+occurs in $C,D$. Choose $j$ fresh
+also for $A,B$.
+
+First check the two-slot term. Use
+the uniform identity to distribute
+the younger binders into the arms of
+$x_i$ and then of $x_j$. On ordinary
+left rows the new $x_j$ test gives
+exactly $B$ with its own suffix. It
+has an ordinary left reading and
+neither arm needs its fields. This
+holds on all assignments of the
+older variables, even under a guard.
+If $X={!l}$ the $x_i$ reading uses
+only its left arm, regardless of what
+is put on the right. To see this with
+an older $k$, keep its fields free.
+After distributing the younger
+binders, $i$ is applied to a callback
+whose first head is $x_i$, with
+both arms independent of $x_i$ by
+pruning. Substitute its arms in the
+open reading. The same calculation
+for a bare $!$ is immediate. The
+equalities therefore hold under the
+older binder as well.
+
+On a right row $x_j$ gives the right
+solution and $x_i$ then gives this
+same result. At $i$ only the selected
+arm needs to be independent of that
+pair. Its reading starts with the
+right direction before any guard.
+Putting a constant function in this
+first application of the open reading
+discards the entire remaining
+instruction. In particular when
+$k<i$ both tests disappear with the
+fields of $k$ still free. Thus
+reactivating $k$ cannot interfere
+with them. This proves the claimed
+joint action also with saved
+arguments.
+
+\paragraph{Lifting the four positions.}
+In (G9) distribute the last seven
+binders into the four subtrees
+$A,B,C,D$. At the rightmost leaf
+remove them by productivity. Apply
+(R7) to each block in this expression,
+then move the binders out again.
+This tests the four distinguished
+tags in binder order at the start
+and puts the other tag tests just
+inside $A,B,C,D$. For $d$ with delays
+the oldest root arrangement is available.
+Use its already tested $i$ and put the
+other three tag chains in both arms
+of $x_i$ as in (G4). These are the
+only four indices tested before the
+exit on the rightmost path. In order
+of their active letters they still
+read $\sigma x,\sigma x,\sigma y,\sigma y$,
+including in the older case. All other
+groups pass through or are completed
+as in (G1--4). In particular all four
+indices of every group before $d$ are
+younger than $r_{n+1}$ when there are
+delays. This proves the upper bound.
+\end{proof}
+
+\pinref{both_exit.py}{The placement checks}
+use fifteen left choices and the
+nineteen right choices on nineteen
+joined trees, including four with
+an older $k$. They give $16686$
+typed hits. Two assembled trees at
+three slots and one delayed tree at
+four give $262$ further tests with
+the tags in place. These are sample
+joins. The proof uses the open
+calculation for all joins.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 

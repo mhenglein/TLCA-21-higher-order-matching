@@ -37,15 +37,16 @@ For [two fresh slots](#both-root-arms-use-a-fresh-slot)
 the same holds if the root block is oldest or the vertical
 requests meet the condition in (D6).
 These results are independent of the proposed word decision.
-The exact maximum remains open here from three slots on.
+The unrestricted maximum remains open here from three slots on.
+For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
 For any m ≥ 2, [the new examples](#lower-bounds-at-every-arity)
-give a lower bound of **2 · m! + 2** plus the sum of m! / j!
+give a lower bound of **2 · m! + 3** plus the sum of m! / j!
 for odd j with 3 ≤ j < m.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
 type o of order one, the spare b and positive before tests at
-`g I`, where `I = λp:o. p`. A single answer uses Y of type
+`g I`, where `I = λp:o. p`. At two slots a single answer uses Y of type
 `((P → P → o) → o)`, with `P = o → o → o`. Each request supplies
 an expression for Y over b and g which returns the value of
 every constant callback, including after shift. The answer may
@@ -543,7 +544,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=212)
+[same call minima in pure equations](order-five-j.pdf#page=232)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -555,10 +556,10 @@ written uses on a branch. Put
 D(m) = sum of m! / j! over odd j with 3 ≤ j < m.
 ```
 
-There are lists with **minimum 2 · m! + 2 + D(m)**. For two
-through six slots the numbers are **6, 14, 54, 262, 1,568**.
+There are lists with **minimum 2 · m! + 3 + D(m)**. For two
+through six slots the numbers are **7, 15, 55, 263, 1,569**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
-The proof has two steps.
+We first got within one call in two steps.
 
 1. Use [ordered tags](order-five-j.pdf#page=194), each an ordered
    choice of m−2 slots, to separate groups. Every block on
@@ -584,6 +585,140 @@ Swapping the fourth and fifth binders loses the guard
 on the fourth start. This gives 54 for these 72 requests.
 The proof of minimality uses the forced order of events.
 The typed checks below test the witnesses and controls.
+
+### A tag can remove one call
+
+For the fifteen tests use a tag of length m−2, then start the
+two-slot request on the two letters left over. A tag is an ordered
+list of distinct letters. Each block reads it separately.
+
+* If a [mismatch skips the block](order-five-j.pdf#page=211),
+  **six** is exact for any nonempty tag. In the six-call tree a
+  switch keeps an earlier skip. On the direct path the same index
+  is still available to make an active test. Two requests see the
+  same written position and take different turns.
+* With [the last letter checked](order-five-j.pdf#page=217), the minimum
+  is **seven** for every tag. After a mismatch only m−1 distinct
+  letters can pass, including letters read before a switch.
+  A retained block below a newer guard cannot extend that set.
+  To distinguish the direct and replayed entries at an older block,
+  it must pass the entire tag and the first omitted letter.
+  It cannot use the other one where the two entries meet again.
+
+The common path here stops **before** the first active query.
+A mismatch there repeats even under a reset. A mismatch in a child
+of that query can disappear upon switching to the other child.
+The proof keeps those later blocks available.
+
+### Combining seven calls with the earlier groups
+
+Use [the four earlier tests](order-five-j.pdf#page=221) A, C, U and V
+for each tag except the last. Leave out W. The last group itself
+forbids an early use of the mate at the first y block. This forces
+the fourth block of each earlier group. At three slots the first
+eight blocks read the following pairs along their common path.
+
+```text
+12 12 13 13    21 21 23 23
+```
+
+Each block leaves one letter unread. All eight have already mismatched
+on the fifteen requests for tag 3. They cannot supply any of the
+seven further blocks. Thus these 23 requests have minimum **15**.
+
+At four slots use tags 23 and 43 in the last two groups. End the
+delays at 23. Putting the fifteen requests at 23 would require two
+completions of 23 before the first active query. The last delay
+allows just one. Put the fifteen requests at 43 instead. The ten preceding groups use 40 blocks, the group for 23 uses
+four and the group for 43 uses seven. The earlier delays add four,
+giving **55** on 69 requests. With the delays omitted the minimum
+is **51** on 59 requests. The same proof works at every higher arity.
+
+### Exact maxima for grouped lists
+
+With [one strict tag](order-five-j.pdf#page=223) the maximum is
+**seven** for any number of slots from two up. Use any list of
+productive two-slot tests after that tag. A solution gives a
+two-slot solution by inserting the tag rule into the answer.
+This can change the cost. In the other direction testing a tag
+just inside each binder costs no extra calls.
+
+With [all tags](order-five-j.pdf#page=223), keep A, C, U, V in each
+earlier group and use the penalties of (BS). Add arbitrary
+productive two-slot tests there under the same rules. Use any
+nonempty two-slot list at the last tag. The maximum is
+**2 · m! + 3**, or **2 · m! + 3 + D(m)** with the complete delays.
+
+The tests in each group can be checked separately. The last list
+must be solvable at two slots. In every earlier group there is one
+largest set of **1,123 classes**. To test a row, require a guard
+somewhere. Read x first. If it starts right, inspect the reading
+for y instead. The selected reading must be a bare guard, a guard
+followed by left alone, or a left turn before any guard without
+a final dash. This includes the initial turns of saves.
+[One four-call tree](order-five-j.pdf#page=224) covers all these
+classes. The proof of exclusion applies to answers of any length.
+
+[Deleting mismatches](order-five-j.pdf#page=215) gives more than
+the maximum. The [actual cost of the last group](order-five-j.pdf#page=223)
+adds exactly to four per earlier group and the cost of the delays.
+Use the final list with its tag still in place. If it contains only
+`(!,-)`, this summand is one. The total is then nine at three slots
+and 49 at four slots with delays. Keeping all fifteen final tests
+makes the summand seven.
+
+On the common initial path, evaluate each first demand until the
+first active query. A block which has already mismatched can now
+only go right or fail, at both observation levels. Replacing it by
+right projections preserves every hit, even in a copied or saved
+term. Deleting its earlier tests changes no other block's sequence.
+
+### Varying the earlier groups
+
+For [independent costs](order-five-j.pdf#page=226), choose one
+condition for each earlier group. The last group is still arbitrary
+and nonempty. The numbers are contributions to the family maximum.
+
+| Calls | Condition on an earlier group |
+| --- | --- |
+| 1 | Every first reading X is a bare guard or starts left before a guard. |
+| 2 | Neither reading starts with a guard followed by a turn. |
+| 3 | X never starts with a guard followed by a turn. Some second reading Z is a bare dash. |
+| 4 | Include A, C, U and V as above. |
+
+Add the chosen numbers, seven and the cost of any delays. For example
+with three slots and neither reading leading in the earlier groups,
+the maximum is eleven. Each group can use the last seven indices on
+its side branches. The construction keeps those indices free on the
+path through to the next group. A guard may require its own variable,
+so a test that just routes to a fresh solution can lose that variable.
+The three-call case keeps the second reading's mate available.
+
+The penalties matter. At three slots, use one immediate hit on
+the smaller remaining letter at each tag. Let each block read its
+own tag and this one further letter. With only the ordinary strict
+mismatch rule all six orders work. The extra penalties leave just
+the order 1, 2, 3. In particular a row for tag 2 already fails on
+the second letter of a block starting with 3.
+
+### Without prescribed earlier rows
+
+A two-slot solution needs an extra property to serve as an earlier
+group. On its rightmost path each block occurs at most once. The
+argument keeps track of [which block is first](order-five-j.pdf#page=228).
+With delays, the penultimate group needs slot 1 first at its oldest
+block. The property is sufficient as well.
+
+The maximum **2 · m! + 3 + n** still holds
+[without the four prescribed rows](order-five-j.pdf#page=229)
+if earlier readings can start with a guard followed by a left turn
+but never by a right turn. Here n is zero or the full D(m).
+The last group is unrestricted. A second sufficient rule applies
+when a dash rules out asking for the other slot first. In
+[joining the two arms](order-five-j.pdf#page=230), the second
+test in the right arm uses the same block that can supply an
+older argument on the left. The two roles can coexist because
+the intervening calls reduce with that block's fields still free.
 
 ## Verification
 
@@ -612,11 +747,23 @@ python3 -B both_old.py
 python3 -B both_mixed.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
+python3 -B both_tag_seven.py
+python3 -B both_strict.py
+python3 -B both_grouped.py
+python3 -B both_delete.py
+python3 -B both_routing.py
+python3 -B both_exit.py
 ```
 
-[Checks at bb5157f](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/bb5157f1c48f7214cab20bce78ea3d89ca57ab10) use the existing term constructors, type checker,
+[Checks at df3ba7c](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/df3ba7c522e41908f654de440a86a0416032d787) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
+
+For this update a clean source archive at df3ba7c passed the
+scripts for the 15 rows, the two tag rules, the grouped list, deletion,
+routing, the exit, ordered tags and delayed starts. These nine checks
+used Python 3.12.5. The other results below retain their earlier
+evidence. There was no full repository replay in this update.
 
 | Check | Result |
 | --- | --- |
@@ -634,6 +781,12 @@ decision-table check uses a separate restart interpreter.
 | [One fixed direction](both_fixed.py) | 208 trees times 700 typed tests. Exactly 113,744 hits among 145,600 cases. All membership predictions agree with direct normalization. |
 | [K5, K6 and Q3](both_covers.py) | 49 deletion tests. Seven and nine requests pass with open and closed equation witnesses. The three cover trees pass exactly the advertised tests in 12,531 typed comparisons. |
 | [Ordered groups](both_ordered.py) | Lengths 6, 10, 14 and 50. Every guard source checked. On 254 altered trees and rows, the scan agrees with typed evaluation. Nine incomplete tags survive a change and nine reset. |
+| [Skipping after a mismatch](both_tag_seven.py) | 285 typed hits at 19 tags. Activating all blocks at the start loses rows 6 and 9 every time. |
+| [Testing the last letter](both_strict.py) | 240 typed hits for all 16 tags from two to four slots. The six-call tree loses rows 6 and 9. All 151 requests and their guard sources pass on the combined examples at 15, 51 and 55 calls. The three equations accept closed and open witnesses and reject all seven controls. |
+| [Left turns under a guard](both_exit.py) | 19 joint trees, four with an older second block. The two-slot checks give 16,686 hits. The three combined tests give 262. |
+| [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
+| [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
+| [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
 | [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
 | [Stages](both_stages.py) | 3,978 expansions on arm pairs, 2,040 residual actions, 2,208 child replacements and 1,184 first-order tests. The expansion strictly improves 104 tests. |
@@ -653,6 +806,17 @@ The closed and open witnesses took 2,933,124 and 3,062,559 steps.
 The two negative controls took 5,261,970 and 149. Each individual
 row is also tested by normalization and a separate evaluator.
 Exhausting a limit aborts the check.
+
+For the new 55-call equation the two witnesses took 7,436,622 and
+7,723,820 steps. Swapping the first two binders of the last group and
+using the spare failed in 7,470,838 and 143 steps. Swapping the last
+two delays lost on the fourth delayed row. The same swap reached the
+12-million-step limit on the full product. Repeating that control
+with a 20-million-step limit confirmed a miss in 13,603,012 steps.
+The individual four-slot cases in `both_strict.py` use explicit
+head reduction, a separate evaluator and a tagged head check with
+a million-step limit for the source. Some exceed the ordinary 200,000
+step quotation limit. The three-slot example checks quotation as well.
 
 Every search expands one demanded hole. A permanent miss
 rules out every completion. The depth bound follows from
@@ -805,10 +969,44 @@ that prevent reuse. It checks the skip again after a reset.
 The reviews concerned the argument. The scripts check
 finite examples.
 
+The new comparisons distinguish a mismatch before the first active
+query from a later one. Only the former rules out a written index
+on both arms. The proof records the full prefix in each copied
+child. It counts every new installation separately when comparing
+two runs, then counts written indices for the lower bound.
+
+For the tag comparisons one reader checked the comparison of the
+two visits under a pin, the binder order, and the cutoff
+for the last delayed test. The changes distinguish the right-only
+delay from the strict mismatch rule. They align new creations
+after a reset using the first-demand proof. For (DEL) the proof
+now contracts unused productive calls under arbitrary older
+assignments. It compares all mismatched continuations with right
+projections at both levels, also under saves. The filling argument
+in (GE) applies to any finite number of slots and binders.
+
+A separate reader checked the open substitution (R7), inheritance
+of the common prefix in both children, the 4,177-class table and
+the use of the penalties at each of the last two tags. In particular
+the extra loss on the row for d is at rank m−1. Ordinary failure at
+rank m alone gives no such ordering. Both reviews rely on the
+existing two-slot proofs. The three-slot and four-slot checks on
+deletion cover selected final lists. They do not prove the formula
+for arbitrary lists or numbers of slots.
+
+The review of (G8) prompted a separate argument for the marker
+test. The existing final request forbids a full block on the
+original path before the cutoff. This fact proves success on
+the marker. Only then do we use the marker to forbid a second
+position of a pair in the transformed two-slot tree. The
+placements in (G9) also distinguish a root with a predecessor
+from the oldest root and separate the assignments on each arm.
+
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
-**Next question.** Can the extra call in (B7) survive a third slot?
-The earlier construction at three slots needs 14 calls. Its final
-group uses six. Replacing it by a seven-call test must preserve the
-lower proof even when the last group can access earlier records.
+**Next question.** Can all productive three-slot lists stop at 15
+calls? The earlier groups each force four calls before their common
+continuation. A larger lower bound needs further constraints on
+reusing blocks. An upper bound must allow arbitrary tests and saved
+arguments at all three slots.
