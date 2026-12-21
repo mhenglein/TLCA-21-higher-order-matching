@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/df46cfa70c88c243c620e3ea8911416d765155aa/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/46a7e4cba4dd6daa22f06fe45f482a92e523c4cb/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -29860,6 +29860,877 @@ $48\,858$ successful comparisons. These
 are tests of the proof using the earlier
 path criterion. The separate tests of
 (OD3) evaluate actual terms.
+
+\subsubsection*{Many calls from few requests}
+\label{sec:smallq}
+
+\paragraph{Theorem.}
+Let $t\ge5$, $k=\lceil t/2\rceil$.
+Partition $[t]$ as $A,B$ of sizes $k,t-k$
+with $1\in A$. Take any nonempty family
+$\mathcal L$ of $k$-subsets meeting both
+parts. Put $N=|\mathcal L|$ and
+\[
+           m=3+\lceil\log_2(N+1)\rceil .
+\]
+For $N\ge4$ there is an explicit list of
+$t+1$ before requests at $U_m$ with exact
+minimum
+\[
+                          N+1 .                         \tag{AC1}
+\]
+We may pad to larger $m$. For the full family,
+only $A$ is excluded at odd $t$, and
+$A,B$ are excluded at even $t$. Thus
+$N=\binom{t}{k}-1$ or $\binom{t}{k}-2$,
+respectively. The minimum $N+1$ is
+$\binom{t}{k}$ or $\binom{t}{k}-1$.
+Thus eight requests suffice to force $35$
+calls. With ten we get $126$. In particular
+the $2q-1$ upper bound with the extra
+hypothesis in (RP8) is false for arbitrary
+lists. The result is exponential in the
+\emph{number of requests}. The arity grows
+as well. The lower bound (W4) with no
+restriction on the number of requests
+remains much larger at these arities.
+
+We use the restart and deposit from
+the \pinref{graph.md}{graph construction},
+which builds on the ring argument of
+Tsukada. The new use of a family of
+incomparable subsets forces many distinct
+names in one scope. We then pack the
+parameters without losing this lower bound.
+
+\paragraph{First use different parameters.}
+Write $S=o\to o$, $P=o\to o\to o$,
+$K a=\lambda z.a$, $K_2 a=\lambda x\,y.a$.
+For each label $j\in\mathcal L$ use an
+allocation parameter
+$Y_j:(P\to S\to o)\to o$.
+Use one reader $r$ taking a unary $W:S$
+and a binary $V_j:P$ for each label,
+with ground result. Order the labels
+once and for all. In compositions the
+first factor is outermost. Allow also the
+spare $b$.
+
+For a test $a\in[t]$, write $d=L$ if
+$a\in A$ and $d=R$ otherwise. Supply
+\[
+ Y_j(c)=c(F_j,U),\qquad
+ F_j=\begin{cases}d&a\in j,\\ D& a\notin j,\end{cases}
+ \quad
+ U=\begin{cases}I&a=1,\\ Kb&a\ne1.\end{cases}
+\]
+Write $P_j(z)=V_j(z,b)$ for $d=L$ and
+$P_j(z)=V_j(b,z)$ for $d=R$. For this
+test let $C$ be the composition of all
+$P_j$ for $j$ containing $a$. Prepend
+$W$ to this composition on test 1 only.
+An empty composition is the identity.
+Use $r(W,\vec V)=g(\lambda v.C(v))$.
+
+The last test is
+\[
+\begin{aligned}
+ Y_j(c)&=c(\lambda u\,v.c(D,K u),I),\\
+ r(W,\vec V)&=W(P_1(\cdots P_N(gI)\cdots)),
+                 \qquad P_j(z)=V_j(z,b).
+\end{aligned}                                                    \tag{AC2}
+\]
+Here the indices in the composition denote
+the chosen ordering. In particular only
+this reader supplies the occurrence of $g$
+in (AC2). All tests require $gI$.
+Each allocation reuses its own callback.
+
+A solution makes the $N$ allocations in
+order. Name the bound slots $f_j,w_j$.
+At the end use the reader on
+$W=w_1\circ\cdots\circ w_N$ and $V_j=f_j$.
+The first $t$ tests follow by projection.
+In (AC2) each $f_j$ saves its first input
+$u$ and starts the suffix again, with
+$w_j$ constantly $u$. This restarted
+reader returns $u$, since all other
+$w$'s are identities. Thus the original
+composition returns $gI$. More formally
+with earlier $w$'s identities the same
+argument applies to the callback with
+$f_j=D,w_j=K u$. Its later ordinary
+allocations set their $w$'s to identities
+before that reader, and no $V$ is demanded
+there. Hence the ordinary $f_j$ is left
+projection with these earlier assignments,
+for every input $u$. Applying this for
+$j=1,\ldots,N$ in order, the final ordinary
+reader has only left projections and
+identities. In particular a restart here
+does not evaluate a second copy of the
+saved input.
+
+\paragraph{Every label must be in scope.}
+Normalize an arbitrary solution on the
+parameters to long form. An allocation
+has just one argument $\lambda f\,w.M$.
+Follow allocations from the root, proceeding
+to $M$ until reaching another head.
+This head must be the reader. A spare
+fails, and each earlier slot gives a
+constant miss on at least one of the
+first $t$ tests. Up to here these tests
+always take the callback with no restart.
+
+For every factor used in one of the
+first $t$ tests the unary action in that
+test, with the slots of the prefix
+assigned, must be identity. Indeed each
+action has normal form on a fresh variable
+with head that variable, $g$, or $b$.
+A nonidentity cannot occur in a composition
+returning that variable. At the reader let
+the two formal arguments in $V_j$ be $x,y$.
+Skip internal allocations in its body,
+entering only their callbacks, up to the
+first other head. On every test indexed
+by $a\in j$ we reach this same written
+head. It cannot be $x$ or $y$, since one
+test requires the first argument and another
+requires the second. It cannot be the
+reader, the spare or a unary slot. Indeed
+$j$ contains an index other than 1.
+For a binary slot of an allocation with
+label $i$ to be possible we need $j\subseteq i$,
+forcing $i=j$. Thus the first such head is
+a binary slot of its own label. The issue
+is whether it could be bound inside $V_j$.
+
+In the body of $V_j$ keep only the path
+entering each allocation callback, taking
+every binary slot to the left and following
+every unary slot. The identity test for any
+$a\in A\cap j$ proves that this path uses
+only those heads and ends in $x$.
+In particular it never reaches a reader.
+Test 1 gives the same assertion for $W$,
+ending in its own argument. These statements
+are about written paths. They do not say
+that a slot can never restart a callback.
+
+Here is a precise induction for (AC2).
+Replace $gI$ in the reader by an extra
+ground parameter $z$. In the full finite
+model of \sect{sec:prep}, allow arbitrary
+assignments to unary slots and assign each
+binary slot an arbitrary function ignoring
+its second input. Denote the latter's
+first-input action by $F_f$. A retained
+path has grammar
+\[
+  M ::= x \mid f\,M\,Q \mid w\,M
+            \mid Y_i(\lambda f\,w.M)
+\]
+with $x$ the input and $Q$ arbitrary.
+Its value is determined by the path,
+independently of all the $Q$'s and of
+$z$, for fixed slot values. The first
+three cases are input, application of
+$F_f$ and application of $w$.
+In the last case let $B(F,U)$ be the
+value of the body with the new binary
+slot acting by $F$ and unary slot $U$.
+The induction gives $B$ uniformly for
+all $F,U$. The value of the allocation
+is exactly
+\[
+       B(F^*,I),\qquad F^*(a)=B(Kb,K a).
+\]
+Indeed the restart takes the dead binary
+slot and deposits its first argument.
+It ignores its second argument. This
+proves the induction and covers nested
+allocations even when a discarded subtree
+contains another reader.
+
+In this unary calculation suppose the
+first binary head of $V_j$ is local to
+an internal allocation. Before reaching it
+we only enter callbacks. The ordinary
+action there starts that allocation's
+callback again with this slot dead.
+Only intervening allocation callbacks
+precede that very same head, so we get
+$b$ before the deposit or either argument
+can be used. Thus $V_j(u,b)$ is constant
+at $b$ on every assignment of the prefix
+slots. For fixed prefix slots the whole
+composition at the reader is now independent
+of $z$, including after applying $W$.
+Induct back up the prefix. Equality on
+all slot inputs for the callback implies
+equality of its restarted action, then of
+its ordinary application. Hence the root
+is independent of $z$. It cannot give
+$gI$ at $z=gI$ since the term at $z=b$
+is dark. In that model $b$ has value 0 and
+$gI$ value 1. With $z=b$ all parameters
+preserve the one-point subset $\{0\}$
+under its usual lifting at arrows, as
+their definitions then use only $b$.
+Thus the root has value 0 in both cases.
+This proves that the binary head of each
+$V_j$ is bound by an allocation \emph{of
+the prefix}. These $N$ different binders
+are all used in the arguments of the one
+written reader.
+
+\paragraph{A packing that preserves the lower bound.}
+Use positions $0,\ldots,m-1$ and one
+productive $Y:U_m$. We first define its
+supply with the $Y_j,r$ still free.
+Position 0 at the start invokes the reader.
+Assign to each label $j$ its own ordered
+list $\tau_j$ of $m-3$ distinct positions
+from $1,\ldots,m-1$. There are $(m-1)!/2$
+such lists since two positive positions are
+omitted. This is at least $2^{m-3}\ge N+1$.
+Use $d=m-3$ bits to number the $N+1$
+arguments of the reader.
+
+On callback $c$, let $C(v)$ be a call to
+$c$ with the tuple below, where $v$ is
+a proper prefix of a label and the initial
+prefix is empty. A seen position has $R$.
+Each possible next position $s$ has
+$K_2(C(vs))$ if this is still a proper
+prefix. On completing $\tau_j$ it has
+\[
+  K_2\bigl(Y_j(\lambda f\,w.c[\tau_j:=R,
+                         h:=f,0:=\lambda a\,b'.w\,a])\bigr),
+\]
+where $h$ is the smaller of the two unused
+positive positions. Put $D$ at the other.
+An empty prefix additionally has at 0
+\[
+ K_2\bigl(r(\lambda a.c[R,\operatorname{bits}(0),K_2a,D],
+       (\lambda x\,y.c[R,\operatorname{bits}(j),
+                           K_2x,K_2y])_j)\bigr).
+\]
+Here $\operatorname{bits}(i)$ for $0\le i\le N$
+means the $d$ binary digits of $i$ padded on the
+left with zeros, most significant first, encoded
+as $L$ for zero and $R$ for one. Unspecified
+positions have $D$. Write $\mathcal G=\lambda c.C(\epsilon)$.
+The constant callback law is immediate.
+
+Here are the exact recovery equations.
+The notation $B_j(M)$ denotes a callback
+on the $m$ fields $\vec F$. Test the fields
+of $\tau_j$ in order, putting $b$ on each
+left arm. At the end put
+\[
+           M\, F_h\,(\lambda a.F_0\,a\,a)
+\]
+where $M:P\to S\to o$ is independent of
+the fresh $\vec F$. Starting on $C(v)$ for
+a prefix $v$ of $\tau_j$ we pass the seen
+positions by $R$, and the next field ignores
+both arms and performs the next call.
+On completion we therefore obtain
+\[
+ \mathcal G\, B_j(M)
+     \eqb Y_j(\lambda f\,w.M\,f\,(\lambda a.w\,a))
+     \eqb Y_j\, M .
+\]
+This particular unary encoding recovers by
+$\eta$ even at a free variable $w$.
+
+Let $B(W,\vec V)$ be the callback that
+tests $F_0$ with left arm $b$. On the right
+use $F_1,\ldots,F_d$ to dispatch to
+one of $2^d$ leaves. Write
+$X=F_{d+1}\,b\,b$ and $X'=F_{d+2}\,b\,b$.
+At zero put $W\,X$, at index $j>0$
+through $N$ put $V_j\,X\,X'$, and at unused
+indices put $b$. These $W,\vec V$ are the
+arguments \emph{in the solution}, supplied
+to the recovered reader. In particular a
+$V_j$ may refer to a previously bound $f_j$.
+For $B=B(W,\vec V)$ we have
+\[
+\begin{aligned}
+ B[R,\operatorname{bits}(0),K_2a,D]
+       &\eqb W\,a,\\
+ B[R,\operatorname{bits}(j),K_2x,K_2y]
+       &\eqb V_j\,x\,y,\\
+ \mathcal G\, B &\eqb
+   r(\lambda a.W\,a,(\lambda x\,y.V_j\,x\,y)_j)
+   \eqb r(W,\vec V).
+\end{aligned}
+\]
+The bit tests only select a leaf. They
+do not have to recreate an allocation.
+These are open conversions for arbitrary
+$Y_j,r,M,W,V_j$ after substituting
+$\mathcal G$ for $Y$. There is no conversion
+claim for an arbitrary free $Y$.
+By congruence we can make these replacements
+also inside each argument after freshening.
+Translating the given answer uses $Y$ once
+at each of the $N$ allocations and once
+at the reader. Each recovery adds only
+its field tests and its indicated argument
+bodies, so depth at most $N+1$ suffices.
+
+For the lower bound take the uniform prefix
+of a successful answer, of length $n$.
+Unpack with the open expression for $Y$
+and put the result in long form over the
+different parameters and $b$. The previous
+argument applies. We claim that at the first
+reader, at most $n-1$ distinct earlier
+allocations can have slots occurring in
+its arguments. A single bound on the number
+of \emph{evaluated} calls would not justify
+this claim.
+
+Number the prefix blocks $1,\ldots,n$
+from the outside in. Before specializing
+the allocation and reader names, follow
+the unpacked head computation down through
+allocation callbacks to the reader. A block
+$i$ has a callback $c_i$ given by the fixed
+suffix of the original prefix, abstracted
+over its own tuple and closed on the current
+tuples at smaller indices. Its only possible
+free allocation slots belong to those
+smaller indices. Use fresh binders each time.
+On an initial descent every tuple is at the
+empty prefix. On a partial tag call at $i$
+we enter $c_i$ with the longer prefix,
+retaining just the earlier tuples and
+starting every subsequent block afresh.
+On a completed tag we first expose $Y_j$
+and then enter its callback with fresh $f,w$
+recorded at $i$. The same suffix rule holds.
+On this whole descent a field for a tag
+or reader ignores both subtrees. Thus when
+it starts a new suffix, neither subtree can
+carry a discarded slot into that suffix.
+
+More explicitly, on entering the bottom
+tree the live records are at most one pair
+of allocation slots for each index. A
+projection merely selects a subtree, and
+$D$ or the spare would end the path. A
+completed record queried at a data slot
+would give a local head, also excluded
+before the reader. Every other transition
+is exactly a constant call as above,
+closing its callback on the records strictly
+below its index. This proves the invariant
+by induction, including a restart at an
+earlier index after several allocations.
+
+Here is the closure condition in this
+induction. Write $T$ for the original
+bottom tree and $\Phi_i$ for the current
+tuple at block $i$. In each pending call
+at $i$ the stored callback is, up to fresh
+names and conversion,
+\[
+ c_i=\lambda F_i.\,
+ \mathcal G(\lambda F_{i+1}.\ \cdots\
+ \mathcal G(\lambda F_n.
+ T[\Phi_1,\ldots,\Phi_{i-1},F_i,\ldots,F_n])
+ \cdots).
+\]
+Use just the tree after the last binder
+if $i=n$. This formula follows on the
+initial descent by substitution in the
+prefix. We can keep later calls to $\mathcal G$
+unexpanded. If a pending call is used,
+even within an inner allocation's callback,
+it has this stored text from the time of
+its creation. All tuples below $i$ still
+agree with the stored ones. Indeed a
+change at any index $h<i$ would already
+have rebuilt the entire suffix including
+$i$. Applying $c_i$ substitutes its new
+tuple and recreates the displayed suffix.
+The still smaller tuples have the same
+property, and every new pending call has
+the displayed form for its new index.
+The old tuple at $i$ cannot pass an
+earlier pair at $i$ to this new call.
+A pending tuple there has only the stored
+callback and closed field operations. A
+completed allocation tuple there has no
+pending call. The same induction works
+inside the scopes of the discarded binders.
+Those binders can remain in the syntax
+without being free in the new suffix.
+This proves the claim without any assumption
+about how often an inner callback will be
+used after specialization.
+
+An exposed reader at block $i$ has every
+argument formed from $c_i$ and fresh ground
+inputs alone. Normalizing inside those
+arguments cannot add free occurrences of
+any discarded binder. Hence at most $i-1$
+prefix allocations are available to it.
+As $N$ are necessary, $n\ge N+1$.
+This proves (AC1) for unrestricted answers.
+Extra fields may always be given $D$ and
+ignored on recovery. Section~\ref{sec:real}
+gives a single equation with one unknown
+at the stated order, including the converse
+for open substitutions.
+
+\subsubsection*{A doubly exponential cost in the list size}
+\label{sec:clockbits}
+
+Here is a different use of the compulsory
+shared allocations. First we need only a
+small number of control bits. We can force
+a different allocation for each \emph{vector}
+of those bits by a single additional request.
+We give all supplies and the argument for the
+lower bound. It concerns a growing slot count,
+not the asymptotic dependence on the slots in
+(W4).
+
+\paragraph{Theorem.}
+Take $l\ge2$ and $1\le k\le\binom{l}{\lfloor l/2\rfloor}$.
+Write $N=2^k$. For
+\[
+           q=2l+6,\qquad m=N+k+2
+\]
+there is a list of $q$ before requests for
+one productive parameter $Y:U_m$ with
+\[
+                     \boxed{\delta_m=N+2}.                     \tag{DC1}
+\]
+Here and below we may count repeated tests.
+With $k$ maximal the cost grows doubly
+exponentially in $q$, since the largest
+binomial coefficient is at least $2^l/(l+1)$.
+Only ordinary $\beta\eta$ equality is needed.
+
+\paragraph{Parameters.}
+Use $S,P,K,D$ as above. Write $D_1=Kb$.
+Before packing, give the answer a spare
+and three parameters
+\[
+\begin{aligned}
+ Z&:(S\to P^k\to S^N\to o)\to o,\\
+ y&:S\to(P\to S\to o)\to o,\\
+ r&:P^k\to S\to P^N\to o .
+\end{aligned}
+\]
+Here exponents in a domain denote separate
+arguments. Index $N$ entries by the binary
+vectors of length $k$, in lexicographic
+order. We write
+\[
+   Z(\lambda u\,\vec a\,\vec z.M),\qquad
+   y(e,\lambda f\,w.M),\qquad
+   r(\vec H,W,\vec V).
+\]
+Thus $a_i,H_i,f,V_j$ have type $P$,
+and $u,z_j,e,w,W$ have type $S$.
+A call to $y$ is an allocation. Its
+first argument $e$ is a unary operation.
+The parameters $Z,y$ have order four,
+the reader has order three.
+
+\paragraph{The tests.}
+For each bit $i$ choose a distinct
+$\lfloor l/2\rfloor$-subset $D_i'$ of $[l]$.
+In the first $2l+5$ tests the usual values
+are
+\[
+ Z(c)=c(I,D^k,D_1^N),\qquad y(e,c)=c(D,D_1).
+\]
+Here powers mean repeated entries. Change
+only what is specified below. In products
+of unary operations use composition in
+index order with the first on the outside.
+Write
+\[
+      L_j(x)=V_j(x,b),\quad R_j(x)=V_j(b,x),
+      \quad L_*=\prod L_j,\quad R_*=\prod R_j .
+\]
+\begin{description}
+\item[Entry.] Use $Z(c)=c(K(gI),D^k,D_1^N)$
+and let the reader return $b$.
+\item[Left.] Use $y(e,c)=c(L,I)$ and
+$r=g(W\circ L_*)$, suppressing the arguments
+of $r$.
+\item[Right.] Use $y(e,c)=c(R,D_1)$
+and $r=g(R_*)$.
+\item[Ring.] Ignore $e$. Use (AC2)
+at $y$ and $r$, ignoring the $H_i$.
+\item[Connection.] Give $I$ at every $z_j$.
+Use $y(e,c)=c(\lambda x\,x'.e\,x,I)$
+and $r=g(L_*)$.
+\item[Bits.] For each $s\in[l]$ and each
+$d=L,R$ use $a_i=d$ for $s\in D_i'$,
+$D$ otherwise. Use
+\[
+        r=g\left(\prod_{i:s\in D_i'} Q_i\right),
+ \quad Q_i(x)=
+ \begin{cases}
+ H_i(x,b)&d=L,\\
+ H_i(b,x)&d=R.
+ \end{cases}
+\]
+\end{description}
+The first five lines and the $2l$ bit tests
+give $2l+5$ tests \emph{before} the final one.
+
+\paragraph{The final test.}
+For each binary vector $j$ write $\vec d_j$
+for its list of projections, using $L$
+for zero. Put
+\[
+\begin{aligned}
+ P_j(c,x)&=c(I,\vec d_j,\vec z),\qquad
+       z_j=Kx,\quad z_h=D_1\quad(h\ne j),\\
+ Z(c)&=g\left(\lambda v.
+       \left(\prod_j (\lambda x.P_j(c,x))\right)v\right),\\
+ y(e,c)&=c(K_2(e\,b),D_1).
+\end{aligned}                                                    \tag{DC2}
+\]
+The reader ignores $W$. Its body is the
+complete binary tree testing $H_1,\ldots,H_k$
+in this order, with leaf $V_j(b,b)$ at $j$.
+Thus every occurrence of $Z$ gives an
+observer at its head.
+
+Here is an answer with $N+2$ calls on
+a branch. Use $Z$ first. In its callback
+apply $u$ to the rest. Make the allocations
+in order with $e=z_j$ at label $j$. Use the
+reader on $H_i=a_i$, $W$ the composition
+of the $w_j$, and $V_j=f_j$. The static
+tests follow directly, including the ring
+as in (AC2). On $P_j$ the reader selects
+leaf $j$, the allocation there gives
+$z_j\,b=x$, and all factors are identities.
+
+\paragraph{Extracting the prefix.}
+Take any successful long body. In the first
+tests $Z$ and $y$ enter their callbacks
+directly. Skip them in the syntax down
+the main path, also going into the sole
+argument of any slot $u$. This must lead
+to $r$. For example, on the bit tests
+$f,w,z_j$ are dead, and on Left every $a_i$
+is dead. Thus no other head works at
+the first departure. Entry forces a use
+of $u$ before this reader, so $Z$ occurs
+in the prefix. In (DC2) there is exactly
+one such occurrence. With two, the first
+observer would have a second observer
+on the way to its pin. More precisely
+each intervening $u$ passes, and at every
+$y$ the second argument is called directly.
+Thus the first factor of the composition
+would have rigid head $g$ on any argument.
+This cannot return the bound variable.
+
+\paragraph{What a reader argument can do.}
+Consider the current $V_j$ in Left and
+Right. As before its two required unary
+operations must transmit. Before the
+first slot $f$ we can enter callbacks of
+$Z,y$ and pass through $u$ but no other
+head. In particular $w$ is dead on Right.
+There must be a first $f$. After that
+point the Left path uses only first
+arguments of $f$, unary $w,u$ and entries
+into callbacks, ending at the first formal
+input. The same holds for $W$ on its own
+input. No $e$ is consulted in these tests.
+Consequently the Ring proof for (AC2)
+applies without change of the active
+binary actions. Entries into $Z$ simply
+supply $u=I$ and dead slots off those
+paths. Between an internal allocation and
+a first use of its $f$ there could also
+be such entries or transmissions by $u$,
+all unchanged on restart. Thus each first
+$f$ is bound in the prefix. This conclusion
+alone does not require the binders for
+different $j$ to be different.
+
+Now consider $H_i$. Each time a bit test
+includes $i$ its unary action must transmit.
+Before the first use of an $a$ slot there
+can again only be callback entries or $u$.
+The two directions exclude either formal
+input as the first other head. The reader
+always has head $g$ in these tests and the
+remaining slots are dead. The first $a$
+must have index $i$, since an index $h$
+working on all these tests must have
+$D'_i\subseteq D'_h$. Fix either choice
+$d$ for this slot. Until returning the
+corresponding formal argument only entries,
+$u$, and uses of $a_i$ with the same
+direction are possible. Indeed all tests
+in $D_i'$ of direction $d$ follow that
+same path, and the same inclusion applies
+at the next $a$, even at a different
+binding of $Z$.
+
+Under (DC2) in factor $P_j$, any internal
+$Z$ reached here gives a second observer
+and loses. The $u$ entries pass. Every
+encountered $a_i$ must therefore be the
+corresponding slot of the unique outer
+$Z$, or the result has already failed.
+In particular $Z$ is still in scope at
+the reader and its $a_1$ occurs free
+in $H_1$ relative to that argument.
+For clarity each factor is the unary
+$\lambda x.P_j(c,x)$ on the \emph{same}
+callback $c$. Any earlier allocation slots
+in $c$ have been supplied outside the
+observer, independently of $x$. Thus a
+product returning its fresh argument
+requires every factor to transmit, as in
+(AC1). In each factor,
+the reader must reach exactly $V_j$
+in $P_j$. This follows down the tree by
+induction on its level. The forced action
+of $H_i$ either gives a second observer
+or returns the child chosen by bit $i$.
+No other value is possible. Up to the
+first $f$ of $V_j$ we again
+encounter no internal $Z$ by the same
+argument. The first $f$ must give back
+$x$, so the corresponding $e$ evaluated
+on $b$ must have returned $x$.
+
+\paragraph{One allocation can serve only one vector.}
+The first $f$ for any $V_j$ is in the
+prefix. On Connection, up to that slot
+the same entries are made and every $u$
+is identity. The first-argument action
+of $f$ is $e$, and $V_j(v,b)$ must give
+$v$ at a fresh $v$. Hence $e$ at this
+allocation transmits in Connection.
+We must exclude a choice of $e$ using
+arbitrarily many bits, allocations or
+reader calls to change its connection.
+
+Work at the inside level. Compare one
+copy of Connection with all $N$ factors
+of (DC2), giving $p$ for the input $x$
+of each factor. At ground relate the
+$N+1$ results when
+\[
+  \text{a hit in Connection implies hits on at most one vector}.
+                                                                    \tag{DC3}
+\]
+Lift to functions by requiring related
+results at every tuple of related inputs.
+We can use the full finite model of
+\sect{sec:prep}, where only value 2 hits
+inside. Application and abstraction
+respect this relation by induction on
+the common term in related environments.
+Here are all the primitive checks.
+\begin{itemize}
+\item The spare and identity respect it.
+The reader always has head $g$ on
+Connection, so cannot hit inside there.
+For $Z$ the vector copies all have head
+$g$, so they cannot hit inside. These
+facts hold for arbitrary arguments.
+\item At the distinguished outer $Z$
+compare the callback inputs directly.
+The $u$ entries are identities. Each
+$a_i$ is dead on Connection and is the
+projection specified by bit $i$ in
+each vector. Each $z_j$ can hit on at
+most one vector.
+These are related tuples.
+\item At an allocation take related $e$
+and related callbacks. The $w$ entries
+are related. To compare $f$ on related
+arguments, let $v$ be the first argument
+on Connection. Compare $e$ there on
+$v$ with all its vector copies on $b$.
+These inputs satisfy (DC3) for \emph{any}
+$v$. This is exactly the required
+comparison of the outputs of $f$. Hence
+the callbacks receive related arguments,
+as required also for an allocation free
+to occur within an $e$.
+\end{itemize}
+Here are the two inductions explicitly.
+Let $\rho_0,\ldots,\rho_N$ assign related
+values to each variable in a context.
+For every term $M$ in this context the
+tuple $([\![ M ]\!]_{\rho_j})_j$
+is related. Variables use the hypothesis.
+At application use the relation at the
+function type on the tuple given by the
+argument induction. At abstraction add
+any related tuple for the bound name and
+apply induction to the body. The starting
+context is $b,Z,y,r$, just checked.
+In particular no assumption about a bare
+$g$ preserving (DC3) is needed.
+
+Now proceed along the written prefix from
+this context. At a $y$ apply the term
+induction to its \emph{entire} $e$ with
+the current environments. This allows
+earlier slots, nested allocations, new
+calls to $Z$ and readers anywhere in $e$.
+The allocation calculation above then
+extends the environments by related $f,w$.
+At the distinguished $Z$ use the directly
+compared inputs, each with $x=p$. At $u$
+descend unchanged. This induction covers
+allocations both before and after that
+$Z$, each time proving relatedness of the
+actual $e$ supplied there.
+
+For that $e$ use $p$ on Connection
+and $b$ on every vector. These inputs
+satisfy (DC3), and there is a hit on
+Connection. Thus at most one $j$ can
+receive $p$ through that allocation.
+Since each vector requires its own hit,
+at least $N$ different allocations have
+their $f$'s used in the one reader.
+This proof does not assume $e$ is a
+slot or even a word of slots.
+
+\paragraph{Packing and exactness.}
+Use the one-mode encoding in
+\sect{sec:pack}. The three globals
+need $N+k+1$ data fields for $Z$, at
+most three for $y$, and at most
+$\lceil\log_2(N+k+1)\rceil+2$ for the
+reader. For $k=1$ the last number is
+four, and for $k\ge2$ it is also at
+most $N+k+1$. The mode adds one.
+In particular the first argument of $y$
+is a callback on a single \emph{ground}
+slot. In the notation of \sect{sec:pack}
+the two arguments supplied to the free $y$
+at block $i$ are, omitting trailing $D$'s,
+\[
+  \lambda x.c_i(R,L,K_2 x),\qquad
+  \lambda f\,w.c_i(R,R,f,\lambda x\,x'.w\,x).
+\]
+The two initial entries are mode and tag.
+The decoder of the ground slot applies
+$K_2 x$ to $b,b$, giving $x$. The decoder
+of the unary slot passes its input on the
+left. Thus recovery has exactly $e$ and
+the indicated callback up to conversion,
+also when $e$ receives a pin or the spare.
+All slots in the three parameters have
+arity at most two, so this open calculation
+applies throughout.
+Each recovered parameter costs one use
+of $Y$, and applying its argument to the
+encoded slots adds no higher parameter.
+The given answer has depth at most $N+2$
+since its $e$ arguments are just slots.
+
+Conversely unpack a uniform prefix as
+in (AC1). In the mode encoding each
+initial field invoking a parameter also
+discards both subtrees and uses only the
+callback closed on smaller indices.
+We are following the syntax with $Z,y,r$
+\emph{free}, before applying any test.
+At $y$ descend into its second argument.
+This is the prefix defined above, forced
+by the bit tests and Left. In particular
+a first $f$ \emph{before} this reader would
+already fail a bit test, independently of
+the corresponding $e$. No step asserts
+that Connection cannot enter $e$ when
+it later uses $f$. The first argument
+of this $y$ can have its own syntax, with
+access to $c_i$, but none of its binders
+scope over the second argument. At a $Z$
+follow its unique callback. The recorded data
+now consist of that callback's bound slots.
+The mode and dispatch projections do
+not introduce new slots. Encountering
+$u$ on the main path just enters its
+argument, since its encoding has the form
+$\lambda x\,x'.u\,x$. Thus the same
+induction on the head computation applies.
+At a reader in block $i$ there are at most
+$i-1$ earlier allocations and $Z$ calls
+combined whose slots are free in its
+arguments. We need $N$ of the former
+and one of the latter. This gives
+$i\ge N+2$ and proves (DC1).
+
+\paragraph{Checks on the two constructions.}
+The \pinref{both_antichain.py}{label tests}
+include the full families for $t=5,6,7$,
+and a restriction to four labels at $t=5$.
+The \pinref{both_vectors.py}{vector tests}
+include $k=1,\ldots,6$. Here are some
+complete instances. The last column is
+the minimum proved above, not a result of
+enumerating all smaller trees.
+\[
+\begin{array}{c|c|r|r|r}
+    &\text{parameter}& q & m &\text{calls}\\\hline
+ \text{(AC1)} & t=5 & 6 & 7 &10\\
+              & t=6 & 7 & 8 &19\\
+              & t=7 & 8 & 9 &35\\\hline
+ \text{(DC1)} & k=3,\ l=3 &12&13&10\\
+              & k=5,\ l=4 &14&39&34\\
+              & k=6,\ l=4 &14&72&66
+\end{array}
+\]
+For each instance the programs compare
+typed evaluation before and after packing,
+also on incorrect solutions. They check
+the combined equation on closed and open
+answers. For the label cases with $N\le20$
+and the vector cases with $N\le8$ they
+also compare long forms after unpacking
+with the parameters still free.
+
+In (AC1) moving all allocations into
+the individual binary arguments gives
+depth two. It loses just (AC2). Moving
+any single one tested has the same
+failure. Swapping two labels instead
+loses exactly the tests in their symmetric
+difference. In (DC1) making the last
+allocation internal loses only Ring.
+Reusing the first in place of the last
+loses only (DC2). One can even make just
+one allocation and use its $f$ for every
+$V_j$. Take $e$ to dispatch on the
+$a_i$, applying $z_j$ to its input at
+leaf $j$. This depth-three term passes
+\emph{every test except Connection}.
+That test is why a single allocation
+cannot change its chosen index with the
+bits. Fixing the first $H_i$ always left
+loses the corresponding right bit tests
+and (DC2).
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 

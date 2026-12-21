@@ -549,7 +549,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=282)
+[same call minima in pure equations](order-five-j.pdf#page=290)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -957,6 +957,53 @@ bound at three slots is **61**. The unrestricted examples
 already need at least **68** there. They allow directions
 to change within a request.
 
+## Few requests can force many calls
+
+For fixed J with both arguments available, an arbitrary number of
+slots can change what a short list requires. These are exact minima
+for particular lists. The maximum over all lists at the indicated
+slot counts is still open.
+
+| Requests | Slots | Minimum calls | Construction |
+| ---: | ---: | ---: | --- |
+| 6 | 7 | 10 | Labels |
+| 7 | 8 | 19 | Labels |
+| 8 | 9 | 35 | Labels |
+| 10 | 10 | 126 | Labels |
+| 14 | 72 | 66 | Vectors |
+| 16 | 1,036 | 1,026 | Vectors |
+| 18 | 1,048,598 | 1,048,578 | Vectors |
+
+The [label construction](order-five-j.pdf#page=281) uses t tests and one
+restart test. Make a label for each subset of size ceil(t / 2)
+that meets both halves of a fixed partition into two nearly equal
+parts. The minimum is one plus the number of labels. It is the central
+binomial coefficient for odd t and one less for even t. Each label
+has to appear in the scope of the same application of the reader.
+The [scope argument](order-five-j.pdf#page=282) rules out internal calls.
+The [encoding](order-five-j.pdf#page=283) tracks which binders remain
+available when a call restarts part of the prefix.
+
+The [vector construction](order-five-j.pdf#page=285) gives a doubly
+exponential lower bound in the number of requests. Choose l ≥ 2
+and k between 1 and the central binomial coefficient of l. With
+2l + 6 requests and 2^k + k + 2 slots the minimum is 2^k + 2.
+In [one final test](order-five-j.pdf#page=286) the observer makes
+the common answer transmit each of 2^k separate inputs. Why can a
+single call not serve them all? A [comparison with one other test](order-five-j.pdf#page=287)
+shows that a call transmitting there can return the token for at
+most one vector. The proof allows arbitrary higher calls within
+the argument providing this connection.
+
+This disproves the bound 2q − 1 for unrestricted lists of q
+requests. The condition in (RP8) remains essential. These
+constructions let the slot count grow. They do not prove
+that a bound depending only on q is impossible.
+
+The [worked checks](order-five-j.pdf#page=288) include all full
+label lists in the table through eight requests, and vectors
+through six bits. Larger entries follow from the proofs.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -998,9 +1045,11 @@ python3 -B both_departures.py
 python3 -B both_second_arm.py
 python3 -B both_serial.py
 python3 -B both_oriented.py
+python3 -B both_antichain.py
+python3 -B both_vectors.py
 ```
 
-[Checks at df46cfa](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/df46cfa70c88c243c620e3ea8911416d765155aa) use the existing term constructors, type checker,
+[Checks at 46a7e4c](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/46a7e4cba4dd6daa22f06fe45f482a92e523c4cb) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1026,6 +1075,8 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Label families](both_antichain.py) | Four lists with 4, 9, 18 and 34 labels. All closed and open equations pass. Moving all allocations inside, moving each of 34 selected single allocations inside, and swapping two labels give exactly the expected failures. |
+| [Vector families](both_vectors.py) | Six lists with 1 to 6 bits, up to 66 calls. Four negative controls on each. All six closed and open equations pass, with the three altered solutions and spare rejected in the equation test. |
 | [Directions](both_oriented.py) | Eight rows, 32 isolated responses, 48 pin tests, the four-call tree and an equation with one unknown used eight times. The three-block search fails in 123 invocations. All eight single deletions pass in three. A separate path test covers 2,144 event paths and 48,858 successful comparisons. |
 | [Probe histories](both_serial.py) | 2, 54 and 16,836 typed probes through three slots. At two slots the 16 data lists give 64 hits and 64 reversed misses. At three slots another 552 checks on eight vectors. Three guards pass together but all eight first probes lose. Equal first readings give different responses under a guard. |
 | [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
@@ -1394,6 +1445,28 @@ binders. It also explains why equal words give equal
 isolated responses on the same row, and how the first
 two choices work across the whole tree. These were
 targeted mathematical reviews, with no Lean verification.
+
+Clean archive replay at [46a7e4c](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/46a7e4cba4dd6daa22f06fe45f482a92e523c4cb)
+with Python 3.12.5 covered both label and vector checks and
+the earlier direction checks. The cost uses the long body
+of the solution. A check of the equation alone would not
+establish minimality. That part uses the argument that
+several different binders must still be in scope at one
+reader, after any restart. The restart test adapts the
+[earlier graph construction](graph.md), which credits
+Tsukada's ring argument.
+
+Two targeted AI reviews asked how the binder count survives
+a restart, how an open reader recovers its arguments, and
+whether a use of the first argument of an allocation might
+escape the count. The proof gives the equations for
+recovery and tracks the exact earlier tuples retained in a
+stored callback. It counts binders in the syntax with free
+parameters. The bit tests rule out using an allocation slot
+on this prefix. During evaluation a reader can still enter
+the first argument of the allocation. The relation in (DC3)
+now checks that entire term, including nested calls.
+A recheck of these steps found no counterexample.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
