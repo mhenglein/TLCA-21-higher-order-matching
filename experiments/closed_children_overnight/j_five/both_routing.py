@@ -164,9 +164,38 @@ def combined(m, costs, delayed):
     print('slots, calls, hits including extras', m, d, len(checked))
 
 
+def order_control():
+    """Each block uses its tag and then one omitted letter."""
+    from itertools import permutations
+    v, tags, e = data(3, False)
+    assert not v
+    a, d = tags
+    u = argument(('!', '-'))
+    expected = normal(ROW)
+    hits = [0, 0]
+    for seq in permutations((a, d, e)):
+        t = None
+        for i, tag in reversed(list(enumerate(seq))):
+            t = tagged(i, tag, ((i, pair(3, tag)[0]), None, t))
+        pruned(t, 3, 3)
+        ans = witness(3, 3, t)
+        validate(ans, set())
+        assert cost(ans) == 3
+        for mode in (0, 1):
+            for tag, penalties in ((a, (d, e)), (d, (e,)), (e, ())):
+                rule = penalties if mode else ()
+                prediction = all(seq.index(tag) < seq.index(z) for z in rule)
+                term = wrap(ans(supply(3, tag, u, rule), b), 0)
+                assert (normal(term) == expected) == exact(term) == prediction
+                hits[mode] += prediction
+    assert hits == [18, 11]
+    print('order control, hits without and with penalties', hits)
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('run without -O')
+    order_control()
     check_plans()
     combined(3, [1, 1], False)
     combined(3, [2, 2], False)
