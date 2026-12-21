@@ -43,6 +43,8 @@ For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds
 [Choosing the order partway through](#choosing-the-order-partway-through)
 gives **8,806** at three slots and **more than 207 · 2^576** at four.
 These are the strongest lower bounds here.
+For the input side, [all three-slot classes](#counting-all-inputs-with-three-slots)
+are now counted, including saved arguments.
 [Choosing the order after binding](#choosing-the-order-after-binding)
 gives 6,853 at three slots and more than 2^578 at four.
 [Delayed switches and reuse](#delayed-switches-and-reuse)
@@ -560,7 +562,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=322)
+[same call minima in pure equations](order-five-j.pdf#page=334)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1253,6 +1255,41 @@ Changing which continuation a choice selects, or using the
 same one twice, fails. For four slots we evaluate the recurrence
 only.
 
+## Counting all inputs with three slots
+
+The [short representative lemma](order-five-j.pdf#page=321)
+works at any arity. An input may save, duplicate and call back.
+To preserve its behaviour it need use its callback at most
+2(2^m − 1) times on a path. This gives 14 at three slots.
+The bound counts calls **in an input**. We still need a sharp
+bound for calls **in the answer**.
+
+A [reading](order-five-j.pdf#page=323) fixes the first slot and
+leaves two independently chosen subtrees. For a fixed choice
+of the literal initial fields, the readings can be realized
+independently. At three slots each subtree has two slots left.
+The [two-field argument](order-five-j.pdf#page=330) checks which
+choices remain independent under a guard and after a saved return.
+Two paths can need different answers even when they end at the
+same variable. A test of the actual first slot separates them.
+
+The [three-slot counts](order-five-j.pdf#page=332) include all
+before results together with the inside tests of each input.
+The only free names in the supplies are the spare and the observer.
+
+| Productive input classes | Two slots | Three slots |
+| --- | ---: | ---: |
+| All | 4,177 | 5636963795330108410669779130688315408131337 |
+| Impossible on their own | 2,469 | 764037514587820570860510400611888806933001 |
+| Possible on their own | 1,708 | 4872926280742287839809268730076426601198336 |
+
+A solvable list can only use the last row. Some pairs within that
+row are incompatible. The [table calculation](both_profiles.py)
+checks the earlier two-slot result. The [three-slot sum](both_input_three.py)
+groups tables with the same counts, so it avoids enumerating the
+last column. The [typed tests](both_input_probes.py) include a
+control where deleting a repeated call loses the guard's new variable.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1302,9 +1339,12 @@ python3 -B both_three_codes.py
 python3 -B both_series.py
 python3 -B both_orders.py
 python3 -B both_cut_orders.py
+python3 -B both_profiles.py
+python3 -B both_input_three.py
+python3 -B both_input_probes.py
 ```
 
-[Checks at ae2be88](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ae2be88961b659efe6142dcafff540b62f6add08) use the existing term constructors, type checker,
+[Checks at 1acc5b0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/1acc5b0c0294c2c5af57b44c3a2cbea0bcbe9175) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1330,6 +1370,9 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Input profiles](both_profiles.py) | All 4,177 two-slot classes and 36 weighted sums. |
+| [Three-slot arithmetic](both_input_three.py) | Direct counts and a sum by word lengths for the same 123 field records, with and without dark hits. |
+| [Input tests](both_input_probes.py) | Shared terminals, 27 flag patterns, repeated calls, guards in both fields and 45,360 tests behind a literal projection. |
 | [Choosing the order at a cut](both_cut_orders.py) | 100,710 decoded rows with 63,513 reversals at six names. One 544-row typed equation for a 74-call interval example. |
 | [Choosing the order](both_orders.py) | 551 families of words. Through six names, the largest example has 78,072 decoded rows with 41,273 reversals. Combined equations through three names. |
 | [Delayed switches](both_series.py) | 42,648 rows on six decoded names. Four combined equations, 1,800 interleavings, ten counts and the open sequence of 575 tests. |
@@ -1880,6 +1923,30 @@ argument now gives the actual order and proves that all
 the projections are present together. The reviewer
 rechecked the repair and found no remaining obstruction.
 This is a local review of (IC1)–(IC5).
+
+The clean Python 3.12.5 run at [1acc5b0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/1acc5b0c0294c2c5af57b44c3a2cbea0bcbe9175)
+compared 117 observations per reading at two slots, checked 36
+weighted and unweighted totals and summed 123 choices for each
+field in two ways. Both sums use the mathematical classification.
+No search over all three-slot terms was run.
+
+The typed checks used the existing normalizer on all 27
+literal patterns, including 5,346 tests with saved arguments.
+The shared terminal gave 8,672 ordinary tests and 128 guard
+observations. The checks with one or two fields starting with
+the second callback gave 16,048 and 8,640 comparisons. Moving
+a test past a literal passed 45,360 cases. All 234 deletions
+of a repeated constant pass preserved the outcome. Using
+the earlier callback's fresh variable instead lost 16 hits.
+
+Two independent AI reviews of parts of (IP1)–(IP13) asked for
+explicit proofs of the weight calculation, repeated calls under
+guards, and the independence of the two fields. The revised
+proof separates constant passes from projections and checks
+substitution in each of the four pairs of slot roots.
+A follow-up review asked for an explicit induction on all
+long-form heads in an active field. It now appears in (IP8).
+The claims are ordinary mathematics. No Lean check of this count.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

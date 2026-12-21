@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ae2be88961b659efe6142dcafff540b62f6add08/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1acc5b0c0294c2c5af57b44c3a2cbea0bcbe9175/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -34768,6 +34768,1681 @@ count and the exclusion of all
 smaller answers are ordinary
 proofs. The unrestricted maximum
 is still open for $m\ge3$.
+
+\subsubsection*{A smaller description of every productive input}
+\label{sec:smallinputs}
+
+The following recursion works for
+\emph{all} the inputs defining
+$\Delta_m$, with both arguments
+available, including arbitrary
+savings of previous arguments.
+It bounds the size of the tests
+directly. The roles of the two
+sides of a test are different.
+In $u\,c$, we count how often
+the supply $u$ has to write its
+callback $c$. In the unknown
+answer it is the calls of $Y$
+that we want to bound. We will
+keep these counts separate.
+
+Write $T_k=P^k\to o$, with $P^k$
+here denoting $k$ curried arguments
+and $T_0=o$. Take a ground term
+over $b,g$, any ground variables
+and a finite list of variables
+$A_i:T_{k_i}$, $k_i>0$. Count
+fully applied occurrences of all
+the $A_i$ on one path in a long
+form. Put
+\[
+             d_k=2^k-1.
+\]
+At either level allow every
+denotable input at each $A_i$.
+Alternatively restrict an input
+to have a reduced tree with
+root $b$ or a slot. Thus at a
+restricted input we need neither
+a before $g$ root nor an inside
+$p$ root. Its children when the
+root is a slot can still have
+arbitrary roots. On shifting a
+before input we stay within these
+restrictions.
+
+\paragraph{Lemma (short representatives).}
+On all these assignments the term
+has a representative with the
+same hits at both levels and at
+most
+\[
+   \sum_{i\ \mathrm{unrestricted}} 2d_{k_i}
+   +\sum_{i\ \mathrm{restricted}} (2d_{k_i}-1)                \tag{IP1}
+\]
+calls on a path. There need be
+at most one $g$ on a path.
+A variable of type $T_0=o$
+is a ground variable throughout
+and contributes zero. The
+restricted sum only applies
+at positive arity.
+The same call bound holds for
+inside terms over $p,b$ without
+$g$. In particular every productive
+$u:U_m$ has a productive representative
+with at most $2(2^m-1)$ calls of
+$c$ on a path.
+
+\begin{proof}
+Use induction on (IP1), treating
+the inside language first at
+each weight. In the before
+language retain the whole
+comparison, including the direct
+tests at the later level. A ground
+variable, $p$ when available, or
+$b$ needs no call. At a $g$ head
+keep this head. In its argument
+erase all further $g$'s, since
+we only need the inside test
+returning the fresh variable.
+Use the inside induction at
+the same or a smaller weight.
+In detail, close the older
+variables on a before test
+before making this calculation.
+Each old ground argument then
+shifts to a miss and the other
+arguments take precisely their
+shifted values. By
+Lemma~\ref{lem:relation} these
+replacements and the erasure
+of $g$ preserve the inside
+comparison under each abstraction.
+The only new ground name to
+be returned is the one just
+bound. The inside representative
+abstracts that name, so it
+uses no free $p$ on returning
+to the before term.
+On a direct inside test the
+outer $g$ misses anyway.
+
+Suppose that an unrestricted
+$A_i$ is the head. Keep this
+application. In \emph{every}
+argument body of this application,
+include the two freshly bound
+ground variables and treat $A_i$
+as restricted. This reduces the
+weight by one. If its actual root
+is $b$ or a slot, the assertion
+follows by substitution. With
+inside root $p$ the arguments
+do not matter. With before root
+$g$ they matter only inside
+its binder. There the original
+occurrences of $A_i$ in those
+arguments are shifted, so they
+have root $b$. Thus the restricted
+comparison gives exactly what is
+needed also in this case. This is
+why it is safe to change the
+domain separately in every
+argument, even if a ground input
+is used below several other
+calls.
+
+Finally suppose $A_i$ is restricted
+at the head. Set $k=k_i$. A miss
+at its root needs no work. At a
+slot root $s$ use the reduced
+representation
+\[
+ A_i(\vec f)=
+     f_s\bigl(B_0(\vec f_{\ne s}),B_1(\vec f_{\ne s})\bigr).
+                                                               \tag{IP2}
+\]
+The two $B_j:T_{k-1}$ are fresh
+and unrestricted, with the
+remaining slots in their old
+order. Use the pruning at
+the start of \sect{sec:visit}
+on each fixed input. Only a
+projection at $f_s$ can reach
+a child. On that child it is
+the very projection for the
+chosen arm, also inside. Replace
+further uses of $f_s$ by this
+projection throughout that
+child, even below $g$. If the
+assignment is constant at the
+root, neither child is used.
+The comparison holds at either
+level for arbitrary values of
+the other variables, so neither
+child needs $f_s$. The excluded
+inside constant $p$ is already
+covered at the unrestricted step. Substitute (IP2) at
+\emph{every} occurrence of $A_i$
+in the term being represented and
+normalize. The two replacements
+have total weight $4d_{k-1}=
+2d_k-2$, one less than the
+removed weight. At $k=1$ they
+are just two ground variables.
+Let $N_s$ be the representative
+given by induction, for each
+choice of $s$.
+
+For $k>1$ return a single
+application of $A_i$. In its
+$s$th slot put the constant
+binary function with body $N_s$,
+recovering each $B_j(\vec H)$
+in that body by an application
+of $A_i$ to $\vec H$ with the
+$j$th projection inserted at $s$.
+Here $j=0$ means left. This is
+a replacement of a head by one
+head, with one extra projection
+argument. It introduces no
+additional counted head below
+that occurrence. For $k=1$ give
+the unique slot $\lambda x\,y.N_1$
+using $x,y$ for the ground
+variables $B_0,B_1$. Thus there
+is no call to retrieve a ground
+variable either. Freshen all
+binders. In each case the outer
+application uses the required
+branch and adds just one to
+the depth. This proves (IP1).
+
+At a productive input take the
+one unrestricted variable $c$.
+The construction keeps its outer
+application. Alternatively
+productivity follows from agreement
+on the inside constant test of
+\sect{sec:depth}.
+\end{proof}
+
+This is an exact finite recursion
+for tables. At each step use
+\emph{all} possible displayed
+choices. The proof gives coverage
+and each choice is itself a
+denotable term. When enumerating
+at $g$, abstract the new inside
+variable again, with all earlier
+ground names interpreted at their
+shift. Ties in the table are
+removed by equality on the stated
+domain. In (IP2) the two tables
+of subtree inputs need no
+agreement condition. Any two
+denotable children give a
+denotable parent. There is no
+fixed point calculation at the
+weight of the original term.
+
+\paragraph{Independent readings at any arity.}
+From now on $u$ is a supply
+over $b,g$ alone, with no older
+ground variables, as required
+in \sect{sec:depth}. The two-slot
+readings generalize as follows. Set $k=m-1$.
+For each slot $i$ record a flag
+$\lambda_i$ which is $L$ or
+$R$ for a literal initial field,
+and $*$ otherwise. Here the
+initial fields are obtained by
+writing $u=\lambda c.c\,\vec F$
+in long form with $c$ free.
+Also record the table of
+\[
+  G_i(A_0,A_1)=
+    u\bigl(\lambda\vec f.
+      f_i(A_0(\vec f_{\ne i}),A_1(\vec f_{\ne i}))\bigr),
+         \qquad A_j:T_k.                                      \tag{IP3}
+\]
+All tables here are the before
+tables together with their direct
+inside tests. For fixed flags
+the possible tables are independent
+over $i$:
+\begin{itemize}
+\item For $*$, take any ground
+term over $b,g,A_0,A_1$.
+\item For $\lambda_i=\widehat d$
+take $A_d$ applied to the
+remaining $k$ slots. At a
+literal slot use exactly the
+specified projection. At every
+other slot use any term
+$\lambda x\,y.N$ over the two
+$A$'s, $b,g,x,y$.
+\end{itemize}
+Here and below $\widehat0=L$,
+$\widehat1=R$.
+
+To see completeness of the data,
+a callback beginning with a
+slot uses (IP3) by pruning.
+Constant $b$ and inside $p$
+are settled by productivity.
+At a $g$ root only projections
+of the original fields can
+transmit the bound variable.
+Indeed on shifting this callback
+it always misses. A nonliteral
+field has body head $b,g$ or
+$c$ with $c$ free, and none now
+transmits. Conversely each
+literal and its direction are
+detected by the two callbacks
+with bodies
+$g(\lambda p.f_i(p,b))$ and
+$g(\lambda p.f_i(b,p))$.
+Both miss at a nonliteral field
+and exactly one hits at a literal.
+Thus a star cannot duplicate
+a projection in this quotient.
+Any two arms can be put in (IP3).
+Thus the data also distinguish
+different classes. Necessity of
+the restrictions for a literal
+$i$ follows by making the
+substitution in (IP3) and taking
+the indicated arm.
+
+\emph{Realization.}
+For each nonliteral slot $j$ put
+\[
+  F_j=\lambda x\,y.\,
+       c(K_2 Z_{1j})\cdots(K_2 Z_{mj}).
+\]
+In each $Z_{ij}$ interpret
+$A_d(\vec H)$ by a call of $c$
+on $\vec H$ with $\widehat d$
+inserted at slot $i$. Use
+\[
+ Z_{ij}=\begin{cases}
+  G_j & i=j,\\
+  N_{ij}&i\text{ literal},\\
+  b&\text{otherwise},
+ \end{cases}
+\]
+where $N_{ij}$ is the chosen body
+in field $j$ of reading $i$.
+The chosen $G_j$ is a ground
+expression on the two arms and
+does not use $x,y$. Put the
+specified projections at all
+literal fields. On the callback
+in (IP3) each inner test of $c$
+on constants selects exactly
+$Z_{ij}$, and the displayed
+interpretation restores the two
+arms. For a nonliteral first
+field this gives $G_i$ immediately.
+At a literal first field the
+other nonliteral fields give the
+requested $N_{ij}$ on both
+of their actual arguments.
+The inner call with $c$ free
+keeps every nonliteral flag.
+This also covers $m=1$ with
+ground arms. No test of the
+other arm is being discarded
+on a saved return.
+
+\paragraph{Counting.}
+Let $G(k)$ count the first kind
+of table. Let $R(k,h)$ count
+the second kind with fixed head
+$A_0$ and exactly $h$ of its
+arguments fixed to specified
+literal projections, the rest
+unrestricted. This depends only
+on $h$. In particular $R(0,0)=1$
+for the fixed ground arm at
+$m=1$. Exchange the two arms,
+permute the slots or exchange
+the two children of any slot
+in the input callback. These
+are invertible changes on tests
+and terms, including any uses of
+the callback inside the other
+arguments. Put $R(k,-1)=1$.
+Then the exact number of
+productive classes is
+\[
+ |\mathcal P_m|=\sum_{j=0}^m
+   \binom mj 2^j R(k,j-1)^j G(k)^{m-j}.                        \tag{IP4}
+\]
+Use $G_0,R_0$ for the same counts
+restricted to tables with no
+before hit on two dark arms.
+With these replacements (IP4)
+counts exactly the classes
+impossible even on their own.
+Indeed a dark one-call callback
+with a slot root is exactly the
+test in (IP3) with dark arms.
+A constant dark callback cannot
+hit. The one-class argument in
+\sect{sec:oneclass} gives such a
+one-call witness for every
+solvable singleton.
+
+Thus (IP1)--(IP4) describe the
+whole input space by smaller
+tables, also on the rows with
+no restrictions on saved
+arguments. They do not give
+the corresponding maximum for
+the depth of the answer.
+
+\subsubsection*{Counting the input classes at three slots}
+\label{sec:threeinputs}
+
+We can evaluate the factors of
+(IP4) at $m=3$ without listing
+the tables. All the counts in
+what follows are for terms over
+$b,g$. Each is taken twice.
+In the first count keep all tables.
+In the second exclude a table if
+it can give $gI$ on any tuple
+of dark inputs, with all the
+extra ground variables set to
+$b$. This exclusion is universal.
+For example with one $B:T_2$
+and $n$ one-slot inputs take
+$B=b$ and both slot roots of $B$,
+at each root all presence subsets
+of its two children, and throughout
+all presence subsets of the $n$
+other inputs. If even one such
+tuple hits, discard the table.
+The second count will give
+$G_0,R_0$.
+
+\paragraph{Counting conventions.}
+Use $r$ free ground variables.
+At each tuple of higher inputs
+the result on these variables is
+a miss, a hit or one of the
+variables. These possibilities
+are distinguished by tests.
+A before $g$ head cannot use
+one of the ground inputs to
+return its fresh variable.
+The same is true of any ground
+arguments already supplied at
+that stage. We count the miss
+among the tables of $g$ heads.
+A ground variable and each of
+the different callback heads
+give disjoint further families.
+Indeed inside we can use $p$
+at the selected head and $b$
+elsewhere.
+
+We shall use zero, one or two
+two-slot callbacks and several
+one-slot callbacks. A one-slot
+callback $C$ takes a single
+binary slot. On dark inputs its
+only trees are $b$ and $f(b,b)$.
+Call the second \emph{present}.
+At a two-slot dark callback $B$,
+either the tree is $b$ or the
+root is one of its two slots.
+In the latter case its two
+children are dark one-slot trees.
+For example at root $j$ write
+$B=j(D_0,D_1)$, denoting
+\[
+  B(F_0,F_1)=
+       F_j\bigl(D_0(F_{1-j}),D_1(F_{1-j})\bigr).
+\]
+The same notation allows arbitrary
+children when the inputs are
+unrestricted.
+
+For a word $w$ of one-slot
+callbacks write $Q_w(Z)$ for
+the ordered nesting of $C(K_2\,\cdot\,)$
+over that word, ending in $Z$.
+Use only first occurrences. A
+callback with a slot root passes
+its continuation. A constant
+answers at once. A before $g$
+requiring a projection cannot
+get it from a constant slot.
+Thus a repeated pass \emph{in this
+word} is redundant. The condition
+is that each earlier call in
+the word takes a constant field,
+with both new binders unused.
+To check even an intervening
+guard, compare two copies of
+the word, with and without
+the later pass. Until the first
+occurrence of that letter all
+outer calls see a constant.
+If any of them, including the
+first occurrence, is not a slot
+root, it decides immediately.
+At a $g$ root specifically, the
+constant field shifts to $K_2 b$.
+Its body was a before ground
+term and cannot contain either
+fresh binder. Hence no choice
+of that body changes the guard.
+If the first occurrence passes,
+this same input has a slot root,
+so the later occurrence passes
+as well. Inside only the constant
+and slot cases occur. This proves
+deletion for any repeated letter
+in $Q_w$. It does \emph{not}
+justify deleting a use below
+$C(\lambda x\,y.\cdots)$ when
+the body can return either new
+name.
+Write
+\[
+  P(n,l)=\frac{n!}{(n-l)!},
+  \qquad e_n=\sum_{l=0}^nP(n,l).
+\]
+Different orders can be distinguished
+by putting the constants $b,p$
+inside at a pair in opposite
+orders, with all other earlier
+tests passing. A missing test is
+distinguished by a single stop
+if the remaining expression can
+be made to pass. In particular
+this works before a fresh
+callback head, set constantly
+to $p$.
+
+\paragraph{A one-slot head.}
+With at most one two-slot input
+$B$, count the dark paths
+returning a given free ground
+variable $z$ with all these
+variables left as names. On
+dark inputs the result can be
+$z$, another variable or a miss.
+Call a path returning $z$ a
+live path for $z$.
+First take all one-slot inputs
+present. If $B$ is available
+first give it the value $b$.
+If this returns $z$, count one
+path and stop. Otherwise try
+the two possible roots of $B$,
+giving it both children present.
+Count a path for each root
+returning $z$. Without $B$ there
+is only the first test.
+Write $a_z$ for the resulting
+number. These numbers depend
+just on the table.
+
+Here is why these tests suffice.
+Fix a root when a two-slot input
+is used. At the fully present
+setting, normalization follows
+one trace of ground demands to
+a result. Removing some of the
+present nodes replaces their
+calls by a constant miss.
+It either cuts that trace at
+the first such demand or leaves
+it unchanged. Here are details. Replace each
+node of the test trees by a
+labelled copy of its defining
+abstraction. Mark copies through
+substitution. Compare deterministic
+head reduction with the same
+reduction after replacing any
+set of these nodes by constant
+misses. Until a marked node of
+this set becomes the head of
+a ground demand, the two states
+agree up to the replacements.
+Induct on head steps. Pushing
+an argument, entering a binder
+or copying a substituted argument
+commutes with replacing these
+closed parts of the input.
+Equivalently keep an environment
+and compare closures with the
+same pending arguments up to
+replacement. At a first cut the
+changed head takes its full list
+of arguments and gives $b$
+immediately. A ground demand
+has no further pending arguments.
+A reached $g$ can never give a
+ground variable, so stop there
+as well for this comparison.
+With no cut the final head is
+unchanged. This argument allows
+repeated use of any callback
+and of any saved argument. Thus every assignment
+returning $z$ follows the very
+same trace for that root. If
+$B=b$ already returns $z$, that
+trace never consults $B$.
+If different free variables were
+returned by settings ordered
+by extension, the shorter
+successful trace would have to
+change without a cut, which is
+impossible.
+
+Add a new one-slot input $C$
+and require a head $C$. At
+$C=f(x,y)$ we get an arbitrary
+table $S$ on the old inputs
+with two more free ground
+variables $x,y$. The notation
+means the callback $\lambda f.f\,x\,y$.
+Every $S$ is possible by giving
+$C$ the argument $\lambda x\,y.S$.
+At $C=b,p$ the result is fixed.
+At a before $g$ root of $C$
+we need to know whether the slot
+passed to it projects to $x$,
+to $y$, or to neither, on the
+other shifted inputs.
+For each fixed $S$ the number
+of possibilities is exactly
+\[
+                            2^{a_x+a_y}.                      \tag{IP5}
+\]
+
+To prove the upper bound write
+the actual term as
+$C(\lambda x\,y.N)$.
+In $S$ the variable $C$ in
+$N$ is given $\lambda f.f\,x\,y$
+too. For the guard calculation
+it is given the constant miss.
+Under the guard the former
+ground inputs are missed as
+well. Projection to $x$ or $y$
+there implies return of that
+same variable by $S$ on the
+dark tuple. Indeed until such
+a return no demand could have
+been made of the missed $C$ or
+the former ground inputs.
+Conversely on each live path
+the trace for $N$ with $C$
+given $\lambda f.f\,x\,y$
+is fixed. Changing that $C$ to
+the constant miss kills the
+entire path or preserves it.
+This gives at most one bit
+per path. Each bit can be
+observed at $C$ by a $g$ test
+for the indicated projection.
+
+For attainment use $S$ itself
+as the body of the argument,
+with $x,y$ bound. On a path
+to be killed insert $C(K_2 z)$
+in place of its final variable
+$z=x$ or $y$. This is an identity
+at $C=f(x,y)$ and misses at
+$C=b$. It affects neither of
+the other cases of the outer
+$C$ except for the intended
+projection test at its $g$ root. To make different choices
+at the two roots of $B$, even
+at a shared terminal occurrence,
+replace that occurrence by
+\[
+      B(K_2 Z_0,K_2 Z_1),\qquad
+      Z_j\in\{z,C(K_2 z)\}.
+\]
+The insertion is made only where
+$B$ was consulted on the way
+to that variable. We justify
+this condition syntactically.
+Until reaching the first $B$,
+every one-slot callback has
+a single argument body and at
+a fully present dark input that
+body is entered with both
+arguments missed. Hence a live
+path using $B$ has its terminal
+under this first $B$ in the
+written term. There are no
+such terminals outside it on
+that path. Check preservation at $C=f(x,y)$
+for every mixed assignment.
+On a slot root of $B$, including
+its shift, the extra test chooses
+just $Z_j$, which is $z$ there.
+This works for any $D$'s and
+other inputs. With $B=b,p$
+the first $B$ already decides
+whenever reached. With $B$ a
+before guard, it uses those
+argument bodies only inside.
+The old ground variable is then
+a miss and so is the inserted
+test because $B$ shifts to $b$.
+If an earlier guard has already
+shifted $B$, the first $B$
+itself misses. Congruence gives
+agreement through the whole
+surrounding term. At the separate $C$ guard,
+where inner uses of $C$ shift to $b$,
+the two roots of $B$ now have
+the two requested bits. The
+trace argument shows that this
+works simultaneously on every
+presence subset. If the two
+paths have different terminals
+one may perform the same
+replacement at each, keeping
+irrelevant branches unchanged.
+This proves independent attainment
+of (IP5), including for a table
+$S$ whose head is prescribed
+to be a different callback.
+
+\paragraph{Only one-slot inputs.}
+For $n$ such inputs and $r$
+ground variables write $N_n(r)$
+for the count of all allowed
+tables, $H_n(r)$ for those with
+a specified callback head, and
+$K_n(r)$ when we prescribe also
+a different callback as head
+of its argument body. Use the
+last two only when enough names
+are present. Let $\epsilon=1$ for
+the count of all tables and
+$\epsilon=0$ for the count
+excluding dark hits.
+\[
+ \begin{aligned}
+ N_0(r)&=1+\epsilon+r,\\
+ H_n(r)&=N_{n-1}(r+2)+2e_{n-1},\\
+ K_n(r)&=H_{n-1}(r+2)+2e_{n-2},\\
+ N_n(r)&=1+\epsilon\,2^n+r+nH_n(r) \qquad(n>0).
+ \end{aligned}                                                \tag{IP6}
+\]
+Indeed a live path to one
+variable must be a word of
+distinct inputs ending in that
+variable. With only one-slot
+inputs the written term itself
+must be the nesting of these
+heads, possibly repeated, with
+all their ground binders unused.
+A terminal bound by a callback
+would be given $b$ at fully
+present inputs. Thus there are
+$e_n$ tables with such a live
+path for that variable. If a
+first head is specified there are
+$e_{n-1}$. These counts agree in
+the two versions since these
+terms have no dark hit at ground
+arguments $b$. Now use (IP5).
+A $g$ head tests a subset of
+the dark inputs for presence,
+or always misses. A dark hit
+of a callback head occurs exactly
+when its table $S$ hits on dark
+inputs with both extra variables
+$b$, proving the same recurrence
+for the second count.
+
+We will use positive integer
+weights $u_z$ on the $r$ free
+variables. Weight a table by
+$\prod_z u_z^{a_z}$. With
+$\sigma=\sum_z(u_z-1)$, the
+weighted versions of $N_n(r)$
+and $H_n(r)$ are
+\[
+  N_n(r)+e_n\sigma,\qquad
+  H_n(r)+e_{n-1}\sigma .
+\]
+This follows by counting the
+live paths just described.
+
+\paragraph{One two-slot input and $n$ one-slot inputs.}
+Use $B$ for the two-slot input
+and $C_1,\ldots,C_n$ for the
+others. Write $M_n(r,\sigma)$
+for the weighted total. The
+dependence only on $\sigma$
+will follow from the calculation.
+Write $L_n(r,\sigma)$ for the
+part with head $B$, and
+$J_n(r,\sigma)$ for the part
+with one specified $C_i$ head.
+Then
+\[
+ \begin{aligned}
+ J_n(r,\sigma)&=M_{n-1}(r+2,\sigma+2)
+                                      &&(n>0),\\
+ M_n(r,\sigma)&=1+\epsilon\bigl(2^n+
+             (1+2^{n+2})^2-1\bigr)+r+\sigma\\
+             &\hspace{15mm}{}+L_n(r,\sigma)+nJ_n(r,\sigma).
+ \end{aligned}                                                \tag{IP7}
+\]
+Omit the last term when $n=0$.
+For the first line use (IP5)
+with weight two on each new
+variable. The old live paths
+are exactly the paths to those
+old variables on setting the
+selected $C_i$ present.
+In particular the new $\sigma+2$
+in this line gives \emph{both}
+names weight two, allowing one
+bit per live return to $x$ or $y$.
+With no $B$ this very rule reads
+$N_{n-1}(r+2)+e_{n-1}(0+2)$,
+exactly the $H$ recurrence in
+(IP6). For instance returning
+$x$ immediately and returning
+$C_i(K_2x)$ agree on a slot
+root of $C_i$, but the latter
+misses at a guard asking for
+the first projection. Both are
+counted. No bit affects a dark
+hit, as every dark $C_i$ either
+misses immediately or supplies
+$b,b$ to that same table $S$. A $g$
+can test a subset of the $C$'s
+alone, or require $B$ and at
+each of its two roots choose
+a subset of the $n+2$ one-slot
+tests, or fail there. Omit
+failing on both roots when
+counting possible hits. This
+exhausts the alternatives by
+the trace argument. To implement
+them use $B$ on two constant
+fields and recover its children
+as in (IP2).
+
+Here is the missing term of (IP7).
+Put
+\[
+ \begin{aligned}
+ X &= N_{n+2}(r)+e_{n+2}\sigma,\\
+ Y &= 2\sum_{l=0}^nP(n,l)
+       \big(H_{n+2-l}(r+2l)+e_{n+1-l}\sigma\big),\\
+ L_n(r,\sigma)&=X^2+2XY+(2e_n)^2 .
+ \end{aligned}\tag{IP8}
+\]
+Consider $B(F_0,F_1)$. Write
+$F_j=\lambda x_0\,x_1.M_j$.
+Evaluate the \emph{field itself}
+on two fresh names with $B$
+replaced by the constant miss
+and all the $C$'s present inside.
+Call it active if this returns
+one of those names $x_d$.
+This is a test of $F_j$ alone.
+Evaluating the whole application
+at $B=b$ would tell us nothing.
+To observe exactly this test
+give the outer $B$ the value
+$\lambda f_0 f_1.g(\lambda p.
+ f_j(p,b))$ or its mate with
+$b,p$ exchanged. The inner
+occurrences of $B$ then shift
+to $b$. Each present $C$ is
+itself the shift of a before
+slot root.
+
+An active field must have the
+form $Q_w(x_d)$ on its two
+arguments. Follow the actual
+syntax on this successful
+projection. The only possible
+heads before the terminal $x_d$
+are the one-slot callbacks,
+each entering its only body with
+two misses. For precision take the long
+normal form with \emph{all}
+inputs still free. Induct on a ground
+body with any number of extra
+ground names assigned misses.
+The induction assertion is that
+if the body returns $x_d$ in
+this test, its \emph{whole syntax}
+is $x_d$ or a chain on $x_d$
+of calls to the $C$'s taking
+constant fields. A ground name
+can only be $x_d$ itself.
+Heads $b,g,B$ fail this test.
+At $C_s(\lambda a\,b'.V)$ the
+only argument is the displayed
+field. Its body $V$ returns
+$x_d$ with two more names
+$a,b'$ assigned misses. By
+induction $V$ is exactly such
+a chain ending in $x_d$, with
+neither new name used and
+with no other subterms. Thus
+this argument is constant and
+prefixing $C_s$ gives just the
+claimed chain. These are all
+the long-form heads. This
+excludes in particular saved
+and guarded subterms off
+the chain. This proves the claimed
+form even before closing the
+inputs. Removing repetitions
+as in $Q_w$ is valid on every
+assignment, also at a guard or
+a missing $C$. For instance
+$C(\lambda u\,v.C(\lambda a\,b.x_d))$
+and $C(\lambda u\,v.x_d)$ have
+the same outcome also at a guard
+of $C$, since $x_d$ is older
+than $u,v$. Returning $u$ in
+place of $x_d$ would invalidate
+the deletion, but could never
+have passed this activity test.
+An inactive
+field cannot gain a projection
+when a present $C$ is removed,
+by the trace argument.
+
+An inactive field allows every
+table $X$ on its own root $j$,
+including dependence on both
+children $D_0,D_1$. On the
+opposite root its action as a
+field can be arbitrary too.
+Use a $B$ test on constants
+inside this field and expose its
+two children at the indicated
+root, independently on each
+side. This gives a miss at
+$B=b$, as required. For one
+active field, on its own root
+we therefore have $Q_w(D_d(U))$
+with $U$ arbitrary. For fixed
+$w,d$ expose each passed $C$
+as two ground inputs by (IP2).
+This leaves the specified head
+$D_d$ on $n+2-l$ one-slot
+inputs with $r+2l$ ground
+variables. Conversely any such
+table can read the ground inputs
+by projection at the passed
+callbacks. The new variables
+have weight one. A dark hit
+of this $H$ table with the
+new variables $b$ is exactly
+a dark hit of the original
+expression with all letters
+of $w$ present. Conversely
+a missing letter cannot hit.
+Thus the same correspondence
+holds at $\epsilon=0$.
+Hence $Y$
+counts exactly these choices.
+The word and the head are seen
+by the stop tests described above.
+
+With both active there is no
+free $U$. Both words and their
+directions are visible. Neither
+root has a dark hit or returns
+an old variable on dark inputs.
+Indeed, after the word, the
+child of $B$ is applied to the
+other field, whose word ends
+in a projection. The child's
+own two ground inputs are $b$
+in the fully present dark test.
+This gives the last term of (IP8).
+For the weights fix a free $z$.
+At $B=b$ the application itself
+misses. Each live path for $z$
+is therefore indexed by one
+of the two distinct slot roots.
+At that root there is one such
+path precisely when the associated
+one-slot table returns $z$ on
+the fully present setting. In
+a word factor set the lifted
+ground arguments to $b$ there.
+The two indicators add to $a_z$,
+even when both paths have the
+same terminal occurrence.
+Their powers of $u_z$ multiply.
+The construction for (IP5)
+allows separate bits there.
+The two root tables in $X^2$
+are independent, as are the two
+factors in each orientation of
+$XY$. Thus after summing, only
+$\sigma$ enters, by the one-slot
+formula. This establishes that
+claim in (IP7) by induction on $n$.
+
+Finally on any dark tuple $B=b$
+misses. A dark slot root evaluates
+its own table. In $Y$ a missing
+letter misses outright and when
+the whole word passes, every
+lifted argument is $b$. Every
+dark choice of the remaining
+inputs is still possible.
+In particular $U$ is arbitrary.
+Even with $D_d$ dark it can
+produce a hit, for instance by
+ignoring both fresh variables
+and returning $gI$. Such a table
+is excluded by $H$ itself:
+a dark $D_d$ either misses or
+gives $U$ precisely $b,b$ on
+the actual remaining dark tuple.
+The recovered older variables
+are still $b$. There are no
+other ways of using $U$ on
+this tuple. In $X$ all choices
+are possible
+directly. With two active fields
+an earlier cut can only miss.
+Thus (IP8) excludes exactly the
+tables required at $\epsilon=0$.
+
+\paragraph{Two two-slot inputs.}
+It remains to consider a ground
+term with just $A,B:T_2$.
+We count the head $A$ by writing
+it as
+\[
+ A(F_0,F_1),\qquad F_i=\lambda x_0\,x_1.M_i .
+\]
+At a slot root of $A$ write
+$A=h(C_0,C_1)$, $h=0,1$,
+in the notation for $B$ above.
+A bar interchanges 0 and 1.
+Thus on this root the output
+is the action of $F_h$ on
+\[
+               X_d=C_d(F_{\bar h})\quad(d=0,1).             \tag{IP9}
+\]
+Any occurrences of $A$ in the
+fields see the same input.
+On a $g$ root of $A$ the
+answer depends on the projections
+of the two fields at $A=b$ and
+dark $B$. Each projection can
+be tested separately by giving
+$A$ a $g$ asking for just that
+projection. The roots $b,p$
+are automatic.
+
+For each $F_i$ form a record $f$:
+\begin{description}
+\item[Zero.] At $A=b$ it never
+projects on dark $B$.
+\item[Literal.] At $A=B=b$
+it projects to $x_d$. Its body
+must then be $x_d$.
+\item[Head $B$.] Otherwise it
+projects somewhere on dark $B$
+and must itself have head $B$.
+Use
+\[
+ F_i=\lambda x_0\,x_1.B(K_0,K_1),
+ \qquad K_j=\lambda y_0\,y_1.T_j .
+\]
+Here $K_j$ is local notation for
+this pair of fields.
+For each $j$ the record $f_j$
+is absent or consists of $(d,w)$,
+where $w$ is a word without
+repetition on $D_0,D_1$. Call
+it present if the projection is
+$d$ at $A=b$, $B=j(D_0,D_1)$
+with both children present.
+At least one is present.
+\end{description}
+
+In the last case, at any present
+$j$, substituting $B=j(D_0,D_1)$
+and normalizing with $A,D_0,D_1$
+still free gives
+\[
+                         F_i(\vec x)=Q_w(x_d)                 \tag{IP10}
+\]
+on \emph{all} these inputs.
+Indeed in the test at $A=b$
+the only possible syntax above
+$x_d$ in this normal form is a
+chain of $D$'s, by the argument
+for (IP8). In particular $w$
+does not change with the root
+$h$ of $A$. Its support and
+direction are visible at $A$
+headed by $g$. Its order is
+visible at $A=i(C_0,C_1)$ by
+(IP9), taking $C_d$ constantly
+$p$ inside. Thus the entire
+record, including the distinction
+between zero, literal and head
+$B$, is observable.
+
+In a zero field we may always
+use an $A$ test on constants.
+At $h=i$ we can prescribe any
+result on $B,C_0,C_1$, ignoring
+the actual $\vec x$. At the
+other root we can prescribe any
+action on $\vec x$ as well.
+Such a test still gives zero
+at $A=b$. This will let us
+ignore the details of the
+other field whenever this zero
+field is used first.
+
+\paragraph{What a $B$ guard can see.}
+Consider a field with head $B$.
+For each $A=h(C_0,C_1)$ let
+$\nu_{hj}$ record the projection
+of $K_j$ to a $y$ variable on
+the shift, with $B=b$.
+It is a function of the two dark
+$C$'s. The older ground names
+$\vec x$ all miss in this test.
+When $h=i$, all this information
+is visible by choosing the
+appropriate guard for $B$.
+When the opposite field is
+literal, say $a$, we can also
+see it at $h=\bar i$ with
+$C_a$ present. Indeed at that
+root (IP9) gives $C_a(F_i)$.
+At a slot root of $C_a$ it
+uses $F_i$, while at a $g$ root
+the shift of a $B$ guard gives
+only $b$. We shall need no
+other observations of these
+functions.
+
+\emph{Present arm $j$.}
+If $\nu_{hj}$ is ever a projection,
+$K_j$ is a literal projection
+to $y_e$. To see this, $T_j$
+cannot start with $A$, since
+then $A=b$ would have prevented
+(IP10). It cannot start with
+$B$ and project when $B=b$.
+A free $x$, a miss or a $g$
+cannot project to a $y$.
+This leaves the literal. Its
+word $w$ must start with $D_e$
+since on $B=j(D_0,D_1)$ this
+child is used first. In particular
+$w$ is nonempty. Moreover
+\emph{all} the $\nu_{h,\bar j}$
+must then miss. Indeed the
+first $D_e$ at fully present
+children demands the body of
+$K_{\bar j}$ with two misses.
+To transmit $x_d$ at $A=b$,
+this body can start only with
+$B$ or an $x$. Neither transmits
+a $y$ on the shifted test at
+$B=b$.
+
+Consequently either all present
+arms have zero $\nu$, or we
+choose \emph{one} present arm
+with a nonempty word to have
+a literal $K_j$. In the second
+case the other arm has zero
+$\nu$ even when absent. We
+will call this the literal choice
+at that present arm.
+
+\emph{Absent arm $j$.}
+If $\nu_{hj}$ is nonzero,
+substitute $A=h(C_0,C_1)$
+in $K_j$. At $B=b$, with
+both $C$'s present, its body
+returns $y_e$. The same chain
+argument gives
+\[
+           K_j(\vec y)=Q_v(y_e)
+\]
+with $v$ a word on $C_0,C_1$.
+This holds with $B$ arbitrary.
+In particular $\nu_{hj}$ projects
+to $e$ exactly when the letters
+of $v$ are present. On
+$B=j(D_0,D_1)$ we therefore have
+\[
+                 F_i(\vec x)=Q_v(D_e(U)),                   \tag{IP11}
+\]
+where $U$ is some binary field
+over the $C$'s, the $D$'s and
+$\vec x$. When $\nu_{hj}$ is zero
+we use just the unrestricted
+bound on the action of $F_i$
+on these inputs.
+
+\paragraph{Simultaneous realization of the records.}
+An $A$ test means $A$ on two
+constants. In either branch
+with a slot root of $A$ we can
+use $C_0,C_1$ by (IP2).
+Likewise for $B$ and $D_0,D_1$.
+These tests can be nested in
+either order when both roots
+are slots. Thus an arbitrary
+specified body at each of the
+four pairs of roots can always
+be entered there by two tests.
+We give details about the other
+assignments because a projection
+under a guard can be lost when
+an extra test is inserted.
+
+\begin{enumerate}
+\item With both arms present and
+no literal choice, use in each
+$K_j$ a $B$ test returning
+$Q_w(x_d)$ on its own root,
+ignoring $\vec y$. Other branches
+can be filled by $b$.
+\item With a literal choice at
+$j$, use $K_j=\widehat e$,
+where $D_e$ begins its word.
+Use a $B$ test in $K_{\bar j}$.
+On root $j$ return $Q_{w'}(x_d)$,
+with $w'$ the word after its first
+letter. Thus $D_e$ on this field
+gives (IP10), whether it passes
+the constant field, answers
+itself or guards. On root $\bar j$
+use its own (IP10) if present.
+If absent, test $A$ and at
+each $h$ use any requested body
+on $\vec x$. This gives zero
+$\nu$ on $\bar j$.
+\item With $j$ absent and no
+literal choice, use an $A$ test
+in $K_j$. On each $h$ needing a
+projection use $Q_v(y_e)$, and
+on each $h$ needing none use a
+$B$ test giving the prescribed
+arbitrary body on the slot root
+$j$. In $K_{\bar j}$ use a $B$
+test giving its own (IP10) at
+root $\bar j$. On root $j$ test
+$A$ and at each $h$ needing (IP11)
+use exactly the requested $U$ on
+the actual $\vec y$. This makes
+$D_e$ see that field, including
+if $D_e$ itself guards.
+\end{enumerate}
+In the last case $A=b$ forces
+absence at $j$, and $B=b$ on
+the shift preserves precisely
+the requested $\nu$ for each
+$h$. In all three cases a
+root $B=b$ or $B=p$ at the field
+gives that constant. A $B$ guard
+uses just the stated projections.
+These constructions use ordinary
+substitution, with the ground
+variables of $K_j$ fresh in each
+branch. They justify making the
+choices simultaneously for the
+two roots of $A$. In particular
+when the other field requires an
+arbitrary action of this field at
+$h=\bar i$ with $j$ absent, we
+can give it that action with
+$\nu_{\bar i,j}$ zero. The next observation explains
+why this is enough.
+
+\paragraph{Compatibility of the two fields.}
+Fix both records, and also the
+literal choices in fields with
+head $B$. Separate the cases
+$h=0,1$. On a slot root of $A$
+the two field bodies are used as
+in (IP9). The body first used,
+at $h$, can see the other field
+only through the two \emph{ground}
+values $X_d$. These are formed
+before supplying them to $F_h$,
+in the sense of scope, without
+requiring an evaluation order.
+In particular no $y$ newly bound
+in $F_h$ occurs in them.
+
+If $F_h$ has head $B$, a
+$B$ guard sees only its $\nu$'s
+for this $h$. Indeed, substitute
+$b$ for each $X_d$ throughout
+its two argument bodies on
+shift. This substitution preserves
+all inside tests. Each $X_d$ is
+a before ground term. Its shifted
+value is the inside miss, even
+if it hits before. Formally induct
+on the argument bodies, relating
+the two environments under each
+new abstraction. At an old
+variable use the stated agreement,
+at a new variable use identical
+values, and at application use
+Lemma~\ref{lem:relation}.
+The same argument covers any
+number of copies of an $X_d$
+in a nested call. Thus the
+other field's $\nu$ at this $h$
+is immaterial. A literal $F_h$
+instead lets the other field
+be seen through $C_a$ as
+described above. A zero $F_h$
+can give its chosen table
+independently, ignoring both
+$X_d$'s.
+
+When both $A$ and $B$ have
+slot roots, fix their root
+pair. The recovered $C$'s and
+$D$'s are available throughout
+the selected branch. A nested
+use of $A$ or $B$ still sees
+those roots, also on shift.
+More explicitly, substitution
+of their expressions from (IP2)
+commutes with abstraction after
+freshening, and with application
+by componentwise substitution.
+Induction on a requested body,
+including $U$ in (IP11), therefore
+reduces it to one over the
+four children and the available
+ground names. Conversely each
+use of such a child is restored
+by its projection call on this
+same root pair. This works under
+a guard by the same induction.
+No operation in the branch can
+turn its $B$ into a $B$ guard.
+
+It follows that the two fields
+may be filled together. At each
+root pair first prescribe the
+action of the second field on
+its own fresh arguments, when
+the first needs it. If the
+second is literal or present
+there, that action is already
+fixed. If free there, use the
+arbitrary action above. For an
+absent arm facing a $B$ head,
+take zero hidden $\nu$ in this
+branch. Next prescribe the first
+field's body, which only receives
+the indicated ground results
+from this action. Where a free
+result alone is wanted it can
+ignore them. Where a particular
+head is wanted it uses the
+chosen action in its argument.
+At the other root $h$ the
+roles reverse in separate
+branches. The shared constraints
+are precisely the two records
+and the literal choices, already
+implemented before branching.
+In detail, in the three templates
+above and the zero-field template,
+use each prescribed free action
+in its branch of the indicated
+tests. Take their resulting two
+fields in a single $A(F_0,F_1)$.
+This \emph{one term} gives the
+four root pairs. No test is
+added outside the templates.
+This proves simultaneous
+realizability without any
+recursive assumption on either
+field.
+
+\paragraph{Number of choices at an absent arm.}
+With no literal choice in the
+field write
+\[
+ \begin{split}
+ U_0&=N_4(0)+2\sum_{l=0}^2
+             P(2,l)H_{4-l}(2l),\\
+ U_1&=H_4(0)+2\sum_{l=0}^1
+             P(1,l)K_{4-l}(2l).
+ \end{split}\tag{IP12}
+\]
+With a literal choice use just
+the respective initial terms
+$N_4(0),H_4(0)$.
+The first count concerns the
+root $h=i$. The second is
+additional, concerning $h=\bar i$
+only when the other field is
+literal $a$.
+
+For $h=i$, when $\nu_{ij}$ is
+zero all $N_4(0)$ tables at
+$B=j(D_0,D_1)$ are possible.
+Otherwise the guard test gives
+the set and direction in (IP11).
+The order of $v$ is visible by
+a pair of stops with $D_e$
+set to the inside hit. Passing
+its $l$ letters exposes $2l$
+ground arguments. The remaining
+table must have head $D_e$.
+Any such table is possible in
+(IP11), by ignoring $\vec x$.
+This proves the first line.
+
+Now take the literal opposite
+$a$, giving the result
+$C_a(F_i)$. A zero $\nu_{\bar i,j}$
+allows all tables with head
+$C_a$. Otherwise (IP11) is in
+the argument of that head.
+Delete $C_a$ from $v$ if present,
+prepending its test instead
+to the body of $U$. At a slot
+root of $C_a$ this has no
+effect. At a guard of $C_a$
+the old test missed. On the
+shift a reached $D_e$ is now
+dark. It either misses or calls
+the changed body where $C_a$
+misses too. The constants at
+$C_a$ give the same result.
+At a $B$ guard only the case
+$C_a$ present can detect the
+projection, so this deletion
+does not alter that observation
+either.
+
+Hence it suffices to take $v$
+on the one remaining $C$.
+The guard observes precisely its
+support and $e$. On passing all
+members of $v$ the two required
+heads are now $C_a$ then $D_e$
+in its argument, with $2l$
+extra free ground variables.
+All these tables are possible
+by the same retrieval of the
+arguments of a slot root. No
+further distinction can be made
+if a member of $v$ does not
+pass. At a slot root of $C_a$
+that member itself decides, and
+at a guard of $C_a$ the member
+misses on shift. A constant
+at $C_a$ decides at once. This
+proves the second line.
+
+In both lines, when a word
+passes on dark inputs all
+exposed ground arguments are
+$b$. The same is true of the
+two arguments at a present $C_a$.
+Thus the counted tables must
+exclude precisely their own dark
+hits when $\epsilon=0$.
+
+\paragraph{Adding the cases.}
+Use the following finite sum.
+Each record is zero, one of
+two literals, or a head $B$
+with two arm records. Each arm
+can be absent or have two
+directions times five possible
+words. Omit the pair with both
+absent. There are $123$ records.
+For each ordered pair $f,t$,
+define $Z(f,t)$ as follows.
+\begin{description}
+\item[Zero $f$.] Take $M_2(0,0)$.
+\item[Literal $f$.] Take $J_2(0,0)$
+if $t$ is zero and one otherwise.
+\item[Head $B$ at $f$.]
+Sum over no literal choice and
+each permissible literal choice
+in $f$. In each summand multiply
+the following factors.
+\begin{itemize}
+\item For every present arm
+$j$ of $f$ with word of length
+$l$, include $H_{4-l}(2l)$ if
+$t$ is zero or has head $B$ with
+$j$ absent. Otherwise include one.
+\item If $f$ has an absent arm,
+include $U_0$ and, for literal
+$t$, also $U_1$. Use the versions
+for this literal choice in (IP12).
+\end{itemize}
+\end{description}
+Here $t$ denotes the record of
+the opposite field.
+To verify the factors, consider
+$A=i(C_0,C_1)$ for the field of
+record $f$. A zero field gives
+all tables independently here.
+If $f$ is literal we see $C_a$
+on the other field. For a zero
+other field this gives all
+tables with this head. Otherwise
+its possible changes were
+already fixed or counted with
+the other record through $U_1$.
+If $f$ has a $B$ head, at
+each present arm $j$ the case
+of a free other field gives
+$Q_w(C_d(U))$ with arbitrary
+$U$, exposing $2l$ ground
+variables. This is precisely
+the $H$ factor. If $t$ is literal, or has
+this \emph{same} arm present,
+the other field instead has
+fixed action, respectively a
+projection or (IP10), even
+inside $C_d$. Thus there is
+one table and no $H$ factor.
+On fully present dark inputs
+it cannot then supply a hit,
+as in (IP8). Absent arms and
+both kinds of guard have been
+checked above. In particular
+the extra factor for a literal
+opposite is counted only once.
+All independent choices were
+realized above, using a separate
+branch whenever the actual root
+changes. Each difference counted
+is visible in (IP9) or one of
+the guard tests. Hence there
+is neither an extra compatibility
+condition nor a quotient left
+to take.
+
+Write $r_a$ for the sum of
+$Z(f,t)Z(t,f)$ over the two
+records, fixing the first $a$
+of them to prescribed literals,
+$0\le a\le2$. Thus $r_a$
+gives $R(2,a)$, or its version
+excluding dark hits.
+The full count at the two
+two-slot inputs is
+\[
+  2r_0+1+\epsilon
+     \left(2(4+17^2)^2-17^4-1\right).                         \tag{IP13}
+\]
+Indeed a $g$ can ask a dark
+predicate on $A,B$. A nonconstant
+one must require at least one of
+their roots. If $A$ is required,
+at each of its roots choose
+any dark predicate on $B,C_0,C_1$.
+There are $4+17^2$ choices by
+(IP7). Similarly for $B$. In
+the intersection both roots
+are required, so at each of
+four root pairs we can prescribe
+any predicate on four one-slot
+inputs. There are $17$ choices
+per pair. For sufficiency use
+the two successive constant
+tests and recover all four
+children. The subtraction counts
+the constant miss once. Also
+include the constant hit when
+allowed. This proves (IP13).
+
+\paragraph{Values and checks.}
+For a second way to evaluate
+(IP6), take $a=0,1,2$ for
+$N,H,K$ respectively. With
+$n\ge a$ the count is
+\[
+  \sum_{l=a}^nP(n-a,l-a)
+             (1+r+4l+\epsilon\,2^{n-l}).
+\]
+Indeed for $H$ and $K$ shift
+the length index by one in
+the previous sum at $n-1,r+2$.
+The $2e$ correction supplies
+the missing two per word. For
+$N$ split off $l=0$ and use
+$nP(n-1,l-1)=P(n,l)$.
+Here are intermediate values,
+with $r=\sigma=0$ and no literal
+choice in (IP12).
+\[
+\begin{array}{c|r|r}
+    &\epsilon=1&\epsilon=0\\\hline
+   N_4&1017&849\\
+   H_4&250&212\\
+   K_4&79&69\\
+   L_0&4177&2469\\
+   M_2&3191086&2268164\\
+   J_2&187310&138579\\
+   U_0&1893&1597\\
+   U_1&466&402\\
+   r_0&56055652250080&28794439558860\\
+   r_1&597744029682&314335618906\\
+   r_2&1&1\\
+   G(2)\text{ or }G_0(2)&112111304588337&57588879117721
+\end{array}
+\]
+
+In particular (IP4) gives the
+following exact three-slot counts,
+in order total, impossible on
+their own, and possible on their
+own.
+\[
+\begin{array}{r}
+5636963795330108410669779130688315408131337\\
+764037514587820570860510400611888806933001\\
+4872926280742287839809268730076426601198336
+\end{array}                                                    \tag{IP14}
+\]
+The third number bounds the
+size of a solvable list after
+removing equal inputs. It does
+not assert that these inputs
+can all coexist. Already (CP1)
+gives incompatible pairs.
+
+The program \path{both_profiles.py}
+computes the smaller two-slot
+case by (IP1)--(IP4) and compares
+all $4177$ classes with the earlier
+description. It uses $117$ tests
+per reading. It checks $36$
+counts and their weighted
+versions on up to three
+one-slot inputs. The program
+\path{both_input_three.py}
+checks (IP14) by direct summation
+and by grouping the records by
+word lengths and coincidences of
+arms. Both methods use the proof
+above. The program
+\path{both_input_probes.py}
+uses typed terms and normalizes
+the tests. It checks all $27$
+flag patterns on examples with
+saved arguments. For (IP5) it
+uses $B(L,K_2z)$, with $z$ one
+of the two arguments of a new
+one-slot field. Root zero can
+return $z$ through its first
+child. Root one can return it
+directly. The same written $z$
+serves both. All four settings
+of the two bits are distinguished.
+The ordinary test of this example
+uses all $197$ before and $74$
+inside two-slot trees, up to
+equality of tests. Indeed there
+are $2\cdot9^2$ before slot trees.
+For guards on two fields there
+are two constant predicates
+and $2(5^2-1)-(2^4-1)$ others.
+After the first projection there
+are five predicates on the other
+field, including the two constants.
+Requiring both projections leaves
+four pairs on which any nonempty
+subset is possible. Inside there
+are $2+2\cdot6^2$ trees.
+Deleting a repetition in $Q_w$
+passes all $234$ tests. Trying
+the same deletion with the new
+argument of the first call loses
+$16$ hits. Additional checks
+exercise the
+two fields together and the
+deletion in (IP12). These local
+checks do not enumerate (IP14).
+The proof is mathematical. It
+does not use the decision on
+words or a Lean verification.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
