@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/46a7e4cba4dd6daa22f06fe45f482a92e523c4cb/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ec6d60a435befed15e1698e1f25e1e923e6122f6/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -53,9 +53,9 @@ only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
-budgets on families of any list size. With $m\ge2$
-binary slots we force at least $2^{m!}+\max(3,m!-2)$
-calls on a branch. We classify all two-slot inputs. Six calls
+budgets on families of any list size. With three
+binary slots we force $2\,048$ calls on a branch,
+and with four at least $2^{575}$. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,10 +9234,11 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
- 2^{m!}+\max(3,m!-2)\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
- \quad(m\ge2).
+  2^{\mathcal B_m-1}\le\Delta_m\le H(U_m\to o)-1
+ \quad(m\ge3).
 \]
-Here $D_m=\sum_{3\le j<m,\,j\ {\rm odd}}m!/j!$.
+Here $\mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j}$.
+Write $D_m=\sum_{3\le j<m,\,j\ {\rm odd}}m!/j!$.
 The five rows of (F) force $2m!$.
 An ordered test for the last group adds two
 in (B+). In (BD) we add $D_m$ earlier calls
@@ -9262,8 +9263,10 @@ $67$ and $16\,777\,237$ at three and four slots.
 In (W3)--(W4) a further request on each
 switch and a common test on the last group
 raise these to $68$ and $16\,777\,238$.
-The upper bound for arbitrary lists still
-uses the general word argument. At two slots
+The largest lower bound uses the other
+branches to encode a pair, in (BC1)--(BC2)
+of \sect{sec:statecodes}. The upper bound
+still uses the general word argument. At two slots
 we prove the sharp result
 \[
                           \Delta_2=7.
@@ -30765,6 +30768,947 @@ cannot change its chosen index with the
 bits. Fixing the first $H_i$ always left
 loses the corresponding right bit tests
 and (DC2).
+
+\subsubsection*{Encoding two slots by reading the other branches}
+\label{sec:statecodes}
+
+There is a much larger lower bound at fixed
+arity. In (W4) a code was an ordered list
+of distinct slots on one path. To choose a
+code we can also query slots on \emph{other}
+paths. What limits the resulting saving is
+the number of different blocks whose slots
+are still needed at one point in a solution.
+
+\paragraph{Theorem.}
+For each $m\ge3$, put
+\[
+  \mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j},
+  \qquad s_m=\mathcal B_m/2.
+\]
+Use any integer $1\le s\le s_m$. There is
+a finite explicit list of productive before
+supplies at $U_m$ with exact minimum
+\[
+           2\,4^{s-1}=2^{2s-1}.                          \tag{BC1}
+\]
+In particular
+\[
+       \boxed{\Delta_m\ \ge\ 2^{\mathcal B_m-1}}
+                 \qquad(m\ge3).                          \tag{BC2}
+\]
+This gives $2\,048$ at three slots,
+$2^{575}$ at four, and $2^{1\,658\,879}$
+at five. The proof of (BC1) gives a maximum
+within this family. It gives no matching
+upper bound on arbitrary lists.
+
+We first describe an encoding and the
+quantity it preserves in the difficult
+direction. We then isolate the two exits
+of (V4) which can be counted at the same
+place. The proof only needs (RP1)'s
+elementary counting of trees, the initial
+path calculation, and the comparisons
+in (V6)--(V7) for these exits. It does
+not need the upper bound by words.
+
+\paragraph{Codes.}
+Use $s$ separate names $A_0,\ldots,A_{s-1}$
+of type $U_2$. Give each its own code as
+follows. In a complete binary tree of
+depth $m$ put a slot index from $1,\ldots,m$
+at each internal node, using no index
+twice along a path. There are exactly
+$\mathcal B_m$ choices, since at level
+$j$ each node has $m-j$ choices. Leave
+the subtree at
+\[
+                    v=R^{m-2}
+\]
+blank. Each resulting code admits exactly
+two completions, since there are two slots
+left at $v$ and just one at each child of
+$v$. Thus $s_m$ codes are available.
+The other leaves will carry $b$.
+
+Here is a single open expression
+$\mathcal E(\vec A):U_m$. Take a callback
+$c$ and ask for the labels of the nonblank
+internal nodes in a fixed order with parents
+first, say by levels from left to right.
+At the next address use a call of $c$ with
+the following tuple.
+\begin{itemize}
+\item On the path to this address the
+previous labels are known. Supply the
+projections leading to the address.
+\item At each remaining index $h$ supply
+the binary constant with body the next
+step for the partial code extended by $h$.
+A partial code with no allowed extension
+gives $b$.
+\end{itemize}
+There is at least one initial question.
+When the resulting code denotes $A_a$,
+the next step is
+\[
+        A_a(\lambda x\,y.c[\text{path to }v,\ x,\ y]).
+                                                               \tag{BC3}
+\]
+In this call all $m-2$ indices of the path
+project right. Put $x,y$ at the two remaining
+indices in increasing order. The path is
+the one in the code just read. The expression
+is finite. The first call of $c$ shows
+productivity at both levels by conversion.
+
+For an open $M:P\to P\to o$, take the
+callback $C_a(M)$ given by the code for $A_a$,
+testing its listed fields, with $b$ on
+the nonblank leaves. At the blank use
+$M$ applied to the two remaining fields
+in increasing order. Take the fields
+fresh for $M$. Then
+\[
+                  \mathcal E(\vec A)\,C_a(M)
+                      \eqb A_a\,M .                             \tag{BC4}
+\]
+Indeed each question traverses the
+specified path, discards both children
+of the next node and continues with just
+its label. The final call in (BC3) yields
+$M\,x\,y$ under the two binders. This proves
+(BC4) by induction on the questions, with
+no assumptions on $M$ or the $A_a$.
+No solution needs to recognize the code.
+To call $A_a$ it simply uses $Y$ once with
+this callback.
+
+With three fields write $i,j,k$ for
+distinct indices. A code is fixed by
+the root $i$ and its left child $j$.
+The right child is blank. The two
+grandchildren on the left both use $k$.
+Thus the ordered pairs
+$(1,2),(1,3),(2,1),(2,3),(3,1),(3,2)$
+give six different codes. Reading the
+left child, then entering the right
+child, leaves two available fields
+even though two different labels have
+already been recognized.
+
+\paragraph{What can be kept simultaneously.}
+A long ground term on the separate names
+and $b$ has just the forms
+\[
+ b,\qquad f\,M\,N,\qquad
+ A_a(\lambda x\,y.M).
+\]
+Here $f$ is a binary slot of an enclosing
+binder. Give every occurrence of the last
+form a different index, even for the same
+$a$. At a ground subterm $Q$ count the
+different enclosing indices with at least
+one slot free in $Q$. Take the maximum
+over $Q$ and call it the width. Free here
+means relative to $Q$, so the two uses
+can be on different branches. Merely
+having the binder in scope is insufficient.
+
+\paragraph{Lemma.}
+Substitute the open expression $\mathcal E$
+in a uniform prefix of length $d$, and
+normalize with all $A_a$ still free.
+The resulting long term has width at most
+$d$.
+
+\begin{proof}
+Use a fresh expansion each time a term is
+copied. Write $T$ for the original bottom
+tree. At a visit to a subtree of $T$ keep
+the current tuple $\Phi_i$ for each of
+the $d$ physical blocks, numbered in
+binder order. Each tuple has one of two
+forms.
+\begin{enumerate}
+\item It is a question, with projections
+and binary constants. Each constant
+either returns $b$ or continues the code
+at the same block.
+\item It is the tuple from (BC3), with
+one fresh pair of slots and projections.
+It has no continuation for a code.
+\end{enumerate}
+In a question at $i$ the stored callback
+has the form
+\[
+ \lambda F_i.\,
+ \mathcal E(\lambda F_{i+1}.\ \cdots\
+ \mathcal E(\lambda F_d.
+ T[\Phi_1,\ldots,\Phi_{i-1},F_i,\ldots,F_d])
+ \cdots),
+\]
+where $F_i$ denotes a tuple of fresh
+fields. At the last block take the tree
+directly. The omitted arguments of
+$\mathcal E$ are just the free names.
+In particular among enclosing bound
+slots this callback may use only the
+pairs at indices strictly below $i$.
+
+Initially every block has the first
+question. The displayed form follows
+by expanding the prefix. At $b$ stop.
+A projection takes a child with the
+same tuples. A free binary head gives
+a node of the answer and we proceed
+in \emph{each} child with these tuples.
+At a binary constant discard both
+children. A further question at $i$
+uses the stored callback with the new
+tuple and starts every block above $i$
+afresh. At completion expose one free
+$A_a$, descend into its callback with
+a new pair at $i$ and use the same
+suffix rule. The earlier tuples are
+unchanged in either case. They are
+still the ones in the displayed formula,
+since changing one of them would have
+recreated this entire question too.
+This proves the stated forms by induction.
+The calculation terminates by simple
+typing, or by lexicographic increase of
+the code stages in binder order at each
+new installation, with descent of the
+written tree between installations.
+
+At every visit, a normalization below
+that visit can use as free binary slots
+only the pairs then recorded. Indeed the
+tree has no other free slots and the
+stored callbacks have the indicated
+closure property. Newly exposed pairs
+are bound inside the result. In particular
+if a completion at $i$ is still in the
+syntax but an older question has restarted,
+its pair can no longer occur free in
+the new subterm. The visit giving each
+free head or spare therefore proves the
+bound there. At a new $A_a$ its two
+slots count only \emph{inside} its callback.
+This covers every ground subterm.
+\end{proof}
+
+The lemma does not bound the number of
+occurrences of $A_a$ on a whole written
+branch. A slot of a younger block can
+be used, an older question can resume,
+and the younger block can be used again
+with a different code. The older use
+may still be visible as an enclosing node.
+Its slots cannot be used across the new
+question. This is the reason for measuring
+width.
+
+For example, take $m=3$, and two physical
+blocks with earlier fields $E$ and younger
+fields $F$. For any two of the six codes
+$a,h$ above, use the tree
+\[
+  C_a\bigl(\lambda x\,y.\,
+       x\,(C_h(\lambda u\,v.u\,(y\,b\,b)\,(v\,b\,b))\,E)\,b\bigr)\,F .
+\]
+Here a tuple after a callback means all
+three arguments. Each of the four questions
+on $E$ reopens the younger code. With
+$L_a(t)=A_a(\lambda x\,y.x\,t\,b)$, the result
+is
+\[
+ L_a^4\bigl(A_h(\lambda u\,v.
+    A_a(\lambda x\,y.x\,(u\,(y\,b\,b)\,(v\,b\,b))\,b))\bigr).
+\]
+Thus six calls can occur on one branch.
+Only the final two pairs occur free at the
+last $x$. To see the unfolding directly,
+each question reinstalls $E$ and creates
+$F$ afresh. Its continuation ignores both
+children, so the preceding $y$ disappears.
+Only on the completed $E$ tuple does $u$
+give access to its argument using $y$.
+
+\paragraph{Keeping all indices when pulling out calls.}
+Assume the $A_a$ have productive supplies.
+Take any long answer on the separate names.
+Put its calls in preorder, visiting left
+before right and keeping \emph{every}
+occurrence as a separate block with its
+original name. Hoist them to the front
+in this order. The tree below is obtained
+by removing just those binders. This is
+valid on all the supplies by the proof of
+Lemma~\ref{lem:uniform}. In the binary
+case at a head $f$, pad the left child
+\emph{after} its calls with ignored calls
+of all the right names, and the right
+child \emph{before} its calls with
+ignored calls of all the left names.
+Each layer then has identical names on
+both sides. An ignored call has a callback
+whose body does not mention its fresh pair.
+Thus after pairing the layers no slot
+occurrence has been inserted into the
+opposite child. The exchange uses productivity
+of that name on the constant case and a
+common direction in the projection case,
+including after shifts. The prefix order
+is as stated. Prune repeated slots in
+the resulting tree. Pruning deletes
+subtrees and contracts edges. It neither
+copies a binary test nor changes its
+source index.
+
+Let a surviving binary test use index $i$.
+For each index $j<i$ used at or below
+this test in the pruned tree, the source
+binder at $j$ was an ancestor of the
+original test. To see this, its surviving
+use was originally below that test. If
+its binder intervened between that test
+and the use, then it would be visited
+\emph{after} the binder supplying the test
+itself, contrary to $j<i$. Thus $j$ is
+free relative to the original subterm at
+the test. The index $i$ counts too.
+Consequently
+\[
+ \begin{gathered}
+  \#\{j\le i:\text{some use of }j
+     \text{ at or below this test}\}\\
+  {}\le\text{width of the original answer}.
+ \end{gathered}                                                \tag{BC5}
+\]
+This inference uses the separate preorder
+indices. A proof that aligned arbitrary
+pairs of calls on disjoint branches would
+not give it.
+
+\paragraph{A list needing many names at one test.}
+We now use only the first two exits of
+(V4). Here are precise instructions,
+with no tags or other groups required.
+For $s\ge2$ translate the indices in
+(V4)--(V5) by subtracting one from each
+label, so that $a=0$, the last earlier
+label is $s-2$, and $e=s-1$. There are
+$s-1$ later labels at this first exit.
+Use $A_0$ for the pair controlling the
+exits. Write $x,y$ for its first and
+second fields at any occurrence. Use
+the alphabet
+\[
+           1Y,1X,2Y,2X,\ldots,(s-1)Y,(s-1)X ,
+\]
+where $aY$ is the second field of $A_a$
+and $aX$ the first. Its length is
+$h=2s-2$. Keep the conventions of
+(V5) for increasing lists and readings.
+We distinguish the names $A_a$ from the
+fixed pairs in the row labelled $A$ of
+that table.
+Each specification of the first and
+second readings gives \emph{one} supply
+of the appropriate $A_a$. These are
+productive even on a constant callback
+with arbitrary free body, by the initial
+callback application.
+
+Take the following four controls, from
+the first four rows of (Q5).
+\[
+\begin{array}{c|c|c}
+ &A_0& \text{every other name}\\\hline
+ 1 & (!,\text{-}) & DD\\
+ 2 & (!l,*r\text{-}) & RR\\
+ 3 & (l\text{-},!) & DD\\
+ 4 & (l{+}ll,!r) & RR
+\end{array}                                                     \tag{BC6}
+\]
+For each of $r=0,1$ use all the rows in
+the description following (V5) for this
+alphabet and these replacements.
+\begin{itemize}
+\item The initial label $a$ there is 0,
+with the column $r$ of (V5) at $A_0$.
+There are no preceding labels. Use
+\emph{Late} and \emph{Empty self}.
+The latter at 1 is already control 2.
+\item For every nonempty $S=Uz$ use
+\emph{Witness}, both \emph{Root} rows,
+\emph{Self}, \emph{Parent} and the order
+rows for every skipped $p<z$. Take the
+additional order row from column 1 of
+the $A$ row in (V5) on exit 1 only.
+That pair $(+ll,!r)$ applies to $A_0$.
+There is no order row for a preceding
+boundary.
+\end{itemize}
+Use no other rows. At $s=1$ the alphabet
+is empty. Repetitions are harmless.
+The actual single-parameter list uses
+$\mathcal E$ on each such tuple.
+
+\paragraph{Lower bound at a common test.}
+Open an arbitrary successful uniform
+prefix of length $d$ by substituting
+$\mathcal E$ and normalizing on the free
+names. Substitution of any of the
+specified tuples gives success by
+congruence. Apply the preorder construction.
+Use one-based indices in the resulting
+prefix. All pairs are ready from the
+start. The initial path lemma applies
+to a list of specified pairs just as
+to tagged blocks, since its calculation
+is separate at each index. There are
+no mismatch steps in this calculation.
+On 1 and 3 a field of a different name
+is literally dead. On 2 and 4 it
+literally projects right. There is no
+option to change a name at a later test.
+
+By 1 the very first binary test is
+$x_i$ of name $A_0$. On its left the
+first test must be $y_q$ of that same
+name at a different index. Indeed 3
+excludes other names and the mate
+$y_i$, and 2 excludes another $x$.
+A spare cannot give a hit. On the right
+of $y_q$ compare 2 and 4. All alphabet
+fields are right projections. Control 2
+excludes another $x$ and $x_q$ before
+$y_i$. In particular reading $x_q$ after
+the starred literal $y_q$ restores the
+failing continuation at $y_q$.
+Control 4 excludes another $y$.
+Thus $y_i$ must be reached, and on 4
+its real call under the pin at $q$
+forces $q<i$. The same two exits as
+before are now fixed, on the left and
+right of $y_q$.
+
+For $s=1$ this already gives two
+indices, with $y_q$ below $x_i$.
+The two-call tree is
+$x_i(y_q(y_i([x_q],b),y_i([x_q],b)),b)$,
+with $q<i$. On exit 0 empty self
+returns at $x_q$ and late hits there.
+On exit 1 late hits at $y_i$. The
+four controls pass as above. Conversely
+(BC5) at $x_i$ gives width at least
+two. We may now suppose $s\ge2$.
+
+At each exit enter the empty list with
+index $q$ on 0 and $i$ on 1. For a
+nonempty increasing list $S=Uz$ use the
+index $t_{r,S}$ of the first $z$ on its
+witness, writing $t_{r,\varnothing}$
+for the index just specified. These
+are tests \emph{below the same} $x_i$.
+The comparisons at (V6)--(V7) give
+\[
+ \begin{aligned}
+ t_{r,Uz}&<t_{r,U},\\
+ t_{r,S[p]}&<t_{r,S} &&(p<z,\ p\notin S),\\
+ q&<t_{1,S}. &&
+ \end{aligned}                                                  \tag{BC7}
+\]
+Here $S[p]$ retains the part below $p$
+and appends $p$. We spell out why
+nothing omitted from the earlier list
+is needed for these comparisons.
+
+On a witness up to $z$ the initial two
+turns disable their mates. The two
+root comparisons exclude fresh first
+uses of either field of $A_0$. On
+exit 0 the first root row guards at
+$y_q$ and the second at $x_i$. On
+exit 1 their roles reverse. A fresh
+block whose first test has this same
+symbol would introduce another rigid
+$g$ \emph{in that comparison}, even
+though it is a different physical
+block. By the initial path lemma,
+neither such a second guard nor an
+older installation losing the first
+pin can be successful. The two rows
+follow the witness to this point
+because their alphabet pairs project
+literally in the witness directions,
+and no earlier mate can intervene.
+A mate of an alphabet field loses on
+the witness itself. This includes the
+case where the opposite symbol at a
+fresh block would have given the hit.
+The only hit is at a first $z$.
+Comparison with the witnesses of $S[v]$
+for $v<z$ forces the first appearances
+in alphabet order, on the branches
+specified by $S$. They are the same
+positions for all the comparisons up
+to the respective first tests.
+
+For the first line of (BC7), use self
+and late for $U$, and parent for $Uz$.
+Their directions through $z$ are those
+of $U$, taking $z$ right. For nonempty
+$U$ ending at $w$, self guards at the
+first $w$. Only its mate can return
+the pin. The witness excludes this
+mate before $z$, and late excludes
+every other alphabet mate up to this
+return. A new first $w$ would repeat
+the guard on self. On parent the guard
+is instead at $z$ and the same mate of
+$w$ makes a real call. It cannot be
+the mate of that $z$, even for opposite
+symbols, by the disabled mate on the
+witness. Up to the return, further
+first tests agree as in (V6). A fresh
+$z$ would fail on parent, and a fresh
+opposite with $+rr$ there must be
+younger than the new guard or the pin
+would be lost. Other firsts take the
+prescribed projections or fail on
+the comparison.
+
+For empty $U$, on 0 empty self guards
+at $q$ and must return at $x_q$.
+A further first $y$ repeats the guard,
+and the two projections installed at
+a first $x$ both go left. Late has
+the same turns and bars other alphabet
+mates. Parent calls at $x_q$. On 1
+the comparison of 2 and 4 forces
+$y_i$, as above, and parent calls
+there. On both exits the respective
+mate occurs after the first $z$ by the
+witness. In every case the real call
+under the guard at $t_{r,Uz}$ must be
+strictly younger. This proves the
+first line.
+
+For the second line the order row
+guards at the skipped $p$ and makes
+a real call at $z$ on the very path
+of the witness. The third line uses
+the guard at $q$ instead. On either
+comparison the witness rules out
+returning at the mate before $z$.
+Thus loss of the pin proves both
+strict inequalities, including when
+$p$ is the opposite of $z$. This uses
+only the local comparisons of (V6)--(V7).
+In particular no later exit, boundary
+or final seven rows are needed.
+
+As in (V8) all indices at one exit
+are distinct. An ancestor is strictly
+younger than its descendants. At the
+first difference with smaller next
+symbol $p$, its child index is strictly
+older than every index in the other
+subtree by the second line of (BC7).
+Thus at exit 0 we have $2^h$ indices in
+$[1,q]$, and at exit 1 another $2^h$
+in $(q,i]$. Their slot occurrences are
+all at or below $x_i$, including $x_i$
+itself and $y_q$. By (BC5) the opened
+term has width at least $2^{h+1}$ at
+this single point. By the width lemma
+$d\ge2^{h+1}$.
+
+\paragraph{A matching answer.}
+Use the two trees in postorder, with
+exit 0 first. Use name $A_0$ at their
+roots $q,i$. For a nonempty list use
+the name of its last symbol. Bind all
+these pairs once in this order, with
+one new binder per list node even when
+the same $A_a$ is used many times. Start
+the bottom tree at $x_i$ with spare
+right child. Use $y_q$ on the left,
+with the two indicated exits. On
+each exit use just the alphabet tree
+of (V10)--(V11) for this column, with
+$B=b$. In particular at the next
+symbol $v$, if $U$ is the list so
+far, test its field at $t_{r,Uv}$.
+On the left add $v$ and on the right
+keep $U$. At the end take the mate
+of the last selected symbol first
+if there is one, with the two
+chains of skipped mates and the
+specified tests of $y_i,x_q$ as
+in (V11). Those are all the tests.
+
+All supplies have the very actions
+in the verification of (V11) from
+the point where the blocks are ready.
+This is a term on the separate names.
+A binder is directly a call to its
+specified name. Hence there are no
+prior tag tests and no tag steps to
+rebuild. The one-parameter wrapper
+will use (BC4) at each such binder.
+In detail, 1 and 3 hit at $x_i,y_q$.
+On 2, $y_q$ projects right and $y_i$
+returns the pin. On 4, $y_i$ calls
+under the older pin at $q$, turns
+left on replay, and $x_q$ returns it.
+The two tests of an empty list, and
+witness, root, self and late, use only
+the two turns and the respective
+returns described there. In parent,
+after $z$ takes the right turn, the
+real call at the preceding mate
+enters the chain of later skipped
+mates. It is younger than the guard
+by postorder. The chain reaches the
+mate of $z$. In order, the branch
+including $z$ uses the other chain
+to reach the mate of $p$, or the
+return at $x_q$ on the order test
+from $q$. All calls after the skipped
+guard are younger, again by postorder.
+The directions for traversing a
+skipped mate are those of its
+\emph{opposite} symbol as in (V10).
+This verifies the restriction of
+that tree also when both letters
+of a pair are tested.
+
+The separate answer has $2^{h+1}$
+calls. Replace each by the recovery
+(BC4) under fresh binders. This adds
+one $Y$ per call, with all further
+calls in its one blank. Congruence
+gives success at this depth. This
+proves (BC1) and (BC2). The conversion
+to one equation in \sect{sec:real}
+applies with the same conventions.
+
+\paragraph{An eight-call example.}
+Take $s=2$ and abbreviate $1Y,1X$ by
+$Y',X'$ in the following table of indices.
+\[
+ \begin{array}{c|rrrr}
+   &Y'X'&Y'&X'&\varnothing\\\hline
+   0&1&2&3&4\\
+   1&5&6&7&8
+ \end{array}
+\]
+Only 4 and 8 use $A_0$. Consider two
+rows on exit 0. We list the demands
+including each installation, suppressing
+the unchanged turns repeated on replay.
+\begin{itemize}
+\item On parent for $Y'X'$ give $A_0$
+the pair $(l\text{-},l\text{-})$ and
+$A_1$ the pair $(!r,l{+}ll)$.
+Take $x_8,y_4,y_2$ left. At $x_1$
+guard and go right, keeping $y_1$ for
+the pin. The mate $x_2$ of $y_2$ now
+calls and turns left. The call at 2
+retains the guard at 1, so $y_1$ returns
+the pin. This compares 1 with 2.
+\item On order for $X'$ skipping $Y'$
+use $LL$ and $({+}lr,!r)$. Again take
+$x_8,y_4$ left. At $y_2$ guard and go
+right, keeping $x_2$ for the pin. At
+$x_3$ install $L,R$. Pass $y_3$ right,
+then $y_8,x_4$ left to $x_2$. This
+compares 2 with 3. Using $x_2$ instead
+of $x_3$ as the first $X'$ would already
+lose on the witness, which has disabled
+that mate.
+\end{itemize}
+Thus the letters of one name can impose
+two different strict orders on the calls
+needed in different parts of a single
+exit. At three slots and all six codes,
+each exit has $2^{10}=1\,024$ indices
+by the same calculation.
+
+\paragraph{Size and checks.}
+Counting the rows as printed gives
+\[
+  \#\text{requests}=7+13(2^h-1)+2\sum_{j=2}^h(j-1)2^{j-2}
+       =(h+11)2^h-4 .                                    \tag{BC8}
+\]
+Indeed for a list ending at the $j$th
+symbol each of its $j-1$ predecessors
+is skipped in $2^{j-2}$ choices. The two
+exits each have six basic rows per
+nonempty list. Exit 1 adds the order test
+from index $q$. In the six basic rows the two
+root tests count separately, and self,
+late, witness and parent each count once.
+The \pinref{both_codes.py}{program}
+checks the following lists at three
+physical slots.
+\[
+ \begin{array}{c|r|r|r}
+    s & \text{requests} & \text{minimum calls}
+                         &\text{reversed orders}\\\hline
+    1 & 7 & 2 & 1\\
+    2 & 48 & 8 & 12\\
+    3 & 236 & 32 & 80\\
+    4 & 1\,084 & 128 & 448\\
+    5 & 4\,860 & 512 & 2\,304\\
+    6 & 21\,500 & 2\,048 & 11\,264
+ \end{array}
+\]
+In each list, after (BC4), the program
+evaluates every row, identifying which
+written call provided its observer.
+For control 4, every parent and every
+order row it also exchanges the two
+required indices, keeping each pair's
+name and uses together. All these
+changed answers fail on the indicated
+rows. The evaluator keeps the actual
+terms for the pair operations. It starts
+with their initial pairs available and
+on a callback invocation retains only
+earlier records. Tree arguments keep their
+own environments. A bound on reduction
+steps aborts the check if exhausted.
+
+For $s\le3$ the program independently
+normalizes the separate expressions with
+distinct observers, including all those
+reversals. It tests the packed terms
+and the single equation with open,
+closed and incorrect answers. At larger
+$s$ it uses the recovery equation and
+evaluates the separate pairs. It also
+checks (BC4) on all six codes for three
+slots and all 288 for four slots with
+the names and the continuation still
+free. The example of six occurrences
+at width two is checked for all 36
+ordered code choices. Minimality is by
+(BC5)--(BC7), not by finite testing.
+
+\subsubsection*{How many independent names fit in one parameter?}
+\label{sec:capacity}
+
+No encoding allows more independent
+two-slot names than the $s_m$ in (BC1),
+even if a decoder may use several calls. We give
+the sharp bound for unequal arities as well.
+This explains a limit on the method, not
+on other ways of forcing calls.
+
+\paragraph{Theorem.}
+Take positive integers $m,k_1,\ldots,k_n$.
+The input is a tuple of productive before
+supplies at $U_{k_1},\ldots,U_{k_n}$. We
+want to replace it by a single productive
+before supply at $U_m$. Consider two versions.
+\begin{itemize}
+\item In the first, the encoder is an open
+term on the $n$ names and spare. For each
+name require a decoder on $Y,b$ agreeing
+with that name on all tuples under all
+tests, including after shift. The encoder
+and decoders have no other free names.
+\item In the second, just map each tuple
+to one supply independently of the list.
+Require every finite list of tuples to be
+solvable if and only if the corresponding
+list is solvable.
+\end{itemize}
+Each version, even with one-call open
+recovery in the construction, is possible
+exactly when
+\[
+               \boxed{\sum_{i=1}^{n}\mathcal B_{k_i}
+                      \ \le\ \mathcal B_m}.                  \tag{CP1}
+\]
+No bound on the decoder's depth is needed
+for necessity. For example $m=3$ permits
+six names of arity two, or five of arity two
+and two of arity one. It cannot admit seven
+of arity two. One name of arity three uses
+the entire capacity.
+
+\paragraph{Incompatible requests.}
+For a single name at $U_k$ call two
+individual requests incompatible if each
+has an answer and the pair has none.
+The maximum number of pairwise incompatible
+individually solvable before requests is
+exactly $\mathcal B_k$. Here the answer
+may interleave the two arguments freely
+and make arbitrarily many calls.
+
+First, a solvable singleton admits a
+one-call answer by
+Proposition~\ref{prop:oneclass}.
+There is also a short direct argument.
+If a supply does not hit on any callback
+using just its slots and $b$, it cannot
+hit on any erased callback. At every
+before argument test its positive results
+are then exactly those of its erasure by
+Lemma~\ref{lem:origins}. They agree on
+shift as well. Replacing it by that
+erasure would preserve a hit of the
+answer by Lemma~\ref{lem:relation}, yet
+leave no source. This is impossible.
+Prune the successful one-call tree and
+complete each $b$ leaf with arbitrary
+tests of all unused fields on that path.
+This can only increase the tree in the
+comparison at both levels. Two requests
+covered by the same full tree are compatible.
+There are just $\mathcal B_k$ full trees.
+
+To prove attainment we can represent
+\emph{any} subset $S$ of the full trees.
+Ask for every internal label in preorder,
+left subtree first. Path projections and
+constant fields work as in (BC3), now
+with no blank. When the last answer has
+completed tree $T$, use $gI$ if $T\in S$
+and $b$ otherwise. Call the resulting
+productive supply $u_S$. On each full
+test this is exactly the stated membership
+test. All $u_S$ have the same erasure.
+
+In fact for a nonempty family the requests
+$u_S$ have a common answer exactly when
+the sets $S$ have a common member.
+Replace every terminal reply by a free
+ground letter $z_T$ for its completed tree.
+Apply any candidate to that one open supply.
+Its normal form has only ground letters
+and $b$ free. It is $b$ or one fixed $z_T$.
+Putting $gI$ or $b$ for each letter proves
+necessity, and the common tree gives the
+converse. In particular take singleton sets
+to attain the incompatibility bound. This
+argument applies to all candidates even
+when they copy or ignore a supplied field.
+
+More generally for $n$ independent names
+use disjoint letters $z_{i,T}$. There
+are $\sum_i\mathcal B_{k_i}$ choices
+of a single successful letter. Each
+corresponding tuple has a solution,
+but no two have a common one. This
+proves necessity of (CP1) under the list
+requirement. For the first version, replace each
+name in a common answer by its decoder.
+By Lemma~\ref{lem:relation} the resulting
+term on $Y,b$ works on all encoded tuples,
+also under binders. Conversely substitute
+the open encoder for $Y$ in a common
+packed answer. Conversion gives an answer
+for the original list. Thus the first
+version implies the list requirement and
+has the same necessary condition.
+
+\paragraph{A common code with blanks of different sizes.}
+Suppose (CP1) holds. Then every $k_i\le m$,
+since $\mathcal B_1=1$ and
+$\mathcal B_{k+1}=(k+1)\mathcal B_k^2$.
+List all internal addresses of a full
+probe in preorder, left subtree first.
+For $1\le k\le m$ stop immediately before
+the rightmost subtree of depth $k$. Its
+root is at $R^{m-k}$. Each possible
+history to this point has exactly
+$\mathcal B_k$ completions. All the
+remaining addresses lie in that subtree
+and its $k$ available labels are determined
+by the path. Histories for these stopping
+points are either disjoint in their
+completions or one extends the other.
+
+Allocate a history to each name, in
+nonincreasing order of $k_i$. At the
+step for $k_i$, previous assignments
+exclude whole histories at this stopping
+point. Every remaining one accounts for
+$\mathcal B_{k_i}$ full trees, and (CP1)
+leaves at least that many trees unassigned.
+Choose one such history. Thus no chosen
+history extends another.
+
+Read this finite tree of possibilities
+as in (BC3), now asking in preorder.
+At a chosen history invoke its name with
+a callback using the path projections
+and all $k_i$ fresh fields in increasing
+order of the remaining indices. A wrong
+extension gives $b$. For recovery put the
+intended callback at the blank and $b$
+at all other leaves as in (BC4).
+Each equality is again by open conversion.
+If $k_i=m$ there is exactly one name and
+we just take that name itself. Otherwise
+the first question gives productivity.
+Composition and substitution prove both
+directions of the list claim. This proves
+(CP1).
+
+\paragraph{Consequences.}
+For a nonempty finite list at one
+$U_m$, the least number of solvable
+parts into which its individually
+solvable requests can be partitioned
+is at most $\mathcal B_m$. Assign each
+request to any full tree solving it.
+The bound is attained by the singleton
+sets above. Within any one common dark
+class there is also a sharp certificate
+of failure. If the class has no common
+answer, for each full tree select a
+request failing on it. By
+Proposition~\ref{prop:oneclass} these
+at most $\mathcal B_m$ requests already
+have no common answer. Taking the
+complements of the singleton sets
+shows all $\mathcal B_m$ can be necessary.
+This last upper bound makes no assertion
+for different dark classes.
+
+These capacities do not by themselves
+bound the number of copies of one
+encoded name that must remain available.
+In particular the proof of (BC2) uses
+more than the incompatibility count.
+It forces repeated use of the same
+names at different, strictly ordered
+positions.
+
+\paragraph{Checks of the capacity.}
+The \pinref{both_capacity.py}{program}
+compares open normal forms at every
+feasible nonempty multiset of arities
+for $m=1,2,3$. There are respectively
+$1,3,49$ such multisets, with $1,4,295$
+individual recoveries. At $m=4$ it
+fills the capacity with 47 names of
+arity three, five of arity two and two
+of arity one. For each $m=1,\ldots,4$
+it also checks the open calculation
+with independent ground letters on
+all $\mathcal B_m$ full trees.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 

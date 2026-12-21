@@ -40,7 +40,10 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-[Switches on a second arm](#switches-on-a-second-arm)
+[Two slots selected across branches](#two-slots-selected-across-branches)
+give **2,048** at three slots and **2^575** at four.
+These are the strongest lower bounds here. Earlier
+[switches on a second arm](#switches-on-a-second-arm)
 give **68** at three slots and **16,777,238** at four.
 Each is the exact minimum for a specified family member.
 [Three exits and two independent letters](#three-exits-and-two-independent-letters)
@@ -549,7 +552,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=290)
+[same call minima in pure equations](order-five-j.pdf#page=298)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1004,6 +1007,80 @@ The [worked checks](order-five-j.pdf#page=288) include all full
 label lists in the table through eight requests, and vectors
 through six bits. Larger entries follow from the proofs.
 
+## Two slots selected across branches
+
+For one productive Y with m ≥ 3 slots, allow both arguments on every test.
+One [explicit list](order-five-j.pdf#page=289) needs exactly
+
+`2^(B_m − 1)` calls, where `B_m = product of (m − j)^(2^j) for 0 ≤ j < m`.
+
+| Slots | B_m | Available codes | Exact minimum at full capacity |
+| ---: | ---: | ---: | ---: |
+| 3 | 12 | 6 | 2,048 |
+| 4 | 576 | 288 | 2^575 |
+| 5 | 1,658,880 | 829,440 | 2^1,658,879 |
+
+This gives a lower bound for arbitrary solvable lists. The matching
+upper bound is for this family alone. It uses no assumption about
+unrestricted higher-order matching.
+
+1. Choose one code per two-slot name. With three slots, ask for
+   the root and its left child. Together they give six ordered pairs.
+   [Finish on the right](order-five-j.pdf#page=290) where two fields
+   are still unused. More generally keep the rightmost subtree
+   of depth two blank.
+2. Count the enclosing binders that have an actual use in a single
+   subtree. An [example with two physical calls](order-five-j.pdf#page=291)
+   produces six occurrences along a branch after opening. Only two
+   supply names still needed at the last test. A restart can leave
+   the other binders in place but erases their use below it.
+3. [Give each occurrence its own index](order-five-j.pdf#page=291).
+   Keep these indices when pulling out and pruning the calls.
+   The [two exits](order-five-j.pdf#page=292) force two disjoint
+   lists of indices at or below one common test. The answer has
+   to keep them all available at that test.
+4. With s codes the minimum is 2^(2s − 1) calls. The
+   [matching answer and counts](order-five-j.pdf#page=294)
+   use one call per index. The minimum uses the largest number
+   of calls on a branch of the long answer. See the
+   [eight-call example](order-five-j.pdf#page=294) for two codes.
+
+At three slots and all six codes, the [program](both_codes.py)
+checks all 21,500 rows after decoding the pairs. It identifies the
+source of each observer and checks that reversing the order of the
+two indicated calls fails on 11,264 comparisons. The full packed
+equations are tested through three codes. The larger numbers in
+the table follow from the mathematical argument.
+
+### Why six codes is exact
+
+For independent productive parameters with k₁, …, kₙ binary
+slots, the [exact packing test](order-five-j.pdf#page=295) is
+
+`B(k₁) + … + B(kₙ) ≤ B(m)`.
+
+A single m-slot parameter then recovers each original parameter
+in one call. The same condition is necessary even if a decoder
+may call it repeatedly. It is also necessary if the only demand
+is one fixed map on tuples preserving and reflecting solvability
+of every finite list. With three slots the budget is 12. One
+can take six two-slot names, or five two-slot and two one-slot
+names.
+
+The [incompatibility argument](order-five-j.pdf#page=296)
+counts the full trees for one call. Some lists force the answer
+to use a particular one. Even with unlimited calls, one common
+answer cannot serve two of those requests. With m slots the
+largest family of individually possible but pairwise incompatible
+requests has exactly B(m) members. Within a class that agrees
+after erasing the observer, an unsolvable list has an unsolvable
+sublist of at most B(m) members, and that bound is sharp.
+
+The [checks](both_capacity.py) cover all feasible multisets
+through three slots and one mixed four-slot example at capacity.
+This limits the independent names we can represent, leaving
+open the largest number of calls needed for general lists.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1047,9 +1124,11 @@ python3 -B both_serial.py
 python3 -B both_oriented.py
 python3 -B both_antichain.py
 python3 -B both_vectors.py
+python3 -B both_codes.py
+python3 -B both_capacity.py
 ```
 
-[Checks at 46a7e4c](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/46a7e4cba4dd6daa22f06fe45f482a92e523c4cb) use the existing term constructors, type checker,
+[Checks at ec6d60a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ec6d60a435befed15e1698e1f25e1e923e6122f6) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1075,6 +1154,8 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Packing capacity](both_capacity.py) | All feasible arity multisets through three slots, with all full probes through four slots and a mixed example at four. |
+| [Codes on other branches](both_codes.py) | 6 + 288 open recoveries and 36 repeated-call examples. Three combined equations and all 21,500 sources with 11,264 reversed orders at 2,048 calls. |
 | [Label families](both_antichain.py) | Four lists with 4, 9, 18 and 34 labels. All closed and open equations pass. Moving all allocations inside, moving each of 34 selected single allocations inside, and swapping two labels give exactly the expected failures. |
 | [Vector families](both_vectors.py) | Six lists with 1 to 6 bits, up to 66 calls. Four negative controls on each. All six closed and open equations pass, with the three altered solutions and spare rejected in the equation test. |
 | [Directions](both_oriented.py) | Eight rows, 32 isolated responses, 48 pin tests, the four-call tree and an equation with one unknown used eight times. The three-block search fails in 123 invocations. All eight single deletions pass in three. A separate path test covers 2,144 event paths and 48,858 successful comparisons. |
@@ -1470,6 +1551,43 @@ One reviewer rechecked these steps and found no counterexample.
 The other asked for the actual inputs of the distinguished
 callback and a distinction between the syntactic count and
 later evaluation. Both are now given in the proof.
+
+At [a6ea4a9](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/a6ea4a9c409a2c68d090f7613cb9feaff3ca4ec4) a clean archive run with Python 3.12.5
+checked (BC4) on all 6 and 288 codes, and all 36 choices of the
+two codes in the example with six occurrences. It checked the
+actual terms and combined equations through 32 calls, then the
+separate pairs with the written sources through 2,048 calls.
+The full runs are in the table (BC8). The vector checks also
+passed.
+
+One targeted AI review of (BC3)–(BC5) asked whether bringing
+a call across the opposite arm could create an occurrence of
+its slot there. The padding callbacks ignore their fresh pair.
+The proof now states explicitly why the source of each surviving
+test is unchanged. The review found no counterexample to the
+width count after a restart.
+
+A second targeted AI review of (BC6)–(BC7) asked for the
+index map, the empty alphabet, the role of the two guard
+comparisons and the step from separate names to one
+parameter. The revised proof treats the empty alphabet
+directly and explains why both exits use the same test.
+Each list node has a separate binder even if two of them
+use the same name. The coding step uses (BC4) at each
+binder. The review found no counterexample.
+
+At [ec6d60a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ec6d60a435befed15e1698e1f25e1e923e6122f6) the clean check
+repeated the codes tests and ran the capacity checks on
+1, 2, 12 and 576 full probes. At one through three slots
+the 1, 3 and 49 feasible arity multisets gave 1, 4 and 295
+open conversions. The four-slot mixed example has 54 names.
+The program rejects over-budget inputs by the arithmetic
+criterion. Necessity for all encodings uses the proof in (CP1).
+
+A separate targeted AI review of (CP1) asked for both directions
+of the list equivalence. The proof now gives the two substitutions
+explicitly. It uses the decoders going into the packed context
+and the encoder coming out of it.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
