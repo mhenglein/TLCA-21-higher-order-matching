@@ -182,7 +182,7 @@ def layout(m):
     return d, tree, v, tags
 
 
-def equation_check(ys, solution, wrong, d):
+def equation_check(ys, solution, wrong, d, *, extra_controls=()):
     """Head reduction for the two successive rigid names in J.
     One budget covers the whole product. Exhaustion aborts the test.
     """
@@ -193,14 +193,14 @@ def equation_check(ys, solution, wrong, d):
     assert occurrences(left, x) == len(ys)
     assert cost(solution) == d
 
-    def test(t):
+    def test(t, limit=12_000_000):
         validate(t, {b})
         assert t.ty == x.ty
         # Unbound b in the open control is a third rigid name.
         term, env = left, {x: (t, {})}
         stack = [(g, {})]
         body = False
-        for steps in range(1, 12_000_001):
+        for steps in range(1, limit+1):
             if term is g:
                 if body or len(stack) != 1:
                     return False, steps
@@ -227,6 +227,10 @@ def equation_check(ys, solution, wrong, d):
     results = [test(t) for t in (solution, opened, wrong, bad)]
     assert [a for a, _ in results] == [True, True, False, False]
     print('one equation, closed, open, reversed and spare', results)
+    for t in extra_controls:
+        result = test(t, 20_000_000)
+        assert not result[0]
+        print('additional negative control', result)
 
 
 def typed():

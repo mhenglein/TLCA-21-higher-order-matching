@@ -213,12 +213,14 @@ def combined(m, delays):
     assert actual == wanted
     print('combined, slots, extras, typed hits, calls', m, n, len(rows), depth)
     print('sources in last seven', [x-depth+7 for x in actual[-15:]])
+    controls = []
     if v:
         delayed = witness(m, depth, swap(t, n-1, n))
         assert not exact(wrap(delayed(rows[2*(n-1)], b), 0))
+        controls.append(delayed)
     wrong = witness(m, depth, swap(t, depth-7, depth-6))
     assert any(not exact(wrap(wrong(u, b), 0)) for u in rows[-15:])
-    equation_check(rows, ans, wrong, depth)
+    equation_check(rows, ans, wrong, depth, extra_controls=controls)
 
 
 if __name__ == '__main__':
