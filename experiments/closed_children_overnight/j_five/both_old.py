@@ -134,7 +134,8 @@ def neighbor(bits, back):
 def later_c():
     """Single C with an exceptional d transfer to A."""
     for start in plans():
-        if start.f != 0 or index(start) != 3:
+        # Line three concerns the transfer to A. A can send back to any S index.
+        if index(start) != 3:
             continue
         for q, early, meet in later(start):
             if not meet:
@@ -216,6 +217,6 @@ if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('run without -O')
     totals, required = collect()
-    assert totals == {'no_c': 604, 'earlier_c': 1553, 'later_c': 432, 'aligned': 704,
+    assert totals == {'no_c': 604, 'earlier_c': 1553, 'later_c': 1728, 'aligned': 704,
                       'opposite': 6720, 'whole': 4666}
-    assert cover(required) == (19422, 126, 9497292, 2470, 37759)
+    assert cover(required) == (22014, 126, 10692780, 2482, 37831)

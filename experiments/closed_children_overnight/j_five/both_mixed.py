@@ -12,9 +12,9 @@ import both_dd as d
 import both_id as old
 import both_young as young
 from both_certificate import add, cover
-from both_distinct import (A0, E, GX, XC, XL, XM, ZC, ZL, ZM, assembly, decide,
-                           immediate, index, joined, plain, plans, receive,
-                           shift, use_r)
+from both_distinct import (A0, E, GX, PADDING, XC, XL, XM, ZC, ZL, ZM,
+                           assembly, decide, immediate, index, indexed, joined,
+                           plain, plans, receive, shift, use_r)
 from both_fixed import admit_z, wz, x, y
 from both_merge import body, change, overlay, verify_rows, xx, yy
 from both_young import BITS, tests, turn
@@ -400,6 +400,12 @@ def flipped(t):
 def record(todo, p, q, special=False):
     a = p.rows if special else receive(p, q)
     b = young_rows(q, d.recipient(p))
+    ok = indexed(q, p)
+    if p.receive == 'S' and q.bits and isinstance(q.bits[0], young.Left):
+        w, m = q.bits
+        if w.name != 'K' and p.f != m:
+            ok = False
+    assert (b & PADDING) if ok else not b
     if a and b:
         add(todo, xx(1, p.tree, flipped(q.tree)), a, b)
         return 1
@@ -419,6 +425,23 @@ SHAPES = {
     'CA': (852, 1065, 213, 213, 0, 0),
 }
 CODES = (1, 2, 3, -1, -3)
+
+
+def example():
+    """Adjacent A. Restore the two left turns, then change 0 or a fresh 3."""
+    from bounded_returns import G, I, lam, normal, o
+    from prefix_three import witness
+
+    def observed(exit_tree):
+        tree = xx(1, yy(0, yy(1, exit_tree, None), None), yy(2, y(1), None))
+        answer = witness(2, 7, body(tree, 7))
+        f = young.closed(('lr+ll', 'l!r'))
+        return normal(lam([o, G], lambda b, g: answer(f(b, g), b)))
+
+    miss = normal(lam([o, G], lambda b, g: g(lam([o], lambda p: b))))
+    hit = normal(lam([o, G], lambda b, g: g(I)))
+    assert observed(x(0)) == miss and observed(wz(3)) == hit
+    print('adjacent A: one expected miss and one expected hit')
 
 
 def whole(examples):
@@ -494,6 +517,7 @@ def collect():
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('run without -O')
+    example()
     totals, required = collect()
     assert totals == {'regular joins': 52841, 'special joins': 106639,
                       'regular': 73580, 'special': 55902, 'adjacent': 216716}

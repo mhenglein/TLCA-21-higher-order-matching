@@ -53,8 +53,22 @@ def decide(bits):
     return FULL & ~(reject & ~ZL)
 
 
+PADDING = 1 << d.ROWS.index(('l!', 'l!'))
+
+
+def indexed(p, q):
+    """Admissible f before testing any of the actual starting rows."""
+    if q.receive not in 'RS':
+        return q.f == 0
+    lo = int(q.receive == 'R')
+    hi = {'I': 3, 'J': lo+1}.get(p.send, lo)
+    return lo <= q.f <= hi
+
+
 def receive(p, q):
-    return d.need(p, d.recipient(q))
+    rows = d.need(p, d.recipient(q))
+    assert (rows & PADDING) if indexed(p, q) else not rows
+    return rows
 
 
 def shift(p, pos):
