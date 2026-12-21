@@ -94,7 +94,9 @@ def make(m, n, extra=()):
     xx, yy = zip(*(pair(m, w) for w in labels))
     d, blocks = count(n, extra), allocate(n)
     t, q, i, k = blocks
-    ans = ending(m, n, extra, labels, xx, yy, i, k)
+    # Keep every selected switch of n-1 off the last boundary path.
+    chosen = tuple(item for item in switches(n) if item in extra)
+    ans = ending(m, n, chosen, labels, xx, yy, i, k)
 
     def primary(v):
         return xx[v//2] if v%2 else yy[v//2]
@@ -460,6 +462,7 @@ def sample():
     m, n = 4, 3
     extra = switches(n)
     d, tree, blocks = make(m, n, extra)
+    assert make(m, n, extra[::-1]) == (d, tree, blocks)
     ans = witness(m, d, tree)
     validate(ans, set())
     assert order(ans.ty) == 5 and cost(ans) == d == 261
