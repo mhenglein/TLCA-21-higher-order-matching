@@ -40,9 +40,10 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-The [new examples](#both-turns-after-the-guard) force **7, 17,
-65, 321, 1,927** calls at two through six slots. This improves the
-[earlier bounds](#lower-bounds-at-every-arity) from three slots on.
+Allowing [several tags on one request](#several-tags-on-one-request)
+gives **24** at three slots and **8,227** at four. Both improve on
+the [grouped examples](#both-turns-after-the-guard), which force
+17 and 65. Whether these new examples are worst possible is open.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
 type o of order one, the spare b and positive before tests at
@@ -544,7 +545,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=246)
+[same call minima in pure equations](order-five-j.pdf#page=254)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -772,6 +773,46 @@ the last line gives a lower bound for m ≥ 4. Its ratio to m!
 tends to 3/2 + sinh(1). The upper argument requires the tag
 rules even if neither reading has a direction restriction.
 
+## Several tags on one request
+
+[The new list](order-five-j.pdf#page=245) gives an exponential lower bound.
+Number the tags from 1 to n, then add a last one e. Each tag
+is a sequence of m − 2 different slots. The instructions for
+the two remaining slots can vary across tags in the same supply.
+The number of possible tags is N = m! / 2.
+
+For any 1 ≤ n < N a single finite list has exact minimum
+**2^(n+2) + 3n + 2**. Taking n = N − 1 gives
+**2^(N+1) + 3N − 1**. The first three values of this lower
+bound, for three through five slots, are **24**, **8,227** and
+**2,305,843,009,213,694,131**. These numbers count written calls
+on one branch in long form. An arbitrary answer can be put in
+prefix form without increasing this count.
+
+1. Leave the rightmost path at one of two tests per earlier tag.
+   At each later tag choose left or right. The tags chosen on
+   the left give an increasing list. Each new destination needs
+   [an older block than its parent](order-five-j.pdf#page=248).
+   A test going right at a skipped label places its destination
+   strictly after that skipped child. This separates even two
+   lists that end at the same tag.
+2. The last tag is also a possible destination. Its earlier blocks
+   could in principle serve part of the last fifteen requests.
+   [The last boundary request](order-five-j.pdf#page=250) forces
+   genuine calls at positions where row 14 can project. A guard
+   at the preceding tag rules out earlier blocks there. The
+   strengthened seven-block argument then counts seven more.
+3. [One tree](order-five-j.pdf#page=251) realizes the count.
+   At three slots the two departures at label 1 use five and
+   four blocks. Those at label 2 use three and two. Three further
+   blocks and the last seven bring this to 24.
+
+The proof uses the initial path, pruning and substitutions at
+both levels. It is independent of the general decision on words.
+The upper construction serves this particular list. An arbitrary
+supply may use either slot of any pair, keep a supplied argument
+or make other choices before a tag is complete.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -808,9 +849,10 @@ python3 -B both_exit.py
 python3 -B both_gates.py
 python3 -B both_sharing.py
 python3 -B both_five_exit.py
+python3 -B both_inclusive.py
 ```
 
-[Checks at 7dfe169](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7dfe169668f926b4ae6555c7242954a73f8505b7) use the existing term constructors, type checker,
+[Checks at fe10f87](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/fe10f87289a981ed211cb978c77f624f25806ed4) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -838,6 +880,7 @@ decision-table check uses a separate restart interpreter.
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
 | [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
 | [Reusing a completed block](both_sharing.py) | The remaining 144 placements in the later C case give 98,464 typed hits, plus 141 bare tests. |
+| [Increasing lists](both_inclusive.py) | 652 typed requests with written guard sources. Individual reversals fail on all 220 selected controls. The four combined equations accept both open and closed answers and reject both controls. At 8,227 calls only the order of indices was checked. |
 | [Five blocks](both_five_exit.py) | Nine core tests, 120 orders, 271 tagged tests with their sources. Closed and open equations pass at 17 and 65 calls. Four negative equation controls fail as required. The 61-call tree loses the four extra return tests. Only combinatorial checks above four slots. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
 | [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
@@ -1078,10 +1121,41 @@ nonliteral call which loses the pin. The argument for the
 declared maximum is ordinary mathematics with finite positive
 checks. There is no Lean verification of these results.
 
+The review of (U4)–(U6) asked about cross-label order before
+the first guard, literal restoration and other possible returns.
+Row 6 rules out later x positions from the root, even before
+its guard. The proof compares positions up to the field where
+directions part. It spells out the intermediate call that restores
+a literal and the unique source of a fresh name. The reader
+found no remaining objection to these comparisons.
+
+A separate reader checked the last seven and the positive tree.
+The last boundary request now compares row 14 all the way to its
+return. The q at the last tag comes from (B7). It is younger
+than i there. The q in a preceding group comes from (Q5) and
+is older than i. The proof also gives the needed inequality
+directly from the last boundary request. The reader found no
+counterexample to the revised boundary argument or the positive
+construction. These were targeted AI reviews of ordinary proofs.
+The equation runs were checked separately.
+
+The single-equation check now shares environment tails and
+drops an argument only if the corresponding variable is absent
+from both inputs as a reference. This avoids keeping discarded
+arguments alive through the entire product. The reduction budget
+aborts the check on exhaustion. No negative result is inferred
+from hitting a limit. The earlier product implementation used
+too much memory on the larger checks. With this change, all four
+affected scripts passed from the version pinned above, including
+the open and closed equations for 371 requests. The latter used
+37,398,150 and 35,469,466 steps, respectively. Their reversed
+and spare controls failed in 41,936,261 and 747 steps.
+
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
-**Beyond this family.** General requests can select different
-two-slot instructions after different tags within one supply.
-The upper proof here isolates one active tag per request except
-for the specified delay controls. It does not cover this interaction.
+**Beyond this family.** The grouped upper proof isolates one active
+tag per request except for delay controls. Extending it to
+arbitrary lists would require an argument covering interacting
+tags, changes of direction and saved arguments. The subset lower
+bound rules out any fixed multiple of m! as an upper bound.

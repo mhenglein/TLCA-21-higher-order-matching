@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/7dfe169668f926b4ae6555c7242954a73f8505b7/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/fe10f87289a981ed211cb978c77f624f25806ed4/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -53,9 +53,9 @@ only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
-budgets on families of any list size. With $m\ge2$
-binary slots we force more than $2m!$ calls on a
-branch. We classify all two-slot inputs. Six calls
+budgets on families of any list size. With $m\ge3$
+binary slots we force at least $2^{m!/2+1}+3m!/2-1$
+calls on a branch. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,8 +9234,8 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
- \tfrac52 m!+1+D_m+\mathbf{1}_{m<4}\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
- \quad(m\ge2).
+ 2^{m!/2+1}+\tfrac32 m!-1\ \le\ \Delta_m\ \le\ H(U_m\to o)-1
+ \quad(m\ge3).
 \]
 Here $D_m=\sum_{3\le j<m,\,j\ {\rm odd}}m!/j!$.
 The five rows of (F) force $2m!$.
@@ -9249,7 +9249,13 @@ Allowing both leading directions
 forces a fifth block by (Q7). The sharp
 grouped bounds are (Q9)--(Q11). For
 $m=2,3,4$ this gives lists of minimum
-$7,17,65$, respectively. See (Q12). At two slots
+$7,17,65$, respectively. See (Q12).
+For several active tags in a single
+request, (U1)--(U2) raise the latter
+two bounds to $24$ and $8227$.
+The new argument uses a separate
+call for each increasing list on
+each of two branches. At two slots
 we prove the sharp result
 \[
                           \Delta_2=7.
@@ -23821,10 +23827,15 @@ its own letters, never from another
 branch or the previous creation.
 This proves the assertion by induction
 on the actual reductions. There can
-be no infinite replay: a new call
-increases its entry in the vector
-of recorded prefix lengths, in
-lexicographic binder order, and all
+be no infinite replay: write $(l_1,\ldots,l_d)$ for
+the recorded prefix lengths of
+the current creations, oldest
+first. A new call at $j$ leaves
+$l_1,\ldots,l_{j-1}$ unchanged,
+strictly increases $l_j$ and
+resets only entries after $j$.
+This strictly increases the vector
+in lexicographic order, and all
 entries are bounded by the written
 path length. Between calls the
 cursor advances.
@@ -25330,10 +25341,21 @@ optional test. The block $r_*$ is retained at
 $x_i$ since $i>r_*$. A new demand in
 the original block $r_*$ would
 have lost on ordinary row 2 of
-(Q5). Indeed this is an older
-block retaining $d$ under the
-pin at $i$, and the penalty
-there fails. The special case
+(Q5) \emph{at $\sigma$}. Indeed
+$\sigma=v_t^+$ contains $1$ and
+differs from $d$. It is one of
+the $N-2$ groups carrying all
+nine rows. On its row 2 the
+older block $r_*$ retains $d$
+under the pin at $i$. Both new
+letters give $D$ by the penalty
+at $d$ in (BS). We do not use
+a row 2 in the group at $d$.
+The optional request itself
+could return its pin on letter
+$1$ here. The comparison with
+the ordinary request excludes
+that written position. The special case
 $u$ has already been checked on
 this same left interval. For all
 other prefixes, advancing or
@@ -25413,6 +25435,1109 @@ the stated wrapper rules. A general
 productive supply need not have
 a common right-turn segment leading
 to two unused slots.
+
+\subsubsection*{Two calls for each increasing list}
+\label{sec:multirow}
+
+Allow a single supply to give
+different instructions at several
+tags. Take $m\ge3$ and choose $n+1$
+distinct tags of length $m-2$ with
+$1\le n<N=m!/2$. Label them
+$1,\ldots,n,e$ with $e=n+1$.
+The order is arbitrary. At each tag
+use its own omitted letters $x<y$.
+
+\paragraph{Theorem.}
+There is a finite list $S_{m,n}$
+of productive requests with
+\[
+  \delta_m(S_{m,n})=2^{n+2}+3n+2 .
+                                                               \tag{U1}
+\]
+In particular
+\[
+ \Delta_m\ \ge\ 2^{N+1}+3N-1
+           \qquad(m\ge3).                                     \tag{U2}
+\]
+At three slots this gives $24$.
+At four it gives $8227$.
+We prove the minimum over all answers
+to this particular list. We have
+no converse to (U2) for arbitrary
+lists.
+
+Here is the idea. Each earlier
+label $a$ has two places to leave
+the rightmost path. At either one
+we ask for later labels in order,
+choosing left or right at each.
+Two requests ending in the same label
+can force different blocks even
+when neither visits the other's
+final position. A guard in a request
+going right at their first difference
+puts the block there strictly
+before its eventual destination.
+A different request puts all blocks
+in the left subtree no later than
+that first one. This orders an
+entire tree of increasing lists.
+
+\paragraph{Supplies.}
+Use (S) through the first $m-2$
+distinct letters in each block.
+At an unmentioned tag continue
+(S) as on a mismatch. At a named
+tag give the rule for its omitted
+pair. Use $R$ throughout on the tag
+letters. Two capitals such as
+$DL$ mean the actual fields
+$(D,L)$ at $(x,y)$, where $D$ loses
+and $L,R$ project. Write $E$ for
+the constant hit. A pair of
+readings in parentheses has exactly
+the meaning of (Q5), including
+literal flags and the replacement
+of the callback as in (T6--T7).
+In particular $({+}ll,{+}ll)$ and
+$LL$ have quite different first
+demands. Only the former makes a
+real call there. The definition
+is by finite substitution in (S),
+with a single callback at a time.
+All supplies start at that callback
+both before and after shift.
+
+First include these requests.
+\begin{enumerate}
+\item At $e$ include the fifteen
+strict requests of (B7).
+\item At each $a\le n$ include (Q5),
+omitting row 9 just at $a=n$.
+At each $c>a$ use $DR$ on rows
+2, 6 and 8, and $RR$ otherwise,
+except that $e$ always has $DR$.
+\item For $2\le a\le e$ use
+$(r\text{-},!r)$ at $a-1$ and
+$({+}ll,{+}ll)$ at $a$, with
+$RR$ for $c>a$. Call these the
+boundary requests.
+\end{enumerate}
+
+\paragraph{The two trees of requests.}
+For each $a\le n$ and $r=0,1$
+start with $(a)$. Append any
+larger label, including $e$, and
+continue with strictly increasing
+labels. For each nonsingleton
+list write $A=Pz$, $s=\max P$.
+Thus $P$ starts at $a$ and $s<z$.
+Call the members of $P$ strictly
+greater than $a$ \emph{selected}.
+Set
+\[
+ \begin{array}{c|ccc}
+ r& F_r&B_r&C_r\\\hline
+ 0& LD&(!l,\text{-})&(l{+}ll,*r{+}rl)\\
+ 1& (r\text{-},l\text{-})&({+}rr,!l)&({+}rr,l{+}ll)
+ \end{array}                                                    \tag{U3}
+\]
+The following are separate requests
+for each $r,A$. Instructions for a
+specific label override defaults.
+\begin{description}
+\item[Witness.]
+Use $F_r$ at $a$, $DL$ at selected
+labels and $DR$ at other $a<c<z$.
+Use $DE$ at $z$ and $DD$ for $c>z$.
+\item[Root.]
+Use $B_r$ at $a$, $DL$ at selected
+labels and $DR$ at all other $c>a$,
+except $RL$ at $z$. For $r=1$ also
+include this request with $(!r,l\text{-})$
+at $a$.
+\item[Self.]
+Use $F_r$ at $a$, $DL$ at selected
+labels and $DR$ at all other $c>a$,
+except $(\text{-},!l)$ at $z$.
+\item[Parent.]
+Use $F_r$ at $a$, $DL$ at selected
+labels and $RR$ at other $c>a$.
+At $s$ use $C_r$ if $s=a$, otherwise
+$(\text{-},l{+}ll)$. At $z$ use
+$(\text{-},!r)$.
+\item[Order.]
+Start with $RL$ at selected labels
+and $RR$ at other $c>a$, except
+$(\text{-},{+}lr)$ at $z$.
+Make the following requests.
+\begin{itemize}
+\item If $r=0$ and $a>1$, put
+$(r\text{-},!r)$ at $a-1$ and
+$({+}ll,{+}ll)$ at $a$.
+If $r=1$, instead use
+$(!r,l\text{-})$ at $a$ alone.
+\item For each $p$ with $a<p<z$,
+$p\notin P$, put $(\text{-},!r)$
+at $p$. At $a$ put $LL$ for $r=0$
+or $({+}rr,{+}ll)$ for $r=1$.
+There is no rule at $a-1$ in this
+case.
+\end{itemize}
+\end{description}
+This completes $S_{m,n}$. We first
+prove necessity for every pruned
+prefix. We then give a single tree
+realizing the count.
+
+\subsubsection*{Ordering the blocks from the requests}
+\label{sec:multiorder}
+
+Take any successful prefix. Prune
+repeated tests on a written path as
+above. Use the initial path lemma
+of Section~\ref{sec:initialscan}.
+An active position for label $c$
+on such a path means an omitted
+letter in a block whose first $m-2$
+letters on the path form that tag.
+It counts even if (S) treats the
+position as a mismatch, or its
+instruction is a literal projection.
+A first position for a given label
+means the first among \emph{all}
+blocks of that label. A mate means
+the other field at the very same
+index. Positions are written tree
+addresses. Inequalities between
+indices below are in binder order.
+
+Here is a detail concerning the
+stars in the comparisons. If a
+literal field is read first it
+simply projects. When the opposite
+field is read first, the restoration
+in Section~\ref{sec:twochains}
+installs two constants. The earlier
+written positions of this index are
+just tag projections. The scan up
+to this demand therefore repeats,
+with the new constant here giving
+the specified first reading. This
+intermediate installation can be
+included as one additional stage
+before recording the first turn in
+the initial path lemma. It retains
+older records, and any reset younger
+block follows its list up to that
+demand again. Formally give this
+intermediate stage rank halfway
+between the prefix lengths before
+and after recording the turn.
+The induction and termination proof
+are unchanged. If the literal field
+\emph{was} read first, on demand for
+the opposite field it is that earlier
+position which sees the restored
+constant. We use its actual continuation,
+never treating the second demand
+as an independent first reading.
+No argument is saved on the compared
+initial intervals.
+
+\paragraph{The spine.}
+Let $f_c$ be the first active position
+of label $c$ on the written rightmost
+path. The strict rows at $e$ force
+$f_e=x_{i_e}$ by (T6--T7). No block
+has all $m$ letters strictly before
+$f_e$. A different tag would lose
+on its last new letter, and a block
+of tag $e$ would already have been
+active. For each $a\le n$, row 1
+at $a$ requires $f_a=x_{i_a}$
+before $f_e$, since $x_{i_e}$
+would lose. Until $f_a$ every
+surviving step goes right. Let $y_{k_a}$
+be the first active position for $a$
+after $x_{i_a}$ on its right.
+To prove existence and order, use
+row 6 \emph{from the written root}.
+While it continues right it reaches
+each successive written position,
+including the active positions even
+when they would be passive on a
+different request. For every $c>a$ its instruction
+at tag $c$ is $DR$ even before
+the guard at $i_a$. Thus $f_c$
+cannot precede $f_a$. We already
+know independently by row 1 at
+$c$ (or (B7) at $e$) that $f_c$
+is an $x$. This would meet $D$
+while row 6 was still going right.
+It would also meet $D$ after the
+guard, up to the next active position
+of $a$. A spare cannot end that
+interval. A fresh $x$ of $a$ would
+repeat the guard. On row 7 all turns
+through $x_{i_a}$ are also right,
+and its mate $y_{i_a}$ would lose.
+This leaves the required first
+$y_{k_a}$ strictly before every
+$f_c$ for $c>a$. Consequently
+\[
+  x_{i_1},y_{k_1},\ x_{i_2},y_{k_2},\
+       \ldots,\ x_{i_n},y_{k_n},\ x_{i_e}                      \tag{U4}
+\]
+occur in that order. Other tests may
+intervene.
+
+We use (Q7) at each $a$ with cutoff
+$f_e$. It supplies
+\[
+   q_a<i_a<k_a,\qquad j_a>i_a,\qquad
+                  h_a>k_a\quad(a<n\text{ for }h_a).
+\]
+Here the condition $a<n$ applies
+only to $h_a$. The prefixes at
+$q_a,i_a,k_a,j_a,h_a$ are as in
+(Q7), all on the rightmost path
+strictly before $f_e$.
+We check the modifications to the
+argument. Earlier and unlisted
+tags still use (S). On later tags
+a successful passive instruction
+can only project right. No such
+instruction acquires a record
+of a mate or makes a new call.
+On the left of $x_{i_a}$, row 2
+excludes every later $x$ up to
+and including the route to $y_{i_a}$
+through $y_{q_a}$ right. On the left
+of $y_{k_a}$, rows 6 and 8 give
+the same exclusion up to $y_{i_a}$
+and row 8 continues it through the
+route to $x_{k_a}$. In particular,
+on these intervals a comparison
+with $RR$ cannot take an earlier
+exit. New segment advances have
+exactly the old age restrictions.
+The two replays of (Q7) on 5 and 9
+see only right projections at later
+labels until $x_{i_e}$, where
+they fail unless the required new
+head was already found. A passive
+projection read only on a detour
+does not alter the tuple on replay.
+This proves all the stated conclusions.
+For $a=n$ we use 8 through $x_{k_a}$
+but need no switch on 9.
+
+\paragraph{A common path for each list.}
+Fix $a$, abbreviate $q_a,i_a,k_a$
+to $q,i,k$, and put
+\[
+       t_{0,(a)}=i,\qquad t_{1,(a)}=k .
+\]
+For $r=0$ leave (U4) at $x_i$ left.
+For $r=1$ go right at $x_i$ and
+leave at $y_k$ left. For $A=Pz$
+follow its witness. It must hit
+an active $y$ at label $z$. Denote
+the index at the first such demand
+by $t_{r,A}$.
+
+To see precisely what precedes this
+demand, all tags later than $a$ are
+inactive on (U4) up to the departure.
+After departure no later $x$ can
+occur before the hit, nor a test
+of a label greater than $z$, by
+the witness. At $a$ another test
+of $y_i$, or of $x_k$ for $r=1$,
+would lose there as well. In case
+$r=0$ a fresh $y$ loses and a
+fresh $x$ repeats the guard on
+the root request. In case $r=1$
+the two root requests exclude a
+fresh $y$ and a fresh $x$ respectively.
+These comparisons are simultaneous
+up to the first forbidden position.
+All three requests in the second
+case, or both in the first, take
+the same directions this far by
+the initial path lemma. In particular
+the extra root request with $!r$
+at $i$ cannot already return at
+$y_i$, since the witness loses there.
+At earlier or unlisted tags only
+right turns survive.
+
+For $a<c\le z$ write
+$A[c]=A_{<c}\,c$, the members
+strictly below $c$ followed by $c$.
+The first active positions for
+$a+1,\ldots,z$ occur in this order,
+at the indices $t_{r,A[c]}$.
+Indeed compare the witness for
+$A[c]$ with the one for $A$ up to
+the first active field with label
+at least $c$. They agree in direction
+on every earlier demand, including
+any repeated label below $c$.
+The former requires $y$ at $c$
+and forbids all larger labels there.
+This argument works successively
+for every $c$. Up to $z$ take the
+left child at a later $y$ exactly
+when its label is selected.
+Every occurrence of that label
+uses the same direction. This
+describes a written path independent
+of the number of times a callback
+is actually used.
+
+\paragraph{A child is strictly older than its parent.}
+For each $r$ we claim
+\[
+                   t_{r,Pz}<t_{r,P}.                           \tag{U5}
+\]
+First suppose $P=(a)$.
+Use row 2 when $r=0$ and row 8
+when $r=1$. Both go right on the
+later $y$ fields. By comparison
+with the witness they pass
+$y_{t_{r,Pz}}$ before the first
+subsequent active $a$. By (Q7),
+in the first case they then reach
+$y_q$ right followed by $y_i$,
+and in the second $y_i$ right
+followed eventually by $x_k$.
+They forbid every later $x$ on
+these intervals. Now use the
+parent request. It takes the
+same directions and emits the
+guard at $y_{t_{r,Pz}}$. A second
+$y$ at label $z$ would repeat
+this guard. Its mate cannot yet
+intervene, by the exclusion of
+later $x$ just proved. For $r=0$
+the first field at $q$ is $y_q$,
+literal right on both $*r\text{-}$
+and $*r{+}rl$. At $i$ the first
+field was $x_i$, so the opposite
+literal there was overwritten at
+the intermediate restoration.
+There is no demand at $x_q$ before
+$y_i$: on row 2 restoration at
+$q$ would put the dash at the earlier
+$y_q$ and lose. Thus on the parent
+request $y_q$ is still literal
+and $y_i$ makes an actual call at
+$i$ by $l{+}ll$. For $r=1$ the first
+$x_i$ and its mate both go right.
+Any other intervening fresh $x$
+of label $a$ and its mate also
+go right, just as on 8. At $x_k$
+the instruction $l{+}ll$ makes
+an actual call at $k$. Each of
+the indicated calls ignores both
+arguments. Thus the index of the
+guard must be strictly smaller.
+
+For $s>a$ compare the self request
+for $P$ with the witness for $Pz$.
+They reach $y_{t_{r,P}}$ and turn
+left, the former under its own
+guard. The latter must then reach
+$y_{t_{r,Pz}}$ with every intervening
+later $y$ outside $P$ going right.
+A second $y$ at $s$ would repeat
+the guard on the self request.
+After this guard the only field
+carrying its pin is $x_{t_{r,P}}$.
+A leaf $b$ misses. There is no
+saved argument, and no other
+instruction can supply the fresh
+name. A reset discarding the
+guarded block would lose the name.
+Thus it must finish at $x_{t_{r,P}}$. It
+must pass $y_{t_{r,Pz}}$ first
+by the witness. Every other $x$
+at a label greater than $a$ fails
+on the self request, even beyond
+$y_{t_{r,Pz}}$. At $a$ any further
+surviving first turn is the one
+prescribed by $F_r$ on both the
+self and parent requests. Its
+mate loses. Thus there is no
+intervening change or save.
+Now follow the parent request
+instead. It installs its guard
+at $y_{t_{r,Pz}}$, going right
+as on the self request for $P$.
+Until the latter's return they
+agree in direction. In particular
+there can be no early return at
+an $x$ of label $z$ and no new
+$y$ at $z$ on a successful run.
+At $x_{t_{r,P}}$ the parent
+request calls again by $l{+}ll$.
+This proves (U5).
+
+Induction gives $t_{r,A}<t_{r,(a)}$
+at every nonsingleton. On its
+root request the guard at
+$t_{r,(a)}$ is current all the way
+to the first $y$ at $z$. Hence no
+new tag letter at $t_{r,A}$ can
+be installed after departure.
+Even the last tag letter would
+call across the pin. Thus the
+complete tag of $t_{r,A}$ lies
+on the written rightmost path
+before departure. In particular
+the tag of its index there is
+indeed $z$, despite changes of
+creation in other computations.
+
+\paragraph{Separating different lists.}
+Use the following comparisons.
+For nonsingletons $A=Pz$ they give
+\[
+ \begin{array}{ll}
+ k_{a-1}<q_a<i_a,\qquad k_{a-1}<t_{0,A} & (a>1),\\
+ i_a<t_{1,A},\\
+ t_{r,A[p]}<t_{r,A} & (a<p<z,\ p\notin P).
+ \end{array}                                                    \tag{U6}
+\]
+On a boundary request for $a\le n$
+the first active $x$ of $a-1$
+goes right, then $y_{k_{a-1}}$
+goes right under its guard.
+No mate can occur before $x_i$
+by the rank restriction of (U4).
+Any other first $y$ of $a-1$
+would repeat the guard. On the
+left of $x_i$, comparison with
+row 2 for $a$ reaches $y_q$.
+Indeed all later instructions
+met on that row up to $y_q$
+project right. Any mate of the
+preceding label, in particular
+an early return of its pin,
+would be the forbidden last
+letter of a mismatch on row 2.
+Any additional first $x$ of
+that label still goes right.
+We compare only up to the demand
+at $y_q$, where the directions
+part. Both $x_i$ and $y_q$ on
+the boundary request are real
+calls before going left. This proves
+the first chain.
+
+For the other inequalities of
+(U6) compare the corresponding
+order request with the witness
+up to its hit. The first kind
+of order request has its guard
+at $k_{a-1}$ or at $i_a$. The
+same mismatch argument excludes
+an early return at the preceding
+label when $r=0$. When $r=1$
+the witness excludes $y_i$.
+The second kind of order request
+takes $y$ at $p$ right under its
+guard. This demand is precisely
+at $t_{r,A[p]}$ by the common
+path calculation. The witness
+forbids every $x$ at $p$ this
+far. In all cases another first
+demand of the guarded kind would
+repeat the guard. No earlier
+difference in direction is
+possible, including at a selected
+label where only $y$ is seen.
+At $y_{t_{r,A}}$ the reading
+$+lr$ ignores its arguments
+and calls again. The pin must
+be older, as required.
+
+In each tree (U5) puts every
+descendant strictly before its
+ancestor. At a first difference
+let the smaller next label be
+$p$. All indices following that
+choice are at most the index
+of the child at $p$, by (U5).
+For a list following the larger
+choice this child is exactly
+$A[p]$, strictly earlier by (U6).
+Thus the indices are distinct,
+in postorder with children in
+increasing order. The two trees
+at $a$ are disjoint by their
+bounds relative to $i_a$. The
+intervals for successive values
+of $a$ are disjoint by (U6) and
+$k_a<i_{a+1}$ for $a<n$.
+
+A nonsingleton ending in $z\le n$
+has index strictly below $k_a$
+and hence below $q_z$. It cannot
+be any of the other charges of
+(Q7) for $z$. A different tag
+is impossible at this index
+since its tag on the rightmost
+path is fixed. For $z=e$ we
+have obtained ready blocks of
+the last tag, all strictly below
+$k_n$. A further argument is
+needed for these blocks, since
+(DEL) alone excludes none of them.
+
+\subsubsection*{Seven more after the last pin}
+\label{sec:late7}
+
+We need a refinement of (T6--T7)
+for the strict rule. Give the
+fifteen requests at a tag $e$ and
+fix a single successful pruned
+prefix. Use the indices of
+Sections~\ref{sec:tagseven} and
+\ref{sec:strictseven} for these rows.
+The initial path ends just before
+$x_i$. Exclude the blocks already
+mismatched as in (DEL).
+
+\paragraph{Lemma.}
+Mark any number of further blocks
+which have already completed $e$
+on that initial path and are older
+than $i$. Suppose no such marked
+block makes an active test on
+the following part of row 14 of
+(B7): take $x_i$ left, then $y_q$
+left, and stop at the demand for
+$x_q$. There are at least seven
+indices outside the marked and
+excluded sets together.
+
+\begin{proof}
+We detail how the proof of (T6--T7)
+uses the older blocks. The marked
+ones are permanently ready when the
+initial path has been traversed.
+Even after recreation the tag letters
+are read before any active field.
+Thus on every scan through the initial
+path their tag positions go right.
+
+First we still have an \emph{unmarked}
+ready $h<i$. Otherwise compare rows
+14 and 15 just as in the two-completion
+argument. Every active demand before
+$x_q$ on the left of $y_q$ is a first
+$x$. Row 14 uses literal $x$. None
+of these can be at a marked block
+by hypothesis. At an unmarked older
+block the completion would have to
+be new, impossible under the pin at
+$q$. Hence the search leaves no
+new record below $i$. The same route
+on 15 has no marked demand either,
+since all the first $x$ turns agree.
+The change at $q$, followed by the
+save and change at $i$, still gives
+the direct entry with the initial
+older records. If a marked $y$ is
+then encountered it is a first $y$
+as on the direct rows, or it already
+loses under the pin on 15. The first
+$Z$ mate repeats the guard on 15
+as before. This proves the claim
+about $h$.
+
+Suppose at most six unmarked,
+nonexcluded indices remain. The five
+indices $h,i,k,s,a$ of that proof
+are among them. Indeed $k>i$,
+$s>k$ and $a>k$. On the switched
+entry on 12 an additional marked
+first test would be nonliteral
+under the pin at $k$, hence
+impossible. The same holds for
+an extension of any partial record
+at an older block. The short paths
+leading there have no additional
+marked active positions. Indeed
+up to $y_k$ and then up to $x_k$
+on its right the only active
+demands in order are $x_i,y_k,x_k$.
+The switch at $k$ keeps every
+marked record. It does not turn a
+tag position into an active one.
+On the other short detour through
+$y_q$ right to $y_i$ the only
+active demands are $x_i,y_q,y_i$,
+with $q>i$ by row 1. On 3 and
+6 the comparison after the changes
+at $k,a$ is unchanged. For each
+marked block independently, the
+two records through the initial
+path are ready, with no active
+turn acquired on the short detours.
+Any active demand on 6 there would
+call across the pin at $a$.
+Only the tag projections are
+available. Thus the comparison in
+Section~\ref{sec:strictseven} puts
+each marked block in the same case
+as $h$. In particular a difference
+still needs the additional unmarked
+$c>k$ and the final $Z$ call on 6
+requires $s>a$. No marked block
+can be an intervening index above
+$a$ in this argument.
+
+For the direct entry a distinction
+matters. Earlier literal $y$ tests
+on 13 \emph{can} occur. Allow all
+of them, including at the marked
+blocks. The first $Z$ mate still
+has $t>i$, since its call on 13
+is genuine. The required $X$ mate
+on 11 has $v>t$. Neither is marked.
+If $t=s$, the switched path on 12
+through $y_a$ has no active field of
+a marked block under its pin at $k$.
+Thus even a marked first $y$ retained
+on 11 cannot divert that comparison.
+Only tag letters of a marked block
+are encountered there and they are
+still right. If $t\ne s$, compare
+the direct path through $y_t$ with
+the replay on 6. At a first active
+field of \emph{any} marked block on
+the former path, 6 would have a
+ready unused block and would lose
+the pin at $a$. Thus the induction
+up to $y_t$ again applies, with all
+marked blocks treated as $h$.
+These are the two final contradictions
+of (T6--T7). This proves the refinement
+without deleting a marked call from
+the term or assigning it a fixed
+response on every branch.
+\end{proof}
+
+\paragraph{The last boundary request supplies the hypothesis.}
+Use the request at $a=e$. Write
+$i_e,q_e$ for $i,q$ of the last
+fifteen rows. Compare this request
+with row 14 at $e$ from the root
+\emph{through the position}
+$x_{q_e}$, stopping there before
+taking either child. By the
+two-completion argument the active
+positions of $e$ on this path,
+in order, are
+\[
+          x_{i_e},\ y_{q_e},\
+          \text{zero or more fresh }x,\ x_{q_e}.
+\]
+The row has readings $(*l\text{-},!l)$.
+It has no save or switch on this
+path. Each of the displayed demands
+before the stop turns left.
+All other labels use (S) on row
+14. In particular any demand for
+the last new letter at a block of
+tag $n$ would lose, anywhere on
+the compared path.
+
+For the boundary request the first
+$x$ at $n$ goes right and the first
+$y$ there, at $k_n$ by (U4),
+goes right under its guard.
+Another fresh $x$ of tag $n$ still
+goes right. Another fresh $y$ of
+that tag would repeat the guard.
+Neither the mate returning the pin
+nor any other mate there can occur
+before the stop by the last-letter
+test on 14. Up to that position
+no other label can turn aside.
+At tag $e$ every first active field
+is now a real call installing two
+left projections. Thus it agrees
+in direction with 14 at every
+displayed position before the
+stop. This includes the literal
+$x$ turns on 14. At the stop the
+boundary request sees a projection
+and 14 sees its return.
+
+This argument is an induction along
+the displayed path by the initial
+path lemma. In a retained creation
+all recorded positions project
+as specified, and a reset before
+any of them reads that block's
+same isolated list again. A new
+call below $k_n$ after the guard
+cannot use an argument to recover
+the pin. Even the intermediate
+restoration in the comparison
+on 14 does not occur on the
+boundary request. In particular
+one cannot reach the first active
+field of an old $e$ block here as
+an already installed left projection.
+Its only earlier positions were
+tag letters. No other branch was
+visited and no saved closure is
+entered. It must make its first
+call under the pin.
+
+It follows that $k_n<i_e$ and
+indeed that every first active
+field of $e$ before the stop
+belongs to an index above $k_n$.
+In particular $q_e>k_n$ directly
+from the first $y_{q_e}$. For
+clarity $q_e$ is from (B7), where
+row 1 already has a pin at $i_e$
+and the first $y$ calls, so also
+$q_e>i_e$. The comparisons $q_a<i_a$
+of (Q7) concern only $a\le n$.
+Mark all the blocks $t_{r,A}$
+ending in $e$. Each is ready before
+$x_{i_e}$ and strictly below $k_n$,
+including the child of $(n)$ for
+$r=1$ by (U5). None can be used
+actively on the specified interval
+of 14, even at the stop since
+$q_e>k_n$. The refinement therefore
+gives seven further blocks.
+All other charges have already
+mismatched at $e$. The two trees,
+including the singletons $i_a,k_a$,
+give two indices per nonempty
+subset of $\{1,\ldots,n,e\}$ except
+$\{e\}$. Add $q_a,j_a$ for each
+$a\le n$, $h_a$ for $a<n$, and
+the last seven. The total is
+\[
+       2(2^{n+1}-2)+2n+(n-1)+7
+          =2^{n+2}+3n+2 .                                     \tag{U7}
+\]
+
+\subsubsection*{A prefix attaining the subset count}
+\label{sec:multitree}
+
+Here is the matching construction.
+All letters denote the local omitted
+letters of the indicated tag. Use
+$b$ at unfilled leaves. Every time
+we pretest a block, put the letters
+of its tag on a right chain with
+left child $b$.
+
+\paragraph{The spine and binder order.}
+For each $a=1,\ldots,n$ take first
+$r=0$, then $r=1$. Bind all nodes
+of its tree in postorder, children
+in increasing order. For $r=0$
+insert $q_a$ immediately before
+$i_a=t_{0,(a)}$. In the written
+tree pretest these blocks in that
+same order, each with its last
+label, $q_a$ with label $a$.
+Immediately after each tree put
+its departure, $x_{i_a}$ for
+$r=0$, $y_{k_a}$ for $r=1$.
+Continue the spine on its right.
+
+Next, for each $a$ in increasing
+order bind $h_a$ if $a<n$, then
+$j_a$. Pretest each of these
+immediately before its active test.
+Use $y_{h_a}$ with left child
+$[x_{k_a}]$, then $x_{j_a}$ with
+left child $[y_{i_a}]$. Here
+$[v]=v(b,b)$. Continue on the right.
+End with the seven blocks for
+$e$ in the order and tree of (B7),
+pretesting all seven first. In
+that final tree fill the spare
+reached by going left at every
+\emph{active} test from its root
+with $[x_{k_n}]$. It suffices to
+change this one leaf.
+
+\paragraph{A departure.}
+Write $q,i,k$ as before. Let
+$B=[x_{k_{a-1}}]$ if $a>1$ and
+$B=b$ otherwise. On the left at
+departure $r$, start with list
+$P=(a)$. For $v=a+1,\ldots,e$
+in order put $y$ at index
+$t_{r,Pv}$. On going left append
+$v$ to $P$. On going right leave
+$P$ alone. The following instructions
+complete the tree at the end of
+this scan. Write $s=\max P$.
+For each skipped label $v>a$
+write $X_v$ for the $x$ mate
+of the $y$ just used for that
+label, so its index is
+$t_{r,P_{<v}v}$.
+\begin{itemize}
+\item Let $T$ be the right chain
+of $X_v$ for skipped $v>s$ in
+increasing order, ending in $b$.
+Let $W$ be that for skipped
+$v<s$, ending in $B$ if $r=0$
+and $b$ otherwise. Give every
+node of both chains left child $b$.
+\item If $s=a$, use the following
+subtree, with $Q=x_q(T,b)$:
+\[
+      \begin{array}{c|l}
+        r=0 & y_q(B,y_i(Q,Q))\\
+        r=1 & y_i(b,x_k(T,b)).
+      \end{array}
+\]
+\item If $s>a$, use
+\[
+  \begin{array}{c|l}
+      r=0 & x_{t_{r,P}}(T,y_i(W,b))\\
+      r=1 & x_{t_{r,P}}(T,y_i(b,x_k(W,b))).
+  \end{array}
+\]
+\end{itemize}
+This is a finite pruned tree. In
+particular each $X_v$ is an unused
+mate of an earlier test on that
+branch. The extra test in $B$ uses
+the unused mate of a different
+departure, and the same is true
+at the changed leaf of (B7).
+
+\paragraph{Reading the tree.}
+Here are the replay details for
+this construction. The spine
+through each departure is tested
+in binder order. At a first visit,
+a proper tag step installs a
+right turn. On a mismatch the
+only further position in that
+block on the spine is at most
+one new letter, so (S) goes
+right there. In particular all
+earlier strict blocks can pass.
+At any restart, strictly earlier
+blocks retain their tuples,
+including any pin they carry.
+Newer blocks recover their tags
+by the same right steps on
+the way to the next active test.
+An installation in a side tree
+may reset even its departure.
+In that case all prior side
+tests leading to it are repeated
+with the same directions, by the
+initial path lemma. We check the
+calls under guards and the few
+changes explicitly below.
+
+On the (Q5) rows at $a$ all
+interposed $y$ tests of later
+labels project right. Thus at a
+departure we get the empty
+selection. On 1, 3 and 7 the
+bare guards occur at $i,q,k$.
+On 2 the literal right at $q$
+leads to the return at $y_i$.
+On 4 the guard at $q$ is retained
+by the new call at $y_i$, since
+$q<i$, and returns at $x_q$.
+On 6 and 8 the returns are at
+$y_i$ and $x_k$. On 5 the switch
+at $i$ and on 9 the switch at
+$k$ retain only right turns on
+the earlier spine. They reset
+all the later departures.
+Other later tags up to $j_a$ on
+5 or $h_a$ on 9 have only $RR$
+at their active positions, apart
+from $e$, which is pretested but
+never active on this part of the
+spine. On 5 the $y$ tests of
+label $a$ after the switch go
+right until $x_{j_a}$ goes left
+and $y_i$ returns. On 9 the
+first $y$ of label $a$ after the
+switch at $k$ is $y_{h_a}$,
+which goes left to the return
+at $x_k$. No such test is needed
+at $a=n$. These are exactly the
+two switches of (Q6).
+
+At $e$ the fifteen strict requests
+see only mismatches and right
+tag letters before the last seven.
+No earlier block with tag $e$
+has been used actively. The seven
+therefore work as before, including
+the saved argument of row 15, by
+(R7) and filling. To check a
+boundary request first emit the
+guard at $k_{a-1}$, going right.
+All new spine calls on the way
+to group $a$ are younger. For
+$a\le n$ take $x_i$ left, all
+later $y$ tests right, then $y_q$
+left. Since $k_{a-1}<q<i$,
+even the call at $q$ which resets
+$i$ leaves the guard in place.
+The subtree $B$ returns its pin.
+At $a=e$ take the active left
+turns in the last seven. Their
+indices all exceed $k_n$, so
+the changed leaf returns the
+pin in this case too.
+
+Now use $A=Pz$. The witness
+gets its bare hit where $z$ is
+tested. On the root and self
+requests the scan selects exactly
+$Pz$ including $z$. The self
+request returns at $x_{t_{r,Pz}}$.
+On the root requests this field
+projects right. They return at
+$y_i$ if the guard was at $i$,
+and otherwise take $y_i$ right
+and return at $x_k$. In the
+extra root request for $r=1$
+the first call at $k$ is younger
+than the pin at $i$.
+
+On the parent request the guard
+at $t_{r,Pz}$ goes right, leaving
+exactly $P$ at the end of the
+scan. If $s>a$, the call at
+$x_{t_{r,P}}$ installs left at
+both fields, retaining the guard
+by (U5). In the restored scan
+the same $y$ of $s$ again takes
+the left branch. The mate now
+takes $T$. The guard is returned
+at $X_z$, with only right
+projections at intervening $X_v$.
+If $s=a$ and $r=1$, the route
+is $y_i$ right and $x_k$ left
+after the new call there. The
+same $T$ returns the pin.
+For $s=a$ and $r=0$ the guard
+is older than \emph{both} $q$
+and $i$, by placement. After
+the literal right at $y_q$ the
+call at $y_i$ installs two left
+turns. At $x_q$ the restoration
+of $*r{+}rl$ calls again. The
+earlier position $y_q$ now
+executes $+rl$, which installs
+$y_q=R$ and $x_q=L$. This can
+reset $i$, but $x_i$ again goes
+left and both branches of $y_i$
+lead to $Q$. Thus $x_q$ goes
+left into $T$, where $X_z$ returns
+the retained pin. In each of
+these cases every reset index is
+younger than the guard. On a scan
+from the root the changed pairs
+take the indicated turns, earlier
+selected and skipped fields project
+as before, and new calls in reset
+blocks respect that same pin.
+
+Finally the order requests select
+$Pz$. At $z$ the new call sets
+$y$ left and $x$ right, retaining
+the guard by (U6). In the first
+kind for $r=1$ the return is at
+$y_i$. For $r=0$ take $y_i$ left
+into $W$ and return at its last
+$B$. In the second kind $r=0$
+also enters $W$ at $y_i$ left,
+and $r=1$ takes $y_i$ right then
+$x_k$ left to $W$. The skipped
+label $p$ has its correct mate
+$X_p$ in $W$ since $p<z$. Until
+it is reached all the other
+intervening $X_v$ project right.
+In particular, when the new call
+at $z$ resets the departure we
+recreate it with the same directions,
+and $p$ stays fixed. This verifies
+every request in the same prefix.
+Together with (U7) this proves
+(U1) and (U2).
+
+\paragraph{Example.}
+Take $m=3$, $n=2$. Use the three
+one-letter tags in order. The
+first tree, at $a=1,r=0$, binds
+$(1,2,e),(1,2),(1,e)$ and then
+$q_1,(1)$. The right tree binds
+$(1,2,e),(1,2),(1,e),(1)$ afresh.
+For example (U5) puts $(1,2,e)$
+strictly before $(1,2)$, whereas
+(U6) puts $(1,2)$ strictly before
+$(1,e)$. The two nodes ending at
+$e$ in the first tree are therefore
+different blocks. At $a=2$ take
+$(2,e),q_2,(2)$ and then
+$(2,e),(2)$. This gives fourteen
+indices. Next come $h_1,j_1,j_2$,
+then seven at $e$. The total is
+$24$, for $77$ requests.
+
+The \pinref{both_inclusive.py}{typed checks}
+use the tags in lexicographic
+order. They test each request,
+the written source of its guard
+and the entire single equation
+of Section~\ref{sec:real}, with both
+open and closed answers. For the
+negative controls reverse the
+indices of $(n,e)$ and $(n)$ for
+$r=0$, or substitute the spare.
+\[
+ \begin{array}{c|r|r|r|r}
+    m &n&\text{calls}&\text{requests}&
+                   \text{individual order reversals}\\\hline
+    3&1&13&34&\text{--}\\
+    3&2&24&77&20\\
+    4&3&43&170&56\\
+    4&4&78&371&144
+ \end{array}
+\]
+The last column counts additional
+controls on individual requests,
+each losing after the indicated
+swap in this tree. At $m=4,n=11$
+only the index arrangement is checked
+by the script. Neither these checks
+nor the sample reversals are used
+to infer a minimum. The lower
+bound uses the comparisons on
+arbitrary answers. It does not
+use the decision argument on words.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
