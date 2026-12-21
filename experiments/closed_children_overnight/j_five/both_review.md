@@ -4,7 +4,10 @@
 
 **How many calls must be written on a branch?** At two slots
 [15 requests](#fifteen-requests-force-seven) need **seven** calls.
-Every proper sublist admits six.
+Every proper sublist admits six. The upper bound matches at
+[seven with two younger blocks](order-five-j.pdf#page=170). It also matches with
+[a shared older second block](order-five-j.pdf#page=177). The remaining case has
+different second indices with at least one older than the root.
 The exact maximum is **six** for paired strings with calls
 inside the observer. This extends to certain projection
 endings.
@@ -373,6 +376,47 @@ checks the seven-block tree, all 15 smaller lists after one
 deletion and the equation transfer. It makes no assertion
 about the fewest requests needed to force seven.
 
+## Seven with two younger blocks
+
+The [seven with two younger blocks](order-five-j.pdf#page=170) theorem allows any
+number of blocks older than the first x. In both arms, the
+first y must use a younger block. Those two blocks may be
+the same. Earlier results also cover the other root shapes
+outside (D6).
+
+Only one direction of comparison can fail. In one arm an
+earlier x test survives the switch. On the other side its
+mate can select a different child from a fresh y test.
+The [tests before and after a change](order-five-j.pdf#page=174)
+give restrictions on which fields must be literal.
+They also explain why saving the left child cannot help
+when the fresh y would have gone left anyway.
+
+Block 0 holds this earlier test. The new root is on block 1.
+Both second tests are on block 2. The other four blocks serve
+the direct and returning visits. The [checks of both columns](order-five-j.pdf#page=176)
+cover the rows on pieces of the tree. The pieces agree
+where both have a head. Filling the remaining holes preserves
+each previous hit, even after a restart. This last step and
+the choice of cases use the mathematical proof.
+
+## A shared older second block
+
+With [a shared older second block](order-five-j.pdf#page=177), move that test to the
+front and keep the same four subtrees. When the first
+reading starts with a direction this preserves the result.
+There is an exception for a guard before the first turn.
+The swap may let a projection use its child without entering
+a second guard. A call that keeps the same direction closes
+this exit. In [the proof of the swap](order-five-j.pdf#page=177)
+this is the change from `*+dj` to `*d+dj` in (O3).
+
+The new second block is younger. The construction can keep
+the same second index on both arms, even when one arm has
+no vertical request. Swap back and restore the automatic
+rows. Four test trees illustrate the proof. Without (O3)
+five results would change.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -430,7 +474,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=188)
+[same call minima in pure equations](order-five-j.pdf#page=197)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -447,7 +491,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=170), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=179), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -455,7 +499,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=184) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=193) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -493,11 +537,13 @@ python3 -B both_cross.py
 python3 -B both_id.py
 python3 -B both_dd.py
 python3 -B both_seven.py
+python3 -B both_young.py
+python3 -B both_common.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 246e6b4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/246e6b47a4667dcbe4bc9c9ecc8959a562c397fb) use the existing term constructors, type checker,
+[Checks at 90ab2ff](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/90ab2ff79500ef0234a50193630d4e50b7e32515) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -505,6 +551,8 @@ decision-table check uses a separate restart interpreter.
 | --- | --- |
 | [Fresh second slot](both_fresh.py) | 399,062 typed hits. All 7,904 pairs with the S factor, 100,539 direction pairs and 75,088 triples are compatible. Three joined examples give 3,514 further typed hits. |
 | [One leading direction](both_cross.py) | 673,067 typed hits on 1,254 factors, including 5,526 double tests. The sets cover the 694 single-test classes. All 227,552 pairs agree at common heads and are pruned. Combined examples give 14,785 additional typed hits. Omitting the old selector loses the predicted row. |
+| [Shared older second block](both_common.py) | 156,142 direct hits, 503,347 marked hits and 5,008 joins. The 5,280 interchange comparisons agree with (O3). |
+| [Both second blocks younger](both_young.py) | 361,136 first-column hits. 1,632,552 and 108,984 hits in the other column. All 1,048 joins are pruned. Five full trees give 6,134 further hits. |
 | [Seven with literal fields](both_seven.py) | 15 typed hits. One equation with 15 occurrences passes for closed and open answers. Two negative controls fail. The 15 single deletions give 210 typed hits at depth six. |
 | [Two fresh slots](both_dd.py) | 3,073 pairs of adjacent parts. 904,976 constant tests and 344,256 projection tests by typed normalization. 8,205 comparisons with groups of opposite parts. 1,458 profile checks. 12,457 direct hits on nine whole examples. Five earlier-slot hits and one predicted loss. |
 | [Mate on either arm](both_id.py) | 366,626 typed hits on 726 parts. All 7,280 assemblies agree on common heads and are pruned. The first assembly of each case gives 11,454 further hits in total. The union before double tests covers 1,516 rows. |
@@ -636,6 +684,20 @@ omitted row. These are scoped checks of the counting
 argument and examples. They rely on the earlier prefix
 and demand lemmas.
 
+Two readers checked the exceptional comparisons (Y1)–(Y4).
+The first challenge was whether an older block might already
+have been tested. The direct comparison now starts at the first
+demand of the whole uniform term. The proof treats the saved
+left argument by substitution of a fresh name at each demand.
+It separates an unchanged-direction call from a projection.
+The second challenge concerned arrival indices. The ordinary
+R test still uses its arrival index. At the exceptional visit
+the weaker test replaces it. Both follow-up readings accepted
+the respective repairs. A separate check of (O1)–(O3) prompted
+the explicit induction through the earlier calls and the map
+back to each original request. These reviews use the earlier
+demand and filling lemmas. They cover the new steps only.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -650,8 +712,7 @@ Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
 **Next question.** Does every solvable two-slot list admit
-seven calls? By (C6) and (I6)–(I9) only DD remains. By (D6)
-the first block cannot be oldest in any counterexample.
-Check both the earlier records surviving a change to the other
-arm and the case where the second slot is older than the first.
-The example (B7) shows why retaining the earlier records matters.
+seven calls? By (Y1)–(Y4) and (O1)–(O3) only DD with different
+second indices remains, and at least one of them must be older
+than the root. A change at that older block resets the root.
+A change at the root may keep the older block's changed turn.
