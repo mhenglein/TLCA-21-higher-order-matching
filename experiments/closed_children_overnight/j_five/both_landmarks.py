@@ -193,12 +193,30 @@ def equation_check(ys, solution, wrong, d, *, extra_controls=(), product_limit=1
     assert occurrences(left, x) == len(ys)
     assert cost(solution) == d
 
+    def used_variables(t, used):
+        # Exclude binder declarations. Collecting all references is safe
+        # even when different subterms reuse the same binder object.
+        if t.head == 'var':
+            used.add(t)
+        elif t.head == 'lam':
+            used_variables(t.args[1], used)
+        else:
+            for a in t.args:
+                used_variables(a, used)
+
+    left_names = set()
+    used_variables(left, left_names)
+
     def test(t, limit=product_limit):
         validate(t, {b})
         assert t.ty == x.ty
         # Unbound b in the open control is a third rigid name.
-        term, env = left, {x: (t, {})}
-        stack = [(g, {})]
+        used = left_names.copy()
+        used_variables(t, used)
+        # A linked environment shares its tail. Drop an argument only
+        # if its binder has no reference anywhere in either input.
+        term, env = left, (x, (t, None), None)
+        stack = [(g, None)]
         body = False
         for steps in range(1, limit+1):
             if term is g:
@@ -206,7 +224,7 @@ def equation_check(ys, solution, wrong, d, *, extra_controls=(), product_limit=1
                     return False, steps
                 body = True
                 term, env = stack.pop()
-                stack.append((p, {}))
+                stack.append((p, None))
             elif term is p:
                 return body and not stack, steps
             elif term is b:
@@ -216,10 +234,15 @@ def equation_check(ys, solution, wrong, d, *, extra_controls=(), product_limit=1
                 stack.append((a, env))
             elif term.head == 'lam':
                 z, term = term.args
-                env = {**env, z: stack.pop()}
+                arg = stack.pop()
+                if z in used:
+                    env = (z, arg, env)
             else:
                 assert term.head == 'var'
-                term, env = env[term]
+                while env is not None and env[0] is not term:
+                    env = env[2]
+                assert env is not None
+                term, env = env[1]
         raise RuntimeError('product check budget exceeded')
 
     opened = lam([ys[0].ty, o], lambda y, _z: solution(y, b))

@@ -266,7 +266,7 @@ def layout(n):
     print("layout only, earlier, calls", n, d)
 
 
-def run(m, n, count, product=False):
+def run(m, n, count):
     d, tree, blocks = make(m, n)
     assert d == 2**(n+2)+3*n+2
     ans = witness(m, d, tree)
@@ -285,9 +285,11 @@ def run(m, n, count, product=False):
         if m == 3:
             assert normal(value) == normal(ROW) and source(m, d, tree, u) == idx, label
     print("passed", len(cases), "including sources")
-    if product:
-        wrong = witness(m, d, swap(tree, 0, blocks[2][0]))
-        equation_check([u for _, u, _ in cases], ans, wrong, d)
+    # Reverse the penultimate pivot and its left-side child at tag e.
+    t, _, i, _, _, _ = blocks
+    other = swap(tree, t[0, (n-1, n)], i[n-1])
+    wrong = witness(m, d, other)
+    equation_check([u for _, u, _ in cases], ans, wrong, d, product_limit=80_000_000)
 
 
 def comparisons(m, n, expected):
@@ -327,10 +329,12 @@ def comparisons(m, n, expected):
 
 
 if __name__ == "__main__":
-    sys.setrecursionlimit(5000)
+    if not __debug__:
+        raise RuntimeError("run without -O")
+    sys.setrecursionlimit(max(5500, sys.getrecursionlimit()))
     for size in (1, 2, 3, 4, 11):
         layout(size)
-    for args in ((3, 1, 34, True), (3, 2, 77, True), (4, 3, 170), (4, 4, 371)):
+    for args in ((3, 1, 34), (3, 2, 77), (4, 3, 170), (4, 4, 371)):
         run(*args)
     for args in ((3, 2, 20), (4, 3, 56), (4, 4, 144)):
         comparisons(*args)
