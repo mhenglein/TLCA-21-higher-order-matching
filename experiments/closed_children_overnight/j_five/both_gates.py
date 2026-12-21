@@ -196,6 +196,75 @@ def arms():
     print('bare and immediate checks', extra)
 
 
+def ordinary_sets(side):
+    # All pairs from both_fresh.verify, before restricting the empty
+    # cell. Reflect in both directions so D is on the left.
+    parts = [[], []]
+    for name, p, _, rows in candidates():
+        if name != 'Z':
+            continue
+        for d in (0, 1):
+            if side == 'S' and p[d][:2] != ('S', 0):
+                continue
+            if side == 'I' and p[d] != 'I':
+                continue
+            parts[d].append(frozenset(map(reflected, f.oriented(rows, d))))
+    assert tuple(map(len, parts)) == ((19, 19) if side == 'S' else (47, 47))
+    for l, r in product(*parts):
+        yield 'ordinary', 0, l | r
+
+
+def marked_sets(side):
+    if side == 'S':
+        for name, rows, t, _ in c.plans():
+            yield name, t[0]//2, rows
+            yield name, t[0]//2, flip_y(rows)
+    else:
+        # T_l cannot be A or B, and T_r has a vertical mark so is
+        # not C. These are all the compatible orientations of (I6).
+        for gen in (a.ta, a.bt, a.ca, a.cb, a.ct):
+            for name, parts in gen():
+                rows = frozenset().union(*(s for _, s in parts))
+                assert len({t[0] for t, _ in parts}) == 1
+                yield name, parts[0][0][0]//2, flip_y(rows) if name == 'BT' else rows
+
+
+def coverage():
+    groups = list(s_cases())+list(no_h())+list(ordinary_t())+list(empty_c())
+    for side in ('S', 'I'):
+        domain = retain(a.DOMAIN)
+        if side == 'S':
+            domain = frozenset(r for r in domain if not a.right_x(r[0]))
+        allowed = [(t[0]//2, rows) for name, t, rows in groups if name[0] == side]
+        assert frozenset().union(*(rows for _, rows in allowed)) == domain
+        vertical = {(x, z) for x, z in domain if x == '!l'}
+        assert vertical and all(f.heading(z) == 'r' for _, z in vertical)
+
+        # Encode whole sets before checking containment. Keep every
+        # arriving row. In particular comparisons are simultaneous.
+        pos = {r: 1 << j for j, r in enumerate(sorted(domain))}
+
+        def mask(rows):
+            return sum(pos[r] for r in rows & domain)
+
+        targets = {i: {mask(s) for j, s in allowed if j <= i} for i in (0, 1)}
+        counted = []
+        for gen in (ordinary_sets, marked_sets):
+            counts = Counter()
+            for name, i, rows in gen(side):
+                if not vertical.intersection(rows):
+                    continue
+                choices = mask(rows)
+                assert any(choices & t == choices for t in targets[i]), (side, name)
+                counts[i] += 1
+            counted.append((counts[0], counts[1]))
+        print(side, 'classes, ordinary and marked sets by root', len(domain), counted)
+
+        expected = {'S': (347, [(209, 0), (947, 618)]),
+                    'I': (753, [(705, 0), (6885, 390)])}
+        assert (len(domain), counted) == expected[side]
+
+
 def gate(t, reverse=False):
     # DD samples use the actual orientation with empty right-right entry.
     i, l, (k, u, v) = place(t, [0, 1, 2, 5, 6, 7, 8])
@@ -249,5 +318,6 @@ def dd():
 
 
 if __name__ == '__main__':
+    coverage()
     arms()
     dd()
