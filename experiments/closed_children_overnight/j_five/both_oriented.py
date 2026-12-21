@@ -9,9 +9,8 @@ from itertools import permutations, product
 
 from both_chains import request
 from both_five import ask, tree
-from bounded_returns import G, b, g, lam, normal, o, order, validate
-from lists_prepare import check
-from lists_prepare import replace
+from bounded_returns import G, I, P, S, b, g, lam, normal, o, order, validate
+from lists_prepare import check, replace, row
 from prefix_equation import transfer
 from prefix_three import source, witness
 
@@ -81,10 +80,47 @@ def oriented(u, directions):
     go(normal(term)[1], 3)
 
 
+def thresholds(u, ds):
+    """Check all four isolated responses and all intervening pin tests."""
+    def chain(fs, word, z):
+        for c in reversed(word):
+            i = 'xy'.index(c)
+            z = fs[i](z, b) if ds[i] == 'l' else fs[i](b, z)
+        return z
+
+    def response(w):
+        t = lam([o, G, o], lambda a, h, z: replace(
+            u(lam([P, P], lambda *fs: chain(fs, w, z))), {b: a, g: h}))
+        validate(t, set())
+        if normal(t) == normal(lam([o, G, o], lambda a, h, z: z)):
+            return 'P'
+        if normal(t) == normal(lam([o, G, o], lambda a, h, z: h(I))):
+            return 'H'
+        check(u(lam([P, P], lambda *fs: chain(fs, w, b))), 0, False)
+        return 'M'
+
+    def across(v, w):
+        dark = replace(u, {g: lam([S], lambda _: b)})
+        t = dark(lam([P, P], lambda *fs: chain(
+            fs, v, g(lam([o], lambda z: chain(fs, w, z))))))
+        validate(t, {b, g})
+        return int(normal(row(t, 0)) == normal(row(g(I), 0)))
+    return (''.join(response(w) for w in ('x', 'xy', 'y', 'yx')),
+            [across(v, w) for v, w in (('', 'x'), ('', 'y'), ('x', 'y'),
+                                        ('y', 'x'), ('', 'xy'), ('', 'yx'))])
+
+
 def example():
     rows = [request(*s.split(',')) for s in ROWS]
-    for u, ds in zip(rows, 'll ll rl rl rl lr lr ll'.split()):
+    expected = 'MHPM PMHH PPMH PMHH MHPM PPMH PHPM HHMM'.split()
+    directions = 'll ll rl rl rl lr lr ll'.split()
+    assert len(rows) == len(expected) == len(directions) == 8
+    for i, (u, ds) in enumerate(zip(rows, directions), 1):
         oriented(u, ds)
+        words, tests = thresholds(u, ds)
+        assert words == expected[i-1]
+        assert tests == [0, int(i == 5), 0, 0, 0, 0]
+    print('32 isolated responses, 48 tests with a nonempty inner word')
     t, a = positive(rows, 4, FOUR)
     out = [source(2, 4, t, u) for u in rows]
     assert out == [1, 2, 0, 0, 1, 2, 3, 1]
