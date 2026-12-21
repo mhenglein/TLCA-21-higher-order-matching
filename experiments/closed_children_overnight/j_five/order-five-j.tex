@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/a3e90c6195f926b065109a0732d42a35a2019999/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3c5648a5be8f371eadb587256f44f73d74857d98/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9266,7 +9266,11 @@ With an immediate mate on one side
 and no leading guard with a turn into the
 other side, six is exact and there are
 $15808$ maximal sets for the indicated
-choice of slots and directions. Deleting the fourth row of (B6)
+choice of slots and directions. More generally,
+six is sharp whenever the first reading has
+at most one direction after an initial
+guard, allowing either choice of first
+slot in a successful tree. Deleting the fourth row of (B6)
 leaves three maximal solvable extensions
 of minima four, six and six.
 The unrestricted maximum with
@@ -13463,24 +13467,58 @@ particular the argument never assumes that
 a small witness exists.
 
 \paragraph{Conventions for the tests.}
-In doing the comparisons use both $!l$ and
-$!r$ whenever $Z={!lr}$. Preserve any star
-on $X$. Indeed at either level a hit for the
-double requirement implies a hit for each
-single one. Inside the observer both arms
-must transmit the new variable. More formally
-the two single requirements separately
-increase the reading, since a nontransmitting
-arm cannot supply the new variable. This
-comparison passes to supplies. Check each
-callback root as in Section~\ref{sec:twochains},
-using identical literal information at a
-guard root, then use Lemma~\ref{lem:relation}.
-The original row need not be dropped from
-the list. In computing sets admit it exactly
-when both single tests pass. The positive
-verification includes the original double
-test as well.
+For a whole reading $!lr$, use $!l$ and
+$!r$ separately, preserving the other
+reading and any star on it. In fact a
+fixed answer passes the original test
+if and only if it passes both single
+tests. Here the same answer must be used.
+This holds for either orientation.
+
+To prove it take the representatives of
+Section~\ref{sec:twochains}. The leading
+field cannot itself be literal. In that
+reading replace $g(\lambda p.Q_l(Q_r(p)))$
+by
+\[
+        q\,(\lambda p.Q_l(p))\,(\lambda p.Q_r(p)),
+        \qquad q:(o\to o)\to(o\to o)\to o
+\]
+before inserting the callback expressions.
+Keep $q$ rigid. This works unchanged in
+the restoration for a literal opposite
+field. Substitution for $q$ of
+\[
+ \lambda u\,v.g(\lambda p.u\,p),\qquad
+ \lambda u\,v.g(\lambda p.v\,p),\qquad
+ \lambda u\,v.g(\lambda p.u(v\,p))
+\]
+gives respectively the two single tests
+and the double test by beta conversion.
+
+Normalize the whole application first,
+including the spare. Its free names at
+ground output are among $b,g,q$.
+A ground subtree under binders of ground
+type has only these heads and bound
+ground names. Every $q$ head becomes a
+$g$ head in all three instances. Hence
+a ground subtree returns a given bound
+variable just when it was that variable
+already. At a $g$ root this proves the
+claim, and $b$ fails. At a root
+$q\,(\lambda r.U)\,(\lambda s.V)$
+the single tests require $U=r$ and $V=s$
+respectively. In the double test a head
+$b,g,q$ in $U$ cannot give the fresh
+variable, so $U=r$ is necessary. Then
+$V=s$ is necessary and sufficient.
+Inside, all three heads $b,g,q$ miss
+and the same free ground names succeed
+in all three instances. This proves the
+equivalence through arbitrary copies.
+The positive checks below also include
+the original double rows.
 
 Use $a\in\{l,r\}$ and write $\bar a$ for
 the other direction. The $a$ arm of the
@@ -14415,6 +14453,822 @@ to disjoint first directions and (F5)
 gives antichains in each. This proves the
 count. Example (B6) belongs to this class
 and needs six calls.
+\end{proof}
+
+\subsubsection*{When the next slot is fresh}
+\label{sec:fresharms}
+
+We now drop the requirement about the
+immediate mate. Start at $x_i$ in a successful
+pruned prefix. Use both single tests when
+a reading starts with $!lr$, as in (F5).
+Ordinary means starting in a direction,
+leading means starting with a guard and then
+a direction. A bare guard is separate.
+
+Classify each child of the root as follows.
+These letters refer to the root only.
+\begin{itemize}
+\item S if no leading $X$ takes this turn.
+\item I if there is such a row and the
+next head is $y_i$.
+\item D in the remaining case. The next
+head must be $y_k$ with $k\ne i$. Indeed
+$b$ would lose, and a fresh $x$ would
+repeat the guard.
+\end{itemize}
+Different D sides may have different $k$.
+On a D side a leading $X$ needs an ordinary
+$Z$. If $k<i$ the field $y$ must also be
+literal. Call this the older case.
+A row starting on an I side with ordinary
+$X\in\mathcal M$ changes at $i$ and then
+enters the opposite side.
+
+We may interchange the orientations, and
+independently exchange the children of
+every $x$ head or every $y$ head. For
+example the latter exchanges $Z$ directions,
+including the direction of a literal $y$,
+and exchanges the chosen argument indices
+in the saved $X$ forms. Indeed replace each
+$y$ by its argument reversal in the tree
+and reverse that field on entry to its
+callback. The two reversals cancel at
+each use, including under substitution.
+The formulas for the readings give precisely
+these exchanges, sorting the letters of
+$!lr$ again.
+
+\paragraph{Proposition.}
+Six blocks suffice in the following cases.
+\begin{enumerate}
+\item SS, SI and II in either order.
+\item SD, ID and DD in either order,
+provided no leading $Z$ occurs on a row
+starting on D, or on a row entering D by
+the change from I.
+\end{enumerate}
+
+\begin{proof}
+SS uses an initial $x$ with a five-block
+answer on either side by (F5). SI is (M6).
+In II, $X=0$ fails on the first mate and
+$X=d$ fails at the opposite one. Thus
+$W_X(0,W_Z(1))$ suffices.
+
+Take D on the right. A bare dash in $Z$
+fails on the way into D. A bare $!$ succeeds
+there unless a guard has already been
+entered, which would make the list
+impossible. The remaining rows needing D
+have ordinary $Z$. Keep these together by
+its direction $a$. In DD take both groups
+of starting rows. In ID include also
+\emph{all} left-side ordinary $X$ with
+$Z$ in this direction, and add $X={!l}$
+for every such $Z$. The immediate mate on
+the left serves these added rows. In SD
+take only the right-side rows.
+
+In each group apply (F5) with $Z$ fixed
+in direction $a$ and $X$ variable.
+The root of the original answer already
+tests the variable orientation. Thus
+case Z of that proof applies with the
+letters exchanged. In ID the left label
+is I. In SD it is S with no direct rows,
+so set its direct index to zero. There
+are no other choices to coordinate across
+the two groups. We spell out how to combine
+them at six blocks.
+
+Keep the trees of all $313$ case Z plans
+before discarding any by containment. To
+obtain the tree $x_0(L_a,R_a)$ for $a$,
+exchange $x,y$ and, if $a=r$, both directions.
+In DD place its five blocks in order on
+$(0,2,3,4,5)$. Use root $x_0$ with children
+$y_1(L_l,L_r)$ and $y_1(R_l,R_r)$ after
+placement. In ID the two $L_a$ are both
+$y_0(W_Z(3))$ after placement. Use this
+common left child without the extra $y_1$.
+
+In SD use the same right child. In the
+unplaced $L_a$ the root is $x_1$ and
+only its right child $D_a$ is needed
+on arrival. Place $D_a$ by
+$0,2,4\mapsto 0,2,3$. Use
+\[
+ x_4\big(b,x_5(b,y_1(D_l,D_r))\big)
+\]
+on the left of $x_0$. Fill the blanks from
+the left factor of (M6) with $i=0$, choosing
+any retained set covering the ordinary
+left-side rows by (F5).
+
+\paragraph{Check.}
+For each direction and plan, leave blank
+the unused arm at each added $y_1$. For
+ID and DD check its whole admitted group,
+including $!lr$ if admitted by the two
+single tests. For SD check just the
+right-side rows. These give respectively
+$52168,335068,9574$ typed hits. For SD
+all $7904$ combinations with the left
+factor agree at common heads and are
+pruned. At each added $y_1$ the two directional
+factors occupy complementary holes. In
+ID the only shared subtree apart from
+the selectors is the common left child.
+Thus the factors combine without any
+new path through two different fillings.
+In SD the same is true for the (M6)
+factor, which fills disjoint holes in
+the common $x_4,x_5$ arrangement. A
+leading $X={!lr}$ is impossible in SD
+because S has no such turn. In ID and
+DD it is included in the group for its
+ordinary $Z$ direction.
+
+Check the other rows with blanks in all
+the added exits. In DD and SD these are
+bare $!$ for $X$, and bare $!$ for $Z$
+on ordinary starting D rows. For ID
+include the same rows, $X={!l}$, left
+$X=h,s$ with any $Z$ allowed by individual
+solvability, and left $X=d,e,p,t$ with
+$Z={!}$. A left $X=c$ would give a second
+guard on $Z={!}$. All these tests give
+$141,107,416$ hits respectively. II gives
+$1588$ hits with two blocks. This is
+$399062$ reductions in
+\pinref{both_fresh.py}{the finite check}.
+Additionally check all $313^2,47^2,19^2$
+direction pairs in DD, ID and SD and
+all $75088$ triples in SD for agreement
+and pruning. One combined tree per case
+gives a further $3514$ typed hits in
+total. The assertion for \emph{all} the
+combined trees uses the filling argument
+of (M6).
+\end{proof}
+
+\subsubsection*{One root direction without a leading guard}
+\label{sec:crossarms}
+
+\paragraph{Theorem.}
+Suppose some successful pruned prefix starts
+at $x_i$, and after splitting $!lr$ there
+is at most one direction of a leading $X$.
+The exact maximum is six. There is no
+restriction on $Z$, the literal fields or
+the saved arguments.
+
+\begin{proof}
+Only SD with a leading $Z$ on D remains.
+Use D on the left and S on the right.
+Thus $X={!l}$ occurs. Designate the two
+subtrees by
+\[
+             x_i\big(y_k(T_l,T_r),\,U\big).
+\]
+Use (M6) reflected for the ordinary right
+group. Our task is to serve the left group
+on top of that factor. A bare $!$ for $X$ or
+a bare $!$ for $Z$ with ordinary left $X$
+already hits. A bare dash for $Z$ is
+impossible on the left. A leading $X$ there
+requires ordinary $Z$.
+
+In the left group mark direction $a$ by
+$H$ if it has a row with leading $Z={!a}$,
+and by $V$ if it has a row with leading
+$X={!l}$ and ordinary $Z$ in direction $a$.
+Both marks occur, possibly in different
+directions. At an $H,V$ coincidence
+$T_a$ must begin with
+\[
+                  {\rm A}: y_i
+             \quad\hbox{or}\quad {\rm B}: x_k .
+\]
+The leading $X$ forbids a new $x$, the
+leading $Z$ a new $y$. Only the two mates
+remain. If $k<i$, B fails even for a literal
+$y$ as its mate must replay across the
+guard. More explicitly, at this older
+birth leave $x_k,y_k$ free. The current
+calculation already reaches the outer
+$g$ of $X={!l}$ at $i$ without a demand
+on either. The literal $y_k$ takes its
+turn under that $g$. But in the restored
+representative of Section~\ref{sec:twochains}
+the head of its mate $x_k$, with any two
+arguments, calls that same older continuation.
+There has been no intervening change and
+$x_k$ is the unused mate of this very
+birth. By the first-demand substitution
+rule in Section~\ref{sec:fullsix}, every
+substitution for the two free fields
+preserves the prefix to $g$. This gives
+a second guard, before the mate can return
+anything. Thus only A is possible there.
+
+\paragraph{Two uses of (F5).}
+The following plans and all subsequent row
+tests refer to the left group only.
+\begin{itemize}
+\item Write $W$ for the $313$ plans in
+case Z of (F5) on ordinary $X$ starting left.
+The first fresh $y$ is at $k$. Use the
+actual first-mate choices in its two arms.
+The $W$ tests do not restrict leading $X$.
+\item For each $a$ write $V_a$ for (F5)
+with $Z$ fixed in direction $a$. Apply
+it to just these ordinary $Z$ rows with
+ordinary left $X$ or $X={!l}$. Now the
+variable test at the root is $x_i$. Its
+right arm has label S and no direct rows.
+Set its direct index to zero. Specify
+$V_a$ by the left label and the index $f$
+of arrival in S. There are $19$ choices:
+four I, two J, one K, eight S and four R.
+An unused arrival index is zero.
+\end{itemize}
+To avoid ambiguity, a plan at one $Z$
+direction tests only its stated rows.
+For $W$ with just one $H$, take the
+other arm S with direct index zero and
+omit its direct test. We use $V_a$ or
+another specified rule there. No arrival
+test is omitted. For $V_a$ use label S
+if there is no $V$ mark, unless we
+explicitly add leading rows. These plan
+choices follow from the original tree,
+even though the trees which realize them
+below may differ from it.
+
+\paragraph{Older second block, or disjoint marks.}
+If the marks are disjoint, take $H$ left
+and $V$ right, exchanging $y$ directions
+if needed. Use $W$ on the left and $V_r$
+on the right. This works in either binder
+order.
+
+Otherwise suppose $k<i$. Require literal
+$y$ on every leading $X$ row. With one $H$,
+take it on the left, use $W$ there and
+$V_r$ on the right. With two $H$ marks
+use $W$ on both arms. In every arm with
+both marks the $W$ label is J, K or R
+since A is forced. There are no further
+tests in this older case.
+
+\paragraph{Younger second block.}
+Henceforth $i<k$ and there is a coincidence.
+A direct A arm means that $y_i$ is
+literally its first head, whether forced
+or not. We may add all leading $X$ with
+ordinary $Z$ of that arm. Indeed the
+first $y_k$ then exposes its indicated
+turn under the guard at $i$, and $y_i$
+returns the pin. Use $V_a=\mathrm I$
+with its arrival index.
+
+A leading $Z$ on a direct A arm requires
+\[
+                     X={+}lj\ \hbox{or}\ @lj,\qquad j=l,r .
+                                                               \tag{A1}
+\]
+An actual call at $i$ under the pin at
+$k$ loses it unless the call saves the
+actual argument. Even $l{+}lj$ makes such
+a call without saving. A new guard and a
+dash also fail.
+
+We will take all the indicated arrival
+indices zero if any $@lj$ in (A1) occurs.
+Here is the comparison justifying this
+choice. Every forced change of $X$ at
+$i$ in the tests below starts the right
+branch with all younger assignments reset.
+Until a fresh $y$, only $x$ tests and
+their mates are possible. An $X=d$ after
+such a change forbids any final $X$ demand
+before that fresh $y$. But the $@lj$
+just described has made the same change
+and cannot reach that fresh $y$, since
+it would repeat the guard. An earlier
+failure is equally impossible. Hence the
+two demands cannot coexist.
+
+For this comparison the only extra
+assignments before a forced change at
+$i$ can be first $x$ turns, except at
+blocks younger than $i$. Indeed we will
+use the comparison only for a direct A,
+for a J of $V_a$ after $Z$ changes, or
+for changes reaching a direct A from the
+other arm as detailed below. In the
+$V_a$ J case with an (A1) in the other
+arm we are using a direct B at $k$,
+so there is no extra older turn on a
+path before a change at $k$. Any extra
+older $x$ first turn on the later path
+agrees with a fresh $x$ on the $@lj$
+run. A $y$ on such a block would already
+be a fresh $y$ there. This is the comparison
+of two visits in (F5), stopping at that
+first $y$ or a final $X$ demand.
+Thus the zero choice for I or J on
+arrival in S is valid by (F5): no
+$X=d$ arrives.
+
+\paragraph{One $H$ with a coincidence.}
+Take $H$ on the left. Use $V_l,V_r$.
+A on the left uses I and (A1). B there
+uses J, K or R, since the first mate is
+$Z$ in the order of $V_l$. There is no
+restriction on a leading $Z$ under B,
+where the mate immediately returns its pin.
+Use the zero rule just proved for (A1).
+
+\paragraph{Two $H$ marks without a direct A.}
+Any $V$ mark has B. If a leading $X$ there
+has $Z\in\mathcal M$, the switch at $k$
+reaches the other arm still under its
+guard at $i$, with no extra records.
+This forces another immediate B by the
+same argument with the two forbidden
+fresh tests. On two B arms the allowed
+leading $X$ rows have $Z=s,p,t$.
+Indeed $0,h,c$ lose at the first mate,
+$d,e$ at the final one. Use $W=(\mathrm I,
+\mathrm I)$ on ordinary rows.
+
+In the remaining case the leading $X$
+rows all have $Z=s$. If there are two B
+arms, or both $W$ labels are I, the same
+test suffices. Otherwise put the marked
+B on the left. Use $W$ with I on the
+left and J, K or R on the right. There
+are no leading $X$ rows on the right.
+
+\paragraph{Two $H$ marks with A on the right.}
+Use (A1) there and $V_r=\mathrm I$ with
+index $g$. If there is also a direct A
+on the left do the same there with index
+$f$. Otherwise use the actual left label
+of $W$ as follows.
+
+\emph{I on the left.}
+Use $V_l=\mathrm J$ with index $f=0,1$
+even if there is no $V$ mark. Allow all
+leading $Z$ on the left. We verify the J
+test. Before $x_k$ there can only be first
+$x$ turns. Hence $Z=0$ fails. Under a
+leading $X$ there are no such intervening
+turns and $Z=h,c$ fail too. For ordinary
+$Z=h,s$ there is no further condition.
+For $Z\in\mathcal M$ the change at $k$
+reaches the direct A, since any intervening
+older first $x$ can only have recorded
+the same left turn. Thus $X=0$ fails,
+and $Z=c$ requires $X={+}lj,@lj$ just as
+in (A1). For the other rows with both
+kinds in $\mathcal M$, A changes $X$ at
+$i$. Use $f=0$ if there is no $X=d$
+among these changes. Otherwise take $f=1$.
+In this latter case the common first final
+mate on the square must have orientation
+$Z$. Thus $Z=d$ and $(Z=e,X=c)$ fail.
+The special $Z=c,X=@lj$ cannot occur
+either: the pin from $Z$ is then in a save,
+the change at $k$ has been reset, and
+a final $Z$ requires another $Z$ change
+and a second guard. This is exactly the
+J test with opposite S in the order of
+$V_l$. A leading $X$ with $Z=d,e,p,t$
+meets that test as well. In particular the
+rule for (A1) on the right applies.
+
+\emph{J on the left.}
+No leading $X$ occurs on the left, as
+the coincidence would force an immediate
+A or B. Leading $Z$ allows $X=d,e,s,p,t$.
+For ordinary left $Z$ use these tests:
+\begin{itemize}
+\item $X=0$ fails, $X=h,s$ pass.
+For $X=c$ require a direct $Z={+}lj$.
+\item For the other $X\in\mathcal M$
+exclude $Z=0$ and allow $Z=h,s$.
+Require $X=@lj$ with $f=0$ for $Z=c$.
+\item For the rest, both kinds are in
+$\mathcal M$ and neither is $c$.
+Use $f=0$ excluding $X=d$, or $f=1$
+excluding $Z=d$.
+\end{itemize}
+Indeed J reaches $x_k$ after $X$ changes
+strictly younger than $k$, by (F5).
+With $X=c$, a save at $k$ would encounter
+another $X=c$ at A before it returns.
+After a change at $k$ the intervening
+changes are erased. All earlier extra
+records can only be initial $x$ turns,
+as in (F5), so the right A follows.
+For $Z=c$ only the stated save can now
+survive at $y_i$. On the remaining square
+every row changes at $i$. If an $X=d$
+occurs there, the common first final mate
+must have orientation $Z$, giving $f=1$
+and excluding the special save exactly
+as in the I case. Otherwise take zero.
+Again an (A1) save on the right forces
+this zero choice too.
+
+\emph{R or K on the left.}
+There is again no leading $X$ on the left.
+Use just its direct $W$ test, with no
+arrivals required. Set $f=0$.
+
+\paragraph{Additional tests for J, R and K opposite A.}
+The last three labels use some common
+choices on the left. Write $j=l,r$ for
+an argument index. A leading test here
+means $Z={!l}$, an ordinary test
+$Z=l!r$. Ignore stars for grouping.
+\begin{enumerate}
+\item For $X=l{+}lj$ choose a bit for each
+$j$. Require one for the leading test
+and zero for the ordinary one.
+\item For K only, do the same with one
+bit for the pair $l{+}rj,lr{+}rj$ for
+each $j$.
+\item For K only, take a value $t_j=0,1$
+or $2$ for each $j$. For $lr{+}lj$ require
+one for the leading test and a value
+other than one for the ordinary test.
+For $@lj$ require a nonzero value for
+the leading test. The value two may
+be used only if $g=0$.
+\end{enumerate}
+Thus the last rule asks whether $@lj$
+can occur with the leading test at the
+same time as $lr{+}lj$ with the ordinary
+test. We prove that in this event $g$
+can be zero. As before, choose zero in
+the absence of a forced $X=d$ change
+on the right.
+
+\paragraph{Proof of the additional tests.}
+For the second rule we may increase
+$lr{+}rj$ to $l{+}rj$ in either test.
+If $Q_r$ is constant, its value is
+$Q_r(b)\le A_r(\widehat j)$; otherwise
+it transmits. Apply $Q_l$ and the
+callback-root comparison with the same
+stars. This leaves the same heads before
+the first final demand.
+Thus the forbidden pairs to consider
+have the same $X$ on the two tests,
+except possibly for
+\[
+               (@lj,{!l}),\quad (lr{+}lj,l!r)
+                                      \quad\hbox{with }g\ne0 .
+                                                               \tag{A2}
+\]
+The common $X$ in the other cases is one
+of $l{+}lj,l{+}rj,lr{+}lj$.
+In (A2) suppose there is a row $X=d$
+changing at the direct A on the right.
+
+Use the marking proof of (M1)--(M2),
+now starting at the first $y_k$ immediately
+after $x_i$. Here are the details that
+change. For the leading and ordinary rows
+the expressions are
+\[
+    g(\lambda p.H[K_2p,L]), \qquad
+    H[K_2D,L],\quad D=g(\lambda p.H[K_2p,R]).
+\]
+Use the corresponding continuation $H$
+in each expression. Only $i$ among the
+older blocks has been tested. Its first
+turn is $L$ and its mate is still pending.
+In the ordinary row both $l!r$ and
+$*l!r$ give the displayed $[K_2D,L]$
+at $k$. In the starred case the actual
+$y_k$ is $L$. Its companion on either
+pair of arguments calls the same $H$
+with $y_k$ replaced by the constant field
+of the restored representative. The prefix
+to the first $y_k$ then returns that field's
+ground expression $D$ with its older
+assignments still in scope. The companion
+reduces to $K_2D$ under its two lambdas
+without demanding any open older field. Thus the literal
+turn and its companion give the same pair
+as in the unstarred calculation. Leave all
+other older pairs open. The
+first-demand invariant from (M1) applies
+directly: before $k$ there has been just
+one first turn and no change. In the
+leading calculation raise the open
+pairs to $(L,K_2 b)$ inside as in (M2).
+In particular a literal first $x$ at
+one of these pairs still has a mate
+which replays across the guard.
+
+With the raised pairs, compare the
+leading inside body with $H[K_2 p,L]$
+on the ordinary row, still inside.
+The supply comparison holds for identical
+$X$ as in (M1). For (A2) the two $X$
+readings agree on inside tests. Indeed
+compare
+\[
+    A_l(\lambda v_l\,v_r.Q_r(v_j))
+            \quad\hbox{and}\quad Q_l Q_r(A_l(\widehat j)).
+\]
+If $Q_r$ is constant they agree immediately.
+If it transmits, $Q_l$ can be dropped
+on $A_l(\widehat j)$ inside. To see this,
+normalize the unary arm with its binary
+input free. A head at the binary input
+makes $Q_l$ transmit. A ground name is
+constant, and a guard misses inside.
+These exhaust its heads. This proves
+the comparison on all callbacks, including
+those reached after shift. The $Z$ reading
+of the leading test always misses inside.
+For a later callback with $y$ head this
+is below either ordinary reading, starred
+or not, by the reading formula. A callback
+with head $x$ uses the $X$ comparison.
+A ground name is fixed by productivity
+and a callback headed by $g$ always misses
+inside. This exhausts the callback roots.
+In particular, the comparison with the
+temporary older pairs holds uniformly for
+$l!r$ and $*l!r$.
+
+For identical $X$ the pending mate at $i$
+uses identical instructions with the two
+ordered continuations. For (A2) its leading
+version is
+\[
+      \lambda v_l\,v_r.h_i[R,K_2 v_j].
+\]
+With (M2) it is an inside miss for
+\emph{every} $v_l,v_r$. Indeed until the
+first final $X$ demand or fresh $y$ follow
+the right branch after the stipulated
+$X=d$ change at $i$. The $d$ row forbids
+the former event. A fresh $y$ on the
+leading row misses inside. At indices
+below $i$ the substituted turns are $L$
+and the mates miss, so they can only agree
+or stop earlier. Above $i$ the first turns
+and changes agree up to those events.
+An argument in a new save cannot return
+before a final demand. Thus this mate
+is below the ordinary mate as well.
+This use of the pending mate is why
+the comparison of the open $X$ readings
+alone would not suffice.
+
+Consequently the ordinary inside calculation
+with $p$ in place of $D$ also returns $p$.
+Remove the temporary pairs as after (M2).
+In particular, distinguish three expressions
+at each stage:
+\begin{enumerate}
+\item the expression with $p$ free and
+the remaining pairs left as fresh names
+$\xi_q,\eta_q$,
+\item its test with every remaining pair
+filled by $(L,K_2 b)$, which returns $p$,
+\item its actual instance with $D$ restored
+and the remaining pairs filled from the
+ordinary supply.
+\end{enumerate}
+Head reduce the first expression.
+The same head steps apply to both instances
+up to a first open name. A head $\eta_q$
+with two arguments is impossible: the
+\emph{second} expression would then reduce
+to $b$, contradicting its test. This uses
+$K_2 b$ in the test even for a literal
+$y$ in the actual instance. That literal
+would project if demanded. We have ruled
+out reaching that demand before any
+substitution for its name.
+
+At a first $\xi_q$ use the invariant of
+(M1) in the third expression, with later
+pairs filled. Replay gives $L$ and the
+actual mate of the $X$ reading, including
+when the initial $y$ was literal. Use those
+fields throughout the open calculation
+and the remaining entries, as well as in
+$D$. With the other temporary pairs still
+in force the test continues to hit, since
+the mate replaces a constant miss. Thus the
+three assertions hold at the selected child,
+with one fewer open pair. At a ground
+head the test forces $p$. Finitely many
+removals and head reductions give $D$
+itself in the actual instance, with only
+extra initial $x$ turns. The $H$ in $D$ therefore
+replays the root with $x_i=L$, its original
+pending mate, and $y_k=R$. The direct A
+now makes a call at $i$ which ignores the
+two actual arguments, for \emph{each} of
+$l{+}lj,l{+}rj,lr{+}lj$. That call has
+no fresh pin from $k$ and loses. This
+contradiction proves all three tests.
+
+\paragraph{Building all the factors.}
+We give the tree formulas for the positive
+check, so it does not need an implementation
+of the comparisons above. Use $i=0,k=1$
+unless specified otherwise. In the notation
+of (M6) use
+\[
+              U=x_4(x_5(F,G),b)
+\]
+at the right of the root, leaving $G=b$
+unless specified. This fits the reflection
+of the left factor of (M6). In describing
+placements a dash means that the block is
+absent. Work first with the raw five-block
+trees of (F5).
+
+For $V_a$ use the exchange and possible
+reflection of the preceding proposition.
+In its right $X$ arm discard the outer
+separator, keeping only its left child
+(the arrival). Place $0,2,4$ at $i,2,3$
+to obtain $D_a(f)$ for arrival index $f$.
+For the direct part $C$ of $V_r$ keep the
+left $X$ arm. For S take just its left
+child and place at $(i,\text{-},3,4,5)$.
+For R remove the $x_2$ test in the left
+child of its root, keeping the left exit
+of that test, and place at
+$(i,3,\text{-},4,5)$. For I, J or K
+place at $(i,3,4,4,5)$.
+Use the following $F$ for indices $f,g$
+on the left and right respectively, taking
+zero for an unused index:
+\[
+ F=\begin{cases}
+     y_0(W_Z(2)) & f=g=0,\\
+     y_1(D_l(f),D_r(g)) &\text{otherwise}.
+    \end{cases}
+\]
+Use $W$ on $(1,2,3,4,5)$ with its outer
+test removed, denoting its children by
+$W_l,W_r$.
+
+\begin{itemize}
+\item For disjoint marks take $T_l=W_l$
+and $T_r=y_2(B,C)$ where $B$ is the
+left child of $W_r$. Take $f=0$ and the
+index $g$ of $V_r$.
+\item With one $H$ and a coincidence,
+for A take $T_l=y_0([x_1])$ and
+$T_r=y_2([x_1],C)$. For B use the
+left $X$ arm of $V_l$. For R remove
+the $x_2$ test in its right child,
+keeping its left exit. Place the arm
+at $(0,1,\text{-},3,4)$ and call its
+children $T_l,B$. Take $T_r=y_2(B,C)$.
+\item With two $H$ marks and no direct
+A, use $x_1([y_0])$ for each marked B
+arm in the test, and $W_r$ for the
+remaining right arm if present. Use
+both B trees in the two-I case.
+\item With two $H$ marks and A on the
+right, take $T_r=y_0([x_1])$. Use the
+same on the left for A, and
+$x_1([y_0])$ for left I. For J, R or K
+on the left put
+\[
+\begin{aligned}
+ T_l&=x_2\big(y_2(C_l,C_r),B\big),&
+ C_j&=x_3(y_3(U_j),V_j'),\\
+ U_j&=[x_1]\ \text{or}\ y_0([x_1])&&
+   \text{for first bit }1\ \text{or}\ 0 .
+\end{aligned}
+\]
+Use $V_j'=y_4(W_Z(5),[x_1]),[x_1],
+y_0([x_1])$ respectively for
+$t_j=0,1,2$, setting $t_j=0$ outside K.
+For J take $B=x_1([y_2])$, for R take
+the right child of $W_l$, and for K
+take $B=y_2(B_l,B_r)$ where $B_j$ is
+$[x_1]$ on second bit one and $W_Z(4)$
+on bit zero.
+\end{itemize}
+
+\paragraph{The older cases.}
+When $k<i$ with a coincidence use
+$k=0,i=1$. Now use the \emph{unplaced}
+$W$ tree, with arms $L_a$.
+\begin{itemize}
+\item With one $H$ on the left, if
+$L_l$ has label R remove its right-child
+separator keeping the left exit. Place
+this arm at $(0,1,\text{-},2,3)$ and
+call the children $T_l,B$. Place the
+left child of $L_r$ at $(0,2,3,4,5)$
+and call it $E$. Use $T_r=y_2(E,C)$
+and $F=y_0(B,D_r(g))$.
+\item With two $H$ marks, choose any
+nonempty subset of directions to have
+a $V$ mark, excluding any with label I.
+For an unmarked direction use $L_a$
+placed at $(0,2,3,4,5)$ for $T_a$, with
+$B_a=b$. In a marked direction the root
+of $L_a$ is $x_1$. Take its two children
+for $T_a,B_a$. Use $F=y_0(B_l,B_r)$.
+Modify just the following parts.
+\end{itemize}
+
+Let $s$ be the direction at $y_3$ taken
+by the reflected (M6) continuation in
+the right child of $x_5$, using its
+declared direction even if that part is
+blank. For a marked R put $(h,z)=(2,3)$
+if $a=s$ and $(3,2)$ otherwise.
+Place $B_a$ at $(0,1,h,z,5)$ and replace
+$W_Z(5,[y_1])$ by $W_Z(z,[y_1])$.
+For direct index three put
+$E_a=y_5([x_z])$ and replace $x_5(E_a)$
+by $E_a$. If there is one such $E_a$
+put it on the $\bar s$ exit of $G$ with
+head $y_3$, leaving the other exit blank.
+If both exist put $y_0(E_l,E_r)$ there.
+The last test matters. For two R arms
+of index three and $s=l$, putting only
+$E_r$ there loses $(lr{+}rl,l!r)$.
+The recorded $y_0$ distinguishes the two
+continuations even after the restart.
+
+\paragraph{Verification.}
+Use the $694$ individually solvable
+classes with $X$ starting left or $!l$,
+$Z$ ordinary or $!l,!r$, excluding two
+leading guards. For each plan take the
+rows passing its tests and restore each
+$Z={!lr}$ whose two singles pass. For
+each $W$ choice with opposite S of direct
+index zero count only its stated tests.
+In the one-$H$ case of B use all J, K,
+R choices of $V_l$, and for A use all
+four I choices. For the zero rules just
+exclude a leading (A1) save whenever one
+of the indicated indices is nonzero.
+In the older two-$H$ case try both $s$
+values. These are the counts in
+\pinref{both_cross.py}{the positive check}.
+\[
+\begin{array}{l|r|r}
+ &\text{trees}&\text{typed hits}\\\hline
+\text{disjoint}&121&63074\\
+\text{one }H,\ \mathrm A&76&40336\\
+\text{one }H,\ \mathrm B&133&71680\\
+\text{two }H,\ \text{no direct A}&15&8198\\
+\mathrm{A,A}&16&8972\\
+\mathrm{I,A}&8&4512\\
+\mathrm{J,A}&32&15936\\
+\mathrm{R,A}&64&33664\\
+\mathrm{K,A}&336&185904\\
+\text{older, one }H&133&68551\\
+\text{older, two }H&320&172240\\\hline
+\text{total}&1254&673067
+\end{array}                                                     \tag{C6}
+\]
+The I,A line is called B-A in the check
+because the constructed left arm starts
+with $x_k$. Every listed reduction is
+a hit. The union before restoring doubles
+covers all $694$ classes. There are
+$5526$ double tests in the table.
+As additional controls, the first
+compatible filled tree in each line
+of the program gives $14785$ typed hits
+in total, and removing the older selector
+fails on the specified row. All
+$1094\cdot208=227552$ combinations with
+the reflected factor are compatible,
+using its specified $s$ for each of the
+$160$ older two-$H$ plans. The reflected
+factor has its own typed tests in (M6).
+Filling preserves its hits and those in
+(C6). This proves the upper bound. For
+sharpness use (B6).
 \end{proof}
 
 \subsubsection*{A larger lower bound at every arity}

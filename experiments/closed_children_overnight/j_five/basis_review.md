@@ -237,5 +237,5 @@ The [budget review](least_review.md) checks [Section 23.2](order-five-j.pdf#page
 It separates the cost of a fixed derivation, the minimum for a
 list and the worst minimum over the type. It also checks when one
 term can attain several list minima. The separate sharpness argument
-in [Section 23.4](order-five-j.pdf#page=165), transfer to other targets
+in [Section 23.4](order-five-j.pdf#page=173), transfer to other targets
 and later numerical estimates remain outside the present check.
