@@ -378,10 +378,10 @@ of [Section 13.3](order-five-j.pdf#page=35) in this version.
 [estimate](type_tower.py) without sharing. All three are too
 large for practical enumeration.
 
-**Inside the count.** In [Section 27](order-five-j.pdf#page=321)
+**Inside the count.** In [Section 27](order-five-j.pdf#page=322)
 each saved prefix ends between entries. A call can serve both
 first and later payments. See the [comparison tests](slot_profiles.py).
-[Section 29](order-five-j.pdf#page=330) tracks old prefixes by
+[Section 29](order-five-j.pdf#page=331) tracks old prefixes by
 [where each reading started](prefix_origins.py). A mark born in
 the current interval still needs a separate test.
 [Section 30](order-five-j.pdf#page=335) counts changes on the
@@ -397,7 +397,7 @@ All these proposed bounds rely on the proof in Sections 15–22.
 gives a short independent proof. A solution with a spare needs
 at most **two parameter calls per path**. At most **4(M−1)** local
 returns suffice across a cut, including after pure replacement.
-The [examples](order-five-j.pdf#page=347) include one parameter
+The [examples](order-five-j.pdf#page=348) include one parameter
 that needs two calls. A directed edge from t to u means one term
 answers t and passes a fresh variable through on the erased u.
 When the erased tuples cannot be told apart, one literal call
@@ -406,7 +406,7 @@ call suffices for any solvable list. The [finite checks](two_calls.py)
 include 47,458 reduced endings for two nested calls and test
 where a separate selector is needed.
 
-**More requests.** [Theorem 32.9](order-five-j.pdf#page=348)
+**More requests.** [Theorem 32.9](order-five-j.pdf#page=349)
 treats Q pairwise inseparable dark tuples with at most one
 incoming edge per request. The search uses at most **(2Q−1)M**
 rows at a node with a replacement step. The [conversion](order-five-j.pdf#page=350)

@@ -237,14 +237,14 @@ This command checks the witness. The lower bound uses the proof.
 | Section | What the argument needs and what changed |
 | --- | --- |
 | [23.4](order-five-j.pdf#page=289) | The product keeps the same substituted term in all factors. First suppress the old observer on an inside request, then replace the pin by the hit. Otherwise the identity on an inside argument `g I` gives a false positive. A rigid ambient head cannot supply a fresh variable. The empty product still declares X using `(λx:A. J) X`. |
-| [23.5](order-five-j.pdf#page=290) | At the first order-four occurrence, binders above it are ground. A projection needs one inside test. A before constant hit has no shifted hit. Thus one test per retained row suffices. The partition argument retains the statuses and renames every live old ground name. |
-| [23.6](order-five-j.pdf#page=292) | A common dark upper bound inside allows the two-row omission argument with a spare. The lower-head count is for that convention. The return bound survives replacement of the spare at an inhabited type. |
+| [23.5](order-five-j.pdf#page=291) | At the first order-four occurrence, binders above it are ground. A projection needs one inside test. A before constant hit has no shifted hit. Thus one test per retained row suffices. The partition argument retains the statuses and renames every live old ground name. |
+| [23.6](order-five-j.pdf#page=293) | A common dark upper bound inside allows the two-row omission argument with a spare. The lower-head count is for that convention. The return bound survives replacement of the spare at an inhabited type. |
 | [23.7](order-five-j.pdf#page=294) | A partial assignment of slots to projections finds the first unassigned slot in a dark tree. Rebuilding tests the reduced behaviour. It need not reproduce the original syntax. The one-high-head bound also uses a spare. |
-| [23.8](order-five-j.pdf#page=295) | Check the route to one receiving signature separately at every birth before combining charges. A stage drop also gives a finite unshared payment forest. Count both incoming and final connecting walks in a display. An argument of a hole of order at most three is a function of ground inputs, possibly none. |
-| [23.9](order-five-j.pdf#page=300) | The side-query enumeration uses the earlier width theorem at the actual exposed equation. Bound each finite universe before closure and then iterate a fixed update. Termination by itself would give no primitive recursive estimate. |
-| [24.1](order-five-j.pdf#page=303) | Retain the free part of the syntactic prefix before the [first trigger](order-five-j.pdf#page=303). Track each occurrence by its binder. Repeated visits cannot introduce a new earlier free letter. This includes erased calls and a trigger in an inner block before an enclosing one. |
-| [24.2](order-five-j.pdf#page=306) | Raise the quiet slots and then the shifted globals. The raised inside result is dark. It cannot be constantly successful. Before, only the identity shifts to the unary identity. Lower the quiet entries on that same row. |
-| [25](order-five-j.pdf#page=309) | Mark a strictly older selected binder on a path. Its second use produces a second observer. A different local or rigid head cannot supply the pin. The argument works at each depth, including distinct occurrences of an identical child. |
+| [23.8](order-five-j.pdf#page=296) | Check the route to one receiving signature separately at every birth before combining charges. A stage drop also gives a finite unshared payment forest. Count both incoming and final connecting walks in a display. An argument of a hole of order at most three is a function of ground inputs, possibly none. |
+| [23.9](order-five-j.pdf#page=301) | The side-query enumeration uses the earlier width theorem at the actual exposed equation. Bound each finite universe before closure and then iterate a fixed update. Termination by itself would give no primitive recursive estimate. |
+| [24.1](order-five-j.pdf#page=303) | Retain the free part of the syntactic prefix before the [first trigger](order-five-j.pdf#page=304). Track each occurrence by its binder. Repeated visits cannot introduce a new earlier free letter. This includes erased calls and a trigger in an inner block before an enclosing one. |
+| [24.2](order-five-j.pdf#page=307) | Raise the quiet slots and then the shifted globals. The raised inside result is dark. It cannot be constantly successful. Before, only the identity shifts to the unary identity. Lower the quiet entries on that same row. |
+| [25](order-five-j.pdf#page=310) | Mark a strictly older selected binder on a path. Its second use produces a second observer. A different local or rigid head cannot supply the pin. The argument works at each depth, including distinct occurrences of an identical child. |
 
 The [same call minima in pure equations](order-five-j.pdf#page=290)
 use X of type `Uₘ → o → o`. The second argument is a ground miss.
@@ -282,7 +282,7 @@ ancestor inserts another observer. Thus [all subsets of marks](order-five-j.pdf#
 are possible, including on a closed pure candidate. This proves
 irredundancy for this particular conjunction. Other contexts can
 still combine the tests. For the constructed candidates the
-[product cost](order-five-j.pdf#page=311) is exactly 2^d observer
+[product cost](order-five-j.pdf#page=312) is exactly 2^d observer
 heads with d failures. A rejection only needs the second head.
 
 ## Sections 26 to 40
@@ -293,12 +293,12 @@ against the statements and their later uses.
 
 | Section | Check and limit |
 | --- | --- |
-| [26](order-five-j.pdf#page=312) | A failed common choice must separate an edge between represented classes. Replay keeps the surviving head and the required tests at the outer and inner assignments. The two-vector test is necessary for the displayed split. A failed query alone cannot reject an input. |
-| [27](order-five-j.pdf#page=321) | One payment must use the same receiver and slot on all tests. Earlier placements can differ by word. Tied keys move as whole comparisons and retain the order constraints through each required prefix. |
+| [26](order-five-j.pdf#page=313) | A failed common choice must separate an edge between represented classes. Replay keeps the surviving head and the required tests at the outer and inner assignments. The two-vector test is necessary for the displayed split. A failed query alone cannot reject an input. |
+| [27](order-five-j.pdf#page=322) | One payment must use the same receiver and slot on all tests. Earlier placements can differ by word. Tied keys move as whole comparisons and retain the order constraints through each required prefix. |
 | [28](order-five-j.pdf#page=324) | Saturate every head through ground type before contracting a whole block. Any new redex has lower order. At a fixed order use the innermost such redex. Count contexts, assignments, tables, rules and first proofs separately. The height in this section still depends on the type. |
-| [29](order-five-j.pdf#page=330) | Trace the first over all placements on the whole word, retaining the piece of origin. Keep the comparison together on all readers when lifting it. A union of support bits alone cannot justify an ordered comparison. |
+| [29](order-five-j.pdf#page=331) | Trace the first over all placements on the whole word, retaining the piece of origin. Keep the comparison together on all readers when lifting it. A union of support bits alone cannot justify an ordered comparison. |
 | [30](order-five-j.pdf#page=335) | Count active words within the indicated interval. The first physical key must still be present. One cannot carry the assumption of one piece per word unaltered over a join. |
-| [31](order-five-j.pdf#page=340) | The first pass is already packed into binary slots. Editing can reduce a slot to unary. The extra query has three ground parameters. Only under this restriction does the estimate of four values per slot apply. Equal literal inputs and role give the same child result even if the computations producing those inputs differ. |
+| [31](order-five-j.pdf#page=341) | The first pass is already packed into binary slots. Editing can reduce a slot to unary. The extra query has three ground parameters. Only under this restriction does the estimate of four values per slot apply. Equal literal inputs and role give the same child result even if the computations producing those inputs differ. |
 | [32](order-five-j.pdf#page=344) | In extracting a marked call, erase other sources before restoring them under binders. Keep the chosen incoming edge and its required predecessors. The two-call path result uses a spare. The cut bound survives pure completion. |
 | [33](order-five-j.pdf#page=352) | A final stop must be inherited or be a real stopping probe. Evidence kept on a separate track cannot serve as a usable placement. Count its cases before applying the vertex calculation. The resulting variable-height proof does not need §31 or the later forest proof. |
 | [34](order-five-j.pdf#page=356) | A cut can take rows at distinct child occurrences. Count their contributions together even when two callbacks agree as terms. Distinguish the one-request return count from the number of simultaneous obligations over many requests. |

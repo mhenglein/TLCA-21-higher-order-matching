@@ -30559,8 +30559,29 @@ The $u$ entries are identities. Each
 $a_i$ is dead on Connection and is the
 projection specified by bit $i$ in
 each vector. Each $z_j$ can hit on at
-most one vector.
-These are related tuples.
+most one vector. More explicitly, compare
+the row of input tuples
+\[
+  (I,D^k,I^N),\qquad
+  (I,\vec d_j,\vec z^{\,j})_{1\le j\le N},
+ \quad z_h^{\,j}=
+   \begin{cases}Kp&h=j,\\D_1&h\ne j.\end{cases}
+\]
+At each fixed slot this is exactly the
+function relation just defined. A dead
+control slot has no hit on any arguments.
+In the last group the only possible vector
+hit at slot $h$ is on vector $h$, also
+for arbitrary arguments. Hence a related
+row of callbacks receives related inputs
+by successive applications of the ordinary
+arrow clause. Here we are testing the
+callback \emph{inside} the outer observer
+at $x=p$ separately for each factor. The
+previous check of $Z$ as a global applies
+to a new call occurring in a term such as
+$e$. It would not by itself justify this
+comparison of the outer callback.
 \item At an allocation take related $e$
 and related callbacks. The $w$ entries
 are related. To compare $f$ on related
@@ -30666,8 +30687,21 @@ that Connection cannot enter $e$ when
 it later uses $f$. The first argument
 of this $y$ can have its own syntax, with
 access to $c_i$, but none of its binders
-scope over the second argument. At a $Z$
-follow its unique callback. The recorded data
+scope over the second argument.
+For clarity, count a fresh physical pair
+each time the open computation enters the
+callback of a $y$, and a fresh tuple each
+time it enters the callback of a $Z$.
+Before the reader, no action of an $f$
+is evaluated in this computation. Even an
+$e$ whose later evaluation returns a saved
+value cannot add the occurrence of a free
+$f$ to a different argument of the open
+$y$. Such an occurrence is required by
+Left, Right and Ring before the comparison
+on Connection. The later value is covered
+by (DC3), whatever slots it uses.
+At a $Z$ follow its unique callback. The recorded data
 now consist of that callback's bound slots.
 The mode and dispatch projections do
 not introduce new slots. Encountering

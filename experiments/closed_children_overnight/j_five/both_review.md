@@ -1466,7 +1466,10 @@ parameters. The bit tests rule out using an allocation slot
 on this prefix. During evaluation a reader can still enter
 the first argument of the allocation. The relation in (DC3)
 now checks that entire term, including nested calls.
-A recheck of these steps found no counterexample.
+One reviewer rechecked these steps and found no counterexample.
+The other asked for the actual inputs of the distinguished
+callback and a distinction between the syntactic count and
+later evaluation. Both are now given in the proof.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
