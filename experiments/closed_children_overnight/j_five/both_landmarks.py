@@ -182,7 +182,7 @@ def layout(m):
     return d, tree, v, tags
 
 
-def equation_check(ys, solution, wrong, d, *, extra_controls=()):
+def equation_check(ys, solution, wrong, d, *, extra_controls=(), product_limit=12_000_000):
     """Head reduction for the two successive rigid names in J.
     One budget covers the whole product. Exhaustion aborts the test.
     """
@@ -193,7 +193,7 @@ def equation_check(ys, solution, wrong, d, *, extra_controls=()):
     assert occurrences(left, x) == len(ys)
     assert cost(solution) == d
 
-    def test(t, limit=12_000_000):
+    def test(t, limit=product_limit):
         validate(t, {b})
         assert t.ty == x.ty
         # Unbound b in the open control is a third rigid name.
