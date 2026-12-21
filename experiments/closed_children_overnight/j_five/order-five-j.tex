@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3c5648a5be8f371eadb587256f44f73d74857d98/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d535a4e003a8c7519cd143e7041247693d261445/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9270,7 +9270,9 @@ choice of slots and directions. More generally,
 six is sharp whenever the first reading has
 at most one direction after an initial
 guard, allowing either choice of first
-slot in a successful tree. Deleting the fourth row of (B6)
+slot in a successful tree. Six also suffices
+whenever one root arm is the mate,
+including both leading directions. Deleting the fourth row of (B6)
 leaves three maximal solvable extensions
 of minima four, six and six.
 The unrestricted maximum with
@@ -15269,6 +15271,524 @@ factor has its own typed tests in (M6).
 Filling preserves its hits and those in
 (C6). This proves the upper bound. For
 sharpness use (B6).
+\end{proof}
+
+\subsubsection*{Both leading directions with one immediate mate}
+\label{sec:idarms}
+
+\paragraph{Theorem.}
+At two slots, if a successful pruned prefix
+has an immediate mate on either root arm,
+the exact maximum is six. No restriction
+on either reading is needed.
+
+\begin{proof}
+By (M6) and the two preceding results the
+remaining case is ID. Put D on the left.
+The witness of arbitrary length starts as
+\[
+      x_i\big(y_k(T_l,T_r),y_i(B_l,B_r)\big).
+                                                               \tag{I6}
+\]
+Use the same conventions on turns and
+leading guards. In particular split either
+double guard by the equivalence proved
+in (F5). An $X={!r}$ row always succeeds
+at the immediate mate. Thus in applying
+(F5) to ordinary $Z$ of either direction
+we may add \emph{all} these leading $X$
+rows for that direction.
+
+\paragraph{Rows reaching the left child.}
+Call $k<i$ old and $i<k$ young.
+The $416$ rows checked separately in ID
+in Section~\ref{sec:fresharms} are now
+reflected. They include $X={!}, {!r}$,
+ordinary right $X=h,s$, ordinary left
+$X$ with $Z={!}$, and right $X=d,e,p,t$
+with $Z={!}$. These are sufficient tests
+for the immediate outcomes. Indeed a bare
+dash for $X$ fails. Right $X=0$ fails on
+the immediate mate. Every right $X$ in
+$\mathcal M$ changes at $i$, enters the
+left child and demands $y_k$. Thus a dash
+for $Z$ there, or another guard after right
+$X=c$, fails. The corresponding direct
+exclusions on the left were proved above.
+
+There are $1100$ remaining candidate rows
+before restoration of double tests.
+We call them active. They are the individually
+solvable pairs with $Z$ ordinary or leading,
+and one of the following:
+\begin{enumerate}
+\item ordinary left $X$, called direct,
+\item ordinary right $X\in\mathcal M$,
+called arriving,
+\item $X={!l}$, called vertical.
+\end{enumerate}
+Exclude leading $Z$ with a vertical or
+an arriving $X=c$. These two kinds of
+rows, vertical and arriving $c$, both
+reach $y_k$ under a guard at $i$. In
+the old case require literal $y$ on
+their ordinary $Z$ readings. The
+excluded leading $Z$ has no literal
+version. A demand on $x_k$ while that
+guard is current would then fail by
+the older-B calculation of (C6).
+
+Mark each arm $T_a$ by $H$ if a leading
+$Z$ reaches it, including an arrival,
+and by $V$ if a vertical row reaches
+it. There is at least one mark of each
+kind, or else one of the earlier upper
+bounds applies. If the immediate head is
+$y_i$ call the arm A. If it is $x_k$
+call it B. Otherwise call the arm C
+with an $H$ mark and T without.
+Here C must start with a fresh $x$:
+a fresh $y$ repeats the guard, and neither
+mate is first. Hence C has no $V$ mark.
+For T the only condition used is absence
+of $H$. In particular a turn with no
+marks and neither immediate head may be
+put in T. Two C arms exclude $V$ and
+two T arms exclude $H$. Up to exchanging
+$y$ directions the pairs are exactly
+\[
+                  AA,\ BA,\ BB,\ TA,\ CA,\ CB,\ BT,\ CT .
+\]
+Unused subtrees may be classified by the
+same rules. The first character of a pair
+refers to the left $Z$ turn.
+
+\paragraph{Rules at the immediate heads.}
+In the statements below conditions on
+arrivals use the original $X$, even
+though the recorded $x_i$ now takes
+the left turn. At A with a $Z$ pin at
+$k$ the test is as follows:
+\[
+\begin{array}{c|cc}
+  &\text{direct}&\text{arriving}\\\hline
+ i<k & {+}lj,\ @lj &p\\
+ k<i & s,p,t &p,t
+\end{array}                                                     \tag{I7}
+\]
+This applies also after an actual $Z=c$
+switch at $k$ into A. Indeed that switch
+resets $i$ in the old case. The initial
+$x_i$ and, on an arrival, its change
+recur on replay. If the change produces
+another guard it fails. In the young case
+$i$ is retained. A direct $y_i$ can
+then use just the two options (A1).
+An arriving $y_i$ is already final.
+An earlier save lacks the pin, a pending
+call loses it, and only the projection
+for $p$ remains. In the old case the
+forced demand excludes a dash and a
+new guard. On a direct change the next
+$y_i$ in (I6) is final too, excluding
+$d,e$. These comparisons establish
+necessity. We verify sufficiency on
+the joint choices below.
+
+At A allow every vertical row subject
+to the old literal rule. On ordinary
+$Z$ exclude $X=0,d$ for direct and
+arriving rows. Indeed a direct change
+meets an immediate final mate on the
+right, while an arrival already meets
+one at A. On a leading $Z$ use (I7).
+
+At B all active leading $Z$ are allowed.
+The old case excludes vertical rows
+and arriving $c$ at B. Among the other
+arrivals $X=c$ excludes $Z=h,c$ by the
+second guard. On ordinary $Z$ exclude
+$Z=0$ everywhere, and $Z=h,c$ on vertical
+rows. Then $Z=h,s$ need no further tests.
+For $Z\in\mathcal M$ the switch reaches
+the opposite arm.
+\begin{itemize}
+\item With A opposite, a vertical row
+can finish at $y_i$. For a direct or
+arriving row use (I7) when $Z=c$,
+and otherwise exclude $X=0,d$ as at A.
+\item With B opposite, the next $x_k$
+is final. Exclude $Z=d$, and also $Z=e$
+on vertical rows and arriving $c$. This
+pair is young because there is a $V$.
+\end{itemize}
+This treats AA, BA and BB. For the other
+pairs we give the full choices next.
+
+\paragraph{Reading one row group at a time.}
+Here and below a label in a plan of (F5)
+is local to that plan, distinct from the
+two-letter case name.
+\begin{itemize}
+\item At T apply (F5) to this direction
+of ordinary $Z$, with the fields exchanged.
+As in (C6) it is case Z, but now the
+right $X$ arm always has label I.
+Write $\mathcal V$ for the $47$ choices
+for the other arm and its arrival index.
+Take S there without a $V$ mark. With
+a $V$ mark the other $15$ choices suffice.
+In TA simply use this and the A test.
+\item On the direct rows starting at C,
+use case Z of (F5) in the original order,
+written $W$. On arrivals starting at C
+use case U, written $U$. Reflect both
+directions for the latter as the arriving
+$X$ reading starts right. These choices
+may be made on the original tree even
+if all the $X=d$ rows of case U are
+absent. Its only use of such a row before
+$y_k$ is to force arrival of the square.
+Here (I6) forces arrival directly. The
+same argument works for either order of
+$i,k$. Use the actual order as the old
+flag, including when there is no $X=c$.
+An old restriction on an absent $c$
+is vacuous and the extra allowances for
+old returns only enlarge the tests.
+\item For CB, B must have the $V$ mark,
+so $i<k$. A vertical switch there would
+reach the fresh $x$ at C and fail. Thus
+these vertical rows have $Z=s$. In $W$
+the B side has label I, and in $U$ it
+has label T. Indeed at B we can add a
+direct leading $Z$ and an arriving
+leading $Z$ with $X=d$. Both return the
+pin immediately at $x_k$. Keep all the
+row and arrival tests of these two plans
+on their respective groups, including
+ordinary rows starting at B.
+\item For CT the $V$ mark is on the
+right. In both $W$ and $U$ use S there
+with direct index zero, omitting its
+direct tests but keeping its arrival
+tests for rows starting at C. Direct
+tests there come from $\mathcal V$.
+In $W,U$ the C side cannot be S in
+both, as $H$ occurs. In an old CT
+case only $U$ with label A on the C
+side needs an old construction. For
+S and T, changing the old flag to young
+only removes restrictions. For B with
+opposite S there is no mixed mask and
+the same holds. In $\mathcal V$ we may
+then drop the old literal requirement.
+\end{itemize}
+
+\paragraph{BT.}
+All leading $Z$ on B are allowed. Use
+$\mathcal V$ on T. On B with a $V$
+mark use $\mathcal V$ as well, now
+with labels J, K or R, since $x_k$
+is the first mate and it acts for
+$Z$. Here the order must be young.
+Equivalently the R choices allow just
+$Z=s$ on vertical rows and take
+\[
+       P_j(Z,X)\ \text{direct},\qquad
+       P_f(X,Z)\ \text{arriving},
+       \qquad 0\le j\le3,\quad 1\le f\le3
+                                                               \tag{I8}
+\]
+on ordinary $Z$ at B. This follows by
+reading the R and I-to-R tests of (F5)
+with the columns exchanged.
+
+Without a $V$ mark at B use (I8) too.
+Indeed $Z$ has the first mate in the
+direct cell. In the arriving cell the
+first mate was $X$, followed by the
+$Z$ mate at B, giving the square tests
+with $f>0$ as in (F5). This last step
+also follows without a $d$ row: both
+changes are forced on that square,
+so take the common first final mate.
+If $k<i$, no arriving $c$ can pass B.
+Thus the same choices cover this case
+and the old literal requirement on T
+can be dropped. This permits a young
+construction throughout BT.
+
+\paragraph{CA.}
+Use the stated A test on its starting
+rows. There are no vertical rows at C.
+In the following $W$ and $U$ comparisons
+use the first-demand induction of
+Section~\ref{sec:fullsix} up to the
+stopping event of (F5). The I comparison
+below stops at the very first mate. In
+J the first $x$ changes can save ground
+arguments, but a return of any such save
+would itself be a final demand, excluded
+before $x_k$ by the J choice. A reset
+discards the record of a pending return.
+The same stopping rule applies to label
+T of $U$, including the pending mate from
+the change at $i$. At the immediate A we
+inspect its instruction and impose no
+condition on the path after an allowed
+return.
+
+For $W$ use the following left choices.
+\begin{itemize}
+\item S in the absence of a direct leading
+$Z$ uses any of the eight direct cell tests.
+\item I uses the B test with A opposite
+on the direct rows. The only extra demands
+before $x_k$ are initial $x$ turns.
+At the switch the comparison in (F5)
+therefore reaches A with the same
+instruction at $y_i$ as from B. When
+$k<i$ that instruction is reconstructed
+by replay from the root.
+\item J uses the direct J test of (C6)
+opposite A, with $f=0$. In the old
+case also allow $X=p,t$ for ordinary
+$Z=c$ in the square. Indeed all
+intervening changes in the J comparison
+are younger than $k$ and are erased at
+the switch. No changed mate survives to
+alter the immediate A test. Thus a
+$Z=c$ switch requires (I7). For $X=c$
+at J only $Z={+}lj$ works, as before:
+the $X$ guard was at a younger changed
+block, and a $Z$ save at $k$ would reach
+another $X$ guard at the immediate A.
+For other rows sent to A the extra
+requirement is $X\ne d$, since any
+change here meets the immediate right
+mate in (I6).
+\item For K or R use its direct $W$ test.
+For J, K and R in the young case apply
+all additional tests of (C6) with $g=0$.
+Their proof uses just the immediate A
+on the opposite arm. In particular the
+comparison with $g\ne0$ is unnecessary.
+In the old case use none of those tests.
+\end{itemize}
+For $U$ use S if there is no arriving
+leading $Z$ on C. This means one of
+$P_j(X,Z)$, $0\le j\le3$. Otherwise
+use T when $x_k$ precedes any final
+$X$ demand. Take the B test with A
+opposite on arriving rows in this
+case. Indeed the leading row excludes a
+second fresh $y$. Its intervening
+changes must be younger than $k$,
+so a switch restores the immediate
+opposite A with the same instruction
+as from B. In the old case an arriving
+$c$ cannot even pass $x_k$.
+
+If a final $X$ comes first, arriving
+$d$ is impossible. Leading rows must
+have $X=p,t$. Use label A of $U$ if
+old. If young and an arriving $c$ starts
+at C, no further $X$ change is possible
+and the final demand must be $y_i$.
+Thus $t$ on a leading row would lose
+the newer pin. Use label A with just
+$p$ allowed on leading rows in this
+case. Otherwise use B, excluding arriving
+$c$ and imposing the mixed four-bit test
+of (F5) on the arriving rows at C.
+Indeed the opposite arm is literally
+$y_i$. In the proof (M1)--(M2), after
+restoring $D$ this suffices for the final
+loss at $i$ without needing any other
+witness to its route. For clarity the
+four groups in the original directions
+are $\{@rj,rl{+}rj\}$ and
+$\{rl{+}lj\}$ for $j=l,r$. A leading
+test $Z={!l}$ needs bit one and
+$Z=l!r$ in the same group needs zero.
+
+In CA or CB, S on the C side of both
+plans is unnecessary. It would exclude
+both sources of $H$. This completes
+the choice of tests using an arbitrary
+witness. No first-visit comparison
+extends past a saved return without
+the separate marking argument.
+
+\paragraph{Positive construction and verification.}
+For each choice take the whole allowed set.
+There is no optimization by containment here.
+We give the reproducible finite construction in
+\pinref{both_id.py}{the ID check}, using the
+tree formulas of (F5), (M6) and (C6). The
+following details specify the ranges, how to
+assemble a witness, and what is checked on it.
+
+Take $i=0,k=1$ for young and interchange
+them for old. Every tree starts as in (I6).
+Use two copies of $W_Z(2)$ under the immediate
+right $y_i$ for young. For old use $W_Z(0)$
+except in CT, where the child is
+$x_3(W_Z(2),W_Z(0))$. With $T_l,T_r$ blank
+the $416$ extra rows pass each of these
+three tests. The elementary trees at A and
+B are $y_i([x_k])$ and $x_k([y_i])$.
+They suffice as written for AA, BA and BB.
+
+For the other cases the program generates
+parts with some leaves blank. Each part
+uses only six indices. A part consists
+of the tree \emph{including} (I6), with
+its assigned rows. Use the following loops:
+\begin{itemize}
+\item TA uses $47$ vertical choices in
+each order. The C or T side of a plan is
+always in its actual direction in (I6).
+In a vertical plan exchange $x,y$ and
+reflect both directions if the fixed $Z$
+starts right. Keep the left $X$ arm.
+The function \texttt{vertical\_tree}
+provides an exit for a switch from the
+other arm. For direct index seven it uses
+the four-block exception of (M6). At
+index three it uses the two tests
+$y_4,y_5$ to share the last block.
+\item In CA take $173$ young choices for
+$W$. These are one I, eight S, four J,
+$4\cdot4\cdot9$ K and $4\cdot4$ R,
+using the additional tests of (C6).
+There are $15$ old choices without those
+extra tests. For $U$ take four S, one T
+and one A, plus $16$ B when young.
+Omit both S, giving
+$173\cdot22+15\cdot6-2\cdot8\cdot4$.
+Use \texttt{wa} and \texttt{ua\_tree}
+for the two parts. The first records one
+or two $x$ tests on whose right turns
+the other part is placed. This separates
+an arrival from some of the direct rows
+even when an earlier turn has changed.
+For two competing index-three choices
+on the last two selectors use the single
+tree \texttt{double\_three}.
+\item CB uses $47$ horizontal $W$ plans
+against I, and $15$ plans of $U$ against
+T. Omit both S, giving
+$47\cdot15-32\cdot12$. Apply the two
+index placements of (M6) at $x_4,x_5$,
+with the shared $y_3$ when needed.
+\item BT uses $14$ choices on B, the
+$12$ pairs (I8) and J,K. Pair each
+with any of the $47$ choices on T.
+\item CT uses the $19$ choices of $W$
+against S with direct index zero, and
+nine of $U$ against S with direct
+index zero. The latter comprise four S,
+three T, one A and one B. Omit both S.
+Also try the old order for label A.
+Thus there are $15(19\cdot9-8\cdot4+19)$
+choices with the $15$ vertical plans.
+The vertical part for old includes the
+left arrival subtree $x_2(b,y_i([x_k]))$
+as well. This allows that return to
+use the older $k$.
+\end{itemize}
+
+\paragraph{An example with two changes.}
+In BT or CT give the vertical R arm
+direct index three and arrival index
+$g=1,2,3$. Suppose also that the direct
+group starting left needs $P_3(Z,X)$
+on arrival at the right. In BT take
+$f$ from (I8). In CT let $f$ be the
+arrival index from the T label of $U$,
+zero if unused. With $j=k,2$ define
+\[
+\begin{aligned}
+ E_j(0)&=[x_j],& E_j(1)&=x_j([y_i]),\\
+ E_j(2)&=y_i([x_j]),& E_j(3)&=y_3([x_j]),\\
+ D&=y_5([x_k],[x_2]),&
+ C&=x_4(y_4(D),D),\\
+ N&=x_4\big(W_Z(5,[y_3]),y_5(E_k(f),E_2(g))\big).
+\end{aligned}
+\]
+Use
+\[
+          T_r=y_2\big(x_3(y_3(C),N),x_2([y_i])\big).
+\]
+For example take BT with $f=g=3$,
+$T_l=x_k([y_i])$, $i=0,k=1$. An arriving
+row with $X=rl{+}lj$ and $Z=l!r$
+changes $i$ and then $k$, taking the
+right $Z$ arm under its pin. At $y_2$
+the true direction is still left.
+At $x_3,x_4$ it is right. At $y_5$
+it is left, reaching $E_k(3)$.
+The change of $x_3$ takes us through
+$y_3$ to a call which installs two
+projections. This can use the $x_3$
+left exit and its actual $j$ child at
+$y_3$. The two copies of $C$ agree.
+The unchanged right turn at a fresh
+$x_4$ takes the computation to $D$.
+Now $y_5$ on the left returns the
+required $[x_k]$. The older pin survives
+the call at $3$. The function
+\texttt{both\_three} encodes this tree.
+BT also uses \texttt{alternate\_three}
+for an S arm instead of R.
+
+\paragraph{What the finite check proves.}
+For each choice in the loops, use the
+row predicates of the preceding proof.
+For instance in CA the A-direction
+rows are included with the $W$ part
+for direct and vertical rows, and with
+the $U$ part for arriving rows. In CB
+the parts cover all direct and all
+arriving rows respectively, with the
+vertical rows added to the former.
+In BT the parts are by $Z$ direction.
+In CT use separate parts for the two
+classes starting at C and for T.
+A special single tree takes the union
+of the required tests. For each part
+include the spare and use ordinary typed
+normalization. Reuse a result only for
+an identical tree and row set within its
+line. The checks give
+\[
+\begin{array}{l|r|r|r}
+ &\text{choices}&\text{distinct parts}&\text{typed hits}\\\hline
+\text{immediate outcomes}&-&3&1248\\
+ AA&2&2&1878\\
+ BA&2&2&1813\\
+ BB&1&1&1002\\
+ TA&94&94&80198\\
+ CA&3832&315&147272\\
+ CB&321&62&29505\\
+ BT&658&93&46780\\
+ CT&2370&154&56930\\\hline
+ \text{total}&7280&726&366626
+\end{array}                                                     \tag{I9}
+\]
+All $7280$ assemblies agree at common
+heads and are pruned. The program also
+checks the first assembled tree in each
+case directly, restoring double rows,
+for a further $11454$ hits. The union
+before restoration covers all $1516$
+individual candidates. For the full result,
+use the filling argument of (M6) on
+each assembly and the same-answer
+equivalence for double guards. Together
+with (B6) this gives the sharp bound.
 \end{proof}
 
 \subsubsection*{A larger lower bound at every arity}

@@ -1,6 +1,6 @@
 # When both arguments are available
 
-20 December 2026 · [Scope on issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7891222314) · [Working paper](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Earlier results](remaining_review.md)
+21 December 2026 · [Scope on issue 9](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7891222314) · [Working paper](order-five-j.pdf) · [Editable LaTeX](order-five-j.tex) · [Earlier results](remaining_review.md)
 
 **How many calls must be written on a branch?** At two slots
 the exact maximum is **six** for paired strings with calls
@@ -21,6 +21,9 @@ If a successful tree starts on a slot with at most
 [one leading direction](order-five-j.pdf#page=150), **six**
 is sharp even if the next slot belongs to another block.
 A leading direction is a turn just after an initial guard.
+Even with both directions, **six** is sharp if there is
+[a mate on either arm](order-five-j.pdf#page=156). Only trees
+that need a fresh slot on each arm remain to be treated.
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
@@ -263,6 +266,34 @@ Selecting the factors for an arbitrary successful tree is a
 separate mathematical argument. No search cutoff rules out
 a longer tree.
 
+## When either root arm uses the mate
+
+Now allow both leading directions. If either child of the
+first x is the y from its own block, **six** is sharp. In
+the remaining case for this result the other child of x is
+a y from another block. We can put it on the left. After a
+change on the right, the new visit to this left child must
+work with the actual pending mate. Its original direction
+may differ from the one now recorded.
+
+There are [eight pairs of arms](order-five-j.pdf#page=157).
+Classify each child of the fresh y by its first head and
+which leading guards reach it. A fresh x would repeat an
+x guard and a fresh y would repeat a y guard. At a meeting
+one of the two mates must be first. When a reading can
+save an argument, stop the comparison before a return.
+A saved return needs a final demand or else the save is
+still pending. The proof gives the stopping events for
+each case.
+
+In [an example with two changes](order-five-j.pdf#page=160)
+both final tests need distinct exits. Two further turns
+let them share the same six blocks. The [ID check](order-five-j.pdf#page=161)
+covers all 7,280 choices. It normalizes their parts and
+checks the common heads and absence of repeated slots for
+every assembly. The passage to whole trees uses the filling
+proof above. The seven requests (B6) supply the lower bound.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -320,7 +351,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=175)
+[same call minima in pure equations](order-five-j.pdf#page=179)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -337,7 +368,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=156), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=161), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -345,7 +376,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=170) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=175) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -380,11 +411,12 @@ python3 -B both_fixed.py
 python3 -B both_merge.py
 python3 -B both_fresh.py
 python3 -B both_cross.py
+python3 -B both_id.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at 3c5648a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3c5648a5be8f371eadb587256f44f73d74857d98) use the existing term constructors, type checker,
+[Checks at d535a4e](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/d535a4e003a8c7519cd143e7041247693d261445) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -392,6 +424,7 @@ decision-table check uses a separate restart interpreter.
 | --- | --- |
 | [Fresh second slot](both_fresh.py) | 399,062 typed hits. All 7,904 pairs with the S factor, 100,539 direction pairs and 75,088 triples are compatible. Three joined examples give 3,514 further typed hits. |
 | [One leading direction](both_cross.py) | 673,067 typed hits on 1,254 factors, including 5,526 double tests. The sets cover the 694 single-test classes. All 227,552 pairs agree at common heads and are pruned. Combined examples give 14,785 additional typed hits. Omitting the old selector loses the predicted row. |
+| [Mate on either arm](both_id.py) | 366,626 typed hits on 726 parts. All 7,280 assemblies agree on common heads and are pruned. The first assembly of each case gives 11,454 further hits in total. The union before double tests covers 1,516 rows. |
 | [Joining two arms](both_merge.py) | 227,488 left and 105,396 right typed hits on the separate parts. All 15,808 pairs agree on common heads and have no repeated slot on a path. |
 | [One fixed direction](both_fixed.py) | 208 trees times 700 typed tests. Exactly 113,744 hits among 145,600 cases. All membership predictions agree with direct normalization. |
 | [K5, K6 and Q3](both_covers.py) | 49 deletion tests. Seven and nine requests pass with open and closed equation witnesses. The three cover trees pass exactly the advertised tests in 12,531 typed comparisons. |
@@ -491,6 +524,13 @@ filling lemma. A short argument with a rigid variable now
 proves the double guard equivalent to both single tests
 on the same answer.
 
+Two readers checked the eight cases and the construction
+in (I6)–(I9). This led to an explicit stopping rule for
+saved returns. The construction review checked which
+choices use earlier bounds, the changes of direction,
+the old and young cases, and the example with two changes.
+It relied on the earlier filling and double-guard proofs.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -508,10 +548,8 @@ replay or Nanoda audit here.
 both fresh-variable tests and saved arguments be solved with
 six calls? In the absence of literal fields, close the gap
 between six and seven. A higher lower bound must change
-at least one of the six requests in (Q3). By (C6) only the case
-of both leading directions remains. At least one root arm
-must test the other slot on a fresh block. A leading Z must
-reach such a test, either directly or after the immediate
-mate on the other arm. This leaves the ID and DD cases of
-the first proposition. The four-row example rules out
+at least one of the six requests in (Q3). By (C6) and (I6)–(I9)
+only DD remains. Both leading directions must occur in X,
+both root arms must use y on fresh blocks and a leading Z
+must reach such a test. The four-row example rules out
 simply dropping literal fields.
