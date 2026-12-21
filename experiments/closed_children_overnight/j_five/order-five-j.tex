@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/1acc5b0c0294c2c5af57b44c3a2cbea0bcbe9175/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e1ccfe6bc5f0b2ae2bb7ab71939e7aebdbb63bfa/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -36443,6 +36443,1651 @@ checks do not enumerate (IP14).
 The proof is mathematical. It
 does not use the decision on
 words or a Lean verification.
+
+\subsubsection*{A count by common parts of shifted inputs}
+\label{sec:meets}
+
+Here is a different upper bound
+for the first pass, still with
+both arguments available. It
+applies to the original split
+as well as the refinement of
+\sect{sec:antichain}. It also
+gives exact maxima for the number
+of distinct shifts that one
+answer can serve. These results
+only use the first pass and the
+elementary probe calculation.
+
+\paragraph{The order on shifts.}
+In this paragraph a dark term
+uses just $b$ as a constant.
+Replace each $g$ application
+by $b$ to obtain such a term
+for a shift. Inside, $\bot$
+denotes a miss. A callback of
+type $T_k$ on an inside test
+has a reduced tree. It can stop
+with $\bot$ or $p$, or ask for
+a slot and have two subtrees
+on the remaining slots. A tree
+is full here if it asks every
+slot once on each path and
+has only $p$ leaves. All such
+completions are denotable.
+Write the indicated applications
+of the slot variables with these
+leaves and abstract the slots.
+These tables compare terms only
+\emph{inside}. In particular
+we do not substitute the new
+representative of a dark value
+for an order-four head on a
+before test. The distinction
+after Lemma~\ref{lem:erase}
+matters here.
+
+For positive integers in a list
+$\mathbf k=(k_1,\ldots,k_n)$
+and $a$ ground names, form
+the ordered set $E(\mathbf k;a)$
+of dark ground terms over
+$A_i:T_{k_i}$ and those names,
+up to the inside tests with
+\emph{arbitrary} denotable
+assignments. Write $E_i$ for
+the same construction with
+$k_i$ removed and replaced by
+two $k_i-1$'s. An arity zero
+is always moved into the
+ground names. Denote by $[a]$
+a set of $a$ incomparable points,
+by $\sqcup$ disjoint union
+with no cross comparisons,
+and by $\bot+$ the addition
+of one least element. Then
+\[
+ \begin{split}
+ E(\mathbf k;a)&\cong
+   \bot+\bigg([a]\sqcup
+              \bigsqcup_{i=1}^{n} E_i^{\,k_i}\bigg),\\
+ \mathcal E_m&\cong
+     E((m-1,m-1);0)^{\,m}.
+ \end{split}\tag{MS1}
+\]
+Here $\mathcal E_m$ is the
+set of shifts of all productive
+supplies. The powers are ordered
+coordinatewise. For $m=1$ the
+factor is $E(();2)$.
+
+Indeed a long body is a miss,
+a ground name or headed by some
+$A_i$. A named head is forced
+in every larger value. Give it
+$p$, constantly for a callback,
+and give every other head a miss.
+At a fixed callback head its two
+constant root cases are automatic.
+Substitute each slot root in turn,
+as in (IP2). This leaves a table
+on the two new inputs in place
+of the old one. All assignments
+of the two are possible. Conversely
+recover them by the two projections
+and use a constant field per slot
+to enter its table. If $k_i=1$
+the two ground names instead bind
+directly in that field. Thus the
+coordinates are arbitrary, ordered
+as claimed, with no flags needed
+for guards. The second line
+requires the single head $c$
+of the productive supply.
+Every dark representative so
+built is already a before supply
+with this shift. The recursion
+terminates since replacing $k_i$
+lowers $\sum_i(2^{k_i}-1)$
+by one.
+
+\paragraph{A description by questions.}
+Start with the argument callback
+as a single open position, the
+root of a partial probe. Each
+open position is a subtree still
+to be provided. It has its own
+address and has the slots left
+on that branch. When none remain
+it is a ground position. The
+first line of (MS1) has the
+following exact interpretation.
+\begin{itemize}
+\item Choose a miss, or point to
+\emph{one} open position. At this
+position a constant immediately
+gives the answer, even if other
+positions are still open.
+\item If a slot is found instead,
+follow the coordinate for that
+slot, replacing this one position
+in the list by its two children.
+Keep all other positions.
+\end{itemize}
+For $\mathcal E_m$ the initial
+move must point to the root.
+Call a node choosing a miss
+a \emph{stop}. A ground position
+is a choice of a position, not
+a stop. The order is extension
+at stops. A history down this
+finite tree specifies an actual
+partial probe. Starting with an
+open root, expand just the indicated
+position by the indicated slot
+at each step. If all open leaves
+now have separate ground names,
+the current reply is $b$ at a stop
+and the name of the selected
+position otherwise. This follows
+by induction on the history using
+(MS1), with the single-pin tests
+to distinguish the names. The
+same description applies if one
+first traces the actual moves
+on a more developed probe, leaving
+its unasked branches intact.
+
+A shift is \emph{total} if it
+answers $p$ on every full tree.
+This is equivalent to having
+no stop. A play on a full tree
+has to finish, and absent a stop
+it must eventually select a $p$.
+Conversely complete a history
+leading to a stop by any full
+trees on the remaining positions.
+Thus a shift is total exactly
+when it is maximal. Indeed at
+a stop there is always some
+position to select and one can
+fill its continuation totally
+by induction on the remaining
+number of expansions. A nonempty
+family has a greatest lower bound,
+its \emph{meet}. Retain each
+unanimous choice of a position
+and recurse independently for
+each slot. At any other choice
+put a stop. This is the greatest
+lower bound by (MS1).
+
+\paragraph{How many shifts can occur together?}
+Let $\mathcal R_m$ be the set
+of nontotal members of $\mathcal
+E_m$. For any full probe $P$
+let $P[z]$ have $z$ at every
+leaf. The following two counts
+are exact.
+\[
+ \begin{aligned}
+ \max_{\delta_m(S)\le1}
+       |\mathcal D(S)|&=
+       |\{d\in\mathcal E_m:d(P[p])=\bot\}|,\\
+ \max_{\delta_m(S)<\infty}
+       |\mathcal D(S)|&=|\mathcal R_m|.
+ \end{aligned}\tag{MS2}
+\]
+As before, $\mathcal D(S)$ is
+the set of distinct shifts
+of the list. The first number
+is independent of the full
+probe chosen.
+
+For necessity take any one-call
+success on $P[b]$. With $z$
+fresh, a result $z$ on $P[z]$
+would give $b$ on $P[b]$.
+In more detail normalize
+$u(P[z])$ with $z$ free. After
+application the only possible
+heads are $b,z,g$. In particular
+no slot is free. Head $b$ would
+already preclude success.
+Head $z$ has just been excluded.
+Thus the head is $g$, which
+misses inside even on substituting
+$p$ for $z$. This proves
+$d(P[p])=\bot$ for the shift
+$d$ of $u$. A successful
+one-call tree can be completed
+to such a $P$ by monotonicity.
+Every member of any solvable
+list is solvable on its own by
+that same answer, hence has a
+successful one-call tree by
+\sect{sec:capacity}. Thus a
+total shift cannot occur at
+all in such a list, even as
+an extra row. This proves
+both upper bounds, subject to
+independence of $P$ proved below.
+
+For attainment take one productive
+dark representative per $d$ and
+replace each of its own $b$'s by
+$gI$. Call this supply $u_d$.
+Productivity and the shift are
+unchanged. On $P[z]$ the original
+ground result was $z$ or $b$.
+They correspond respectively
+to $p$ and $\bot$ on $P[p]$.
+Since the full probe has no $b$
+of its own, the new result is
+\emph{exactly} $z$ or $gI$ in
+the respective cases. Hence
+$P[b]$ works for every shift
+in the first set, using these
+representatives. For the second
+set run all $\mathcal B_m$ full
+probes in any order, with the
+remaining answer at every leaf
+and the spare at the very end.
+Each $u_d$ either passes to the
+next answer or hits, and it
+hits at the latest on reaching
+a probe witnessing nontotality.
+This is one term for all the
+shifts, without any test of
+which one it was given.
+
+\paragraph{Lemma (common answer at the meet).}
+Let $S$ be a nonempty set of
+productive shifts. Say that a
+probe splits $S$ if it returns
+a leaf name on every member of
+$S$ and returns at least two
+different names. Suppose no
+partial probe splits $S$.
+For any ground body $W$ on
+$Y,b$ and any finite set of
+ground names, if $W$ returns
+a name on every member of $S$,
+it returns the same name on
+all of $S$ and also on
+\[
+                            x=\bigwedge S.                    \tag{MS3}
+\]
+In particular a total split
+by \emph{any} term on $Y,b$
+and two holes exists if and
+only if one partial probe splits.
+Here and below a name
+excludes the miss $b$.
+
+\begin{proof}
+Normalize with all names and
+$Y$ free. Use induction on the
+nesting of calls, as for (RP1).
+At a ground leaf the claim is
+immediate. Otherwise write
+$W=Y(\lambda\vec f.M)$.
+On each $d\in S\cup\{x\}$
+the callback specializes to
+a tree with slot heads and
+ground leaves, after pruning
+repeats. A selected name is
+detected by its single-pin test,
+so we can use the description
+(MS1) on these trees. This
+also follows by substituting
+$p$ for one name at a time
+and $b$ for the others, without
+changing any internal slot.
+
+Keep a common partial probe of
+the positions asked so far. Its
+slots agree with the specialized
+trees on $S$ and on $x$ at every
+expanded position. The plays
+have all reached the same history.
+This holds initially. No member
+of $S$ can stop here, since the
+whole result there is a name.
+If the next positions differed,
+the current partial probe with
+distinct names would split $S$.
+So the next position is common
+and $x$ chooses it too, by the
+definition of the meet.
+
+In the \emph{written} $M$ put
+the path projections at this
+one address and put a constant
+at its own fresh ground name
+for every other slot. These
+substitutions leave a body
+on $Y,b$ and ground names with
+strictly smaller call nesting.
+Indeed they can only select
+arguments or cut them away.
+Here is the extraction argument
+with copies made explicit. First
+specialize $Y$ alone and normalize
+with all slots free. Distinguish
+nodes by their addresses in this
+possibly copied tree. Prune with
+a partial assignment carried down
+each branch. At a previously
+assigned slot follow just its
+assigned arm. At a new slot
+keep the node and add the
+corresponding direction in each
+child separately. For any path
+in the result, substituting
+its projections in the original
+tree reaches the very occurrence
+retained at its endpoint, with
+all earlier repeated reads
+bypassed. Induct on the original
+tree. At a removed node the
+indicated arm is forced. At a
+kept node with a path step the
+next direction determines a
+unique child and the induction
+there applies. At an endpoint
+the new slot gets its own fresh
+constant or the ground leaf
+itself remains. Hence a fresh
+answer tells the next \emph{label}
+at the one already prescribed
+address. Two positions carrying
+the same label need never be
+distinguished by the constant.
+They are distinguished by the
+earlier path, which was fixed
+\emph{before} this inspection.
+Normalizing after first putting
+these assignments in the written
+body gives the same answer by
+substitution and uniqueness of
+normal forms. This proves the
+extraction even if a nested
+$Y$ copied a slot or the whole
+subexpression containing it.
+In particular it is one global
+substitution for that inspection.
+At each earlier retained slot
+only its chosen child is entered.
+Updating every copy off that
+path cannot affect this reduction.
+Copies on the path take the same
+arm, since after the first read
+the assignment is fixed. The
+calculation inspects the isolated
+body with its slots free, not
+that body under the outer call.
+It yields just one endpoint per
+row. Other positions in the
+common history were established
+by separate tests on the same
+unaltered specialized trees.
+No new inspection substitutes
+into those earlier tests.
+The result on each $d\in S$
+cannot be $b$, as then $W$
+itself would return $b$.
+Induction therefore gives one
+common name, also on $x$.
+If it is an old name the whole
+call returns it on all these
+inputs. Otherwise expand the
+position by the indicated
+slot and continue. The
+number of possible expansions
+is at most $2^m-1$. This proves
+(MS3). More explicitly, a disagreement
+before the next inspection gives
+the partial probe constructed so
+far, with \emph{addresses} as
+leaf names. A disagreement in
+the inspection gives a splitting
+probe by the smaller induction.
+A probe obtained at either step
+is an actual test of $Y$ with
+no ambient slots. Identify its
+different returned names in two
+nonempty groups. This proves
+the splitting statement.
+\end{proof}
+
+There is also a direct test of the
+hypothesis. At every stop of $x$
+there must be at least one member
+of $S$ still stopped there. If
+not, the positions chosen there
+would differ and the history
+probe would split $S$. Conversely
+if this condition holds, any
+probe returning a name throughout
+$S$ cannot encounter a stop of
+$x$ and must have a common reply.
+Thus if $x\notin S$ and $S$ is
+not split, $x$ must have at least
+two stops. No stop would force
+$S=\{x\}$, and a member stopped
+at the only stop would equal $x$.
+
+Equivalently, take the intersection
+of the positive inside tables
+of the members of $S$. No probe
+splits $S$ exactly when this
+intersection is itself a
+denotable dark table. Indeed
+every callback at this level
+is a probe filled by $b,p$.
+Without a split, (MS3) with one
+name gives every common positive
+at $x$, and the converse follows
+by order. With a split, filling
+all leaves of the splitting probe
+by $p$ gives a common positive
+and filling just any one never
+does. No dark term can have
+that behaviour, since its reply
+before filling must be one
+fixed name or $b$.
+
+\paragraph{A bound for the first pass.}
+In a nonempty solvable list
+let $\mathcal D\subseteq\mathcal R_m$
+be the distinct shifts. For
+$x\in\mathcal E_m$ put
+$n_x=|\{d\in\mathcal D:x<d\}|$.
+In the refined first pass,
+Theorem~\ref{thm:antichain},
+one may instead use
+\[
+  \boxed{\quad r+\sum_{x\ \mathrm{with\ at\ least\ two\ stops}}
+               \max(0,n_x-1)\quad}                           \tag{MS4}
+\]
+bounded operations per path.
+One can restrict the sum to
+meets of subfamilies of
+$\mathcal D$ without a
+splitting probe. For the
+original Proposition~\ref{prop:tree}
+the same assertion holds with
+all meets allowed and $x\le d$
+in place of $x<d$.
+In either case take the smaller
+of the applicable bounds for
+the chosen operation.
+
+\emph{Proof.}
+At a charge take the blocked
+list of the corresponding proof.
+Let $S$ consist of its represented
+shifts, including those represented
+only inside. It has no total
+split. Put $x=\bigwedge S$.
+The common address ending at $s$
+in the proof exists already in
+the free dark tree $T_x$.
+To prove this claim, take in turn
+each position of that address.
+In the one written $M$ put the
+projections of all earlier
+positions and give every remaining
+variable a constant at its own
+new name. The variables here
+include \emph{all} older slots
+and the formal slots, with the
+edited arities where applicable.
+Only $Y,b$ and ground names
+remain. The blocked-list argument
+returns the name of the indicated
+position on every member of $S$.
+By (MS3) it returns that name
+also on $x$. Starting at the
+root, this proves the address
+claim by induction. We have
+only used $x$ on a dark tree,
+without assuming a successful
+before request of that class.
+
+In the refined proof $x$ cannot
+itself be in $S$. Otherwise
+$S$ has just one minimal class,
+whereas the first literal ends
+on the two readings require two
+different minimal classes.
+For detail, on each of the
+two readings all rows follow
+the same choices until the first
+literal end on that reading,
+by the blocked-column argument
+and the two-ends property
+\eqref{eq:twoends}. If a class
+$d$ ends there, any represented
+class below it ends there too.
+Its tree can only cut earlier,
+and the common choices exclude
+an earlier cut. At one class
+every row in the blocked list
+would end there together.
+A represented $x$ would therefore
+end on both readings, contrary
+to \eqref{eq:twoends}.
+Thus $x$ has at least two stops
+and all of $S$ lies strictly
+above it. In the original proof
+just use weak inequality.
+
+Use the old replay on the
+retained block. It is valid now
+on \emph{all} the indicated $d$
+above $x$, since $T_d$ extends
+$T_x$ along the common address.
+To spell out this enlargement,
+the tree extension follows by
+the root and projection tests
+of Lemma~\ref{lem:commonleaf}
+on $x,d$. For a row at $d$
+that took a quiet continuation
+at this charge, every local value
+on that before continuation is
+a projection or a miss. Indeed
+the root has no locals and a
+continuing before child at each
+of the four first-pass rules
+receives only a quiet tuple, also
+after a successful split. Older
+entries are retained. The head
+supplying the source instead
+sends only inside requirements
+for that row. Thus by induction
+no active row carries a before
+constant hit in any of these
+columns. The statement includes
+the new tuple of the charged
+call. A row inside may carry
+a constant hit, which is exactly
+the $p$ outcome below. It follows
+that the quiet hit must either
+take the address
+through $s$ or project out of it.
+It cannot miss on the prefix.
+The common leaf at $d$ fixes
+the returned hole for its active
+requests. For an inside positive
+of that same $M$, a miss on the
+address before departure would
+contradict its hit. Thus the
+replay yields $p$ or a hole.
+Subsequent rows retain just
+these old columns, also through
+a shift of the quiet values.
+These facts use no membership
+of $d$ in the old blocked list.
+
+Here is the invariant in detail.
+The charge belongs to an entire
+call of the first pass. The
+blocked list only witnesses why
+the query failed. It does not
+replace the list of rows at the
+call. At that call take
+\emph{every} class in the stated
+range, including an active
+class absent from the witness.
+\begin{itemize}
+\item All active requests there
+receive their old entries and
+the actual quiet tuple at the
+retained block. Record the
+common hole just proved for
+each such class. Inactive classes
+get a fixed sentinel in this
+record, which is never revised.
+Every inside row sent down,
+even for an inactive class,
+is an actual positive of this
+$M$ on the retained entries.
+It therefore gives a hole or
+$p$ on replay. A class with
+no current row has no such
+obligation.
+\item On a continuation the old
+entries remain. A common-label
+edit at a later head changes
+its own new block, leaving
+these entries alone. Shifting
+a quiet tuple retains projections
+and misses exactly, so the
+same hole is selected. An
+inside continuation of an inside
+row keeps even its old pins.
+Thus its old replay answer
+is unchanged.
+\item A strict loss can drop
+a before row. A split can
+restrict it to one child and
+copy its shifted entries to
+other inside children. New
+inside positives are tests of
+the \emph{new} slots, with all
+old entries inherited as above.
+This remains true for a restart
+in an auxiliary argument.
+Such a call may change which
+new tests are needed but the
+first pass does not reassign
+an old block there. No inside
+row produces a before row and
+no new class is created. These
+are the inheritance rules proved
+in \sect{sec:budget}, applied
+before making any second-pass
+replacement.
+\end{itemize}
+Induction down the chosen path
+therefore gives two statements
+until its end. Each surviving
+active class in range has the
+actual recorded hole. Every
+inherited inside row in range
+gives a hole or $p$, irrespective
+of its class record. In particular
+the sentinel never stands for an
+answer on a row being tested.
+
+For each fixed $x$, partition
+these $d$ by their past replay
+answers at charges with this
+$x$, using the sentinel only
+as just specified.
+At a later charge for $x$ the
+whole new blocked list is in
+this same range of $d$. In each
+old replay all its rows must
+therefore agree on a single hole.
+In fact no row can miss at the
+first column, so the blocked-list
+condition forces one unanimous
+projection. Repeat until they
+all leave together. The two
+currently separated classes are
+still active and hence have
+only actual records. They were
+in the same part and now select
+different holes. Thus there are
+at most $n_x-1$ such charges
+when $n_x>0$, and none otherwise.
+Strict losses still cost at most
+$r$. This proves (MS4).
+
+A useful feature of this argument
+is that no graph computation is
+needed. For a graph refinement
+one can start each partition at
+the graph components restricted
+to its indicated $d$'s, using
+the same edge witnesses as in
+\sect{sec:antichain}. The address
+proof also works when first
+literal ends differ after the
+fork. It only uses the common
+prefix through $s$.
+
+\paragraph{Evaluating the bounds.}
+The following eight counts suffice.
+On any ordered set in (MS1)
+write $N$ for its size, $T$ for
+its number of total elements,
+$A$ for the number of ordered
+pairs $x\le d$, and $B$ for
+the number of those with $d$
+total. Write $N_1,A_1,B_1$
+for the corresponding counts
+requiring exactly one stop in
+the element for $N_1$ and in
+the lower member of the pair
+for $A_1,B_1$.
+Finally let $J$ count those
+answering $p$ on one fixed
+tuple of full inputs, giving
+$p$ also to every ground name.
+
+To take a power of exponent
+$k\ge1$ in (MS1) raise each of
+$N,T,A,B$ to that power.
+Multiply $N_1,A_1,B_1$ by
+$kT^{k-1}$. Indeed all but one
+factor must be total below,
+and such an element has only
+itself above it. For $J$ use
+$JN^{k-1}$. Here a power is the
+tuple of choices after a question.
+The given full input chooses one
+coordinate with a full residual
+tuple there, including at the
+very first slot of the probe.
+The count is independent
+of that slot by induction,
+and the other coordinates are
+free.
+
+For the first line of (MS1)
+first sum the count vectors
+of the powers and add
+\[
+                   (a,a,a,a,0,0,0,a).
+\]
+Call the first two results
+$n,t$. Then add
+\[
+                (1,0,n+1,t,1,n+1,t,0)
+\]
+for the new least element.
+It stops once and has every
+element above it. This proves
+all the recursions, including
+the independence of the full
+input in (MS2).
+
+Use the final values on
+$\mathcal E_m$. Write $R=N-T$.
+The two counts of (MS2) are
+$N-J$ and $R$. In (MS4) take
+$\mathcal D=\mathcal R_m$.
+This maximizes the displayed
+expression without exclusions,
+by (MS2) and monotonicity.
+The resulting first-pass bound is
+\[
+           R+(A-B)-(A_1-B_1)-2(R-N_1).                        \tag{MS5}
+\]
+Indeed $A-B$ counts the weak pairs
+with nontotal upper member.
+Throw away the one-stop lower
+members. For each of the
+remaining $R-N_1$ lower members
+remove equality and subtract
+one for the initial part.
+Each has at least one proper
+nontotal extension since we can
+fill one stop totally and leave
+another stop. This explains why
+there is no truncation left.
+The original pass gives the
+simpler bound $A-B$.
+
+For $m=1,2$ the triples of
+one-call counts, unrestricted
+shift counts and (MS5) are
+$(1,1,1)$ and $(85,145,920)$.
+The known absence of exposed
+stops improves the last bound
+at two slots. For $m=3$ the
+same three numbers are
+\[
+\begin{array}{r}
+204303685314405120155313331429953\\
+1209963883550693063974656340827745\\
+367929686029345974245500067076172960455594
+\end{array}
+\]
+so the new count is less than
+$3.68\cdot10^{41}$. The crude
+subset estimate in
+Proposition~\ref{prop:tree}
+was exponential even in the
+second number. In general (MS5)
+is at most $R(R+1)/2$, by counting
+weak pairs. This only bounds the
+exceptional operations. Ordinary
+intervals still need a separate
+bound before we can estimate the
+depth of an answer.
+
+\paragraph{A direct test for the inside questions.}
+Consider the fixed questions
+of \sect{sec:sides} with just
+one productive dark $Y$ besides
+first-order parameters, of
+arbitrary arities including zero.
+The parameters and ground holes
+can have any inside assignments.
+In particular they may supply
+the hit $p$. Give the holes the
+single-pin assignments for the
+requested selections, as in
+that section. Discard tests
+having no requirement. With
+$q'\ge1$ remaining rows it suffices
+to search bodies using at most
+\[
+                        \min(q'-1,\mathcal C_m)                 \tag{MS6}
+\]
+calls of $Y$ on each path.
+One can also avoid repetition
+of any first-order parameter
+along a path in these bodies.
+This is a direct alternative
+for these particular questions
+to the projection decision used
+earlier.
+
+Use the following two moves on
+a nonempty current list.
+\begin{enumerate}
+\item Test a first-order parameter
+with no misses if this finishes
+a row by $p$ or gives at least
+two projection directions. Use
+a child per direction, omitting
+rows already finished. This
+includes the ground case.
+\item Use a splitting probe on
+the dark shifts, with its leaf
+names as holes for the children.
+Each row goes to its selected
+leaf. No later child needs the
+probe's slots.
+\end{enumerate}
+Use $b$ on an empty list. Either
+move strictly shortens every
+nonempty continuation and any
+original solution would still
+solve each smaller list. Thus
+there is no need to backtrack
+among moves. If there is no
+move, every parameter has a
+miss somewhere or is a unanimous
+projection. The dark shifts
+have no splitting probe.
+
+In this last situation any
+body avoiding $b$ throughout,
+even with extra fresh ground
+names, must return a common
+extra name. To verify this,
+induct on call nesting, then
+on body size. A parameter head
+with no miss follows one fixed
+child, and a ground parameter
+without a miss would be a move.
+The case of $Y$ uses exactly
+the inspection proof of (MS3)
+on the current rows, omitting
+the meet itself. After closing
+the parameters the specialized
+trees may also have $p$ leaves.
+At a common position the
+smaller written inspection still
+avoids $b$, so induction forces
+one extra name, precluding even
+a $p$ at this position. The
+argument ends as before. Here
+avoiding $b$ means only that
+the result on each row differs
+from $b$. There is no condition
+on discarded subterms or on
+parameters that the evaluation
+never reaches. With no extra
+names this proves impossibility.
+In particular a solvable
+singleton must already have
+a parameter or a hole giving
+$p$. A dark $Y$ could not
+supply it from misses and
+projections alone.
+
+A tested parameter in its child
+is now a unanimous projection.
+Every probe costs one call and
+goes to proper sublists, and
+none is needed on a singleton.
+Unused children take $b$. This
+gives the bound $q'-1$.
+For the bound by $\mathcal C_m$
+use splitting probes only up to
+the first difference of replies,
+beginning with the single hole.
+Such a difference exists if a
+probe splits. Until then expand
+the common reply at the slot
+used there by that probe.
+It cannot be a final hole of
+the probe, or it would be the
+common result. A miss would
+also persist. On a given path
+fix a row still present at
+its last probe step. These first
+differences therefore use distinct
+histories for this row, exactly
+as in the count for (RP1).
+Intervening parameter steps
+only restrict the list. This
+proves (MS6), which counts
+written calls even with
+arbitrary older slots in the
+original question.
+
+\paragraph{Sharpness of the probe count.}
+Consider serial expressions
+built by the two kinds of tests
+above, allowing arbitrary partial
+probes, not necessarily stopped
+at the first difference. Take
+any number of first-order
+parameters. For $q'\ge1$ rows
+the exact worst finite minimum
+in this syntax is (MS6).
+Ground parameters suffice for
+the lower bound.
+
+Use the $\mathcal C_m$ histories
+and fixed rule of (RP3). In
+addition to the rows numbered
+$1,\ldots,\mathcal C_m$ take one
+final row always following that
+rule. At row $t$ keep earlier
+replies and put a miss at later
+histories. At history $t$
+itself, instead of the former
+hit, select an open position
+\emph{different} from the fixed
+reply. There are at least two
+positions after the first
+expansion. Put a stop after
+any further expansion of this
+alternative position. This is
+a productive dark table by (MS1).
+Give each row its own ground
+parameter, supplied by $p$ there
+and by $b$ on every other row.
+Thus a parameter alone works
+only after isolating its row.
+
+Start with the last
+$\min(q'-1,\mathcal C_m)$ numbered
+rows and the final row, repeating
+rows as needed. Suppose the
+remaining numbered rows start
+at $i$. If a probe has last
+fixed-rule history $j>i$,
+rows $i$ and $i+1$ are
+both present. Their designated
+first slots differ. Pick the
+one of these rows, say $t$,
+whose first slot differs from
+the probe root. Its play
+cannot reach its special
+choice at all. It follows
+the fixed rule until the first
+history numbered above $t$,
+where it misses. That history
+exists since $j\ge t$ and
+$j=t$ would require the same
+first slot. This reasoning
+allows the other row to go
+to an unexpanded leaf. If $j<i$
+or there is no expansion, the
+probe gains nothing. With $j=i$
+only row $i$ can give a different
+reply. The partial probe expanding
+just the history $i$ makes that
+difference visible, with every
+position still open after that
+history filled by a separate
+hole. Thus all these serial
+steps are possible and required
+along the branch of the final
+row. The one-slot case uses
+just the one nonempty history.
+This proves sharpness.
+
+Even with interleaving, identifying
+all $T$ total shifts requires at
+least
+\[
+                  \left\lceil(\log_2 T)/m\right\rceil        \tag{MS7}
+\]
+calls on a branch. Again give
+each its own positive ground
+parameter. Distinct total shifts
+can always be separated, even in
+a larger set of total shifts.
+Take the history of a first
+difference of the two, using the
+associated partial probe.
+No total shift can stop and
+the two replies differ. This
+gives a serial solution by
+recursion. Conversely, leave
+the ground parameters free.
+A successful answer must return
+a different ground name on each
+row. Pull out a length-$d$
+prefix as in \sect{sec:depth},
+with those ground names allowed
+as extra leaves. The same proof
+applies since they have no
+arguments. After pruning there
+are at most $2^{md}$ leaves,
+and no supplied shift can
+introduce a ground name. This
+proves (MS7). For two slots
+$T=144$ gives at least four
+calls, and at three slots
+$2^{107}<T<2^{108}$ gives at
+least $36$. These are inside
+tests with extra parameters.
+They do not give the same
+lower bounds on $\Delta_m$
+without the parameters.
+
+\subsubsection*{Serial answers under an order assumption}
+\label{sec:orderbefore}
+
+We now bound the depth of the
+\emph{answer} for a class allowing
+all the guards and both arguments.
+The order needed here is stronger
+than the order used in (MS1).
+
+\paragraph{Theorem.}
+Let the actual before supplies be
+$u_1,\ldots,u_q$ and their erasures
+$e_i=u_i^-$. Assume, after reordering,
+\[
+                     e_1\le_0\cdots\le_0 e_q.                 \tag{OC1}
+\]
+Thus we test these dark terms even
+on callbacks that can use $g$.
+By definition $\le_0$ includes
+the later tests, so (OC1) also
+orders the shifts under $\le_1$.
+Let $r$ count the distinct
+\emph{inside} shifts, as before.
+If any answer exists there is
+one serial answer with at most
+$r$ calls on a path. Among
+solvable lists of at most $q$
+requests satisfying (OC1) the
+exact worst finite \emph{serial}
+minimum is
+\[
+                         \min(q,\mathcal C_m).                \tag{OC2}
+\]
+In particular this gives an
+upper bound on the ordinary
+minimum $\delta_m$. We will give
+a three-row counterexample to
+the serial conclusion if only
+$e_1\le_1\cdots\le_1 e_q$ is required.
+
+As in (RP1), a serial step tests
+a probe and puts a fresh answer
+at each hole, without access to
+that probe's slots. On a given
+row the open result with the leaf
+names still free is a name, a hit
+or a miss. In the last two cases
+its before outcome is independent
+of all ground fillings. Indeed
+a guard either returns its own
+new argument or fails independently
+of every older ground term.
+Since the shifts are ordered, if
+a row returns a name every later
+row returns that same name, by
+the single-pin test. So it suffices
+to find a probe hitting on a
+nonempty initial segment and
+passing to a leaf on all later
+rows. Call such a probe a step.
+A step does not separate rows
+of equal shift between the hit
+and the continuation.
+
+\paragraph{A quiet tuple for a fixed tree.}
+Here is the form of the sparse
+argument we will need. Let $e$
+be one dark before supply and
+$T$ one reduced tree over the
+$m$ slots, with unlabelled holes.
+Say $e$ passes $T$ if $e(T[p])$
+hits inside. Equivalently
+$e(T[\omega])$ hits before, by
+substitution in the open result
+over one ground name. When this
+holds there is a tuple $\xi$
+of projections and misses with
+the following properties.
+\begin{enumerate}
+\item $T$ on $\xi$ reaches a
+literal hole, without a miss
+at a slot.
+\item For every before callback
+$F$ whose shift is $T[b]$, a
+hit of $e(F)$ implies a hit of
+$F(\xi)$.
+\item For every before $Z$ whose
+shift extends $T[b]$, a hit of
+$Z(\xi)$ implies a hit of $e(Z)$.
+\end{enumerate}
+
+To prove this fix the long form
+of $e$, regarding each use of
+its callback as a separate
+occurrence. Apply it first to
+$T[\omega]$. Keep that callback
+only at the occurrence supplying
+the hit, and erase the others,
+as in Lemma~\ref{lem:sparse}.
+Take the quiet tuple there,
+normalizing the arguments with
+all other occurrences supplied
+$T[b]$ and setting the surrounding
+ground variables to $b$. The
+selected subterm must hit at
+this tuple. This gives the first
+property. For $F$ as in the
+second, the supplying occurrence
+must be the same by
+Lemma~\ref{lem:onesite} on the
+independently named occurrences.
+More explicitly, number the
+callback heads of the body of
+$e$ in its long form, including
+those in the arguments of other
+heads. Write a different formal
+name $c_j$ at each head. This
+one ground expression over $b$
+and the $c_j$ is fixed in the two
+trials. In one trial substitute
+$T[\omega]$ at every name, in
+the other $F$ at every name,
+freshening binders. The lists
+of dark values agree entry by
+entry. The lemma compares the
+index $j$ in this expression,
+regardless of how many residual
+copies either trial makes.
+After erasing every index other
+than $j$, the arguments at the
+written $j$ contain only erased
+heads, even when the containing
+term can later be copied.
+Erasing the others and restoring
+the very same $T[b]$ there is
+valid. The erased callbacks have
+order three, so agreement inside
+gives agreement of their dark
+terms before by Lemma~\ref{lem:erase}.
+Consequently the identical tuple
+works, giving the second property.
+For the third property the quiet
+hit suffices at the selected
+occurrence and the other occurrences
+require just the shifted positives
+of $T[b]$, by the sparse argument.
+This does not transfer an inside
+comparison to a before comparison
+at type $U_m$.
+
+For any before $F$ with shift
+$T[b]$, $e(F)$ can hit only if
+$e$ passes $T$. To see this,
+normalize $F$ with its slots free
+and prune. Replacing every ground
+leaf, including each guard, by
+$\omega$ can only improve it,
+with unchanged shift. The
+resulting tree is $T[\omega]$.
+For any actual $u$ with erasure
+$e$, passage of $T$ also implies
+that $u(T[b])$ misses, since with
+$z$ free $u(T[z])$ must return
+$z$. By Lemma~\ref{lem:origins},
+on a successful $u(F)$ exactly
+the following alternatives remain.
+\[
+ \begin{array}{c|l}
+ e\text{ passes }T & e(F)\text{ hits},\\
+ e\text{ does not pass }T & u(T[b])\text{ hits}.
+ \end{array}                                                    \tag{OC3}
+\]
+
+\paragraph{Extending a choice.}
+Suppose $e\le_0 e'$ and
+$T'$ extends $T$ at holes.
+Take $\xi$ as above for $e,T$.
+If $T'$ also reaches a literal
+hole at $\xi$, then $e'$ passes
+$T'$ and its corresponding
+quiet tuple $\xi'$ extends
+$\xi$, keeping every projection.
+Indeed put at each hole of $T'$
+a guard requiring exactly those
+projections. Its body starts
+from its own fresh ground name
+and for each prescribed slot
+wraps the current body in that
+slot, placing the body in the
+required arm and $b$ in the
+other. Use a constant identity
+guard if nothing is prescribed.
+Call the resulting callback $Z$.
+Then $Z(\xi)$ hits and $Z$ shifts
+to $T'[b]$. By the third property
+$e(Z)$ hits and by (OC1) so
+does $e'(Z)$. This last use
+is a \emph{before} comparison.
+Consequently $e'$ passes $T'$
+and $Z(\xi')$ hits by the
+second property. On a quiet
+assignment this forces all
+the prescribed projections.
+
+\paragraph{A slot reached before a guard.}
+Suppose $F$ is any before
+callback of shift $T[b]$.
+Follow a path in $T$ up to
+a slot $s$. Assign its earlier
+slots the path projections and
+$s$ the constant hit $E$. Then
+$F$ hits for every assignment
+to the other slots.
+
+Indeed normalize $F$ with all
+slots free. Above the first
+guard there are just slots,
+$b$ and whole applications
+of $g$. Cut every such
+application to $b$ and prune
+repeated tests. The resulting
+dark tree is exactly $T$ by
+the root test of
+Lemma~\ref{lem:commonleaf}.
+Lift the path back to the
+uncut tree. Induct down it,
+retaining the earlier assigned
+slots. A node removed by pruning
+has an assigned direction, so
+the before computation takes
+that very child. At a retained
+path node it takes the prescribed
+child. Neither $b$ nor a guard
+can intervene, since the cut
+tree would end there. At $s$
+the computation takes $E$ and
+discards both arguments.
+Any higher calls that duplicated
+a slot have already been
+normalized with the slots free.
+This proof only uses the path
+up to its first $s$.
+
+\paragraph{Finding a step.}
+Fix a nonempty solvable list.
+Suppose no step exists. Allow
+additional binary parameters in
+the answer. On each row give
+them before assignments subject
+to the following invariant for
+each column.
+\begin{itemize}
+\item Its shifts are nondecreasing
+down the list.
+\item It has a miss somewhere,
+or the whole column is the same
+projection.
+\end{itemize}
+Thus even constant hits are
+allowed before. They shift to
+misses. We claim no long body
+in this context can hit on
+every row. This suffices since
+the initial context has no
+such parameters.
+
+Induct on the size of the
+written body, keeping the same
+list. The spare fails. At a
+parameter head only a unanimous
+projection is possible, and
+its selected child contradicts
+induction. Take a head $Y$
+with argument $\lambda\vec f.M$.
+After supplying the old parameters
+and globals on row $i$, denote
+this argument by $F_i$, its
+shift by $T_i[b]$. The $T_i$
+form a chain under tree extension,
+by the invariant, (OC1) and the
+free-tree test in
+Lemma~\ref{lem:commonleaf}.
+A success at this head must
+satisfy (OC3) in each row.
+
+If $e_1$ does not pass $T_1$,
+take the first $j$ such that
+$e_j$ passes $T_j$. For $i<j$
+we have a hit at $u_i(T_i[b])$,
+hence at $u_i(T_j[b])$ by tree
+extension. For $i\ge j$ the
+probe $T_j$ passes, by order
+on shifts. This gives a step.
+If no $j$ exists, $T_q$ hits
+throughout, again giving a step.
+Thus $e_1$ passes $T_1$.
+
+Give the first row the quiet
+tuple $\xi$ for $e_1,T_1$ on
+the new parameters $\vec f$.
+Then $F_1(\xi)$ hits by (OC3)
+and the second property.
+Proceed in order down the rows.
+Keep the last row $k$ given a
+quiet tuple and its tuple $\xi$.
+On row $i>k$ follow $T_i$ using
+the projections of $\xi$.
+\begin{enumerate}
+\item If a slot is reached where
+$\xi$ misses, give it the constant
+hit on this row only, leaving
+the other entries of $\xi$ as
+they were. This gives a hit of
+$F_i$. This is the preceding
+path observation. The temporary
+value $E$ shifts to the same
+miss as the entry it replaces.
+Keep the stored $k,\xi$ unchanged.
+\item If a hole is reached, the
+extension argument applied to
+$e_k,T_k$ and $e_i,T_i$ gives
+passage and a quiet tuple
+extending $\xi$. By (OC3) and
+the second property $F_i$
+hits there. Assign that tuple
+and store it with index $i$.
+\end{enumerate}
+Each slot already projecting at
+the first row is unchanged. Every
+other one has a first-row miss,
+can temporarily hit, and after
+a projection is chosen keeps
+it for good. Thus both conditions
+of the invariant hold. Now
+$M$ hits on every row on the
+enlarged columns, contradicting
+induction. This proves existence
+of a step. The remaining suffix
+is solvable, so iteration gives
+the bound $r$.
+
+\paragraph{Sharp serial count.}
+In the finite ordered set
+$\mathcal E_m$ of (MS1), count
+all choices of a position in
+one member, counting separately
+in every branch, except for
+the initial forced choice of
+the root. Filling a stop by a
+nonstop increases this number
+strictly. The number is at most
+$\mathcal C_m$. Indeed each
+choice is at a nonempty history.
+At expansion number $i$ there
+are $m-k_i$ slots available
+if the position has depth $k_i$.
+Along a history the expanded
+nodes form part of a binary tree.
+Their depths in increasing order
+are at least
+$\lfloor\log_2 j\rfloor$ at
+index $j$. Thus the product of
+the first $i$ branching degrees
+is at most $p_i$ of (RP1).
+Starting with mass one and
+distributing equally at each
+branch gives at least $1/p_i$
+to each history of length $i$.
+There are at most $p_i$ of them.
+The count sums to the claimed
+bound. Every nontotal member
+has at least one stop, so has
+strictly fewer than $\mathcal C_m$
+choices by completing it. By
+(MS2), $r\le\mathcal C_m$.
+
+For attainment take the last
+$\min(q,\mathcal C_m)$ rows of
+(RP3). After erasure, moving
+from row $t$ to $t+1$ just
+extends a miss at history $t$
+by the fixed reply and its
+continuation, leaving all other
+earlier replies unchanged. This
+is a literal filling of a $b$
+in the constant-field recipe.
+In the syntax keeping every
+recursive call separate, all
+previous histories have the
+same subexpressions apart from
+this replacement. No earlier
+stop can hide $t$, since all
+proper prefixes occur earlier.
+The new expression dominates
+$b$ before and inside at every
+assignment. Substitution under
+the remaining binders by
+Lemma~\ref{lem:relation} gives
+the increase even on arbitrary
+before callbacks. Thus these
+rows satisfy (OC1).
+The serial lower proof starts
+unchanged at the first row of
+the suffix. This proves (OC2).
+For example at three slots
+the resulting sharp serial
+maximum is $69$, including
+arbitrary guarded inputs under
+(OC1). No corresponding equality
+with interleaving is implied.
+
+\paragraph{A counterexample for the inside order alone.}
+Here are three rows of ordinary
+minimum two, with strictly
+increasing shifts and no serial
+answer. Start with two names
+$A,B:U_2$. As before use
+$D=K_2 b$, $E=K_2\omega$ and
+$G_d(c)=K_2(g(\lambda p.c[d,K_2p]))$.
+In the following table each
+entry is the body of the supply
+with argument $c$.
+\[
+\begin{array}{c|l|l}
+ & A&B\\\hline
+ 1&c[L,D]& c[G_L(c),D]\\
+ 2&c[K_2(c[L,D]),R]&c[G_R(c),D]\\
+ 3&c[K_2(c[L,E]),R]&c[K_2(c[L,K_2(c[R,D])]),D].
+\end{array}                                                    \tag{OC4}
+\]
+The two shifts of $A$ in the
+last rows are equal. Both
+extend the first inside. At a
+first-slot root they give the
+same result as $c[L,D]$ by
+substitution and at the second
+slot the first row misses.
+Constant callbacks have the
+same result throughout. The
+extension is strict at
+$\lambda x\,y.y\,b\,p$.
+The shifts of $B$ in the first
+two rows are both $c[D,D]$.
+The last extends them strictly,
+for example at
+$\lambda z\,w.z\,p\,b$.
+But at
+$\lambda x\,y.g(\lambda v.x\,v\,b)$
+the first erased $A$ hits and
+the second misses. This is the
+distinction needed in (OC1).
+
+For a common solution take
+\[
+ A(\lambda x\,y.
+      B(\lambda z\,w.
+        z\,(x\,(w\,b\,b)\,b)\,
+          (y\,b\,(w\,b\,b)))) .                              \tag{OC5}
+\]
+The first guard receives its
+pin through $x=L$ and the
+second through $y=R$. In the
+last row the body under $A$
+reduces to $x\,(y\,b\,b)\,b$.
+The further call at $A$ gives
+$x=L,y=E$, hence the hit.
+The guard tests in rows one
+and two need different literal
+fields.
+
+Pack into one name at $U_3$
+by the supply
+\[
+ \lambda c.c\,
+   (K_2(A(\lambda x\,y.c\,L\,x\,y)))\,
+   (K_2(B(\lambda z\,w.c\,z\,L\,w)))\,D.                      \tag{OC6}
+\]
+To recover $A$ on $C$ use
+$Y(\lambda x\,y\,z.x\,(C\,y\,z)\,b)$.
+For $B$ use
+$Y(\lambda x\,y\,z.y\,(C\,x\,z)\,b)$.
+These are open conversions.
+Productivity is immediate.
+Inside order is preserved by
+substitution and the two
+recoveries witness strictness.
+
+After a first slot in a serial
+probe either $A$ or $B$ gets a
+two-slot probe, or the result
+misses. At $A$ the first row
+cannot hit. If it passes all
+three pass to the same leaf.
+At $B$ a useful probe for
+the full list must start at
+$z$ and use $w$ in
+both arms, one per guard.
+Indeed a missing $w$ on the
+chosen arm cannot return its
+fresh pin. With both present
+the last row reads the first
+arm and then the second, where
+it gives $D$ at $w$ and misses.
+An empty probe just passes
+everyone. Thus no first useful
+serial step exists and a single
+call cannot solve the list.
+The two recoveries in (OC5)
+give the matching upper bound.
+
+\paragraph{Minimum number of rows.}
+A singleton has a literal answer
+if soluble. For two requests
+the proof of
+Theorem~\ref{thm:twocalls}
+gives one literal tree,
+a literal separator with
+the individual literal answers
+at its two holes, or a literal
+directed edge with the other
+literal answer at its hole.
+In our language there is only
+the one global $Y$ besides
+$b$. The literal arguments use
+just their own slots, $b$ and
+the stated ground holes. Any
+$b$ leaf can be left as a
+hole filled by $b$.
+The fresh copies inserted at
+these holes use none of the
+outer slots. Thus all three
+constructions are serial.
+Thus three rows are necessary
+for the packed counterexample,
+even without assuming any
+order in this argument.
+For instance on rows 1 and 2
+test $B$ with $w$ in both arms
+of $z$. On either pair containing
+row 3 keep $w$ only in the arm
+required by the other row and
+put the singleton answer for
+row 3 at the remaining hole.
+The recoveries turn these into
+serial tests of the packed
+name since each adds only a
+leading slot with disjoint
+remaining slots and puts the
+same fresh answers at the holes.
+
+\paragraph{Finite checks of (MS) and (OC).}
+At two slots the
+\pinref{both_shift_counts.py}{shift tests} recover
+the $17$ inside tables at each
+root and all $289$ shifts.
+With one root fixed there are
+$65\,836$ nonempty families
+without a split out of
+$131\,071$. In every case the
+criterion by intersection agrees.
+For the
+\pinref{both_shift_serial.py}{serial examples} at one,
+two and three slots we normalize
+on all partial probes and check
+the first possible splits on
+every suffix. The three-slot
+tests use $70$ inside rows
+and $69$ before rows on $244$
+probes each.
+
+Erasing all $4\,177$ two-slot
+representatives gives $2\,469$
+dark classes when \emph{both}
+levels are tested. For each
+such class and each partial
+probe we test passage and read
+off each projection of the quiet
+tuple by a guard, one slot at a
+time. The $20\,733$ passing
+cases satisfy the three properties
+above on all $197$ before callback
+classes. Among $55\,109$ ordered
+pairs of dark classes including
+equality, all $479\,797$ required
+tuple extensions hold.
+
+For (OC6), the
+\pinref{both_guard_order.py}{order check}
+verifies that all $16\,430$ inside
+callbacks respect the two successive
+inequalities. There are $444$
+and $740$ strict witnesses.
+Of the $244$ partial probes,
+$207$ lose a row and $37$ pass
+all three to the same hole.
+The two-call term hits throughout.
+These are tests of the ordinary
+proofs, not an enumeration of
+all three-slot inputs.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 

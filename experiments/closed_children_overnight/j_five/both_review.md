@@ -45,6 +45,10 @@ gives **8,806** at three slots and **more than 207 · 2^576** at four.
 These are the strongest lower bounds here.
 For the input side, [all three-slot classes](#counting-all-inputs-with-three-slots)
 are now counted, including saved arguments.
+The [shift counts](#which-shifts-can-occur-together) give the largest
+sets of inside behaviours that one answer can cover.
+[Ordered inputs](#when-ordered-inputs-give-a-serial-answer) have
+a sharp serial bound even with general guards.
 [Choosing the order after binding](#choosing-the-order-after-binding)
 gives 6,853 at three slots and more than 2^578 at four.
 [Delayed switches and reuse](#delayed-switches-and-reuse)
@@ -562,7 +566,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=334)
+[same call minima in pure equations](order-five-j.pdf#page=345)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1290,6 +1294,50 @@ groups tables with the same counts, so it avoids enumerating the
 last column. The [typed tests](both_input_probes.py) include a
 control where deleting a repeated call loses the guard's new variable.
 
+## Which shifts can occur together?
+
+A shift records how an input acts inside an observer, where the
+only success is returning the fresh variable. Each shift can be
+described by [which part of a probe it inspects next](order-five-j.pdf#page=333).
+Call it total if it passes on every complete probe. A request
+with a total shift cannot succeed. All other shifts can occur
+**together** in one solvable list. Choosing different inputs
+with the same shifts can spoil solvability.
+
+| Maximum number of distinct shifts | One slot | Two slots | Three slots |
+| --- | ---: | ---: | ---: |
+| In a list solved by one call | 1 | 85 | 204303685314405120155313331429953 |
+| In any solvable list | 1 | 145 | 1209963883550693063974656340827745 |
+
+If no single probe separates a group, every common positive test
+also works on the [common part](order-five-j.pdf#page=335) of the
+shifts. This gives a [first pass bound](order-five-j.pdf#page=336)
+quadratic in the number of possible shifts. At three slots it
+bounds the exceptional operations by less than 3.68 · 10^41.
+It leaves the lengths of the intervening intervals open.
+The [inside questions](order-five-j.pdf#page=339) have a
+direct test with at most min(q′ − 1, C_m) calls on q′ rows.
+That count is sharp for tests made in sequence.
+
+## When ordered inputs give a serial answer
+
+Erase the observer from each input, putting the spare in its
+place. Suppose the results form a chain under **all** tests,
+including those that can still supply an observer in a callback.
+The [order theorem](order-five-j.pdf#page=340) then lets us use
+one probe at a time. Each step finishes an initial group and
+passes the other rows to the same continuation. For at most q
+rows the exact worst minimum in this serial syntax is min(q, C_m).
+At three slots this gives **69** with no restriction on the
+guards or saved arguments, subject to that order assumption.
+
+Ordering the shifts alone does not suffice.
+[Three ordered shifts](order-five-j.pdf#page=343) need precisely
+two interleaved calls and have no serial answer at any depth.
+The [row count is minimal](order-five-j.pdf#page=344).
+This separates the two order assumptions. The sharp general
+bound with interleaving remains open from three slots on.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1342,9 +1390,12 @@ python3 -B both_cut_orders.py
 python3 -B both_profiles.py
 python3 -B both_input_three.py
 python3 -B both_input_probes.py
+python3 -B both_shift_counts.py
+python3 -B both_shift_serial.py
+python3 -B both_guard_order.py
 ```
 
-[Checks at 1acc5b0](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/1acc5b0c0294c2c5af57b44c3a2cbea0bcbe9175) use the existing term constructors, type checker,
+[Checks at e1ccfe6](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e1ccfe6bc5f0b2ae2bb7ab71939e7aebdbb63bfa) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1370,6 +1421,9 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Shift counts](both_shift_counts.py) | All 289 two-slot shifts and 131,071 families after a fixed root. Checks the meet bound at two slots and evaluates it through four. |
+| [Serial probes](both_shift_serial.py) | All suffixes of the two serial lower examples through three slots. |
+| [Order and guards](both_guard_order.py) | 55,109 pairs at two slots. Three rows separating the orders at three slots, with all 16,430 inside callbacks. |
 | [Input profiles](both_profiles.py) | All 4,177 two-slot classes and 36 weighted sums. |
 | [Three-slot arithmetic](both_input_three.py) | Direct counts and a sum by word lengths for the same 123 field records, with and without dark hits. |
 | [Input tests](both_input_probes.py) | Shared terminals, 27 flag patterns, repeated calls, guards in both fields and 45,360 tests behind a literal projection. |
@@ -1947,6 +2001,27 @@ substitution in each of the four pairs of slot roots.
 A follow-up review asked for an explicit induction on all
 long-form heads in an active field. It now appears in (IP8).
 The claims are ordinary mathematics. No Lean check of this count.
+
+The clean Python 3.12.5 run at [e1ccfe6](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/e1ccfe6bc5f0b2ae2bb7ab71939e7aebdbb63bfa)
+checked all 4,177 two-slot inputs. The 2,469 dark tables at
+both levels yielded 289 distinct shifts. The intersection test
+agreed on all 131,071 nonempty families at one fixed root.
+The guard tests covered 20,733 passing combinations and 479,797
+extensions of the quiet assignments. At three slots the typed
+checks used all 244 probes on each of 70 inside and 69 before rows.
+For the counterexample, 444 and 740 of the 16,430 inside tests
+witnessed the two strict increases. Only 37 of 244 first probes
+kept all rows alive and every one returned the same leaf across
+the three rows. The two interleaved calls passed. These checks
+support ordinary proofs. No Lean check of these results.
+
+Two independent AI readers examined parts of (MS) and (OC).
+In response the proof now tracks projections at copied slots
+by address, checks the earlier entries of every continuing row
+and explains why reaching a slot in the erased tree lifts to a
+path before a guard. A separate replay of the packed example
+confirmed the three pairwise solutions and the failure of every
+first serial step on the full list.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
