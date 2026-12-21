@@ -278,6 +278,29 @@ def shortened():
     print('shortened words behind a literal', seen)
 
 
+def repeated():
+    """Only passes taking a constant field are erased in a Q word."""
+    tested = lost = 0
+    for level in range(2):
+        sample = ONE[level]
+        for c, m in product(sample, repeat=2):
+            for x in (b, p if level else HIT):
+                one = c(const(m(const(x))))
+                two_passes = c(const(m(const(c(const(x))))))
+                assert hit(one, level) == hit(two_passes, level)
+                tested += 1
+            # A new binder can instead be observed by a guard.
+            for d in range(2):
+                direct = c(lam([o, o], lambda *v: m(const(v[d]))))
+                blocked = c(lam([o, o], lambda *v: m(const(c(const(v[d]))))))
+                left, right = hit(direct, level), hit(blocked, level)
+                if left != right:
+                    assert not level and left and not right
+                    lost += 1
+    assert (tested, lost) == (234, 16)
+    print('constant word deletions, losses with a new variable', tested, lost)
+
+
 def example(field_index, literal_dir, j, d, w, mark, routes, mode, split=False):
     """F_i has one present B arm j. The opposite field is literal.
     routes[h] selects either arbitrary action or (e, word) at absent arm.
@@ -403,6 +426,7 @@ def prescribed():
 
 
 if __name__ == '__main__':
+    repeated()
     shared_end()
     check_exposed()
     prescribed()
