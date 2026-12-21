@@ -40,9 +40,11 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-[All three exits after packing](#all-three-exits-after-packing)
-give **4,095** at three slots and **2^576 − 1** at four.
+[Delayed switches and reuse](#delayed-switches-and-reuse)
+give **4,099** at three slots and **2^576 + 5** at four.
 These are the strongest lower bounds here.
+[All three exits after packing](#all-three-exits-after-packing)
+give 4,095 at three slots and 2^576 − 1 at four before the switches.
 [Two slots selected across branches](#two-slots-selected-across-branches)
 give 2,048 at three slots and 2^575 at four with two exits. Earlier
 [switches on a second arm](#switches-on-a-second-arm)
@@ -554,7 +556,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=302)
+[same call minima in pure equations](order-five-j.pdf#page=308)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1121,6 +1123,54 @@ through three names. The proof gives the lower bounds for
 arbitrary answers to these lists. The matching upper bound
 uses the stated family.
 
+## Delayed switches and reuse
+
+With both arguments available, an [explicit family](order-five-j.pdf#page=301)
+forces more calls than the three-exit examples above. For m ≥ 3 slots let
+
+- K = 2^(m − 2).
+- C(d) = 1 + K + … + K^(d − 1), with C(0) = 0.
+- D(n) be the first d with C(d) ≥ n.
+
+Use s of the B_m / 2 two-slot codes. Each code has a first
+and a second field. Choose n of the 2s − 1 fields other than
+the last code's second. The new list has minimum
+
+**4^s − 1 + D(n)** calls on a branch.
+
+| Slots | Names | Extra tests required | Extra calls | Exact minimum |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 2 | 3 | 2 | 17 |
+| 3 | 6 | 11 | 4 | 4,099 |
+| 4 | 288 | 575 | 6 | 2^576 + 5 |
+
+Why do eleven tests cost only four calls? On the three-slot
+example a call can expose one sequence of tests while finding
+its code and another after finding it. With four calls on a
+branch this allows 1 + 2 + 4 + 8 = 15 different letters. Three
+calls allow only seven.
+
+1. [Pack a sequence](order-five-j.pdf#page=301) by placing
+   earlier tests in the branches used to read the code. Each
+   test has a prescribed left child and continues on the right.
+2. [Bound the reuse](order-five-j.pdf#page=302). During the
+   right turns record which addresses the earlier blocks
+   are reading. Two visits with the same position and address
+   vector have the same first letter. The proof compares the
+   actual histories to account for different slot labels.
+3. [Delay each new test](order-five-j.pdf#page=304) until
+   after the last group. One request keeps the value from
+   its last call alive. The [switch comparison](order-five-j.pdf#page=304)
+   forces each chosen field to occur before that value returns.
+4. The [17-call example](order-five-j.pdf#page=306) shows
+   how a position can serve two different letters.
+   The [list checks](order-five-j.pdf#page=307) include all
+   42,648 rows at six names after opening the encoding.
+
+The [program](both_series.py) also checks typed equations and
+compares two evaluations of the first letters. This proves
+no upper bound of that size for arbitrary lists.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1167,9 +1217,10 @@ python3 -B both_vectors.py
 python3 -B both_codes.py
 python3 -B both_capacity.py
 python3 -B both_three_codes.py
+python3 -B both_series.py
 ```
 
-[Checks at 0b5793a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b5793a13592815313c451835ad3221d9540ff6b) use the existing term constructors, type checker,
+[Checks at 31b7bd4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/31b7bd43cb251375b4ba5e2c694d1cd9748c319b) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1195,6 +1246,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Delayed switches](both_series.py) | 42,648 rows on six decoded names. Four combined equations, 1,800 interleavings, ten counts and the open sequence of 575 tests. |
 | [Three exits after packing](both_three_codes.py) | 42,626 decoded rows with 22,192 reversed orders at 4,095 calls. Direct terms, observer sources and three combined equations through 63 calls. |
 | [Packing capacity](both_capacity.py) | All feasible arity multisets through three slots, with all full probes through four slots and a mixed example at four. |
 | [Codes on other branches](both_codes.py) | 6 + 288 open recoveries and 36 repeated-call examples. Three combined equations and all 21,500 sources with 11,264 reversed orders at 2,048 calls. |
@@ -1658,6 +1710,40 @@ the order use no saved argument. On the starred parent at
 exit 1 a demand for the opposite after the literal installs
 a dash and loses. Neither review found a counterexample
 under these conditions.
+
+The clean Python 3.12.5 run at [31b7bd4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/31b7bd43cb251375b4ba5e2c694d1cd9748c319b)
+checked the short encoder, the open sequence conversion, the
+examples for (SC3) and all the printed lists for (SC1) on
+separate names. The combined equations at three slots used
+4, 17 and 66 calls. At four slots the combined equation used
+17 calls. Each positive answer passed in both closed and open
+form. The omitted letter and spare controls failed. The budget
+was 36 million head steps per combined check. At 66 calls
+the slowest of the four took 12,751,117 steps.
+
+On a separate check, evaluating every branch of an open term
+exceeded the example normalizer's 200,000 steps. This was
+inconclusive. For the rightmost path in (SC3), the revised
+test uses direct head reduction on just that path. The limit
+of 250,000 steps on the first attempt was also insufficient
+at 576 letters. The completed run used two million as a cap.
+It agreed with the independent scan on all ten displayed
+sizes and 1,800 generated interleavings with seed 2317. The
+full normal form also agreed on the two repeated-code tests.
+These are checks of the argument. There was no Lean run.
+
+Two independent AI reviews challenged (SC3) and the bridge
+from Switch to Stop. The revision now compares the cursor,
+partial codes and visited fields at equal steps from the
+last reset. It spells out the induction after changing a
+turn, including off-path records. A retained right projection
+uses the current right subtree, so it cannot return to a
+saved side branch. A review questioned treating `r-` as
+a call. The definition and implementation both use `c[R,D]`
+in first-field order. The projection is the installed field.
+The reviewers checked the revised arguments and found no
+counterhistory. I added their requested details on the next
+unread address, the full spine and the actual right argument.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

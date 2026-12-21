@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0b5793a13592815313c451835ad3221d9540ff6b/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/31b7bd43cb251375b4ba5e2c694d1cd9748c319b/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -54,8 +54,8 @@ paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With three
-binary slots we force $4\,095$ calls on a branch,
-and with four at least $2^{576}-1$. We classify all two-slot inputs. Six calls
+binary slots we force $4\,099$ calls on a branch,
+and with four at least $2^{576}+5$. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,7 +9234,7 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
-  2^{\mathcal B_m}-1\le\Delta_m\le H(U_m\to o)-1
+  2^{\mathcal B_m}-1+D(\mathcal B_m-1)\le\Delta_m\le H(U_m\to o)-1
  \quad(m\ge3).
 \]
 Here $\mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j}$.
@@ -9263,9 +9263,9 @@ $67$ and $16\,777\,237$ at three and four slots.
 In (W3)--(W4) a further request on each
 switch and a common test on the last group
 raise these to $68$ and $16\,777\,238$.
-The strongest bound uses the codes
-of (BC1)--(BC2) with the order argument
-of (TC1)--(TC2). The upper bound still
+For the codes in (BC1) and (TC1)
+use delayed switches in (SC1), with
+$D$ as defined there. The upper bound
 uses the general word argument. At two slots
 we prove the sharp result
 \[
@@ -32141,6 +32141,803 @@ of the construction. The general
 lower bound uses (TC3), and there
 is no corresponding general upper
 bound of this size here.
+
+\subsubsection*{How many different tests can a restart expose?}
+\label{sec:shortcodes}
+
+The rightmost leaf after (TC1) can
+carry further requirements. Simply
+adding the number of these requirements
+to (TC1) would overcount. We give
+an exact calculation of the reuse
+at this leaf, including its effect
+on the minimum for the entire list.
+
+\paragraph{Theorem.}
+For $m\ge3$ put
+\[
+ K=2^{m-2},\qquad C(d)=\sum_{j=0}^{d-1}K^j,\qquad
+       D(n)=\min\{d\ge0:C(d)\ge n\}.
+\]
+In particular $C(0)=0$ and $D(n)=
+\lceil\log_K(1+(K-1)n)\rceil$.
+For any $1\le s\le \mathcal B_m/2$
+and $0\le n\le2s-1$ there is an
+explicit list with minimum
+\[
+                   4^s-1+D(n).                              \tag{SC1}
+\]
+Taking $s$ and $n$ maximal gives
+\[
+             \boxed{\Delta_m\ge
+             2^{\mathcal B_m}-1+D(\mathcal B_m-1)}.           \tag{SC2}
+\]
+With three slots $C(3)=7$, $C(4)=15$
+and the new minimum is $4\,099$.
+With four slots $C(5)=341$, $C(6)=1\,365$
+and the new minimum is $2^{576}+5$.
+Again minimality is for the indicated
+lists. The theorem leaves open how
+large the minimum can be for arbitrary
+lists.
+
+\paragraph{Short questions.}
+Keep the codes for $A_0,\ldots,A_{s-1}$
+from (BC3). Modify the encoder
+$\mathcal E$ only by omitting the
+questions at depth $m-1$. At this
+depth the one remaining label on
+each path is determined. Indeed
+the ancestor labels on that path
+leave just one unused index. At
+the blank and below it no answers
+are required. Hence any two distinct
+codes still differ on a question.
+Ask for the nonblank labels that
+remain by levels,
+left to right. Thus the last $K-1$
+questions are at the length-$(m-2)$
+addresses other than the blank.
+The final action uses the blank
+address $R^{m-2}$ exactly as before.
+Call this open encoder $\mathcal E_0$.
+Its choices, productivity, open
+recovery (BC4), closure invariant,
+and (TC3) are unchanged. In
+particular all the bounds in
+(TC4)--(TC6) apply to the list
+built using $\mathcal E_0$.
+The number of fields and all their
+types are the same.
+
+\paragraph{Packing tests in sequence.}
+Use one letter $aX$ or $aY$ to
+specify a test
+\[
+ A_a(\lambda x\,y.x\,H\,N)
+ \quad\text{or}\quad
+ A_a(\lambda x\,y.y\,H\,N).
+\]
+Here $H$ is its own prescribed
+left child, $N$ is the rest of the
+sequence, and the final right child
+is a prescribed term $Z$. Assume
+$H,Z$ use no fields introduced in
+the sequence and have no packed
+calls. They can use arbitrary older
+variables. Use fresh binders.
+We claim that any ordered sequence
+of length at most $C(d)$ can be
+obtained with at most $d$ packed
+calls on a branch, by open conversion
+after putting $\mathcal E_0$ for $Y$.
+
+For an empty sequence use $Z$.
+Otherwise take one letter as pivot
+and partition the rest into $K$
+consecutive pieces of length at
+most $C(d-1)$, with the pivot
+immediately before the last piece.
+For example fill the first $K-1$
+pieces in order, always leaving
+at least one letter for the pivot.
+This works by $C(d)=1+K C(d-1)$.
+Apply $Y$ to the following callback.
+Follow the pivot's code down to
+depth $m-2$, using the specified
+labels of its complete tree.
+\begin{itemize}
+\item At the first $K-1$ addresses
+of this depth insert the inductive
+answers for the first $K-1$ pieces.
+End the piece at address $v$ with
+$[f_h]$, where $h$ is the code's
+label at $v$ and $f_h$ is that
+field of the outer callback.
+\item At the blank use the pivot's
+test field with its left child,
+and on the right put the inductive
+answer for the last piece ending at
+$Z$. Use the two remaining fields
+in the order of (BC3).
+\end{itemize}
+An earlier question descends by
+projections and discards both
+children at the prescribed label,
+so does not enter any piece. At a
+question of depth $m-2$ the
+induction hypothesis gives the
+piece followed by $[f_h]$. Here
+$f_h$ is the binary constant with
+the next question or the completion
+as its body. Thus substitution
+puts the next step exactly at the
+end of this piece, with all earlier
+left children kept. This uses the
+open induction hypothesis on the
+endpoint, with no evaluation of
+those children. More precisely keep
+each endpoint as a fresh free ground
+variable in the induction. First
+prove the equality with the new
+binders fresh also for the older
+parameters. Then substitute the
+endpoint by capture-free congruence
+in the context of those parameters.
+This allows $[f_h]$ under the
+outer callback even when its
+value uses that callback again.
+At completion we get
+the pivot itself and the last piece
+by (BC3). This proves the claimed
+conversion. All $K$ recursive answers
+are in different branches, so their
+costs take a maximum.
+
+For example with three slots the
+first two questions read the root
+and its left child. Three tests in
+order use two calls on a branch.
+Put the first test at the left child,
+ending with the required label
+there. The second test is the pivot
+on the right. Put the third at its
+right child. Opening the expression
+exposes all three in order. This
+works also for three different
+names.
+
+\paragraph{A bound on reuse.}
+Return to an arbitrary packed uniform
+prefix. Number its physical blocks
+$1,\ldots,d$. Open it on the free
+names using $\mathcal E_0$ and use
+the preorder and pruning of (BC5).
+On the rightmost path count only
+the first test of each exposed pair.
+Give this test the letter consisting
+of its name and its chosen field
+$X$ or $Y$. Count different letters,
+not occurrences.
+
+Consider a part of this path where
+the tuples at physical positions
+$1,\ldots,h$ stay fixed in the
+opening calculation. Suppose these
+positions are still as they were
+at one installation which started
+the suffix $h+1,\ldots,d$ afresh.
+For $h=0$ use the initial state.
+Then for each $p>h$ the number
+of different letters at physical
+position $p$ on this part is at most
+\[
+                            K^{p-h-1}.                         \tag{SC3}
+\]
+In particular a physical block
+can have more than one such letter.
+
+\begin{proof}
+Follow the opening calculation in
+(BC5) with every free binary head
+taking the right child. Pulling out
+the binders leaves that very path,
+and pruning a repeated test on it
+retains its right child. A first
+test of a pair cannot be removed
+by this pruning. Here we are following
+the syntax of the open normal form.
+No actual supply for the separate
+names has yet been evaluated.
+
+At each counted visit of $p$ record
+one length-$(m-2)$ binary address
+for each $h<i<p$.
+\begin{itemize}
+\item If block $i$ has a question at
+address $v$, the next unread
+address in $\mathcal E_0$ for this
+block, take $v$ extended with
+right turns to length $m-2$.
+\item If it has completed, use
+$R^{m-2}$. Its path projections
+go right, and so do the two free
+heads when following this path.
+\end{itemize}
+A question has projections only
+on the path to its address. All
+other fields in the question are
+constants that end the path or
+start a new installation. Thus
+each tuple acts as a partial list
+of directions for scanning the
+original tree. For a completed
+tuple count every field as right.
+Two lists are compatible when they
+agree wherever both assign a
+direction. Equal recorded addresses
+alone would not suffice to prove
+this if the slot labels on their
+paths differed.
+
+Take any two counted visits at
+$p$ with the same vector of recorded
+addresses. We prove compatibility of
+their tuples for all $i<p$ by
+induction on $i$. It holds through
+$h$ by hypothesis. For the step
+at $i>h$ look back from each visit
+to the last installation at a
+position strictly below $i$, or
+to initialization if none. At that
+instant positions $i,\ldots,d$
+started with their first questions
+and the scan began at the root of
+the same written tree. The earlier
+tuples have since been fixed.
+Compare the two histories from
+these starts up to the end of the
+shorter one. At equal steps the
+cursor in the written tree agrees.
+For every block from $i$ on, the
+two records also agree in the
+following sense. They are at the
+same question with the same code
+so far, or have completed on the
+same name with the same placement
+of their two fields. Pair the new
+binders as they are made. Keep
+the set of their fields visited so
+far on this path. These sets agree
+too. The records need not agree
+at unequal steps, in particular
+at the ends of unequal histories.
+
+At the starts all suffix codes
+and visit sets are empty and both
+cursors are at the root.
+Given a question and its code, the
+projection template and next
+step at every index are fixed by
+the encoder. A stored callback is
+the one in the width lemma with
+the actual earlier tuples as
+parameters. There is no inspection
+of their bodies at an installation.
+Thus a suffix step gives the same
+child or the same new question,
+completion or failure, resetting
+precisely the same younger positions
+and their visit sets. A free field
+selects right and is marked visited.
+Only the path selected matters.
+The other child cannot write back
+a record. At a demand of
+an earlier field while both histories
+still continue, each history must use
+a direction. A constant would end it
+or give a later installation below
+$i$, contrary to the choice of
+start. The directions agree by the
+induction hypothesis. This proves
+the history comparison step by
+step, including every start at the
+root after a change in the suffix.
+
+In these histories the code of
+$i$ can only advance, since nothing
+below $i$ changes. Thus its two
+partial codes agree through the
+shorter one. If both tuples are
+questions, their addresses are
+prefixes of the same recorded
+address. Each label on the shorter
+path has already been asked for
+and is the same in both codes.
+Hence their common directions
+agree. This accounts for padding
+of different lengths. The longer
+path merely adds directions on
+indices unused on the shorter path.
+If one tuple has completed,
+the common recorded address is
+all right, so every direction in
+the other tuple is right as well.
+This proves the induction step.
+
+Apply the same history comparison
+now at $p$ itself. Neither history
+has a reset below $p$ after its
+chosen start. The block at $p$
+can therefore complete only once
+there. Both visits are to a first
+free head of that block. By the
+equal-step assertion, at the end
+of the shorter history both have
+already reached such a head, at
+the same cursor with the same
+previously empty visit set. The
+longer history cannot have a
+second first head there. Thus they
+use the same field of the same
+name. Thus the padded vectors
+give agreement of path labels
+on common question prefixes and
+of first-visit status at the
+compared head, as required. There
+are only $K^{p-h-1}$ vectors, giving
+(SC3).
+\end{proof}
+
+A convenient way to obtain this
+fixed prefix is to require use of
+the same exposed pair at $h$
+at both ends of a path. At its
+exposure all positions above $h$
+restart. A subsequent installation
+at or below $h$ would erase that
+pair permanently by the closure
+invariant. Thus between the two
+uses the hypothesis of (SC3)
+holds. Summing (SC3) gives at most
+$C(d-h)$ different letters at
+positions above $h$ there. It
+does not limit how often one
+letter can occur.
+
+\paragraph{Requiring later tests.}
+Let $e=s-1$. Start with (TC1)
+using the short encoder. Write
+$i_a,q_a,k_a$ as in (TC4).
+Take any $n$ different letters from
+\[
+  0X,0Y,\ldots,(e-1)X,(e-1)Y,eX .
+\]
+When $e=0$ only $0X$ is available.
+Use the following additional rows,
+each wrapped in $\mathcal E_0$.
+
+\begin{description}
+\item[Stop.] At $e$ take
+$(r\text{-},!r)$. At all other
+names use strict mismatch.
+\item[Switch.] For each chosen
+letter at $a$ take the corresponding
+row of (Q5) there, using strict
+mismatch at all other names, including
+later ones. The two choices are
+\[
+    aX:\ (l!r,r\text{-}),\qquad
+    aY:\ ({+}rr,l!r).
+\]
+\item[Delay.] For each chosen
+letter at $a<e$ use $({+}rr,{+}ll)$
+at $e$. At $a$ take $(!r,{+}rr)$
+for $aX$ or $({+}rr,!r)$ for
+$aY$. On every other name take
+$({+}rr,{+}rr)$.
+\end{description}
+
+\paragraph{Lower bound.}
+Use the pruned open answer and
+write $h=\rho(k_e)$. By (TC4)--(TC6)
+$h\ge4^s-1$. On stop the written
+rightmost path must include
+\[
+              x_{i_e},\quad y_{k_e},\quad x_{k_e}
+                                                               \tag{SC4}
+\]
+in this order. Indeed $x_{i_e}$
+takes the right turn and disables
+its mate. At $y_{k_e}$ there is
+a guard with right turn. The only
+possible return is at $x_{k_e}$.
+Until then all other first tests
+go right or fail and no other
+mate can intervene. In particular
+there can be no further fresh
+$y$ of name $e$. This uses the
+initial path lemma, with no switch
+or save on stop.
+
+For $a<e$ delay forbids any
+repetition of its specified first
+letter in a fresh block before
+$y_{k_e}$. Indeed the first test
+of that letter at $i_a$ or $k_a$
+guards and goes right. There can
+be no earlier return at its mate
+by stop. In fact up to $y_{k_e}$
+the written path contains no mate
+at all. The $+rr$ calls therefore
+show only their first right.
+The $+ll$ for the last $y$ has
+not yet been used. No reading
+saves an argument. Thus by the
+initial path lemma delay follows
+that same prefix up to any first
+repetition, which would give a
+second guard. A repeated first $eX$
+before $y_{k_e}$ is already excluded
+by (TC4)'s comparison on 6.
+
+We claim that the switch for each
+chosen letter forces a fresh first
+of that letter strictly between
+$y_{k_e}$ and $x_{k_e}$ in (SC4).
+We give the replay details since
+(TC3) cannot simply be applied
+through a switch.
+
+For $aX$ take the detour to
+$x_{i_a}=L,y_{q_a}=R$. Rows
+2 and 4 force $y_{i_a}$ as the
+next test of this name. At any
+other name a mate would lose on
+the switch and a first goes right.
+Thus $y_{i_a}$ is reached. There
+the reading $l!r$ installs its
+pin on $y_{i_a}$ and changes
+$x_{i_a}$ to right. In particular
+a previous test at $q_a<i_a$
+can have reset $i_a$ on the
+way to this demand. It is the
+current creation that changes.
+The record at $q_a$ if retained
+has $y$ right and $x$ dead.
+
+For $aY$ take $x_{i_a}=R$ and
+$y_{k_a}=L$. Rows 6 and 8 force
+$y_{i_a}$ next at this name.
+A fresh $x$ or $x_{k_a}$ loses
+on 6, and a fresh $y$ loses on
+8. Other names go right or fail
+on the switch. On 8 and the switch
+$y_{i_a}$ goes right. Until
+$x_{k_a}$ any new first $y$
+would repeat the guard on 8.
+A fresh $x$ and its mate can
+only go right under $+rr$.
+Row 8 must return at $x_{k_a}$,
+and the switch therefore reaches
+that demand too. It now installs
+the pin at $x_{k_a}$ and changes
+$y_{k_a}$ to right.
+
+\emph{The same written path.}
+Fix one selected letter $w$.
+Write $j=i_a$ for $w=aX$ and
+$j=k_a$ for $w=aY$. Use the
+preorder indices throughout
+this comparison. Let $P$ be
+the written path of stop through
+$x_{k_e}$. Up to but excluding
+this last test it contains at
+most one field per block.
+The changed field at $j$ is
+on $P$, and $j\ne k_e$. Indeed
+the comparison before (TC4) used
+rows 1 and 7 for \emph{each} name
+in order. Hence the prefix up
+to $y_{k_e}$ in (SC4) includes
+$x_{i_c},y_{k_c}$ for every
+$c\le e$.
+
+Immediately after the change the
+cursor is at the written root.
+At $j$ the changed field is now
+right and its mate is $K_2p$.
+All blocks above $j$ are initial.
+Each block below $j$ is initial,
+has a right projection and a dash,
+or has two right projections.
+Indeed on the first detour only
+$x_{i_a}$ was installed left,
+and on the second only $y_{k_a}$.
+On the way to either change a
+restart at an earlier index may
+erase that left turn. When needed
+it is rebuilt at the \emph{same}
+index by the initial path lemma.
+The other installations come only
+from strict mismatch, $r\text{-}$
+or $+rr$. This also accounts for
+blocks used off $P$.
+
+Now scan until another first test
+of $w$ on $P$, or until $x_{k_e}$,
+whichever comes first. Here
+\emph{first} means the first written
+field of its block on $P$, regardless
+of any off-path record. The
+following invariant holds on
+every scan that can still succeed.
+The cursor is on this initial
+part of $P$. The pin at $j$ is
+unchanged. All other records are
+initial or have one of the two
+right-going forms just listed.
+
+For the step, the field at $j$
+takes the right child. At any
+other installed pair we either
+fail or take the right child,
+even if that pair had been reached
+on a different arm of the detour.
+This uses the literal $R=\lambda u\,v.v$
+in the installed tuple. Its second
+argument is the right subtree
+at the \emph{current} cursor with
+the current assignments. No child
+from the detour is stored there.
+At an initial pair the only possible
+firsts on this part are a mismatch
+or the unselected field at $a$.
+They install a right projection with
+a dash or two right projections,
+discarding both arguments. A call
+below $j$ loses the pin. A call
+above $j$ retains it, resets only
+a younger suffix to initial pairs
+and starts the scan again at the
+root. There is no new call at $j$
+on this part. These are all steps.
+In particular no saved continuation
+can enter the scan. The induction
+allows arbitrarily many nested
+restarts. Progress to a stop follows
+also by typed normalization.
+
+If the scan reaches $x_{k_e}$ first,
+then on this very scan $y_{k_e}$
+has projected right. Its mate is
+dead. For $a<e$ this is strict
+mismatch. For $a=e$ only switch
+$eX$ is used and its $y$ has
+$r\text{-}$. An off-path installation
+on $x_{k_e}$ with a dash on
+$y_{k_e}$ could not have passed
+that $y$. On stop the corresponding
+projection at $y_{k_e}$ has a pin
+at its mate instead. Both projections
+choose exactly the same written
+right subtree. No reset intervened
+without a new scan. Thus success
+forces another written first of
+$w$ on $P$, and by delay and 6
+it is strictly between $y_{k_e}$
+and $x_{k_e}$. We need no agreement
+after this first test.
+
+Now use \emph{only stop} for the
+order inference. Choose one of
+the forced occurrences for each
+of the $n$ different letters.
+Each is the first field tested
+of a different pair. Otherwise
+it would be a mate before $x_{k_e}$
+or a repeated slot, excluded by
+stop and pruning. At such a first
+test the instruction on stop
+is $r\text{-}$, including for $eX$.
+In first-field order its body is
+$c_v[R,K_2 b]$, with both actual
+arguments discarded. The \emph{new}
+first field is a projection. The
+test that installs it is a real
+call at the preorder index $v$.
+No argument is saved.
+
+Consequently $k_e<v$ by the
+initial path lemma, as a call
+at a smaller index would lose
+the pin. The mate $x_{k_e}$ is
+used strictly below this test of
+$v$. Now (TC3) gives $\rho(v)>h$.
+In the opening calculation the
+two uses of the same pair at $h$
+exclude an intervening installation
+at or below $h$. All selected tests
+are first tests there as well,
+since pruning preserves first
+tests on this path. Apply (SC3)
+between these two uses.
+For a prefix of length $d$ this
+gives
+\[
+                       n\le C(d-h).
+\]
+Consequently $d\ge4^s-1+D(n)$.
+
+\paragraph{A matching answer.}
+Use the answer in (TC1), replacing
+each of its calls by (BC4) with
+the short encoder. Change two
+spare leaves in the open answer
+before doing the replacements.
+\begin{enumerate}
+\item In the last group's exit 2
+the alphabet is empty. At $T$ of
+(V11) put a chain testing the mates
+$y_{i_a},x_{k_a}$ for all $a<e$
+in increasing group order. Pass
+to the right, with spare left
+children and final spare.
+\item On the right of $y_{k_e}$
+put the sequence of chosen letters,
+in any order, with endpoints
+\[
+           H_{aX}=[y_{i_a}],\qquad H_{aY}=[x_{k_a}],
+           \qquad Z=[x_{k_e}].
+\]
+Use the sequence construction, so
+this costs only $D(n)$ further
+calls on a branch.
+\end{enumerate}
+Both changes replace spare
+occurrences. In every previous
+success these occurrences, including
+their shifted copies, were unused.
+Filling them preserves that success
+by monotonicity.
+
+On a delay request every first
+on the spine installs two right
+projections except the one guard
+and the last group's $y_{k_e}$.
+That $y$ takes the left arm,
+then $y_{i_e}$ right and $x_{k_e}$
+left enter the chain. Its members
+pass to the right until the
+appropriate one returns the pin.
+All installations on the spine
+are in increasing binder order.
+On stop the rightmost path goes
+through all the chosen letters
+and returns at $Z$. The calls
+at the letters are younger than
+the pin in this open expression.
+
+On a switch at $a$ the preliminary
+detour at exit 1 or 2 uses an
+all-right alphabet scan, with
+one first per block and no
+mate there. At exit 1 the
+empty column of (V11) changes
+$x_{i_a}$ at $y_{i_a}$. At exit 2
+the right turn at $y_{i_a}$ leads
+to $x_{k_a}$ changing $y_{k_a}$.
+Each changed block has a pin
+at its mate. On replay all later
+spine blocks are younger. In the
+sequence, the other letter of
+$a$ if present goes right, and
+so does each mismatch. The chosen
+letter now goes left and its
+$H$ returns the pin. All these
+checks may use the open expansion
+of the sequence. Its equality
+holds under the earlier binders,
+even when the endpoint uses an
+old field. This proves (SC1)--(SC2).
+
+\paragraph{Example.}
+Take $m=3,s=2$ and all three letters
+$0X,0Y,1X$. In the 15-call example
+of (TC1) put the chain $y_8,x_{12}$
+after $x_{15}$ on exit 2. On the
+right of $y_{15}$ put the sequence
+in the displayed order, with left
+children $[y_8],[x_{12}],[y_{14}]$
+and endpoint $[x_{15}]$. It takes
+two further calls by choosing $0Y$
+as pivot. On stop all three first
+tests lie above the index for $15$,
+but the first and last can have
+the same physical position. One
+further call cannot supply three
+different letters by (SC3).
+The 92 requests therefore have
+minimum 17.
+
+\paragraph{Checks of the count.}
+The \pinref{both_series.py}{program}
+checks the open conversion on
+sequences of lengths zero through
+27 at three and four slots. It
+also checks the length 575 conversion
+on all 288 names at four slots.
+With both fields tested and a
+different rigid endpoint per letter,
+the two open normal forms agree.
+
+For (SC3) one calculation scans the
+written tree with the current questions
+and records the address vectors.
+Another performs ordinary head
+reduction with fresh variables at
+the exposed pairs. Neither assigns
+concrete supplies to the $A_a$.
+The first fields of new pairs
+agree in order in both calculations.
+The tests include all the following
+numbers of different letters, using
+the indicated branch costs.
+\[
+ \begin{array}{c|c|l}
+        m & d & \text{different letters}\\\hline
+        3 & 1,2,3,4 & 1,3,7,12\\
+        4 & 1,2,3,4,5,6 & 1,5,21,85,341,576
+ \end{array}
+\]
+The two calculations also agree on
+$1\,800$ generated interleavings
+and on two trees with multiple
+restarts. In the latter examples
+the program also reads the full
+open normal form. They give four
+and eight visits to first fields
+with only three and five distinct
+keys (position, address vector).
+The repeated keys give the same
+letter as required.
+
+For (SC1) the program takes all
+$2s-1$ letters and tests the following
+examples with $m=3$.
+\[
+ \begin{array}{c|r|r|r|r}
+    s &\text{requests} &4^s-1& D(2s-1) & \text{minimum}\\\hline
+    1 & 13 & 3 &1& 4\\
+    2 & 92 & 15 &2&17\\
+    3 & 462 &63 &3&66\\
+    4 & 2\,140 & 255 &3&258\\
+    5 & 9\,626 & 1\,023 &4&1\,027\\
+    6 & 42\,648 & 4\,095 &4&4\,099
+ \end{array}
+\]
+There are $4s-2$ rows added to
+(TC1). The program checks all the
+rows on separate names after open
+conversion. Hoist the resulting
+sequence of separate calls in order
+above the bottom tree, after all
+the original blocks. This is the
+padding argument for (BC5).
+The check uses that form.
+Omitting the required letter loses
+its switch. An extra early copy
+before the last group fails the
+respective delay test. Moving the
+stop guard past any of the new
+calls loses stop. Through $s=3$
+at three slots and at $s=2$ for
+four slots it checks the actual
+short encoding and the single
+equation with open, closed and
+incorrect answers. The argument
+for arbitrary answers uses (SC3)
+and the comparison at (SC4).
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
