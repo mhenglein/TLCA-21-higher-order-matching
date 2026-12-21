@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/d535a4e003a8c7519cd143e7041247693d261445/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/6c9dc788e2bba114ab7f180fb1148df3d37af906/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -55,11 +55,10 @@ arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With $m\ge2$
 binary slots we force more than $2m!$ calls on a
-branch. At two slots six is sharp for paired strings
-with observer tests and certain projection endings.
-We classify all two-slot inputs. Seven calls suffice
-without literal projections. Four are sharp with
-only identity observers. If all slots ignore their right
+branch. We classify all two-slot inputs. Six calls
+are sharp without literal initial projections,
+allowing arbitrary saves and observer tests.
+Four are sharp with only identity observers. If all slots ignore their right
 arguments we obtain the exact worst length for
 every number of slots and requests. A second
 count gives a proposed
@@ -9251,7 +9250,9 @@ supplies whose observers are applied only to
 the identity, including those which save and
 reuse arguments. There are $4177$ productive
 classes. When neither initial field is a literal
-projection, six or seven is sharp. Every solvable
+projection, six is sharp, allowing arbitrary
+saves. This extends to the condition on
+vertical requests in (D6). Every solvable
 extension of the seven rows of (B6) still needs
 exactly six calls, including the literal cases.
 If both readings start with a direction, five
@@ -11843,8 +11844,10 @@ This bound concerns all productive two-slot
 requests with neither initial field literal,
 including arbitrary calls below the observer
 and arbitrary captures of older ground names.
-The demonstrated minimum six leaves a choice
-of six or seven for this class. The calculation
+This argument alone leaves a choice of six
+or seven. The sharper construction in
+Section~\ref{sec:ddy} proves six sufficient.
+The calculation
 of $1708$ possible representatives alone gives
 no such estimate for the literal cases. See
 \pinref{both_stages.py}{the local calculations}
@@ -15790,6 +15793,584 @@ each assembly and the same-answer
 equivalence for double guards. Together
 with (B6) this gives the sharp bound.
 \end{proof}
+
+\subsubsection*{A sharp six without literal projections}
+\label{sec:ddy}
+
+\paragraph{Theorem.}
+At two slots the maximum is six if neither
+initial field is literal. In fact the same
+bound holds with the following weaker
+condition on a successful pruned prefix.
+
+Only case DD needs a condition. Write it
+\[
+  x_i\big(y_{k_l}(T_{ll},T_{lr}),\,
+          y_{k_r}(T_{rl},T_{rr})\big).                         \tag{D6}
+\]
+The second indices may differ. Orient
+the first slot as $x$ and split the double
+tests. In cell $ab$ call a request vertical
+if $X={!a}$ and $Z$ starts in direction $b$,
+and horizontal if $X$ starts in direction $a$
+and $Z={!b}$. Use the following hypothesis:
+\begin{itemize}
+\item Either $i$ is the oldest block,
+\item or, in every cell with vertical
+requests, one such request has nonliteral
+$y$. If any vertical request there has
+$Z\in\mathcal M$, require this nonliteral
+witness among those with $Z\in\mathcal M$.
+\end{itemize}
+No restriction is needed on $x$ or on the
+literal fields of the ordinary pairs.
+
+\begin{proof}
+The lower example (B6) has no literal fields.
+Apply the preceding upper bounds, leaving
+(D6). Each first turn has a vertical request,
+so $k_a>i$. Indeed $y_{k_a}$ is used under
+the guard at $i$, and a nonliteral test on
+an older block would replay across it.
+A bare dash for either reading fails except
+when $X={!}$. That guard, and $Z={!}$ with
+ordinary $X$, account for $141$ automatic
+rows. Two leading readings fail. On the
+remaining individually solvable rows the
+two initial directions specify the cell.
+Each cell has $279$ ordinary pairs and
+$34$ rows of each of the two marked kinds,
+before restoration of double tests.
+
+\paragraph{Two ways to read the array.}
+For a fixed $X$ direction, use the two $Z$
+directions as in (I6). Write $H,V$ for the
+presence of horizontal and vertical rows
+respectively. At $T_{ab}$ write A for an
+immediate $y_i$ and B for an immediate
+$x_{k_a}$. Otherwise write C with $H$,
+and T without it. C has a fresh $x$ and
+cannot have $V$. There is a $V$ somewhere
+in each pair of arms. Up to exchanging the
+two $Z$ directions the possibilities are
+\[
+       AA,\ BA,\ BB,\ AT,\ TT,\ BT,\ CA,\ CB,\ CT.
+\]
+Exchanges in an individual pair are a way
+of specifying its rules and its subtree.
+Undo the exchange before combining pairs.
+In particular reverse the $y$ argument
+indices in $X$ on such an exchange.
+
+For a fixed ordinary $Z$ direction use
+(F5) in the other order, as for (C6).
+We call this the vertical plan. It works
+on the two $X$ directions and includes
+the vertical rows. The variable reading
+is now $X$ at block $i$. A change there
+retains no younger record. In particular
+it starts the other $X$ arm with the
+\emph{original} $Z$ direction even if
+a change of $Z$ preceded it. This holds
+also if $k_l=k_r$: the shared index
+exceeds $i$, so its old assignment is
+discarded. Replay creates a fresh pair
+there and takes the initial $Z$ turn.
+
+\paragraph{Precisely which comparisons are safe.}
+Here is the point of the nonliteral
+hypothesis. In a marked vertical plan
+follow a direct vertical row to the first
+mate. Until then only fresh $y$ turns and
+recorded turns are possible. If the mate
+belongs to $Z$ and some vertical $Z$ is in
+$\mathcal M$, follow such a row up to $y_i$
+or a final $Z$ demand. This is the comparison
+in (F5) for J or K. In both comparisons
+choose the stated nonliteral witness unless
+$i$ is oldest. Every fresh $y$ on this route
+is younger than $i$. Otherwise the call
+would repeat the guard at $i$ by the
+first-demand rule. A fresh $x$ also repeats
+the guard. Every intervening change is on
+one of these younger $y$-first blocks.
+No saved argument can return before a
+final demand.
+
+Consequently the same route, up to its
+stated stopping event, is available for
+comparison after a switch at $i$ even if
+the sending arm had extra \emph{initial}
+$x$ turns older than $i$. None of those
+older blocks is touched in the comparison.
+Induct on the demands of the direct route:
+the switch starts the selected branch,
+each initial turn agrees, and a younger
+change resets exactly the corresponding
+suffix. If an instruction stops or loses
+earlier, use that outcome. At the end
+$y_i$ on the arriving side is already
+final. In R we compare only up to the
+first $Z$ mate. In S there is no leading
+comparison. Below we use only the cell
+argument or the common first final demand
+for the remaining square in these cases.
+
+\paragraph{Sending and receiving.}
+For each cell record two labels. The first
+specifies its use of the vertical plan on
+its starting rows. Only I and J send rows
+for an arrival test. The second specifies
+which test to use on arrivals from the
+other $X$ direction. For an ordinary
+vertical-plan arm the two labels are equal.
+Apply exactly the direct and arrival rules
+of case Z of (F5) with $X,Z$ interchanged,
+subject to the exceptions given below.
+In particular for S and R keep the direct
+index separate from the arrival index $f$.
+The possible arrival indices are
+\[
+\begin{array}{c|ccc}
+ &\text{from I}&\text{from J}&\text{no arrival test}\\\hline
+ \mathrm S&0,1,2,3&0,1&0\\
+ \mathrm R&1,2,3&1,2&1
+\end{array}
+\]
+In R index one in the last column gives
+the same construction as unused index
+zero. The tests at a cell labelled S for
+receiving do not impose a direct test
+on it. Its direct test is specified
+separately. Choose both labels before
+the arrival indices. Each arrival index
+is constrained by one source only.
+
+\paragraph{Rules except at C.}
+\begin{itemize}
+\item A has labels I,I. One may add every
+vertical row of this cell since $y_i$
+immediately gives the pin after the fresh
+$y_{k_a}$. On a horizontal row only $X={+}aj$
+is possible. Indeed (A1) leaves only this
+and $@aj$, and on the latter the changed
+$x_i$ immediately meets a fresh $y$ which
+would repeat the guard.
+\item T uses the actual vertical plan.
+With no $V$ mark take S. With a $V$ mark
+take I, J, K or R.
+\item B serves every horizontal row.
+Opposite A use J,J and opposite B use K,K.
+At the first $Z$ mate a dash fails. On
+a vertical row $Z=h,c$ fail as well.
+After a change of $Z$, A gives the $X$
+mate and B a final $Z$ mate. These are
+exactly the J and K routes, whether or
+not there was a vertical row forcing
+the change. In particular in BA a $Z=c$
+switch allows only a direct $X$ projection
+or the special save with its J test.
+\item B opposite T with a $V$ mark uses
+J, K or R from the vertical plan. Without
+a $V$ mark use R. This is valid since the
+direct first mate is $Z$. On arrival that
+mate is forced too. In particular the
+special save from J cannot pass a second
+$Z=c$ guard. On the square take the usual
+index from the first final demand.
+\item In CB the $V$ mark has to be on B.
+There only $Z=s$ can work for a vertical
+row: a switch would encounter the fresh
+$x$ in C. Use R for receiving at B and
+no sending test there. For ordinary rows
+in this pair take the horizontal plan
+specified next.
+\end{itemize}
+
+\paragraph{Rules at C.}
+Always receive in S, using its arrival
+index but not its direct test. For the
+starting horizontal and ordinary rows
+use the horizontal plan $W$ of (I6).
+The following rules specify it completely.
+Use $X$ left, C left for the description.
+\begin{itemize}
+\item CT uses I, J, K or R at C against
+S with direct index zero. Keep its arrival
+test on what starts at C. The direct
+test on T comes from the vertical plan.
+No further sending test is needed at C.
+\item CB uses the same four options at
+C against I on B. Take this test on
+\emph{both} starting groups. Indeed a
+leading $Z$ can be added at B, where
+$x_k$ immediately gives the pin,
+$k=k_l$. This justifies the I choice.
+There is no extra sending test at C.
+\item In CA the horizontal I at C uses
+the B-before-A rule, thus J for sending.
+A change at $k$ after the intervening
+first $x$ turns reaches A. These extra
+turns are the only possible additional
+records. A $Z=c$ change at $k$ requires
+$X={+}lj$ or $@lj$ at $i$. Unlike a
+leading $Z$, this $Z$ begins in an
+ordinary direction on a fresh block,
+so we retain the special save subject
+to the J test.
+\item In CA the horizontal J at C has
+the following starting test. Allow $X$ of
+kinds $d,e,s,p,t$ for a horizontal row.
+For ordinary pairs exclude $X=0$, and
+allow $X=h,s$. For $X=c$ require $Z={+}lj$.
+For the remaining $X$ exclude $Z=0$ and
+allow $Z=h,s$. On the remaining square
+require $X=@lj$ if $Z=c$ and apply the
+vertical sending test J \emph{only on
+the square}. In particular $X=h,Z=0$
+does not get this extra test.
+
+To see necessity use the comparison for
+horizontal J in (I6). Every intervening
+$X$ change is younger than $k$ and so is
+erased when $Z$ changes. The $X=c$ rule
+again excludes a $Z$ save since A would
+repeat the $X$ guard. On the remaining
+square we reach A. The $Z=c$ restriction
+is the one just proved and the change
+of $X$ at $i$ is forced.
+\item In CA the horizontal K and R use
+their own direct tests and no vertical
+sending test.
+\end{itemize}
+
+For clarity we check the use of J for
+sending from C. On the stated changes
+at $i$, all extra records which could
+survive are first $x$ turns. This follows
+from the comparison up to $x_k$, including
+the younger changes just erased. If the
+receiver has a vertical mark, use the
+comparison in (D6) above. It justifies
+the I, J, K or R arrival tests of (F5)
+with the roles exchanged. At an immediate
+A or B the same comparison takes no
+extra steps. For example, the special
+$Z=c,X=@lj$ loses at a first $Z$ mate
+because the $Z$ record at $k$ has been
+discarded. The new guard comes before the
+saved argument can return.
+
+If no leading comparison is available
+in S, take $f=0$ unless an $X=d$ is
+sent on this square. With such a row
+$Z=e$, and the common first final
+demand must be for $Z$. Take $f=1$,
+excluding $Z=d$ and $(Z=e,X=c)$.
+A special save cannot occur then.
+A final $Z$ would require a new $Z$
+change, hence a second guard on that
+row. The argument compares just the
+sending rows with each other. All extra
+older first turns agree throughout their
+common prefix, including on reset. In R
+after the required $Z$ mate, a first final
+$Z$ gives index one, a first final $X$
+gives two, since $Z=c$ has been dealt
+with. These are exactly the J alternatives
+in the table. There is no inference
+that an old first $x$ record is harmless
+at an arbitrary later $y$.
+
+\paragraph{The bits in CA.}
+For horizontal J, K and R impose the
+additional tests of (C6) opposite A with
+two refinements:
+\begin{enumerate}
+\item The K values $t_j$ are now only
+zero and one.
+\item With $t_j=1$ exclude $X=@lj,Z=l!r$
+if the receiving label in the other $X$
+arm at this same $Z$ direction is J, K or R.
+\end{enumerate}
+Here and in the bit tests ignore stars
+when checking a pattern. All the tests
+are simultaneous.
+
+For the first refinement repeat the
+comparison for (A2)
+without assuming a forced $d$ in the
+other $Z$ direction. In the leading
+calculation the pending $@lj$ at $i$
+misses under its pin on \emph{every}
+pair of actual arguments. Its first
+change resets $k_r$ since $k_r>i$.
+The new $y_{k_r}$ repeats the original
+leading guard before any argument of
+the save could be used. Thus the same
+inside comparison and removal of temporary
+pairs in (C6) apply. In the ordinary
+calculation $lr{+}lj$ loses the pin at A.
+This proves that the value two is
+unnecessary.
+
+For the second refinement set a bit
+to zero unless forced to one. Such a
+force comes from a horizontal $@lj$ or
+$lr{+}lj$. Increase the latter to $@lj$
+on its own stars by (E), as in (M1).
+Compare it with the ordinary $@lj$ row.
+The two $X$ readings are now identical.
+By the proof following (A2) the ordinary
+calculation reaches $D$ with at most
+extra initial $x$ turns at older blocks,
+then A under the guard at $k$. This time
+the $@lj$ mate at A may save its actual
+argument. But the call at $i$ erases $k$.
+In the receiving arm we reach a first
+$Z$ mate before the save can return.
+Indeed this is either the direct B
+or the comparison up to the first mate
+on the vertical route proved above.
+By the first-demand rule the save at $i$
+could return only at a final $y_i$
+demand. On this route we have only
+initial $y$ turns up to the first $Z$
+mate, which is an $x$ slot, so no such
+return has occurred. Here $Z=c$ repeats
+the guard. This
+proves the second exclusion. Conversely
+the positive construction does not
+require excluding this row against I or
+against S with index zero. These are the
+only remaining receivers because K has
+no sending test.
+
+All choices have now been made on a
+tree of arbitrary length. In particular
+the indices describing what arrives at
+a cell can be chosen after its labels
+and its direct index. The bits above do
+not require changing either label.
+
+\paragraph{Checking a whole side without enumerating witnesses.}
+A part is a tree $L$ starting at $y_1$
+for one child of $x_0$. The five indices
+$1,\ldots,5$ are available in either
+child, together with $y_0$. A blank still
+means $b$. With $y_0=v$ write $H_L(v)$
+for the result in this child, including
+the five inner calls. In particular
+\[
+   Y^6\big[x_0(L,R)\big]= F_x(H_L,H_R)
+                       \quad\text{on tests},                    \tag{D7}
+\]
+where the left denotes the uniform prefix.
+Indeed this is the definition of the first
+reading: neither child contains $x_0$.
+Here $Y$ has the particular input value
+of the row, the same in both children.
+
+There is a short way of checking every
+possible pairing of parts. Put
+$Q_L(z)=H_L(K_2 z)$, similarly for $R$.
+Normalize $Q_L(p)$ with a fresh $p$
+and distinguish
+\[
+   p,\qquad g I,\qquad\text{all other results}.
+\]
+These mean transmission, constant hit,
+constant miss. The last two are constant
+on before tests. A rigid $g$ always
+misses inside. Indeed a ground head other
+than $p$ is $b$ or $g$. At $g$ the new
+bound variable in its child can only be
+returned if it was that child already.
+This remains true when a term containing
+an earlier bound variable replaces $p$.
+Consequently to compute (D7) we need in
+addition only the before test of
+$H_L(\widehat j),H_R(\widehat j)$ when
+$X$ names argument $j$. For example,
+with true $X$ direction left:
+\begin{itemize}
+\item $X={!l}$ needs $Q_L$ to transmit.
+$X=l!r$ needs $Q_L$ to hit constantly,
+or both maps to transmit.
+\item $X=l{+}rj$ gives $Q_L(H_R(\widehat j))$.
+There is no $Q_R$ in front of the projection.
+$X=lr{+}rj$ has that extra $Q_R$.
+\item For $X=@lj$ a transmitting $Q_R$
+gives $H_L(\widehat j)$. Otherwise use
+$Q_L(Q_R(b))$, by the constant calculation
+also inside.
+\end{itemize}
+All other cases read the written chain
+directly. On a single row, for a given
+receiving label, index and sending label
+of the opposite part, retain the set of
+possible observations just described.
+Check the starting part against \emph{each}
+such observation by (D7). It does not
+matter that observations on different rows
+can come from different parts: the check
+is universal on each row. In particular it
+also covers any single choice used on all
+of them.
+
+\paragraph{The choices for (D6).}
+Here are details of the construction
+in \pinref{both_dd.py}{the DD check}.
+Orient a part for its own starting cell
+with both directions left. To combine
+two adjacent parts, turn the second one
+back to its actual directions. For example
+at fixed first $X$ with $Z$ directions
+left and right, reflect the $y$ heads
+of the second and use the union by filling
+at common heads. For an opposite $X$
+direction at fixed $Z$ reflect the $x$
+heads instead. The predicates above use
+those same exchanges on the readings.
+The choices for a fixed $X$ in the new
+tree always begin at $y_1$.
+\begin{enumerate}
+\item AA, BA and BB use $y_0([x_1])$ at A
+and $x_1([y_0])$ at B. In AT and TT use
+the T part of (I9) with its own index,
+leaving out the incoming subtree.
+There are $47$ choices: I, J, K, $8\cdot4$
+for S and $4\cdot3$ for R. In AT include
+the incoming $[x_1]$ as in (I9) for the
+A part. In TT omit two S labels since a
+vertical row occurs.
+\item In BT take the $14$ choices on B
+and $47$ choices on T exactly as in (I9),
+with the tests for the new opposite
+$X$ arm. In particular the two
+index-three cases still use
+\texttt{both\_three} and
+\texttt{alternate\_three}.
+\item In CT take the $11$ non-S options
+in $W$ against S of direct index zero.
+Use S of direct index $f$ in place of
+the arriving arm of $U$ in (I9). Here
+$f$ is the vertical index for receiving
+at C. Take any of the $15$ non-S choices
+on T. In CB take the $15$ non-S options
+in $W$ against I. In place of $U$ take
+S of direct index $j=0,1,2,3$ against T
+with arrival index $f=1,2,3$, the receiving
+indices for C and B respectively. Use the
+same placements as in (I9).
+\item In CA use the young construction of
+(I9) with $1+4+4\cdot4\cdot4+4\cdot4$
+options (I, J, K, R) and four choices of
+S for receiving. Only the K and index-zero
+R trees need a modification, when the
+receiving index at C is zero or one.
+To give it explicitly, before inserting
+the initial $x_5$ test of \texttt{split\_actor},
+write the direct part as $x_2(D,E)$.
+In $D$ replace
+\[
+          y_4\big(y_0([x_1]),[x_1]\big)
+             \quad\text{by}\quad
+          y_4\big(W_Z(5),[x_1]\big).
+\]
+Keep $E$ in K. In R move its indices
+$3,4$ to $4,5$. Call these children
+$D',E'$. In place of the test at $x_5$
+and the two parts it would separate, put
+\[
+ x_2\big(D', x_3(E',F)\big),\quad
+ F=y_4(N,[x_1]),\qquad
+ N=\begin{cases}
+      y_0(W_Z(5)) & f=0,\\
+      y_5\big(x_5([y_0]),x_5([y_0])\big) & f=1.
+    \end{cases}
+\]
+This leaves a fresh block for the test in
+$D'$ and keeps a distinct exit to $[x_1]$.
+\end{enumerate}
+The last displayed $N$ uses the ordinary
+$N_f$ formula of (F5) in the incoming
+$X$ direction. The finite choices and
+numbers are
+\[
+\begin{array}{c|rrrrrrrrr|r}
+ &AA&BA&BB&AT&TT&BT&CA&CB&CT&\text{total}\\\hline
+ &1&1&1&47&1185&658&340&180&660&3073
+\end{array}                                                      \tag{D8}
+\]
+For each pair of adjacent parts check
+that the filled union exists and is
+pruned. There are $1313$ distinct oriented
+parts before the opposite $X$ reflection,
+$2608$ trees including the reflections.
+Normalize them on the $347$ cell rows.
+This gives $904976$ constant tests and
+$344256$ projection tests. Use all
+$8205$ combinations of a starting part
+and a receiving group with nonempty
+test and compatible arrival indices
+in both directions. All required rows pass.
+Check the little calculation (D7)
+separately on $18$ readings and all
+$9^2$ pairs of before profiles, giving
+$1458$ agreements.
+
+For each pair of $X$ arms test the original
+$Z$ direction of a row with its own two
+parts. The calculation includes any use
+of the other $Z$ turn in these parts.
+They are subtrees with blanks of the full
+choice. Filling the blanks preserves each
+hit by (M6). The automatic rows use just
+the first two heads. Restore double tests
+on this same filled tree. As a check on
+the reflections the first example in
+each of the nine lines, paired with AA,
+gives $12457$ further hits by direct
+normalization. The general upper bound
+uses the selection and filling arguments
+above. The finite calculation takes
+the labels as input. It need not select
+the nonliteral witness, whose role in
+the proof was to justify the labels.
+This proves the theorem.
+\end{proof}
+
+\paragraph{Why look at older blocks?}
+It would be incorrect to apply the first-mate
+comparison in (D6) to all DD trees without
+a condition on the older turns. Use four
+blocks and the tree
+\[
+ x_1\Big(y_2\big(x_0(W_X(3,[x_2]),[y_0]),\,
+                          y_1([x_2])\big),\
+          y_2\big(y_0(x_2([y_1]),[y_1]),b\big)\Big).
+\]
+It passes all five rows
+\[
+  (*@lr,{!l}),\quad (@lr,l!r),\quad
+  ({!l},r\text{-}),\quad ({!r},*l{+}ll),
+  \quad (r\text{-},l!).
+\]
+On the fourth row the older literal $y_0$
+takes the left child. On the second,
+the test of $x_0$ in the first arm is
+still recorded when the save at $1$
+goes to the second arm. There $y_0$
+is now its mate. The save at $0$ uses
+the right child when it returns, so the
+calculation can reach $y_1$ without
+executing another $Z=c$ mate. Replacing
+$x_0$ by its left child loses this row.
+The five hits and the loss are checked
+directly. This is a failure of a comparison
+on an arbitrary witness. It gives no
+lower bound above six.
 
 \subsubsection*{A larger lower bound at every arity}
 \label{sec:orderedlast}

@@ -8,8 +8,11 @@ inside the observer. This extends to certain projection
 endings. It proves **at least six** for unrestricted requests.
 If every observer in the long supply is
 applied only to the identity, **four** is sharp even with
-arbitrary saving and reuse of arguments. Without literal
-projections, **seven** suffice for arbitrary saved arguments.
+arbitrary saving and reuse of arguments.
+The exact maximum at two slots is [six without literal projections](order-five-j.pdf#page=161).
+The supplies may save arbitrary arguments and make calls inside
+the observer. A literal projection is a field that already
+selects its left or right argument before the callback is supplied.
 With [both initial directions](order-five-j.pdf#page=130), **five**
 is sharp, or **three** if these directions are fixed.
 Fix just one direction and **five** stays sharp, allowing
@@ -22,8 +25,10 @@ If a successful tree starts on a slot with at most
 is sharp even if the next slot belongs to another block.
 A leading direction is a turn just after an initial guard.
 Even with both directions, **six** is sharp if there is
-[a mate on either arm](order-five-j.pdf#page=156). Only trees
-that need a fresh slot on each arm remain to be treated.
+[a mate on either arm](order-five-j.pdf#page=156).
+For [two fresh slots](#both-root-arms-use-a-fresh-slot)
+the same holds if the root block is oldest or the vertical
+requests meet the condition in (D6).
 These results are independent of the proposed word decision. The unrestricted
 maximum remains open here.
 
@@ -111,8 +116,8 @@ For each orientation, a fourth use may select among several ground
 arguments. Make sublists at that use and specialize the remaining
 term separately on each. Every surviving row then has a saved
 reading in that orientation. The other orientation must have a
-guard and needs no fourth use. This leaves **six or seven** for
-the 680 possible inputs without a literal projection.
+guard and needs no fourth use. The argument below removes
+one call from this upper bound.
 
 ## Adding requests to the seven rows
 
@@ -294,6 +299,51 @@ checks the common heads and absence of repeated slots for
 every assembly. The passage to whole trees uses the filling
 proof above. The seven requests (B6) supply the lower bound.
 
+## Both root arms use a fresh slot
+
+For the 680 individually solvable classes without literal
+projections the maximum is **six**. This means every solvable
+list has a six-call answer. Some lists are incompatible.
+The same lower example (B6) applies. This result does not
+use the proposed decision on words.
+
+Here is the larger scope in (D6). Start any successful pruned
+prefix at x in block i. The only remaining shape has a fresh
+y on each root arm, with both directions of a leading X
+and at least one leading Z. Group the rows by their first
+directions. A vertical row starts X with a guard and then a
+direction. Its other reading Z starts with a direction.
+
+* If i is the oldest block, the bound holds.
+* Otherwise, in each group containing a vertical row, require
+  one such row with nonliteral y. When any vertical Z in this
+  group changes direction, require that witness among those
+  which change. The proof puts no other condition on literals.
+
+The [comparison of two visits](order-five-j.pdf#page=162)
+stops before a saved argument could be returned. The
+nonliteral witness keeps all the y turns under that guard
+younger than i. Thus the argument can compare them after a
+switch of i, even if the other arm left some older x turns
+recorded.
+
+For a [direct check on the branches](order-five-j.pdf#page=164),
+test the mate of x on a constant returning a fresh name, then on
+the projection named in the request if needed. These tests
+determine the outcome of every possible saved return through
+that mate. The program retains all outcomes for each receiving
+case. A successful check requires every one of them to work.
+It checks a whole pair of branches on each row, then uses
+the filling argument to put the choices together.
+
+An [earlier slot can change the return](order-five-j.pdf#page=166).
+In the five-request example the two second slots are both
+younger than i. But an even older x is still recorded.
+The other arm can use its y as the mate, where a direct visit
+would see a fresh projection. Removing that x loses one row.
+This limits the comparison. The example itself takes only
+four blocks.
+
 ## Removing the fourth request of (B6)
 
 The [three extensions](order-five-j.pdf#page=136) in (Q3) give
@@ -351,7 +401,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=179)
+[same call minima in pure equations](order-five-j.pdf#page=185)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -368,7 +418,7 @@ through six slots the numbers are **6, 14, 54, 262, 1,568**.
 The ratio of this lower bound to m! tends to 1 + sinh(1).
 The proof has two steps.
 
-1. Use [ordered tags](order-five-j.pdf#page=161), each an ordered
+1. Use [ordered tags](order-five-j.pdf#page=166), each an ordered
    choice of m−2 slots, to separate groups. Every block on
    one request expects the same tag. A smaller first mismatch
    skips that block and a larger one fails. The earlier groups
@@ -376,7 +426,7 @@ The proof has two steps.
    the final group can act. Those blocks stay unavailable in
    the final group even after a restart. Its seven rows require
    six more. With n tags the minimum is 4(n−1)+6.
-2. Use [incomplete tags](order-five-j.pdf#page=175) to start the
+2. Use [incomplete tags](order-five-j.pdf#page=180) to start the
    final tag early. Defer the penalty in an earlier group until
    a new slot is tested beyond that final tag. Each of D(m)
    earlier starts has to finish at its own binder. The rules
@@ -412,11 +462,12 @@ python3 -B both_merge.py
 python3 -B both_fresh.py
 python3 -B both_cross.py
 python3 -B both_id.py
+python3 -B both_dd.py
 python3 -B both_ordered.py
 python3 -B both_landmarks.py
 ```
 
-[Checks at d535a4e](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/d535a4e003a8c7519cd143e7041247693d261445) use the existing term constructors, type checker,
+[Checks at 6c9dc78](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/6c9dc788e2bba114ab7f180fb1148df3d37af906) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -424,6 +475,7 @@ decision-table check uses a separate restart interpreter.
 | --- | --- |
 | [Fresh second slot](both_fresh.py) | 399,062 typed hits. All 7,904 pairs with the S factor, 100,539 direction pairs and 75,088 triples are compatible. Three joined examples give 3,514 further typed hits. |
 | [One leading direction](both_cross.py) | 673,067 typed hits on 1,254 factors, including 5,526 double tests. The sets cover the 694 single-test classes. All 227,552 pairs agree at common heads and are pruned. Combined examples give 14,785 additional typed hits. Omitting the old selector loses the predicted row. |
+| [Two fresh slots](both_dd.py) | 3,073 pairs of adjacent parts. 904,976 constant tests and 344,256 projection tests by typed normalization. 8,205 comparisons with groups of opposite parts. 1,458 profile checks. 12,457 direct hits on nine whole examples. Five earlier-slot hits and one predicted loss. |
 | [Mate on either arm](both_id.py) | 366,626 typed hits on 726 parts. All 7,280 assemblies agree on common heads and are pruned. The first assembly of each case gives 11,454 further hits in total. The union before double tests covers 1,516 rows. |
 | [Joining two arms](both_merge.py) | 227,488 left and 105,396 right typed hits on the separate parts. All 15,808 pairs agree on common heads and have no repeated slot on a path. |
 | [One fixed direction](both_fixed.py) | 208 trees times 700 typed tests. Exactly 113,744 hits among 145,600 cases. All membership predictions agree with direct normalization. |
@@ -531,6 +583,15 @@ choices use earlier bounds, the changes of direction,
 the old and young cases, and the example with two changes.
 It relied on the earlier filling and double-guard proofs.
 
+For (D6)–(D8) two separate readings checked selection
+and construction. The selection review prompted an explicit
+reset for a shared second index and the stopping points of
+both saved-argument comparisons. The construction review
+checked the reflection of indices, the profiles and the
+finite choices. The nonliteral witness, substitution at
+a fresh name and preservation by filling are mathematical
+parts of the argument.
+
 The two reviews of the higher arity examples prompted an
 explicit distinction between a written tag and the tag
 expected by every binder on a fixed request. The proof now
@@ -546,10 +607,12 @@ replay or Nanoda audit here.
 
 **Next question.** Can every successful two-slot list with
 both fresh-variable tests and saved arguments be solved with
-six calls? In the absence of literal fields, close the gap
-between six and seven. A higher lower bound must change
+six calls? A higher lower bound must change
 at least one of the six requests in (Q3). By (C6) and (I6)–(I9)
 only DD remains. Both leading directions must occur in X,
 both root arms must use y on fresh blocks and a leading Z
-must reach such a test. The four-row example rules out
-simply dropping literal fields.
+must reach such a test. By (D6) the first block cannot be
+oldest. There must be a vertical group missing the stated
+nonliteral witness. Test both a second slot older than the
+root and a still earlier slot used again on arrival. The
+five-request example shows why the latter matters.
