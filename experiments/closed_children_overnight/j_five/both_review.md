@@ -40,9 +40,11 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
+[All three exits after packing](#all-three-exits-after-packing)
+give **4,095** at three slots and **2^576 − 1** at four.
+These are the strongest lower bounds here.
 [Two slots selected across branches](#two-slots-selected-across-branches)
-give **2,048** at three slots and **2^575** at four.
-These are the strongest lower bounds here. Earlier
+give 2,048 at three slots and 2^575 at four with two exits. Earlier
 [switches on a second arm](#switches-on-a-second-arm)
 give **68** at three slots and **16,777,238** at four.
 Each is the exact minimum for a specified family member.
@@ -552,7 +554,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=298)
+[same call minima in pure equations](order-five-j.pdf#page=302)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1081,6 +1083,44 @@ through three slots and one mixed four-slot example at capacity.
 This limits the independent names we can represent, leaving
 open the largest number of calls needed for general lists.
 
+## All three exits after packing
+
+The [three-exit proof](order-five-j.pdf#page=297) uses all s
+names as starting points. Every request still supplies just one
+productive Y and every test can use both arguments. At each
+starting name with j later names there are three groups of
+4^j calls. The sum is **4^s − 1**, including three calls at
+the last name. At s = B_m / 2 the cost is **2^B_m − 1**.
+
+The key is the [order of a surviving pair](order-five-j.pdf#page=298).
+Label each use by the actual position where its binder was
+introduced. A restart can erase that pair. It can never put
+the old pair back into a new callback. Suppose a guard saves
+a value at one index, a later test really calls again at
+another, and the saved value returns below that test. If the
+return stays on this path, its source must be earlier in the
+original prefix. The proof checks the path requirement on
+each comparison, including the case of a literal projection.
+
+This lets us [count across different branches](order-five-j.pdf#page=299).
+It does not require all the pairs to be in use at one place.
+With two names the first name costs 12 calls. A boundary test
+keeps a value from the twelfth call while the next three
+calls are used. See the [15-call example](order-five-j.pdf#page=300).
+
+| Slots | Names | Exact minimum in this family |
+| ---: | ---: | ---: |
+| 3 | 6 | 4,095 |
+| 4 | 288 | 2^576 − 1 |
+| 5 | 829,440 | 2^1,658,880 − 1 |
+
+The [tests](both_three_codes.py) cover all 42,626 rows on
+six names after decoding and 22,192 reversals of required
+orders. They check the original terms and combined equations
+through three names. The proof gives the lower bounds for
+arbitrary answers to these lists. The matching upper bound
+uses the stated family.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1126,9 +1166,10 @@ python3 -B both_antichain.py
 python3 -B both_vectors.py
 python3 -B both_codes.py
 python3 -B both_capacity.py
+python3 -B both_three_codes.py
 ```
 
-[Checks at ec6d60a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ec6d60a435befed15e1698e1f25e1e923e6122f6) use the existing term constructors, type checker,
+[Checks at 0b5793a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b5793a13592815313c451835ad3221d9540ff6b) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1154,6 +1195,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Three exits after packing](both_three_codes.py) | 42,626 decoded rows with 22,192 reversed orders at 4,095 calls. Direct terms, observer sources and three combined equations through 63 calls. |
 | [Packing capacity](both_capacity.py) | All feasible arity multisets through three slots, with all full probes through four slots and a mixed example at four. |
 | [Codes on other branches](both_codes.py) | 6 + 288 open recoveries and 36 repeated-call examples. Three combined equations and all 21,500 sources with 11,264 reversed orders at 2,048 calls. |
 | [Label families](both_antichain.py) | Four lists with 4, 9, 18 and 34 labels. All closed and open equations pass. Moving all allocations inside, moving each of 34 selected single allocations inside, and swapping two labels give exactly the expected failures. |
@@ -1588,6 +1630,34 @@ A separate targeted AI review of (CP1) asked for both directions
 of the list equivalence. The proof now gives the two substitutions
 explicitly. It uses the decoders going into the packed context
 and the encoder coming out of it.
+
+At [0b5793a](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/0b5793a13592815313c451835ad3221d9540ff6b) the clean Python 3.12.5 run checked (TC1)
+on separate names through 4,095 calls. At that size it
+took 33,064,396 head steps over all positive rows, with
+45,054 on the longest. The 22,192 indicated reversals
+failed. At 63 calls the four combined equation controls
+took 16,164,408, 16,324,399, 22,465,359 and 909 steps.
+All finished within 35 million steps each. The order and
+width bounds are ordinary mathematical arguments. There
+was no Lean run for these changes.
+
+An independent AI review checked (TC4)–(TC6), the match
+with the written tree, the last empty alphabet and the count.
+It asked for a sharper distinction between the preorder and
+physical orders, an explicit mismatch action, and a convention
+for the initial zero endpoint. The revision now states all
+three. The count uses the order implication only where a
+use below the later test is forced.
+
+A second independent AI review challenged (TC3) under
+restarts. The proof now specifies a surviving written use
+of a slot, since a previously saved ground value would not
+prove the order. Control 2, self and the root comparisons
+can use literal first projections. The real calls proving
+the order use no saved argument. On the starred parent at
+exit 1 a demand for the opposite after the literal installs
+a dash and loses. Neither review found a counterexample
+under these conditions.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

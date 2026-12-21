@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ec6d60a435befed15e1698e1f25e1e923e6122f6/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/0b5793a13592815313c451835ad3221d9540ff6b/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -54,8 +54,8 @@ paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With three
-binary slots we force $2\,048$ calls on a branch,
-and with four at least $2^{575}$. We classify all two-slot inputs. Six calls
+binary slots we force $4\,095$ calls on a branch,
+and with four at least $2^{576}-1$. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,7 +9234,7 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
-  2^{\mathcal B_m-1}\le\Delta_m\le H(U_m\to o)-1
+  2^{\mathcal B_m}-1\le\Delta_m\le H(U_m\to o)-1
  \quad(m\ge3).
 \]
 Here $\mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j}$.
@@ -9263,10 +9263,10 @@ $67$ and $16\,777\,237$ at three and four slots.
 In (W3)--(W4) a further request on each
 switch and a common test on the last group
 raise these to $68$ and $16\,777\,238$.
-The largest lower bound uses the other
-branches to encode a pair, in (BC1)--(BC2)
-of \sect{sec:statecodes}. The upper bound
-still uses the general word argument. At two slots
+The strongest bound uses the codes
+of (BC1)--(BC2) with the order argument
+of (TC1)--(TC2). The upper bound still
+uses the general word argument. At two slots
 we prove the sharp result
 \[
                           \Delta_2=7.
@@ -31709,6 +31709,438 @@ of arity one. For each $m=1,\ldots,4$
 it also checks the open calculation
 with independent ground letters on
 all $\mathcal B_m$ full trees.
+
+\subsubsection*{Transferring the order through all three exits}
+\label{sec:threecodes}
+
+We can do better than (BC2). The key
+is to compare \emph{two} indices at
+a time. The comparison at one test
+will no longer give the whole count.
+
+\paragraph{Theorem.}
+For each $m\ge3$ and $1\le s\le
+\mathcal B_m/2$ there is an explicit
+list with both arguments available and
+minimum
+\[
+                        4^s-1.                            \tag{TC1}
+\]
+In particular
+\[
+                  \boxed{\Delta_m\ge 2^{\mathcal B_m}-1}
+                  \qquad(m\ge3).                          \tag{TC2}
+\]
+The three-slot lower bound is $4\,095$.
+The four-slot bound is $2^{576}-1$.
+These are exact minima at the largest
+$s$ in this family.
+
+\paragraph{Order of a surviving pair.}
+Start with the opening and preorder
+construction for (BC5). For a preorder
+index $u$, let $\rho(u)$ be the physical
+index in the packed prefix at which
+that occurrence of $A_a$ was exposed.
+Different occurrences have different
+preorder indices even if they have the
+same name and the same physical index.
+A use here is a written slot occurrence
+in the pruned tree, with the binder
+that supplied it. A saved ground term
+or a copy of a value during evaluation
+does not count. For any surviving test
+of $v$ we have
+\[
+ \left.\begin{array}{l}
+  u<v,\\
+  \text{a use of $u$ survives below that test}
+ \end{array}\right\}
+           \ \Longrightarrow\ \rho(u)<\rho(v).              \tag{TC3}
+\]
+Indeed by the argument for (BC5) the
+binder at $u$ was an ancestor of the
+test in the open normal form. Both
+binders were on this path and $u$
+preceded $v$ there. When $v$ was
+exposed its callback retained only
+the tuples \emph{strictly below}
+$\rho(v)$, with the new pair at
+$\rho(v)$ and fresh questions above.
+The use at $u$ in this callback requires
+the very pair of that ancestor. It
+cannot be bound by another completion,
+even one of the same name. The closure
+invariant of the width lemma proves
+(TC3). We require neither monotonicity
+nor injectivity of $\rho$ on the whole
+prefix. There need not be one node
+where all the pairs are free.
+
+\paragraph{How to obtain the surviving use.}
+In the hoisted prefix all comparisons
+$u<v$ refer to the order of its binders,
+that is, the preorder of the occurrences
+in the opened normal form. They do
+not yet compare physical positions.
+Suppose a row guards at a test of $u$,
+makes a real call at a test of $v$
+before the pin is returned, and has
+no change of an earlier turn or saved
+return through the return of that pin.
+The tests are at distinct blocks. By
+the initial path lemma applied to
+\emph{this hoisted prefix}, success
+forces $u<v$ since the opposite order
+would discard the pin. If only
+the mate at $u$ can
+give the pin, it must be tested
+\emph{below} that test of $v$ in the
+written tree. Indeed follow the path
+up to the call and continue the
+isolated lists from there. A real call
+installs the turn at its own position.
+On a replay of earlier positions the
+recorded turns and any rebuilt turns
+are the same. A call at an older
+index than $u$ loses the pin. A
+second guard fails. Thus the stop at
+the required mate extends the path
+through the test of $v$, even when
+that test itself was a mate. This
+gives the second hypothesis of (TC3).
+The argument would require a further
+check on rows which can switch an
+earlier turn.
+
+Here is that path check for the rows
+used to infer strict order below.
+They use only the ordinary instructions
+of (V5) and the two-slot substitution
+rule. A dash loses, a direction sets
+its own projection, and a call at a
+mate in $d{+}dt$ keeps the first
+direction $d$. A guard followed by
+a turn puts its pin only at its mate,
+which ignores both children. No row
+used for order saves an argument.
+Literal pairs cause no calls and
+cannot pass a pin except by choosing
+an argument. Thus a surviving pin
+requires a written test of the actual
+mate. In the auxiliary path comparisons
+there are stars on 2, root and self.
+They give literal first projections
+and the indicated dash on reversal,
+as in (V6). Among the rows where a
+real call is made to prove an inequality
+the only starred case is $C_1$ on
+parent at an empty list. Its $y$ is literally right.
+If the opposite $x$ is tested first,
+it installs the specified ordinary
+reading $l{+}lr$. If $x$ is demanded
+\emph{after} that literal $y$ it
+reinstalls a dash at $y$. This loses
+on replay. To see the last point,
+consider the first such demand.
+All earlier positions strictly before
+that $y$ still replay as before. They
+have no test of this block. Earlier
+indices retain their records or project,
+and any rebuild above this block
+leaves the dash in place. Thus even
+in this case every successful path
+under comparison has the required
+property. No order inference uses
+5 or 9 of (Q5).
+
+\paragraph{List.}
+As in (BC1) take separate names
+$A_0,\ldots,A_{s-1}$ of type $U_2$
+and use $\mathcal E$ on each tuple.
+Give each name $A_a$, \emph{including
+the last}, a group as follows.
+Take the alphabet
+\[
+             (a+1)Y,(a+1)X,\ldots,(s-1)Y,(s-1)X.
+\]
+Use the following rows.
+\begin{itemize}
+\item Take 1, 2, 3, 4, 6, 7, 8 of (Q5)
+at $a$ with (V3) at all later names.
+For $a>0$ add the boundary test
+$(r\text{-},!r)$ at $a-1$ and
+$({+}ll,{+}ll)$ at $a$ with $RR$
+at all later names.
+\item Use (V5) and the instructions
+following it on \emph{all three}
+exits. Include late for every list
+and empty self on 0, since on 1,2
+it is already 2,8. Include witness,
+both root tests, self, parent and
+all order tests for every nonempty
+list. In the first order test on
+exit 0 use $a>0$ in place of $a>1$
+to account for the zero-based names.
+\item Each unmentioned earlier name
+on any row has the two readings
+$(r\text{-},r\text{-})$. There are
+no tag letters, switches or special
+final rows. The last alphabet is
+empty, so this group has just the
+controls, any boundary test, empty
+self on 0 and three late tests.
+\end{itemize}
+
+\paragraph{Lower bound.}
+Given a successful packed prefix of
+length $d$, open and prune as for
+(BC7). All tests in this calculation
+are in the tree on the separate
+names. Each pair is available from
+the start. On the strict mismatch
+$(r\text{-},r\text{-})$ a first
+test calls with that field set to
+right and its mate set to $D$.
+It saves neither argument.
+Thus the first-test comparisons of
+(V6)--(V7) apply from the point at
+which the names are fixed, without
+any tag advances. We detail the
+comparisons giving (TC3), retaining
+the group index when necessary.
+
+On the rightmost path the first
+tests of group $a$ are $x_i,y_k$
+in this order, before any of a later
+group. Indeed row 1 forces the
+first, since an earlier name turns
+right or fails and a later one
+fails. For the next test use 6 and
+7. Row 7 forbids a later name and
+the mate of $x_i$. Row 6 forbids
+a repeated first $x$. This gives
+the stated order by induction, also
+at the last name. On the left of
+$x_i$ rows 2 and 3 force $y_q$
+at a distinct block, before any
+later name. Earlier names may
+intervene in these comparisons,
+always as first right turns.
+Write $k_-=k_{a-1}$, or $0$ for
+$a=0$ in one-based indices. Use
+$\rho(0)=0$ solely as a left
+endpoint. There is no block 0.
+
+\begin{itemize}
+\item On 4, the next test of name
+$a$ on the right of $y_q$ must be
+$y_i$, as for (BC7) using 2.
+It calls under the pin at $q$.
+On 6, $y_k$ calls under the pin
+at $i$. For $a>0$ the boundary
+test guards at $k_-$, calls at
+$x_i$, then at $y_q$. In fact a
+mate at the previous name before
+$y_q$ would already fail on 3,
+and a fresh first $y$ at that
+name would repeat the boundary
+guard. Thus the respective pins
+must return at $x_q,y_i,x_{k_-}$
+after these calls. None of these
+three rows saves an argument.
+The only slot containing the pin
+is the indicated mate. By (TC3),
+\[
+             \rho(k_-)<\rho(q)<\rho(i)<\rho(k),
+             \qquad \rho(0)=0 .                            \tag{TC4}
+\]
+\item Set $t_{r,\varnothing}=q,i,k$
+in order of exits. As in (V6) let
+$t_{r,Uz}$ be the first index
+of $z$ on its witness. The two
+root tests prevent further first
+uses of the controlling pair before
+$z$, and the witness prevents
+mates. Thus the tests of the symbols
+$v\le z$ are first reached in order
+at the indices for $(Uz)[v]$,
+as in the path comparison for (V6).
+At $z$ parent guards and goes
+right. The comparison with self
+and late for $U$ up to the mate of
+its last symbol gives a real call
+at that mate on parent. For $U$
+empty use $x_q,y_i,x_k$ respectively,
+with $C_r$ as in (V5). In each
+case the two firsts are in different
+blocks, also for opposite symbols.
+The comparison through this call is
+precisely (V6). After it a successful
+parent still has to demand the mate
+of $z$ to return the pin. It
+has no saved return, and even in
+the starred case the earlier
+literal carries no pin. Therefore
+\[
+              \rho(t_{r,Uz})<\rho(t_{r,U}).                \tag{TC5}
+\]
+\item For $S=Uz$ compare each
+order test with the witness up to
+$z$. As in (V7) the guarding index
+is the one from the preceding
+boundary, the preceding exit,
+or the first skipped $p<z$
+specified in the request. The
+witness bars its mate before $z$.
+At $z$ a fresh first makes a real
+call, even for $p=\bar z$. The
+only successful stop on order is
+therefore at the guarding mate
+below this call. No order row
+stores an argument or places the
+pin in any other field. With
+$(b_0,b_1,b_2)=(k_-,q,i)$ this gives
+\[
+ \begin{aligned}
+             \rho(b_r)&<\rho(t_{r,S}),\\
+             \rho(t_{r,S[p]})&<\rho(t_{r,S})
+                        && (p<z,\ p\notin S).
+ \end{aligned}                                               \tag{TC6}
+\]
+For $b_0=0$ the first comparison
+just uses positivity.
+\end{itemize}
+
+Apply the first difference argument
+of (V8) now to \emph{physical}
+indices. A child precedes its
+parent by (TC5). Its entire subtree
+precedes all lists taking a larger
+next symbol by (TC6). By (TC4)--(TC6)
+the three trees lie in
+\[
+      (\rho(k_-),\rho(q)],\quad
+      (\rho(q),\rho(i)],\quad
+      (\rho(i),\rho(k)] .
+\]
+These intervals are disjoint across
+groups too. Each tree in group $a$
+has $4^{s-a-1}$ nodes, including
+its root. All indices are at most
+$d$, so
+\[
+                 d\ge3\sum_{j=0}^{s-1}4^j=4^s-1.
+\]
+
+\paragraph{A matching answer.}
+Use these intervals without gaps,
+in order, in postorder within a tree.
+Bind the name of the last symbol at
+each nonempty list and $A_a$ at the
+three empty ones for group $a$.
+Use the spine of (V11) without
+any tag tests. At each group
+put $x_i$ with $y_q$ on the left
+and $y_k$ on the right. Place
+exits 0 and 1 under $y_q$ and
+exit 2 on the left under $y_k$.
+Continue the spine on its right,
+ending in $b$ at the last group.
+Use the whole exit construction
+(V10)--(V11), including
+$B=[x_{k_-}]$ for $a>0$.
+This works also on the last group.
+Its three exits use the empty
+column of (V11) with $T=b$.
+
+The verification of (V11) applies
+unchanged to each of these exits
+once the pairs are ready. Earlier
+groups use only $x_i,y_k$ on a
+pass to the right. On every
+boundary request the intervening
+calls are younger than the pin
+at $k_-$, including all those
+at the next group's exit 0.
+The all-right alphabet scan there
+gives $y_i,x_q$ left and $B$
+returns the pin, also when the
+alphabet is empty. The later
+groups are never visited on
+a request that has taken an
+exit. Thus no special ending
+is needed. Recover each call by
+(BC4). This gives $4^s-1$ calls
+at the longest branch, proving
+(TC1) and (TC2).
+
+For example when $s=2$ take
+the eight indices in the example
+for (BC7), then $9,10,11,12$
+for exit 2 in the same list order.
+These first three roots are
+$4,8,12$. Put $13,14,15$ for
+the three roots of the last
+group. On the boundary request
+the guard is at $12$ and there
+are calls at $14$ and $13$.
+After the left turns at their
+mates the test of $x_{12}$
+returns the pin. This shows
+where the inequality between
+the two groups comes from.
+
+\paragraph{Checks.}
+Write $N=\sum_{j=0}^{s-1}(4^j-1)$,
+$W=\sum_{j=0}^{s-1}((j-1)4^j+1)$
+and $P=4^{s-1}-1$. At an alphabet
+of length $2j$ the total count of
+skipped symbols before the last
+selected one, over all nonempty
+lists, is $(j-1)4^j+1$ by (BC8).
+There are $12s-1$ rows for controls,
+boundaries and empty lists. Each
+nonempty list has the six basic
+rows on each exit and one order
+row from the preceding endpoint,
+except at the first group's first
+exit. Thus there are
+$12s-1+21N-P+3W$ rows. Reverse the
+two orders tested by 4 and 6 per
+group, both orders on each boundary
+row, and the indicated order in
+each parent or order test. This
+gives $4s-2+6N-P+3W$ reversals.
+
+\noindent\begin{minipage}{\linewidth}
+The \pinref{both_three_codes.py}{program}
+checks the written sources and all
+these reversals as for (BC8).
+\[
+ \begin{array}{c|r|r|r}
+    s & \text{requests} & \text{minimum calls}
+                         &\text{reversed orders}\\\hline
+    1 & 11 & 3 & 2\\
+    2 & 86 & 15 & 24\\
+    3 & 452 & 63 & 157\\
+    4 & 2\,126 & 255 & 878\\
+    5 & 9\,608 & 1\,023 & 4\,527\\
+    6 & 42\,626 & 4\,095 & 22\,192
+ \end{array}
+\]
+\end{minipage}
+
+Through $s=3$ it also checks
+ordinary normal forms with separate
+observers, the packed expressions,
+and the combined equations with
+open and closed answers and two
+negative controls. These are checks
+of the construction. The general
+lower bound uses (TC3), and there
+is no corresponding general upper
+bound of this size here.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
