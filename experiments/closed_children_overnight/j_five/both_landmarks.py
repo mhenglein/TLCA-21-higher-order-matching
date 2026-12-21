@@ -251,7 +251,7 @@ def equation_check(ys, solution, wrong, d, *, extra_controls=(), product_limit=1
     assert [a for a, _ in results] == [True, True, False, False]
     print('one equation, closed, open, reversed and spare', results)
     for t in extra_controls:
-        result = test(t, 20_000_000)
+        result = test(t, max(20_000_000, product_limit))
         assert not result[0]
         print('additional negative control', result)
 
