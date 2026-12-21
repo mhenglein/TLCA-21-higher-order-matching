@@ -1,0 +1,82 @@
+\subsubsection*{Exact interleaved cost with two slots and ordered shifts}
+\label{sec:monotone}
+
+At two slots the example (OC4)
+is impossible even for arbitrarily
+many rows. We give the exact
+answer by list size. The proof
+uses the necessary cases of
+(F5) on unrestricted solutions
+and short finite calculations.
+The observer can receive any
+argument and all saves and
+literal fields are allowed.
+
+\paragraph{Theorem.}
+Take $m=2$. Assume only that
+the shifts are ordered by
+$\le_1$. Every solvable list
+has a serial answer. For at
+most $q$ requests the maximum
+of the finite minima with
+\emph{arbitrary} interleaving is
+\[
+ \begin{array}{c|rrrrrr}
+      q&0&1&2&3&4&\ge5\\\hline
+      \max \delta_2&0&1&2&3&3&4 .
+ \end{array}                                                    \tag{MC1}
+\]
+The same table holds under
+the stronger assumption (OC1).
+With serial answers the table
+is instead $\min(q,6)$, for
+either assumption.
+
+\paragraph{Ranks.}
+Use the two readings $X,Z$ of
+\sect{sec:twochains}. Here a
+reading is \emph{ordinary} if
+it starts with a direction,
+including the first direction
+of a save or a projection.
+For $w\text{-}$ and $w!v$ put
+the rank equal to $|w|$. Put
+it equal to $3$ on readings
+containing $+$ or $@$. Ignore
+the star in this definition.
+
+Each rank is nondecreasing
+in our order. In each column
+all ordinary first directions
+agree. To see the second claim,
+supply a callback whose first
+slot is the one for that column,
+giving $p$ on just the selected
+arm and $b$ on the other.
+Every ordinary reading with
+that first direction hits.
+No other reading hits.
+The test with the mate on
+the selected arm and $p$ in
+all holes detects rank at
+least two, for a column with
+this common direction.
+The full probe with all $p$
+detects rank three.
+These tests use the open
+readings and so include the
+stars. Rank three is total
+on that column, so the pair
+$(3,3)$ is excluded by (MS2).
+Exchange the two arguments
+separately in either slot,
+as after (M6), so each ordinary
+first direction is $l$. If
+there is none, either choice
+works. This also permutes
+the projection and save indices
+in the other column and preserves
+the order by substitution.
+The $4\,177$-class table now
+leaves $587$ individually
+solvable representatives.

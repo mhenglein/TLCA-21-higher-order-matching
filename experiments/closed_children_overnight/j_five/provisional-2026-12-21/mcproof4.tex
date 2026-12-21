@@ -1,0 +1,127 @@
+\paragraph{From an arbitrary solution to a step.}
+Fix a successful pruned prefix.
+Call its root $x_i$, interchanging
+the slots first if necessary.
+A bare dash for $X$ is impossible.
+Indeed the first demand on an
+initial field follows the reading
+for its orientation, by the
+replay proof of \sect{sec:fullsix}.
+If $X$ is ordinary throughout,
+apply (F5) and assertion 1.
+If there is a bare $!$ but
+no leading $!l,!r,!lr$ on $X$,
+the probe $X_0$ works.
+We may therefore suppose a
+leading $X$ occurs.
+
+Call a row with ranks $(0,0)$
+a bottom row. On such a row
+any direction required by a
+leading $X$ forces $y_i$ as
+\emph{immediate} child of $x_i$
+in that direction. Use the
+double test of (F5) for $!lr$.
+For a single test the new
+scan at $i$ has the required
+direction and a constant at
+the new pin at $y_i$. It has
+no earlier record, since its
+first demand was the very root.
+A first use of any other block
+now loses at a dash or introduces
+a second guard. The spare loses,
+and $x_i$ cannot be used again
+on the path. This proves the
+claim. Conversely these immediate
+mates suffice on all the bottom
+rows, along with the root itself
+for a bare $!$.
+
+Suppose first there is no pair
+$(j,0)$ with $j>0$. Replace the
+second reading on every bottom
+row by $l\text{-}$ without a
+star. This preserves success of
+the given tree, by the immediate
+mates just proved. The pairs
+are still a chain, since every
+other second rank was already
+positive. Now the second reading
+is ordinary throughout.
+Apply (F5) with this reading
+as its fixed column. We are
+in its case Z. Indeed the root
+already tests the variable
+column before any mate, with
+zero preceding turns of the
+fixed column. This is the same
+exchange of columns as in the
+D-side construction after (M6).
+The variable column contains
+a leading row. Assertion 2
+therefore gives a step testing
+$X$. This step works before
+the replacements as well.
+
+Otherwise some row has pair
+$(j,0)$ with $j>0$. By order
+of the rank pairs all rows
+of first rank zero are bottom
+rows. If the only required arm
+there is right, use $X_0$.
+If both arms are required, both
+mates at the root are immediate.
+Then $X_2$ works. To check this
+last assertion, regard the
+callback at block $i$ with
+its two fields free, the
+older blocks still abstract
+and the younger ones supplied.
+Its body has the form
+\[
+             x_i\,(y_i\,A\,B)\,(y_i\,C\,D').
+\]
+Indeed the younger productive
+calls distribute over these
+heads by the exchange of
+Lemma~\ref{lem:uniform}, leaving
+the four children as open
+terms. For the only D readings
+of $X_2$, a dash after zero,
+one or two letters, neither
+child of a demanded mate is
+used. The open reading returns
+$b$ before the older blocks
+can be used, a contradiction
+by productivity. Thus there
+is no D and a leading row
+gives H.
+
+This leaves the case of only
+a left requirement. Remove the
+bottom rows. On every remaining
+row $X$ starts left. The very
+first mate is $y_i$ in that
+turn, before any fresh $y$.
+Thus we are in the direct
+or U part of (F5), as in the
+immediate-mate argument of
+\sect{sec:joining}. Assertion 3
+gives a step on restoring one
+$(!l,\text{-})$. This step
+also serves every removed row,
+since only its first reading
+matters. This proves existence
+in all cases.
+
+Pass to the remaining suffix,
+which is still solvable and
+ordered. We obtain a sequence
+of steps with strictly increasing
+indices within each column, by
+the pass thresholds. It uses
+at most $\min(q,6)$ calls.
+Together with the ordered examples
+of (OC2), this proves the serial
+part of (MC1).

@@ -1,0 +1,167 @@
+\paragraph{Extending a choice.}
+Suppose $e\le_0 e'$ and
+$T'$ extends $T$ at holes.
+Take $\xi$ as above for $e,T$.
+If $T'$ also reaches a literal
+hole at $\xi$, then $e'$ passes
+$T'$ and its corresponding
+quiet tuple $\xi'$ extends
+$\xi$, keeping every projection.
+Indeed put at each hole of $T'$
+a guard requiring exactly those
+projections. Its body starts
+from its own fresh ground name
+and for each prescribed slot
+wraps the current body in that
+slot, placing the body in the
+required arm and $b$ in the
+other. Use a constant identity
+guard if nothing is prescribed.
+Call the resulting callback $Z$.
+Then $Z(\xi)$ hits and $Z$ shifts
+to $T'[b]$. By the third property
+$e(Z)$ hits and by (OC1) so
+does $e'(Z)$. This last use
+is a \emph{before} comparison.
+Consequently $e'$ passes $T'$
+and $Z(\xi')$ hits by the
+second property. On a quiet
+assignment this forces all
+the prescribed projections.
+
+\paragraph{A slot reached before a guard.}
+Suppose $F$ is any before
+callback of shift $T[b]$.
+Follow a path in $T$ up to
+a slot $s$. Assign its earlier
+slots the path projections and
+$s$ the constant hit $E$. Then
+$F$ hits for every assignment
+to the other slots.
+
+Indeed normalize $F$ with all
+slots free. Above the first
+guard there are just slots,
+$b$ and whole applications
+of $g$. Cut every such
+application to $b$ and prune
+repeated tests. The resulting
+dark tree is exactly $T$ by
+the root test of
+Lemma~\ref{lem:commonleaf}.
+Lift the path back to the
+uncut tree. Induct down it,
+retaining the earlier assigned
+slots. A node removed by pruning
+has an assigned direction, so
+the before computation takes
+that very child. At a retained
+path node it takes the prescribed
+child. Neither $b$ nor a guard
+can intervene, since the cut
+tree would end there. At $s$
+the computation takes $E$ and
+discards both arguments.
+Any higher calls that duplicated
+a slot have already been
+normalized with the slots free.
+This proof only uses the path
+up to its first $s$.
+
+\paragraph{Finding a step.}
+Fix a nonempty solvable list.
+Suppose no step exists. Allow
+additional binary parameters in
+the answer. On each row give
+them before assignments subject
+to the following invariant for
+each column.
+\begin{itemize}
+\item Its shifts are nondecreasing
+down the list.
+\item It has a miss somewhere,
+or the whole column is the same
+projection.
+\end{itemize}
+Thus even constant hits are
+allowed before. They shift to
+misses. We claim no long body
+in this context can hit on
+every row. This suffices since
+the initial context has no
+such parameters.
+
+Induct on the size of the
+written body, keeping the same
+list. The spare fails. At a
+parameter head only a unanimous
+projection is possible, and
+its selected child contradicts
+induction. Take a head $Y$
+with argument $\lambda\vec f.M$.
+After supplying the old parameters
+and globals on row $i$, denote
+this argument by $F_i$, its
+shift by $T_i[b]$. The $T_i$
+form a chain under tree extension,
+by the invariant, (OC1) and the
+free-tree test in
+Lemma~\ref{lem:commonleaf}.
+A success at this head must
+satisfy (OC3) in each row.
+
+If $e_1$ does not pass $T_1$,
+take the first $j$ such that
+$e_j$ passes $T_j$. For $i<j$
+we have a hit at $u_i(T_i[b])$,
+hence at $u_i(T_j[b])$ by tree
+extension. For $i\ge j$ the
+probe $T_j$ passes, by order
+on shifts. This gives a step.
+If no $j$ exists, $T_q$ hits
+throughout, again giving a step.
+Thus $e_1$ passes $T_1$.
+
+Give the first row the quiet
+tuple $\xi$ for $e_1,T_1$ on
+the new parameters $\vec f$.
+Then $F_1(\xi)$ hits by (OC3)
+and the second property.
+Proceed in order down the rows.
+Keep the last row $k$ given a
+quiet tuple and its tuple $\xi$.
+On row $i>k$ follow $T_i$ using
+the projections of $\xi$.
+\begin{enumerate}
+\item If a slot is reached where
+$\xi$ misses, give it the constant
+hit on this row only, leaving
+the other entries of $\xi$ as
+they were. This gives a hit of
+$F_i$. This is the preceding
+path observation. The temporary
+value $E$ shifts to the same
+miss as the entry it replaces.
+Keep the stored $k,\xi$ unchanged.
+\item If a hole is reached, the
+extension argument applied to
+$e_k,T_k$ and $e_i,T_i$ gives
+passage and a quiet tuple
+extending $\xi$. By (OC3) and
+the second property $F_i$
+hits there. Assign that tuple
+and store it with index $i$.
+\end{enumerate}
+Each slot already projecting at
+the first row is unchanged. Every
+other one has a first-row miss,
+can temporarily hit, and after
+a projection is chosen keeps
+it for good. Thus both conditions
+of the invariant hold. Now
+$M$ hits on every row on the
+enlarged columns, contradicting
+induction. This proves existence
+of a step. The remaining suffix
+is solvable, so iteration gives
+the bound $r$.

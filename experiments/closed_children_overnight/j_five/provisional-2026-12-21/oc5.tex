@@ -1,0 +1,98 @@
+\paragraph{A counterexample for the inside order alone.}
+Here are three rows of ordinary
+minimum two, with strictly
+increasing shifts and no serial
+answer. Start with two names
+$A,B:U_2$. As before use
+$D=K_2 b$, $E=K_2\omega$ and
+$G_d(c)=K_2(g(\lambda p.c[d,K_2p]))$.
+In the following table each
+entry is the body of the supply
+with argument $c$.
+\[
+\begin{array}{c|l|l}
+ & A&B\\\hline
+ 1&c[L,D]& c[G_L(c),D]\\
+ 2&c[K_2(c[L,D]),R]&c[G_R(c),D]\\
+ 3&c[K_2(c[L,E]),R]&c[K_2(c[L,K_2(c[R,D])]),D].
+\end{array}                                                    \tag{OC4}
+\]
+The two shifts of $A$ in the
+last rows are equal. Both
+extend the first inside. At a
+first-slot root they give the
+same result as $c[L,D]$ by
+substitution and at the second
+slot the first row misses.
+Constant callbacks have the
+same result throughout. The
+extension is strict at
+$\lambda x\,y.y\,b\,p$.
+The shifts of $B$ in the first
+two rows are both $c[D,D]$.
+The last extends them strictly,
+for example at
+$\lambda z\,w.z\,p\,b$.
+But at
+$\lambda x\,y.g(\lambda v.x\,v\,b)$
+the first erased $A$ hits and
+the second misses. This is the
+distinction needed in (OC1).
+
+For a common solution take
+\[
+ A(\lambda x\,y.
+      B(\lambda z\,w.
+        z\,(x\,(w\,b\,b)\,b)\,
+          (y\,b\,(w\,b\,b)))) .                              \tag{OC5}
+\]
+The first guard receives its
+pin through $x=L$ and the
+second through $y=R$. In the
+last row the body under $A$
+reduces to $x\,(y\,b\,b)\,b$.
+The further call at $A$ gives
+$x=L,y=E$, hence the hit.
+The guard tests in rows one
+and two need different literal
+fields.
+
+Pack into one name at $U_3$
+by the supply
+\[
+ \lambda c.c\,
+   (K_2(A(\lambda x\,y.c\,L\,x\,y)))\,
+   (K_2(B(\lambda z\,w.c\,z\,L\,w)))\,D.                      \tag{OC6}
+\]
+To recover $A$ on $C$ use
+$Y(\lambda x\,y\,z.x\,(C\,y\,z)\,b)$.
+For $B$ use
+$Y(\lambda x\,y\,z.y\,(C\,x\,z)\,b)$.
+These are open conversions.
+Productivity is immediate.
+Inside order is preserved by
+substitution and the two
+recoveries witness strictness.
+
+After a first slot in a serial
+probe either $A$ or $B$ gets a
+two-slot probe, or the result
+misses. At $A$ the first row
+cannot hit. If it passes all
+three pass to the same leaf.
+At $B$ a useful probe for
+the full list must start at
+$z$ and use $w$ in
+both arms, one per guard.
+Indeed a missing $w$ on the
+chosen arm cannot return its
+fresh pin. With both present
+the last row reads the first
+arm and then the second, where
+it gives $D$ at $w$ and misses.
+An empty probe just passes
+everyone. Thus no first useful
+serial step exists and a single
+call cannot solve the list.
+The two recoveries in (OC5)
+give the matching upper bound.

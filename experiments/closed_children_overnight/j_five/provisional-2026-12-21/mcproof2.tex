@@ -1,0 +1,55 @@
+\paragraph{Six possible steps.}
+For a reading $X$ test $x$
+first. Use the mate $y$ just
+in the right arm, just in the
+left arm or in both arms. Write
+$X_0,X_1,X_2$ in that order.
+Define $Z_0,Z_1,Z_2$ symmetrically.
+Put a different ground name in
+each open position of the probe.
+Write H for a hit, D for a miss,
+and P for passing to a name.
+Ignoring any star, the columns
+of the form $X_j$ give
+\[
+ \begin{array}{c|ccc@{\qquad}c|ccc}
+ &0&1&2&&0&1&2\\\hline
+ \text{-}&D&D&D & l\text{-}&P&D&D\\
+ !       &H&H&H & l!       &P&H&H\\
+ !l      &D&H&H & l!r      &P&D&H\\
+ !r      &H&D&H & lr\text{-}&P&P&D\\
+ !lr     &D&D&H & lr!      &P&P&H\\
+         & & &  & +,\ @\ \text{forms}&P&P&P
+ \end{array}                                                    \tag{MC2}
+\]
+Indeed a guard needs exactly
+the arms in its suffix, since
+its free ground holes cannot
+return its fresh variable.
+A missing mate on an unguarded
+letter passes out. On a $+$ or
+$@$ ending a projection, or
+a saved term, eventually gives
+a name if no earlier hole is
+selected. This proves the table
+by the open reading calculation.
+It also follows by the typed
+tests below. An unlisted probe
+using a first slot but no mate
+is dominated for this purpose
+by the right-only probe. All
+ordinary readings pass both
+to the left, while the latter
+also serves $!r$.
+
+On either column a probe of
+index $j$ passes just on ranks
+strictly greater than $j$.
+A useful step has no D and
+at least one H. It therefore
+hits an initial segment and
+passes on the rest. We put
+the same continuation at all
+holes. The only task now is
+to find one such step for every
+nonempty solvable list.

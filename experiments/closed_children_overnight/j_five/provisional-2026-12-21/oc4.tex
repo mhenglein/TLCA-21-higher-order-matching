@@ -1,0 +1,73 @@
+\paragraph{Sharp serial count.}
+In the finite ordered set
+$\mathcal E_m$ of (MS1), count
+all choices of a position in
+one member, counting separately
+in every branch, except for
+the initial forced choice of
+the root. Filling a stop by a
+nonstop increases this number
+strictly. The number is at most
+$\mathcal C_m$. Indeed each
+choice is at a nonempty history.
+At expansion number $i$ there
+are $m-k_i$ slots available
+if the position has depth $k_i$.
+Along a history the expanded
+nodes form part of a binary tree.
+Their depths in increasing order
+are at least
+$\lfloor\log_2 j\rfloor$ at
+index $j$. Thus the product of
+the first $i$ branching degrees
+is at most $p_i$ of (RP1).
+Starting with mass one and
+distributing equally at each
+branch gives at least $1/p_i$
+to each history of length $i$.
+There are at most $p_i$ of them.
+The count sums to the claimed
+bound. Every nontotal member
+has at least one stop, so has
+strictly fewer than $\mathcal C_m$
+choices by completing it. By
+(MS2), $r\le\mathcal C_m$.
+
+\emph{Order lemma for (RP3).}
+For arbitrary before callbacks
+the erasures of successive rows
+satisfy $e_t\le_0 e_{t+1}$.
+For attainment take the last
+$\min(q,\mathcal C_m)$ rows of
+(RP3). After erasure, moving
+from row $t$ to $t+1$ just
+extends a miss at history $t$
+by the fixed reply and its
+continuation, leaving all other
+earlier replies unchanged. This
+is a literal filling of a $b$
+in the constant-field recipe.
+In the syntax keeping every
+recursive call separate, all
+previous histories have the
+same subexpressions apart from
+this replacement. No earlier
+stop can hide $t$, since all
+proper prefixes occur earlier.
+The new expression dominates
+$b$ before and inside at every
+assignment. Substitution under
+the remaining binders by
+Lemma~\ref{lem:relation} gives
+the increase even on arbitrary
+before callbacks. Thus these
+rows satisfy (OC1).
+The serial lower proof starts
+unchanged at the first row of
+the suffix. This proves (OC2).
+For example at three slots
+the resulting sharp serial
+maximum is $69$, including
+arbitrary guarded inputs under
+(OC1). No corresponding equality
+with interleaving is implied.

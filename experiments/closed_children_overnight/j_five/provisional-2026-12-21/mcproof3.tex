@@ -1,0 +1,76 @@
+\paragraph{Three finite consequences of (F5).}
+Use its candidates \emph{before}
+discarding any by inclusion,
+placing the fixed ordinary
+column first. Thus there are
+one direct set, $160$ sets
+of case U and $313$ of case Z.
+For this paragraph the case
+letter Z refers to (F5), even
+if the two columns are exchanged.
+Retain only normalized rows,
+meaning that all ordinary
+first directions are $l$.
+
+The following statements concern
+subsets whose \emph{rank pairs}
+form a chain. They do not
+require any comparison between
+the different forms of rank
+three.
+\begin{enumerate}
+\item In any of these $474$
+sets every such nonempty subset
+has a useful step.
+\item In case Z, if the second
+column includes rank zero,
+one can use the second column.
+\item In a direct set or case U,
+adjoin $(!l,\text{-})$ to such
+a subset, possibly empty. There
+is a useful step on the first
+column of the enlarged set.
+\end{enumerate}
+
+Here is the finite verification.
+Generate the candidate sets
+by the tests of (F5), splitting
+a double leading guard into
+its two requirements as there.
+Use all $\binom{6}{3}=20$ paths
+of unit steps from $(0,0)$ to
+$(3,3)$, omitting the last
+point. Every chain in question
+lies on a path, by inserting
+one-coordinate steps between
+successive points. At each
+occupied point take \emph{all}
+rows at this point and every
+later point on that path.
+For assertion 1 test the six
+columns of (MC2) for the presence
+of a hit without a miss on these
+rows. For assertion 2 consider
+just case Z, points with second
+coordinate zero and the three
+probes on the second column.
+A useful probe on this larger
+suffix hits every row of the
+starting point by its rank
+threshold, so works for any
+subset with that minimum.
+For assertion 3 take the whole
+path and add the indicated row,
+testing just the first column.
+Any useful probe there hits
+the added row, so works after
+any deletions from the old rows.
+The numbers of tests of groups
+in order are
+\[
+                         40\,290,\quad4\,695,\quad3\,220 .
+                                                                    \tag{MC3}
+\]
+Every test finds such a probe.
+The calculation is reproduced
+in \pinref{both_monotone.py}{the two-slot order check}.

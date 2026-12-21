@@ -1,0 +1,89 @@
+\paragraph{Minimum number of rows.}
+A singleton has a literal answer
+if soluble. For two requests
+the proof of
+Theorem~\ref{thm:twocalls}
+gives one literal tree,
+a literal separator with
+the individual literal answers
+at its two holes, or a literal
+directed edge with the other
+literal answer at its hole.
+In our language there is only
+the one global $Y$ besides
+$b$. The literal arguments use
+just their own slots, $b$ and
+the stated ground holes. Any
+$b$ leaf can be left as a
+hole filled by $b$.
+The fresh copies inserted at
+these holes use none of the
+outer slots. Thus all three
+constructions are serial.
+Thus three rows are necessary
+for the packed counterexample,
+even without assuming any
+order in this argument.
+For instance on rows 1 and 2
+test $B$ with $w$ in both arms
+of $z$. On either pair containing
+row 3 keep $w$ only in the arm
+required by the other row and
+put the singleton answer for
+row 3 at the remaining hole.
+The recoveries turn these into
+serial tests of the packed
+name since each adds only a
+leading slot with disjoint
+remaining slots and puts the
+same fresh answers at the holes.
+
+\paragraph{Finite checks of (MS) and (OC).}
+At two slots the
+\pinref{both_shift_counts.py}{shift tests} recover
+the $17$ inside tables at each
+root and all $289$ shifts.
+With one root fixed there are
+$65\,836$ nonempty families
+without a split out of
+$131\,071$. In every case the
+criterion by intersection agrees.
+For the
+\pinref{both_shift_serial.py}{serial examples} at one,
+two and three slots we normalize
+on all partial probes and check
+the first possible splits on
+every suffix. The three-slot
+tests use $70$ inside rows
+and $69$ before rows on $244$
+probes each.
+
+Erasing all $4\,177$ two-slot
+representatives gives $2\,469$
+dark classes when \emph{both}
+levels are tested. For each
+such class and each partial
+probe we test passage and read
+off each projection of the quiet
+tuple by a guard, one slot at a
+time. The $20\,733$ passing
+cases satisfy the three properties
+above on all $197$ before callback
+classes. Among $55\,109$ ordered
+pairs of dark classes including
+equality, all $479\,797$ required
+tuple extensions hold.
+
+For (OC6), the
+\pinref{both_guard_order.py}{order check}
+verifies that all $16\,430$ inside
+callbacks respect the two successive
+inequalities. There are $444$
+and $740$ strict witnesses.
+Of the $244$ partial probes,
+$207$ lose a row and $37$ pass
+all three to the same hole.
+The two-call term hits throughout.
+These are tests of the ordinary
+proofs, not an enumeration of
+all three-slot inputs.

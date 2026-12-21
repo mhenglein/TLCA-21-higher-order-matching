@@ -1,0 +1,125 @@
+\paragraph{A quiet tuple for a fixed tree.}
+Here is the form of the sparse
+argument we will need. Let $e$
+be one dark before supply and
+$T$ one reduced tree over the
+$m$ slots, with unlabelled holes.
+Say $e$ passes $T$ if $e(T[p])$
+hits inside. Equivalently
+$e(T[\omega])$ hits before, by
+substitution in the open result
+over one ground name. When this
+holds there is a tuple $\xi$
+of projections and misses with
+the following properties.
+\begin{enumerate}
+\item $T$ on $\xi$ reaches a
+literal hole, without a miss
+at a slot.
+\item For every before callback
+$F$ whose shift is $T[b]$, a
+hit of $e(F)$ implies a hit of
+$F(\xi)$.
+\item For every before $Z$ whose
+shift extends $T[b]$, a hit of
+$Z(\xi)$ implies a hit of $e(Z)$.
+\end{enumerate}
+
+To prove this fix the long form
+of $e$, regarding each use of
+its callback as a separate
+occurrence. Apply it first to
+$T[\omega]$. Keep that callback
+only at the occurrence supplying
+the hit, and erase the others,
+as in Lemma~\ref{lem:sparse}.
+Take the quiet tuple there,
+normalizing the arguments with
+all other occurrences supplied
+$T[b]$ and setting the surrounding
+ground variables to $b$. The
+selected subterm must hit at
+this tuple. This gives the first
+property. For $F$ as in the
+second, the supplying occurrence
+must be the same by
+Lemma~\ref{lem:onesite} on the
+independently named occurrences.
+More explicitly, number the
+callback heads of the body of
+$e$ in its long form, including
+those in the arguments of other
+heads. Write a different formal
+name $c_j$ at each head. This
+one ground expression over $b$
+and the $c_j$ is fixed in the two
+trials. In one trial substitute
+$T[\omega]$ at every name, in
+the other $F$ at every name,
+freshening binders. The lists
+of dark values agree entry by
+entry. The lemma compares the
+index $j$ in this expression,
+regardless of how many residual
+copies either trial makes.
+After erasing every index other
+than $j$, the arguments at the
+written $j$ contain only erased
+heads, even when the containing
+term can later be copied.
+Erasing the others and restoring
+the very same $T[b]$ there is
+valid. The erased callbacks have
+order three, so agreement inside
+gives agreement of their dark
+terms before by Lemma~\ref{lem:erase}.
+Consequently the identical tuple
+works, giving the second property.
+For the third property the quiet
+hit suffices at the selected
+occurrence and the other occurrences
+require just the shifted positives
+of $T[b]$, by the sparse argument.
+In detail, first replace just the
+selected occurrence by $Z$, with
+$T[b]$ at every other index.
+The hit at $\xi$ suffices under
+the surrounding binders by the
+proof of Lemma~\ref{lem:sparse}.
+At every other index we can now
+increase $T[b]$ to $Z^-$ by
+Lemma~\ref{lem:erase} and the
+shift hypothesis. Thus $j$ alone
+still suffices with the new dark
+values at every other index.
+After restoring $Z$ throughout,
+Lemma~\ref{lem:onesite} gives
+uniqueness there. No application
+of that lemma across unequal
+dark lists is needed.
+This does not transfer an inside
+comparison to a before comparison
+at type $U_m$.
+
+For any before $F$ with shift
+$T[b]$, $e(F)$ can hit only if
+$e$ passes $T$. To see this,
+normalize $F$ with its slots free
+and prune. Replacing every ground
+leaf, including each guard, by
+$\omega$ can only improve it,
+with unchanged shift. The
+resulting tree is $T[\omega]$.
+For any actual $u$ with erasure
+$e$, passage of $T$ also implies
+that $u(T[b])$ misses, since with
+$z$ free $u(T[z])$ must return
+$z$. By Lemma~\ref{lem:origins},
+on a successful $u(F)$ exactly
+the following alternatives remain.
+\[
+ \begin{array}{c|l}
+ e\text{ passes }T & e(F)\text{ hits},\\
+ e\text{ does not pass }T & u(T[b])\text{ hits}.
+ \end{array}                                                    \tag{OC3}
+\]

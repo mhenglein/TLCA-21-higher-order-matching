@@ -1,0 +1,63 @@
+\subsubsection*{Serial answers under an order assumption}
+\label{sec:orderbefore}
+
+We now bound the depth of the
+\emph{answer} for a class allowing
+all the guards and both arguments.
+The order needed here is stronger
+than the order used in (MS1).
+
+\paragraph{Theorem.}
+Let the actual before supplies be
+$u_1,\ldots,u_q$ and their erasures
+$e_i=u_i^-$. Assume, after reordering,
+\[
+                     e_1\le_0\cdots\le_0 e_q.                 \tag{OC1}
+\]
+Thus we test these dark terms even
+on callbacks that can use $g$.
+By definition $\le_0$ includes
+the later tests, so (OC1) also
+orders the shifts under $\le_1$.
+Let $r$ count the distinct
+\emph{inside} shifts, as before.
+If any answer exists there is
+one serial answer with at most
+$r$ calls on a path. Among
+solvable lists of at most $q$
+requests satisfying (OC1) the
+exact worst finite \emph{serial}
+minimum is
+\[
+                         \min(q,\mathcal C_m).                \tag{OC2}
+\]
+In particular this gives an
+upper bound on the ordinary
+minimum $\delta_m$. We will give
+a three-row counterexample to
+the serial conclusion if only
+$e_1\le_1\cdots\le_1 e_q$ is required.
+
+As in (RP1), a serial step tests
+a probe and puts a fresh answer
+at each hole, without access to
+that probe's slots. On a given
+row the open result with the leaf
+names still free is a name, a hit
+or a miss. In the last two cases
+its before outcome is independent
+of all ground fillings. Indeed
+a guard either returns its own
+new argument or fails independently
+of every older ground term.
+Since the shifts are ordered, if
+a row returns a name every later
+row returns that same name, by
+the single-pin test. So it suffices
+to find a probe hitting on a
+nonempty initial segment and
+passing to a leaf on all later
+rows. Call such a probe a step.
+A step does not separate rows
+of equal shift between the hit
+and the continuation.
