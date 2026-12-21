@@ -1,4 +1,4 @@
-"""Tests for (R1)–(R5) and (R6)–(R8) of §23.3. Python 3.9+, no extra packages.
+"""Tests for (RP1)–(RP8) of §23.3. Python 3.9+, no extra packages.
 
 Queries and replies use addresses in a one-block probe. Check them by
 normalizing typed terms, independently of the combinatorial count. These
@@ -23,7 +23,7 @@ def sizes(m):
         k = i.bit_length() - 1
         p *= m - k
         c += p
-        r = (2 << k) - 1 - i or 2 << k
+        r = (2 << k) - 1 - i or (2 << k)
         data *= r ** p
     if m == 1:
         data = 1
@@ -34,7 +34,7 @@ def sizes(m):
 
 
 def histories(m):
-    """Rank tuples in the alternating order of (R3), starting ranks at 0."""
+    """Rank tuples in the alternating order of (RP3), starting ranks at 0."""
     out = []
     level = [()]
     for i in range(1, 1 << m):
