@@ -12,7 +12,11 @@ from both_directions import kind
 from both_fixed import (ROWS, admit_z, branch, build_z, form, maximal, prefix_z,
                         x, y, wz)
 from both_fresh import heading, orient, oriented
-from both_merge import body, change, left, overlay, place, verify_rows, xx, yy
+from both_merge import (argument, body, change, left, overlay, place, reflected,
+                        verify_rows, xx, yy)
+from bounded_returns import b
+from lists_prepare import check
+from prefix_three import witness
 
 
 def label(word):
@@ -302,13 +306,38 @@ def verify():
     partners = {i: [(1-tag, place(u, reverse=(True, True)))
                     for tag, u in (left(p, i) for p in maximal())] for i in (0, 1)}
     counts, checks, pairs = Counter(), Counter(), Counter()
+    seen = set()
+    double = negative = combined = 0
+    keep = maximal()
     for name, rows, t, tag in plans():
         counts[name] += 1
-        checks[name] += verify_rows(t, complete(rows))
+        seen.update(rows)
+        full = complete(rows)
+        double += len(full) - len(rows)
+        checks[name] += verify_rows(t, full)
+        if name == 'old-two' and tag == 0:
+            # Drop the old selector at the two exceptional exits.
+            e = t[2][1][2][2]
+            if e is not None and e[0] == 1:
+                bad = ('lr+rl', 'l!r')
+                assert bad in full
+                check(witness(2, 6, body(change(t, e, e[2])))(argument(bad), b), 0, False)
+                negative += 1
+        if counts[name] == 1:
+            # Check one full overlay per family as a control.
+            j, u = next((j, u) for j, (s, u) in enumerate(partners[t[0]//2])
+                        if tag is None or s == tag)
+            extra = frozenset(map(reflected, keep[j][3]))
+            combined += verify_rows(overlay(u, t), full | extra)
         for s, u in partners[t[0]//2]:
             if tag is None or s == tag:
                 body(overlay(u, t))
                 pairs[name] += 1
+    assert seen == DOMAIN and double == 5526 and negative == 1
+    assert (sum(counts.values()), sum(checks.values()), sum(pairs.values())) == (
+        1254, 673067, 227552)
+    print('domain, double tests, combined hits, negative control',
+          len(seen), double, combined, negative)
     for name in counts:
         print(name, counts[name], checks[name], pairs[name])
     print('trees, typed hits, compatible pairs',

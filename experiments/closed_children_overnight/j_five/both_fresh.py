@@ -82,16 +82,22 @@ def verify():
     keep = maximal()
     left_parts = [left(v, 0)[1] for v in keep]
     total = Counter()
+    factors = {name: ([], []) for name in ('DD', 'ID', 'SD')}
     for d in (0, 1):
         for _, plan, t, rows in entries:
             term = orient(t, d)
             group = oriented(rows, d)
-            total['DD'] += verify_rows(two_fresh(term, d), group)
+            dd = two_fresh(term, d)
+            factors['DD'][d].append((dd, group))
+            total['DD'] += verify_rows(dd, group)
             if form(plan[d]) == 'I':
-                total['ID'] += verify_rows(two_fresh(term, d, True), group)
+                term_id = two_fresh(term, d, True)
+                factors['ID'][d].append((term_id, group))
+                total['ID'] += verify_rows(term_id, group)
             if form(plan[d]) == 'S' and plan[d][1] == 0:
                 ok = frozenset(r for r in group if heading(r[0]) in ('r', '!r'))
                 part = one_fresh(term, d)
+                factors['SD'][d].append((part, ok))
                 total['SD'] += verify_rows(part, ok)
                 for v in left_parts:
                     body(overlay(v, part))
@@ -106,7 +112,31 @@ def verify():
     total['other DD'] = verify_rows(y_tests, extra)
     total['other SD'] = verify_rows(xx(0, None, y(1)), frozenset(
         r for r in extra if heading(r[0]) != 'l'))
+    assert total['compatible'] == 7904 and sum(total.values()) - 7904 == 399062
     print('typed hits by case and compatible pairs', dict(total))
+    joins = Counter()
+    for name, (ls, rs) in factors.items():
+        for u, us in ls:
+            for v, vs in rs:
+                joined = overlay(u, v)
+                body(joined)
+                joins[name] += 1
+                if name == 'SD':
+                    for w in left_parts:
+                        body(overlay(w, joined))
+                        joins['triples'] += 1
+        # Additional direct checks on one combined tree of each kind.
+        u, us = ls[0]
+        v, vs = rs[-1]
+        joined = overlay(u, v)
+        sample = us | vs
+        if name == 'SD':
+            joined = overlay(left_parts[0], joined)
+            sample |= keep[0][3]
+        joins['sample hits'] += verify_rows(joined, sample)
+    assert (joins['DD'], joins['ID'], joins['SD']) == (313**2, 47**2, 19**2)
+    assert joins['triples'] == 19**2 * 208
+    print('direction pairs, triples and direct sample tests', dict(joins))
 
 
 if __name__ == '__main__':
