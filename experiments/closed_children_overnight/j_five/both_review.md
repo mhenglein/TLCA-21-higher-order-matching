@@ -40,13 +40,13 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-For any m ≥ 2, [the new examples](#lower-bounds-at-every-arity)
-give a lower bound of **2 · m! + 3** plus the sum of m! / j!
-for odd j with 3 ≤ j < m.
+The [new examples](#both-turns-after-the-guard) force **7, 17,
+65, 321, 1,927** calls at two through six slots. This improves the
+[earlier bounds](#lower-bounds-at-every-arity) from three slots on.
 
 Use [Section 23.3](order-five-j.pdf#page=99) with one ground
 type o of order one, the spare b and positive before tests at
-`g I`, where `I = λp:o. p`. At two slots a single answer uses Y of type
+`g I`, where `I = λp:o. p`. A single answer uses Y of type
 `((P → P → o) → o)`, with `P = o → o → o`. Each request supplies
 an expression for Y over b and g which returns the value of
 every constant callback, including after shift. The answer may
@@ -544,7 +544,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=232)
+[same call minima in pure equations](order-five-j.pdf#page=246)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -558,7 +558,7 @@ D(m) = sum of m! / j! over odd j with 3 ≤ j < m.
 
 There are lists with **minimum 2 · m! + 3 + D(m)**. For two
 through six slots the numbers are **7, 15, 55, 263, 1,569**.
-The ratio of this lower bound to m! tends to 1 + sinh(1).
+The ratio of this earlier lower bound to m! tends to 1 + sinh(1).
 We first got within one call in two steps.
 
 1. Use [ordered tags](order-five-j.pdf#page=194), each an ordered
@@ -627,9 +627,9 @@ on the fifteen requests for tag 3. They cannot supply any of the
 seven further blocks. Thus these 23 requests have minimum **15**.
 
 At four slots use tags 23 and 43 in the last two groups. End the
-delays at 23. Putting the fifteen requests at 23 would require two
-completions of 23 before the first active query. The last delay
-allows just one. Put the fifteen requests at 43 instead. The ten preceding groups use 40 blocks, the group for 23 uses
+delays at 23. A delay at 43 would allow only one completion of 43
+before the first active query. The fifteen requests force at least
+two. The ten preceding groups use 40 blocks, the group for 23 uses
 four and the group for 43 uses seven. The earlier delays add four,
 giving **55** on 69 requests. With the delays omitted the minimum
 is **51** on 59 requests. The same proof works at every higher arity.
@@ -720,6 +720,58 @@ test in the right arm uses the same block that can supply an
 older argument on the left. The two roles can coexist because
 the intervening calls reduce with that block's fields still free.
 
+### Both turns after the guard
+
+Keep all m!/2 groups, the two additional penalties of (BS) where
+specified, and at least one request in each group. Drop all four
+prescribed rows and all direction restrictions. Each core can use
+either argument, a literal projection, or a saved argument.
+Write N = m!/2, p = m!/6 and n = D(m). The second and third
+lines require m ≥ 4. In all lines take the maximum over solvable
+lists. The columns give the resulting numbers of calls.
+
+| Group rules | Exact maximum | m = 3 | m = 4 | m = 5 | m = 6 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [No delays](order-five-j.pdf#page=240) | 5N + 2 | 17 | 62 | 302 | 1,802 |
+| [All delays](order-five-j.pdf#page=240) | 5N + 1 + n − p | — | 61 | 301 | 1,807 |
+| [All delays and optional tests](order-five-j.pdf#page=243) | 5N + 1 + n | — | 65 | 321 | 1,927 |
+
+**Why five?** In [nine requests per earlier group](order-five-j.pdf#page=232)
+four distinct blocks must use the tag and one further letter
+on the common rightmost path. The fifth block has already read
+the whole tag when the first active field is reached. Its next
+test is on a side branch. An actual call there on one request
+must retain an older pin on another block. On a different
+request a literal projection occurs at that same place. These
+two tests fix the order and exclude completing the tag later.
+For the [upper bound](order-five-j.pdf#page=235) two fresh
+fields keep the rightmost exit available. Their order depends
+on which binder is older. The remaining side branches can all
+use the same last seven blocks.
+
+**Why can requiring the delays lower the maximum?** The first
+block at the penultimate tag must now be oldest. Four blocks
+suffice there. Each delayed block keeps its completed word up
+to this penultimate test. Exactly p of these words are full
+tags. For each such group, either four blocks suffice or
+the fifth can be this earlier block. In particular at four
+slots all four delays can serve twice.
+
+**Why the last line changes the answer.** One extra test for
+each full tag asks for a return under the pin of the last delay.
+The old block ignores its arguments and cannot return that
+later pin. For the last full tag we include a restricted copy of
+one ordinary row to rule out an earlier turn. These changes do
+not increase the number of slots. At four slots the 61-call
+construction passes the first 120 rows of the 124-row example,
+then loses precisely the four tests of the return. The
+65-call construction passes all of them.
+
+[For arbitrary productive requests](order-five-j.pdf#page=245)
+the last line gives a lower bound for m ≥ 4. Its ratio to m!
+tends to 3/2 + sinh(1). The upper argument requires the tag
+rules even if neither reading has a direction restriction.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -753,17 +805,14 @@ python3 -B both_grouped.py
 python3 -B both_delete.py
 python3 -B both_routing.py
 python3 -B both_exit.py
+python3 -B both_gates.py
+python3 -B both_sharing.py
+python3 -B both_five_exit.py
 ```
 
-[Checks at df3ba7c](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/df3ba7c522e41908f654de440a86a0416032d787) use the existing term constructors, type checker,
+[Checks at 7dfe169](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/7dfe169668f926b4ae6555c7242954a73f8505b7) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
-
-For this update a clean source archive at df3ba7c passed the
-scripts for the 15 rows, the two tag rules, the grouped list, deletion,
-routing, the exit, ordered tags and delayed starts. These nine checks
-used Python 3.12.5. The other results below retain their earlier
-evidence. There was no full repository replay in this update.
 
 | Check | Result |
 | --- | --- |
@@ -787,6 +836,9 @@ evidence. There was no full repository replay in this update.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
+| [Reusing a completed block](both_sharing.py) | The remaining 144 placements in the later C case give 98,464 typed hits, plus 141 bare tests. |
+| [Five blocks](both_five_exit.py) | Nine core tests, 120 orders, 271 tagged tests with their sources. Closed and open equations pass at 17 and 65 calls. Four negative equation controls fail as required. The 61-call tree loses the four extra return tests. Only combinatorial checks above four slots. |
 | [Interleaving](both_landmarks.py) | Start and tag counts at 4–7 slots. At four slots all 72 typed tests and sources pass. One equation with 72 occurrences accepts closed and open witnesses. The swapped binders and free spare fail. |
 | [Classification](both_chains.py) | All 4,177 representatives, their two open readings, productivity, literal data, 39 distinct codes and both singleton tests. Four-row example and negative control. |
 | [Stages](both_stages.py) | 3,978 expansions on arm pairs, 2,040 residual actions, 2,208 child replacements and 1,184 first-order tests. The expansion strictly improves 104 tests. |
@@ -1002,11 +1054,34 @@ position of a pair in the transformed two-slot tree. The
 placements in (G9) also distinguish a root with a predecessor
 from the oldest root and separate the assignments on each arm.
 
+Independent readers asked for the order comparisons in (Q7)
+and the scope of the calculation in (G11). In (Q7) the fifth
+block is a literal projection on one row and a genuine guard
+on another. The return through i uses a call even though the
+direction stays left. After revision the reader found no
+remaining objection to (Q7). The two further positions j and h
+are on one written path. Neither comparison needs j > k.
+
+The upper review led to an explicit substitution at the
+intervening binders, a proof of (G11) for both levels and the
+whole-set checks in `both_gates.py`. The updated review found
+no blocker in the upper argument for grouped lists, including
+the exceptional placement. The DD sample checks are controls.
+The DD bound uses the argument on arbitrary arms.
+
+A reader also asked how the optional tests follow ordinary
+requests with different segment records. The initial-path lemma
+tracks the recorded prefix of each installation separately.
+A replay starts all younger records at the root. The optional
+test now identifies each kind of instruction up to the
+nonliteral call which loses the pin. The argument for the
+declared maximum is ordinary mathematics with finite positive
+checks. There is no Lean verification of these results.
+
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
 
-**Next question.** Can all productive three-slot lists stop at 15
-calls? The earlier groups each force four calls before their common
-continuation. A larger lower bound needs further constraints on
-reusing blocks. An upper bound must allow arbitrary tests and saved
-arguments at all three slots.
+**Beyond this family.** General requests can select different
+two-slot instructions after different tags within one supply.
+The upper proof here isolates one active tag per request except
+for the specified delay controls. It does not cover this interaction.
