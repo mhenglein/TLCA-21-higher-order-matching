@@ -549,7 +549,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=268)
+[same call minima in pure equations](order-five-j.pdf#page=277)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -884,6 +884,50 @@ tree alone would not prove the lower bound. That part of the proof
 uses an arbitrary pruned answer. At four slots the full formula
 gives **16,777,238**. Only smaller instances were run.
 
+## Serial calls and interleaving
+
+A serial answer tests a fresh block, then starts again without
+its slots. For supplies in which every observer is applied to
+the identity, the [serial maximum](order-five-j.pdf#page=267)
+is exact for every m. At step i in level order a full binary
+tree has m − floor(log₂ i) slots left on the path. Multiply
+the first i such numbers and sum these products for i from
+1 through 2^m − 1. This gives the last column.
+
+| Slots | Lower bound with interleaving | Exact serial maximum |
+| ---: | ---: | ---: |
+| 1 | 1 | 1 |
+| 2 | 4 (sharp) | 6 |
+| 3 | 30 | 69 |
+| 4 | 2,861 | 5,740 |
+
+Any solvable list in this class admits a serial answer.
+The first useful test reveals a hit or sends two rows to
+different leaves. The proof inspects the actual callback
+with older slots free. It allows a restart to return at
+a leaf in a previously skipped branch. The
+[counting proof](order-five-j.pdf#page=270) makes many lists
+that cannot share an answer. One list per Boolean function
+forces enough different full trees, even with arbitrary
+interleaving. The ratio of the two maxima tends to one.
+No exact interleaved value is given here for m ≥ 3.
+
+A [separate bound](order-five-j.pdf#page=271) applies even
+with calls inside the observer when the finite test (RP6)
+holds. For q nonempty requests this costs at most 2q − 1
+written calls on a branch. The second bound in (RP8) is
+independent of q. The [three guarded rows](order-five-j.pdf#page=275)
+cannot be solved serially. Two other supplies have the same
+two first readings but react differently to a callback
+that asks for a projection under the observer. This is
+why (RP7) does not give the unrestricted maximum.
+
+The [script](both_serial.py) checks examples by typed
+normalization. In the two-slot example from (RP3) six
+serial calls become two when interleaved. The numerical
+bounds for the first four arities use integer arithmetic.
+No large family of lists from (RP5) was enumerated.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -923,9 +967,10 @@ python3 -B both_five_exit.py
 python3 -B both_inclusive.py
 python3 -B both_departures.py
 python3 -B both_second_arm.py
+python3 -B both_serial.py
 ```
 
-[Checks at 71a0145](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/71a014574a72de23f510f717b0394eb7b90c9999) use the existing term constructors, type checker,
+[Checks at 7836081](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/783608131a9fd8016e9bfe8369cb5d7769a66731) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -951,6 +996,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Probe histories](both_serial.py) | 2, 54 and 16,836 typed probes through three slots. At two slots the 16 data lists give 64 hits and 64 reversed misses. At three slots another 552 checks on eight vectors. Three guards pass together but all eight first probes lose. Equal first readings give different responses under a guard. |
 | [Freeing the exit](both_gates.py) | 29 choices opposite S with 7,882 hits and 246 opposite I with 142,072 hits. Another 1,462 bare or immediate tests. The 9,754 applicable sets of starting and arriving rows fit whole in the new choices, with the oldest root preserved when required. Six DD samples retain 3,331 hits. Swapping the two new tests loses two controls. |
 | [Reusing a completed block](both_sharing.py) | The remaining 144 placements in the later C case give 98,464 typed hits, plus 141 bare tests. |
 | [Switches on a second arm](both_second_arm.py) | 16 core hits and one literal control. At three slots 95 and 465 requests with written sources and two equations, each accepting open and closed answers and rejecting three controls. At four slots 465 head reductions and 29 selected guard sources at 262 calls. |
@@ -1265,6 +1311,36 @@ can still pass. The three roles occupy disjoint written arms.
 A restart may visit another arm, which is why the open
 substitution argument is also needed. These were targeted
 AI reviews of ordinary proofs.
+
+Two targeted AI reviews checked the probe arguments. One
+asked whether the unexpanded name incurs a call and whether
+a split doubles the number of histories. The paper now
+separates substitution in a witness from printing an answer.
+Productivity makes the very first step a substitution. It
+prints no call. A split keeps the same available names on
+each path. No expansion at a removed name recurs on that path.
+
+The other review challenged the count of distinct original
+indices if local assignments choose different holes. This
+would invalidate a test made *after* applying arbitrary
+arguments. The proof uses the open head α(t, P) on fresh
+hole variables alone. A local projection is absent from
+that term. The assignment can change the answer in the
+selected child, but cannot select another child at operation
+2. At operation 3 a leading g of the open head rules out a
+before continuation for every copy of the same index. The
+paper now spells out both decreases and the comparison of
+first-order slots across shifts. The second reader rechecked the revised
+convention and found no remaining split or pruning counterexample.
+That reader also asked about nested residuals, so the text
+specifies simultaneous substitution under arbitrary callbacks. The counterexample to removing (RP6)
+also points to the earlier change in solvability after
+dropping the literal field.
+
+Fresh checks of the probe script and the two-slot literal
+classification at [7836081](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/783608131a9fd8016e9bfe8369cb5d7769a66731)
+used Python 3.12.5. The latter again found 4,177 classes
+with 1,708 individually solvable.
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.

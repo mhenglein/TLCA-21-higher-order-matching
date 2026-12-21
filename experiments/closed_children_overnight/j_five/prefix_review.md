@@ -350,7 +350,7 @@ Takeshi Tsukada's general fifth-order undecidability result has a
 different scope from this fixed-target question.
 
 The [next review](remaining_review.md) covers
-[Section 23.4](order-five-j.pdf#page=267) through the end of the paper.
+[Section 23.4](order-five-j.pdf#page=276) through the end of the paper.
 The three-call question above is now answered by a counterexample.
 No conclusion here extends the proposed decision to arbitrary targets
 or to several ground types.

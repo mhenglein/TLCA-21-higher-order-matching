@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/71a014574a72de23f510f717b0394eb7b90c9999/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/783608131a9fd8016e9bfe8369cb5d7769a66731/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -9282,7 +9282,15 @@ of the observer, and for an extension with
 projection endings. Four is exact for all two-slot
 supplies whose observers are applied only to
 the identity, including those which save and
-reuse arguments. There are $4177$ productive
+reuse arguments. At arbitrary arity
+with only identity arguments to the observer,
+\sect{sec:serialall} gives an exact serial
+maximum and asymptotically matching bounds
+with interleaving. For some lists allowing
+more general observer calls,
+\sect{sec:probeexpand} gives an elementary
+bound by expanding the available tests.
+Returning to two slots, there are $4177$ productive
 classes. When neither initial field is a literal
 projection, six is sharp, allowing arbitrary
 saves. This extends to the condition on
@@ -28396,6 +28404,900 @@ These are exact minima for the
 specified lists. A matching
 upper bound on all productive
 lists is still missing.
+
+\subsubsection*{One call at a time when every observer receives the identity}
+\label{sec:serialall}
+
+Return to the restriction of \sect{sec:plainfour},
+now with any number $m\ge1$ of binary slots.
+Every occurrence of $g$ in a supply is $gI$.
+Call these supplies \emph{flat} in this paragraph.
+There is no restriction on saving or reusing
+arguments. As before write $a$ for $gI$, treating
+it as a fresh ground name. The long form of a
+result over $a,b$ is $a$ or $b$.
+
+A \emph{probe} is a tree using one block with
+a different ground hole at each leaf.
+Along one path use each slot at most once.
+A \emph{serial} answer at a step applies $Y$
+to a probe, putting a fresh serial answer at
+each hole. Use $b$ at a stop. The answers at
+the holes have no access to the probe's slots.
+The cost is the maximum number of steps along
+a path. After pulling out calls this costs at
+most as many blocks, by Lemma~\ref{lem:uniform}.
+
+For $1\le i\le 2^m-1$ put
+\[
+ b_i=m-\lfloor\log_2 i\rfloor,\qquad
+ p_i=\prod_{j=1}^i b_j,\qquad
+ \mathcal C_m=\sum_{i=1}^{2^m-1}p_i,\qquad
+ \mathcal B_m=p_{2^m-1}=\prod_{k=0}^{m-1}(m-k)^{2^k}.
+\]
+Thus $b_i$ is the number of untested slots at
+node $i$ of a complete tree numbered by levels.
+
+\paragraph{Theorem.}
+For flat lists a serial answer exists whenever
+any answer exists. Over all solvable flat lists,
+the maximum of the minimum \emph{serial} costs is
+\[
+                         \boxed{\mathcal C_m}.                           \tag{RP1}
+\]
+For the original cost let $\Delta_m^{\rm flat}$
+be the maximum with this restriction on supplies
+and arbitrary interleaving. Then
+\[
+ 1+\left\lfloor\frac{\log_2 D^*_m}{m}\right\rfloor\ \le\ \Delta_m^{\rm flat}\ \le\ \mathcal C_m,\qquad
+ \begin{array}{c|rrrr}
+   m&1&2&3&4\\\hline
+   \text{lower}&1&2&30&2861\\
+   \mathcal C_m&1&6&69&5740
+ \end{array}                                                     \tag{RP2}
+\]
+Here $D^*_1=1$, and $D^*_m$ is the integer
+in (RP5) below for $m\ge2$.
+As $m$ tends to infinity,
+\[
+              \Delta_m^{\rm flat}/\mathcal C_m\longrightarrow 1.
+\]
+The two-slot calculation above gives
+$\Delta_2^{\rm flat}=4$. In particular the
+two cost measures really differ. For each
+$m$ one can compute $\Delta_m^{\rm flat}$
+by a finite maximum with no appeal to the
+general decision on words.
+
+\paragraph{What a probe tells us.}
+Name its leaves by their addresses. A supply
+$u$ applied to the probe returns $a$, $b$
+or one of these names. If it returns a name,
+one may ask for more information by expanding
+\emph{that} leaf with any slot not already on
+its path. Give its two children new names.
+The next reply can be any current leaf,
+including one in a different branch.
+
+The following fact will let us work with
+partial probes even if later fillings depend
+on the slots. Write $P[A]$ for the callback
+in which the hole at $v$ is replaced by
+$A_v$ applied to all slots not on the path
+to $v$, in their original order. Use fresh,
+distinct $A_v$. Normalize $u(P[A])$. Its head
+is $a,b$ or one of the $A_v$. Indeed these are
+its only possible free heads. Replacing the
+$A_v$ by functions constantly their leaf names
+recovers precisely the reply, so it identifies
+this head. A head $a$ or $b$ persists on all
+fillings. A reply $v$ forces the result $z$
+if just its own filling is constantly $z$,
+whatever the other fillings are. It need
+not force the choice of a particular child
+if the filling reads a slot.
+
+\paragraph{A first useful test.}
+Take a nonempty list $S$. Start with the probe
+consisting of a single hole. The reply is this
+hole on every row by productivity. Extend at
+the common reply as long as it is a leaf.
+Call an extension \emph{useful} when it has
+no reply $b$ and some reply $a$ or two different
+leaf replies. Here and below a reply $b$
+always disqualifies that extension. The other
+allowed extensions give the same leaf reply
+throughout.
+
+Suppose there is no useful test reached in
+this way. We claim that every ground body on
+$Y,b$ and any finite set of fresh ground names
+that avoids $b$ on every row returns the
+\emph{same fresh name} throughout. We allow
+no $a$ in this body. Induct on the maximum
+nesting of calls in a long form. At a ground
+name or $b$ the claim is immediate. Otherwise
+write the body as $Y(\lambda\vec f.M)$.
+For each row normalize $M$ with its own
+supply in place of $Y$, leaving $\vec f$ free.
+Prune repeated slots in the resulting tree.
+The leaves are $a,b$ and the ground names.
+Pruning is valid on every closed assignment,
+including those with these names. A first
+constant at a slot stops and a projection
+takes the same arm at every use. The argument
+of Lemma~\ref{lem:relation} with ground equality
+therefore permits pruning under the call.
+
+Build a common partial probe from these trees.
+At the common reply address all trees have
+the partial probe above their holes, and no
+tree can have a $b$ leaf at this address,
+by the head calculation. To inspect the next
+node, give the path slots the projections of
+that address in the \emph{written} $M$ and
+give each remaining slot a constant at its
+own new ground name. The same substitution
+works on all rows. It reveals the next slot
+by its name or the actual leaf. Repetitions
+of a path slot automatically take the prescribed
+direction. This is a body of smaller nesting,
+and it never returns $b$. By induction the
+reply to this inspection is one common name.
+If it is an old ground name, the head
+calculation gives that name for the entire call.
+Otherwise the inspected position has the same
+next slot on every row. Add it to the probe.
+No reply can be $b$, since that would also
+be the result on the actual filling. Thus by
+hypothesis there is again just one common
+leaf reply. Continue there, leaving previously
+skipped leaves available. Finitely many slots
+on each path ensure termination. This proves
+the claim.
+
+Taking no fresh names shows that every solvable
+nonempty list has a useful test. Put a whole
+probe for such a test at the root and recurse
+at its leaves on the lists selecting them.
+The old solution still serves each of these
+strict sublists. A row answering $a$ is done.
+This proves the serial assertion. It also
+gives a serial bound of $|S|$.
+
+\paragraph{Counting the questions.}
+Take any path of this construction containing
+at least one step. Fix a row present
+at the last step. Each test on
+the path has a history of slot choices from
+the one-hole probe, ending in the useful
+extension. Earlier replies in that history
+are the same on the then current list.
+For the fixed row these slot choices determine
+the entire history, including addresses.
+The final reply need only be read at the end.
+The same question cannot finish two steps on
+the path. After the first use all remaining
+rows there give the same leaf reply to it.
+
+For this row consider the tree of all histories
+of length $i$. At the $j$th question, if the
+leaf is at depth $k_j$, there are $m-k_j$
+choices. The $i$ expanded leaves on any one
+history are distinct nodes of an initially
+empty binary tree. In increasing order their
+depths are at least
+$\lfloor\log_2 j\rfloor$ at position $j$,
+since fewer than $2^h$ nodes have depth
+less than $h$. Thus the product of the
+numbers of choices on that history is
+at most $p_i$. Choosing uniformly at
+each step, stopping on a terminal or when
+no choice remains, gives each length-$i$
+history probability at least $1/p_i$.
+There are at most $p_i$ of them. Summing
+gives the serial upper bound in (RP1).
+Every call was counted, including a last
+step where this path follows an empty arm.
+
+\paragraph{Supplies that make every question necessary.}
+Use the following fixed rule for a single
+probe. After a question select the first
+open leaf of depth less than $m$, in order
+of increasing depth and then left to right.
+If there is none, select the leftmost leaf.
+Thus when the callback always gives another
+slot where asked, we expand a complete tree
+in level order. There are exactly $p_i$
+histories of length $i$. Write $L=2^m-1$.
+
+Here is an explicit realization of the rule,
+including changes to a terminal $a$ or $b$
+at specified histories. At a selected address
+$v$ call $c$ with the projections leading to
+$v$. At every remaining slot $s$ put the
+constant binary function whose body is the
+prescribed answer on adding $s$ to the history.
+For a nonterminal answer this body is the
+next such call of $c$, computed with the
+enlarged partial tree. In the last call
+at a complete leaf simply use its path
+projections. Begin at the empty address.
+The recipe is finite because each recursive
+step expands a new node. It has a callback
+head, hence is productive. In a pruned
+probe a call follows the indicated path
+until it finds a hole or an untested slot.
+In the latter case the two actual arguments
+are discarded. The next call can therefore
+go to an entirely different address. Induction
+on the remaining questions proves the stated
+rule on every probe. This construction needs
+no argument saving.
+
+Order all $\mathcal C_m$ nonempty histories by length.
+Within a length use rounds with first slot
+$1,\ldots,m$ in order, until all histories
+of that length have been used. Each first
+slot occurs equally often by symmetry, so
+this is possible. Use any fixed order for
+the histories at a given length and first
+slot. The resulting order puts every proper
+prefix first. Consecutive histories always
+have different first slots if $m\ge2$.
+For $m=1$ there is just one history.
+
+For $1\le t\le \mathcal C_m$ make row $t$ answer $a$
+at history number $t$, follow the fixed rule
+at all earlier histories and return $b$ at
+all later ones. On a given probe record the
+sequence of history numbers asked by the
+fixed rule. It is increasing and all its
+members have the same first slot. For a
+nonempty sequence with last number $j$ the
+responses are exactly
+\[
+  \begin{array}{c|l}
+    t\text{ in the sequence} & a\\
+    t<j\text{ outside the sequence}& b\\
+    t>j &\text{the same leaf as the fixed rule}.
+  \end{array}                                                    \tag{RP3}
+\]
+To see this, stop at the first number at
+least $t$ if any. An empty sequence just
+returns the initial hole.
+
+Consider the remaining rows $i,\ldots,\mathcal C_m$.
+If $j>i$, avoiding $b$ forces both $i$ and
+$i+1$ to be in the sequence, contrary to
+the first-slot condition. If $j<i$ nothing
+is gained. Thus a useful probe must have
+$j=i$ and discharges only row $i$. Such
+a probe exists. Build the partial tree
+for history $i$ and stop there, leaving
+all open leaves as holes. On the fixed rule
+it asks exactly this history and its nonempty
+prefixes. This proves both solvability and
+the serial lower bound in (RP1), even allowing
+useless steps or probes with the same
+continuation at several leaves.
+
+For example, with slots $x,y$ and level order
+root, left, right, the histories are
+\[
+                        x,\ y,\ xy,\ yx,\ xyy,\ yxx .
+\]
+The two $y$'s of $xyy$ are at different
+addresses. On a probe asking both, row 3
+hits at the first one, row 4 misses at the
+second, and row 5 hits there. A tree with
+interleaved slots need not pay six calls.
+
+\paragraph{A lower bound with arbitrary interleaving.}
+We cannot count a different written source per
+history just because the histories are distinct.
+An older supply can run a younger block again
+at a different assignment. Instead we will
+make a family of lists such that no one answer
+can solve two of them.
+
+Take $m\ge2$. As before expand an open leaf
+of minimum depth at each step. This time
+\emph{choose} the next such leaf separately
+at every history. Even after the last expansion
+choose one leaf, now of depth $m$. For
+$1\le i\le L$ the number of choices after
+the $i$th expansion is
+\[
+ r_i=
+ \begin{cases}
+  2^{k+1}     & i=2^{k+1}-1,\\
+  2^{k+1}-1-i & i<2^{k+1}-1,
+ \end{cases}
+ \quad k=\lfloor\log_2 i\rfloor .                              \tag{RP4}
+\]
+Indeed at the end of a level we have all
+the leaves of the next one. Otherwise only
+the unexpanded nodes at the current level
+are eligible.
+
+Index a history now by the ranks of its successive
+slots among those available at the selected leaf,
+with slots ordered by their original numbers.
+There are $p_i$ histories of length $i$ for
+\emph{every} choice of the earlier replies. From
+the ranks and those replies one recovers the
+actual probe and next slot. Thus indices do
+not depend on the data to be encoded. At a
+given history order the eligible reply leaves
+from left to right.
+
+Reserve two different indices of length $L$
+as final questions 0 and 1. This is possible
+as $\mathcal B_m\ge2$. At every other nonempty history
+choose the rank of the next leaf independently.
+Call the full vector of these ranks $d$.
+The number of possible vectors is
+\[
+                  D^*_m=\frac{\prod_{i=1}^{L}r_i^{p_i}}
+                                      {2^{2m}}.                 \tag{RP5}
+\]
+The two omitted ranks each have $2^m$ choices.
+For each function $\phi$ from these data
+vectors to $\{0,1\}$ make one list. It has a
+row for each $d$. Give the chosen replies on
+that row, and put $a$ at final question
+$\phi(d)$ and $b$ at the other. The same
+recursive recipe used in (RP3) gives literal
+supplies. In particular different subtrees of
+the history tree do not have to agree on a
+leaf choice merely because the same slot
+name occurs there.
+
+Every such list is solvable. Read all data
+in order of increasing history length. To
+read an index, play its partial probe, building
+the expansions from the already known replies
+on its proper prefixes. Stop just after the
+specified expansion. The returned hole tells
+which leaf was selected. Each proper prefix
+selects a leaf expanded by the next step,
+and the last reply is at a still open leaf.
+So the query reads the intended entry even
+when that leaf had been skipped earlier.
+Branch on the answer and continue. At the end
+play the selected final question with the same
+procedure, putting $b$ at all remaining holes.
+This is one finite serial tree for the list.
+
+If $\phi$ and $\psi$ differ at $d$, consider
+just their two rows there. Use two fresh
+ground names in place of the two final answers
+in the supply for $d$. Everything else,
+including the probes selected by the ranks,
+is identical. Write the two
+fresh names as $X_0,X_1$. With any fixed answer
+the resulting ground expression has free
+variables among $b,X_0,X_1$ alone. The answer
+contains no literal $a$, and in the data
+recipe only the two final answers could
+have introduced it. In long normal form
+a ground term in this context must be one
+of the three variables. Indeed there is
+no head accepting even a single argument.
+Putting $a,b$ for the names in opposite orders
+cannot give two hits. Thus the lists for
+distinct functions have no common answer.
+This argument permits copying and an arbitrary
+order of blocks.
+
+\paragraph{Counting answers.}
+A uniform tree of length $d'$ has
+$n=md'$ slots. After pruning, fill out every
+path to use all $n$ slots by adding tests at
+$b$ leaves. This preserves all successes by
+monotonicity. Padding to any larger length is
+also allowed. With $n$ variables the number of
+full trees is
+\[
+ t_0=1,\qquad t_n=n t_{n-1}^2,\qquad
+ \log_2 t_n=2^n\sum_{j=1}^n2^{-j}\log_2 j<2^n .
+\]
+For the last inequality use $\log_2 j\le j-1$
+and $\sum_{j\ge1}2^{-j}(j-1)=1$.
+At $d'=\Delta_m^{\rm flat}$ all $2^{D^*_m}$
+lists have answers, so $D^*_m<2^{md'}$.
+This proves the lower bound in (RP2).
+For $m=1$ the original one-slot example suffices.
+At $m=3$ the factors $r_i$ are
+$2,1,4,3,2,1,8$ and the exponents $p_i$
+are $3,6,12,12,12,12,12$. Thus $D^*_3=2^{69}3^{12}$
+and $88<\log_2 D^*_3<89$.
+At $m=4$ the logarithm lies between $11442$
+and $11443$. Both floors can be checked with
+integers.
+
+\paragraph{Asymptotic comparison.}
+In the last $h=2^{m-1}$ positions we have
+$p_i=\mathcal B_m$, and the $r_i$ there are
+$h-1,h-2,\ldots,1,2h$. The preceding
+$p_i$ sum to at most $2B_m$, since reading
+back from that level each preceding factor
+is at least two until the root. Hence
+\[
+ \begin{aligned}
+ hB_m&\le \mathcal C_m\le(h+2)\mathcal B_m,\\
+ \log_2 D^*_m &\ge \mathcal B_m\log_2(2h!)-2m .
+ \end{aligned}
+\]
+The integral of $\log_2 x$ from $1$ to $h$
+gives $\log_2(h!)\ge h(\log_2 h-\log_2 e)$.
+Since $\log_2 h=m-1$, division by $mC_m$
+and (RP2) give the asserted limit.
+
+To recover the exact finite maximum in this
+class, use Lemma~\ref{lem:finite} in the
+language over the two ground letters $a,b$
+and the callback. Keep productive supplies.
+Enumerate the full trees up to length $\mathcal C_m$
+and record their sets of successful rows.
+A subset of the representatives is solvable
+exactly when contained in a recorded set.
+Taking its first such length and then maximizing
+gives $\Delta_m^{\rm flat}$. The resulting
+enumeration is already very large at three slots.
+
+\subsubsection*{A finite expansion test with calls under the observer}
+\label{sec:probeexpand}
+
+We give a second use of the questions in (RP1).
+It covers some lists where \emph{no} serial answer
+exists. The additional condition will concern
+only what happens at a callback whose own root
+is $g$. Here we use both levels again.
+
+\paragraph{Residuals.}
+Take any partial probe $P$ as above. Write
+$Y_P$ for the name with one argument per hole
+that acts by
+\[
+                        Y_P\,\vec A=Y(P[A]).
+\]
+Its supply on row $u$ is written $u_P$.
+Its shift uses the dark supply. With $A_v$
+still free, the head of $u(P[A])$ is $b,g$
+or $A_v$ for a unique $v$. On shifting, $b$
+or $g$ becomes $b$ and an $A_v$ stays the
+same head. Here and below we use normal forms
+after erasure for inside rows. In particular
+a $b$ head cannot hit, on \emph{any} arguments.
+
+For clarity, the head used for a choice below
+is always the open head
+\[
+             \alpha(t,P)=\operatorname{head}
+                   (\operatorname{nf}(u_t(P[A]))),
+\]
+with distinct \emph{variables} at the holes,
+before supplying the actual arguments.
+Here $t$ is the original request index.
+Only $u_t$ and the fixed tree $P$ enter.
+There is no variable of the current answer
+context in this expression. The corresponding
+inside head is obtained by changing $g$ to
+$b$. If we applied a name to arbitrary arguments
+first, a local projection could indeed select
+different holes on different copies of $t$.
+We never classify an application in that way.
+
+Suppose the head is $A_v$. Write $F$ for
+its remaining slot tuple. Impose the following
+condition on the original before row.
+For each slot $s$ of $F$, and all denotable
+before arguments at the other holes, require
+a miss when
+\[
+             A_v=\lambda F.g(\lambda p.f_s\,p\,p).
+                                                                    \tag{RP6}
+\]
+Require (RP6) at every such $P,v$. This is
+a finite test by Lemma~\ref{lem:finite}.
+No condition is imposed at an $A_v$ with
+no slots, or at a $g$ head of $u_P$.
+A syntactic sufficient condition at $A_v$
+is that each argument supplied to that head
+ignores both of its own ground inputs. A
+constant supplied before the fresh binder
+cannot return its new variable.
+
+\paragraph{Expansion lemma.}
+Suppose every current row has head $A_v$
+at $Y_P$, with the same $v$. We can remove
+this name everywhere using just the names
+$Y_Q$ for the extensions $Q$ adding a slot
+at $v$. The replacement is valid on both
+levels provided (RP6) holds on the current
+before rows.
+
+For each remaining slot $s$ let $Q_s$ be this
+extension. Form the arguments $\vec A^{\,s}$
+of $Y_{Q_s}$ by keeping the other arguments.
+At the two children of $v$ give $A_v$ with
+$f_s$ fixed to the corresponding projection
+and the other slots abstracted in order.
+Use the replacement
+\[
+ \lambda\vec A.\,
+   A_v\bigl( K_2(Y_{Q_s}\,\vec A^{\,s})\bigr)_{s\in F}.
+                                                                    \tag{RP7}
+\]
+The right hand side is simply $A_v$ in the
+body of the abstraction when $F$ is empty.
+
+To check the equality, normalize $A_v$ on its
+free slots. With a slot root $f_s$, prune that
+slot in its two arms, including any uses under
+a guard. Here is the full comparison. First
+fix arbitrary denotable values for the other
+arguments and any locals, including saved
+ones, at either level. At any tuple of slots
+the value of $f_s$ is a projection or a
+constant by the first-order calculation after
+Lemma~\ref{lem:relation}. In the constant
+case both versions have that value since
+neither arm matters. In the projection case
+all further uses of $f_s$ in the selected
+arm have the very same value, also on shift.
+Replacing them by that literal projection
+therefore preserves all the tests by the
+substitution lemma. This applies under later
+binders as well. This proves equality of
+the two callbacks on all denotable inputs,
+without fixing a direction across different
+assignments. The expanded application in (RP7)
+selects exactly $Y_{Q_s}\,\vec A^{\,s}$. In
+the original application, writing the pruned
+arms out gives this same expression, since
+a previously fixed slot is now a literal
+projection. The statement concerns the head
+of the \emph{callback}, before inserting any
+of the arguments of $u_P$ at its slots. In
+particular the argument does not assume the
+call enters a particular arm just once.
+A constant ground root gives that constant
+on both sides. An inside $g$ misses.
+
+It remains to consider a before callback
+$A_v=\lambda F.g(\lambda p.T)$.
+Normalize the body with $p,F$ free. A head
+$p$ hits on both sides. A head $g$ or $b$
+cannot return the pin. At a first slot $f_s$
+the replacement misses, since its constant
+field cannot return $p$. If the original
+hit, it would still hit on replacing this
+callback by the one in (RP6). To see the
+comparison directly, at arbitrary slot inputs
+the first slot must either choose one of the
+two arms or itself hit inside. Replacing both
+arms by $p$ preserves that success. Both
+callbacks have no shifted positives. Hence
+the replacement is an increase by
+Lemma~\ref{lem:relation}, even at further
+calls of the same callback. This contradicts
+(RP6). This proves the expansion lemma.
+
+This is equality of operators on the current
+rows, including shifts. In a witness a callback
+may itself use residual names. On each row
+first specialize these names, and any free
+locals, to obtain denotable arguments for the
+comparison just made. For simultaneous
+replacement at all occurrences use the
+substitution induction of
+Lemma~\ref{lem:relation} in both directions.
+At an application this changes the arguments
+as well as the head. Under a binder it allows
+every pair of related extensions. No
+restriction to callbacks without further
+calls is imposed on the witness.
+
+\paragraph{Bound.}
+For a solvable nonempty list of $q$ before
+requests satisfying (RP6) there is an answer
+with at most
+\[
+             \boxed{\min(2q-1,\,2C_m-\mathcal B_m)}
+             \quad\text{calls on a branch}.                      \tag{RP8}
+\]
+The claim allows arbitrary interleaving in
+the original answer. There is no invocation
+of the word decision.
+
+Start with the one-hole probe, whose name
+is just $Y$. Maintain a finite signature
+of residual names. Also allow the spare
+and all local first-order variables of the
+answer built so far. The invariant is a
+solvable list in this signature. A row is
+an original request with its index, either
+before or inside, with assignments for the
+locals. Give \emph{all} residual names their
+values from that same request, shifted inside.
+Rows may repeat with different local tuples.
+For each index there are just two possible
+lists of open heads, the original one and its
+shift. Local tuples never affect these lists.
+For a path keep sets $I$ of indices present
+and $J_0\subseteq I$ of indices present
+before, counting each index once. A child
+gets only copies of parent indices and never
+changes inside to before. Thus both sets
+can only decrease.
+
+Use the following operations on a nonempty
+list, starting from any successful long body.
+\begin{enumerate}
+\item Whenever the head at an available name
+is one common $A_v$, remove the name by
+(RP7), introducing its children in the history
+tree. Apply the replacement to the entire
+witness and normalize. No bound on this
+intermediate expression is needed.
+\item If all heads at a name are hole names
+but they differ, apply that name to callbacks
+constant in their slots. For each hole solve
+just the sublist selecting that hole, using
+the same signature. The old witness serves
+as evidence on every sublist. The constant
+callbacks make the selection exact. In
+fact for a row of index $t$ put
+$A_w:=\lambda\vec f_w.N_w$ with none of
+these formal slots in $N_w$. Whatever the
+current local tuple, the result is $N_v$
+at that tuple for $A_v=\alpha(t,P)$,
+by head substitution. The shift selects
+the same $v$. Local data can affect $N_v$,
+but cannot send a copy of $t$ to a different
+child. On each nonempty child the name now
+has a common hole.
+\item Otherwise inspect the witness. At a
+local head keep the test, discharging hits
+and recurring on the selected sublists with
+the old children. A miss at the head is
+impossible. At a residual head there cannot
+be a $b$ on any row, so some before head
+is $g$. Keep this application. Pass
+requirements to its children by the weaker
+menus following Lemma~\ref{lem:sparse}.
+If the head on a row is $g$, the surviving
+observer is necessarily the one at that
+head. There is no before continuation for
+this row. Pass only shifted requirements
+there. On every inside row keep the shifted
+values of all globals, retaining any old
+local hits. These choices give solvable
+child lists, and meeting them suffices for
+the application. All inside slots still
+have first-order types.
+\end{enumerate}
+At an empty list stop with $b$. The
+decompositions are on witnesses of existence.
+The application lemma applies also to the
+residuals with many arguments, some ground.
+They have the same order bound and the
+only binders in their supplied callback
+arguments are ground.
+
+Along a branch, operation 2 strictly
+decreases $|I|$ by the constant-callback
+calculation. Operation 3 at a residual head
+strictly decreases $|J_0|$. Choose an index
+$t$ with open head $g$. Every before copy of
+$t$ has that head before receiving arguments.
+Thus \emph{all} copies can produce only
+inside rows, and any already inside copy
+would have had a $b$ head, impossible at a
+successful root. This argument places no
+bound on how many inside copies are made.
+Hence the two kinds of paid steps together
+cost at most $q-1+q$. More explicitly, on
+a branch that is about to become empty count
+all steps through the last nonempty parent.
+For operation 2 one may count its last step
+using any of its nonempty children, which
+exist since the choice was nonconstant.
+
+A second count proves finiteness of the
+unpaid expansions as well. Regard each name
+as indexed by the history of expansions that
+introduced it, even if some resulting probes
+agree. Operation 1 removes the parent permanently
+and chooses a single hole there. It introduces
+one child per slot still available at that
+hole. Keep a tree of names on this particular
+answer path, initially just the root. The
+available signature is the frontier of this
+tree. Operation 1 replaces one frontier node
+by its children, possibly none. No descendant
+ever reintroduces that node. Operations 2
+and 3 copy the current frontier unchanged
+to each child. On our path only one of
+these copies continues. Thus a split at
+operation 2 does not branch the tree of
+names on this path. In particular two
+different choices of hole for expansion
+at the same node are never counted here.
+
+Along a lineage of this tree every extension
+adds a different binary address to its probe.
+So the depth is at most $L$, and at a
+chosen address of depth $k$ the name has
+exactly $m-k$ children if expanded. This
+proves finiteness even before bounding the
+number of operations along the answer path.
+At depth $i$ the product of branching factors
+on each lineage is at most $p_i$ by sorting
+the depths of the added addresses, as in
+(RP1). Distributing unit mass equally at
+each fork gives mass at least $1/p_i$ per
+node there. This counts
+at most $\mathcal C_m$ nonroot names, of which at
+most $\mathcal C_m-\mathcal B_m$ have length less than $L$.
+There are only finitely many local steps
+between changes, by descent in the current
+witness. This proves termination.
+
+In particular the initial name is \emph{never
+printed}. The unexpanded probe has one hole
+and every supply has outer head $c$, so its
+residual has this one hole as head on every
+row. The very first operation is 1. Its
+change of signature is a substitution in
+the witness of existence. The formula (RP7)
+contains only child names, no call at the
+parent. Even if the witness duplicates a
+child name, its next removal by operation 1
+will again act on the whole current witness.
+Only operations 2 and 3 at residual heads
+write calls in the new answer.
+
+Each other name can be used in operation 3 at
+most once. Indeed afterwards all origins
+with the former $g$ head are absent or
+shifted to a $b$ head there, and no new
+origin appears. Each name can be used in
+operation 2 at most once, since that choice
+leaves only one possible hole in each child.
+At depth $L$ all holes are ground. A $g$
+head there must already be a hit independently
+of every ground filling if it succeeds at all.
+No before ground argument can supply its fresh
+bound variable. Use one test there, simultaneously
+discharging those rows and routing each other
+row to the child for its hole. A later use
+then has a common hole or no rows. This
+proves the second count. Finally realizing
+a residual head by $Y(P[A])$ costs one call.
+Each child is inserted on a separate arm
+with its own remaining slots. Freshening
+and the indicated identification of these
+first-order binders add no further calls.
+Lemma~\ref{lem:uniform} gives (RP8).
+
+\paragraph{A list that needs interleaving.}
+Use rows 1, 2 and 5 of (B5), in that order.
+The pairs are
+\[
+           (!l,\text{-}),\qquad (l!r,\text{-}),\qquad
+           (r\text{-},!l).
+\]
+They satisfy (RP6). At the initial call all
+fields are constant in their two inputs.
+At a nonempty probe let $x$ be first,
+interchanging the slots if needed. The first
+field discards its two arguments and executes
+its string. At a letter it reinstalls the
+first slot as a projection and the mate as
+a constant, by the formula for $X(dv)$.
+If that arm of the probe tests the mate,
+the same reasoning continues on the strictly
+shorter remaining string. A dash or guard
+has head $b$ or $g$. If instead the arm
+ends in a hole, the only supplied argument
+there is that constant mate. No assignment
+to the other holes adds a dependence on its
+two discarded ground inputs. Induction on
+the string proves the claim at every probe.
+A full path has no remaining slot.
+A solution, with $i<j<k$, is
+\[
+           x_i\big([y_i],\,x_j([y_i],y_k([x_k],b))\big).
+\]
+The first guard returns on the left. The
+second uses that mate to change the first
+turn to right under its guard, then reads
+the pin after $x_j$ goes left. On the third
+row both $x$'s go right and $y_k$ gives
+the guard.
+
+No serial answer works. At the first
+nontrivial probe the root must be $x$,
+since the first row loses at $y$. Its
+left arm must query the mate to retrieve
+the first pin, as a subsequent serial answer
+has no access to the pin. The second row
+now requires a mate also on the right,
+to get the pin after the switch. But the
+third row loses there. A one-hole probe
+without a slot simply passes every row.
+
+Condition (RP6) is substantive. For example
+$\lambda c.c[L,K_2(gI)]$ allows a callback
+$A=\lambda x\,y.g(\lambda p.x\,p\,p)$
+to hit at the initial probe. Yet (RP7) with
+both fields made constant would miss on
+this callback. An unrestricted application
+of the expansion lemma would lose the test.
+In fact the pair
+\[
+       u=\lambda c.c[L,K_2(gI)],\qquad
+       v=\lambda c.c[K_2(c[L,K_2(gI)]),K_2(gI)]
+\]
+has identical two immediate residuals,
+obtained by testing $x$ or $y$ at the root.
+At an $x$ test both give the left arm with
+the mate constantly $gI$. At a $y$ test both
+give $gI$. But only $u$ hits on $A$.
+Hence even keeping the \emph{whole} immediate
+residuals does not recover the original test
+in general. This does not exclude other
+ways to bound the number of calls.
+
+There is even a failure of solvability
+after expansion. At the one-hole probe
+for $m=2$, (RP7) is exactly the construction
+(P) from the two readings. In the four
+rows of the paragraph on retaining the
+literal field in \sect{sec:twochains},
+the first three rows already have this
+form. The fourth row has literal $y=L$,
+so at the initial probe it fails (RP6)
+with the slot $y$. It loses its star under
+(RP7). As proved there, this changes a
+two-block success into impossibility at
+every length.
+
+\paragraph{Finite checks.}
+The \pinref{both_serial.py}{probe checks}
+use typed normalization with distinct
+ground names at the holes. The integer
+calculations for (RP2) go through four
+slots. For (RP3) the check uses every
+pruned probe and every row at one through
+three slots, verifying the replies and
+the useful tests on each remaining suffix.
+At three slots this is $69\cdot244=16\,836$
+applications. At two slots the six rows,
+of serial minimum six, all accept
+\[
+ x_1\bigl(y_2(y_1([x_2],b),[x_2]),
+          y_2([x_2],[y_1])\bigr).
+\]
+Here $1<2$. The first two rows need
+different first slots for a single call,
+so this interleaved minimum is exactly two.
+The code also tests the sixteen lists from
+(RP5) at two slots, reversing the final
+choice for a negative control. At three
+slots it tests all $69$ queries on each of
+eight data vectors. The three guarded rows
+above accept their common answer but reject
+every nontrivial initial serial probe on at
+least one row. The two open residuals in
+the last example agree by typed normalization
+while the guard test distinguishes the two
+supplies. These checks do not establish the
+general bounds.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
