@@ -27,7 +27,7 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/3958da468b9085e43f2e06dba5ba895182d35f96/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/ae2be88961b659efe6142dcafff540b62f6add08/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
@@ -54,8 +54,8 @@ paths transfers the argument to pure targets whose
 arguments are closed at every depth. We also give
 sharp costs for one and two requests, and exact
 budgets on families of any list size. With three
-binary slots we force $6\,853$ calls on a branch,
-and with four more than $2^{578}$. We classify all two-slot inputs. Six calls
+binary slots we force $8\,806$ calls on a branch,
+and with four more than $207\cdot2^{576}$. We classify all two-slot inputs. Six calls
 are sharp without literal initial projections,
 allowing arbitrary saves and observer tests.
 When literal projections are allowed,
@@ -9234,7 +9234,7 @@ Write $\Delta_m$ for the maximum of the finite minima.
 We will show
 \[
  \Delta_1=1,\qquad
-  R(\mathcal B_m/2,\mathcal B_m-1)\le\Delta_m\le H(U_m\to o)-1
+  I(\mathcal B_m/2,\mathcal B_m-1)\le\Delta_m\le H(U_m\to o)-1
  \quad(m\ge3).
 \]
 Here $\mathcal B_m=\prod_{j=0}^{m-1}(m-j)^{2^j}$.
@@ -9264,7 +9264,7 @@ In (W3)--(W4) a further request on each
 switch and a common test on the last group
 raise these to $68$ and $16\,777\,238$.
 Add codes (BC1), (TC1), delayed switches (SC1)
-and several orders to obtain $R(s,n)$ in (OR2).
+and orders (OR2), (IC2) to get $I(s,n)$.
 The upper bound uses the general word argument. At two slots
 we prove the sharp result
 \[
@@ -33903,6 +33903,871 @@ selector fails. The arguments
 for the common positions and for
 the maximum over all orders are
 ordinary proofs.
+
+\subsubsection*{Choosing the order partway through the alphabet}
+\label{sec:insideorders}
+
+A selector need not come from an
+earlier group. A symbol already
+selected in the alphabet can leave
+a choice at its mate. We can
+therefore make the choice of order
+after seeing an initial part of
+the alphabet. A difficulty is
+that these mates are used in
+the order proofs. We specify
+exactly which ones can also
+be used for the new choices.
+
+\paragraph{Theorem.}
+Use the same $m,s,n$ as in (OR2).
+Put $\beta_{ar}=\log_2 h_{ar}$ and
+use the exact function $L$ of (OR1).
+For nonnegative integers $t,c,\beta$
+define
+\[
+ \begin{split}
+ J_\beta(t,c)&=1+L(t,2^{\beta+\max(0,c-1)}),\\
+ V_\beta(0,c)&=1,\\
+ V_\beta(t,c)&=\max\big\{J_\beta(t,c),\
+         V_\beta(t-1,c)+2V_\beta(t-1,c+1)
+                          +V_\beta(t-1,c+2)\big\}\quad(t>0).
+ \end{split}                                                   \tag{IC1}
+\]
+The following maximum over the
+lists defined here is exact, with
+no restriction on the answer.
+\[
+ \boxed{\quad I(s,n)=
+   \sum_{a=0}^{s-1}\sum_{r=0}^2
+       V_{\beta_{ar}}(s-1-a,0)+D(n).\quad}                     \tag{IC2}
+\]
+As before the arity in $D$ is
+understood. This gives
+$\Delta_3\ge 8\,806$. In particular
+(OR2) was not an upper bound
+for arbitrary lists. As $s$ grows,
+\[
+                     I(s,n)=(3/4+o(1))s4^s.                 \tag{IC3}
+\]
+Thus $\Delta_m\ge (3/8+o(1))
+\mathcal B_m\,2^{\mathcal B_m}$
+as $m$ grows.
+
+\paragraph{Where to make the choice.}
+Fix a group $a$ and exit $r$.
+Starting with $s-1-a$ later
+names, in increasing order,
+build a finite tree as follows.
+Either stop or take the next pair
+of symbols $Y,X$ and branch on
+each of the four possible sets of
+selected symbols of that pair.
+As usual a selected symbol turns
+left and a skipped one right.
+The decision whether to stop can
+differ in the four children.
+Stop when there are no pairs left.
+These decisions specify the list,
+independently of any proposed
+answer.
+
+Call a leaf of this tree a cut.
+At the cut let $P$ be the prefix
+of complete pairs already read,
+$R$ the set of selected symbols
+there and $c=|R|$. There remain
+$t$ names. In addition to the
+$\beta=\beta_{ar}$ bits of (OR5)
+allow one bit for each
+\[
+                  w\in R,\qquad w<\max R .                    \tag{IC4}
+\]
+Use no such bit if $R$ is empty.
+The field holding this bit is
+the mate $M_w$ of the first test
+of $w$. The bit of the last
+selected symbol is unavailable
+because the mate there may have
+to return a pin. Assign each
+string of the available bits a
+permutation of the remaining $t$
+names, again keeping pairs together.
+One can fix unused bits to right.
+At the final group fix every
+bit to right and use no earlier
+mate as a selector.
+
+For this fixed tree and orders,
+at each cut form $\ell$ for just
+its permutations as in (OR3).
+The exact contribution of this
+exit to the minimum is
+\[
+                       \sum_{\text{cuts}}(1+\ell).            \tag{IC5}
+\]
+The $1$ counts an existing index,
+either the exit root or a first
+test in the prefix. This is a
+count of positions before the
+delayed sequence. We prove (IC5)
+first.
+
+\paragraph{Requests before and after the cut.}
+Use the same short encoder on every
+tuple. Retain 1, 3 and 7, the
+boundary control, stop, switch and
+delay from the list for (OR2).
+Use 2 and 4 or 6 and 8 for the
+strings at the cut reached by
+skipping every prefix symbol, on
+exits 1 and 2 respectively. There
+are no bits from (IC4) on this
+path. Always allow the all-right
+string.
+
+\emph{Witnesses in the prefix.}
+At each symbol $z$ reached before
+stopping, including the second
+symbol of a pair being read, use
+a witness for this history.
+Use strict mismatch at every name
+before $a$ and the \emph{original}
+$F_r$ in (V5) at $a$, including
+on exit 0. For earlier symbols
+of the alphabet use $l\text{-}$
+or $r\text{-}$ according to the
+history, for $z$ use $!$, and
+for all remaining symbols use a
+dash. Thus no mate of any earlier
+first can be read on this witness
+before $z$. This includes the mate
+of the current $x_i$ on exit 0.
+
+\emph{Rows indexed by a cut.}
+For each cut and each string at
+that cut put its assigned order
+after the fixed prefix. Use this
+whole alphabet in the rules of
+(OR2). The following instructions
+say which rows to keep and which
+fields to change. Write $S$ for
+a list formed by $R$ followed by
+any subset of the suffix in its
+assigned order.
+\begin{itemize}
+\item Keep late for $S$, and self
+for $S$ when nonempty. For $S$
+empty take empty self, using the
+appropriate control when present.
+\item For $S$ nonempty keep all
+its order rows, including the
+applicable boundary order. Keep
+its witness if the last symbol is
+in the suffix. Witnesses in the
+prefix were already supplied.
+\item Keep parent for $Sz$ for
+\emph{every} symbol $z$ strictly
+after $S$, meaning after its last
+member or anywhere if it is empty.
+In this request the directions are
+those of $S$. The guard at $z$
+goes right, so the cut to use is
+the one reached by $S$, even if
+$z$ is in the prefix and selecting
+it would have led to a different
+cut.
+\end{itemize}
+No further root rows are needed.
+In particular we do not require
+a root guard to pass through
+new nonliteral fields at older
+indices.
+
+On these cut rows, at every $w$
+in (IC4) put $+ld_w$ where $d_w$
+is the indicated bit. Use this
+rule also at a starred $w$.
+Leave the first reading of the
+other symbol unchanged if it has
+its own instruction and is not
+itself in (IC4). If both carry
+bits, use their respective new
+readings. If only one carries a
+bit and the old pair was two
+literal projections, give the
+other symbol $+df$ with
+its old direction $d$ and its
+opposite's old direction $f$.
+Thus here $f=l$. In particular
+a skipped symbol of such a pair
+can be given $+rl$. All changes
+at alphabet symbols are within
+the prefix. Pair the resulting
+instructions in the usual field
+order. We detail below why these
+rules never overwrite a needed
+guard or return.
+
+\paragraph{What can be read before a cut.}
+Use the one open tree and preorder
+construction of (OR2). The forcing
+of the common group tests uses
+the same controls. We prove that
+every first test specified in
+the prefix has one fixed written
+occurrence for its preceding
+history, independent of all choices
+at or after the cut. In particular
+none of the selectors can be
+consulted on the way to such
+a test.
+
+Fix a history to the next prefix
+symbol $z$. Its witness has just
+one possible hit. It must reach a
+first $z$. Up to it all its other
+tests are firsts in their blocks,
+since every mate is dead. Earlier
+group firsts turn right, current
+ones have the two first directions
+of $F_r$, and the earlier symbols
+have their prescribed turns. The
+witness bars any symbol beyond $z$
+before this test. By induction on
+the prefix, comparing with the
+witness for each preceding symbol
+up to its first test, all these
+first occurrences are reached
+in order. Repetitions in new
+blocks before the next symbol
+have their specified first turns.
+No step here uses a mate.
+
+A cut row agrees up to the test
+at which it is to depart or stop.
+Indeed all changes on earlier
+firsts preserve their directions.
+A real installation may replace a
+literal or conversely. The prefix
+witness bars every mate, so only
+the first-field direction matters.
+On a guarding first a second
+guard or loss of the pin would
+already preclude success. The
+initial path lemma gives the same
+conclusion across any rebuilds.
+A parent or order comparison
+therefore uses exactly these
+prefix indices too.
+
+\paragraph{The order comparisons across a cut.}
+For each cut and string write
+$t_S$ for the index of the last
+selected first of $S$. Use the
+common root for $S$ empty and
+the preceding prefix indices
+when there is no selected suffix.
+For a last symbol $z$ in the
+suffix use its witness. We prove
+the parent and order inequalities
+of (TC5)--(TC6) with these indices
+in both orders. We give details
+because taking a separate argument
+below each cut without the
+comparisons back to the prefix
+would not justify adding the costs.
+
+Fix a cut and its string. On the
+way to a witness in the suffix
+the following readings are common
+to the comparisons.
+\begin{enumerate}
+\item Tests of earlier group bits
+and of the current bit on 0 are
+as in (OR5). Firsts there install
+the prescribed turn and a fixed
+mate projection. A first at the
+omitted earlier field on 0 has
+a dash at its mate on the witness.
+At the other current firsts $F_r$
+disables the mate on the witness.
+Consequently extra current firsts
+do not cause disagreement. They
+have the same directions in
+$F,B,M,C,A,P$ whenever those
+columns are compared, and either
+a repeated guard would fail or
+the direction is retained.
+\item A first of $w$ in (IC4)
+has $L,\widehat d_w$ in first-field
+order. It can occur in further
+fresh blocks, or its mate can
+select the bit. The same reading
+is used on every row in the
+comparison. This allows either
+branch at such a mate.
+\item On a witness after the cut
+every other symbol first read
+before its target installs a
+dash on the mate. In particular
+if $\bar w$ is skipped the
+occurrence first reading $\bar w$
+cannot be used to select the
+bit of $w$. The direction of such
+a first is the specified one even
+on a comparison using a literal.
+\end{enumerate}
+Here the common directions of
+columns refer to first tests,
+for example $x=L,y=R$ on 1.
+For the starred reading at a
+current $y$ on 1 use the literal
+restoration argument of (TC3).
+The witness forbids that mate
+on the common part. It follows
+by the shorter-witness induction
+of (V6) that the prescribed suffix
+firsts are reached in order,
+with one index for each initial
+choice within this string. In
+particular when a symbol $z$ is
+skipped, its first test has the
+index for selecting $z$ at that
+point. For a prefix symbol this
+fact was proved before considering
+the string.
+
+\emph{Parent.}
+Take any next symbol $z$ after
+$S$. On the branch which skips
+$z$, use self and late for $S$,
+and parent for $Sz$, at this
+cut and string. Up to the first
+$z$ compare with the prefix
+witness if $z$ is in the prefix,
+or the witness for $Sz$ at this
+string otherwise. This prevents
+a return before $z$. If $S$ is
+nonempty, put $s_0=\max S$.
+The mate at $t_S$ is disabled on
+the witness. When $s_0$ is in
+the prefix it is its last selected
+symbol and so was excluded from
+(IC4). The same holds even when
+the parent uses a prefix $z$ and
+the cut is reached only later.
+
+Self for $S$ guards at the first
+$s_0$ and must return at its mate.
+Late for $S$ rules out intervening
+mates at all other alphabet
+firsts except those in (IC4).
+Those exceptions act identically
+on all three rows, by the second
+case above. A fresh $s_0$ would
+repeat the guard on self. Until
+this return later firsts on the
+two rows keep the turns of $S$.
+A possible exception to the old
+star rule is $w=\bar s_0$ in
+(IC4). This $w$ precedes $s_0$.
+Its first now sets $L,\widehat d_w$
+even on self, in its own block.
+The first $s_0$ is in a different
+block by the prefix witness.
+The guard still places its pin
+only at the mate of this latter
+block. Parent has the same bit
+reading at $w$ and the original
+real call at that mate of $s_0$.
+
+Thus on parent the guard at $z$
+is followed by the real call at
+the mate of $s_0$. An extra first
+$z$ would repeat this guard and
+cannot intervene. The opposite
+$\bar z$ cannot be in (IC4) since
+the pairs are adjacent and any
+selected prefix symbol immediately
+before $z$ would be the last one
+of $S$. When $\bar z=s_0$ the two
+firsts have their distinct blocks
+as in (V6). For empty $S$ there
+are no bits from (IC4). Use the
+empty comparisons of (OR5) and
+(V6) through $x_q,y_i,x_k$
+respectively. They apply also
+when the first $z$ is in the
+prefix. Then its witness only
+bars more mates before $z$.
+
+In all cases the return on parent
+must still use the mate at $z$.
+Consequently
+\[
+                       t_{Sz}<t_S
+\]
+in both orders by (TC3). If $z$
+lies in a prefix, the two indices
+here refer to the fixed prefix
+nodes even if the two histories
+subsequently separate.
+
+\emph{Order.}
+For each nonempty $S$ with last
+symbol $z$ use its own cut and
+string. Compare the order requests
+through $z$ with its witness.
+A designated skipped $p<z$ is
+never in (IC4). A use of the mate
+in the block first testing $p$
+before $z$ is barred by the
+witness, also if $\bar p$ carries
+a bit in another block. The
+boundary guards have the same
+property at the previous or
+current group. A first $z$ in
+the order request still makes
+a real call. It cannot itself
+carry a bit from (IC4). Its mate
+is fixed as in (V10), even if
+the opposite first at a different
+block carries such a bit. The
+order guard can return only at
+its actual mate, so (TC3) again
+applies. This gives
+\[
+ t_{S[p]}<t_S \quad(p<z,\ p\notin S),\qquad
+ b_r<t_S
+\]
+in both orders, with $b_r$ as in
+(TC6). For prefix comparisons
+choose the cut reached by taking
+the specified history and then
+only right turns. Every nonempty
+prefix node occurs as a last
+selection in this way. For the
+parent comparison at that node
+use the right continuation from
+just before it. This accounts for
+all prefix indices, not just
+histories ending at the same cut.
+
+\paragraph{Counting disjoint intervals.}
+For a prefix history start with the
+interval $(b_r,t_\emptyset]$.
+Whenever its next prefix symbol
+has index $j$, pass from $(l,u]$
+to $(l,j]$ on selecting it and
+$(j,u]$ on skipping it. The upper
+endpoint is the last selected
+index or the exit root. The lower
+endpoint is the last skipped one
+or $b_r$. The two comparisons
+above put $j$ strictly between them,
+both in preorder and after applying
+$\rho$ to the endpoints. Hence at
+the cuts the resulting physical
+intervals are disjoint, and the
+upper endpoints count one position
+per cut.
+
+At a cut, every nonempty suffix
+selection has index strictly
+between its endpoints by the
+same comparisons. The upper
+endpoint is a common written test.
+If $R$ is empty use the test of
+the exit root from (OR2). Otherwise
+use the first test selecting the last
+symbol of $R$, common to all these
+witnesses by the prefix witnesses.
+Every nonempty suffix selection
+has its binder before the
+upper endpoint's binder in
+preorder and a test strictly
+below the common test.
+Apply the simultaneous argument
+with $U_J$ in (OR2). At each used
+physical position there is a
+unique name for all strings at
+this cut. In postorder the suffix
+tests alone print $W(\pi)$ for
+the chosen order. Thus the interior
+of this physical interval must
+contain a common word of length
+at least $\ell$. Adding proves
+the lower estimate in (IC5).
+The spine, the comparison on stop
+and the two detours in (SC4)
+still work. On either detour the
+all-right comparison from the
+original alphabet uses the cut
+with no selections, which has
+no bits from (IC4).
+
+\paragraph{Realizing the intervals.}
+For each cut bind a shortest common
+word followed by its upper endpoint.
+Concatenate in left-to-right cut
+order. Equivalently, on splitting
+an interval, the left part ends
+in the splitting test and the
+right part ends in the old
+endpoint. Thus there is exactly
+one block for every prefix test
+and one for the root. Give each
+its prescribed name. This is the
+usual postorder with the suffix at
+each cut replaced by a common word.
+
+Use the same spine as for (OR2).
+Read the fixed part of the alphabet
+to the cut. Only then consult
+the earlier bits, the current bit
+when applicable on 0, and the bits
+of (IC4) in their prefix order.
+Use the appropriate embedding
+for the suffix and the old table
+(V10)--(V11), with the deletion on
+0 as in (OR5). Bits fixed to right
+need not be tested, except for
+$y_i$ on 0 where the old test
+has been removed. The new queried
+mates are all selected, and none
+can be the last selected symbol
+of the final list. Thus the
+chains of skipped mates and the
+test of the last selected mate
+are unchanged. No written slot
+is used twice on one path.
+
+\paragraph{Scheduling the selectors.}
+Here is the exact order. First
+read the retained earlier bits
+in increasing group order, at
+$y_{i_c}$ then $x_{k_c}$, omitting
+$x_{k_{a-1}}$ on exit 0. Next
+on 0 read $y_i$. Then read the
+new $M_w$ in increasing order
+of $w$ in the prefix. In this
+last part the block indices
+\emph{decrease}, since the later
+selected tests lie in the left
+intervals of the earlier ones.
+These are new tests before the
+suffix, separate from the
+decreasing lists of skipped
+symbols in (V11). Fixed bits
+may be omitted as above.
+
+In fact the following holds on
+any cut row reaching the choice.
+At the first visit there, every
+queried position contains its
+assigned projection. During the
+choice there is no installation,
+and every subsequent visit gives
+the same string. At the end,
+all skipped mates and the last
+selected mate, when present, are
+still available for the old table.
+To prove this, consider a scan
+from the root that reaches the
+choice. For each tested bit its
+first has been passed in this
+scan. That first either installed
+both projections, restarting, or
+already had them from a previous
+installation. If the pair was
+reset, the scan after reset had to
+pass its first again. No intervening
+field in the block can alter either
+entry, since its only other field
+is precisely the pending test.
+Thus all projections are present
+together. At each bit use the
+child containing the next test
+for precisely those strings with
+the given prefix, or the prescribed
+suffix at the last bit. Induction
+on the number of bit tests gives
+the entire string. A later restart reaching
+the choice repeats this argument.
+This also covers the case of two
+bits on one name. The corresponding
+firsts are different splitting
+nodes with different block indices.
+They do not share a tuple.
+
+For the disjointness assertion,
+the new positions are indexed
+by $R\setminus\{\max R\}$ when
+$R\ne\varnothing$. These symbols
+are all selected in $S$, and the
+last selection in $S$ is either
+$\max R$ or later. Thus neither
+$M_{\max S}$ nor a member of
+$W$ or $T$ occurs among them.
+Distinct prefix nodes, suffix
+positions on this branch and
+group roots have disjoint blocks.
+The omitted earlier bit on 0
+leaves the boundary return free
+and the deletion in (OR5) removes
+the old use of $y_i$ there.
+Finally the conversion to $+rl$
+requires a pair of literal fields
+and a skipped opposite. Such a
+field is neither a guard nor the
+last selection. The conversion
+changes no field on a pair with
+an explicit guard. This proves
+the assertion about written slots.
+
+\emph{A parent guard inside the prefix.}
+Here the selected set on the row
+is $S=R$, entirely before $z$.
+Until the first $z$ the prescribed
+directions therefore follow $S$.
+Write $j=t_{Sz}$. At $j$ the
+guard sets the first to right
+and its mate to the pin. After
+this restart the positions below
+$j$ are retained, $j$ projects
+right and every reset position
+is above $j$. Rebuild the scan
+up to $z$ by the initial path
+lemma. Each further first in
+the prefix is skipped and lies
+in the right interval above $j$.
+Thus every new call there retains
+the pin. The scan reaches the same
+cut as the history skipping $z$
+and all subsequent symbols.
+It has used no new selector.
+The preceding argument now reads
+the assigned bits with no call,
+leaving $M_z$ and, for $S$
+nonempty, $M_{\max S}$ untouched.
+Every suffix first likewise lies
+above $j$. The call at the last
+selection or empty root is above
+$j$ too. On its restart the pin
+persists and any reset selectors
+are rebuilt exactly as proved.
+Hence $T$ can still return at
+$M_z$.
+
+\emph{Other calls.}
+Prefix witnesses hit before reaching
+a bit test. On the other requests
+each first along the prefix installs
+or projects in its prescribed
+direction. A new bit installs
+its own left turn and the prescribed
+mate projection, even when both
+letters of a pair are used as bits.
+They have distinct blocks. When
+a skipped opposite was literal
+and now calls, its $+rl$ leaves
+exactly the mate direction $L$
+of (V10). A skipped guard at
+that opposite instead leaves its
+pin as before. If the opposite
+is the last selected symbol, its
+own self, parent, late and order
+readings were left intact.
+The new bit position itself is
+never a skipped guard, the last
+selected symbol, or the next
+symbol on parent.
+
+On self for nonempty $S$ the new
+bit firsts and any changed literal
+opposite firsts all precede the
+guard, since pairs are adjacent.
+The same is true on parent for
+$Sz$ with respect to the guard
+at $z$. The case of the opposite
+equal to the guarded symbol does
+not change that guard. On an
+order test with a guard at skipped
+$p$, all firsts occurring later
+in the alphabet have higher
+indices than that guard. This
+holds across the cut by the
+interval division and within
+the suffix by the embedding.
+Earlier installations, if rebuilt
+under the guard, can only be at
+indices strictly above it. At a
+boundary order the entire alphabet
+is above the pin. The only other
+initial guards to check are the
+controls and empty self. They
+have no selected prefix symbols,
+so on those rows we have made no
+changes at the alphabet firsts.
+All required bit readings thus
+survive by the initial path lemma.
+
+The return calculations in (OR5)
+and (V11) now apply verbatim after
+the choice. In particular on
+parent the $T$ chain uses only
+mates past the last selection,
+so none of the new bit fields
+or its earlier skipped opposite
+can interfere. In $W$ a changed
+opposite of a bit still passes
+in the prescribed direction or
+returns its designated pin.
+Switches have the all-right
+alphabet detour with no new
+bit firsts. Stop and delay use
+the same final group. This proves
+(IC5) and the extra $D(n)$ exactly.
+
+\paragraph{Optimizing the cut.}
+At a cut with $c$ selections and
+$t$ remaining pairs, the largest
+value of $1+\ell$ is $J_\beta(t,c)$
+by (OR1). If we continue, the next
+two tests lead to selection counts
+$c,c+1,c+1,c+2$, with disjoint
+intervals. There is no extra cost
+for these two levels since their
+splitting positions are the upper
+endpoints already counted. The
+four choices of subsequent lists
+are independent. Induction on $t$
+now gives (IC1). Addition across
+all exits gives (IC2).
+
+To prove the upper estimate in
+(IC3), a cut with $t>0$ has
+$1+\ell\le1+3t4^{t-1}$ by (OR1).
+For an exit starting with $j$
+pairs, all its cuts satisfy
+$\sum_{\rm cuts}4^t=4^j$ by
+partitioning the $4^j$ possible
+sets of selected symbols. A cut
+with no pairs left costs one.
+The total for this exit is at
+most $(1+3j/4)4^j$.
+
+Conversely, for large $j$ choose
+$p=\lceil 2\log_2 j\rceil+2$
+pairs at the start and stop after
+them on every history. Among the
+$4^p$ equally weighted cuts the
+selection count has mean $p$ and
+variance $p/2$. By Chebyshev's
+inequality the fraction with fewer
+than $1+\lceil\log_2 j\rceil$
+selections tends to zero. At each
+other cut we can realize at least
+$j-p$ orders, putting every one
+of the remaining names last once.
+This costs $1+3(j-p)4^{j-p-1}$
+at each such cut, giving a total
+of at least $(3/4-o(1))j4^j$.
+These estimates are uniform in
+$\beta$. Since
+$3\sum_{j=0}^{s-1} j4^j=
+ (s-4/3)4^s+4/3$
+and $D(n)\le2s-1$, summing proves
+(IC3). For example one can first
+fix a uniform error past a fixed
+$j_0$, sum there, and bound the
+remaining finitely many exits by
+their uniform upper estimates.
+
+\paragraph{A single interval of cost 73.}
+Here is a smaller example that
+uses a new bit. Take $m=3,s=4$
+and retain only group zero and
+exit 1, with controls 1 to 4.
+Omit all switches, delays and
+stop. The controls still require
+$q<i$, and force the common
+tests $x_i,y_q$ and their
+comparison in both orders.
+Select or skip $Y,X$ of name
+1 before choosing the order
+of names 2 and 3. If both are
+selected, let the mate of the
+$Y$ test choose between $23$
+and $32$. In all three other
+cases fix just one order.
+
+In the first case $Y$ supplies
+the bit even on self for $YX$.
+The guard on $X$ returns at
+the mate of that $X$, in a
+different block. The two orders
+require $24$ interior positions
+by (OR1). The other three cuts
+require $15$ each. Including
+their endpoints we need
+\[
+             (1+24)+3(1+15)=73
+\]
+positions in $(q,i]$. With $q$
+itself this gives $74$. The tree
+in the upper proof with the
+unused sides of $x_i,y_q$ set
+to the spare realizes this
+minimum.
+
+\paragraph{Numerical checks.}
+The check for (IC2) uses the
+first $s$ codes in three slots
+and all $2s-1$ switches. For each
+cut it uses the worst orders
+of (OR1), using just enough bits
+and repeating orders as needed.
+Here are the counts, with the
+individual exit costs in group
+zero.
+\[
+\begin{array}{c|rrr|r|r}
+s&0&1&2&I(s,2s-1)&\text{requests}\\\hline
+1&1&1&1&4&13\\
+2&4&4&4&17&74\\
+3&25&16&16&75&433\\
+4&109&73&73&348&2\,511\\
+5&481&364&364&1\,738&16\,313\\
+6&2338&1816&1816&8\,806&100\,710
+\end{array}
+\]
+For four slots $s=288$ gives
+\[
+ 207\cdot 2^{576}<I(288,575)<208\cdot 2^{576}.
+\]
+Only the recurrence is evaluated
+at that size. The program
+\path{both_cut_orders.py}
+compares the two versions of
+the recurrence on small inputs.
+For the table it checks every
+decoded source, reverses compared
+indices one at a time and checks
+four other cut rules at four names.
+It checks the 544 requests for
+the $74$-call example as a single
+typed equation, including open
+substitution. Exchanging the
+two continuations at the new bit,
+using either one twice or giving
+the spare fails. These are checks
+of the construction. The general
+count and the exclusion of all
+smaller answers are ordinary
+proofs. The unrestricted maximum
+is still open for $m\ge3$.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 

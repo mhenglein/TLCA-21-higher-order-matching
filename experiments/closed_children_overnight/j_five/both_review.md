@@ -40,9 +40,11 @@ These results are independent of the proposed word decision.
 The unrestricted maximum remains open here from three slots on.
 For [grouped lists](#exact-maxima-for-grouped-lists) we now have matching bounds.
 
-[Choosing the order after binding](#choosing-the-order-after-binding)
-gives **6,853** at three slots and **more than 2^578** at four.
+[Choosing the order partway through](#choosing-the-order-partway-through)
+gives **8,806** at three slots and **more than 207 · 2^576** at four.
 These are the strongest lower bounds here.
+[Choosing the order after binding](#choosing-the-order-after-binding)
+gives 6,853 at three slots and more than 2^578 at four.
 [Delayed switches and reuse](#delayed-switches-and-reuse)
 give 4,099 and 2^576 + 5 before changing the orders.
 [All three exits after packing](#all-three-exits-after-packing)
@@ -558,7 +560,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=315)
+[same call minima in pure equations](order-five-j.pdf#page=322)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1213,6 +1215,44 @@ take the same order fails there. For s names, (OR6) gives
 [the growth rate](order-five-j.pdf#page=314) as
 4^s times (¾ log base 4 of s plus a bounded term).
 
+## Choosing the order partway through
+
+The [cut theorem](order-five-j.pdf#page=314) gives an exact
+maximum over the choices in (IC2). It is **8,806** for the six
+names at three slots. With all 288 names at four slots it lies
+strictly between **207 · 2^576** and **208 · 2^576**. These give
+lower bounds on the unrestricted maxima. For s names the
+leading term in (IC3) is ¾ · s · 4^s.
+
+For a [74-call example](order-five-j.pdf#page=320), take one exit.
+Read two symbols of one name. If both go left, use the other
+field of the first test to choose the order of the two remaining
+names. That branch costs 25 calls. Each other branch costs 16.
+One more call supplies the lower boundary. Thus we need
+25 + 3 · 16 + 1 = 74.
+
+The [prefix witnesses](order-five-j.pdf#page=315) force the two
+first tests before any choices. The [interval proof](order-five-j.pdf#page=318)
+shows why the four costs add even with different stopping
+points. The [selector schedule](order-five-j.pdf#page=318) keeps
+all the choices available at once. It leaves the last selected
+mate free to return the required variable.
+
+| Names at three slots | Requests | Exact minimum | Reversed orders rejected |
+| ---: | ---: | ---: | ---: |
+| 1 | 13 | 4 | 2 |
+| 2 | 74 | 17 | 24 |
+| 3 | 433 | 75 | 189 |
+| 4 | 2,511 | 348 | 1,309 |
+| 5 | 16,313 | 1,738 | 9,563 |
+| 6 | 100,710 | 8,806 | 63,513 |
+
+The [cut checks](both_cut_orders.py) cover the table after decoding.
+They also check the 74-call example as one typed equation.
+Changing which continuation a choice selects, or using the
+same one twice, fails. For four slots we evaluate the recurrence
+only.
+
 ## Verification
 
 Run from this directory with Python 3.9 or later, without `-O`.
@@ -1261,9 +1301,10 @@ python3 -B both_capacity.py
 python3 -B both_three_codes.py
 python3 -B both_series.py
 python3 -B both_orders.py
+python3 -B both_cut_orders.py
 ```
 
-[Checks at 3958da4](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/3958da468b9085e43f2e06dba5ba895182d35f96) use the existing term constructors, type checker,
+[Checks at ae2be88](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ae2be88961b659efe6142dcafff540b62f6add08) use the existing term constructors, type checker,
 normalizer and [open-hole test](prefix_four.py). The plain
 decision-table check uses a separate restart interpreter.
 
@@ -1289,6 +1330,7 @@ decision-table check uses a separate restart interpreter.
 | [Deleting mismatches](both_delete.py) | 18 lists with 417 full tests and 227 tests after deletion. Singleton endings cost 9 and 49 in the full lists. |
 | [Sharing the last seven](both_routing.py) | 19 choices with 5,433 typed hits on 347 classes. Eight combined examples give 411 hits with the three-slot and four-slot checks. Six group orders give 18 hits without the penalties and 11 with them. |
 | [Earlier groups](both_grouped.py) | The four-call tree passes 1,123 classes and misses the other 3,054. All 2,246 additions at three slots and 110 at four slots pass the combined test. |
+| [Choosing the order at a cut](both_cut_orders.py) | 100,710 decoded rows with 63,513 reversals at six names. One 544-row typed equation for a 74-call interval example. |
 | [Choosing the order](both_orders.py) | 551 families of words. Through six names, the largest example has 78,072 decoded rows with 41,273 reversals. Combined equations through three names. |
 | [Delayed switches](both_series.py) | 42,648 rows on six decoded names. Four combined equations, 1,800 interleavings, ten counts and the open sequence of 575 tests. |
 | [Three exits after packing](both_three_codes.py) | 42,626 decoded rows with 22,192 reversed orders at 4,095 calls. Direct terms, observer sources and three combined equations through 63 calls. |
@@ -1816,6 +1858,28 @@ AI review checked the word lemma, including overlap savings
 and the gap after the fourth round. The text now removes
 the empty and one-order cases explicitly before dividing
 the remaining rounds into fours.
+
+The clean Python 3.12.5 run at [ae2be88](https://github.com/mhenglein/TLCA-21-higher-order-matching/commit/ae2be88961b659efe6142dcafff540b62f6add08)
+checked (IC1) against a direct recurrence on 546 inputs.
+It checked the source of every decoded hit in the table for
+(IC2) and reversed every comparison separately. The six-name
+positive tests used 145,966,138 head steps, at most 47,102
+in one run. Four fixed cut rules at four names gave 258,
+285, 258 and 348. Two rules depend on earlier selections.
+
+The 544-row typed equation for one interval passed with
+closed and open answers at 74 calls. It failed with the two
+continuations exchanged, with either one repeated and with
+the spare. All six runs finished within 20,624,237 steps,
+below the 36 million limit. No Lean claim is made here.
+
+An independent AI review asked how the choices coexist,
+whether they remove a later return and how a parent guard
+inside the prefix survives the restart. The scheduling
+argument now gives the actual order and proves that all
+the projections are present together. The reviewer
+rechecked the repair and found no remaining obstruction.
+This is a local review of (IC1)–(IC5).
 
 Review did not cover the full paper. There is no new Lean proof, kernel
 replay or Nanoda audit here.
