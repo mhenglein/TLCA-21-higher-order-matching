@@ -34,7 +34,8 @@ Thus the [weaker hypothesis](order-five-j.pdf#page=346) really adds lists.
 At three slots a chain on inside shifts alone can have a solution
 without a serial one. The number 69 in the order theorem is a sharp
 **serial** bound under the stronger order on erasures. For arbitrary
-three-slot lists [8,806](order-five-j.pdf#page=314) is a lower bound.
+three-slot lists the [original lower bound](order-five-j.pdf#page=314)
+of 8,806 has since been raised to [15,559](three_slot/README.md).
 This extension decides neither the unrestricted maximum at three slots
 nor general order-five matching. The latter is undecidable by Tsukada's
 result. Full verification of the proposed decision for the fixed target
@@ -56,6 +57,14 @@ J remains open.
   still undetermined continuations b. The increase holds before and
   inside on every assignment, so the relation lemma applies under
   binders. This covers callbacks with their own observer tests.
+* In [the packed example](order-five-j.pdf#page=344) the guards on
+  rows 1 and 2 at a z root cannot pass. Both must hit. A bare hole
+  fails the fresh pin, so the two arms must both start with w.
+  Row 3 then misses. The 244 probes in the guard check lose a row
+  in 207 cases and pass all rows to the same hole in the other 37.
+  Use the single productive name in (OC6) for the
+  [least arity claim](order-five-j.pdf#page=352). The earlier
+  (OC4) uses two names.
 * For [the direct step](order-five-j.pdf#page=346), substitute into
   **all** uses of the same name in an arbitrary successful ground
   body. Separate the two guard sources before normalization. The
@@ -170,6 +179,6 @@ shasum -a 256 "$d"/order-five-j.{tex,pdf}
 ```
 
 The 485-page build has source SHA-256
-`c0afa482b72d60635dac62fa76755a02a597bfa7992c29e8806fa6b78ea1b390`
+`a6c014dada26e6b665112cae3425f612d86f28c2ba2363ec2c141eb9b963e36e`
 and PDF SHA-256
-`5f56ea2889b4c8684bd7bf296519df6fff58b26e92b9de1bf931743d2b0b4100`.
+`b7f6d20506c34db77f30bdc5945f71d563b2590b70e497297e503e06e01320b0`.

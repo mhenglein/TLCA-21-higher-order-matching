@@ -38012,26 +38012,26 @@ Inside order is preserved by
 substitution and the two
 recoveries witness strictness.
 
-After a first slot in a serial
-probe either $A$ or $B$ gets a
-two-slot probe, or the result
-misses. At $A$ the first row
-cannot hit. If it passes all
-three pass to the same leaf.
-At $B$ a useful probe for
-the full list must start at
-$z$ and use $w$ in
-both arms, one per guard.
-Indeed a missing $w$ on the
-chosen arm cannot return its
-fresh pin. With both present
-the last row reads the first
-arm and then the second, where
-it gives $D$ at $w$ and misses.
-An empty probe just passes
-everyone. Thus no first useful
-serial step exists and a single
-call cannot solve the list.
+An empty probe passes all rows
+to one hole. A nonempty packed
+probe calls $A$ or $B$ or
+misses at slot three.
+At $A$ row 1 cannot hit. If it
+passes, all reach its hole.
+At $B$ a $w$ root misses on $D$.
+At a $z$ root the guards on
+rows 1 and 2 cannot pass, so
+both must hit. A bare hole $h$
+on the chosen arm gives $g(\lambda p.h)$
+and misses the fresh pin. Since
+$z$ cannot repeat on a path,
+$w$ must head both
+arms, one for $L$ and one for
+$R$. Row 3 then reads the first
+arm, asks for $c[R,D]$ and
+misses at the second $w$.
+Removing common passes leaves
+no serial step. One call fails.
 The two recoveries in (OC5)
 give the matching upper bound.
 
@@ -38128,9 +38128,9 @@ all three-slot inputs.
 \subsubsection*{Exact interleaved cost with two slots and ordered shifts}
 \label{sec:monotone}
 
-At two slots the example (OC4)
-is impossible even for arbitrarily
-many rows. We give the exact
+At two slots every solvable
+list with an inside chain
+has a serial answer. We give the exact
 answer by list size. We derive
 a step from an arbitrary solution
 by marking its two readings.
@@ -38952,13 +38952,12 @@ case, nor does the empty probe.
 Thus even on rows 1--3 there
 is no serial solution. Both
 ordinary minima are two.
-Together with (OC4) and the
-one-slot result this identifies
+By the one- and two-slot
+results and (OC6), three is
 the least arity for failure of
-seriality under the inside
-chain assumption as three.
-Three is also the least row
-count, by the two-request proof.
+seriality on solvable inside
+chains. It is the least row
+count by the two-request proof.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
