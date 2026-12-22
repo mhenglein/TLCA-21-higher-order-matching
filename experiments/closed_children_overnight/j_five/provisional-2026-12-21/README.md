@@ -1,5 +1,10 @@
 # Two-slot proof fragments for review
 
+> **22 December update.** The [review](../ordered_review.md) covers the
+> revised proofs now in the [draft](../order-five-j.pdf#page=340).
+> All twelve source fragments below are unchanged. The text that
+> follows records their status at the [21 December handoff](https://github.com/mhenglein/TLCA-21-higher-order-matching/tree/58bf79398b447577e57af09604aa008056090e64/experiments/closed_children_overnight/j_five/provisional-2026-12-21).
+
 These LaTeX fragments are provisional. They have not been integrated into the [manuscript](../order-five-j.tex) or the [PDF](../order-five-j.pdf). The [21 December handoff](https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9#issuecomment-7927827499) records the finite tests and the remaining proof obligations. The base revision is `1879d603faecf0de181cb3787c35f137dfd6d8f3`.
 
 ## Reading order

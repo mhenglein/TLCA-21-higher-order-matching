@@ -566,7 +566,7 @@ arguments, even across several nested calls.
 A call below g can require *its own* fresh variable. Treating
 that application as a ground letter would lose the distinction.
 Rows 1, 2, 5 and 7 of (B5) use such tests. The
-[same call minima in pure equations](order-five-j.pdf#page=345)
+[same call minima in pure equations](order-five-j.pdf#page=353)
 follow by §23.4 with one unknown of order five used many times.
 
 ## Lower bounds at every arity
@@ -1331,7 +1331,16 @@ rows the exact worst minimum in this serial syntax is min(q, C_m).
 At three slots this gives **69** with no restriction on the
 guards or saved arguments, subject to that order assumption.
 
-Ordering the shifts alone does not suffice.
+At two slots it suffices to order the shifts. In fact, common
+ordinary first directions in each column and a chain of rank pairs
+are enough. The [two-slot theorem](order-five-j.pdf#page=345)
+and its [strict extension](order-five-j.pdf#page=346) give serial
+cost min(q, 6) and interleaved costs 0, 1, 2, 3, 3 and 4 for at
+most 0, 1, 2, 3, 4 and at least 5 rows. See the [review](ordered_review.md)
+for the reduction from an arbitrary successful body, the two uses
+of (F5) and the contextual holes in the lower-bound search.
+
+At three slots, ordering the shifts alone does not suffice.
 [Three ordered shifts](order-five-j.pdf#page=343) need precisely
 two interleaved calls and have no serial answer at any depth.
 The [row count is minimal](order-five-j.pdf#page=344).
@@ -1392,6 +1401,8 @@ python3 -B both_input_three.py
 python3 -B both_input_probes.py
 python3 -B both_shift_counts.py
 python3 -B both_shift_serial.py
+python3 -B both_monotone.py
+python3 -B both_ordered_extra.py
 python3 -B both_guard_order.py
 ```
 

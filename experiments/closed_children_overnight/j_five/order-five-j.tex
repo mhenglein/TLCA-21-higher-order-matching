@@ -27,13 +27,13 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\absent}{\varnothing}
 \newcommand{\sect}[1]{Section~\ref{#1}}
-\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/e1ccfe6bc5f0b2ae2bb7ab71939e7aebdbb63bfa/experiments/closed_children_overnight/j_five/#1}{#2}}
+\newcommand{\pinref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/58bf79398b447577e57af09604aa008056090e64/experiments/closed_children_overnight/j_five/#1}{#2}}
 \newcommand{\projref}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/blob/84808738914e3e5f81035f26f0ffc2361899a8b0/#1}{#2}}
 \newcommand{\issue}[2]{\href{https://github.com/mhenglein/TLCA-21-higher-order-matching/issues/9\#issuecomment-#1}{#2}}
 \title{Order five at the identity child\\[4pt]
   \large A proposed computable bound on simultaneous local returns}
 \author{TLCA 21 research project}
-\date{21 December 2026 \quad Working draft for review}
+\date{22 December 2026 \quad Working draft for review}
 \begin{document}
 
 \maketitle
@@ -51,21 +51,18 @@ for these lists, including tests that discard a suffix.
 The resulting bound on simultaneous local returns depends
 only on the type of the unknown. A reduction by marked
 paths transfers the argument to pure targets whose
-arguments are closed at every depth. We also give
-sharp costs for one and two requests, and exact
-budgets on families of any list size. With three
-binary slots we force $8\,806$ calls on a branch,
-and with four more than $207\cdot2^{576}$. We classify all two-slot inputs. Six calls
-are sharp without literal initial projections,
-allowing arbitrary saves and observer tests.
-When literal projections are allowed,
-the exact maximum is seven. Fifteen
-requests attain it. Four are sharp with
-only identity observers. If all slots ignore their right
-arguments we obtain the exact worst length for
-every number of slots and requests. A second
-count gives a proposed
-elementary bound in the type size.
+arguments are closed at every depth. We give sharp costs for one and two requests
+and for families of any size. With three binary slots we force
+$8\,806$ calls on a branch, with four more than $207\cdot2^{576}$.
+We classify two-slot inputs. Without literal initial projections
+six calls are sharp, allowing arbitrary saves and observer tests.
+With projections the maximum is seven, attained by fifteen requests.
+Four are sharp for identity observers alone.
+With ordered inside shifts at two slots, six calls are sharp
+for serial answers and four with interleaving.
+If all slots ignore their right arguments we give sharp bounds
+for every slot and request count. A second count suggests
+an elementary bound in the type size.
 This ordinary proof has had targeted AI review only. The
 new decision and its bounds have no Lean verification.
 \end{abstract}
@@ -37617,6 +37614,15 @@ entry. The lemma compares the
 index $j$ in this expression,
 regardless of how many residual
 copies either trial makes.
+The selected application with
+the other indices erased is open
+only in the surrounding ground
+variables. Its normal form cannot
+be $b$ or such a variable, since
+this would remove the only source
+of $g$. Identifying the source
+therefore works before those
+variables are set to $b$.
 After erasing every index other
 than $j$, the arguments at the
 written $j$ contain only erased
@@ -37635,6 +37641,23 @@ hit suffices at the selected
 occurrence and the other occurrences
 require just the shifted positives
 of $T[b]$, by the sparse argument.
+In detail, first replace just the
+selected occurrence by $Z$, with
+$T[b]$ at every other index.
+The hit at $\xi$ suffices under
+the surrounding binders by the
+proof of Lemma~\ref{lem:sparse}.
+At every other index we can now
+increase $T[b]$ to $Z^-$ by
+Lemma~\ref{lem:erase} and the
+shift hypothesis. Thus $j$ alone
+still suffices with the new dark
+values at every other index.
+After restoring $Z$ throughout,
+Lemma~\ref{lem:onesite} gives
+uniqueness there. No application
+of that lemma across unequal
+dark lists is needed.
 This does not transfer an inside
 comparison to a before comparison
 at type $U_m$.
@@ -37643,7 +37666,12 @@ For any before $F$ with shift
 $T[b]$, $e(F)$ can hit only if
 $e$ passes $T$. To see this,
 normalize $F$ with its slots free
-and prune. Replacing every ground
+and prune repeated slot tests,
+also under a guard. The root
+test of Lemma~\ref{lem:commonleaf}
+identifies the resulting reduced
+tree after erasure with $T[b]$.
+Replacing every ground
 leaf, including each guard, by
 $\omega$ can only improve it,
 with unchanged shift. The
@@ -37865,6 +37893,10 @@ strictly fewer than $\mathcal C_m$
 choices by completing it. By
 (MS2), $r\le\mathcal C_m$.
 
+\emph{Order lemma for (RP3).}
+For arbitrary before callbacks
+the erasures of successive rows
+satisfy $e_t\le_0 e_{t+1}$.
 For attainment take the last
 $\min(q,\mathcal C_m)$ rows of
 (RP3). After erasure, moving
@@ -37876,10 +37908,14 @@ earlier replies unchanged. This
 is a literal filling of a $b$
 in the constant-field recipe.
 In the syntax keeping every
-recursive call separate, all
-previous histories have the
-same subexpressions apart from
-this replacement. No earlier
+recursive call separate, write
+$e_t=C[b]$ and $e_{t+1}=C[N]$
+at this one history. Here $N$
+is its fixed reply with all
+still undetermined continuation
+bodies equal to $b$.
+The same one-hole context $C$
+retains all other histories. No earlier
 stop can hide $t$, since all
 proper prefixes occur earlier.
 The new expression dominates
@@ -38021,7 +38057,7 @@ The fresh copies inserted at
 these holes use none of the
 outer slots. Thus all three
 constructions are serial.
-Thus three rows are necessary
+Three rows are therefore necessary
 for the packed counterexample,
 even without assuming any
 order in this argument.
@@ -38088,6 +38124,841 @@ The two-call term hits throughout.
 These are tests of the ordinary
 proofs, not an enumeration of
 all three-slot inputs.
+
+\subsubsection*{Exact interleaved cost with two slots and ordered shifts}
+\label{sec:monotone}
+
+At two slots the example (OC4)
+is impossible even for arbitrarily
+many rows. We give the exact
+answer by list size. We derive
+a step from an arbitrary solution
+by marking its two readings.
+We also give a separate check
+using (F5) and finite tables.
+The observer can receive any
+argument and all saves and
+literal fields are allowed.
+
+\paragraph{Theorem.}
+Take $m=2$. Assume only that
+the shifts are ordered by
+$\le_1$. Every solvable list
+has a serial answer. For at
+most $q$ requests the maximum
+of the finite minima with
+\emph{arbitrary} interleaving is
+\[
+ \begin{array}{c|rrrrrr}
+      q&0&1&2&3&4&\ge5\\\hline
+      \max \delta_2&0&1&2&3&3&4 .
+ \end{array}                                                    \tag{MC1}
+\]
+The same table holds under
+the stronger assumption (OC1).
+With serial answers the table
+is instead $\min(q,6)$, for
+either assumption.
+
+\paragraph{Ranks.}
+Use the two readings $X,Z$ of
+\sect{sec:twochains}. Here a
+reading is \emph{ordinary} if
+it starts with a direction,
+including the first direction
+of a save or a projection.
+For $w\text{-}$ and $w!v$ put
+the rank equal to $|w|$. Put
+it equal to $3$ on readings
+containing $+$ or $@$. Ignore
+the star in this definition.
+
+Each rank is nondecreasing
+in our order. In each column
+all ordinary first directions
+agree. To see the second claim,
+supply a callback whose first
+slot is the one for that column,
+giving $p$ on just the selected
+arm and $b$ on the other.
+Every ordinary reading with
+that first direction hits.
+No other reading hits.
+The test with the mate on
+the selected arm and $p$ in
+all holes detects rank at
+least two, for a column with
+this common direction.
+The full probe with all $p$
+detects rank three.
+These tests use the open
+readings and so include the
+stars. Rank three is total
+on that column, so the pair
+$(3,3)$ is excluded by (MS2).
+Exchange the two arguments
+separately in either slot,
+as after (M6), so each ordinary
+first direction is $l$. If
+there is none, either choice
+works. This also permutes
+the projection and save indices
+in the other column and preserves
+the order by substitution.
+The $4\,177$-class table now
+leaves $587$ individually
+solvable representatives.
+
+\paragraph{Six possible steps.}
+For a reading $X$ test $x$
+first. Use the mate $y$ just
+in the right arm, just in the
+left arm or in both arms. Write
+$X_0,X_1,X_2$ in that order.
+Define $Z_0,Z_1,Z_2$ symmetrically.
+Put a different ground name in
+each open position of the probe.
+Write H for a hit, D for a miss,
+and P for passing to a name.
+Ignoring any star, the columns
+of the form $X_j$ give
+\[
+ \begin{array}{c|ccc@{\qquad}c|ccc}
+ &0&1&2&&0&1&2\\\hline
+ \text{-}&D&D&D & l\text{-}&P&D&D\\
+ !       &H&H&H & l!       &P&H&H\\
+ !l      &D&H&H & l!r      &P&D&H\\
+ !r      &H&D&H & lr\text{-}&P&P&D\\
+ !lr     &D&D&H & lr!      &P&P&H\\
+         & & &  & +,\ @\ \text{forms}&P&P&P
+ \end{array}                                                    \tag{MC2}
+\]
+Indeed a guard needs exactly
+the arms in its suffix, since
+its free ground holes cannot
+return its fresh variable.
+A missing mate on an unguarded
+letter passes out. On a $+$ or
+$@$ ending a projection, or
+a saved term, eventually gives
+a name if no earlier hole is
+selected. This proves the table
+by the open reading calculation.
+It also follows by the typed
+tests below. An unlisted probe
+using a first slot but no mate
+is dominated for this purpose
+by the right-only probe. All
+ordinary readings pass both
+to the left, while the latter
+also serves $!r$.
+
+On either column a probe of
+index $j$ passes just on ranks
+strictly greater than $j$.
+A useful step has no D and
+at least one H. It therefore
+hits an initial segment and
+passes on the rest. We put
+the same continuation at all
+holes. We now find such a step for every
+nonempty solvable list in the
+stated class.
+
+\paragraph{A weaker order condition.}
+In fact the conclusions and the two sharp maxima of (MC1)
+hold for a larger class. Require common ordinary first directions
+in each column, and require the pairs of ranks to form a chain
+in the componentwise order. Keep the normalization to left first
+turns in each column throughout. No comparison of the different
+forms of rank three is needed. The preceding tests show that
+an inside chain satisfies these conditions. The converse fails for
+the two unstarred rows
+\[
+                        (+ll,!),\qquad (+lr,!).
+\]
+Both have ranks $(3,0)$ and $Z_0$ hits both. Yet the inside tests
+$\lambda x\,y.x\,(y\,p\,b)\,b$ and
+$\lambda x\,y.x\,(y\,b\,p)\,b$ hit opposite singletons.
+In particular the shifts need not be comparable.
+
+\paragraph{Finding a step by marking the two readings.}
+We first prove existence directly, without (F5) or any bound on the
+size or nesting of the solution. Let $M$ be a successful ground body
+over $Y,b$. Use the representatives of \sect{sec:twochains}, retaining
+the literal field when present. Every row has at least one guarded
+reading. If a column has no dash ending, its full probe works unless
+every reading there has rank three. In that case the other column
+has a guard on every row and its full probe works. Suppose then that
+each column has a dash somewhere. Omit all rows containing a rank
+three. All dash rows remain, since their other reading has a guard.
+The same $M$ solves this nonempty remainder. Any useful step on it
+passes a dash row in its chosen column. Each omitted pair is above
+that pair by comparability, so the step passes every omitted row too.
+
+Write $w_0,w_1,w_2$ for the empty word, $l$ and $lr$. At a pair
+$(a,h)$ in $\{0,1,2\}^2$ take the unstarred constant-field
+representative with words $w_a,w_h$ ending in distinct fresh
+ground variables $z,t$ in place of the two misses. Substitute
+this supply for \emph{every} $Y$ in $M$. The ground normal form
+over $b,z,t$ must be one of these three names. If it is $z$ or
+$t$ say that the pair chooses the corresponding column.
+Equivalently, on replacing just that name by $p$ and the other
+by $b$ we have an inside hit. A pair cannot choose both columns.
+
+The latter tests are unchanged by any legal literal flag.
+At a slot root use the open reading calculation with $p$ or $b$
+as terminal. A constant root uses productivity and an inside
+guard root misses. This gives agreement on denotable inside tests
+and permits substitution throughout $M$. We retain the flags
+when making before comparisons.
+
+In an actual successful row of those ranks give the guards of
+its two readings distinct names $g_x,g_y$. Use this tagged supply
+throughout $M$. Identifying the names with $g$ preserves long
+normality, so the tagged result must be $g_x I$ or $g_y I$.
+This conclusion is independent of copying. Erase the other tag
+by $\lambda f.b$ and replace the surviving one by $\lambda f.p$.
+The result is $p$. This is precisely the inside test just described.
+Thus every occupied pair chooses a column, and every row at that
+pair has a guard in that column. Erasing only the other tag also
+preserves the before hit.
+
+Suppose the chosen reading is $w_a!v$. Replace its tag instead
+by $\lambda f.f\,p$, again erasing the other. The result is still
+$p$, now with marked word $w_a v$. When this word is $w_j$ the
+same column is therefore chosen at its new rank $j$. Thus $!l$
+transfers to rank one, $l!r$ to rank two, and $!lr$ to both two
+and one. For the last transfer use $Q_r(p)\le_1 p$ and monotonicity
+of $Q_l$, where $Q_d(s)=A_d(K_2s)$.
+The tests apply also at pairs absent from the list. At a fixed marked
+word a choice persists as the opposite rank increases. The unmarked
+values at the other slot root are
+$b,Q_l(b),Q_l(Q_r(b))$, increasing by monotonicity. The marked root
+is unchanged, and the other root cases are constant.
+
+\paragraph{Combining two leading guards.}
+Name the chosen column $S$, with slot $x$, and the other one $W$,
+with slot $y$. Suppose two rows have $!l$ and $!r$ respectively in
+$S$, both choose $S$, and their $W$ ranks are at most $h$. Then
+the pair with $S$ rank two and $W$ rank $h$ also chooses $S$.
+
+Indeed erase the unchosen guards, then increase $W$ in both rows
+to the dark word $w_h$ ending in $b$, making $y$ literal $L$ when
+$h>0$. This preserves the two before hits. At an $x$ root the
+reading is unchanged. At a $y$ root use the three increasing
+unmarked values above, valid before as well. At a before guard root inspect the body at its fresh pin.
+A nonliteral field acts as a constant miss if that field is demanded,
+by the guard calculation of \sect{sec:twochains}.
+Here $x$ is nonliteral in both rows. The old $y$ is either nonliteral
+or already $L$, in which case $h>0$. This is why the literal field is
+restored. A body returning the pin directly uses neither field and still
+hits. An inner guard or a fixed ground name cannot return the pin.
+Constant callback roots follow from productivity. The comparisons at both levels justify the
+replacement under all binders by Lemma~\ref{lem:relation}.
+
+In the resulting common template introduce a fresh variable
+$q':(o\to o)\to(o\to o)\to o$. For its callback $c$, put
+\[
+ D=K_2b,\qquad Q_d(s)=c\,\widehat d\,(K_2s),\qquad
+ B=q'\,(\lambda p.Q_l(p))\,(\lambda p.Q_r(p)).
+\]
+Use the following supply bodies in slot order $x,y$:
+\[
+ \begin{array}{c|l}
+ h&\text{body}\\\hline
+ 0&c\,(K_2 B)\,D\\
+ 1&c\,(K_2(c\,(K_2 B)\,D))\,L\\
+ 2&c\,(K_2(c\,(K_2 B)\,(K_2(c\,D\,R))))\,L .
+ \end{array}
+\]
+At an $x$ root we read $B$, and at a $y$ root the three readings
+are respectively $\text{-},l\text{-},lr\text{-}$. This is
+the literal restoration of \sect{sec:twochains}. Substituting
+$\lambda f\,k.g\,f$ and $\lambda f\,k.g\,k$ for $q'$ gives the two
+enlarged supplies.
+
+Normalize all of $M$ after installing the template, with only
+$q',b$ free. Since both substitutions hit, the result must be
+$q'\,I\,I$. It cannot be $b$. At a root
+$q'\,(\lambda u.U)\,(\lambda v.V)$ the first substitution forces
+$U=u$, since a head $b$ or $q'$ cannot become $u$. The second
+forces $V=v$ in the same way. Now substitute $\lambda f\,k.f\,(k\,p)$.
+The result is $p$ and the $S$ reading is $Q_l(Q_r(p))$.
+This is the required inside test at ranks $(2,h)$ in the indicated
+order.
+
+\paragraph{Selecting the column and index.}
+Use the least occupied pair in the remainder. Let it choose $S$
+and let $a$ be its rank there. Every row of $S$ rank $a$ chooses
+$S$ by persistence in $W$. Whenever the $S$ rank strictly increases,
+comparability gives nondecrease of the $W$ rank.
+\begin{itemize}
+\item For $a=2$ all rows have $lr!$ in $S$. Use the full probe.
+\item For $a=1$ the rank-one rows have $l!$ or $l!r$. Without $l!r$
+use the left-only probe. An $l!r$ transfers the choice to every
+rank-two row, excluding $lr\text{-}$. Use the full probe.
+\item For $a=0$ no row has a bare dash in $S$. If no leading guard
+requires the left arm, use the right-only probe. Otherwise the choice
+transfers to every rank-one row, excluding $l\text{-}$. A rank-one
+$l!r$ or a leading $!lr$ also excludes $lr\text{-}$. If $!l$ and
+$!r$ occur on different rows, use the two-guard argument with $h$
+the $W$ rank of any proposed $lr\text{-}$ row. This again excludes
+$lr\text{-}$. In all these cases use the full probe. In the remaining
+case only the left arm is required at rank zero and no $l!r$ occurs.
+Use the left-only probe.
+\end{itemize}
+By (MC2) the chosen probe hits a nonempty initial segment and
+passes the rest. The same continuation at all holes suffices even
+when different rows pass to different holes. Restore the omitted
+rows as above. The original $M$ solves every remaining suffix, so
+iteration gives a serial answer with indices strictly increasing
+in each column. It uses at most $\min(q,6)$ calls, also at most
+the number of distinct rank pairs. The examples of (OC2) attain
+the serial maximum even under (OC1).
+
+\paragraph{Second proof of the step. Three finite consequences of (F5).}
+We give a separate verification
+of the reduction to six probes.
+Use its candidates \emph{before}
+discarding any by inclusion,
+placing the fixed ordinary
+column first. Thus there are
+one direct set, $160$ sets
+of case U and $313$ of case Z.
+For this paragraph the case
+letter Z refers to (F5), even
+if the two columns are exchanged.
+Retain only normalized rows,
+meaning that all ordinary
+first directions are $l$.
+
+The following statements concern
+subsets whose \emph{rank pairs}
+form a chain. They do not
+require any comparison between
+the different forms of rank
+three.
+\begin{enumerate}
+\item In any of these $474$
+sets every such nonempty subset
+has a useful step.
+\item In case Z, if the second
+column includes rank zero,
+one can use the second column.
+\item In a direct set or case U,
+adjoin $(!l,\text{-})$ to such
+a subset, possibly empty. There
+is a useful step on the first
+column of the enlarged set.
+\end{enumerate}
+
+Here is the finite verification.
+Generate the candidate sets
+by the tests of (F5), splitting
+a double leading guard into
+its two requirements as there.
+Use all $\binom{6}{3}=20$ paths
+of unit steps from $(0,0)$ to
+$(3,3)$, omitting the last
+point. Every chain in question
+lies on a path, by inserting
+one-coordinate steps between
+successive points. At each
+occupied point take \emph{all}
+rows at this point and every
+later point on that path.
+For assertion 1 test the six
+columns of (MC2) for the presence
+of a hit without a miss on these
+rows. For assertion 2 consider
+just case Z, points with second
+coordinate zero and the three
+probes on the second column.
+A useful probe on this larger
+suffix hits every row of the
+starting point by its rank
+threshold, so works for any
+subset with that minimum.
+For assertion 3 take the whole
+path and add the indicated row,
+testing just the first column.
+Any useful probe there hits
+the added row, so works after
+any deletions from the old rows.
+The numbers of tests of groups
+in order are
+\[
+                         40\,290,\quad4\,695,\quad3\,220 .
+                                                                    \tag{MC3}
+\]
+Every test finds such a probe.
+The calculation is reproduced
+in \pinref{both_monotone.py}{the two-slot order check}.
+
+\paragraph{Applying the three consequences to an arbitrary solution.}
+Fix a successful pruned prefix.
+Call its root $x_i$, interchanging
+the slots first if necessary.
+A bare dash for $X$ is impossible.
+Indeed the first demand on an
+initial field follows the reading
+for its orientation, by the
+replay proof of \sect{sec:fullsix}.
+If $X$ is ordinary throughout,
+apply (F5) and assertion 1.
+If there is a bare $!$ but
+no leading $!l,!r,!lr$ on $X$,
+the probe $X_0$ works.
+We may therefore suppose a
+leading $X$ occurs.
+
+Call a row with ranks $(0,0)$
+a bottom row. On such a row
+any direction required by a
+leading $X$ forces $y_i$ as
+\emph{immediate} child of $x_i$
+in that direction. Use the
+double test of (F5) for $!lr$.
+For a single test the new
+scan at $i$ has the required
+direction and a constant at
+the new pin at $y_i$. It has
+no earlier record, since its
+first demand was the very root.
+A first use of any other block
+now loses at a dash or introduces
+a second guard. An older field
+would need to be literal to
+return the new pin. Neither
+rank-zero reading admits a
+literal field. The spare loses,
+and $x_i$ cannot be used again
+on the path. This proves the
+claim. Conversely these immediate
+mates suffice on all the bottom
+rows, along with the root itself
+for a bare $!$.
+
+Suppose first there is no pair
+$(j,0)$ with $j>0$. Replace the
+second reading on every bottom
+row by $l\text{-}$ without a
+star. This preserves success of
+the given tree, by the immediate
+mates just proved. The pairs
+are still a chain, since every
+other second rank was already
+positive. Now the second reading
+is ordinary throughout.
+Apply (F5) with this reading
+as its fixed column. We are
+in its case Z. Indeed the root
+already tests the variable
+column before any mate, with
+zero preceding turns of the
+fixed column. This is the same
+exchange of columns as in the
+D-side construction after (M6).
+The first variable demand is
+the root, so its comparison
+starts with the empty trace.
+Equivalently, name the fixed and
+variable slots $f,h$. With a fresh
+oldest block use
+$Y(\lambda f_0\,h_0.f_0\,W\,b)$,
+where $W$ is the unchanged answer
+after exchanging the slots.
+Every fixed reading starts left
+and this arm ignores its mate,
+so the open reading gives $W$,
+even for a literal or a save.
+Pad the spare by ignored calls.
+There is now one fixed first turn
+before the fresh variable root
+and no intervening mate. The
+necessity argument places no
+bound on this prefix. In case Z
+a leading row with fixed kind
+$0$ can use only arm I, in
+agreement with the immediate
+mate above. Keep the plan before
+discarding sets by containment.
+The variable column contains
+a leading row. Assertion 2
+therefore gives a step testing
+$X$. This step works before
+the replacements as well.
+
+Otherwise some row has pair
+$(j,0)$ with $j>0$. By order
+of the rank pairs all rows
+of first rank zero are bottom
+rows. If the only required arm
+there is right, use $X_0$.
+If both arms are required, both
+mates at the root are immediate.
+Then $X_2$ works. To check this
+last assertion, regard the
+callback at block $i$ with
+its two fields free, the
+older blocks still abstract
+and the younger ones supplied.
+Its body has the form
+\[
+             x_i\,(y_i\,A\,B)\,(y_i\,C\,D').
+\]
+Indeed the younger productive
+calls distribute over these
+heads on denotable assignments
+of the older fields at both
+levels, by the exchange of
+Lemma~\ref{lem:uniform}, leaving
+the four children as open
+terms. For the only D readings
+of $X_2$, a dash after zero,
+one or two letters, neither
+child of a demanded mate is
+used. The open reading returns
+$b$ before the older blocks
+can be used, a contradiction
+by productivity. Thus there
+is no D and a leading row
+gives H.
+
+This leaves the case of only
+a left requirement. Delete only
+the bottom requests, retaining
+the prefix and tree. At least
+one row remains. On each such
+row the first turn at $x_i$ is
+left and the very next demand
+is $y_i$ of that same block,
+even if $x_i$ was literal.
+Thus the first mate precedes
+every fresh $y$, as in
+\sect{sec:joining}. Kind $0$
+(the reading $l\text{-}$) is
+impossible. With no kind $d$
+take the direct set. Otherwise
+follow a $d$ row in case U.
+Keep this plan before containment.
+For assertion 3 adjoin
+$(!l,\text{-})$ only to the
+step test. The resulting probe
+in the first column hits $!l$
+and also $!$. These are all the
+removed first readings and $!l$
+occurs, so restoring the actual
+rows preserves usefulness.
+
+Pass to the remaining suffix,
+which is still solvable and
+ordered. We obtain a sequence
+of steps with strictly increasing
+indices within each column, by
+the pass thresholds. It uses
+at most $\min(q,6)$ calls.
+Together with the ordered examples
+of (OC2), this proves the serial
+part of (MC1).
+
+\paragraph{A direct upper bound by combining calls.}
+Here is a construction independent of the finite upper certificates
+below. Write $S$ for either column, $x$ for its first slot and $y$
+for its mate. Let $S_j(V)$ put $V$ in every hole of the probe.
+Consider a factor of the increasing schedule
+\[
+                 S_j\big(T(S_2(U))\big),\qquad j=0,1 ,
+\]
+where $T$ is the intervening unary context and $U$ is the suffix.
+They may use older parameters. The displayed $x,y$ are fresh
+for them. Writing $y[V]=y\,V\,V$, use one $Y$ with the following
+callback body instead, in the slot order of $S$.
+\[
+ \begin{array}{c|l}
+ j&\text{body}\\\hline
+ 0&x\,\big(T(y[U])\big)\,(y[U])\\
+ 1&x\,\big(y[T(U)]\big)\,\big(T(y[U])\big).
+ \end{array}
+\]
+
+This substitution preserves hits on every \emph{normalized} row
+at both levels on all denotable assignments of older parameters.
+To check it, write $A_l,A_r$ for the two arms abstracted over $y$
+and $Q_d(s)=A_d(K_2s)$. On a fixed assignment a unary ground
+context is the identity or a constant on the ground observations
+at the given level. Indeed normalize with a fresh ground variable.
+Its head is that variable or a fixed ground name, or a guard whose
+body can return its own new pin independently of the older variable.
+In particular $T(T(U))$ agrees with $T(U)$. For either projection
+$\widehat i$ direct substitution gives
+\[
+ \begin{array}{c|cc|cc}
+ j&Q_l&Q_r&A_l(\widehat i)&A_r(\widehat i)\\\hline
+ 0&T&I&T(U)&U\\
+ 1&I&T&T(U)&T(U).
+ \end{array}
+\]
+On a rank at most $j$ the old factor only requires direct hits.
+For $j=0$ these are $!$ and $!r$. For $j=1$ they are $!$, $!l$
+and $l!$. The required arms transmit. For ranks at most $j$ the old probe
+returns no hole. A dash gives $b$, and a guard gives a term headed
+by $g$. Neither can hit inside, even with arbitrary inside assignments
+to older parameters. A miss imposes no condition in this comparison. On higher ranks below three the table gives $T$ of the
+full-probe result, including $T(b)$ on $lr\text{-}$ and $T(\omega)$
+on $lr!$. For $j=0$ this includes $l\text{-},l!,l!r$ since $Q_r$
+transmits the pin. At rank three the normalized forms
+$+li,l{+}li,l{+}ri,lr{+}li,lr{+}ri$ all give $T(U)$ up to a
+repetition of $T$. The remaining form $@li$ gives
+$A_l(\lambda v_l\,v_r.Q_r(v_i))$, hence $T(U)$ or $T(T(U))$.
+The callback has slot root $x$, so this check includes literal
+fields. Lemma~\ref{lem:relation} gives the comparison under the
+older binders.
+
+Charge each column its number of letters, less one if it contains
+index two and a smaller index. The sum cannot increase on taking
+a subsequence. Allow also earlier slot contexts $V\mapsto y[V]$
+at zero charge. Induct on the word from the first letter. An earlier
+slot context adds no $Y$. If the first probe has no later index two
+in its column, use it and recurse at the holes. Otherwise combine it
+with that index two as above. Each arm uses a subsequence of the other
+letters in their old order with a new slot context inserted.
+When $j=1$ the left arm places this context outside $T$, so that
+its variable stays in scope. Removing indices zero and two even
+with one between them leaves only index one in that column.
+In every case the remaining charge on each branch has fallen by
+at least one. Recurse under the new binders. Copies lie in separate
+subtrees, so the charge bounds the number of written calls on a path.
+
+This costs at most two per column. For a schedule of length four
+a split of three and one costs at most three. With two in each
+column either one pair contains index two or both pairs are zero,
+one. In the latter case promote the last probe to index two with
+$b$ in every hole. Its previous successes were guards, and they
+still hit. The charge is then at most three. With at most three
+steps keep the original schedule. This proves all upper bounds
+in (MC1).
+
+\paragraph{Finite certificates for interleaving the steps.}
+A support is the set of all
+$587$-table rows that a given
+sequence of steps solves.
+In (MC2) read the steps until
+the first non-P. Include the
+row just if this is H. Thus
+there are
+\[
+           \sum_{i,j=0}^3
+           \binom3i\binom3j\binom{i+j}i=245
+\]
+sequences to check, including
+the empty sequence. Take all
+interleavings of two increasing
+sublists. The index zero on
+each side means the right-only
+probe. The continuation is
+copied at every hole, so the
+calculation of the support
+does not depend on which name
+was returned, even on rows
+outside ordered lists.
+
+Here are the upper certificates.
+In each line keep the distinct
+supports maximal by inclusion.
+For each such support there is
+one ordinary tree on the stated
+number of blocks.
+\[
+ \begin{array}{r|r|r|r|r}
+ \text{length at most}&
+ \text{sequences}&\text{maximal supports}&
+ \text{blocks}&\text{typed hits}\\\hline
+ 4&165&28&3&10\,020\\
+ 6&245&34&4&12\,494
+ \end{array}                                                     \tag{MC4}
+\]
+To reproduce the last columns
+use the hole search for (B4).
+On each support, for speed in
+finding the tree, first take
+only the minimal rows under
+inclusion of the two tables
+of hits on the $197$ before and
+$74$ inside callbacks. With
+the indicated block count try
+unused fields at the first
+demanded hole, in order of
+block and then slot. Place
+$b$ at unused leaves. The
+\pinref{both_monotone.py}{calculation}
+then applies that tree to
+\emph{every} row of the support
+and normalizes, so correctness
+of this shortcut is unnecessary
+for the upper bound. Every
+application gives $gI$.
+This gives three blocks for
+at most four requests, four
+for any number. For shorter
+lists keep the bound by $q$.
+
+\paragraph{Lower certificates.}
+Take these five requests
+without literal flags.
+\[
+ \begin{array}{c|cc|cc}
+     &X&Z&\text{rank of }X&\text{rank of }Z\\\hline
+ 1 &!r&\text{-}&0&0\\
+ 2 &l!&\text{-}&1&0\\
+ 3 &lr\text{-}&!r&2&0\\
+ 4 &lr\text{-}&l!&2&1\\
+ 5 &lr!&lr\text{-}&2&2
+ \end{array}                                                     \tag{MC5}
+\]
+Erasing the guards gives the
+prefixes before the exclamation
+marks with dash endings.
+Each change extends a dash
+by a new letter in one column.
+This is substitution of a term
+above $b$ at a ground leaf in
+the constant-field recipe, so
+(OC1) holds. The five-step
+sequence $X_0,X_1,Z_0,Z_1,X_2$
+succeeds.
+
+For the lower bounds use the
+same demanded-hole recurrence,
+now with \emph{all} the indicated
+rows in their displayed order.
+\[
+ \begin{array}{c|c|c|c}
+ \text{rows}&\text{blocks}&\text{recursive calls}&
+       \text{successful stops}\\\hline
+ 1,3&1&5&0\\
+ 1,2,3&2&25&0\\
+ 1,2,3,4,5&3&358&0
+ \end{array}                                                     \tag{MC6}
+\]
+Recall why this excludes every
+answer at that cost. Normalize
+the prefix with a different
+fresh marker per blank address.
+More precisely, for $d$ blocks
+put $H_a\,\vec f$ at address $a$,
+with $H_a$ fresh of type
+$\underbrace{P\to\cdots\to P}_{2d}\to o$
+and $\vec f$ all in-scope block
+slots in order. Specializing
+$H_a$ to a constant function
+with value $z_a$ reads off the
+first blank. Fill it instead by
+$\lambda\vec v.S_a(\vec v)$ with
+fresh binders. Each copy receives
+its own current arguments, also
+under a freshly renamed guard.
+A demanded marker, including one
+at the head under the guard,
+must receive some field unused
+on that path. A spare cannot
+supply the hit or the pin.
+All previous head steps still
+apply after filling by a tree
+with access to the slots there,
+by substitution as in (B4).
+A rigid loss persists. Recurse
+with the first demand and every
+possible such field, and stop
+when all rows succeed or a
+loss occurs. The counts in (MC6) use
+\pinref{both_monotone.py}{the ordered-shift test}
+with \pinref{both_oriented.py}{the bounded search} and
+\pinref{prefix_four.py}{the marker test}.
+At each node reject a rigid loss on any row before branching on
+the first demand in row order. In particular a second $g$ at the
+head under a guard cannot return the pin, whatever lies in its
+argument. Stop there without demanding a blank in that argument.
+Count each recursive call including the root.
+Depth is finite and every tree
+is covered up to its unused
+subtrees. Lemma~\ref{lem:uniform}
+also covers shorter answers by
+padding. Finally any nonempty
+solvable singleton needs at
+least one call. This proves
+(MC1) with unrestricted terms.
+
+\paragraph{A common upper shift does not suffice.}
+Already at two slots a three-row
+list can lose the serial
+conclusion if we allow branching
+in the order. The first three
+rows below have a common lower
+and a common upper shift. Add
+the fourth row to have both of
+these shifts in the list itself.
+\[
+ \begin{array}{c|cc}
+     &X&Z\\\hline
+ 1 &!l& *l\text{-}\\
+ 2 &l!r&+ll\\
+ 3 &lr\text{-}&l!\\
+ 4 &lr!&+ll
+ \end{array}
+ \qquad
+ x_2\bigl(y_1\,[y_2]\,b\bigr)
+     \bigl(x_1\,[y_2]\,b\bigr),\qquad 1<2 .                    \tag{MC7}
+\]
+On shifts the stars do not
+matter. The first reading
+increases from a stop through
+$l\text{-}$ to $lr\text{-}$.
+In the second column $l\text{-}$
+is below $+ll$. Thus the first
+and fourth rows give the bounds
+with the middle two incomparable.
+For example (MC2) at the
+left-only probes distinguishes
+the opposite strict pass
+thresholds of the middle rows.
+
+On row 1 the literal $y_1=L$
+gives the pin at $y_2$.
+On row 2 the ordinary left turn
+at $x_2$ leads to $y_1$.
+It installs $y_1=L,x_1=L$.
+The mate $y_2$ switches the
+turn at $2$ under its guard.
+The older $x_1$ now gives the
+pin at $y_2$. On row 3 reaching
+$y_1$ installs $y_1=L$ with
+a hit at $x_1$. Thus after
+the change of $x_2$ it is
+$x_1$ that answers. On row 4
+the two older projections again
+give $y_2$ after the switch,
+this time with the final hit.
+
+In contrast both $X_0$ and $Z_1$
+lose row 1. Probe $X_1$ loses
+row 2, $X_2$ loses row 3 and
+$Z_2$ loses row 1. The remaining
+$Z_0$ passes everyone to the
+same left hole. The probes
+without a mate add no useful
+case, nor does the empty probe.
+Thus even on rows 1--3 there
+is no serial solution. Both
+ordinary minima are two.
+Together with (OC4) and the
+one-slot result this identifies
+the least arity for failure of
+seriality under the inside
+chain assumption as three.
+Three is also the least row
+count, by the two-request proof.
 
 \subsection{Realizing any test set by one equation}\label{sec:real}
 
